@@ -8,7 +8,7 @@ checks for selected questions about housing, zoning and other topics.
 
 [Download v0.6.0](https://github.com/browniefed/oregon-lean/releases/tag/v0.6.0) ·
 [Use the JSON API](API.md#quick-start) · [Import in Lean](#use-from-another-project) ·
-[Run the checks](#verify-or-rebuild) · [Remaining verification work](#remaining-verification-work)
+[Run the checks](#verify-or-rebuild) · [Project TODO and handoff](TODO.md)
 
 ## Coverage as of December 13, 2026
 
@@ -240,6 +240,10 @@ These checks supplement v0.6.0. The original records remain available.
 
 ## Remaining verification work
 
+Start with the [project TODO](TODO.md) for priorities, instructions and completion
+criteria. Filter the [local task list](audit/local-todo.csv) by `place` or
+`task` for one starting point per city and county.
+
 Verify one **jurisdiction, provision and date** at a time. Record the source
 URL, edition, page or section, relevant dates, reviewer and conclusion. Keep
 unresolved questions with the evidence needed to answer them. The
@@ -304,6 +308,7 @@ lake env lean --run tools/Check.lean --all
 lake env lean --run tools/CheckReview.lean
 lake env lean --run tools/CheckPublishers.lean
 python tools/expansion.py --check
+python tools/local_todo.py --check
 lake env lean --run tools/CheckExpansion.lean
 lake env lean --run supplements/locus/Check.lean
 ```

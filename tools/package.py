@@ -10,6 +10,7 @@ files = [
         "LICENSE",
         "LICENSING.md",
         "README.md",
+        "TODO.md",
         "CHANGELOG.md",
         "API.md",
         "lean-toolchain",

@@ -1,5 +1,9 @@
 # Seven workstreams in Oregon Lean
 
+For work after v0.6.0, use the [current project TODO](../TODO.md) and
+[combined city and county queue](local-todo.csv). The figures below describe
+earlier releases, including the original 109-city gap.
+
 The seven workstreams have executable or reproducible deliverables in 0.6.0.
 The [snapshot manifest](snapshot.json) records counts and checksums.
 The final column identifies evidence or decisions that require independent

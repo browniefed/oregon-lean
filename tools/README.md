@@ -1,5 +1,11 @@
 # Rebuild and verification
 
+See the [project TODO](../TODO.md) before selecting work. After regenerating
+core and expansion evidence, run `python tools/local_todo.py` to rebuild
+[the local task list](../audit/local-todo.csv). Run it with `--check` for a
+read-only comparison. Keep progress notes in the TODO or a linked review
+record so regeneration preserves them.
+
 Use the pinned Lean toolchain and Python 3.9 or later. The download cache
 and Lake build can occupy several gigabytes. Run commands in the repository
 root. Ordinary Lean builds require no Python, OCR or publisher access.
