@@ -225,7 +225,8 @@ unresolved questions with the evidence needed to answer them. The
 
 - [ ] **1. Complete and check the source text.** Use the [jurisdiction queue](audit/jurisdiction-review.csv)
   to obtain dedicated code text for 109 cities and for Deschutes, Douglas,
-  Harney and Polk counties. Compare the [10,685 missing-body records](supplements/locus/review/README.md)
+  Harney and Polk counties. Use the [Playwright city survey](tools/README.md#review-city-sites-with-playwright)
+  to review sites that request human verification. Compare the [10,685 missing-body records](supplements/locus/review/README.md)
   with official editions, starting with the [edition alerts](supplements/locus/review/edition-alerts.csv).
   Retrieve [Irrigon Title 3](audit/irrigon-titles.csv) and compare Title 10
   against the PDF. Check scanned pages, tables, attachments and incorporated

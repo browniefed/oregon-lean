@@ -136,6 +136,59 @@ every detected unmatched occurrence and emits a separate table of ambiguous
 numbers. The offline verifier checks both sets of recorded character offsets,
 book membership, the crosswalk and derived PDF excerpts.
 
+## Review city sites with Playwright
+
+This optional survey reads [the city roster](../audit/cities.csv), curated
+[city links](city-links.json) and the [source register](../audit/city-sources.csv).
+It checks city homepages and directories, plus one example per additional
+city host previously returning 403, 406, 465 or 503. A `state_profile` row
+means the roster has only an Oregon Blue Book profile for that city. This is
+an entry point survey. It does not visit every linked ordinance.
+
+Run from the repository root with the virtual environment activated. With
+Google Chrome installed, run
+
+```sh
+python -m pip install playwright==1.60.0
+python tools/city_browser.py scan --chrome
+python tools/city_browser.py review --chrome
+python tools/city_browser.py status
+```
+
+For Playwright's Chromium, run `python -m playwright install chromium` and
+omit `--chrome`. The scan runs without a visible window and saves
+each result locally. Repeating `scan` resumes unfinished work. A live HTTP
+429 defers further visits to that host during the run. Respect publisher
+restrictions and retry intervals.
+
+**Complete the check yourself in the visible review window.** Only likely
+challenges are queued. Some clear on their own. After the page loads, the
+next tab opens automatically. Close the city tab to skip a stuck page, or
+close the window to stop. Run `review` again to continue. The browser session
+is temporary. The tool never clicks a verification control or exports cookies.
+A site may still refuse access or require another check later.
+
+To focus on one city, add `--city "Albany"` to either browser command.
+To recheck saved results after a site changes, use
+`python tools/city_browser.py scan --chrome --city "Albany" --refresh`.
+
+Run `status` at any time to rebuild three local files under
+`.sources/city-browser/` from saved results.
+
+- `report.csv` covers every city. Check denied, failed, deferred and
+  `inspect` entries separately. A short page, PDF or delayed redirect may
+  need a human look. Detection can miss a challenge or flag an ordinary page.
+  Check `shared_with` when two cities list the same URL. The review opens
+  that URL once and omits its leads from `links.csv` until the roster is corrected.
+- `challenges.csv` lists the remaining likely verification prompts.
+- `links.csv` pairs each original page with candidate legal links.
+  Query strings and fragments are stripped from discovered links. Use the
+  original page to recover document parameters.
+
+A loaded page only establishes browser access. Check the publisher, city,
+edition and actual text before promoting a link to the catalog. The survey
+leaves the publication cache, audit files and Lean corpus unchanged.
+
 ## Adding a jurisdiction
 
 Use a publisher-specific reader that exports records through
