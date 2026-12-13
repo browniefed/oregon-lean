@@ -899,14 +899,14 @@
     "administrative_history": 0,
     "archive_no_match": 0,
     "chapter_only": 0,
-    "federal_no_match": 2,
-    "historical_marker": 0,
+    "federal_no_match": 0,
+    "historical_marker": 1,
     "missing_body": 0,
     "multiple_records": 0,
-    "no_match": 68,
+    "no_match": 14,
     "other_edition_only": 0,
     "reporter_no_match": 0,
-    "single_match": 490,
+    "single_match": 358,
     "zoning_chapter_only": 0
   },
   "CityLebanon": {
@@ -1193,14 +1193,14 @@
     "administrative_history": 0,
     "archive_no_match": 0,
     "chapter_only": 0,
-    "federal_no_match": 0,
-    "historical_marker": 0,
+    "federal_no_match": 1,
+    "historical_marker": 38,
     "missing_body": 0,
     "multiple_records": 0,
-    "no_match": 62,
+    "no_match": 745,
     "other_edition_only": 0,
     "reporter_no_match": 0,
-    "single_match": 180,
+    "single_match": 372,
     "zoning_chapter_only": 0
   },
   "CityPhilomath": {
@@ -8821,7 +8821,7 @@
   },
   "TransportPendleton": {
     "administrative_history": 0,
-    "archive_no_match": 24,
+    "archive_no_match": 11,
     "chapter_only": 0,
     "federal_no_match": 0,
     "historical_marker": 0,
@@ -8830,7 +8830,7 @@
     "no_match": 0,
     "other_edition_only": 0,
     "reporter_no_match": 0,
-    "single_match": 3,
+    "single_match": 16,
     "zoning_chapter_only": 0
   },
   "TransportPhilomath": {

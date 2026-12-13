@@ -58,5 +58,5 @@ class PublisherTest(unittest.TestCase):
 
     def test_publisher_links_and_text(self):
         self.assertEqual(sum(city_access.verify().values()), 153)
-        self.assertEqual(sum(publisher.verify().values()), 10711)
+        self.assertEqual(sum(publisher.verify().values()), 10695)
         self.assertEqual(sum(comparison.verify().values()), 4145)

@@ -432,7 +432,10 @@ Use the jurisdiction and `provenance.document` to distinguish repeated numbers.
 `publisher_match` has the earlier normalized body hash, document ID and heading.
 `publisher_capture` has a matching ID and heading with a newly measured hash.
 The `provenance.capturedOn` date records the UTC day of observation.
-Neither kind establishes the edition in effect. See the [review notes](audit/followup.md).
+A `publisher_article` has a separately pinned publisher heading and hash.
+Eugene § 4.990 supplies the labels in the [penalty crosswalk](audit/eugene-penalties.csv).
+The `records` field includes context articles. Use `filled_gaps` to measure
+the recovery of missing bodies. These matches leave the governing edition open. See the [review notes](audit/followup.md).
 
 ## Citation triage
 
@@ -510,3 +513,24 @@ for unknown optional facts. The first two examples return
   Supply elapsed days from deemed completeness and the total of independently
   checked written extensions. Verify eligibility, special procedures, mediation,
   calendar rules and any restart before use. The result does not decide a permit.
+
+## Fuller Road connections
+
+The [Lean model](Metro/FullerRoad.lean) checks selected conditions under
+[Clackamas County ZDO 1005.09(F)(2)](https://www.clackamas.us/planning/zdo1005).
+Confirm the applicable edition, site, Map 1005-1 and sector independently.
+Use whole inches, including the curb-to-curb distance between streets
+(including Type E connections). For spacing, consider the closest adjacent
+street intersection, existing or planned. The alignment input means the
+connection aligns where possible or alignment is infeasible.
+
+```jsonl
+{"action":"fullerRoad","facts":{"applicableEditionAndLocation":true,"sectorOneOrTwo":false,"curbToCurbInches":5401,"crossSection":"D","nearestIntersectionInches":1200,"alignmentSatisfiedOrInfeasible":true}}
+```
+
+This returns `listed_checks_met`. The trigger is strictly over 450 feet.
+Type D streets or Type E pedestrian and bicycle connections qualify for the
+cross-section test. Exactly 100 feet passes the spacing check. Supply `null`
+for unknown facts. Sectors 1 and 2 require separate review under (F)(3).
+A null `connectionRequiredUnderF2` leaves the requirement undecided. Check
+mapped streets, frontage, design and all other standards separately.

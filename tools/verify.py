@@ -5,6 +5,7 @@ import json
 from collections import Counter, defaultdict
 from pathlib import Path
 
+import issuers
 import city_access
 import publisher_comparison
 import publisher_review
@@ -218,4 +219,6 @@ def verify():
 
 
 if __name__ == "__main__":
+    issuers.verify()
+    issuers.identity()
     verify()

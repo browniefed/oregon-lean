@@ -50,6 +50,63 @@ def missing():
                 yield [book, r["document"], r["citation"], pos, scope, key, count, route, caution, r["source"]]
 
 
+def penalty_labels():
+    """Eugene's imported labels are penalty rows. Keep section text separate."""
+    source = ROOT / "Metro/Recovered/CityEugene.jsonl"
+    articles = {r["citation"]: r for r in map(json.loads, source.read_text().splitlines())}
+    table = articles["4.990"]
+    text = " ".join(table["text"].split())
+    for gap in rows(AUDIT / "city-code-gaps.csv"):
+        if gap["book"] != "CityEugene":
+            continue
+        key = gap["citation"]
+        label = " ".join(gap["issue_or_heading"].split())
+        if not label.startswith(key + " ") or text.count(label) != 1:
+            raise ValueError(f"Check § 4.990 penalty evidence for {key}")
+        yield [gap["document"], key, label, text.index(label), table["source"],
+               articles.get(key, {}).get("source", "")]
+
+
+def check_exceptions():
+    """Bind the second review to the original IDs without changing their status."""
+    from publisher_review import gaps, heading_hash
+
+    original = {(r["book"], r["document"]): r for r in gaps()}
+    manifest = ROOT / "Portland/Corpus/Clackamas/manifest.json"
+    files = json.loads(manifest.read_text())["sources"]
+    for first, later in zip_longest(rows(AUDIT / "publisher-exceptions.csv"),
+                                    rows(AUDIT / "exception-review.csv")):
+        if not first or not later or any(first[k] != later[k] for k in ("book", "document", "citation")):
+            raise ValueError("Reconcile publisher exception IDs")
+        book, doc = later["book"], later["document"]
+        gap = original[book, doc]
+        status, url = later["observation"], later["source"]
+        evidence = later["next_heading_or_sha256"]
+        if not url.startswith("https://"):
+            raise ValueError(later)
+        if status in ("graphic", "cover"):
+            if url != gap["source"] or files[url] != evidence:
+                raise ValueError(later)
+        elif status in ("empty_node", "subheading", "listing", "adjacent_heading"):
+            if heading_hash(later["detail"]) != heading_hash(gap["issue_or_heading"]):
+                raise ValueError(later)
+            if status == "empty_node":
+                if not url.startswith("https://library.municode.com/or/"):
+                    raise ValueError(later)
+            elif not url.endswith("/" + doc) or not evidence.startswith("0-0-0-"):
+                raise ValueError(later)
+            if status == "subheading" and not evidence.split(" ", 1)[1].startswith(later["citation"] + "-"):
+                raise ValueError(later)
+        elif book == "CityEugene":
+            if url != "https://eugene.municipal.codes/EC/" + doc:
+                raise ValueError(later)
+        elif status in ("numbered_parent", "chapter_index", "challenge"):
+            if url != "https://ecode360.com/" + doc:
+                raise ValueError(later)
+        elif status not in ("navigation_failed", "needs_source_check", "heading_differs"):
+            raise ValueError(later)
+
+
 def interventions():
     for r in rows(AUDIT / "local-todo.csv"):
         if r["scope"] == "missing":
@@ -64,7 +121,8 @@ def interventions():
     for r in rows(AUDIT / "page-review.csv"):
         if r["review"] in ("short_or_image", "compare_image"):
             yield ["page", r["city"], r["document"] + " p." + r["page"], r["review"],
-                   "audit/expansion-files.csv"]
+                   "audit/issuer-files.csv" if r["document"].startswith(("Lakeside/", "Pendleton/"))
+                   else "audit/expansion-files.csv"]
     for r in rows(AUDIT / "expansion-unmatched.csv"):
         key = r["document"], r["offset"], r["target"]
         if r["city"] == "Mount Angel" and key in MOUNT_ANGEL:
@@ -73,6 +131,9 @@ def interventions():
 
 def outputs():
     check_ocr()
+    check_exceptions()
+    yield "eugene-penalties.csv", csv_bytes(
+        "document citation label normalized_offset table_source section_source", penalty_labels())
     yield "intervention.csv", csv_bytes("review jurisdiction item question source", interventions())
     header = "book document citation offset scope target candidates route caution source"
     citations = list(missing())

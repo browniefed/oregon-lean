@@ -25,7 +25,7 @@ def tasks():
     cities = by_city("city-code-coverage.csv")
     handoff = by_city("expansion-handoff.csv")
     supplements = by_city("expansion.csv")
-    recovered = {r["place"]: int(r["records"]) for r in rows("recovery.csv")}
+    recovered = {r["place"]: int(r["filled_gaps"]) for r in rows("recovery.csv")}
     web = Counter(r["city"] for r in rows("expansion-web-gaps.csv"))
     unmatched = Counter(r["city"] for r in rows("expansion-unmatched.csv"))
     ambiguous = Counter(r["city"] for r in rows("expansion-ambiguous.csv"))

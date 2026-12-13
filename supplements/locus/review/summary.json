@@ -6,11 +6,11 @@
     "check_2026_table": 5,
     "duplicate": 6,
     "heading_match": 1590,
-    "no_match": 5558,
+    "no_match": 5542,
     "ordinance_overlap": 2527
   },
-  "distinctKeys": 10679,
-  "missingRecords": 10685,
+  "distinctKeys": 10663,
+  "missingRecords": 10669,
   "table2026": {
     "False": 36,
     "True": 10

@@ -16,7 +16,7 @@ def main : IO Unit := do
     count := count + 1
     if r.status == "body_observed" then observed := observed + 1
   let repeated ← IO.ofExcept (lookup "CityToledo" "17.24.020")
-  unless repeated.size == 2 && count == 10711 && observed == 4783 do
+  unless repeated.size == 2 && count == 10695 && observed == 4783 do
     throw (IO.userError "Recheck municipal gap coverage and duplicate IDs")
   let mut candidates := 0
   for line in MunicipalReview.fingerprints.splitOn "\n" do

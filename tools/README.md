@@ -404,6 +404,41 @@ the intervention list and recovered references. Rebuild the Lean library
 and local search index after changing the inputs. Run the
 [full checks](../TODO.md#before-handing-off) before committing.
 
+### Oregon issuer replacements
+
+`python tools/issuers.py` verifies the [two Oregon replacements](../audit/issuer-files.csv)
+offline, regenerates their section ranges in memory and checks the city IDs,
+document URLs and extracted text. It also flags other state names following
+a municipality name in dedicated books. The municipal generator skips the
+two incorrect secondary partitions. Keep the source PDFs and Word files local.
+
+For a source refresh, download public originals from the
+[Lakeside code book](https://www.cityoflakeside.org/citycouncil/page/code-book)
+to `.sources/lakeside/<media-id>.pdf` and from the
+[Pendleton collection](https://cityofpendletonor.civicweb.net/filepro/documents/11319/)
+to `.sources/pendleton/docs/<preview-id>.<extension>`. Record Pendleton's
+ordered list of `[title, preview URL, extension]` arrays as JSON in
+`.sources/pendleton/index.json`. Use the issuer's title, including any printed
+extension. The current Word extraction uses macOS textutil with external
+resources disabled. Review conversion changes before accepting them.
+
+1. Run `python tools/issuers.py --prepare`. Compare the staged
+   `.sources/issuer-files.csv` with the checked-in register. Investigate
+   missing originals, count changes, document replacements and new dates.
+2. Copy the reviewed register to `audit/issuer-files.csv`. Adapt the explicit
+   inventory and boundary checks for a new edition if necessary. Run
+   `python tools/issuers.py --rebuild`, then `python tools/catalog.py` and
+   `python tools/local_structure.py`. Regenerate the core audit, OCR,
+   municipal review, recovery and triage. Rebuild the search index.
+3. For the [publisher exceptions](../audit/exception-review.csv), record
+   rendered publisher IDs, normalized headings and immediately following
+   IDs or PDF digests. Keep first-pass observations separate. Verify the
+   [Eugene articles](../audit/eugene-articles.csv) against their URLs and
+   keep the original section heading and normalized body hash together.
+   `followup.py` checks these joins and locates each normalized penalty label.
+   If Lean still loads an old embedded file after regeneration, run
+   `lake clean` then `lake build` before retrying.
+
 ### Add municipal text
 
 Install Playwright as described under [publisher review](#recheck-publisher-evidence).
@@ -436,7 +471,7 @@ To repeat image recognition, supply the exact original PDFs from the
 [manifest](../audit/expansion-files.csv) under their listed file names.
 The recorded run used PyMuPDF, tesserocr 2.12.0, Pillow 11.3.0 and English
 Tesseract data. Point `--tessdata` to the folder containing `eng.traineddata`.
-Use a fresh `.sources/page-review` cache to compare OCR engines or settings.
+The issuer PDFs use the paths above. Use a fresh `.sources/page-review` cache to compare OCR engines or settings.
 Cached results are keyed by original PDF hash and one-based page.
 
 ```sh

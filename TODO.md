@@ -105,14 +105,14 @@ Verify the issuer, jurisdiction and edition before using it.
     2026-01. The [PDF manifest](audit/expansion-files.csv) identifies these
     four copies under `confirm-adoption`. Obtain a signed copy or independent
     adoption evidence. Preserve uncertainty about any blank fields.
-- [ ] **L3 · Restore the remaining 348 of 10,685 missing bodies.** The baseline covered
-  33 cities (10,645 entries) and Benton, Malheur and Washington counties
+- [ ] **L3 · Restore the remaining 331 of 10,669 missing bodies.** The corrected inventory covers
+  32 cities (10,629 entries) and Benton, Malheur and Washington counties
   (14, 8 and 18). Join [city](audit/city-code-gaps.csv), [regional](audit/municipal-gaps.csv)
   and [county](audit/county-gaps.csv) gaps to [publisher evidence](audit/publisher-review.jsonl)
   by **book and document ID**. Printed numbers repeat.
   - [x] Match the 4,783 previously observed text hashes and retain the
     original headings alongside their [publisher text](Metro/Recovered).
-  - [ ] Check 1,501 [new unmatched references](audit/recovered-unmatched.csv)
+  - [ ] Check 1,517 [new unmatched references](audit/recovered-unmatched.csv)
     and [63 ambiguous or uncertain numbers](audit/recovered-citations.csv).
   - [ ] Verify completeness against the applicable edition. Filter
     `verify_recovery` or `restore_bodies` and check `pending_bodies` first.
@@ -122,15 +122,24 @@ Verify the issuer, jurisdiction and edition before using it.
     [remaining IDs](audit/recovery-pending.csv) before revisiting the
     [836 candidate parent pages](audit/publisher-recheck.csv).
     Record containers, reserved numbers and missing child sections separately.
-  - [ ] Resolve [237 exceptions](audit/publisher-exceptions.csv), including
-    223 unchecked, 12 unconfirmed IDs and two changed headings. The eight
+  - [ ] Resolve [221 exceptions](audit/publisher-exceptions.csv), including
+    207 initially unchecked, 12 unconfirmed IDs and two changed headings. The eight
     `inspect_documents` jurisdictions have 26 other gaps, including Happy
-    Valley and Clackamas County. Verify empty entries and map scans.
+    Valley and Clackamas County. Use the [second review](audit/exception-review.csv) and
+    [Eugene crosswalk](audit/eugene-penalties.csv). Verify empty entries,
+    map scans and the remaining 67 Eugene sections. The Eugene 4.125 and
+    Cannon Beach 43509640 pages requested browser verification.
   - [ ] Check the [29 LOCUS edition alerts](supplements/locus/review/edition-alerts.csv)
     and [801 text differences](supplements/locus/review/publisher-differences.csv).
     Investigate 1,813 unavailable comparisons and six ambiguous keys.
     Keep LOCUS attribution, data and audit separate. Compare candidate text
     with the issuing authority before promoting a correction.
+- [x] Remove out-of-state records for Lakeside and Pendleton. Rebuild
+  from the [Oregon source files](audit/issuer-files.csv).
+- [ ] Check the [replacement books](audit/followup.md#oregon-issuer-corrections)
+  against amendments, PDF images and exhibits. Obtain Lakeside's two
+  sign-in-only documents. Verify the inferred Pendleton headings before
+  using section boundaries. Check Tualatin 8-3-220 against a signed copy.
 - [ ] **L4 · Finish specific local checks.** Recover [Irrigon Title 3](audit/irrigon-titles.csv),
   verify Title 10 against the PDF and check the other eight title editions.
   Resolve [six Portland policy gaps](audit/policy-gaps.csv), verify [Title 33 headings](audit/Zoning-headings.csv)
@@ -274,7 +283,7 @@ Verify the issuer, jurisdiction and edition before using it.
 
   | Queue | Starting count | Review method |
   | --- | ---: | --- |
-  | [Core unmatched](audit/unmatched.csv) | 177,796 | Separate 176,088 detections and 1,708 upstream findings. Check [numbering leads](audit/citation-leads.csv), [PDF leads](audit/publication-leads.csv) and [234 Irrigon additions](audit/new-unmatched-v0.6.0.csv). |
+  | [Core unmatched](audit/unmatched.csv) | 178,426 | Separate 176,718 detections and 1,708 upstream findings. Check [numbering leads](audit/citation-leads.csv), [PDF leads](audit/publication-leads.csv) and [234 Irrigon additions](audit/new-unmatched-v0.6.0.csv). |
   | [Expansion unmatched](audit/expansion-unmatched.csv) | 5,768 | Check missing text, historical numbers, external authorities and OCR against [candidate ranges](audit/expansion-sections.csv). |
   | [Expansion ambiguous](audit/expansion-ambiguous.csv) | 7,822 | Compare all candidate documents, chapters, dates and offsets. Preserve repeated numbers. |
   | [LOCUS unmatched](supplements/locus/unmatched.csv) | 8,144 | Use the separate [LOCUS leads](supplements/locus/review/citation-leads.csv) and confirm against the official edition. |

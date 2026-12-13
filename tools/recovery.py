@@ -36,9 +36,22 @@ def inventory():
         return {r["codeBook"]: r["place"] for r in csv.DictReader(f) if r["codeBook"]}
 
 
+EUGENE = "https://eugene.municipal.codes/EC/"
+
+
 def evidence():
-    return {(r["book"], r["document"]): r for r in map(json.loads, INDEX.read_text().splitlines())
+    index = {(r["book"], r["document"]): r for r in map(json.loads, INDEX.read_text().splitlines())
             if r["status"] in ("body_observed", "heading_only")}
+    # The scraped Eugene labels describe the penalty table, not section headings.
+    # Require published article titles and hashes in a separate evidence register.
+    for r in csv.DictReader((AUDIT / "eugene-articles.csv").read_text().splitlines()):
+        key = r["citation"]
+        if ("CityEugene", key) in index or r["source"] != EUGENE + key:
+            raise ValueError("Duplicate or unexpected Eugene source")
+        index["CityEugene", key] = dict(book="CityEugene", document=key, citation=key,
+            expected=heading_hash(r["heading"]), source=r["source"], body=r["sha256"],
+            status="publisher_article")
+    return index
 
 
 def chapter(row):
@@ -57,7 +70,9 @@ def valid_source(row, url):
 
 def validate(row, record):
     if (record["document"] != row["document"] or record["citation"] != row["citation"]
-            or not valid_source(row, record["source"]) or not record["source"].startswith("https://library.municode.com/or/")
+            or not valid_source(row, record["source"]) or
+            not record["source"].startswith(EUGENE if row["book"] == "CityEugene"
+                                             else "https://library.municode.com/or/")
             or heading_hash(record["heading"]) != row["expected"] or not record["text"].strip()):
         raise ValueError("Publisher, ID, heading or text mismatch")
     if datetime.date.fromisoformat(record["capturedOn"]).isoformat() != record["capturedOn"]:
@@ -65,7 +80,11 @@ def validate(row, record):
     digest = fingerprint(record["text"])
     if digest != record["bodySha256"] or (row["body"] and row["body"] != digest):
         raise ValueError("Publisher text differs from saved fingerprint")
-    if record["kind"] != ("publisher_match" if row["body"] else "publisher_capture"):
+    if row["status"] == "publisher_article":
+        if (record["kind"] != "publisher_article" or
+                not record["text"].startswith(record["citation"] + "\n" + record["heading"] + "\n")):
+            raise ValueError("Wrong article header")
+    elif record["kind"] != ("publisher_match" if row["body"] else "publisher_capture"):
         raise ValueError("Inconsistent publisher evidence")
 
 
@@ -93,6 +112,8 @@ def import_cache(cache, captured_on=None):
     index = evidence()
     wanted = defaultdict(list)
     for row in index.values():
+        if row["status"] == "publisher_article":
+            continue
         wanted[chapter(row)].append(row)
         if not row["body"] and direct(row) != chapter(row):
             wanted[direct(row)].append(row)
@@ -165,20 +186,25 @@ def outputs():
     places = inventory()
     index = evidence()
     rows, entries, recovered = [], [], set()
+    original = {(r["book"], r["document"]): r for r in gaps()}
     for book, records in read_books(index):
         place = places[book]
         kind, slug = place.split("/")
         digest = hashlib.sha256(encode(records).encode()).hexdigest()
-        rows.append([place, book, len(records), sum(r["kind"] == "publisher_match" for r in records), digest])
+        filled = sum((book, r["document"]) in original for r in records)
+        rows.append([place, book, len(records), filled,
+                     sum(r["kind"] == "publisher_match" for r in records), digest])
         first, last = compact(records[0]["citation"]), compact(records[-1]["citation"])
         entries.append(f'  -- {digest}\n  (.{kind} "{slug}", (⟨"Recovered/{book}", '
                        f'#[⟨{first}, {last}, {len(records)}, include_str "Recovered/{book}.jsonl"⟩]⟩ : Book))')
         recovered.update((book, r["document"]) for r in records)
     if not entries:
         raise ValueError("Missing recovery data")
-    yield AUDIT / "recovery.csv", csvtext("place original_book records matching_prior_sha256 file_sha256", rows)
+    yield AUDIT / "recovery.csv", csvtext("place original_book records filled_gaps matching_prior_sha256 file_sha256", rows)
     observations = attempts(index)
-    original = {(r["book"], r["document"]): r for r in gaps()}
+    if recovered - original.keys() != {("CityEugene", "4.990")}:
+        raise ValueError("Expected Eugene 4.990 as the only supplemental table")
+    recovered.intersection_update(original)
     with (AUDIT / "jurisdictions.csv").open() as f:
         leads = {r["codeBook"]: r["source"].split("|")[0] for r in csv.DictReader(f)}
     missing_bodies = set()

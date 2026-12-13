@@ -3,6 +3,8 @@ import MunicipalReview
 open MunicipalReview
 
 def main : IO Unit := do
+  unless index == (← IO.FS.readFile "supplements/locus/review/evidence.jsonl") do
+    throw (IO.userError "Rebuild MunicipalReview with the current municipal evidence")
   let mut n := 0
   let mut core := 0
   let mut candidates := 0
@@ -14,7 +16,7 @@ def main : IO Unit := do
     n := n + 1
     core := core + e.core.size
     candidates := candidates + e.candidates.size
-  unless n == 10679 && core == 10685 && candidates == 4145 do
+  unless n == 10663 && core == 10669 && candidates == 4145 do
     throw (IO.userError "Recheck edition totals")
   let some salem ← IO.ofExcept (lookup (.city "salem") "47.205")
     | throw (IO.userError "Salem duplicate missing")

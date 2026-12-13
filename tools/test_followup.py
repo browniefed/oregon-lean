@@ -27,14 +27,14 @@ class FollowupTests(unittest.TestCase):
                     ("Recovered/" + book,)).fetchall()
                 self.assertEqual(contents, [(place, r["citation"], r["kind"], r["source"], book)
                                             for r in records])
-                total += len(records)
+                total += sum((book, r["document"]) != ("CityEugene", "4.990") for r in records)
                 r = records[0]
                 for field in ("heading", "source", "text", "document"):
                     with self.assertRaises(ValueError):
                         recovery.validate(index[book, r["document"]], dict(r, **{field: r[field]+"X"}))
         pending = list(triage.rows(triage.AUDIT / "recovery-pending.csv"))
-        self.assertEqual(total + len(pending), 10711)
-        self.assertEqual(total + sum(r["issue"] == "missing_body" for r in pending), 10685)
+        self.assertEqual(total + len(pending), 10695)
+        self.assertEqual(total + sum(r["issue"] == "missing_body" for r in pending), 10669)
         self.assertTrue(all(r["source"] and r["jurisdiction_lead"] for r in pending))
         parents = {(r["book"], r["document"]) for r in pending if r["outcome"] == "has_children"}
         children = list(triage.rows(triage.AUDIT / "recovery-children.csv"))
@@ -46,6 +46,43 @@ class FollowupTests(unittest.TestCase):
         self.assertEqual(recovered["kind"], "publisher_match")
         self.assertTrue(recovered["provenance"]["document"].endswith("2.04.010ADOF"))
         self.assertTrue(any(r["kind"] == "missing_body" for r in items))
+
+    def test_issuer_replacements(self):
+        for slug, prefix, citation, marker in [
+            ("lakeside", "https://www.cityoflakeside.org/media/", "10.01", "Lakeside City Code"),
+            ("pendleton", "https://cityofpendletonor.civicweb.net/", "3.10", "Middle Housing Options"),
+        ]:
+            result = query(dict(action="lookup", place="city/" + slug, citation=citation))
+            item, = result["items"]
+            self.assertEqual(item["kind"], "section_candidate")
+            self.assertTrue(item["source"].startswith(prefix))
+            self.assertIn(marker, item["text"])
+        observed = list(triage.rows(triage.AUDIT / "exception-review.csv"))
+        self.assertEqual(len(observed), 221)
+        challenges = {r["document"] for r in observed if r["observation"] == "challenge"}
+        self.assertEqual(challenges, {"4.125", "43509640"})
+
+    def test_penalty_rows_are_not_articles(self):
+        followup.check_exceptions()
+        penalties = list(followup.penalty_labels())
+        self.assertEqual(len(penalties), 68)
+        self.assertEqual([r[1] for r in penalties if r[-1]], ["4.080"])
+        self.assertEqual(list(triage.rows(triage.AUDIT / "eugene-penalties.csv"))[0]["citation"], "4.080")
+
+    def test_fuller_road(self):
+        facts = dict(applicableEditionAndLocation=True, sectorOneOrTwo=False, curbToCurbInches=5401,
+                     crossSection="D", nearestIntersectionInches=1200, alignmentSatisfiedOrInfeasible=True)
+
+        def check(**changes):
+            return query(dict(action="fullerRoad", facts=dict(facts, **changes)))
+
+        self.assertEqual(check()["status"], "listed_checks_met")
+        self.assertEqual(check(curbToCurbInches=5400)["status"], "threshold_not_exceeded")
+        self.assertEqual(check(nearestIntersectionInches=1199)["status"], "check_failed")
+        self.assertEqual(check(crossSection="C")["status"], "check_failed")
+        self.assertEqual(check(alignmentSatisfiedOrInfeasible=None)["status"], "missing_connection_facts")
+        for sector in (True, None):
+            self.assertIsNone(check(sectorOneOrTwo=sector)["connectionRequiredUnderF2"])
 
     def test_recovered_citation_export(self):
         review = list(triage.rows(triage.AUDIT / "recovered-citations.csv"))

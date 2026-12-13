@@ -12,6 +12,13 @@ checks for selected questions about housing, zoning and other topics.
 
 ## Coverage as of December 13, 2026
 
+**Use the current branch for Lakeside and Pendleton.** The earlier release
+included records from Lakeside, Texas and Pendleton, South Carolina under
+Oregon identifiers. The [replacement inventory](audit/issuer-files.csv)
+links to the Oregon issuers. Rebuild downstream indexes before reuse.
+The corrected core contains **416,403 records**. The [verification report](audit/followup.md#oregon-issuer-corrections)
+explains the source changes and two inaccessible files.
+
 | Collection | What v0.6.0 includes |
 | --- | --- |
 | [Core snapshot](audit/coverage.md) | 417,329 records in 802 books. Records include links, headings, historical notes and multiple editions. |
@@ -29,12 +36,13 @@ next for each city. Review [unmatched](audit/expansion-unmatched.csv) and
 [ambiguous citations](audit/expansion-ambiguous.csv) separately.
 
 **Latest verification pass.** [Read the results and remaining work](audit/followup.md).
-The publisher books now supply text for **10,337 of 10,685** original
-missing bodies in 15 cities, including all 507 Hillsboro gaps. See [recovery by city](audit/recovery.csv),
+The publisher books now supply text for **10,338 of 10,669** corrected
+missing bodies in 16 cities, including all 507 Hillsboro gaps. See [recovery by city](audit/recovery.csv),
 [unmatched references from this text](audit/recovered-unmatched.csv) and
 [items for a reviewer](audit/intervention.csv). The API also supports
-[citation triage](API.md#citation-triage), [printed ORS alternatives](API.md#printed-ors-alternatives)
-and [rental and permit checks](API.md#rental-and-permit-checks).
+[citation triage](API.md#citation-triage), [printed ORS alternatives](API.md#printed-ors-alternatives),
+[rental and permit checks](API.md#rental-and-permit-checks) and the
+[Fuller Road connection test](API.md#fuller-road-connections).
 
 **A successful build verifies the encoded claims under their stated assumptions.**
 It cannot establish that the source collection is complete or that a particular
@@ -244,9 +252,9 @@ deletions, footnotes and boundaries can be lost during extraction or OCR.
 
 The [December 13 publisher review](audit/publisher-review.md) records the
 browser checks for 241 cities, section-level evidence and remaining work.
-It includes [access results](audit/city-access.csv), [237 exceptions](audit/publisher-exceptions.csv)
+It includes [access results](audit/city-access.csv), [221 exceptions](audit/publisher-exceptions.csv)
 and [801 LOCUS text differences](supplements/locus/review/publisher-differences.csv).
-These checks supplement v0.6.0. The original records remain available.
+These checks supplement v0.6.0. See the [new observations](audit/exception-review.csv) for each exception.
 
 ## Remaining verification work
 
@@ -263,7 +271,7 @@ unresolved questions with the evidence needed to answer them. The
   to review the [100 supplemental collections](audit/expansion.md#verification-queue),
   obtain codes for the [other nine cities](audit/expansion-remaining.csv) and
   address Deschutes, Douglas, Harney and Polk counties. Use the [Playwright city survey](tools/README.md#review-city-sites-with-playwright)
-  to review sites that request human verification. Compare the [10,685 missing-body records](supplements/locus/review/README.md)
+  to review sites that request human verification. Compare the [10,669 missing-body records](supplements/locus/review/README.md)
   with official editions, starting with the [edition alerts](supplements/locus/review/edition-alerts.csv).
   Retrieve [Irrigon Title 3](audit/irrigon-titles.csv) and compare Title 10
   against the PDF. Check scanned pages, tables, attachments and incorporated
@@ -327,9 +335,9 @@ lake env lean --run tools/CheckExpansion.lean
 lake env lean --run supplements/locus/Check.lean
 ```
 
-The core and expansion supply 902 books with 449,801 records. The combined
+The core and expansion supply 902 books with 448,875 records. The combined
 check also reads the [recovered books](audit/recovery.csv) for a total of
-917 books and 460,138 records.
+918 books and 459,214 records. The current municipal review checks 10,663 distinct keys.
 For v0.6.0, expect 802 core books with 417,329 records, 10,679 distinct
 municipal review keys covering 10,685 missing entries, and 42,106 LOCUS
 records. To check the complete vendored Oregon modules as well, run

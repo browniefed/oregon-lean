@@ -18,6 +18,8 @@ def targets(book, include_headings, pending=False, individual=False):
                     if not individual or r["outcome"] in {"not_rendered", "empty_body"}}
     counts = Counter()
     for r in evidence().values():
+        if r["status"] == "publisher_article":
+            continue
         if pending and (r["book"], r["document"]) not in todo:
             continue
         if (book is None or book == r["book"]) and (include_headings or r["body"]):

@@ -111,7 +111,7 @@ class EvidenceTests(unittest.TestCase):
         with Path("audit/jurisdictions.csv").open() as f:
             roster = list(csv.DictReader(f))
         self.assertEqual(len({r["place"] for r in roster}), 277)
-        self.assertEqual(sum(int(r["missingBodies"]) for r in roster), 10685)
+        self.assertEqual(sum(int(r["missingBodies"]) for r in roster), 10669)
         for place in ["city/beaverton", "county/harney", "city/happy-valley"]:
             result = query(dict(action="jurisdiction", place=place))
             self.assertEqual(result["coverage"]["place"], place)

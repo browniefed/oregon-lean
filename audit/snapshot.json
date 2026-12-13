@@ -2,19 +2,19 @@
   "version": "0.6.0",
   "indexSchema": 2,
   "coreBooks": 802,
-  "coreRecords": 417329,
+  "coreRecords": 416403,
   "jurisdictions": 277,
   "dedicatedCodeText": 164,
   "reviewFiles": {
     "jurisdictions": {
       "path": "audit/jurisdictions.csv",
       "records": 277,
-      "sha256": "cb61bd207318c5ba8b3de44fee22ba49ec0678f235a094f528e1076ff34d07f0"
+      "sha256": "483db8eb193ef0c7bda694f24be9f98eca6fde7a29b9088f10c69a1a66f36d62"
     },
     "jurisdiction-review": {
       "path": "audit/jurisdiction-review.csv",
-      "records": 150,
-      "sha256": "7c60ae9fb33891b2558d8cc3da6f0432e3dfcc99ce24e660fbf2699fd1429c35"
+      "records": 149,
+      "sha256": "b03de99f2dd142c51bae95f66433e9002602c9cf63fea8a8f541a4e3a442ca30"
     },
     "publication-sections": {
       "path": "audit/publication-sections.csv",
@@ -24,7 +24,7 @@
     "publication-leads": {
       "path": "audit/publication-leads.csv",
       "records": 9405,
-      "sha256": "9a86164515de6ba2660a35f8edbfd4bd79454faae55bce231fd02d3e6cde29a6"
+      "sha256": "1cdf8ddda72af8fde423bd55016f8feea8636e7f198e19da4fa96aa911f19366"
     },
     "irrigon-titles": {
       "path": "audit/irrigon-titles.csv",
@@ -53,18 +53,18 @@
     },
     "unmatched": {
       "path": "audit/unmatched.csv",
-      "records": 177796,
-      "sha256": "c5b1e3904096d70f56c0c50dca8f7ff4c5de20e008e760e789d26976d143b648"
+      "records": 178426,
+      "sha256": "f881fba009aa836f5a765cd645b06f0ba668f239d3d4b1ed3d97f514b7456279"
     },
     "findings": {
       "path": "audit/findings.csv",
-      "records": 9731,
-      "sha256": "24709038d2fdc27da62b98acee563f02e8b4502c532d11771f5595cdee710eee"
+      "records": 9760,
+      "sha256": "4101298ec327de841719a9c30256ce16e3bc3c5ccf2df6186d47a5cc95ccf0ec"
     },
     "citation-leads": {
       "path": "audit/citation-leads.csv",
-      "records": 3149,
-      "sha256": "6be028ad0e856d694467fd7fa87335776d9ba4ff07f8ffc3328f752245f130fc"
+      "records": 3159,
+      "sha256": "e07a8a145a7cc26d201599cff14d693cd829f509ee831a2adfdc0a3691f7bd6a"
     },
     "definition-links": {
       "path": "audit/definition-links.csv",

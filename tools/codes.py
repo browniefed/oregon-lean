@@ -6,12 +6,16 @@ import duckdb
 from city_sources import roster
 from generate import BOOKS, generate
 from irrigon import generate_titles
+import issuers
 
 import metro
 from metro import BASE
 
 
 def config(row):
+    # GNIS metadata conflicted with the legal text for these two partitions.
+    if "City" + row["book"] in issuers.BOOK_IDS:
+        return None
     gnis = row["gnis"]
     for folder in ["data", "data_2", "data_3"]:
         path = BASE / f"{folder}/{gnis}_html.parquet"
@@ -53,6 +57,7 @@ def main():
             BOOKS[name] = lambda n=name, c=cfg, p=r["city"]: metro.city(n, c, p)
             generate(name)
         generate_titles(metro.inventory)
+        issuers.publish(metro.inventory)
 
 
 if __name__ == "__main__":

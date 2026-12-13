@@ -33,7 +33,12 @@ original leads for review.
 
 ## Publisher evidence
 
-The [review index](publisher-review.jsonl) covers all 10,685 missing-body
+The first pass now excludes 16 out-of-state Lakeside gaps. The
+[second review](exception-review.csv) keeps the original statuses intact
+and adds observations for all 221 exceptions, including one recovered
+Eugene article. Use [pending IDs](recovery-pending.csv) for current work.
+
+The [review index](publisher-review.jsonl) covers all 10,669 missing-body
 records plus 26 other source gaps such as empty documents and map scans.
 The inputs are the [city](city-code-gaps.csv), [metro](municipal-gaps.csv)
 and [county](county-gaps.csv) registers. The key is the book and original
@@ -45,7 +50,7 @@ document ID. Repeated printed numbers remain separate.
 | `heading_only` | 5,691 | ID and heading matched. A separate body was unavailable or remains to be checked. |
 | `id_unconfirmed` | 12 | The expected ID was absent from the inspected view. Check other editions and navigation. |
 | `heading_differs` | 2 | The publisher's heading differs from the recorded one. |
-| `unchecked` | 223 | No matching publisher view was established. |
+| `unchecked` | 207 | No matching publisher view was established. |
 
 All 507 Hillsboro gap rows had body evidence. For each accepted page the
 review checked the publisher path, Oregon city name and document ID.
@@ -55,7 +60,7 @@ and collapsing whitespace. Section bodies, tables, attachments and editorial
 notes can render differently across views. A fingerprint cannot establish
 a complete transcription, applicability or effective date.
 
-Use the [237 exceptions](publisher-exceptions.csv) to investigate the last
+Use the [221 exceptions](publisher-exceptions.csv) to investigate the last
 three categories. [Salem § 5.030](https://library.municode.com/or/salem/codes/code_of_ordinances?nodeId=PTIICOOR_TITIGO_CH5CIADTRCO)
 uses “Transportation” where the saved heading uses “Traffic.”
 [Lowell § 2.500](https://library.municode.com/or/lowell/codes/code_of_ordinances?nodeId=CITY_LOWELL_TITTWOGOAD_PURI-W)

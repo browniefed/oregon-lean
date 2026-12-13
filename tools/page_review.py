@@ -18,7 +18,16 @@ def sha(data):
 
 def files():
     with (ROOT / "audit/expansion-files.csv").open() as f:
-        return [r for r in csv.DictReader(f) if r["document"]]
+        records = [r for r in csv.DictReader(f) if r["document"]]
+    with (ROOT / "audit/issuer-files.csv").open() as f:
+        for r in csv.DictReader(f):
+            if r["kind"] != "pdf":
+                continue
+            city = r["book"].removeprefix("City")
+            folder = "lakeside" if city == "Lakeside" else "pendleton/docs"
+            records.append(dict(r, city=city, status="issuer", document=city + "/" + r["document"],
+                                file=folder + "/" + r["document"] + ".pdf"))
+    return records
 
 
 def recognize(job):
@@ -76,15 +85,36 @@ def review_flag(triples, confidence, percent, excluded):
     return flag
 
 
+def records(paths):
+    # A Word conversion can contain Unicode line separators inside a JSON string.
+    for path in paths:
+        with path.open(encoding="utf-8") as f:
+            yield from map(json.loads, f)
+
+
 def sources():
     with (ROOT / "audit/cities.csv").open() as f:
         cities = {r["city"]: r for r in csv.DictReader(f)}
     for r in files():
         city = cities[r["city"]]
+        if r["status"] == "issuer":
+            paths = (ROOT / "Portland/Corpus" / r["book"]).glob("*.jsonl")
+            doc, = (d for d in records(paths)
+                    if d["kind"] == "pdf" and d["source"] == r["source"])
+            digest = sha(doc["text"].encode())
+            if digest != r["text_sha256"]:
+                raise ValueError(r["document"])
+            # The native extraction strips blank pages at the end. The file
+            # manifest retains the full PDF length so those scans get reviewed.
+            texts = doc["text"].split("\n\f\n")
+            for i in range(int(r["pages"])):
+                native = texts[i] if i < len(texts) else ""
+                yield r, i + 1, digest, "page", False, grams(native)
+            continue
         archive = r["status"] == "archived"
         paths = ((ROOT / "Portland/Corpus" / city["archive_book"]).glob("*.jsonl") if archive
                  else [ROOT / "Metro/Expansion/Sources" / (city["slug"] + ".jsonl")])
-        doc, = (d for p in paths for d in map(json.loads, p.read_text().splitlines())
+        doc, = (d for d in records(paths)
                 if d["citation"] == r["document"])
         texts = [doc["text"]] if archive else doc["text"].split("\n\f\n")
         original = grams(texts[0]) if archive else set()
@@ -118,6 +148,7 @@ if __name__ == "__main__":
     p.add_argument("--workers", type=int, default=3)
     args = p.parse_args()
     with ProcessPoolExecutor(args.workers) as pool:
-        list(pool.map(recognize, [(args.pdf_root, r, args.tessdata) for r in
+        list(pool.map(recognize, [((ROOT / ".sources" if r["status"] == "issuer" else args.pdf_root),
+                                    r, args.tessdata) for r in
                                  sorted(files(), key=lambda r: -int(r["pages"]))]))
     report()

@@ -13,7 +13,7 @@ See the [method and remaining work](../../../audit/publisher-review.md).
 
 ## What the matches mean
 
-The core has 10,685 missing-body records representing 10,679 distinct pairs of jurisdiction and section number. For 5,118 of those pairs there is text worth comparing. LOCUS supplies 4,142 pairs with the same normalized heading and at least 40 body characters. The historical index supplies another 976 without a LOCUS match. One of those 976 has a duplicate number. All 5,561 other pairs still lack a candidate from these comparisons.
+The core has 10,669 missing-body records representing 10,663 distinct pairs of jurisdiction and section number. For 5,118 of those pairs there is text worth comparing. LOCUS supplies 4,142 pairs with the same normalized heading and at least 40 body characters. The historical index supplies another 976 without a LOCUS match. One of those 976 has a duplicate number. All 5,545 other pairs still lack a candidate from these comparisons.
 
 The [citation leads](citation-leads.csv) point to 1,126 occurrences in the full Oregon Lean audit. Count data records starting at one, excluding the CSV header. Embedded newlines belong to the same CSV record. The evidence line is a one-based JSON Lines position. Original unmatched occurrences and missing headings remain available. Multiple records can refer to the same law.
 

@@ -1,14 +1,14 @@
 # Snapshot inventory
 
-The core collection contains **417,329 records in 802 books**. A record may be a heading, link, historical entry, different edition, probable PDF section or complete document. Do not add these counts to estimate the number of laws.
+The core collection contains **416,403 records in 802 books**. A record may be a heading, link, historical entry, different edition, probable PDF section or complete document. Do not add these counts to estimate the number of laws.
 
 The bundled [LOCUS collection](../supplements/locus/README.md) adds **42,106 records in 32 books** under CC BY-NC 4.0. Its [separate audit](../supplements/locus/unmatched.csv) contains 8,144 unmatched occurrences. Editions overlap. The counts below describe the core collection.
 
-The [municipal comparison](../supplements/locus/review/README.md) found candidate text for **5,118 of 10,679 distinct missing section keys**. The [citation leads](../supplements/locus/review/citation-leads.csv) point to 1,126 unmatched occurrences. The core audit keeps all original detections.
+The [municipal comparison](../supplements/locus/review/README.md) found candidate text for **5,118 of 10,663 distinct missing section keys**. The [citation leads](../supplements/locus/review/citation-leads.csv) point to 1,126 unmatched occurrences. The core audit keeps all original detections.
 
 The Legislature lists 12,448 chapters in 40 sessions from 1999 through 2026. The snapshot includes 12,448 of those chapter texts. See the [session counts](sessions.csv), [individual chapters](session-chapters.csv) and [extraction issues](session-issues.csv).
 
-The [unmatched export](unmatched.csv) has **177,796 rows**, including 176,088 detected occurrences in these books and 1,708 separately labeled findings from lean-us-law. The two sources can overlap.
+The [unmatched export](unmatched.csv) has **178,426 rows**, including 176,718 detected occurrences in these books and 1,708 separately labeled findings from lean-us-law. The two sources can overlap.
 
 ## Coverage by place
 
@@ -437,7 +437,7 @@ The [reporter index](opinions.csv) and [authority register](authorities.csv) dis
 | Lake Oswego, OR | [LakeOswego](../Portland/Corpus/LakeOswego/manifest.json) | 1,469 | 1,468 | 1222 |
 | Lake Oswego, OR | [PlansLakeOswego](../Portland/Corpus/PlansLakeOswego/manifest.json) | 52 | 52 | 17 |
 | Lake Oswego, OR | [TransportLakeOswego](../Portland/Corpus/TransportLakeOswego/manifest.json) | 1 | 1 | 0 |
-| Lakeside, OR | [CityLakeside](../Portland/Corpus/CityLakeside/manifest.json) | 1,006 | 1,006 | 100 |
+| Lakeside, OR | [CityLakeside](../Portland/Corpus/CityLakeside/manifest.json) | 451 | 451 | 25 |
 | Lakeside, OR | [PlansLakeside](../Portland/Corpus/PlansLakeside/manifest.json) | 5 | 5 | 1 |
 | Lakeside, OR | [TransportLakeside](../Portland/Corpus/TransportLakeside/manifest.json) | 1 | 1 | 0 |
 | Lakeview, OR | [LocalLakeview](../Portland/Corpus/LocalLakeview/manifest.json) | 1 | 1 | 229 |
@@ -603,9 +603,9 @@ The [reporter index](opinions.csv) and [authority register](authorities.csv) dis
 | Oregon City, OR | [PlansOregonCity](../Portland/Corpus/PlansOregonCity/manifest.json) | 25 | 25 | 65 |
 | Oregon City, OR | [TransportOregonCity](../Portland/Corpus/TransportOregonCity/manifest.json) | 2 | 2 | 48 |
 | Paisley, OR | [TransportPaisley](../Portland/Corpus/TransportPaisley/manifest.json) | 1 | 1 | 0 |
-| Pendleton, OR | [CityPendleton](../Portland/Corpus/CityPendleton/manifest.json) | 681 | 681 | 68 |
+| Pendleton, OR | [CityPendleton](../Portland/Corpus/CityPendleton/manifest.json) | 310 | 303 | 787 |
 | Pendleton, OR | [PlansPendleton](../Portland/Corpus/PlansPendleton/manifest.json) | 24 | 24 | 1 |
-| Pendleton, OR | [TransportPendleton](../Portland/Corpus/TransportPendleton/manifest.json) | 3 | 3 | 38 |
+| Pendleton, OR | [TransportPendleton](../Portland/Corpus/TransportPendleton/manifest.json) | 3 | 3 | 24 |
 | Philomath, OR | [CityPhilomath](../Portland/Corpus/CityPhilomath/manifest.json) | 928 | 928 | 170 |
 | Philomath, OR | [PlansPhilomath](../Portland/Corpus/PlansPhilomath/manifest.json) | 14 | 14 | 144 |
 | Philomath, OR | [TransportPhilomath](../Portland/Corpus/TransportPhilomath/manifest.json) | 1 | 1 | 0 |
@@ -864,26 +864,26 @@ A dash means the index or derived sections were excluded from the scan. A zero m
 | Report | Review rows |
 |---|---:|
 | [Local jurisdiction inventory](jurisdictions.csv) | 277 |
-| [Local code or body gaps](jurisdiction-review.csv) | 150 |
+| [Local code or body gaps](jurisdiction-review.csv) | 149 |
 | [Local references with a published heading candidate](publication-leads.csv) | 9,405 |
 | [Municipal PDF section candidates](publication-sections.csv) | 10,064 |
 | [Ambiguous or county map symbols](portland-map-review.csv) | 7 |
 | [Statutory changes with chapter date evidence](ors-timeline.csv) | 52,366 |
 | [Statutory numbering paths](ors-numbering.csv) | 8,594 |
-| [Unmatched core occurrences with additional evidence](citation-leads.csv) | 3,149 |
+| [Unmatched core occurrences with additional evidence](citation-leads.csv) | 3,159 |
 | [Headings in archived development and zoning publications](historical-sections.csv) | 42,259 |
 | [Chapters needing date review](commencement-gaps.csv) | 26 |
 | [Printed chapter dates and operative clauses](commencements.csv) | 27,109 |
-| [Quoted definition candidates](defined-terms.csv) | 111,310 |
+| [Quoted definition candidates](defined-terms.csv) | 111,484 |
 | [Explicit definition references](definition-links.csv) | 3,847 |
 | [County extraction issues](county-gaps.csv) | 40 |
 | [Possible reporter volume transcription errors](reporter-leads.csv) | 166 |
-| [Follow-up on definitions, exceptions, fees and historical numbers](findings.csv) | 9,731 |
+| [Follow-up on definitions, exceptions, fees and historical numbers](findings.csv) | 9,760 |
 | [Amendment, history and timing language](amendments.csv) | 104,322 |
 | [Same-number rule comparison](rule-changes.csv) | 9,196 |
 | [Original municipal source gaps](municipal-gaps.csv) | 530 |
-| [Additional city code gaps](city-code-gaps.csv) | 10,141 |
-| [Ambiguous numbers excluded from unmatched citations](document-numbers.csv) | 105,679 |
+| [Additional city code gaps](city-code-gaps.csv) | 10,125 |
+| [Ambiguous numbers excluded from unmatched citations](document-numbers.csv) | 103,959 |
 | [Clackamas Health Centers authority sequence](clackamas-fees.csv) | 1,393 |
 | [Portland policy retrieval or extraction issues](policy-gaps.csv) | 6 |
 | [Portland list items and duplicate labels](portland-structure.csv) | 2,239 |

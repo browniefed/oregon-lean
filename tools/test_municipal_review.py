@@ -33,7 +33,7 @@ class MunicipalTests(unittest.TestCase):
         with (OUT / "evidence.jsonl").open() as f:
             records = [json.loads(line) for line in f]
         self.assertEqual(len({(r["place"], r["citation"]) for r in records}), len(records))
-        self.assertEqual(sum(len(r["core"]) for r in records), 10685)
+        self.assertEqual(sum(len(r["core"]) for r in records), 10669)
         self.assertEqual(sum(bool(r["candidates"]) for r in records), 4142)
         self.assertEqual(sum(bool(r["archive"]) and not r["candidates"] for r in records), 976)
         self.assertEqual(

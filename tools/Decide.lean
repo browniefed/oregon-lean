@@ -1,6 +1,7 @@
 import Oregon.Applications
 import Oregon.Assessment
 import Metro.Lebanon
+import Metro.FullerRoad
 import Oregon.Rent
 import Oregon.Authority
 import Portland.Title33.Uses
@@ -17,6 +18,7 @@ def decideInput (j : Json) : Except String Json := do
   | "lebanonStanding" => return Metro.Lebanon.evaluate (← param j "facts")
   | "lateFee" => return toJson (Applications.fee (← param j "facts"))
   | "nonpaymentNotice" => return toJson (Applications.notice (← param j "facts"))
+  | "fullerRoad" => return Metro.FullerRoad.assess (← param j "facts")
   | "permitClock" => return Applications.permit (← param j "facts")
   | "rentControl" => return toJson (Authority.rentControl (← param j "facts"))
   | "primaryUse" => return toJson (Portland.Development.primaryUse (← param j "zone")

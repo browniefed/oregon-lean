@@ -2,30 +2,28 @@
   "book": "CityLakeside",
   "chunks": [
     {
-      "count": 686,
+      "count": 451,
       "file": "000.jsonl",
-      "first": "1.1",
-      "last": "53.037",
-      "sha256": "cb2dd972e6f326fde855b4bd90b99744b9a7db64efa14239d9328d7aee2f5471"
-    },
-    {
-      "count": 320,
-      "file": "001.jsonl",
-      "first": "53.038",
-      "last": "Doc 0-0-0-27931",
-      "sha256": "be69361b4515da3b8966d8133401b80f0531fcf11796d296782476b44705455c"
+      "first": "10.01",
+      "last": "Title XV",
+      "sha256": "03d075b539f9918a30865b31dd8bca7b1a78f70d6992847825c74f4a1968178b"
     }
   ],
-  "distinct": 1006,
+  "distinct": 451,
   "kinds": {
-    "heading": 91,
-    "history": 2,
-    "missing_body": 16,
-    "secondary": 897
+    "link": 2,
+    "pdf": 8,
+    "section_candidate": 441
   },
-  "records": 1006,
+  "records": 451,
   "sources": {
-    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/2411611_html.parquet": "136f462e33d1cb73a41144d4f36c0422efa0b85069e4807b55ea4c2c1ac16598",
-    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/metadata/2411611.json": "7c1be68dd95e9c4a04b8f53b037b17ae5f94a24ba4a0e3d73210f70622740ff7"
+    "https://www.cityoflakeside.org/media/7461": "d46591d75fdb6072f117cd20a831220c80310fd0ef131e7bcaf38211938fd0f7",
+    "https://www.cityoflakeside.org/media/7466": "c2b1df5861069faad4894a2336eddf22215bf2022d344f9889848a618ab2a24f",
+    "https://www.cityoflakeside.org/media/7471": "1aed5c26757bf08adfb3fef0fa82e02f8ca3d7ec1535ef8c439efed6e2bc061d",
+    "https://www.cityoflakeside.org/media/7476": "72f530bae94fe5bda914bbe46a4e51f7f86afe588c3f5cbb7b4bd7ac9913cd6d",
+    "https://www.cityoflakeside.org/media/7481": "33d3e389ec9291da7a17d2267eaef432ff6c392ff766e250c7c23a0d4aba73ee",
+    "https://www.cityoflakeside.org/media/7486": "8d70a708101bd9a2d2dc1d1437cbe61a5fbd34668979da8ed998d058d855f8d8",
+    "https://www.cityoflakeside.org/media/7491": "41772b28e6c52b807b166bd93c6d107b160c1e3015c92522981382d37724998e",
+    "https://www.cityoflakeside.org/media/7496": "f6d208509064591cff9ca75efd0995e96f545afadacf79a2e0b611c338171575"
   }
 }

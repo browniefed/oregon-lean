@@ -149,6 +149,16 @@ def main (args : List String) : IO Unit := do
     throw (IO.userError "county matched as a city")
   unless (← IO.ofExcept (Metro.lookup .oregon "PCC 30.01.085")).isEmpty do
     throw (IO.userError "municipal result in state lookup")
+  for (city, key, marker) in [
+      ("lakeside", "10.01", "Lakeside City Code"),
+      ("pendleton", "3.10", "Middle Housing Options"),
+      ("pendleton", "3.08", "Temporary Storage"),
+      ("pendleton", "16.01", "Purpose. This Section"),
+      ("eugene", "4.080", "Noise Disturbance"),
+      ("eugene", "4.990", "500 fine or 30 days")] do
+    let actual ← IO.ofExcept (Metro.lookup (.city city) key)
+    unless actual.any (fun e => e.text.contains marker && e.kind != "missing_body") do
+      throw (IO.userError s!"Review corrected Oregon source {city} {key}")
   let h ← IO.ofExcept (Metro.lookup (.city "hillsboro") "2.04.010")
   unless h.size == 2 && h.any (·.kind == "missing_body") &&
       h.any (fun e => e.kind == "publisher_match" && e.text.contains "Municipal Judge") do
