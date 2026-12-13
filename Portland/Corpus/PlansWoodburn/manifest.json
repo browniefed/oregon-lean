@@ -2,17 +2,24 @@
   "book": "PlansWoodburn",
   "chunks": [
     {
-      "count": 19,
+      "count": 17,
       "file": "000.jsonl",
       "first": "UO 1794/14170",
+      "last": "UO 1794/4881",
+      "sha256": "a51d120f9880fe67ee074c20883c3ecc9e8ed4ed216d33d83183965b5dd25581"
+    },
+    {
+      "count": 2,
+      "file": "001.jsonl",
+      "first": "UO 1794/5344",
       "last": "UO 1794/9595",
-      "sha256": "bdd5df410666f8b2c3c6a5bd0aeebd4fea26a7d51dba14f754028e8759e98b66"
+      "sha256": "c59977b7bd4cf490d368f4659e3beb0192d5972f1b41d7c9e15589c9eb1f070c"
     }
   ],
   "distinct": 19,
   "kinds": {
-    "link": 13,
-    "planning_archive": 6
+    "link": 12,
+    "planning_archive": 7
   },
   "records": 19,
   "sources": {
@@ -20,6 +27,7 @@
     "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/30ff358d-146e-47cb-bc10-effe8de70b10/content": "c94b1c03295d369c0adc02a39ff7e98f870e261cfce0d3dc2b0493414018215f",
     "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/51b8e3ec-6603-4ce6-bd77-6c7811579cf5/content": "59908e6e1940515ea1dbca2d28cadec6acd7f35c1fa2ecf4675d65116ca5299c",
     "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/741acb08-e3ea-48ba-9ab1-3308746e281f/content": "e84e4f0742add07bdb39aa62f4c4c1afbeadac5ccdfbfbb3e064082a970fd2dc",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/8b2c562a-23c0-48f2-ae1a-43a11e9a8c07/content": "669fd11a8763ebe4cbd245adb52fa74de9c7f6c37b44280025833cb44ae806c6",
     "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/a9360bb2-750d-43c7-a2cd-e82d2e331562/content": "e93bf13bcc42b3bd6a2aa923215952b1c6854aee8e45306897fcf6ba1e991872",
     "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/bac06828-c359-4a2f-bc78-bc0f2a8c9682/content": "3ad0972d5ca24641b70e3783777b3c19e41ba9400a2fb24d0902ab9e224b9baf",
     "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/bd88df9a-4b27-45be-b7b4-340048aedd8b/content": "19063319dac9519932c8b831597303aa7ad61212b400f943d4ad1f6350635f3a"

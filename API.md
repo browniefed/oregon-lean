@@ -130,3 +130,65 @@ all the law applicable to an address.
   by government level. The [42 USC 3615](https://uscode.house.gov/us/usc/t42/s3615/)
   check requires separate evidence of what the law permits or requires and of
   discrimination. The result is limited to the particular action.
+
+## Dates, definitions and historical sections
+
+```jsonl
+{"action":"term","term":"Tenant","citation":"ORS 90.100"}
+{"action":"historicalSection","place":"county/deschutes","number":"18.04.010"}
+{"action":"commencement","chapter":"Or Laws 2025 c.387","day":"2025-09-01"}
+{"action":"facilityAmendment","day":"2025-09-01"}
+```
+
+`term` compares normalized quoted terms and returns possible definitions and
+explicit cross-references. Filter by book or citation to narrow the edition.
+`historicalSection` accepts an optional archive document key and returns
+candidate text, catalogue date and location. In Lean use
+`Metro.Historical.lookup (.county "deschutes") "18.04.010"`.
+`commencement` checks a single printed chapter date and returns unknown
+for flagged entries. Review all evidence, including later enactments and
+section-specific timing. `facilityAmendment` explicitly flags the need to
+establish coverage and check subsequent acts under
+[2025 chapter 387](https://www.oregonlegislature.gov/bills_laws/lawsstatutes/2025orlaw0387.pdf).
+
+## Authority and compatibility
+
+```jsonl
+{"action":"windows","a":{"citation":"A","earliest":1,"latest":7},"b":{"citation":"B","earliest":8,"latest":14}}
+{"action":"rentControl","facts":{"localDwellingRentControl":true,"lowIncomeContract":false,"qualifyingConversion":false,"disasterLoss":true,"temporary":true,"supplyRestored":false}}
+{"action":"asOf","day":"2026-05-01","versions":[{"rule":{"citation":"Example A","authority":"city","effect":"allow","firstDay":"2026-01-01","endExclusive":null,"applies":true,"exceptionApplies":false,"displacedBy":null,"precedenceChecked":true},"enacted":true,"grandfathered":false,"reliesOn":["Example B"]}]}
+{"action":"dependent","day":"2026-05-01","version":{"rule":{"citation":"Example A","authority":"city","effect":"allow","firstDay":"2026-01-01","endExclusive":null,"applies":true,"exceptionApplies":false,"displacedBy":null,"precedenceChecked":true},"enacted":true,"grandfathered":false,"reliesOn":["Example B"]},"links":[{"citation":"Example B","relation":"delegation","satisfied":null}]}
+```
+
+[Authority](Oregon/Authority.lean) treats the windows as inclusive natural
+numbers with the same units and origin. The incompatibility result uses
+a Lean proof of no common value. Check for individually empty windows.
+`rentControl` assumes the inputs represent the complete conditions in
+[2025 ORS 91.225](https://www.oregonlegislature.gov/bills_laws/ors/ors091.html).
+Use null for unknown facts. `asOf` evaluates supplied versions with
+caller-asserted dependencies. `dependent` additionally requires explicit
+support for each listed citation. Relations can be delegation, definition,
+incorporation, interpretation or transition. The caller establishes which
+sources apply. A related theorem name identifies a specific proved property
+of the model. Only the conclusions within that property's assumptions follow.
+
+## Portland site checks
+
+```jsonl
+{"action":"primaryUse","zone":"R5","category":"group","groupArea":3500}
+{"action":"charging","units":5,"spaces":7,"equipped":6}
+{"action":"division","zone":"R5","area":25000,"excluded":0,"lots":4,"eligible":true}
+{"action":"site","live":true,"location":{"parcel":"R246103"},"confirmedPortlandZone":"R5","category":"household","proposal":{"zone":"R5","lotSqFt":5000,"units":3,"footprintSqFt":2250,"heightIn":360,"frontIn":120,"sideIn":60,"rearIn":60,"garageIn":null,"qualifyingFrontage":true}}
+```
+
+The [base checks](Portland/Title33/Uses.lean) use the supplied classification
+and sitewide net group-living area in square feet. Use null for an unknown
+or inapplicable group area. `charging` counts residential spaces with
+qualifying conduit under [33.266](https://www.portland.gov/sites/default/files/code/266-parking_3.pdf).
+`division` requires independent confirmation of single-zone, no-new-street
+eligibility under [33.610 Table 610-1 column C](https://www.portland.gov/sites/default/files/code/610-rf-r2.5-lots.pdf).
+Supply the union of excluded areas once, in square feet. Fractional density
+results require review. The live example uses hypothetical project facts.
+`site` runs the two base checks only for one matching confirmed zone and
+incorporated map evidence. Confirm Portland jurisdiction independently.
+The site result always requires review, even if the two screens succeed.

@@ -1,5 +1,5 @@
 name = "portland"
-version = "0.2.0"
+version = "0.3.0"
 defaultTargets = ["Oregon", "Portland", "Metro", "Examples"]
 
 [[lean_lib]]

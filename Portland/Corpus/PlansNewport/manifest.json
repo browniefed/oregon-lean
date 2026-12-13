@@ -6,16 +6,17 @@
       "file": "000.jsonl",
       "first": "UO 1794/13989",
       "last": "UO 1794/4533",
-      "sha256": "aa8cfe9bf26de45d0f5c3bf124ef7cb61674616e8e4f2ef002698f3944ed2598"
+      "sha256": "83f5262c472d44d0b753b6d20afc593b61b97c62108fe6e08d8179cf81d48619"
     }
   ],
   "distinct": 58,
   "kinds": {
-    "link": 57,
-    "planning_archive": 1
+    "link": 56,
+    "planning_archive": 2
   },
   "records": 58,
   "sources": {
-    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/8ff050f8-53d0-4beb-89cb-e7e274b68e1d/content": "fd63ca7fc3bb7fb122eeb0fa6da54b0de4ace25eeaad4ae58459f09f39cc6282"
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/8ff050f8-53d0-4beb-89cb-e7e274b68e1d/content": "fd63ca7fc3bb7fb122eeb0fa6da54b0de4ace25eeaad4ae58459f09f39cc6282",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/f162624d-85bc-4796-b559-d635e63c0dc8/content": "c19b3f8fae10a8253fb21430cb35a363c8ff087326335f3d6cdcdb480ef7a213"
   }
 }

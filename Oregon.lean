@@ -1,3 +1,4 @@
+import Oregon.Authority
 import Oregon.Rent
 import Oregon.Review
 import Oregon.Authorities

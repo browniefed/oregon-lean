@@ -1,7 +1,9 @@
 import Oregon.Rent
+import Oregon.Authority
+import Portland.Title33.Uses
 import Portland.Title33.Development
 
-open Lean Oregon.Review
+open Lean Oregon Oregon.Review
 
 def param [FromJson α] (data : Json) (name : String) : Except String α :=
   data.getObjValAs? α name
@@ -9,6 +11,33 @@ def param [FromJson α] (data : Json) (name : String) : Except String α :=
 def decideInput (j : Json) : Except String Json := do
   let action : String ← param j "action"
   match action with
+  | "rentControl" => return toJson (Authority.rentControl (← param j "facts"))
+  | "primaryUse" => return toJson (Portland.Development.primaryUse (← param j "zone")
+      (← param j "category") (← param j "groupArea"))
+  | "charging" => return toJson (Portland.Development.charging (← param j "units")
+      (← param j "spaces") (← param j "equipped"))
+  | "division" => return toJson (Portland.Development.ordinaryDivision (← param j "zone")
+      (← param j "area") (← param j "excluded") (← param j "lots") (← param j "eligible"))
+  | "windows" =>
+    let a : Authority.Window ← param j "a"
+    let b : Authority.Window ← param j "b"
+    if a.citation.trimAscii.isEmpty || b.citation.trimAscii.isEmpty then throw "Supply both citations"
+    return Json.mkObj [("incompatible",toJson (Authority.certify a b).isSome),
+      ("emptyFirst",toJson (decide (a.earliest > a.latest))),
+      ("emptySecond",toJson (decide (b.earliest > b.latest))),
+      ("theorem",toJson "Oregon.Authority.no_common_value")]
+  | "dependent" =>
+    let version : Authority.Version ← param j "version"
+    let links : Array Authority.Link ← param j "links"
+    return Json.mkObj [("result", toJson (Authority.dependent (← param j "day") version links)),
+      ("citations",toJson ((links.map (·.citation)).push version.rule.citation))]
+  | "asOf" =>
+    let versions : Array Authority.Version ← param j "versions"
+    let day : Nat ← param j "day"
+    return Json.mkObj [("result",toJson (Authority.asOf day versions)),
+      ("evidence",toJson (versions.map fun v =>
+        Json.mkObj [("version",toJson v),("status",toJson (screen day (Authority.assessed v)))]))]
+  | "facilityAmendment" => return toJson (Authority.facilityAmendment (← param j "dateCode"))
   | "portland" =>
     let p : Portland.Development.Proposal ← param j "proposal"
     return Json.mkObj [("standard", toJson (Portland.Development.standard p.zone)),

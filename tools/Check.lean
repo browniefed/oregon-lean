@@ -47,6 +47,10 @@ def verifyFeeTable : IO Unit := do
 
 def main (args : List String) : IO Unit := do
   verifyFeeTable
+  let historical ← IO.ofExcept (Metro.Historical.lookup (.county "deschutes") "18.04.010")
+  unless historical.any (fun (range,e) => range.issued == "2008-02" &&
+      e.kind == "historical_candidate" && e.text.contains "Deschutes County Zoning Ordinance") do
+    throw (IO.userError "Historical Deschutes section or date changed")
   let allBooks := (Metro.localities ++ Oregon.additionalAuthorities).foldl (fun a c => a ++ c.books)
     (((Oregon.collection).books.push octoberRules) ++ Oregon.courtDocuments.books ++ Oregon.planningGuidance.books)
   unless Metro.localities.size == 277 &&

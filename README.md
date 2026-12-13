@@ -11,10 +11,10 @@ and [local source guide](audit/local.md). All 241 cities and 36 counties have
 a registered lookup scope. Coverage ranges from complete documents to
 isolated sections, links or an empty collection.
 
-[Version 0.2.0](CHANGELOG.md) adds county ordinance books, appellate decisions,
-regional authorities, housing regulations and [a local JSON API](API.md).
-Search by jurisdiction, follow references, inspect amendment language or
-query live map layers. The [review queue](audit/findings.csv) flags citations
+[Version 0.3.0](CHANGELOG.md) adds historical section lookup, chapter dates,
+definition tracing and selected parcel and authority checks. See the
+[seven workstreams and remaining gaps](audit/progress.md) and the
+[JSON API](API.md). The [review queue](audit/findings.csv) flags citations
 near definitions, exceptions, fees and historical numbering leads.
 
 ## What the library checks

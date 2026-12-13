@@ -68,6 +68,7 @@ python tools/publications.py --scans
 python tools/scans.py ../cities/scans
 python tools/publications.py
 python tools/scholarsbank.py
+python tools/adoptions.py
 python tools/planning.py --fallback
 python tools/transport.py --fetch
 python tools/plan_scans.py
@@ -167,7 +168,11 @@ text of even one document can invalidate stored file positions.
 
 ```sh
 python tools/history.py
+python tools/events.py
+python tools/definitions.py
+python tools/archive_sections.py
 python tools/audit.py
+python tools/reporter_leads.py
 python tools/diagnostics.py
 python tools/report.py
 python tools/verify.py
@@ -194,3 +199,27 @@ The version comes from [Lake](../lakefile.toml). For a release, update
 [the changelog](../CHANGELOG.md), run the local checks and compare the
 release file's SHA-256 against the adjacent checksum. A Git tag identifies
 one edition. Ignore local SQLite indexes and compiled files when distributing.
+
+## Staging and release comparisons
+
+`python tools/refresh.py` downloads Portland code and Charter HTML plus ORS
+chapters 90 and 197A. It stages candidates and a copy of the baseline audit
+in the ignored output directory. Title 33 PDFs require separate ingestion.
+The [weekly workflow](../.github/workflows/refresh.yml) installs the three
+candidate books only in a disposable checkout, regenerates structure and
+audit tables, then runs Lean and retains a review artifact. Review changed
+source hashes, additions, edits, deletions, newly unmatched occurrences and
+failed checks before updating the production snapshot. Regenerate the
+full catalogue from the publication cache for an approved release.
+
+To reproduce the comparison shipped in 0.3.0, run these commands on that tag.
+
+```sh
+mkdir -p .sources
+git show v0.2.0:audit/unmatched.csv > .sources/previous.csv
+python tools/refresh.py --compare .sources/previous.csv
+cmp dist/refresh/release-delta.csv audit/new-unmatched-v0.3.0.csv
+```
+
+The optional [noncommercial supplement](LOCUS.md) uses a separate download
+cache and build. Its texts and candidate lists stay outside the main archive.

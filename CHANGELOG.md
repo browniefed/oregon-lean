@@ -1,5 +1,19 @@
 # Oregon Lean releases
 
+## 0.3.0 · December 13, 2026
+
+* Recovered 261 historical amendment texts and indexed 42,259 candidate sections
+  across 105 city and 29 county archives. [Coverage and limitations](audit/progress.md)
+  distinguish archive material from current municipal codes.
+* Indexed 27,096 dates and clauses, 111,292 quoted definition candidates and
+  3,846 explicit definition links. Added edition, suggested office and confidence
+  to 9,707 review leads. Published [new occurrences](audit/new-unmatched-v0.3.0.csv)
+  separately from the full [177,562-row audit](audit/unmatched.csv).
+* Added Lean checks for selected site standards, local rent control, external
+  dependencies and numeric conflicts. Extended the [JSON API](API.md).
+* Added read-only weekly staging for selected official publications and a
+  [separate optional importer](tools/LOCUS.md) for noncommercial research.
+
 ## 0.2.0 · December 13, 2026
 
 * Extended the December 12 snapshot to 800 books and 417,137 records. See

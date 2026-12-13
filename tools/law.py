@@ -36,6 +36,24 @@ def ordinal(date):
 
 
 def decide(q):
+    if q["action"] == "facilityAmendment":
+        date = datetime.date.fromisoformat(q["day"])
+        q = dict(q, dateCode=date.year * 10000 + date.month * 100 + date.day)
+    if q["action"] in ("asOf", "dependent"):
+
+        def version(v):
+            r = v["rule"]
+            return dict(
+                v,
+                rule=dict(
+                    r, firstDay=ordinal(r["firstDay"]), endExclusive=ordinal(r["endExclusive"])
+                ),
+            )
+
+        if q["action"] == "dependent":
+            q = dict(q, day=ordinal(q["day"]), version=version(q["version"]))
+        else:
+            q = dict(q, day=ordinal(q["day"]), versions=[version(v) for v in q["versions"]])
     if q["action"] == "resolve":
         q = dict(
             q,
@@ -128,7 +146,127 @@ def run(db, q):
     return {"items": results, "nextOffset": offset + limit if len(rows) > limit else None}
 
 
+def table(name):
+    with (ROOT / "audit" / (name + ".csv")).open() as f:
+        yield from csv.DictReader(f)
+
+
+def historical(q):
+    matches = []
+    for row in table("historical-sections"):
+        if row["place"] != q["place"] or row["number"] != q["number"]:
+            continue
+        if "document" in q and row["document"] != q["document"]:
+            continue
+        with (ROOT / row["file"]).open() as f:
+            body = json.loads(next(l for n, l in enumerate(f, 1) if n == int(row["line"])))
+        if body["source"] != row["url"] or body["citation"] != row["document"]:
+            raise ValueError("Stale historical index")
+        matches.append(
+            dict(
+                row,
+                kind="historical_candidate",
+                text=body["text"][int(row["start"]) : int(row["stop"])],
+            )
+        )
+    return dict(
+        items=matches,
+        warning="Archived document dates are not effective dates. Verify extracted boundaries.",
+    )
+
+
+def commencement(q):
+    day = datetime.date.fromisoformat(q["day"])
+    rows = [r for r in table("commencements") if r["chapter"] == q["chapter"]]
+    dates = {datetime.date.fromisoformat(r["date"]) for r in rows if r["event"] == "effective_date"}
+    status = "unknown"
+    review = [r for r in table("commencement-gaps") if r["chapter"] == q["chapter"]]
+    if len(dates) == 1 and not review:
+        status = "effective_date_reached" if day >= next(iter(dates)) else "before_effective_date"
+    return dict(
+        status=status,
+        day=str(day),
+        chapter=q["chapter"],
+        evidence=rows,
+        review=review,
+        warning="Printed chapter date only. Check operative clauses, exceptions, later amendments and referenda.",
+    )
+
+
+def site(q):
+    # The explicit zone confirmation is a separate fact from a map intersection.
+    live = query(dict(q["location"], action="parcel", live=q.get("live")))
+    out = dict(map=live, status="requiresLegalReview", checks=[])
+    if live["status"] != "review":
+        return out
+    rows = live["layers"]["zoning"].get("features", [])
+    zones = {r.get("ZONE") for r in rows}
+    zone = q["proposal"]["zone"]
+    if (
+        q.get("confirmedPortlandZone") != zone
+        or zones != {zone}
+        or any(r.get("UNINC") != "N" for r in rows)
+    ):
+        out["reason"] = (
+            "Confirm jurisdiction and resolve zone discrepancies before applying base standards."
+        )
+        return out
+    out["checks"] = [
+        query(
+            dict(
+                action="primaryUse", zone=zone, category=q["category"], groupArea=q.get("groupArea")
+            )
+        ),
+        query(dict(action="portland", proposal=q["proposal"])),
+    ]
+    out["reason"] = (
+        "Base screens only. Verify measured areas, plan district, overlays, exceptions and other authorities."
+    )
+    return out
+
+
+def located_term(q):
+    term = " ".join(q["term"].casefold().split())
+    if not term:
+        raise ValueError("Expected a quoted term")
+
+    def hit(r):
+        return " ".join(r["term"].casefold().split()) == term and all(
+            r[k] == q[k] for k in ("book", "citation") if k in q
+        )
+
+    return dict(
+        items=[r for r in table("defined-terms") if hit(r)],
+        crossReferences=[r for r in table("definition-links") if hit(r)],
+        warning="Quoted text candidates. Check scope and surrounding definitions.",
+    )
+
+
+THEOREMS = {
+    "dependent": "Oregon.Authority.unchecked_link",
+    "rentControl": "Oregon.Authority.restoration_ends_disaster_exception",
+    "windows": "Oregon.Authority.no_common_value",
+    "bounds": "Oregon.Review.contradiction",
+    "portland": "Portland.Development.coverage_monotone",
+    "rentCap": "Oregon.Rent.cap_monotone",
+    "rent": "Oregon.Review.annual_bar",
+    "fairHousing": "Oregon.Review.housing_scope",
+    "resolve": "Oregon.Review.no_permission_from_uncertainty",
+}
+
+
 def query(q):
+    if not isinstance(q, dict):
+        raise ValueError("Expected a JSON object")
+    if q["action"] == "term":
+        return located_term(q)
+    if q["action"] == "historicalSection":
+        return historical(q)
+    if q["action"] == "commencement":
+        return commencement(q)
+    if q["action"] == "site":
+        return site(q)
+
     action = q["action"]
     if action in ("parcel", "point"):
         if q.get("live") is not True:
@@ -148,9 +286,21 @@ def query(q):
         "rentCap",
         "resolve",
         "bounds",
+        "dependent",
+        "rentControl",
+        "asOf",
+        "windows",
+        "division",
+        "primaryUse",
+        "charging",
+        "facilityAmendment",
         "fairHousing",
     ):
-        return decide(q)
+        data = decide(q)
+        data["assumptions"] = {k: v for k, v in q.items() if k != "action"}
+        if action in THEOREMS:
+            data["relatedTheorem"] = THEOREMS[action]
+        return data
     if action == "history":
         with (ROOT / "audit/amendments.csv").open() as f:
             return {

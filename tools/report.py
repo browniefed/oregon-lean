@@ -174,7 +174,13 @@ def write_report():
         line("| Report | Review rows |")
         line("|---|---:|")
         for name, label in [
+            ("historical-sections", "Headings in archived development and zoning publications"),
+            ("commencement-gaps", "Chapters needing date review"),
+            ("commencements", "Printed chapter dates and operative clauses"),
+            ("defined-terms", "Quoted definition candidates"),
+            ("definition-links", "Explicit definition references"),
             ("county-gaps", "County extraction issues"),
+            ("reporter-leads", "Possible reporter volume transcription errors"),
             ("findings", "Follow-up on definitions, exceptions, fees and historical numbers"),
             ("amendments", "Amendment, history and timing language"),
             ("rule-changes", "Same-number rule comparison"),

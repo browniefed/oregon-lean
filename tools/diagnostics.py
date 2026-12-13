@@ -163,6 +163,25 @@ def findings():
             ]
 
 
+def enriched():
+    with open("tools/oar-agencies.csv") as f:
+        agencies = {r["chapter"]: r["agency"] for r in csv.DictReader(f)}
+    for row in findings():
+        reason, place, book, key = row[:4]
+        edition = {
+            "Statutes": "2025 ORS",
+            "AdministrativeRules": "January 2026 official compilation",
+            "OctoberRules": "October 2026 secondary snapshot",
+        }.get(book, "December 2026 collection, verify edition")
+        office = place + " local government"
+        if book in RULES:
+            office = agencies.get(key[4:7], "Oregon agency to verify")
+        if book == "Statutes":
+            office = "Oregon Legislative Counsel"
+        confidence = "low" if reason == "fee_or_penalty_context" else "medium"
+        yield [*row, edition, office, confidence]
+
+
 def write(name, header, rows):
     with (OUT / (name + ".csv")).open("w") as f:
         w = csv.writer(f, lineterminator="\n")
@@ -178,6 +197,6 @@ if __name__ == "__main__":
     )
     write(
         "findings",
-        "review jurisdiction book source target numbering_leads excerpt url file line offset",
-        findings(),
+        "review jurisdiction book source target numbering_leads excerpt url file line offset edition review_office confidence",
+        enriched(),
     )

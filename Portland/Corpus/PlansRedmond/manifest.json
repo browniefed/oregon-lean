@@ -2,22 +2,30 @@
   "book": "PlansRedmond",
   "chunks": [
     {
-      "count": 37,
+      "count": 36,
       "file": "000.jsonl",
       "first": "UO 1794/14035",
+      "last": "UO 1794/5829",
+      "sha256": "2b01ba3f2f22e3f9e39942189645346f072ce86ae0dc312b864c2e991b187ccf"
+    },
+    {
+      "count": 1,
+      "file": "001.jsonl",
+      "first": "UO 1794/6099",
       "last": "UO 1794/6099",
-      "sha256": "96a8e724d941920e4524f2419be22eb493dbda320dfd73bc708b37889d82e907"
+      "sha256": "c082cdcd97e0d7f42cacf5968593be2f62d884dbdc0c004bf32202107e939af8"
     }
   ],
   "distinct": 37,
   "kinds": {
-    "link": 33,
-    "planning_archive": 4
+    "link": 32,
+    "planning_archive": 5
   },
   "records": 37,
   "sources": {
     "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/2e7ab96d-b459-4372-bcc3-6f0790967c39/content": "22555cdeb356753ee6eb5f081a86ea109bedbd4755eb95a26400711cbf16768e",
     "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/367114b6-22b7-4ef6-b14c-44eb820ca1f4/content": "7499383046ddffd25b964663b6e087cc774b5bc033b18e841e34cc316971fb74",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/39ec1459-8414-4752-848d-f4df0ba42c94/content": "4f04b3c4e3175909e02aff67e82fd78f16e1e7f9771e5889950720e5db210dbc",
     "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/4e38cc72-c1c9-4df2-944a-c7605f6fe1a9/content": "a1b27381e09c78dfed1b4ad4d8acec6c7a252a8661706d9c55469d349e872274",
     "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/826b4aea-ba33-435f-9553-5dd721542f57/content": "9682b6d8b5992dcbc5234475fc7d85c7e539e94cff27716f783acd96eea31776",
     "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/fd860ff7-2697-4dd9-a379-15228ad9a73d/content": "34b908ec88a5b8e92c46dda07bdca309301c3a26fe7b34cc681ad3233e211983"

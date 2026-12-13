@@ -1718,18 +1718,18 @@
     },
     "CountyPlansDeschutes": {
       "administrative_history": 0,
-      "archive_no_match": 1097,
+      "archive_no_match": 3066,
       "chapter_only": 0,
       "federal_no_match": 0,
       "missing_body": 0,
       "no_match": 0,
       "other_edition_only": 0,
-      "reporter_no_match": 2,
+      "reporter_no_match": 3,
       "zoning_chapter_only": 0
     },
     "CountyPlansDouglas": {
       "administrative_history": 0,
-      "archive_no_match": 432,
+      "archive_no_match": 934,
       "chapter_only": 0,
       "federal_no_match": 0,
       "missing_body": 0,
@@ -1762,7 +1762,7 @@
     },
     "CountyPlansHarney": {
       "administrative_history": 0,
-      "archive_no_match": 205,
+      "archive_no_match": 902,
       "chapter_only": 0,
       "federal_no_match": 0,
       "missing_body": 0,
@@ -1916,7 +1916,7 @@
     },
     "CountyPlansPolk": {
       "administrative_history": 0,
-      "archive_no_match": 663,
+      "archive_no_match": 2455,
       "chapter_only": 0,
       "federal_no_match": 0,
       "missing_body": 0,
@@ -3148,7 +3148,7 @@
     },
     "PlansAdairVillage": {
       "administrative_history": 0,
-      "archive_no_match": 615,
+      "archive_no_match": 637,
       "chapter_only": 0,
       "federal_no_match": 0,
       "missing_body": 0,
@@ -3170,7 +3170,7 @@
     },
     "PlansAlbany": {
       "administrative_history": 0,
-      "archive_no_match": 201,
+      "archive_no_match": 204,
       "chapter_only": 0,
       "federal_no_match": 0,
       "missing_body": 0,
@@ -3203,7 +3203,7 @@
     },
     "PlansAshland": {
       "administrative_history": 0,
-      "archive_no_match": 324,
+      "archive_no_match": 330,
       "chapter_only": 0,
       "federal_no_match": 0,
       "missing_body": 0,
@@ -3234,9 +3234,20 @@
       "reporter_no_match": 0,
       "zoning_chapter_only": 0
     },
+    "PlansAumsville": {
+      "administrative_history": 0,
+      "archive_no_match": 24,
+      "chapter_only": 0,
+      "federal_no_match": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "reporter_no_match": 0,
+      "zoning_chapter_only": 0
+    },
     "PlansAurora": {
       "administrative_history": 0,
-      "archive_no_match": 106,
+      "archive_no_match": 185,
       "chapter_only": 0,
       "federal_no_match": 1,
       "missing_body": 0,
@@ -3258,7 +3269,7 @@
     },
     "PlansBandon": {
       "administrative_history": 0,
-      "archive_no_match": 123,
+      "archive_no_match": 126,
       "chapter_only": 0,
       "federal_no_match": 0,
       "missing_body": 0,
@@ -3291,7 +3302,7 @@
     },
     "PlansBayCity": {
       "administrative_history": 0,
-      "archive_no_match": 528,
+      "archive_no_match": 531,
       "chapter_only": 0,
       "federal_no_match": 0,
       "missing_body": 0,
@@ -3313,7 +3324,7 @@
     },
     "PlansBend": {
       "administrative_history": 0,
-      "archive_no_match": 276,
+      "archive_no_match": 281,
       "chapter_only": 0,
       "federal_no_match": 0,
       "missing_body": 0,
@@ -3379,7 +3390,7 @@
     },
     "PlansCanyonville": {
       "administrative_history": 0,
-      "archive_no_match": 131,
+      "archive_no_match": 192,
       "chapter_only": 0,
       "federal_no_match": 0,
       "missing_body": 0,
@@ -3390,7 +3401,7 @@
     },
     "PlansCarlton": {
       "administrative_history": 0,
-      "archive_no_match": 261,
+      "archive_no_match": 267,
       "chapter_only": 0,
       "federal_no_match": 1,
       "missing_body": 0,
@@ -3423,7 +3434,7 @@
     },
     "PlansClatskanie": {
       "administrative_history": 0,
-      "archive_no_match": 4,
+      "archive_no_match": 6,
       "chapter_only": 0,
       "federal_no_match": 0,
       "missing_body": 0,
@@ -3445,7 +3456,7 @@
     },
     "PlansColumbiaCity": {
       "administrative_history": 0,
-      "archive_no_match": 94,
+      "archive_no_match": 97,
       "chapter_only": 0,
       "federal_no_match": 1,
       "missing_body": 0,
@@ -3478,7 +3489,7 @@
     },
     "PlansCorvallis": {
       "administrative_history": 0,
-      "archive_no_match": 2583,
+      "archive_no_match": 2587,
       "chapter_only": 0,
       "federal_no_match": 0,
       "missing_body": 0,
@@ -3599,7 +3610,7 @@
     },
     "PlansDunesCity": {
       "administrative_history": 0,
-      "archive_no_match": 198,
+      "archive_no_match": 206,
       "chapter_only": 0,
       "federal_no_match": 0,
       "missing_body": 0,
@@ -3610,7 +3621,7 @@
     },
     "PlansDurham": {
       "administrative_history": 0,
-      "archive_no_match": 3,
+      "archive_no_match": 7,
       "chapter_only": 0,
       "federal_no_match": 0,
       "missing_body": 0,
@@ -3632,7 +3643,7 @@
     },
     "PlansEcho": {
       "administrative_history": 0,
-      "archive_no_match": 47,
+      "archive_no_match": 52,
       "chapter_only": 0,
       "federal_no_match": 0,
       "missing_body": 0,
@@ -3751,6 +3762,17 @@
       "reporter_no_match": 0,
       "zoning_chapter_only": 0
     },
+    "PlansGervais": {
+      "administrative_history": 0,
+      "archive_no_match": 3,
+      "chapter_only": 0,
+      "federal_no_match": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "reporter_no_match": 0,
+      "zoning_chapter_only": 0
+    },
     "PlansGladstone": {
       "administrative_history": 0,
       "archive_no_match": 32,
@@ -3773,9 +3795,31 @@
       "reporter_no_match": 0,
       "zoning_chapter_only": 0
     },
+    "PlansGoldBeach": {
+      "administrative_history": 0,
+      "archive_no_match": 1,
+      "chapter_only": 0,
+      "federal_no_match": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "reporter_no_match": 0,
+      "zoning_chapter_only": 0
+    },
     "PlansGrantsPass": {
       "administrative_history": 0,
-      "archive_no_match": 473,
+      "archive_no_match": 495,
+      "chapter_only": 0,
+      "federal_no_match": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "reporter_no_match": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansGrassValley": {
+      "administrative_history": 0,
+      "archive_no_match": 3,
       "chapter_only": 0,
       "federal_no_match": 0,
       "missing_body": 0,
@@ -3841,7 +3885,7 @@
     },
     "PlansHillsboro": {
       "administrative_history": 0,
-      "archive_no_match": 4,
+      "archive_no_match": 5,
       "chapter_only": 0,
       "federal_no_match": 0,
       "missing_body": 0,
@@ -3863,7 +3907,7 @@
     },
     "PlansHoodRiver": {
       "administrative_history": 0,
-      "archive_no_match": 38,
+      "archive_no_match": 44,
       "chapter_only": 0,
       "federal_no_match": 0,
       "missing_body": 0,
@@ -3905,6 +3949,17 @@
       "reporter_no_match": 0,
       "zoning_chapter_only": 0
     },
+    "PlansImbler": {
+      "administrative_history": 0,
+      "archive_no_match": 3,
+      "chapter_only": 0,
+      "federal_no_match": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "reporter_no_match": 0,
+      "zoning_chapter_only": 0
+    },
     "PlansIndependence": {
       "administrative_history": 0,
       "archive_no_match": 159,
@@ -3938,6 +3993,17 @@
       "reporter_no_match": 0,
       "zoning_chapter_only": 0
     },
+    "PlansIslandCity": {
+      "administrative_history": 0,
+      "archive_no_match": 2,
+      "chapter_only": 0,
+      "federal_no_match": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "reporter_no_match": 0,
+      "zoning_chapter_only": 0
+    },
     "PlansJacksonville": {
       "administrative_history": 0,
       "archive_no_match": 77,
@@ -3952,6 +4018,17 @@
     "PlansJefferson": {
       "administrative_history": 0,
       "archive_no_match": 244,
+      "chapter_only": 0,
+      "federal_no_match": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "reporter_no_match": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansJohnDay": {
+      "administrative_history": 0,
+      "archive_no_match": 1,
       "chapter_only": 0,
       "federal_no_match": 0,
       "missing_body": 0,
@@ -4017,7 +4094,7 @@
     },
     "PlansLafayette": {
       "administrative_history": 0,
-      "archive_no_match": 348,
+      "archive_no_match": 364,
       "chapter_only": 0,
       "federal_no_match": 1,
       "missing_body": 0,
@@ -4037,9 +4114,31 @@
       "reporter_no_match": 0,
       "zoning_chapter_only": 0
     },
+    "PlansLakeside": {
+      "administrative_history": 0,
+      "archive_no_match": 1,
+      "chapter_only": 0,
+      "federal_no_match": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "reporter_no_match": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansLakeview": {
+      "administrative_history": 0,
+      "archive_no_match": 3,
+      "chapter_only": 0,
+      "federal_no_match": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "reporter_no_match": 0,
+      "zoning_chapter_only": 0
+    },
     "PlansLebanon": {
       "administrative_history": 0,
-      "archive_no_match": 335,
+      "archive_no_match": 351,
       "chapter_only": 0,
       "federal_no_match": 0,
       "missing_body": 0,
@@ -4083,7 +4182,7 @@
     },
     "PlansLowell": {
       "administrative_history": 0,
-      "archive_no_match": 86,
+      "archive_no_match": 235,
       "chapter_only": 0,
       "federal_no_match": 0,
       "missing_body": 0,
@@ -4105,7 +4204,7 @@
     },
     "PlansManzanita": {
       "administrative_history": 0,
-      "archive_no_match": 363,
+      "archive_no_match": 384,
       "chapter_only": 0,
       "federal_no_match": 0,
       "missing_body": 0,
@@ -4116,7 +4215,7 @@
     },
     "PlansMcMinnville": {
       "administrative_history": 0,
-      "archive_no_match": 47,
+      "archive_no_match": 86,
       "chapter_only": 0,
       "federal_no_match": 0,
       "missing_body": 0,
@@ -4130,6 +4229,28 @@
       "archive_no_match": 2,
       "chapter_only": 0,
       "federal_no_match": 1,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "reporter_no_match": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansMetolius": {
+      "administrative_history": 0,
+      "archive_no_match": 150,
+      "chapter_only": 0,
+      "federal_no_match": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "reporter_no_match": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansMillersburg": {
+      "administrative_history": 0,
+      "archive_no_match": 115,
+      "chapter_only": 0,
+      "federal_no_match": 0,
       "missing_body": 0,
       "no_match": 0,
       "other_edition_only": 0,
@@ -4193,7 +4314,7 @@
     },
     "PlansMosier": {
       "administrative_history": 0,
-      "archive_no_match": 3,
+      "archive_no_match": 26,
       "chapter_only": 0,
       "federal_no_match": 0,
       "missing_body": 0,
@@ -4235,9 +4356,31 @@
       "reporter_no_match": 0,
       "zoning_chapter_only": 0
     },
+    "PlansMyrtlePoint": {
+      "administrative_history": 0,
+      "archive_no_match": 121,
+      "chapter_only": 0,
+      "federal_no_match": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "reporter_no_match": 0,
+      "zoning_chapter_only": 0
+    },
     "PlansNewberg": {
       "administrative_history": 0,
       "archive_no_match": 9,
+      "chapter_only": 0,
+      "federal_no_match": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "reporter_no_match": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansNewport": {
+      "administrative_history": 0,
+      "archive_no_match": 8,
       "chapter_only": 0,
       "federal_no_match": 0,
       "missing_body": 0,
@@ -4391,7 +4534,7 @@
     },
     "PlansPrairieCity": {
       "administrative_history": 0,
-      "archive_no_match": 1,
+      "archive_no_match": 2,
       "chapter_only": 0,
       "federal_no_match": 0,
       "missing_body": 0,
@@ -4402,7 +4545,7 @@
     },
     "PlansPrineville": {
       "administrative_history": 0,
-      "archive_no_match": 71,
+      "archive_no_match": 77,
       "chapter_only": 0,
       "federal_no_match": 1,
       "missing_body": 0,
@@ -4424,7 +4567,7 @@
     },
     "PlansRedmond": {
       "administrative_history": 0,
-      "archive_no_match": 206,
+      "archive_no_match": 226,
       "chapter_only": 0,
       "federal_no_match": 0,
       "missing_body": 0,
@@ -4435,7 +4578,7 @@
     },
     "PlansReedsport": {
       "administrative_history": 0,
-      "archive_no_match": 209,
+      "archive_no_match": 224,
       "chapter_only": 0,
       "federal_no_match": 0,
       "missing_body": 0,
@@ -4512,7 +4655,7 @@
     },
     "PlansScappoose": {
       "administrative_history": 0,
-      "archive_no_match": 136,
+      "archive_no_match": 150,
       "chapter_only": 0,
       "federal_no_match": 1,
       "missing_body": 0,
@@ -4534,7 +4677,7 @@
     },
     "PlansSeaside": {
       "administrative_history": 0,
-      "archive_no_match": 967,
+      "archive_no_match": 1010,
       "chapter_only": 0,
       "federal_no_match": 0,
       "missing_body": 0,
@@ -4611,7 +4754,7 @@
     },
     "PlansSpringfield": {
       "administrative_history": 0,
-      "archive_no_match": 971,
+      "archive_no_match": 972,
       "chapter_only": 0,
       "federal_no_match": 0,
       "missing_body": 0,
@@ -4622,7 +4765,7 @@
     },
     "PlansStHelens": {
       "administrative_history": 0,
-      "archive_no_match": 502,
+      "archive_no_match": 518,
       "chapter_only": 0,
       "federal_no_match": 0,
       "missing_body": 0,
@@ -4655,7 +4798,7 @@
     },
     "PlansStayton": {
       "administrative_history": 0,
-      "archive_no_match": 2,
+      "archive_no_match": 10,
       "chapter_only": 0,
       "federal_no_match": 0,
       "missing_body": 0,
@@ -4710,7 +4853,7 @@
     },
     "PlansTalent": {
       "administrative_history": 0,
-      "archive_no_match": 1,
+      "archive_no_match": 11,
       "chapter_only": 0,
       "federal_no_match": 0,
       "missing_body": 0,
@@ -4721,7 +4864,7 @@
     },
     "PlansTangent": {
       "administrative_history": 0,
-      "archive_no_match": 579,
+      "archive_no_match": 929,
       "chapter_only": 0,
       "federal_no_match": 0,
       "missing_body": 0,
@@ -4765,7 +4908,7 @@
     },
     "PlansToledo": {
       "administrative_history": 0,
-      "archive_no_match": 24,
+      "archive_no_match": 25,
       "chapter_only": 0,
       "federal_no_match": 0,
       "missing_body": 0,
@@ -4807,6 +4950,17 @@
       "reporter_no_match": 0,
       "zoning_chapter_only": 0
     },
+    "PlansUmatilla": {
+      "administrative_history": 0,
+      "archive_no_match": 12,
+      "chapter_only": 0,
+      "federal_no_match": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "reporter_no_match": 0,
+      "zoning_chapter_only": 0
+    },
     "PlansUnion": {
       "administrative_history": 0,
       "archive_no_match": 16,
@@ -4831,7 +4985,7 @@
     },
     "PlansVale": {
       "administrative_history": 0,
-      "archive_no_match": 100,
+      "archive_no_match": 101,
       "chapter_only": 0,
       "federal_no_match": 0,
       "missing_body": 0,
@@ -4853,7 +5007,7 @@
     },
     "PlansVernonia": {
       "administrative_history": 0,
-      "archive_no_match": 13,
+      "archive_no_match": 15,
       "chapter_only": 0,
       "federal_no_match": 0,
       "missing_body": 0,
@@ -4884,9 +5038,20 @@
       "reporter_no_match": 0,
       "zoning_chapter_only": 0
     },
+    "PlansWasco": {
+      "administrative_history": 0,
+      "archive_no_match": 16,
+      "chapter_only": 0,
+      "federal_no_match": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "reporter_no_match": 0,
+      "zoning_chapter_only": 0
+    },
     "PlansWaterloo": {
       "administrative_history": 0,
-      "archive_no_match": 45,
+      "archive_no_match": 57,
       "chapter_only": 0,
       "federal_no_match": 0,
       "missing_body": 0,
@@ -4898,6 +5063,17 @@
     "PlansWestLinn": {
       "administrative_history": 0,
       "archive_no_match": 9,
+      "chapter_only": 0,
+      "federal_no_match": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "reporter_no_match": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansWestfir": {
+      "administrative_history": 0,
+      "archive_no_match": 16,
       "chapter_only": 0,
       "federal_no_match": 0,
       "missing_body": 0,
@@ -4930,7 +5106,7 @@
     },
     "PlansWillamina": {
       "administrative_history": 0,
-      "archive_no_match": 5,
+      "archive_no_match": 28,
       "chapter_only": 0,
       "federal_no_match": 0,
       "missing_body": 0,
@@ -4941,7 +5117,7 @@
     },
     "PlansWilsonville": {
       "administrative_history": 0,
-      "archive_no_match": 138,
+      "archive_no_match": 170,
       "chapter_only": 0,
       "federal_no_match": 0,
       "missing_body": 0,
@@ -4952,7 +5128,7 @@
     },
     "PlansWinston": {
       "administrative_history": 0,
-      "archive_no_match": 163,
+      "archive_no_match": 164,
       "chapter_only": 0,
       "federal_no_match": 0,
       "missing_body": 0,
@@ -4963,7 +5139,7 @@
     },
     "PlansWoodVillage": {
       "administrative_history": 0,
-      "archive_no_match": 150,
+      "archive_no_match": 249,
       "chapter_only": 0,
       "federal_no_match": 0,
       "missing_body": 0,
@@ -4974,7 +5150,7 @@
     },
     "PlansWoodburn": {
       "administrative_history": 0,
-      "archive_no_match": 2496,
+      "archive_no_match": 2646,
       "chapter_only": 0,
       "federal_no_match": 0,
       "missing_body": 0,
@@ -6491,7 +6667,7 @@
       "zoning_chapter_only": 74
     }
   },
-  "snapshot": 169102,
+  "snapshot": 175854,
   "upstream": 1708,
-  "total": 170810
+  "total": 177562
 }

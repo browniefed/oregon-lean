@@ -7,11 +7,11 @@ Columbia County,columbia,CountyCodeColumbia,,CountyPlansColumbia,CountyTransport
 Coos County,coos,CountyCodeCoos,,CountyPlansCoos,CountyTransportCoos,48,0,0,0,0,2,51,1,11
 Crook County,crook,CountyCodeCrook,,CountyPlansCrook,CountyTransportCrook,1057,0,0,0,0,3,44,1,14
 Curry County,curry,CountyCodeCurry,,CountyPlansCurry,CountyTransportCurry,2,0,0,0,0,3,18,1,21
-Deschutes County,deschutes,,,CountyPlansDeschutes,CountyTransportDeschutes,0,0,0,0,0,7,92,1,23
-Douglas County,douglas,,,CountyPlansDouglas,CountyTransportDouglas,0,0,0,0,0,2,75,1,27
+Deschutes County,deschutes,,,CountyPlansDeschutes,CountyTransportDeschutes,0,0,0,0,0,75,24,1,23
+Douglas County,douglas,,,CountyPlansDouglas,CountyTransportDouglas,0,0,0,0,0,66,11,1,27
 Gilliam County,gilliam,CountyCodeGilliam,LocalGilliamCounty,CountyPlansGilliam,CountyTransportGilliam,1,0,1,0,0,2,6,2,1
 Grant County,grant,CountyCodeGrant,,CountyPlansGrant,CountyTransportGrant,31,0,0,0,0,3,2,1,1
-Harney County,harney,,,CountyPlansHarney,CountyTransportHarney,0,0,0,0,0,3,10,1,9
+Harney County,harney,,,CountyPlansHarney,CountyTransportHarney,0,0,0,0,0,12,1,1,9
 Hood River County,hood-river,CountyCodeHoodRiver,,CountyPlansHoodRiver,CountyTransportHoodRiver,88,0,0,0,0,3,15,4,22
 Jackson County,jackson,CountyCodeJackson,,CountyPlansJackson,CountyTransportJackson,4,0,0,0,0,4,56,1,24
 Jefferson County,jefferson,CountyCodeJefferson,,CountyPlansJefferson,CountyTransportJefferson,714,0,0,0,0,3,33,1,12
@@ -25,7 +25,7 @@ Malheur County,malheur,CountyCodeMalheur,,CountyPlansMalheur,CountyTransportMalh
 Marion County,marion,CountyCodeMarion,,CountyPlansMarion,CountyTransportMarion,12,0,0,0,0,6,50,1,18
 Morrow County,morrow,CountyCodeMorrow,,CountyPlansMorrow,CountyTransportMorrow,787,0,0,0,0,3,50,1,1
 Multnomah County,multnomah,CountyCodeMultnomah,,CountyPlansMultnomah,CountyTransportMultnomah,63,0,0,0,0,3,47,2,57
-Polk County,polk,,,CountyPlansPolk,CountyTransportPolk,0,0,0,0,0,3,39,1,35
+Polk County,polk,,,CountyPlansPolk,CountyTransportPolk,0,0,0,0,0,31,11,1,35
 Sherman County,sherman,CountyCodeSherman,,CountyPlansSherman,CountyTransportSherman,1,0,0,0,0,4,11,1,4
 Tillamook County,tillamook,CountyCodeTillamook,,CountyPlansTillamook,,50,0,0,0,0,2,23,0,22
 Umatilla County,umatilla,CountyCodeUmatilla,,CountyPlansUmatilla,CountyTransportUmatilla,900,0,0,0,0,7,48,4,17

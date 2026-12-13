@@ -59,6 +59,23 @@ def verify():
     changes = defaultdict(list)
     for r in table("amendments"):
         changes[r["file"], int(r["line"])].append((r["source"], int(r["offset"]), r["printed"]))
+    traces = defaultdict(list)
+    for report, key, position, content in [
+        ("commencements", "chapter", "offset", "printed"),
+        ("defined-terms", "citation", "offset", "term"),
+        ("definition-links", "citation", "offset", "term"),
+        ("historical-sections", "document", "start", "number"),
+    ]:
+        for r in table(report):
+            traces[(r["file"], int(r["line"]))].append(
+                (
+                    r[key],
+                    int(r[position]),
+                    r[content],
+                    int(r.get("stop", 0)),
+                    r.get("url") or r.get("source"),
+                )
+            )
     available = set()
     absent = set()
     appeals = 0
@@ -73,6 +90,15 @@ def verify():
         for src, start, printed in changes.pop((str(p), num), []):
             assert src == row["citation"] and row["text"].startswith(printed, start)
 
+        for key, start, printed, stop, url in traces.pop((str(p), num), []):
+            assert key == row["citation"] and url == row["source"], (key, url)
+            if stop:
+                assert (
+                    0 <= start < stop <= len(row["text"])
+                    and printed in row["text"][start : start + 60]
+                ), (p, key, start)
+            else:
+                assert row["text"].startswith(printed, start), (p, key, start)
         if row["citation"].startswith("Or Laws "):
             assert row["citation"] not in chapter_urls
             chapter_urls[row["citation"]] = row["source"]
@@ -95,7 +121,7 @@ def verify():
             absent.add((scope(book, r["target"]), r["target"]))
             if r["source"] == "PCC 29.60.070" and r["target"] == "PCC 22.20.030":
                 appeals += 1
-    assert not +evidence and not changes
+    assert not +evidence and not changes and not traces
     assert appeals == 2 and not refs and not other
     assert not absent.intersection(available), sorted(absent.intersection(available))[:10]
     assert len({j for j, c in available if c == "1.01.010"}) >= 2
@@ -116,6 +142,17 @@ def verify():
         if r["citation"] in chapter_urls:
             assert r["url"] == chapter_urls[r["citation"]], r
             assert session_sources[r["url"]] == r["sha256"] and int(r["characters"]) > 0
+    dated = defaultdict(set)
+    for item in table("commencements"):
+        if item["event"] == "effective_date":
+            dated[item["chapter"]].add(item["date"])
+    flagged = {r["chapter"]: r for r in table("commencement-gaps")}
+    assert set(dated) | set(flagged) == chapter_urls.keys()
+    for key, item in flagged.items():
+        assert item["url"] == chapter_urls[key]
+        assert item["printed_dates"] == "|".join(sorted(dated[key]))
+        assert (len(dated[key]) == 1) == (item["issue"] == "review_following_note")
+    assert all(len(ds) == 1 or key in flagged for key, ds in dated.items())
     assert len(chapter_urls) == len(chapters), "Missing chapter texts"
     print(len(tables), "books,", n, "records,", sum(counted.values()), "review rows checked")
 

@@ -211,3 +211,33 @@ and repeated labels. [Zoning](Zoning-headings.csv) and [Gresham](Gresham-heading
 report proposed PDF boundaries. An index and heading match can misidentify a
 reference or include surrounding text. The [rebuild guide](../tools/README.md)
 describes how to regenerate the tables and repeat the checks.
+
+## Following up on the 0.3.0 leads
+
+The [release delta](new-unmatched-v0.3.0.csv) compares counts by book,
+source citation, publication URL and target. Moving an entire entry to a
+new file leaves this identity unchanged. Repeated occurrences can shift
+within a document. The upstream stream is excluded from this comparison.
+
+[Reporter leads](reporter-leads.csv) require the same reporter, first page,
+a nearby parenthesized year, one inserted, deleted or changed volume digit
+and at least one shared title word after common words are removed. Verify
+the page image. For example, [Deschutes Ordinance 2010-024, exhibit A,
+page 5](https://scholarsbank.uoregon.edu/server/api/core/bitstreams/080afe00-20a3-40a8-8664-928934355d06/content#page=10)
+shows the reference to 15 Or App 621 in struck-through material. The party
+names and year point to [115 Or App 621](https://static.case.law/or-app/115/cases/0621-01.json).
+Keep the original detection and exclude it from current drafting complaints.
+
+[Definition links](definition-links.csv) follow explicit same-term references.
+Several editions, OCR, local scope and notes can obscure the intended definition.
+The statutory scan stops at the first standalone editorial note. A missing
+candidate does not establish an undefined term. [Findings](findings.csv)
+suggest an office for review. Agency names use the [January OAR compilation](https://secure.sos.state.or.us/oard/displayCompilation.action?compRsn=143)
+and may have changed. Confidence describes the textual lead only.
+
+The [chapter review list](commencement-gaps.csv) separates 29 chapters
+without a single recognized date from six with referendum or rejection
+language following a date. Approval, operation, repeal and emergency
+wording are distinct signals. [Historical ranges](historical-sections.csv)
+use archive catalogue dates and offsets in extracted text. Check the original
+pages for deletions, tables of contents, OCR errors and later amendments.

@@ -6,17 +6,18 @@
       "file": "000.jsonl",
       "first": "UO 1794/14167",
       "last": "UO 1794/5309",
-      "sha256": "ca60faf3328a84d3a9b950c699143df72a5c5207dac8e3549cdcbeb915f4e1e9"
+      "sha256": "b52a09eb5dff11ffd872d29c6902575b0b18dc8a81cc270d34929489a44694a6"
     }
   ],
   "distinct": 14,
   "kinds": {
-    "link": 10,
-    "planning_archive": 4
+    "link": 9,
+    "planning_archive": 5
   },
   "records": 14,
   "sources": {
     "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/1776839f-83dd-495d-8f9e-cf9dcd4e5769/content": "f40f6e59d270e25dc02336577570a240b7d1a942312457076948b59d5f7148b3",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/28337b75-17aa-4a0c-8aca-9e5bdecc4450/content": "a065b410ff368b63f7da886576c909d4530b07fc0bf33a2cdf8b35ba372b5e27",
     "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/33dbd1bd-d3ef-4bba-a89d-833900201470/content": "2fee3db4fc768b8b5b7f44b3ad8a5bc0c59c98f0b9e0fa70e79c387f39c6017a",
     "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/41ca228c-e3bc-4914-934b-b2a36601c657/content": "860690b866cde1dcc58c9b0b2c6cdf6634e51abe347a1c8cbf4a401eaeadf047",
     "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/7d05e7d7-108c-43e3-936f-81631b8c5e35/content": "f6a0f220949c73562e1f4bda900ae4b33b96b8134d98aaa77d858f58c638e923",

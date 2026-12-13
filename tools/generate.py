@@ -144,48 +144,50 @@ def statutes():
         )
         assert sum(a <= int(re.match(r"\d+", c).group()) <= b for c in chs) == count, (a, b)
     for ch in chs:
-        source = ors_url(ch)
-        doc = load(("extra/" if ch in FORMER else "ors_html/") + ch, source)
-        main = doc.xpath("//body")[0]
-        former = "(Former Provisions)" in clean(main.text_content())[:170]
-        printed = set()
-        contents = set()
-        pat = re.compile(r"^(" + ch + r"\.\d{3,4}[a-zA-Z]?)(?=\s|\[|$|\.)")
-        key = "ORS Chapter " + ch
-        label = key
-        kind = "history" if former else "heading"
-        buf = []
-        # Tables of contents use plain digits. Printed section numbers in the
-        # body are bold. Keep repeat versions instead of overwriting by number.
-        for node in main.xpath(".//p|.//h1|.//h2|.//h3|.//li[not(.//p)]"):
-            line = clean(node.text_content())
-            if not line:
-                continue
-            m = pat.match(line)
-            # Three printed headings lost their bold style across a line break.
-            unstyled = (
-                m
-                and m[1] in {"818.020", "285B.664", "283.327"}
-                and not key.startswith("ORS Chapter")
-            )
-            if m and (unstyled or node.xpath(".//b|.//strong")) and ch not in FORMER:
-                bold = clean("".join(node.xpath(".//b//text()|.//strong//text()")))
-                if unstyled:
-                    bold = line + " " + clean(node.getnext().text_content()).split(". (")[0]
-                if bold.startswith(m[1]):
-                    if buf:
-                        yield record(key, label, source, "\n".join(buf), kind)
-                    printed.add(m[1])
-                    key = "ORS " + m[1]
-                    label = bold[:350]
-                    kind = "history" if line[m.end() :].lstrip(". ").startswith("[") else "text"
-                    buf = []
-            if m and key.startswith("ORS Chapter"):
-                contents.add(m[1])
-            buf.append(line)
-        yield record(key, label, source, "\n".join(buf), kind)
-        if contents - printed and not former:
-            raise ValueError((ch, contents - printed))
+        yield from statute_chapter(ch)
+
+
+def statute_chapter(ch):
+    source = ors_url(ch)
+    doc = load(("extra/" if ch in FORMER else "ors_html/") + ch, source)
+    main = doc.xpath("//body")[0]
+    former = "(Former Provisions)" in clean(main.text_content())[:170]
+    printed = set()
+    contents = set()
+    pat = re.compile(r"^(" + ch + r"\.\d{3,4}[a-zA-Z]?)(?=\s|\[|$|\.)")
+    key = "ORS Chapter " + ch
+    label = key
+    kind = "history" if former else "heading"
+    buf = []
+    # Tables of contents use plain digits. Printed section numbers in the
+    # body are bold. Keep repeat versions instead of overwriting by number.
+    for node in main.xpath(".//p|.//h1|.//h2|.//h3|.//li[not(.//p)]"):
+        line = clean(node.text_content())
+        if not line:
+            continue
+        m = pat.match(line)
+        # Three printed headings lost their bold style across a line break.
+        unstyled = (
+            m and m[1] in {"818.020", "285B.664", "283.327"} and not key.startswith("ORS Chapter")
+        )
+        if m and (unstyled or node.xpath(".//b|.//strong")) and ch not in FORMER:
+            bold = clean("".join(node.xpath(".//b//text()|.//strong//text()")))
+            if unstyled:
+                bold = line + " " + clean(node.getnext().text_content()).split(". (")[0]
+            if bold.startswith(m[1]):
+                if buf:
+                    yield record(key, label, source, "\n".join(buf), kind)
+                printed.add(m[1])
+                key = "ORS " + m[1]
+                label = bold[:350]
+                kind = "history" if line[m.end() :].lstrip(". ").startswith("[") else "text"
+                buf = []
+        if m and key.startswith("ORS Chapter"):
+            contents.add(m[1])
+        buf.append(line)
+    yield record(key, label, source, "\n".join(buf), kind)
+    if contents - printed and not former:
+        raise ValueError((ch, contents - printed))
 
 
 def constitution():
@@ -283,7 +285,7 @@ BOOKS = {
 }
 
 
-def generate(name):
+def generate(name, *, candidate=False):
     SOURCES.clear()
     records = sorted(BOOKS[name](), key=lambda r: r["citation"])
     if not records:
@@ -297,7 +299,7 @@ def generate(name):
         "SessionLaws": 144,
         "AdministrativeRules": 40768,
     }
-    if name in expected and len(records) != expected[name]:
+    if not candidate and name in expected and len(records) != expected[name]:
         raise ValueError(f"Recheck {name} source counts before updating snapshot")
     data = OUT / name
     data.mkdir(parents=True, exist_ok=True)

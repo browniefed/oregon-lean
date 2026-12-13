@@ -28,11 +28,15 @@ jobs:
       - name: Reproduce the review queues
         run: |
           python tools/history.py
+          python tools/events.py
+          python tools/definitions.py
+          python tools/archive_sections.py
           python tools/audit.py
+          python tools/reporter_leads.py
           python tools/diagnostics.py
           python tools/report.py
           python tools/verify.py
-          git diff --exit-code --stat -- audit
+          git diff --exit-code --stat -- audit Metro/Historical.jsonl
       - name: Exercise the public API
         run: |
           python tools/index_law.py
