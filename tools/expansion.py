@@ -74,6 +74,18 @@ def anchors(d):
     if d["citation"] == "UO 1794/15467":
         yield "Ordinance 45", t.index("ORDINANCE NO. 45"), len(t)
         return
+    # This archive combines a plan, ordinances and other material. Bound
+    # extraction to the zoning and subdivision enactments in the packet.
+    if d["citation"] == "UO 1794/9085":
+        for start, end in [
+            ("ARTICLE 1. INTRODUCTORY PROVISIONS\n1.10 Title.", "day Of~<>r-"),
+            ("Ordinance No. 18\nCity of Ukiah. Oregon\nSECTION 1.", "OROINANCE NO.~\nCITY OF UKIAH"),
+            ("MOBILE HOME PARK QROINANCE\nSECTION I.", "PPROVED AND ADOPTED by the Ukiah City Council"),
+        ]:
+            a = t.index(start)
+            for number, left, right in anchors({**d, "citation": "", "text": t[a:t.index(end, a)]}):
+                yield number, a+left, a+right
+        return
     # Coburg's code uses Roman article numbers including subdivision X.II.
     # Keep the two editions and repeated labels separate.
     if d["source"].endswith("/media/8161") or d["citation"] == "UO 1794/2868":
@@ -111,6 +123,8 @@ def references(d):
 
 
 def build():
+    from city_books import add_book, catalog
+    books = {}
     cities = {r["city"]: r for r in csvrows(AUDIT / "cities.csv")}
     target = csvrows(TOOLS / "expansion-cities.csv")
     names = {r["city"] for r in target}
@@ -119,6 +133,9 @@ def build():
         raise ValueError("Check the original gap inventory and acquisition cohort")
     reuse = defaultdict(set)
     for row in csvrows(TOOLS / "expansion-reuse.csv"):
+        # Haines hosts the Baker County nuisance ordinance on its homepage.
+        if row["city"] == "Haines" and row["citation"] == "Publication 022ca433d20878e0":
+            raise ValueError("Baker County ordinance is outside the Haines city scope")
         key = row["citation"], row["kind"]
         if row["city"] not in names or key in reuse[row["city"]]:
             raise ValueError(row)
@@ -178,6 +195,7 @@ def build():
                     review.append([name, d["citation"], d["source"], number, start,
                                    "ambiguous" if matches else "unmatched", matches, context])
         segments.sort(key=lambda r: (r["number"], r["document"], r["start"]))
+        add_book(files, books, slug, docs, segments)
         idx = DATA / "Index" / (slug+".jsonl")
         files[idx] = "".join(compact(r)+"\n" for r in segments)
         citations.extend([name, r["number"], r["document"], r["start"], r["stop"]] for r in segments)
@@ -231,6 +249,7 @@ def cities : Array City := #[
     files[AUDIT / "expansion-remaining.csv"] = csvtext(
         "city slug profile website directory_code", [[name] + [cities[name][k] for k in
             ("slug", "profile", "website", "directory_code")] for name in sorted(missing - names)])
+    catalog(files, books, cities, summary)
     return files
 
 
@@ -242,7 +261,7 @@ if __name__ == "__main__":
         if args.check:
             if not path.exists() or path.read_bytes() != contents.encode():
                 raise SystemExit(f"Stale or missing output {path}")
-        else:
+        elif not path.exists() or path.read_bytes() != contents.encode():
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(contents)
     print("Verified 80 city inventories with 29 outside this cohort" if args.check else "Built 80 city inventories")

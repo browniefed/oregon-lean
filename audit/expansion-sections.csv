@@ -11941,137 +11941,93 @@ Fossil,9.1,Publication 95331563df285582,98385,98596
 Fossil,9.2,Publication 95331563df285582,98596,98889
 Fossil,9.3,Publication 95331563df285582,98889,99752
 Fossil,9.4,Publication 95331563df285582,99752,101621
-Gaston,0.5,Publication ae8791826b53895d,6468,6657
+Gaston,0.5,Expansion 94f4e41a8a72adba,12630,13842
 Gaston,1,Publication e5cf2d253839b820,673,1506
 Gaston,10,Publication e5cf2d253839b820,14148,14621
 Gaston,102.314.01,Publication f79ce36a986d0c7b,111723,116107
 Gaston,11,Publication e5cf2d253839b820,14621,14818
-Gaston,11-1,Publication ae8791826b53895d,1203,1253
-Gaston,11-10,Publication ae8791826b53895d,10971,11006
-Gaston,11-22,Publication ae8791826b53895d,29400,29435
-Gaston,11-23,Publication ae8791826b53895d,30969,31313
 Gaston,11-25,Publication f79ce36a986d0c7b,36850,38277
-Gaston,11-26,Publication ae8791826b53895d,35382,36204
-Gaston,11-27,Publication ae8791826b53895d,36204,36243
-Gaston,11-29,Publication ae8791826b53895d,39449,40054
-Gaston,11-38,Publication ae8791826b53895d,54556,56012
-Gaston,11-39,Publication ae8791826b53895d,56285,56971
-Gaston,11-4,Publication ae8791826b53895d,4031,4065
-Gaston,11-47,Publication ae8791826b53895d,70912,74198
-Gaston,11-50,Publication ae8791826b53895d,77306,78205
-Gaston,11-59,Publication ae8791826b53895d,94550,94585
-Gaston,11-61,Publication ae8791826b53895d,97473,97766
-Gaston,11-7,Publication ae8791826b53895d,7431,7476
-Gaston,11-8,Publication ae8791826b53895d,8752,8848
 Gaston,12,Publication e5cf2d253839b820,14818,14874
 Gaston,13,Publication e5cf2d253839b820,14874,15423
-Gaston,152.201.01,Publication ae8791826b53895d,3259,4031
-Gaston,152.202.01,Publication ae8791826b53895d,4073,4361
-Gaston,152.202.02,Publication ae8791826b53895d,4361,4719
-Gaston,152.202.04,Publication ae8791826b53895d,269,355
-Gaston,152.202.04,Publication ae8791826b53895d,5458,5896
-Gaston,152.202.05,Publication ae8791826b53895d,5896,6082
-Gaston,152.202.06,Publication ae8791826b53895d,6082,6468
-Gaston,152.202.07,Publication ae8791826b53895d,355,486
-Gaston,152.202.07,Publication ae8791826b53895d,6657,7431
-Gaston,152.203,Publication ae8791826b53895d,7476,7525
-Gaston,152.203.01,Publication ae8791826b53895d,7525,7801
-Gaston,152.203.02,Publication ae8791826b53895d,7801,8145
-Gaston,152.203.03,Publication ae8791826b53895d,8145,8752
-Gaston,152.203.04,Publication ae8791826b53895d,497,542
-Gaston,152.203.04,Publication ae8791826b53895d,8848,9476
-Gaston,152.203.05,Publication ae8791826b53895d,542,604
-Gaston,152.203.05,Publication ae8791826b53895d,9476,9626
-Gaston,152.203.06,Publication ae8791826b53895d,9626,10258
-Gaston,152.203.07,Publication ae8791826b53895d,604,654
-Gaston,152.203.07,Publication ae8791826b53895d,10258,10971
-Gaston,152.204,Publication ae8791826b53895d,11006,11058
-Gaston,152.204.01,Publication ae8791826b53895d,11058,11447
-Gaston,152.204.02,Publication ae8791826b53895d,11447,11830
-Gaston,152.204.03,Publication ae8791826b53895d,11830,12743
-Gaston,152.204.05,Publication ae8791826b53895d,687,818
-Gaston,152.204.05,Publication ae8791826b53895d,13330,13514
-Gaston,152.204.06,Publication ae8791826b53895d,13514,14255
-Gaston,152.204.07,Publication ae8791826b53895d,818,889
-Gaston,152.204.07,Publication ae8791826b53895d,14255,14799
-Gaston,152.205,Publication ae8791826b53895d,14799,14849
-Gaston,152.205.02,Publication ae8791826b53895d,15184,15749
-Gaston,152.205.03,Publication ae8791826b53895d,15749,16394
-Gaston,152.205.04,Publication ae8791826b53895d,16673,17287
-Gaston,152.205.05,Publication ae8791826b53895d,17287,17475
-Gaston,152.205.06,Publication ae8791826b53895d,17475,18259
-Gaston,152.205.07,Publication ae8791826b53895d,933,1203
-Gaston,152.205.07,Publication ae8791826b53895d,18259,19878
-Gaston,152.206,Publication ae8791826b53895d,19878,19920
-Gaston,152.206.01,Publication ae8791826b53895d,1253,1314
-Gaston,152.206.01,Publication ae8791826b53895d,19920,20331
-Gaston,152.206.02,Publication ae8791826b53895d,20331,20658
-Gaston,152.206.03,Publication ae8791826b53895d,20658,20972
-Gaston,152.206.03,Publication ae8791826b53895d,20972,21357
-Gaston,152.206.04,Publication ae8791826b53895d,21357,21549
-Gaston,152.206.05,Publication ae8791826b53895d,21549,21750
-Gaston,152.206.06,Publication ae8791826b53895d,1407,1592
-Gaston,152.206.06,Publication ae8791826b53895d,21750,26935
-Gaston,152.206.07,Publication ae8791826b53895d,26935,29094
-Gaston,152.206.08,Publication ae8791826b53895d,29094,29400
-Gaston,152.207,Publication ae8791826b53895d,29435,29477
-Gaston,152.207.02,Publication ae8791826b53895d,29496,30969
-Gaston,152.207.03,Publication ae8791826b53895d,31313,32052
-Gaston,152.207.04,Publication ae8791826b53895d,32052,33600
-Gaston,152.207.05,Publication ae8791826b53895d,1680,1787
-Gaston,152.207.05,Publication ae8791826b53895d,33600,33715
-Gaston,152.207.06,Publication ae8791826b53895d,33715,34346
-Gaston,152.207.07,Publication ae8791826b53895d,34346,35382
-Gaston,152.208,Publication ae8791826b53895d,36243,36285
-Gaston,152.208.01,Publication ae8791826b53895d,1787,1878
-Gaston,152.208.01,Publication ae8791826b53895d,36285,36618
-Gaston,152.208.02,Publication ae8791826b53895d,36618,38382
-Gaston,152.208.03,Publication ae8791826b53895d,38382,38943
-Gaston,152.208.04,Publication ae8791826b53895d,38943,39449
-Gaston,152.208.05,Publication ae8791826b53895d,40054,40557
-Gaston,152.208.06,Publication ae8791826b53895d,40557,42216
-Gaston,152.208.07,Publication ae8791826b53895d,1889,1999
-Gaston,152.208.07,Publication ae8791826b53895d,42216,42972
-Gaston,152.209.01,Publication ae8791826b53895d,42980,44202
-Gaston,152.209.02,Publication ae8791826b53895d,1999,2057
-Gaston,152.209.02,Publication ae8791826b53895d,44202,50517
-Gaston,152.209.03,Publication ae8791826b53895d,53860,54556
-Gaston,152.209.04,Publication ae8791826b53895d,56012,56285
-Gaston,152.209.05,Publication ae8791826b53895d,56971,59379
-Gaston,152.209.06,Publication ae8791826b53895d,59379,62217
-Gaston,152.209.07,Publication ae8791826b53895d,2083,2164
-Gaston,152.209.07,Publication ae8791826b53895d,62217,70912
-Gaston,152.209.08,Publication ae8791826b53895d,74198,74910
-Gaston,152.209.09,Publication ae8791826b53895d,74910,75749
-Gaston,152.209.10,Publication ae8791826b53895d,75749,76746
-Gaston,152.209.11,Publication ae8791826b53895d,76746,77306
-Gaston,152.210,Publication ae8791826b53895d,78205,78252
-Gaston,152.210.01,Publication ae8791826b53895d,2411,2454
-Gaston,152.210.01,Publication ae8791826b53895d,2599,2682
-Gaston,152.210.01,Publication ae8791826b53895d,78252,79072
-Gaston,152.210.03,Publication ae8791826b53895d,79072,79835
-Gaston,152.210.04,Publication ae8791826b53895d,2480,2524
-Gaston,152.210.04,Publication ae8791826b53895d,79835,82736
-Gaston,152.210.05,Publication ae8791826b53895d,82736,83215
-Gaston,152.210.06,Publication ae8791826b53895d,2556,2599
-Gaston,152.210.06,Publication ae8791826b53895d,89090,91835
-Gaston,152.210.07,Publication ae8791826b53895d,91835,92378
-Gaston,152.211,Publication ae8791826b53895d,92378,92417
-Gaston,152.211.01,Publication ae8791826b53895d,92417,92836
-Gaston,152.211.02,Publication ae8791826b53895d,2701,2742
-Gaston,152.211.02,Publication ae8791826b53895d,92836,93017
-Gaston,152.211.03,Publication ae8791826b53895d,93017,93253
-Gaston,152.211.04,Publication ae8791826b53895d,93253,93795
-Gaston,152.211.05,Publication ae8791826b53895d,93795,94054
-Gaston,152.211.06,Publication ae8791826b53895d,94054,94216
-Gaston,152.211.07,Publication ae8791826b53895d,94216,94550
-Gaston,152.212,Publication ae8791826b53895d,94585,94628
-Gaston,152.212.01,Publication ae8791826b53895d,94628,94890
-Gaston,152.212.02,Publication ae8791826b53895d,94890,95306
-Gaston,152.212.03,Publication ae8791826b53895d,2949,3000
-Gaston,152.212.03,Publication ae8791826b53895d,95306,96710
-Gaston,152.212.06,Publication ae8791826b53895d,3032,3228
-Gaston,152.212.06,Publication ae8791826b53895d,97766,98160
+Gaston,152.201,Expansion 94f4e41a8a72adba,9090,9994
+Gaston,152.202,Expansion 94f4e41a8a72adba,9994,10574
+Gaston,152.202.02,Expansion 94f4e41a8a72adba,10574,10950
+Gaston,152.202.03,Expansion 94f4e41a8a72adba,10950,11533
+Gaston,152.202.04,Expansion 94f4e41a8a72adba,11731,12187
+Gaston,152.202.05,Expansion 94f4e41a8a72adba,12187,12408
+Gaston,152.202.06,Expansion 94f4e41a8a72adba,12408,12630
+Gaston,152.203,Expansion 94f4e41a8a72adba,13842,14388
+Gaston,152.203.02,Expansion 94f4e41a8a72adba,14388,14763
+Gaston,152.203.03,Expansion 94f4e41a8a72adba,14763,15345
+Gaston,152.203.05,Expansion 94f4e41a8a72adba,16146,16298
+Gaston,152.203.06,Expansion 94f4e41a8a72adba,16298,16954
+Gaston,152.203.07,Expansion 94f4e41a8a72adba,16954,17732
+Gaston,152.204,Expansion 94f4e41a8a72adba,17732,17785
+Gaston,152.204.01,Expansion 94f4e41a8a72adba,17785,18180
+Gaston,152.204.02,Expansion 94f4e41a8a72adba,18180,18583
+Gaston,152.204.03,Expansion 94f4e41a8a72adba,18583,19253
+Gaston,152.204.04,Expansion 94f4e41a8a72adba,19541,20179
+Gaston,152.204.05,Expansion 94f4e41a8a72adba,20179,20378
+Gaston,152.204.06,Expansion 94f4e41a8a72adba,20378,21909
+Gaston,152.205,Expansion 94f4e41a8a72adba,21909,21960
+Gaston,152.205.01,Expansion 94f4e41a8a72adba,21960,22304
+Gaston,152.205.02,Expansion 94f4e41a8a72adba,22304,22931
+Gaston,152.205.03,Expansion 94f4e41a8a72adba,22931,23618
+Gaston,152.205.04,Expansion 94f4e41a8a72adba,23889,24513
+Gaston,152.205.05,Expansion 94f4e41a8a72adba,24513,24708
+Gaston,152.205.06,Expansion 94f4e41a8a72adba,24708,27289
+Gaston,152.206,Expansion 94f4e41a8a72adba,27289,27780
+Gaston,152.206.02,Expansion 94f4e41a8a72adba,27780,28154
+Gaston,152.206.03,Expansion 94f4e41a8a72adba,28154,28474
+Gaston,152.206.03,Expansion 94f4e41a8a72adba,28474,28889
+Gaston,152.206.04,Expansion 94f4e41a8a72adba,28889,29083
+Gaston,152.206.05,Expansion 94f4e41a8a72adba,29083,29286
+Gaston,152.206.06,Expansion 94f4e41a8a72adba,29286,34717
+Gaston,152.206.07,Expansion 94f4e41a8a72adba,34717,37113
+Gaston,152.206.08,Expansion 94f4e41a8a72adba,37113,37428
+Gaston,152.207,Expansion 94f4e41a8a72adba,37428,37513
+Gaston,152.207.01,Expansion 94f4e41a8a72adba,37513,37886
+Gaston,152.207.02,Expansion 94f4e41a8a72adba,37886,39759
+Gaston,152.207.03,Expansion 94f4e41a8a72adba,39759,39972
+Gaston,152.207.04,Expansion 94f4e41a8a72adba,39972,42198
+Gaston,152.207.05,Expansion 94f4e41a8a72adba,42198,42315
+Gaston,152.207.06,Expansion 94f4e41a8a72adba,42315,45209
+Gaston,152.208,Expansion 94f4e41a8a72adba,45209,45588
+Gaston,152.208.02,Expansion 94f4e41a8a72adba,45588,47931
+Gaston,152.208.04,Expansion 94f4e41a8a72adba,47931,49454
+Gaston,152.208.05,Expansion 94f4e41a8a72adba,49454,49969
+Gaston,152.208.06,Expansion 94f4e41a8a72adba,49969,51901
+Gaston,152.208.07,Expansion 94f4e41a8a72adba,51901,52731
+Gaston,152.209,Expansion 94f4e41a8a72adba,52731,52934
+Gaston,152.209.02,Expansion 94f4e41a8a72adba,52934,65741
+Gaston,152.209.03,Expansion 94f4e41a8a72adba,65741,68285
+Gaston,152.209.04,Expansion 94f4e41a8a72adba,68285,68874
+Gaston,152.209.05,Expansion 94f4e41a8a72adba,68874,72591
+Gaston,152.209.06,Expansion 94f4e41a8a72adba,72591,89788
+Gaston,152.209.08,Expansion 94f4e41a8a72adba,89788,90536
+Gaston,152.209.09,Expansion 94f4e41a8a72adba,90536,91609
+Gaston,152.209.10,Expansion 94f4e41a8a72adba,91609,92640
+Gaston,152.209.11,Expansion 94f4e41a8a72adba,92640,94134
+Gaston,152.210,Expansion 94f4e41a8a72adba,94134,94181
+Gaston,152.210.01,Expansion 94f4e41a8a72adba,94181,94660
+Gaston,152.210.02,Expansion 94f4e41a8a72adba,94660,95075
+Gaston,152.210.03,Expansion 94f4e41a8a72adba,95075,96190
+Gaston,152.210.04,Expansion 94f4e41a8a72adba,96190,97880
+Gaston,152.210.07,Expansion 94f4e41a8a72adba,109816,110379
+Gaston,152.211,Expansion 94f4e41a8a72adba,110379,110419
+Gaston,152.211.01,Expansion 94f4e41a8a72adba,110419,111212
+Gaston,152.211.02,Expansion 94f4e41a8a72adba,111212,111710
+Gaston,152.211.03,Expansion 94f4e41a8a72adba,111710,111948
+Gaston,152.211.04,Expansion 94f4e41a8a72adba,111948,112513
+Gaston,152.211.05,Expansion 94f4e41a8a72adba,112513,112810
+Gaston,152.211.06,Expansion 94f4e41a8a72adba,112810,113332
+Gaston,152.212,Expansion 94f4e41a8a72adba,113332,113685
+Gaston,152.212.02,Expansion 94f4e41a8a72adba,113685,114105
+Gaston,152.212.03,Expansion 94f4e41a8a72adba,114105,115493
+Gaston,152.212.04,Expansion 94f4e41a8a72adba,115493,115651
+Gaston,152.212.05,Expansion 94f4e41a8a72adba,115651,117225
+Gaston,152.212.06,Expansion 94f4e41a8a72adba,7148,9090
+Gaston,152.212.06,Expansion 94f4e41a8a72adba,117225,117628
 Gaston,152.301.01,Publication f79ce36a986d0c7b,4549,5163
 Gaston,152.301.02,Publication f79ce36a986d0c7b,5163,5629
 Gaston,152.301.03,Publication f79ce36a986d0c7b,166,264
@@ -12197,6 +12153,9 @@ Gaston,152.315.02,Publication f79ce36a986d0c7b,117045,117209
 Gaston,152.315.03,Publication f79ce36a986d0c7b,2886,2970
 Gaston,152.315.03,Publication f79ce36a986d0c7b,117750,118170
 Gaston,152.315.04,Publication f79ce36a986d0c7b,118170,118428
+Gaston,152.316,Expansion 94f4e41a8a72adba,11533,11731
+Gaston,152.316,Expansion 94f4e41a8a72adba,15345,16146
+Gaston,152.316,Expansion 94f4e41a8a72adba,23618,23889
 Gaston,152.316,Publication f79ce36a986d0c7b,118428,118469
 Gaston,152.316.01,Publication f79ce36a986d0c7b,118469,119714
 Gaston,152.316.02,Publication f79ce36a986d0c7b,3087,3174
@@ -12237,20 +12196,15 @@ Gaston,152.410,Publication f79ce36a986d0c7b,137190,137470
 Gaston,2,Publication 5304dec40153db2c,2976,4339
 Gaston,2,Publication e5cf2d253839b820,1506,2622
 Gaston,2.20,Publication f79ce36a986d0c7b,36215,36850
-Gaston,27.98,Publication 7f01038cc5d01efd,48718,62548
 Gaston,3,Publication e5cf2d253839b820,2622,3838
 Gaston,3.2,Publication f79ce36a986d0c7b,70568,70605
 Gaston,4,Publication e5cf2d253839b820,3838,4315
 Gaston,4,Publication e5cf2d253839b820,4315,5780
+Gaston,452.205.07,Expansion 94f4e41a8a72adba,477,3395
 Gaston,5,Publication e5cf2d253839b820,5780,6166
-Gaston,503-682-9361,Publication 7f01038cc5d01efd,155,24563
-Gaston,52.204.04,Publication ae8791826b53895d,12743,13330
-Gaston,52.205.01,Publication ae8791826b53895d,14849,15184
-Gaston,52.212.05,Publication ae8791826b53895d,96710,97473
 Gaston,52.303.03,Publication f79ce36a986d0c7b,41108,41837
 Gaston,52.303.07,Publication f79ce36a986d0c7b,38608,41051
 Gaston,6,Publication e5cf2d253839b820,6166,6620
-Gaston,6.400,Publication 7f01038cc5d01efd,24563,48718
 Gaston,7,Publication e5cf2d253839b820,6620,7969
 Gaston,8,Publication e5cf2d253839b820,7969,8248
 Gaston,9,Publication e5cf2d253839b820,8248,14148
@@ -16612,56 +16566,94 @@ Grass Valley,9.6,UO 1794/14645,7981,8874
 Grass Valley,9.8,UO 1794/14645,8874,9074
 Grass Valley,9.8,UO 1794/14645,9309,10129
 Grass Valley,9.9,UO 1794/14645,10129,12708
-Greenhorn,1,Publication 3531447341d4e859,796,1141
-Greenhorn,11,Publication 3531447341d4e859,1520,1969
-Greenhorn,15,Publication 3531447341d4e859,1969,2221
-Greenhorn,17,Publication 3531447341d4e859,2221,2972
-Greenhorn,19,Publication 3531447341d4e859,2972,3144
-Greenhorn,20,Publication 3531447341d4e859,3144,3378
-Greenhorn,21,Publication 3531447341d4e859,3378,3584
-Greenhorn,22,Publication 3531447341d4e859,3584,3754
-Greenhorn,23,Publication 3531447341d4e859,3754,4218
-Greenhorn,27,Publication 3531447341d4e859,4218,4368
-Greenhorn,28,Publication 3531447341d4e859,4368,4932
-Greenhorn,29,Publication 3531447341d4e859,4932,4991
-Greenhorn,30,Publication 3531447341d4e859,4991,5033
-Greenhorn,31,Publication 3531447341d4e859,5033,5120
-Greenhorn,32,Publication 3531447341d4e859,5120,6546
-Greenhorn,43,Publication 3531447341d4e859,6546,6800
-Greenhorn,45,Publication 3531447341d4e859,6800,6930
-Greenhorn,6,Publication 3531447341d4e859,1141,1520
-Haines,1,Publication 022ca433d20878e0,816,887
-Haines,11,Publication a7a38c5d9d486e65,4763,5464
-Haines,14,Publication a7a38c5d9d486e65,5464,6130
-Haines,17,Publication a7a38c5d9d486e65,6130,6461
-Haines,18,Publication a7a38c5d9d486e65,6461,6583
-Haines,19,Publication a7a38c5d9d486e65,6583,6892
-Haines,2,Publication 022ca433d20878e0,887,998
-Haines,2,Publication a7a38c5d9d486e65,735,883
-Haines,20,Publication a7a38c5d9d486e65,6892,9345
-Haines,23,Publication a7a38c5d9d486e65,9345,9533
-Haines,24,Publication a7a38c5d9d486e65,9533,9730
-Haines,25,Publication a7a38c5d9d486e65,9730,10185
-Haines,26,Publication a7a38c5d9d486e65,10185,11071
-Haines,27,Publication a7a38c5d9d486e65,11071,12294
-Haines,28,Publication a7a38c5d9d486e65,12294,12586
-Haines,29,Publication a7a38c5d9d486e65,12586,13671
-Haines,3,Publication 022ca433d20878e0,998,3887
-Haines,3,Publication a7a38c5d9d486e65,883,1079
-Haines,30,Publication a7a38c5d9d486e65,13671,14037
-Haines,31,Publication a7a38c5d9d486e65,14037,14457
-Haines,32,Publication a7a38c5d9d486e65,14457,14740
-Haines,33,Publication a7a38c5d9d486e65,14740,14922
-Haines,34,Publication a7a38c5d9d486e65,14922,15375
-Haines,36,Publication a7a38c5d9d486e65,15375,15513
-Haines,4,Publication a7a38c5d9d486e65,1079,2742
-Haines,4.1,Publication 022ca433d20878e0,4312,7008
-Haines,4.3,Publication 022ca433d20878e0,7008,8028
-Haines,4.4,Publication 022ca433d20878e0,8028,9252
-Haines,4.5,Publication 022ca433d20878e0,9252,13778
-Haines,5,Publication a7a38c5d9d486e65,2742,3209
-Haines,6,Publication a7a38c5d9d486e65,3209,4251
-Haines,9,Publication a7a38c5d9d486e65,4251,4763
+Greenhorn,10,Expansion 27edd496e50ac360,1128,1645
+Greenhorn,11,Expansion 27edd496e50ac360,1645,1732
+Greenhorn,12,Expansion 27edd496e50ac360,1732,1944
+Greenhorn,14,Expansion 27edd496e50ac360,1944,2147
+Greenhorn,15,Expansion 27edd496e50ac360,2147,2289
+Greenhorn,16,Expansion 27edd496e50ac360,2289,2486
+Greenhorn,17,Expansion 27edd496e50ac360,2486,3230
+Greenhorn,19,Expansion 27edd496e50ac360,3230,3440
+Greenhorn,20,Expansion 27edd496e50ac360,3440,4033
+Greenhorn,21,Expansion 27edd496e50ac360,4033,4244
+Greenhorn,22,Expansion 27edd496e50ac360,4244,5272
+Greenhorn,28,Expansion 27edd496e50ac360,5272,7302
+Greenhorn,30,Expansion 27edd496e50ac360,7302,7695
+Greenhorn,31,Expansion 27edd496e50ac360,7695,7882
+Greenhorn,32,Expansion 27edd496e50ac360,7882,8839
+Greenhorn,34,Expansion 27edd496e50ac360,8839,9624
+Greenhorn,40,Expansion 27edd496e50ac360,9624,9778
+Greenhorn,41,Expansion 27edd496e50ac360,9778,10076
+Greenhorn,43,Expansion 27edd496e50ac360,10076,10170
+Greenhorn,44,Expansion 27edd496e50ac360,10170,10345
+Greenhorn,45,Expansion 27edd496e50ac360,10345,10479
+Greenhorn,5,Expansion 27edd496e50ac360,489,896
+Greenhorn,9,Expansion 27edd496e50ac360,896,1128
+Haines,1,Expansion 0feef981d9c8ac66,98,358
+Haines,1,Expansion 0feef981d9c8ac66,24003,24899
+Haines,1,Expansion 13ac79244e064699,651,762
+Haines,10,Expansion 0feef981d9c8ac66,8560,10453
+Haines,10,Expansion 0feef981d9c8ac66,23008,24003
+Haines,10,Expansion 13ac79244e064699,5116,5375
+Haines,11,Expansion 13ac79244e064699,5375,5608
+Haines,12,Expansion 0feef981d9c8ac66,10453,10570
+Haines,12,Expansion 0feef981d9c8ac66,24899,25007
+Haines,12,Expansion 13ac79244e064699,5608,6059
+Haines,13,Expansion 0feef981d9c8ac66,10570,10857
+Haines,13,Expansion 0feef981d9c8ac66,25007,25295
+Haines,13,Expansion 13ac79244e064699,6059,6377
+Haines,14,Expansion 0feef981d9c8ac66,10857,11322
+Haines,14,Expansion 0feef981d9c8ac66,25295,25759
+Haines,14,Expansion 13ac79244e064699,6377,7350
+Haines,15,Expansion 0feef981d9c8ac66,11322,14674
+Haines,15,Expansion 0feef981d9c8ac66,25759,26265
+Haines,15,Expansion 13ac79244e064699,7350,7636
+Haines,16,Expansion 0feef981d9c8ac66,26265,26592
+Haines,16,Expansion 13ac79244e064699,7636,8336
+Haines,17,Expansion 0feef981d9c8ac66,26592,27417
+Haines,17,Expansion 13ac79244e064699,8336,8668
+Haines,18,Expansion 0feef981d9c8ac66,27417,28176
+Haines,18,Expansion 13ac79244e064699,8668,8944
+Haines,19,Expansion 13ac79244e064699,8944,9522
+Haines,2,Expansion 0feef981d9c8ac66,358,3065
+Haines,2,Expansion 0feef981d9c8ac66,14674,17385
+Haines,2,Expansion 13ac79244e064699,762,912
+Haines,20,Expansion 13ac79244e064699,9522,10738
+Haines,21,Expansion 13ac79244e064699,10738,11681
+Haines,22,Expansion 13ac79244e064699,11681,13485
+Haines,23,Expansion 13ac79244e064699,13485,13677
+Haines,24,Expansion 13ac79244e064699,13677,13879
+Haines,25,Expansion 13ac79244e064699,13879,14603
+Haines,26,Expansion 13ac79244e064699,14603,15511
+Haines,27,Expansion 13ac79244e064699,15511,16750
+Haines,28,Expansion 13ac79244e064699,16750,17043
+Haines,29,Expansion 13ac79244e064699,17043,18407
+Haines,3,Expansion 0feef981d9c8ac66,3065,4730
+Haines,3,Expansion 0feef981d9c8ac66,17385,19055
+Haines,3,Expansion 13ac79244e064699,912,1381
+Haines,30,Expansion 13ac79244e064699,18407,18780
+Haines,31,Expansion 13ac79244e064699,18780,19217
+Haines,32,Expansion 13ac79244e064699,19217,19506
+Haines,33,Expansion 13ac79244e064699,19506,19690
+Haines,34,Expansion 13ac79244e064699,19690,19886
+Haines,35,Expansion 13ac79244e064699,19886,20150
+Haines,36,Expansion 13ac79244e064699,20150,20289
+Haines,4,Expansion 0feef981d9c8ac66,4730,4908
+Haines,4,Expansion 0feef981d9c8ac66,19055,19234
+Haines,4,Expansion 13ac79244e064699,1381,3288
+Haines,5,Expansion 0feef981d9c8ac66,4908,5092
+Haines,5,Expansion 0feef981d9c8ac66,19234,19418
+Haines,5,Expansion 13ac79244e064699,3288,3770
+Haines,6,Expansion 0feef981d9c8ac66,5092,5469
+Haines,6,Expansion 0feef981d9c8ac66,19418,19915
+Haines,6,Expansion 13ac79244e064699,3770,4248
+Haines,7,Expansion 0feef981d9c8ac66,5469,6272
+Haines,7,Expansion 0feef981d9c8ac66,19915,20718
+Haines,7,Expansion 13ac79244e064699,4248,4551
+Haines,8,Expansion 0feef981d9c8ac66,6272,8560
+Haines,8,Expansion 0feef981d9c8ac66,20718,23008
+Haines,8,Expansion 13ac79244e064699,4551,4854
+Haines,9,Expansion 13ac79244e064699,4854,5116
 Hood River,1,Publication e471e9e764db5ba1,2890,3094
 Hood River,1.01.010,Expansion c5e0ece3bd68c1c7,0,140
 Hood River,1.01.020,Expansion 4180149da3dee3f2,0,755
@@ -17514,58 +17506,113 @@ Island City,9.03,Publication 9fc7c7d1a30ef85a,5366,5457
 Island City,9.03,Publication 9fc7c7d1a30ef85a,100885,101736
 Island City,9.04,Publication 9fc7c7d1a30ef85a,5457,5729
 Island City,9.04,Publication 9fc7c7d1a30ef85a,101736,103219
-Jordan Valley,2.0,Publication 94fb7592fa266da2,5836,9212
-Jordan Valley,2.13,Publication 94fb7592fa266da2,13461,16842
-Jordan Valley,2.22,Publication 94fb7592fa266da2,17344,17651
-Jordan Valley,2.23,Publication 94fb7592fa266da2,17651,18092
-Jordan Valley,2.2L,Publication 94fb7592fa266da2,16842,17344
-Jordan Valley,2.3,Publication 94fb7592fa266da2,9212,10152
-Jordan Valley,2.7,Publication 94fb7592fa266da2,11107,11408
-Jordan Valley,2.8,Publication 94fb7592fa266da2,11408,11884
-Jordan Valley,2.9,Publication 94fb7592fa266da2,11884,13461
-Jordan Valley,3.1,Publication 94fb7592fa266da2,18811,19098
-Jordan Valley,4.0,Publication 94fb7592fa266da2,19098,24080
-Jordan Valley,4.2,Publication 94fb7592fa266da2,24080,25859
-Jordan Valley,4.3,Publication 94fb7592fa266da2,25859,26457
-Jordan Valley,4.4,Publication 94fb7592fa266da2,26457,27403
-Jordan Valley,4.5,Publication 94fb7592fa266da2,27403,27693
-Jordan Valley,4.6,Publication 94fb7592fa266da2,27693,28874
-Jordan Valley,4.8,Publication 94fb7592fa266da2,28874,29055
-Jordan Valley,4.9,Publication 94fb7592fa266da2,29055,36174
-Jordan Valley,5.0,Publication 94fb7592fa266da2,36174,39967
-Jordan Valley,5.11,Publication 94fb7592fa266da2,42071,43809
-Jordan Valley,5.6,Publication 94fb7592fa266da2,39967,42071
-Jordan Valley,6.0,Publication 94fb7592fa266da2,3263,3299
-Jordan Valley,6.1,Publication 94fb7592fa266da2,3299,3345
-Jordan Valley,6.2,Publication 94fb7592fa266da2,3345,3397
-Jordan Valley,6.2i,Publication 94fb7592fa266da2,43809,44434
-Jordan Valley,6.3,Publication 94fb7592fa266da2,3397,3452
-Jordan Valley,6.4,Publication 94fb7592fa266da2,3452,3527
-Jordan Valley,6.4,Publication 94fb7592fa266da2,44434,45387
-Jordan Valley,6.6,Publication 94fb7592fa266da2,3527,3564
-Jordan Valley,6.6,Publication 94fb7592fa266da2,45387,45560
-Jordan Valley,6.7,Publication 94fb7592fa266da2,45560,47615
-Jordan Valley,6.8,Publication 94fb7592fa266da2,3564,5836
-Jordan Valley,8.0,Publication 94fb7592fa266da2,47615,48740
-Jordan Valley,8.2,Publication 94fb7592fa266da2,48740,49357
-Jordan Valley,8.4,Publication 94fb7592fa266da2,49357,49712
-Jordan Valley,8.5,Publication 94fb7592fa266da2,49712,49905
-Jordan Valley,8.6,Publication 94fb7592fa266da2,49905,50329
-Jordan Valley,8.7,Publication 94fb7592fa266da2,50329,50870
-Jordan Valley,8.8,Publication 94fb7592fa266da2,50870,51566
-Jordan Valley,8.9,Publication 94fb7592fa266da2,51566,52769
-Jordan Valley,9.0,Publication 94fb7592fa266da2,61188,61892
-Jordan Valley,9.1,Publication 94fb7592fa266da2,52769,53259
-Jordan Valley,9.10,Publication 94fb7592fa266da2,56227,58712
-Jordan Valley,9.13,Publication 94fb7592fa266da2,58712,59057
-Jordan Valley,9.14,Publication 94fb7592fa266da2,59057,59349
-Jordan Valley,9.15,Publication 94fb7592fa266da2,59349,61188
-Jordan Valley,9.4,Publication 94fb7592fa266da2,53259,53326
-Jordan Valley,9.4,Publication 94fb7592fa266da2,53326,53827
-Jordan Valley,9.5,Publication 94fb7592fa266da2,53827,53989
-Jordan Valley,9.6,Publication 94fb7592fa266da2,53989,55190
-Jordan Valley,9.8,Publication 94fb7592fa266da2,55190,56123
-Jordan Valley,9.9,Publication 94fb7592fa266da2,56123,56227
+Jordan Valley,1.0,Expansion ad4efaca95f99978,4655,4889
+Jordan Valley,1.1,Expansion ad4efaca95f99978,4889,5056
+Jordan Valley,1.2,Expansion ad4efaca95f99978,5056,5324
+Jordan Valley,10.0,Expansion ad4efaca95f99978,58117,58410
+Jordan Valley,10.1,Expansion ad4efaca95f99978,58410,58519
+Jordan Valley,10.2,Expansion ad4efaca95f99978,3314,4655
+Jordan Valley,10.2,Expansion ad4efaca95f99978,58519,58816
+Jordan Valley,2.0,Expansion ad4efaca95f99978,5324,7596
+Jordan Valley,2.1,Expansion ad4efaca95f99978,7596,7872
+Jordan Valley,2.10,Expansion ad4efaca95f99978,11738,11991
+Jordan Valley,2.11,Expansion ad4efaca95f99978,11991,12197
+Jordan Valley,2.12,Expansion ad4efaca95f99978,12197,12542
+Jordan Valley,2.13,Expansion ad4efaca95f99978,12542,12718
+Jordan Valley,2.14,Expansion ad4efaca95f99978,12718,12941
+Jordan Valley,2.15,Expansion ad4efaca95f99978,12941,13352
+Jordan Valley,2.16,Expansion ad4efaca95f99978,13352,13648
+Jordan Valley,2.17,Expansion ad4efaca95f99978,13648,14601
+Jordan Valley,2.18,Expansion ad4efaca95f99978,14601,15248
+Jordan Valley,2.19,Expansion ad4efaca95f99978,15248,15559
+Jordan Valley,2.2,Expansion ad4efaca95f99978,7872,8361
+Jordan Valley,2.20,Expansion ad4efaca95f99978,15559,15840
+Jordan Valley,2.21,Expansion ad4efaca95f99978,15840,16323
+Jordan Valley,2.22,Expansion ad4efaca95f99978,16323,16621
+Jordan Valley,2.23,Expansion ad4efaca95f99978,16621,16869
+Jordan Valley,2.24,Expansion ad4efaca95f99978,16869,16998
+Jordan Valley,2.25,Expansion ad4efaca95f99978,16998,17238
+Jordan Valley,2.3,Expansion ad4efaca95f99978,8361,9101
+Jordan Valley,2.4,Expansion ad4efaca95f99978,9101,9244
+Jordan Valley,2.6,Expansion ad4efaca95f99978,9839,10394
+Jordan Valley,2.7,Expansion ad4efaca95f99978,10394,10699
+Jordan Valley,2.8,Expansion ad4efaca95f99978,10699,11132
+Jordan Valley,2.9,Expansion ad4efaca95f99978,11132,11738
+Jordan Valley,3.0,Expansion ad4efaca95f99978,17238,17624
+Jordan Valley,3.1,Expansion ad4efaca95f99978,17624,17880
+Jordan Valley,4.0,Expansion ad4efaca95f99978,17880,18431
+Jordan Valley,4.1,Expansion ad4efaca95f99978,18431,22506
+Jordan Valley,4.10,Expansion ad4efaca95f99978,27572,28262
+Jordan Valley,4.11,Expansion ad4efaca95f99978,28262,29687
+Jordan Valley,4.12,Expansion ad4efaca95f99978,29687,30743
+Jordan Valley,4.13,Expansion ad4efaca95f99978,2145,2186
+Jordan Valley,4.13,Expansion ad4efaca95f99978,30743,31330
+Jordan Valley,4.14,Expansion ad4efaca95f99978,2186,2237
+Jordan Valley,4.14,Expansion ad4efaca95f99978,31330,31553
+Jordan Valley,4.15,Expansion ad4efaca95f99978,2237,2286
+Jordan Valley,4.15,Expansion ad4efaca95f99978,31553,33169
+Jordan Valley,4.16,Expansion ad4efaca95f99978,2286,2335
+Jordan Valley,4.16,Expansion ad4efaca95f99978,33169,33732
+Jordan Valley,4.17,Expansion ad4efaca95f99978,2335,3298
+Jordan Valley,4.17,Expansion ad4efaca95f99978,33732,34161
+Jordan Valley,4.2,Expansion ad4efaca95f99978,22521,24144
+Jordan Valley,4.3,Expansion ad4efaca95f99978,24144,24618
+Jordan Valley,4.4,Expansion ad4efaca95f99978,24618,25486
+Jordan Valley,4.5,Expansion ad4efaca95f99978,25486,25750
+Jordan Valley,4.6,Expansion ad4efaca95f99978,25750,26003
+Jordan Valley,4.7,Expansion ad4efaca95f99978,26003,26806
+Jordan Valley,4.8,Expansion ad4efaca95f99978,26806,26969
+Jordan Valley,4.9,Expansion ad4efaca95f99978,26969,27572
+Jordan Valley,5.0,Expansion ad4efaca95f99978,34161,34648
+Jordan Valley,5.1,Expansion ad4efaca95f99978,34648,35487
+Jordan Valley,5.10,Expansion ad4efaca95f99978,38965,39815
+Jordan Valley,5.11,Expansion ad4efaca95f99978,39815,40639
+Jordan Valley,5.12,Expansion ad4efaca95f99978,40639,41062
+Jordan Valley,5.2,Expansion ad4efaca95f99978,35487,36566
+Jordan Valley,5.3,Expansion ad4efaca95f99978,36566,37108
+Jordan Valley,5.3,Expansion ad4efaca95f99978,38094,38883
+Jordan Valley,5.4,Expansion ad4efaca95f99978,37108,37539
+Jordan Valley,5.5,Expansion ad4efaca95f99978,37539,37791
+Jordan Valley,5.6,Expansion ad4efaca95f99978,37791,37915
+Jordan Valley,5.7,Expansion ad4efaca95f99978,37915,38094
+Jordan Valley,5.9,Expansion ad4efaca95f99978,38883,38965
+Jordan Valley,6.0,Expansion ad4efaca95f99978,41062,41203
+Jordan Valley,6.1,Expansion ad4efaca95f99978,41203,41465
+Jordan Valley,6.2,Expansion ad4efaca95f99978,41465,41754
+Jordan Valley,6.4,Expansion ad4efaca95f99978,42041,42481
+Jordan Valley,6.5,Expansion ad4efaca95f99978,42481,42953
+Jordan Valley,6.6,Expansion ad4efaca95f99978,42953,43117
+Jordan Valley,6.7,Expansion ad4efaca95f99978,43117,43407
+Jordan Valley,6.8,Expansion ad4efaca95f99978,43407,44845
+Jordan Valley,7.0,Expansion ad4efaca95f99978,44845,45128
+Jordan Valley,7.1,Expansion ad4efaca95f99978,45128,45700
+Jordan Valley,8.0,Expansion ad4efaca95f99978,45700,46018
+Jordan Valley,8.1,Expansion ad4efaca95f99978,46018,46735
+Jordan Valley,8.10,Expansion ad4efaca95f99978,49466,50132
+Jordan Valley,8.2,Expansion ad4efaca95f99978,46735,47089
+Jordan Valley,8.3,Expansion ad4efaca95f99978,47089,47297
+Jordan Valley,8.4,Expansion ad4efaca95f99978,47297,47628
+Jordan Valley,8.6,Expansion ad4efaca95f99978,47832,48200
+Jordan Valley,8.7,Expansion ad4efaca95f99978,48200,48682
+Jordan Valley,8.8,Expansion ad4efaca95f99978,48682,49321
+Jordan Valley,8.9,Expansion ad4efaca95f99978,49321,49466
+Jordan Valley,9.0,Expansion ad4efaca95f99978,50132,50393
+Jordan Valley,9.1,Expansion ad4efaca95f99978,50393,50497
+Jordan Valley,9.10,Expansion ad4efaca95f99978,53650,55113
+Jordan Valley,9.12,Expansion ad4efaca95f99978,55113,56271
+Jordan Valley,9.14,Expansion ad4efaca95f99978,56271,56536
+Jordan Valley,9.15,Expansion ad4efaca95f99978,56536,57112
+Jordan Valley,9.16,Expansion ad4efaca95f99978,57112,57881
+Jordan Valley,9.17,Expansion ad4efaca95f99978,57881,58117
+Jordan Valley,9.2,Expansion ad4efaca95f99978,50497,50743
+Jordan Valley,9.3,Expansion ad4efaca95f99978,50743,50886
+Jordan Valley,9.4,Expansion ad4efaca95f99978,50886,50947
+Jordan Valley,9.4,Expansion ad4efaca95f99978,50947,51422
+Jordan Valley,9.5,Expansion ad4efaca95f99978,51422,51576
+Jordan Valley,9.6,Expansion ad4efaca95f99978,51576,51731
+Jordan Valley,9.7,Expansion ad4efaca95f99978,51731,52711
+Jordan Valley,9.8,Expansion ad4efaca95f99978,52711,53540
+Jordan Valley,9.9,Expansion ad4efaca95f99978,53540,53650
 Lafayette,1.010,Publication d0675abd6375635d,75,190
 Lafayette,1.015,Publication d0675abd6375635d,190,933
 Lafayette,1.020,Publication d0675abd6375635d,933,1096
@@ -21358,11 +21405,9 @@ Metolius,91.02,Expansion 2b3ae87499b52bb6,299,589
 Metolius,91.15,Expansion 2b3ae87499b52bb6,589,1183
 Metolius,92.01,Expansion 5374eb865c0be3b9,0,881
 Metolius,92.02,Expansion 5374eb865c0be3b9,881,2323
-Mitchell,0.40,Expansion 6576d176b397431d,580,622
 Mitchell,1.0,Expansion 304b01a3cd9ed6f9,161,225
 Mitchell,1.1,Expansion 304b01a3cd9ed6f9,225,521
 Mitchell,1.1,Expansion a3f720ab6a7739da,92,222
-Mitchell,1.10,Expansion 6576d176b397431d,1351,1524
 Mitchell,1.10,Expansion b8b5e048a0021c5f,1892,1972
 Mitchell,1.10,Expansion b8b5e048a0021c5f,16383,16543
 Mitchell,1.11,Expansion b8b5e048a0021c5f,1972,2094
@@ -21373,41 +21418,51 @@ Mitchell,1.2,Expansion a3f720ab6a7739da,222,567
 Mitchell,1.2,Expansion b8b5e048a0021c5f,707,1190
 Mitchell,1.2.3,Expansion 304b01a3cd9ed6f9,21982,22855
 Mitchell,1.2.4,Expansion 304b01a3cd9ed6f9,25152,25702
+Mitchell,1.20,Expansion 6576d176b397431d,2683,3155
 Mitchell,1.3,Expansion 304b01a3cd9ed6f9,1255,2397
 Mitchell,1.3,Expansion a3f720ab6a7739da,567,733
-Mitchell,1.30,Expansion 6576d176b397431d,1261,1351
 Mitchell,1.4,Expansion 304b01a3cd9ed6f9,2397,3300
 Mitchell,1.4,Expansion a3f720ab6a7739da,733,909
 Mitchell,1.4,Expansion b8b5e048a0021c5f,1205,1388
 Mitchell,1.5,Expansion b8b5e048a0021c5f,1388,1483
-Mitchell,1.50,Expansion 6576d176b397431d,1524,4314
+Mitchell,1.50,Expansion 6576d176b397431d,3155,11992
 Mitchell,1.6,Expansion a3f720ab6a7739da,909,960
 Mitchell,1.6,Expansion b8b5e048a0021c5f,1483,1798
 Mitchell,1.7,Expansion a3f720ab6a7739da,960,1149
 Mitchell,1.8,Expansion a3f720ab6a7739da,1149,1273
 Mitchell,1.9,Expansion b8b5e048a0021c5f,1798,1892
-Mitchell,10.12,Expansion 6576d176b397431d,11467,11605
-Mitchell,10.13,Expansion 6576d176b397431d,11605,11952
-Mitchell,11.10,Expansion 6576d176b397431d,11952,12045
-Mitchell,11.20,Expansion 6576d176b397431d,12045,12240
-Mitchell,11.21,Expansion 6576d176b397431d,12240,12803
-Mitchell,12.22,Expansion 6576d176b397431d,12803,12862
-Mitchell,12.23,Expansion 6576d176b397431d,12862,13156
-Mitchell,12.30,Expansion 6576d176b397431d,13156,13232
-Mitchell,12.41,Expansion 6576d176b397431d,13249,13325
-Mitchell,12.43,Expansion 6576d176b397431d,13348,21987
-Mitchell,13.40,Expansion 6576d176b397431d,942,1261
+Mitchell,10.10,Expansion 6576d176b397431d,1695,2683
+Mitchell,10.11,Expansion 6576d176b397431d,35602,36244
+Mitchell,10.12,Expansion 6576d176b397431d,36244,36667
+Mitchell,10.13,Expansion 6576d176b397431d,36667,37128
+Mitchell,11.10,Expansion 6576d176b397431d,37128,37385
+Mitchell,11.12,Expansion 6576d176b397431d,37385,37657
+Mitchell,11.20,Expansion 6576d176b397431d,37657,37968
+Mitchell,11.21,Expansion 6576d176b397431d,37968,38486
+Mitchell,11.22,Expansion 6576d176b397431d,38486,38693
+Mitchell,11.23,Expansion 6576d176b397431d,38693,39228
+Mitchell,12.10,Expansion 6576d176b397431d,39228,40113
+Mitchell,12.20,Expansion 6576d176b397431d,40113,41310
+Mitchell,12.25,Expansion 6576d176b397431d,41400,41535
+Mitchell,12.26,Expansion 6576d176b397431d,41740,42271
+Mitchell,12.30,Expansion 6576d176b397431d,41535,41740
+Mitchell,12.41,Expansion 6576d176b397431d,42290,42664
+Mitchell,12.42,Expansion 6576d176b397431d,42664,43134
+Mitchell,12.43,Expansion 6576d176b397431d,43134,43293
+Mitchell,12.44,Expansion 6576d176b397431d,43293,44954
+Mitchell,13.20,Expansion 6576d176b397431d,44954,45025
+Mitchell,13.40,Expansion 6576d176b397431d,45032,56322
 Mitchell,2,Expansion a3f720ab6a7739da,1273,1386
 Mitchell,2,Expansion b8b5e048a0021c5f,150,229
 Mitchell,2,Expansion b8b5e048a0021c5f,5326,9043
 Mitchell,2.0,Expansion 304b01a3cd9ed6f9,3300,13412
 Mitchell,2.0,Expansion 6afe8478959f6e8e,792,2712
-Mitchell,2.10,Expansion 6576d176b397431d,4314,4474
+Mitchell,2.10,Expansion 6576d176b397431d,11992,12206
 Mitchell,2.2,Expansion a3f720ab6a7739da,1386,2222
-Mitchell,2.20,Expansion 6576d176b397431d,4474,4696
+Mitchell,2.20,Expansion 6576d176b397431d,12206,12415
 Mitchell,2.3,Expansion a3f720ab6a7739da,2222,3840
 Mitchell,2.3,Expansion b8b5e048a0021c5f,9043,9328
-Mitchell,2.40,Expansion 6576d176b397431d,6644,8135
+Mitchell,2.30,Expansion 6576d176b397431d,12415,13176
 Mitchell,3,Expansion a3f720ab6a7739da,3840,3907
 Mitchell,3,Expansion b8b5e048a0021c5f,229,452
 Mitchell,3,Expansion b8b5e048a0021c5f,9328,9396
@@ -21416,26 +21471,33 @@ Mitchell,3.1,Expansion 304b01a3cd9ed6f9,13435,13633
 Mitchell,3.1,Expansion 6afe8478959f6e8e,2712,2847
 Mitchell,3.1,Expansion a3f720ab6a7739da,3907,4002
 Mitchell,3.1,Expansion b8b5e048a0021c5f,9396,10458
-Mitchell,3.10,Expansion 6576d176b397431d,4696,4904
-Mitchell,3.12,Expansion 6576d176b397431d,4904,5533
+Mitchell,3.12,Expansion 6576d176b397431d,13176,14017
 Mitchell,3.2,Expansion 304b01a3cd9ed6f9,13633,14115
 Mitchell,3.2,Expansion 304b01a3cd9ed6f9,25702,25911
 Mitchell,3.2,Expansion 6afe8478959f6e8e,2847,3533
 Mitchell,3.2,Expansion a3f720ab6a7739da,4002,4282
 Mitchell,3.2,Expansion b8b5e048a0021c5f,10458,11589
-Mitchell,3.20,Expansion 6576d176b397431d,5533,5891
-Mitchell,3.22,Expansion 6576d176b397431d,5891,6367
+Mitchell,3.20,Expansion 6576d176b397431d,14017,14341
+Mitchell,3.21,Expansion 6576d176b397431d,14341,14592
+Mitchell,3.22,Expansion 6576d176b397431d,14592,15074
 Mitchell,3.3,Expansion 304b01a3cd9ed6f9,14115,14638
 Mitchell,3.3,Expansion a3f720ab6a7739da,4282,4374
 Mitchell,3.3,Expansion b8b5e048a0021c5f,11589,12140
-Mitchell,3.30,Expansion 6576d176b397431d,6367,6583
-Mitchell,3.32,Expansion 6576d176b397431d,6583,6644
+Mitchell,3.30,Expansion 6576d176b397431d,15074,15361
+Mitchell,3.31,Expansion 6576d176b397431d,15361,15582
+Mitchell,3.32,Expansion 6576d176b397431d,15582,15675
 Mitchell,3.4,Expansion 304b01a3cd9ed6f9,14638,14685
 Mitchell,3.4.1,Expansion 304b01a3cd9ed6f9,14685,14861
 Mitchell,3.4.2,Expansion 304b01a3cd9ed6f9,14861,15942
+Mitchell,3.42,Expansion 6576d176b397431d,24415,24563
+Mitchell,3.49,Expansion 6576d176b397431d,15675,16206
 Mitchell,3.5,Expansion a3f720ab6a7739da,4374,5196
 Mitchell,3.5.1,Expansion 304b01a3cd9ed6f9,15974,16289
 Mitchell,3.5.2,Expansion 304b01a3cd9ed6f9,16289,16631
+Mitchell,3.50,Expansion 6576d176b397431d,16206,18108
+Mitchell,3.52,Expansion 6576d176b397431d,18108,22504
+Mitchell,3.52,Expansion 6576d176b397431d,22504,24415
+Mitchell,3.53,Expansion 6576d176b397431d,24563,25111
 Mitchell,3.6,Expansion 304b01a3cd9ed6f9,16631,16913
 Mitchell,3.7,Expansion 304b01a3cd9ed6f9,16913,16953
 Mitchell,3.7.1,Expansion 304b01a3cd9ed6f9,16953,17410
@@ -21447,6 +21509,7 @@ Mitchell,4.1,Expansion 304b01a3cd9ed6f9,17792,18089
 Mitchell,4.1,Expansion 6afe8478959f6e8e,3533,5043
 Mitchell,4.1,Expansion a3f720ab6a7739da,5290,5477
 Mitchell,4.1,Expansion b8b5e048a0021c5f,12206,13176
+Mitchell,4.10,Expansion 6576d176b397431d,25111,25188
 Mitchell,4.11,Expansion b8b5e048a0021c5f,16543,17703
 Mitchell,4.2,Expansion 304b01a3cd9ed6f9,18089,18249
 Mitchell,4.2,Expansion a3f720ab6a7739da,5477,5552
@@ -21457,7 +21520,12 @@ Mitchell,4.2.2,Expansion 304b01a3cd9ed6f9,19628,20470
 Mitchell,4.2.2,Expansion 304b01a3cd9ed6f9,39448,39599
 Mitchell,4.2.3.2,Expansion 304b01a3cd9ed6f9,22855,23811
 Mitchell,4.2.3.3,Expansion 304b01a3cd9ed6f9,23811,25152
-Mitchell,4.20,Expansion 6576d176b397431d,8135,9501
+Mitchell,4.20,Expansion 6576d176b397431d,25188,25390
+Mitchell,4.21,Expansion 6576d176b397431d,25390,25672
+Mitchell,4.22,Expansion 6576d176b397431d,25672,25965
+Mitchell,4.23,Expansion 6576d176b397431d,25965,26123
+Mitchell,4.24,Expansion 6576d176b397431d,26123,26484
+Mitchell,4.25,Expansion 6576d176b397431d,26484,26956
 Mitchell,4.3,Expansion 304b01a3cd9ed6f9,25911,25951
 Mitchell,4.3,Expansion a3f720ab6a7739da,5552,12848
 Mitchell,4.3,Expansion b8b5e048a0021c5f,13895,14539
@@ -21487,7 +21555,7 @@ Mitchell,5.1.4.2,Expansion 304b01a3cd9ed6f9,32143,32849
 Mitchell,5.1.5,Expansion 304b01a3cd9ed6f9,32849,33170
 Mitchell,5.1.6,Expansion 304b01a3cd9ed6f9,33170,33917
 Mitchell,5.1.7,Expansion 304b01a3cd9ed6f9,33917,34674
-Mitchell,5.10,Expansion 6576d176b397431d,9588,10508
+Mitchell,5.10,Expansion 6576d176b397431d,26956,27917
 Mitchell,5.2,Expansion b8b5e048a0021c5f,19418,21895
 Mitchell,5.2.1,Expansion 304b01a3cd9ed6f9,34674,35969
 Mitchell,5.2.1,Expansion 304b01a3cd9ed6f9,36522,37199
@@ -21502,14 +21570,23 @@ Mitchell,5.2.3.4,Expansion 304b01a3cd9ed6f9,39880,40656
 Mitchell,5.2.3.5,Expansion 304b01a3cd9ed6f9,40656,41193
 Mitchell,5.2.3.6,Expansion 304b01a3cd9ed6f9,41193,43412
 Mitchell,5.2.4,Expansion 304b01a3cd9ed6f9,43412,45490
+Mitchell,5.20,Expansion 6576d176b397431d,27917,30531
 Mitchell,5.3,Expansion b8b5e048a0021c5f,21895,32041
-Mitchell,5.30,Expansion 6576d176b397431d,9501,9588
+Mitchell,5.30,Expansion 6576d176b397431d,30531,31450
+Mitchell,5.40,Expansion 6576d176b397431d,31450,31607
+Mitchell,5.41,Expansion 6576d176b397431d,31607,31771
+Mitchell,5.42,Expansion 6576d176b397431d,31771,32048
+Mitchell,5.43,Expansion 6576d176b397431d,32048,32118
+Mitchell,5.50,Expansion 6576d176b397431d,32118,32457
+Mitchell,5.60,Expansion 6576d176b397431d,32457,32748
 Mitchell,6,Expansion f527bd02ce12434d,7327,8042
-Mitchell,6.10,Expansion 6576d176b397431d,509,555
-Mitchell,7.10,Expansion 6576d176b397431d,622,942
-Mitchell,7.10,Expansion 6576d176b397431d,10794,11467
+Mitchell,6.10,Expansion 6576d176b397431d,32748,33238
+Mitchell,6.20,Expansion 6576d176b397431d,33238,34357
+Mitchell,6.30,Expansion 6576d176b397431d,34357,34771
+Mitchell,6.40,Expansion 6576d176b397431d,34771,35071
+Mitchell,7.10,Expansion 6576d176b397431d,1474,1695
+Mitchell,7.10,Expansion 6576d176b397431d,35071,35577
 Mitchell,8,Expansion f527bd02ce12434d,8042,8938
-Mitchell,8.30,Expansion 6576d176b397431d,10508,10794
 Mitchell,9,Expansion f527bd02ce12434d,8938,13079
 Mosier,1.10,Publication 07418b882b71536a,20390,22050
 Mosier,5.10.010,Publication afbc55cf8471df89,790,974
@@ -28473,10 +28550,31 @@ Seaside,5.060,UO 1794/3211,271634,272632
 Seaside,5.070,UO 1794/3211,272632,273745
 Seaside,5.100,UO 1794/3211,273745,278555
 Seaside,50,UO 1794/3211,448123,448465
-Seaside,50.04,Expansion f91ac7ff6726dbc4,3368,6291
-Seaside,50.08,Expansion f91ac7ff6726dbc4,6291,7229
-Seaside,50.11,Expansion f91ac7ff6726dbc4,7229,8236
-Seaside,50.99,Expansion f91ac7ff6726dbc4,72,3368
+Seaside,50.01,Expansion f91ac7ff6726dbc4,591,1253
+Seaside,50.02,Expansion f91ac7ff6726dbc4,1253,6307
+Seaside,50.03,Expansion f91ac7ff6726dbc4,68,118
+Seaside,50.03,Expansion f91ac7ff6726dbc4,6307,8381
+Seaside,50.04,Expansion f91ac7ff6726dbc4,118,157
+Seaside,50.04,Expansion f91ac7ff6726dbc4,8381,10241
+Seaside,50.05,Expansion f91ac7ff6726dbc4,157,215
+Seaside,50.05,Expansion f91ac7ff6726dbc4,10241,11256
+Seaside,50.06,Expansion f91ac7ff6726dbc4,215,254
+Seaside,50.06,Expansion f91ac7ff6726dbc4,11256,12567
+Seaside,50.07,Expansion f91ac7ff6726dbc4,12567,15729
+Seaside,50.08,Expansion f91ac7ff6726dbc4,15729,16202
+Seaside,50.09,Expansion f91ac7ff6726dbc4,313,349
+Seaside,50.09,Expansion f91ac7ff6726dbc4,16202,17881
+Seaside,50.10,Expansion f91ac7ff6726dbc4,17881,18545
+Seaside,50.11,Expansion f91ac7ff6726dbc4,18545,19168
+Seaside,50.12,Expansion f91ac7ff6726dbc4,416,458
+Seaside,50.12,Expansion f91ac7ff6726dbc4,19168,21523
+Seaside,50.13,Expansion f91ac7ff6726dbc4,21523,23258
+Seaside,50.14,Expansion f91ac7ff6726dbc4,458,502
+Seaside,50.14,Expansion f91ac7ff6726dbc4,23258,23858
+Seaside,50.15,Expansion f91ac7ff6726dbc4,23858,24061
+Seaside,50.16,Expansion f91ac7ff6726dbc4,24061,24256
+Seaside,50.17,Expansion f91ac7ff6726dbc4,24256,24888
+Seaside,50.99,Expansion f91ac7ff6726dbc4,24888,25251
 Seaside,51,UO 1794/3211,448465,448888
 Seaside,51.003,Expansion f275ee6e3837cfc2,89,163
 Seaside,51.015,Expansion f275ee6e3837cfc2,163,203
@@ -28662,57 +28760,36 @@ Seneca,1-7-9,Publication 54f8e3a31bade9f0,30550,31777
 Seneca,1-7-9,Publication 54f8e3a31bade9f0,32171,32286
 Seneca,10,Publication 46486a1aeb11eade,2935,3781
 Seneca,10,Publication e6a14ff9b0669d73,2418,2502
-Seneca,10-1-3,Publication 2a986ced5c495aa3,230,1111
-Seneca,10-1-4,Publication 2a986ced5c495aa3,1111,1572
-Seneca,10-1-4,Publication 2a986ced5c495aa3,1572,1616
-Seneca,10-1-4,Publication 2a986ced5c495aa3,1616,2541
-Seneca,10-1-4,Publication 2a986ced5c495aa3,2541,3443
-Seneca,10-1-4,Publication 2a986ced5c495aa3,3443,3620
-Seneca,10-1-4,Publication 2a986ced5c495aa3,3620,4680
-Seneca,10-1-4,Publication 2a986ced5c495aa3,5507,5568
-Seneca,10-1-4,Publication 2a986ced5c495aa3,5568,6212
-Seneca,10-1-4,Publication 2a986ced5c495aa3,6212,7486
-Seneca,10-1-4,Publication 2a986ced5c495aa3,7486,7626
-Seneca,10-1-4,Publication 2a986ced5c495aa3,7626,8860
-Seneca,10-1-4,Publication 2a986ced5c495aa3,8860,9759
-Seneca,10-1-4,Publication 2a986ced5c495aa3,9759,10322
-Seneca,10-1-4,Publication 2a986ced5c495aa3,10322,11463
-Seneca,10-1-4,Publication 2a986ced5c495aa3,11463,11543
-Seneca,10-1-4,Publication 2a986ced5c495aa3,11543,12545
-Seneca,10-1-4,Publication 2a986ced5c495aa3,12545,13859
-Seneca,10-11-3,Publication 2a986ced5c495aa3,83838,83895
-Seneca,10-11-5,Publication 2a986ced5c495aa3,85848,86334
-Seneca,10-12-1,Publication 2a986ced5c495aa3,86365,86409
-Seneca,10-12-1,Publication 2a986ced5c495aa3,86409,86465
-Seneca,10-12-1,Publication 2a986ced5c495aa3,86465,86525
-Seneca,10-12-1,Publication 2a986ced5c495aa3,86525,86607
-Seneca,10-12-1,Publication 2a986ced5c495aa3,86661,86753
-Seneca,10-2-3,Publication 2a986ced5c495aa3,14683,15274
-Seneca,10-2-5,Publication 2a986ced5c495aa3,15274,15600
-Seneca,10-2-5,Publication 2a986ced5c495aa3,15607,16710
-Seneca,10-2-7,Publication 2a986ced5c495aa3,16710,17383
-Seneca,10-2-8,Publication 2a986ced5c495aa3,17816,18654
-Seneca,10-5-5,Publication 2a986ced5c495aa3,52148,53596
-Seneca,10-5-7,Publication 2a986ced5c495aa3,55661,56209
-Seneca,10-5-7,Publication 2a986ced5c495aa3,57829,58323
-Seneca,10-6-1,Publication 2a986ced5c495aa3,59043,59309
-Seneca,10-6-1,Publication 2a986ced5c495aa3,59309,59791
-Seneca,10-6-3,Publication 2a986ced5c495aa3,59791,60390
-Seneca,10-6-3,Publication 2a986ced5c495aa3,61565,61658
-Seneca,10-7-1,Publication 2a986ced5c495aa3,61750,62364
-Seneca,10-7-1,Publication 2a986ced5c495aa3,62364,63643
-Seneca,10-7-2,Publication 2a986ced5c495aa3,63643,64050
-Seneca,10-7-3,Publication 2a986ced5c495aa3,64050,64389
-Seneca,10-8-1,Publication 2a986ced5c495aa3,72443,73250
-Seneca,10-8-2,Publication 2a986ced5c495aa3,73250,73971
-Seneca,10-8-4,Publication 2a986ced5c495aa3,74618,75434
-Seneca,10-9-2,Publication 2a986ced5c495aa3,75434,76229
-Seneca,10-9-5,Publication 2a986ced5c495aa3,77585,78286
-Seneca,10-9-5,Publication 2a986ced5c495aa3,78286,79449
-Seneca,10-9-5,Publication 2a986ced5c495aa3,79449,79944
-Seneca,10-9-5,Publication 2a986ced5c495aa3,79944,81301
-Seneca,10-9-6,Publication 2a986ced5c495aa3,81301,81963
-Seneca,10.2,Publication 2a986ced5c495aa3,20078,31584
+Seneca,10-1-4,Expansion 6bf67809b83fc1d7,4114,4302
+Seneca,10-1-4,Expansion 6bf67809b83fc1d7,4302,5893
+Seneca,10-1-4,Expansion 6bf67809b83fc1d7,5893,5964
+Seneca,10-1-4,Expansion 6bf67809b83fc1d7,5964,7542
+Seneca,10-1-4,Expansion 6bf67809b83fc1d7,7542,7733
+Seneca,10-1-4,Expansion 6bf67809b83fc1d7,7733,9384
+Seneca,10-1-4,Expansion 6bf67809b83fc1d7,9384,9564
+Seneca,10-1-4,Expansion 6bf67809b83fc1d7,11068,11180
+Seneca,10-1-4,Expansion 6bf67809b83fc1d7,11180,12704
+Seneca,10-1-4,Expansion 6bf67809b83fc1d7,12704,12919
+Seneca,10-1-4,Expansion 6bf67809b83fc1d7,12919,14436
+Seneca,10-1-4,Expansion 6bf67809b83fc1d7,14436,14612
+Seneca,10-1-4,Expansion 6bf67809b83fc1d7,14612,16300
+Seneca,10-1-4,Expansion 6bf67809b83fc1d7,16300,16453
+Seneca,10-1-4,Expansion 6bf67809b83fc1d7,16453,18048
+Seneca,10-1-4,Expansion 6bf67809b83fc1d7,18048,18203
+Seneca,10-1-4,Expansion 6bf67809b83fc1d7,18203,19704
+Seneca,10-1-4,Expansion 6bf67809b83fc1d7,19704,19839
+Seneca,10-1-4,Expansion 6bf67809b83fc1d7,19839,21303
+Seneca,10-1-4,Expansion 6bf67809b83fc1d7,21303,21388
+Seneca,10-1-4,Expansion 6bf67809b83fc1d7,21388,23283
+Seneca,10-1-4,Expansion 6bf67809b83fc1d7,23283,23394
+Seneca,10-1-4,Expansion 6bf67809b83fc1d7,23394,25127
+Seneca,10-12-1,Expansion 6bf67809b83fc1d7,168314,168456
+Seneca,10-12-1,Expansion 6bf67809b83fc1d7,168582,168726
+Seneca,10-2-8,Expansion 6bf67809b83fc1d7,33463,35185
+Seneca,10-6-1,Expansion 6bf67809b83fc1d7,112298,113210
+Seneca,10-6-2,Expansion 6bf67809b83fc1d7,113492,114960
+Seneca,10-7-1,Expansion 6bf67809b83fc1d7,118585,120527
+Seneca,10-9-5,Expansion 6bf67809b83fc1d7,153340,155384
 Seneca,11,Publication e6a14ff9b0669d73,2502,2724
 Seneca,11-1-1,Publication fe9d3dd8f8de59c0,133,755
 Seneca,11-1-3,Publication fe9d3dd8f8de59c0,2345,2397
@@ -28821,7 +28898,6 @@ Seneca,42,Publication e6a14ff9b0669d73,13502,13624
 Seneca,43,Publication e6a14ff9b0669d73,13624,13720
 Seneca,5,Publication 46486a1aeb11eade,1258,1804
 Seneca,5,Publication e6a14ff9b0669d73,873,1268
-Seneca,50.00,Publication 2a986ced5c495aa3,17402,17816
 Seneca,6,Publication 46486a1aeb11eade,1804,1936
 Seneca,6,Publication e6a14ff9b0669d73,1268,1521
 Seneca,6-1-3,Publication 90e77d1f2687b04f,123,979
@@ -31884,24 +31960,60 @@ Stayton,9.44,Publication 1ffa9dd0231b3cc2,802602,802667
 Stayton,9.44,Publication 1ffa9dd0231b3cc2,834640,834761
 Stayton,9.44.010,Publication 1ffa9dd0231b3cc2,834796,835009
 Stayton,92-500,Publication 1ffa9dd0231b3cc2,1088571,1088739
-Sumpter,1,Publication 5d7105fed6c0af8f,9522,9940
-Sumpter,1.040,Publication 5d7105fed6c0af8f,1167,1645
-Sumpter,10.920,Publication 5d7105fed6c0af8f,8779,9031
+Sumpter,1,Expansion 9e4bd890011b26c4,72578,72648
+Sumpter,1,Expansion 9e4bd890011b26c4,73594,73941
+Sumpter,1,Expansion 9e4bd890011b26c4,74692,74762
+Sumpter,1.010,Expansion 9e4bd890011b26c4,354,448
+Sumpter,1.030,Expansion 9e4bd890011b26c4,448,9653
+Sumpter,1.040,Expansion 9e4bd890011b26c4,9653,9882
+Sumpter,10.010,Expansion 9e4bd890011b26c4,61605,64893
+Sumpter,12.030,Expansion 9e4bd890011b26c4,64893,67848
 Sumpter,13,Publication 5b912e1e86e6f0fa,650,715
-Sumpter,13.050,Publication 5d7105fed6c0af8f,9031,9088
-Sumpter,13.060,Publication 5d7105fed6c0af8f,9088,9522
+Sumpter,14.020,Expansion 9e4bd890011b26c4,69968,70263
+Sumpter,14.030,Expansion 9e4bd890011b26c4,70263,70890
+Sumpter,14.040,Expansion 9e4bd890011b26c4,70890,70987
+Sumpter,14.950,Expansion 9e4bd890011b26c4,70987,71538
+Sumpter,15.010,Expansion 9e4bd890011b26c4,71538,71798
+Sumpter,15.060,Expansion 9e4bd890011b26c4,67848,69968
 Sumpter,19,Publication 5b912e1e86e6f0fa,715,959
-Sumpter,2.020,Publication 5d7105fed6c0af8f,9940,10386
-Sumpter,3.180,Publication 5d7105fed6c0af8f,1645,3883
+Sumpter,2,Expansion 9e4bd890011b26c4,73023,73594
+Sumpter,2,Expansion 9e4bd890011b26c4,73941,74692
+Sumpter,2.010,Expansion 9e4bd890011b26c4,9882,11141
+Sumpter,2.050,Expansion 9e4bd890011b26c4,11141,11606
+Sumpter,3.010,Expansion 9e4bd890011b26c4,11606,11960
+Sumpter,3.030,Expansion 9e4bd890011b26c4,11960,12060
+Sumpter,3.100,Expansion 9e4bd890011b26c4,12060,12367
+Sumpter,3.180,Expansion 9e4bd890011b26c4,12367,13325
+Sumpter,3.180,Expansion 9e4bd890011b26c4,13325,14187
+Sumpter,3.200,Expansion 9e4bd890011b26c4,14187,14310
+Sumpter,3.800,Expansion 9e4bd890011b26c4,14506,14822
+Sumpter,3.840,Expansion 9e4bd890011b26c4,14822,15459
+Sumpter,3.880,Expansion 9e4bd890011b26c4,15459,16454
+Sumpter,3.910,Expansion 9e4bd890011b26c4,16454,17385
+Sumpter,3.912,Expansion 9e4bd890011b26c4,17385,18293
+Sumpter,3.914,Expansion 9e4bd890011b26c4,18293,18596
 Sumpter,31,Publication 5b912e1e86e6f0fa,1094,1226
 Sumpter,32,Publication 5b912e1e86e6f0fa,959,1069
-Sumpter,4.810,Publication 5d7105fed6c0af8f,3883,7126
-Sumpter,5.200,Publication 5d7105fed6c0af8f,10386,10905
-Sumpter,6.040,Publication 5d7105fed6c0af8f,7126,7896
-Sumpter,6.900,Publication 5d7105fed6c0af8f,7896,7999
-Sumpter,6.960,Publication 5d7105fed6c0af8f,7999,8313
-Sumpter,9.020,Publication 5d7105fed6c0af8f,8313,8611
-Sumpter,9.520,Publication 5d7105fed6c0af8f,8611,8779
+Sumpter,4.100,Expansion 9e4bd890011b26c4,20761,25221
+Sumpter,4.700,Expansion 9e4bd890011b26c4,25221,26454
+Sumpter,4.810,Expansion 9e4bd890011b26c4,26454,27391
+Sumpter,4.840,Expansion 9e4bd890011b26c4,29997,31988
+Sumpter,4.850,Expansion 9e4bd890011b26c4,27391,29997
+Sumpter,4.900,Expansion 9e4bd890011b26c4,31988,32482
+Sumpter,4.950,Expansion 9e4bd890011b26c4,32482,33335
+Sumpter,5.010,Expansion 9e4bd890011b26c4,33335,34919
+Sumpter,5.022,Expansion 9e4bd890011b26c4,34919,37674
+Sumpter,5.028,Expansion 9e4bd890011b26c4,71798,72578
+Sumpter,5.150,Expansion 9e4bd890011b26c4,40635,44159
+Sumpter,5.200,Expansion 9e4bd890011b26c4,74762,75999
+Sumpter,5.300,Expansion 9e4bd890011b26c4,14310,14506
+Sumpter,5.700,Expansion 9e4bd890011b26c4,44159,48892
+Sumpter,5.916,Expansion 9e4bd890011b26c4,18596,20761
+Sumpter,6.040,Expansion 9e4bd890011b26c4,72648,73023
+Sumpter,6.100,Expansion 9e4bd890011b26c4,48892,49339
+Sumpter,6.120,Expansion 9e4bd890011b26c4,49339,50954
+Sumpter,6.500,Expansion 9e4bd890011b26c4,50954,56117
+Sumpter,6.550,Expansion 9e4bd890011b26c4,56117,61605
 Talent,1.10.010,Expansion ce49c9fe048d1b59,0,363
 Talent,1.10.020,Expansion a055e3ea2a53f810,0,609
 Talent,1.15.010,Expansion 5e1ca3f62aa50f8f,0,368
@@ -33362,6 +33474,122 @@ Turner,9.900-6,Publication dbfe77279a4ebf3f,3269,3981
 Turner,90.29,Publication 989ff7de32664b41,30204,30301
 Turner,918-500-0500,Publication f8d031b9ec1bb127,19615,20193
 Turner,93-105,Publication d34424d9b91784cf,3956,4010
+Ukiah,1.1,UO 1794/9085,242057,242195
+Ukiah,1.1,UO 1794/9085,331360,331495
+Ukiah,1.10,UO 1794/9085,192975,193130
+Ukiah,1.10,UO 1794/9085,245841,246252
+Ukiah,1.11,UO 1794/9085,246252,247416
+Ukiah,1.12,UO 1794/9085,247416,247700
+Ukiah,1.13,UO 1794/9085,247700,254836
+Ukiah,1.2,UO 1794/9085,242195,242909
+Ukiah,1.2,UO 1794/9085,331495,332157
+Ukiah,1.20,UO 1794/9085,193130,193688
+Ukiah,1.3,UO 1794/9085,242909,243279
+Ukiah,1.3,UO 1794/9085,332157,332461
+Ukiah,1.30,UO 1794/9085,193688,193913
+Ukiah,1.4,UO 1794/9085,243279,243628
+Ukiah,1.4,UO 1794/9085,332461,332760
+Ukiah,1.40,UO 1794/9085,193913,194230
+Ukiah,1.5,UO 1794/9085,243628,244087
+Ukiah,1.50,UO 1794/9085,194230,201931
+Ukiah,1.6,UO 1794/9085,332940,333456
+Ukiah,1.7,UO 1794/9085,244087,244374
+Ukiah,1.7,UO 1794/9085,333456,333741
+Ukiah,1.8,UO 1794/9085,244374,245746
+Ukiah,1.8,UO 1794/9085,333741,333879
+Ukiah,1.9,UO 1794/9085,245746,245841
+Ukiah,10.10,UO 1794/9085,219991,220547
+Ukiah,10.12,UO 1794/9085,220547,220968
+Ukiah,10.13,UO 1794/9085,220968,221423
+Ukiah,11.11,UO 1794/9085,221440,221676
+Ukiah,11.12,UO 1794/9085,221676,221947
+Ukiah,11.20,UO 1794/9085,221947,222257
+Ukiah,11.21,UO 1794/9085,222257,222827
+Ukiah,11.22,UO 1794/9085,222827,223033
+Ukiah,11.23,UO 1794/9085,223033,223561
+Ukiah,12.10,UO 1794/9085,223561,224446
+Ukiah,12.21,UO 1794/9085,224479,225017
+Ukiah,12.22,UO 1794/9085,225017,225425
+Ukiah,12.23,UO 1794/9085,225425,225573
+Ukiah,12.24,UO 1794/9085,225573,225720
+Ukiah,12.25,UO 1794/9085,225720,226046
+Ukiah,12.26,UO 1794/9085,226046,226368
+Ukiah,12.30,UO 1794/9085,226368,226600
+Ukiah,12.51,UO 1794/9085,226600,227437
+Ukiah,12.53,UO 1794/9085,227437,227595
+Ukiah,12.54,UO 1794/9085,227595,228434
+Ukiah,13.20,UO 1794/9085,228434,228815
+Ukiah,13.30,UO 1794/9085,228815,229375
+Ukiah,13.40,UO 1794/9085,229375,229646
+Ukiah,2,UO 1794/9085,254836,254916
+Ukiah,2,UO 1794/9085,333879,333936
+Ukiah,2.1,UO 1794/9085,254916,267058
+Ukiah,2.1,UO 1794/9085,333936,334207
+Ukiah,2.10,UO 1794/9085,201931,202126
+Ukiah,2.2,UO 1794/9085,267058,267342
+Ukiah,2.2,UO 1794/9085,334207,336843
+Ukiah,2.20,UO 1794/9085,202126,202332
+Ukiah,2.3,UO 1794/9085,267369,269478
+Ukiah,2.3,UO 1794/9085,336843,340324
+Ukiah,2.30,UO 1794/9085,202332,202886
+Ukiah,3,UO 1794/9085,340324,340391
+Ukiah,3.1,UO 1794/9085,269478,276400
+Ukiah,3.1,UO 1794/9085,340391,340563
+Ukiah,3.11,UO 1794/9085,202886,203137
+Ukiah,3.12,UO 1794/9085,203137,203998
+Ukiah,3.2,UO 1794/9085,276400,278643
+Ukiah,3.2,UO 1794/9085,340563,341114
+Ukiah,3.20,UO 1794/9085,203998,204622
+Ukiah,3.22,UO 1794/9085,204622,205105
+Ukiah,3.3,UO 1794/9085,278643,279312
+Ukiah,3.3,UO 1794/9085,341114,341218
+Ukiah,3.30,UO 1794/9085,205105,205478
+Ukiah,3.31,UO 1794/9085,205478,205940
+Ukiah,3.32,UO 1794/9085,205940,206894
+Ukiah,3.4,UO 1794/9085,279312,280174
+Ukiah,3.4,UO 1794/9085,341218,341522
+Ukiah,3.41,UO 1794/9085,206923,208813
+Ukiah,3.42,UO 1794/9085,208813,209169
+Ukiah,3.5,UO 1794/9085,341522,341907
+Ukiah,3.6,UO 1794/9085,341907,342381
+Ukiah,3.7,UO 1794/9085,342381,342740
+Ukiah,3.8,UO 1794/9085,342740,343035
+Ukiah,4,UO 1794/9085,280174,280240
+Ukiah,4,UO 1794/9085,343035,343107
+Ukiah,4.1,UO 1794/9085,280240,282849
+Ukiah,4.1,UO 1794/9085,343107,343384
+Ukiah,4.10,UO 1794/9085,209169,209441
+Ukiah,4.10,UO 1794/9085,304103,304323
+Ukiah,4.11,UO 1794/9085,304323,307793
+Ukiah,4.2,UO 1794/9085,282849,288810
+Ukiah,4.2,UO 1794/9085,343384,343900
+Ukiah,4.21,UO 1794/9085,209441,209721
+Ukiah,4.22,UO 1794/9085,209721,210055
+Ukiah,4.23,UO 1794/9085,210055,210215
+Ukiah,4.24,UO 1794/9085,210215,210574
+Ukiah,4.25,UO 1794/9085,210574,211053
+Ukiah,4.3,UO 1794/9085,288810,295928
+Ukiah,4.4,UO 1794/9085,295928,297413
+Ukiah,4.5,UO 1794/9085,297413,298741
+Ukiah,4.6,UO 1794/9085,298741,299618
+Ukiah,4.7,UO 1794/9085,299618,301175
+Ukiah,4.8,UO 1794/9085,301175,303251
+Ukiah,4.9,UO 1794/9085,303251,304103
+Ukiah,5,UO 1794/9085,307793,307849
+Ukiah,5.1,UO 1794/9085,307849,311431
+Ukiah,5.10,UO 1794/9085,211053,214770
+Ukiah,5.2,UO 1794/9085,311431,316477
+Ukiah,5.3,UO 1794/9085,316477,331274
+Ukiah,5.30,UO 1794/9085,214770,215688
+Ukiah,5.40,UO 1794/9085,215688,216007
+Ukiah,5.42,UO 1794/9085,216007,216161
+Ukiah,5.43,UO 1794/9085,216161,216352
+Ukiah,5.50,UO 1794/9085,216352,216976
+Ukiah,6.10,UO 1794/9085,216976,217657
+Ukiah,6.20,UO 1794/9085,217657,218778
+Ukiah,6.30,UO 1794/9085,218778,219187
+Ukiah,6.40,UO 1794/9085,219187,219489
+Ukiah,7.10,UO 1794/9085,219489,219991
 Ukiah,Ordinance 45,UO 1794/15467,6363,37621
 Vale,1.1.1,Publication f18823d2e31a5407,135,246
 Vale,1.1.1,Publication f18823d2e31a5407,74837,74938

@@ -75,6 +75,23 @@ def evidence(db, track):
     db.execute("CREATE INDEX evidence_lookup ON evidence(topic,key)")
 
 
+def collections(mapping, track):
+    for manifest in sorted(ROOT.glob("*/manifest.json")):
+        track(manifest)
+        info = json.loads(manifest.read_text())
+        yield info["book"], mapping.get(info["book"], "oregon"), [
+            (manifest.parent / part["file"], part["sha256"]) for part in info["chunks"]
+        ]
+    coverage = OUT / "city-code-coverage.csv"
+    track(coverage)
+    with coverage.open() as f:
+        for row in csv.DictReader(f):
+            if row["supplement_sha256"]:
+                slug = row["slug"]
+                path = Path("Metro/Expansion/Books") / (slug + ".jsonl")
+                yield row["book"], "city/" + slug, [(path, row["supplement_sha256"])]
+
+
 def build(db):
     db.executescript(
         """
@@ -98,15 +115,11 @@ def build(db):
     track(OUT / "cities.csv")
     track(OUT / "counties.csv")
     count = 0
-    for manifest in sorted(ROOT.glob("*/manifest.json")):
-        track(manifest)
-        info = json.loads(manifest.read_text())
-        book = info["book"]
-        place = mapping.get(book, "oregon")
-        for part in info["chunks"]:
-            path = manifest.parent / part["file"]
+    for book, place, chunks in collections(mapping, track):
+        before = count
+        for path, expected in chunks:
             track(path)
-            if digest(path) != part["sha256"]:
+            if digest(path) != expected:
                 raise ValueError(path)
             pos = 0
             with path.open("rb") as f:
@@ -139,7 +152,7 @@ def build(db):
                         ((count, *e) for e in edges(book, row)),
                     )
                     pos += len(raw)
-        if info["records"] > 3000:
+        if count - before > 3000:
             print(book, count, flush=True)
     db.executescript(
         """
@@ -147,7 +160,7 @@ def build(db):
       CREATE INDEX filtered ON entries(book);
       CREATE INDEX outgoing ON refs(origin);
       CREATE INDEX incoming ON refs(target,scope);
-      PRAGMA user_version=2;
+      PRAGMA user_version=3;
     """
     )
     db.commit()

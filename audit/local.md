@@ -2,6 +2,10 @@
 
 [Cities](cities.csv) and [counties](counties.csv) give the Lean slug and book names for each place. Empty book fields mean the corresponding collection has no imported publication. The [coverage report](coverage.md) counts jurisdictions with at least some text. No row certifies a complete code.
 
+For the latest [combined city inventory](city-code-coverage.csv), see the
+[80-city supplement](expansion.md). The original city and county spreadsheets
+above remain the core release inventory.
+
 ## Finding a source
 
 * Look up a printed city section with `Metro.lookup (.city "eugene") "9.0500"`. The book and key together determine the result. Duplicate numbers remain separate records. A heading with `missing_body` has no usable text.

@@ -24,6 +24,12 @@ SELECT = {
     "Detroit": r"Chapter [1-9]|ORD [0-9]",
     "Dufur": r"Ordinance",
     "Gearhart": r"Gearhart (Zoning|Subdivision)|City Business License Code|City Zoning Code",
+    "Gaston": r"Article II Zones and Zoning",
+    "Haines": r"Haines dog ordinance|Download file: haines_charter",
+    "Seneca": r"Title 10: Zoning",
+    "Greenhorn": r"Greenhorn charter",
+    "Jordan Valley": r"Offense Ordinance",
+    "Sumpter": r"Zoning Ordinance",
     "Grants Pass": r"Title ",
     "McMinnville": r"Zoning Ordinance|City Charter",
     "Mitchell": r"Ordinance",
@@ -50,7 +56,12 @@ def captures(folder):
 
 
 def publications():
+    # Second-pass OCR replaces a transcription of the same binary. Never
+    # count two readings of one document as independent publications.
+    revised = {d["sha"]: d for d in captures(CACHE / "extract") if "quality" in d}
     for d in captures(CACHE / "extract"):
+        if d["sha"] in revised and "quality" not in d:
+            continue
         city, label = d["city"], d["heading"]
         if d["url"] == "https://www.coburgoregon.gov/media/8161":
             label = "Coburg Zoning Code, Ordinance A-200G"
@@ -65,6 +76,8 @@ def publications():
             r"ordinan|ordain|enact|city code", "\n".join(pages[:3]), re.I
         ):
             continue
+        if city == "Haines" and "haines_charter" in label:
+            label = "2009 City of Haines Charter"
         if city == "Shaniko" and label.startswith("1978"):
             d["url"] = d["parent"]  # The city lists the public download here.
         elif city == "Shaniko":
@@ -78,6 +91,7 @@ def publications():
         if len(body.strip()) < 120:
             continue
         yield city, label, d["url"], body, "city_ocr" if d["scans"] else "city_pdf", {
+            **({"ocr": "Tesseract eng 245 dpi"} if "quality" in d else {}),
             "sourceSha256": d["sha"], "listing": d["parent"], "pages": len(pages),
             "scanPages": [i+1 for i in d["scans"]],
             "shortPages": [i+1 for i, t in enumerate(pages) if len(t.strip()) < 65],

@@ -1,0 +1,242 @@
+city,slug,book,records,scope,supplement_sha256
+Adair Village,adair-village,CitySupplement/adair-village,353,partial,9acea1572409ba6396a5c77bab5417bc2b5a74fac00e800e2e2a6d4fcccd333c
+Adams,adams,CitySupplement/adams,156,partial,766193b80f6d997910b6bb80cd6adcbfa8cd03467826fd65b861287fed6d9b39
+Adrian,adrian,,0,missing,
+Albany,albany,CitySupplement/albany,15,partial,8751c7c25cc6b65f3e507092a6312c6b34051df5f074c0ea360f2829222ce5bb
+Amity,amity,CityAmity,820,core,
+Antelope,antelope,,0,missing,
+Arlington,arlington,CitySupplement/arlington,88,partial,5051525c0ad9c76b0f1f8cca88af6aa63d637452dee5a3fab1fc178149844d8b
+Ashland,ashland,CitySupplement/ashland,276,partial,f381bee797ef09388aec9c9a4b618111644031b56dab88e0f8e613ac14074ba0
+Astoria,astoria,CityAstoria,977,core,
+Athena,athena,CitySupplement/athena,686,partial,2fcd46a570575fe12dcb2c34d798eb381e59d6219b37b6dc808c06af8828e871
+Aumsville,aumsville,CitySupplement/aumsville,735,partial,ced1854c288485c88859c8a2d0930dd47af6099f33de89060e1455249b616404
+Aurora,aurora,CityAurora,475,core,
+Baker City,baker-city,CityBakerCity,683,core,
+Bandon,bandon,CitySupplement/bandon,1069,partial,ef89809399aecf73a647168891c961c6055ce220d717d0379f87a7f651c9fec0
+Banks,banks,CityBanks,825,core,
+Barlow,barlow,,0,missing,
+Bay City,bay-city,CitySupplement/bay-city,32,partial,20d8a99ac3b56a761054a937afea3b72b3d6a05bc612600969d574b95a45bb7d
+Beaverton,beaverton,Beaverton,1348,core,
+Bend,bend,CitySupplement/bend,287,partial,61568c96167fa258075d50abb82367e3208ebdee022a7c3d1694f10b5bec7144
+Boardman,boardman,CityBoardman,561,core,
+Bonanza,bonanza,,0,missing,
+Brookings,brookings,CityBrookings,1230,core,
+Brownsville,brownsville,CityBrownsville,796,core,
+Burns,burns,CityBurns,928,core,
+Butte Falls,butte-falls,CitySupplement/butte-falls,299,partial,c8cea6b5652b94df7d2c43dbe32edcde3538e48713ac7bb942510e913c41b969
+Canby,canby,CityCanby,1590,core,
+Cannon Beach,cannon-beach,CityCannonBeach,1157,core,
+Canyon City,canyon-city,CitySupplement/canyon-city,182,partial,974cd9e1a54c75740935b488aaace063d883e469087c6b013d35d6620c76913b
+Canyonville,canyonville,CityCanyonville,500,core,
+Carlton,carlton,CityCarlton,568,core,
+Cascade Locks,cascade-locks,CityCascadeLocks,486,core,
+Cave Junction,cave-junction,CityCaveJunction,987,core,
+Central Point,central-point,CityCentralPoint,1614,core,
+Chiloquin,chiloquin,CityChiloquin,455,core,
+Clatskanie,clatskanie,CityClatskanie,706,core,
+Coburg,coburg,CitySupplement/coburg,49,partial,dd7aa65b322c1c96f31b07fa522d1281e18fa5d743760de9c3a7a1c18dfcaf9a
+Columbia City,columbia-city,CitySupplement/columbia-city,1066,partial,4415a06443191d248e5e1ca49616bdf220eb10e08876c6e5d7f290c2470fffd1
+Condon,condon,CitySupplement/condon,504,partial,67b31a1ad26a9e06efe1ac27b4e6e0e59ed7f6bf7030ccb823a4bb0547f4bb86
+Coos Bay,coos-bay,CityCoosBay,1392,core,
+Coquille,coquille,CityCoquille,922,core,
+Cornelius,cornelius,Cornelius,1063,core,
+Corvallis,corvallis,CityCorvallis,1094,core,
+Cottage Grove,cottage-grove,CityCottageGrove,1287,core,
+Cove,cove,CityCove,606,core,
+Creswell,creswell,CityCreswell,1201,core,
+Culver,culver,CityCulver,571,core,
+Dallas,dallas,CityDallas,1055,core,
+Dayton,dayton,CityDayton,1080,core,
+Dayville,dayville,,0,missing,
+Depoe Bay,depoe-bay,CityDepoeBay,609,core,
+Detroit,detroit,CitySupplement/detroit,653,partial,22947675230fc6c6a1442774f7c77e4d76f7c3c5f126ee30accb2c377c379442
+Donald,donald,CitySupplement/donald,254,compilation,e6fdcd61ef6a1db1b5ba5d9ec03bd828fab7f9e12f7dbf105a20b025f5cc655a
+Drain,drain,CityDrain,660,core,
+Dufur,dufur,CitySupplement/dufur,68,partial,4c033e289689d0fd962df6653c0cb0fab988e27a0c4d2a260a5db7be50f5d638
+Dundee,dundee,CityDundee,1010,core,
+Dunes City,dunes-city,CitySupplement/dunes-city,153,partial,785e2c937c78fc429961f0dbe4e99baf46a65f95c648c279655e12befe4b5bf4
+Durham,durham,CitySupplement/durham,813,partial,a12fa0afb29ab9afcf0a93ad431927766bf01be6a3717fdc090c9b83d751fdeb
+Eagle Point,eagle-point,CityEaglePoint,1313,core,
+Echo,echo,CitySupplement/echo,207,partial,9e2350d8c71051f132467c2e67195300d67ab0a874682b8601e770e1911edf82
+Elgin,elgin,CitySupplement/elgin,56,partial,05a7157df7971ec5c04642354253ddb24c31963c207dac6d21e9a48721467f17
+Elkton,elkton,CitySupplement/elkton,137,partial,e3257257c1266d8dc00ca21ef823f08650f338a1a9d69c1345f0e636d0825512
+Enterprise,enterprise,CityEnterprise,832,core,
+Estacada,estacada,CityEstacada,972,core,
+Eugene,eugene,CityEugene,1584,core,
+Fairview,fairview,Fairview,1332,core,
+Falls City,falls-city,CityFallsCity,495,core,
+Florence,florence,CityFlorence,1462,core,
+Forest Grove,forest-grove,ForestGrove,795,core,
+Fossil,fossil,CitySupplement/fossil,114,partial,26f1f3adb99d862f1838cd4e167187d946017b679b9029355ba74b881c73109b
+Garibaldi,garibaldi,CityGaribaldi,957,core,
+Gaston,gaston,CitySupplement/gaston,194,partial,4823d7f70df1ce28c85e6e10bc5328d758b6cbe23feb01f4bdef617af1aeb023
+Gates,gates,CitySupplement/gates,500,partial,e270841860ab806da048b86db2b064fe0702530bccdd51015acd4ca95cbc6fef
+Gearhart,gearhart,CitySupplement/gearhart,338,partial,5435072602ffc4633634c37593c15db5637b5212f61e90d24cdfc63304a83e85
+Gervais,gervais,CityGervais,436,core,
+Gladstone,gladstone,Gladstone,77,core,
+Glendale,glendale,CityGlendale,496,core,
+Gold Beach,gold-beach,CitySupplement/gold-beach,328,compilation,a9f6d528ab3db4afdde1ce41cec203241bb97d87017e8a6b26899ac0f070ad1c
+Gold Hill,gold-hill,CitySupplement/gold-hill,641,partial,16d47d9e4016a9cda7c27722e061600ef135212f525db057cd2c89884d1c4406
+Granite,granite,,0,missing,
+Grants Pass,grants-pass,CitySupplement/grants-pass,955,partial,b48a95d5a9b09ee18ef2d3249b5976f07fcd557edb7e38fe4373127fb762c31e
+Grass Valley,grass-valley,CitySupplement/grass-valley,23,historical_only,9f5dc251ba018ae06b73dcd967550cdc9efc71bb06b69c4b3324dd21e5a01dda
+Greenhorn,greenhorn,CitySupplement/greenhorn,20,charter_only,d881fad7b732779cbbf343ee7e9fecad99d21b2c86a1c70c65288e7bbf62d255
+Gresham,gresham,Gresham,12,core,
+Haines,haines,CitySupplement/haines,61,partial,186646f21bd3169a3cde298a269d4e8e8c2fa34558e3af465ab45242cfa564b2
+Halfway,halfway,CityHalfway,5,core,
+Halsey,halsey,CityHalsey,709,core,
+Happy Valley,happy-valley,HappyValley,808,core,
+Harrisburg,harrisburg,CityHarrisburg,862,core,
+Helix,helix,,0,missing,
+Heppner,heppner,CityHeppner,569,core,
+Hermiston,hermiston,CityHermiston,1055,core,
+Hillsboro,hillsboro,Hillsboro,375,core,
+Hines,hines,CityHines,381,core,
+Hood River,hood-river,CitySupplement/hood-river,258,partial,101ff655016f75cc41570074c5a5a3c79244c9975fa330c37e91c3207a52c114
+Hubbard,hubbard,CityHubbard,793,core,
+Huntington,huntington,,0,missing,
+Idanha,idanha,CitySupplement/idanha,161,partial,490fbf63b2f37ae70a5aad6bb21d6e7e9cf372da2e9814d2e4e0e5c08c1ef3b7
+Imbler,imbler,,0,missing,
+Independence,independence,CityIndependence,1175,core,
+Ione,ione,CitySupplement/ione,137,partial,ef4ea0ea62b2ecf383571fbaba9124125be8e5735378647e4cbeca962ac20544
+Irrigon,irrigon,CityIrrigon,9,core,
+Island City,island-city,CitySupplement/island-city,111,partial,c8820090b5180fd8cf8dea8a0fd9c347103b04f572770fb8e78e39647e4fdd03
+Jacksonville,jacksonville,CityJacksonville,600,core,
+Jefferson,jefferson,CityJefferson,979,core,
+John Day,john-day,CityJohnDay,457,core,
+Johnson City,johnson-city,,0,missing,
+Jordan Valley,jordan-valley,CitySupplement/jordan-valley,95,partial,c6e0f2314025ed787f009faf02c011c0450c76ca365d06a4902e583d8c28de97
+Joseph,joseph,CityJoseph,681,core,
+Junction City,junction-city,CityJunctionCity,1315,core,
+Keizer,keizer,CityKeizer,1308,core,
+King City,king-city,CityKingCity,997,core,
+Klamath Falls,klamath-falls,CityKlamathFalls,1293,core,
+La Grande,la-grande,CityLaGrande,987,core,
+La Pine,la-pine,CityLaPine,1188,core,
+Lafayette,lafayette,CitySupplement/lafayette,555,compilation,8e4d1cd6b49f7d5267467889ecf711e891403703361058c9d35696eef907b058
+Lake Oswego,lake-oswego,LakeOswego,1104,core,
+Lakeside,lakeside,CityLakeside,897,core,
+Lakeview,lakeview,CitySupplement/lakeview,142,partial,7a30236c38ed5c3db9ba2b49a7937e61f1bc16d2cc6f4b7edb6afe23bb4f2f3d
+Lebanon,lebanon,CityLebanon,256,core,
+Lexington,lexington,,0,missing,
+Lincoln City,lincoln-city,CityLincolnCity,1571,core,
+Lonerock,lonerock,,0,missing,
+Long Creek,long-creek,,0,missing,
+Lostine,lostine,CitySupplement/lostine,135,partial,23cfc5303d7ada35fd6de62790d489703d6e5e218c00f4ac924eed81da0b1084
+Lowell,lowell,CityLowell,132,core,
+Lyons,lyons,CityLyons,494,core,
+Madras,madras,CityMadras,3,core,
+Malin,malin,CitySupplement/malin,3,historical_only,816b4907bad05fa3c9575944d6e5c076f5d9e194891771b3a69b300ff39f841e
+Manzanita,manzanita,CitySupplement/manzanita,191,partial,ac04c00b5bf73456297706eee890487c5f2d841f703830428f267986a3427846
+Maupin,maupin,CitySupplement/maupin,415,partial,dd3679c997f8a7f0f18dbdf6e8547b938b3d9d5c1c7e04ccd5c13a3299191bfd
+Maywood Park,maywood-park,CitySupplement/maywood-park,233,partial,e784f61fbc2c97f96b951c58d95599073024cffff3654a53c70f7b2326886234
+McMinnville,mcminnville,CitySupplement/mcminnville,816,partial,5c486e93344b0289d82ca8431018469bfc5058d2e28f0595931777e3c57d2a66
+Medford,medford,CityMedford,1823,core,
+Merrill,merrill,CitySupplement/merrill,329,partial,beb074a0a67c759893ae1605e5bfccb049c72dce9bfbf8c14f71a2f9ad5eeea1
+Metolius,metolius,CitySupplement/metolius,47,partial,c6903e94e4f67ff81548c894d44112f423afae1acd4a0645a7515e22189c64d9
+Mill City,mill-city,CityMillCity,909,core,
+Millersburg,millersburg,CityMillersburg,772,core,
+Milton-Freewater,milton-freewater,CityMiltonFreewater,874,core,
+Milwaukie,milwaukie,Milwaukie,1666,core,
+Mitchell,mitchell,CitySupplement/mitchell,129,partial,4162d315722655737d7859f20b9d27e1376ee4d55224ea21a8c185e4523c9362
+Molalla,molalla,CityMolalla,1019,core,
+Monmouth,monmouth,CityMonmouth,1284,core,
+Monroe,monroe,CityMonroe,409,core,
+Monument,monument,,0,missing,
+Moro,moro,,0,missing,
+Mosier,mosier,CitySupplement/mosier,3,partial,76223cc16a1d50ad31dbfa100c7b9d16a21a53e74cf31ea925825a33668d5154
+Mount Angel,mount-angel,,0,missing,
+Mount Vernon,mount-vernon,CitySupplement/mount-vernon,212,partial,001ba1573c2321e6d89bfe22267bb5a4b956b8dfc9e683a8081853139d79a5d6
+Myrtle Creek,myrtle-creek,CityMyrtleCreek,929,core,
+Myrtle Point,myrtle-point,CityMyrtlePoint,516,core,
+Nehalem,nehalem,CityNehalem,2,core,
+Newberg,newberg,CityNewberg,1524,core,
+Newport,newport,CityNewport,639,core,
+North Bend,north-bend,CityNorthBend,1,core,
+North Plains,north-plains,CityNorthPlains,874,core,
+North Powder,north-powder,CitySupplement/north-powder,86,partial,8af17a61785f52c3cd25de43175e0b93c839ed9db43c45ad0223c556e00056e6
+Nyssa,nyssa,CityNyssa,877,core,
+Oakland,oakland,CitySupplement/oakland,411,partial,03a2b79948dd0828ee714bc7833b63937d50ba16ef32fa66b69fc21a8aa226b3
+Oakridge,oakridge,CitySupplement/oakridge,870,partial,43b06b64d8d66115e0ad90e8d2a26350e8620eaed70de9ad59593defbc4a0e39
+Ontario,ontario,CityOntario,306,core,
+Oregon City,oregon-city,OregonCity,1831,core,
+Paisley,paisley,CitySupplement/paisley,64,partial,d41e1514e0fe9657ad86c210410a0f82602229d548b4cc675b4a617f78ab1f0d
+Pendleton,pendleton,CityPendleton,636,core,
+Philomath,philomath,CityPhilomath,800,core,
+Phoenix,phoenix,CityPhoenix,821,core,
+Pilot Rock,pilot-rock,CityPilotRock,833,core,
+Port Orford,port-orford,CityPortOrford,732,core,
+Portland,portland,CityCode,3109,core,
+Powers,powers,,0,missing,
+Prairie City,prairie-city,,0,missing,
+Prescott,prescott,,0,missing,
+Prineville,prineville,CityPrineville,996,core,
+Rainier,rainier,CityRainier,1190,core,
+Redmond,redmond,CityRedmond,1248,core,
+Reedsport,reedsport,CitySupplement/reedsport,926,compilation,31d65097ffd2819f5e55630197dcef395c844d7604b344beecb78171e12635bf
+Richland,richland,,0,missing,
+Riddle,riddle,,0,missing,
+Rivergrove,rivergrove,CitySupplement/rivergrove,134,partial,1f64915aa5bc6953d7141cb7b886fded5f9be179d6d71f26024e7dde1da75296
+Rockaway Beach,rockaway-beach,CityRockawayBeach,564,core,
+Rogue River,rogue-river,CityRogueRiver,1144,core,
+Roseburg,roseburg,CityRoseburg,813,core,
+Rufus,rufus,,0,missing,
+Salem,salem,CitySalem,122,core,
+Sandy,sandy,CitySandy,327,core,
+Scappoose,scappoose,CitySupplement/scappoose,2130,partial,b4ba3c418369e50ddd830b8d48a4d5892d78549e0d689defb05da859cbcc4580
+Scio,scio,CityScio,374,core,
+Scotts Mills,scotts-mills,CitySupplement/scotts-mills,130,partial,c42111fa92f80002f230423bc48b0ce2b2b5edb748b0830fd8eca4a8453ed078
+Seaside,seaside,CitySupplement/seaside,403,partial,ebe39d0ec974f84bc90076cbb072564dc2f0075036f8da3dbb3be0421c36c5fb
+Seneca,seneca,CitySupplement/seneca,84,partial,15b6eb031e07e0a08a4d008b7263fdaadfbb8ff2f5bec79a4a12bb3578dfdc63
+Shady Cove,shady-cove,CityShadyCove,606,core,
+Shaniko,shaniko,CitySupplement/shaniko,48,partial,23e12160956a1c7e79fc5c7c67cfcddfcf0d6a81c3b5d05f4df4ceb1c2fb0b9d
+Sheridan,sheridan,CitySheridan,404,core,
+Sherwood,sherwood,Sherwood,559,core,
+Siletz,siletz,CitySiletz,493,core,
+Silverton,silverton,CitySilverton,1446,core,
+Sisters,sisters,CitySisters,11,core,
+Sodaville,sodaville,,0,missing,
+Spray,spray,,0,missing,
+Springfield,springfield,CitySpringfield,1544,core,
+St. Helens,st-helens,CitySupplement/st-helens,462,partial,cee901bb6ff79749425d3a90ec21d3ea9551b3f85b51c48e96026cb75b6ac059
+St. Paul,st-paul,,0,missing,
+Stanfield,stanfield,CityStanfield,573,core,
+Stayton,stayton,CitySupplement/stayton,1358,compilation,19f0e764b2608b9322942f8e2adf5f087a90b8d64401f26978506cfb11ad8558
+Sublimity,sublimity,CitySublimity,488,core,
+Summerville,summerville,,0,missing,
+Sumpter,sumpter,CitySupplement/sumpter,46,partial,c60d38c35745a88d8d2458a389547537ebe0312d04438cc6fe11b3c2ab01b74f
+Sutherlin,sutherlin,CitySutherlin,884,core,
+Sweet Home,sweet-home,CitySweetHome,1320,core,
+Talent,talent,CitySupplement/talent,287,partial,7ac007441bd3f2e68f2810578a6893cd4f2a4693a4e34cd7138b35ba5708e0c8
+Tangent,tangent,CitySupplement/tangent,316,partial,9a4c67285095445b123e8738259ab0c40a3480d6661fd3fb6528794c8a35e7a3
+The Dalles,the-dalles,CityTheDalles,1311,core,
+Tigard,tigard,Tigard,1556,core,
+Tillamook,tillamook,CityTillamook,841,core,
+Toledo,toledo,CityToledo,626,core,
+Troutdale,troutdale,Troutdale,1034,core,
+Tualatin,tualatin,Tualatin,1007,core,
+Turner,turner,CitySupplement/turner,364,partial,37c44a97b2ab69f2a77052c1f47cc0fbdc8f3bb4228aef984df28e782ac268e7
+Ukiah,ukiah,CitySupplement/ukiah,104,historical_only,1982394647d2339bdb75d9d9ef218e23aa070ec027bcebf4c7c98875f0c4c6a1
+Umatilla,umatilla,CityUmatilla,386,core,
+Union,union,CityUnion,800,core,
+Unity,unity,,0,missing,
+Vale,vale,CitySupplement/vale,650,compilation,dad5bc1ef7181a70427ba04a7593486f245377649a56e250dd66ede265645157
+Veneta,veneta,CityVeneta,872,core,
+Vernonia,vernonia,CitySupplement/vernonia,353,partial,8ed9429c5981afac7b442581815f32f581dc3217500b33e6e7a19ba8b0ced11f
+Waldport,waldport,CityWaldport,665,core,
+Wallowa,wallowa,CitySupplement/wallowa,1261,partial,ebf3c5f4b3c1fc5a2cfb3bf8a9ae23df846b73f89eb4d79cf55f2fd2d53d04cc
+Warrenton,warrenton,CityWarrenton,1037,core,
+Wasco,wasco,CitySupplement/wasco,43,partial,04b40aa61a094c0645bcffe27aea31d444beaa20d804f53c1daae938a0ace897
+Waterloo,waterloo,,0,missing,
+West Linn,west-linn,WestLinn,1507,core,
+Westfir,westfir,CitySupplement/westfir,47,partial,a3658408be55d1af9da5ce7684c5e4326be5b6a602ece8cff0a6aca1dedd6a9a
+Weston,weston,CitySupplement/weston,3,partial,f4528e1a67950c7e24774eaa753135d8ae2ae141fbe0272b28109d624966522d
+Wheeler,wheeler,CitySupplement/wheeler,672,partial,1cac6ab046146c76895a8a678088114f6e57bbfb6c86eedd8541a435bf325471
+Willamina,willamina,,0,missing,
+Wilsonville,wilsonville,Wilsonville,889,core,
+Winston,winston,CitySupplement/winston,782,partial,1f9fde5b1708f928ca74c06058c95e621be5b3fb849399768c0bd4f3cdacd29b
+Wood Village,wood-village,CitySupplement/wood-village,244,partial,bb87d6c4f0f9bf2960a0f34257c94abebb79076b7c6103adefd6aa9646eb58fb
+Woodburn,woodburn,CitySupplement/woodburn,1665,compilation,c4b3d9530f6b98be63ca5c895d2bd398ebfc4731eaf600ffe9628d69510a33f9
+Yachats,yachats,CityYachats,587,core,
+Yamhill,yamhill,CityYamhill,1194,core,
+Yoncalla,yoncalla,CitySupplement/yoncalla,256,partial,07fc7dadbf5d09425dad0eb4bda49ef0c1319d33cf726eef1a0a6aa6a6ed1e5e

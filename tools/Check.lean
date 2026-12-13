@@ -65,7 +65,13 @@ def main (args : List String) : IO Unit := do
         listed := listed + 1
         unless allBooks.any (·.name == item.fileName) do
           throw (IO.userError s!"Unregistered book {item.fileName}")
-    unless listed == allBooks.size do throw (IO.userError "Missing book manifest")
+    for item in ← System.FilePath.readDir "Metro/Expansion/Books" do
+      if item.path.extension == some "jsonl" then
+        let name := "CitySupplement/" ++ (item.fileName.dropEnd 6).toString
+        unless allBooks.any (·.name == name) do
+          throw (IO.userError s!"Unregistered supplemental book {name}")
+        listed := listed + 1
+    unless listed == allBooks.size do throw (IO.userError "Missing book manifest or supplement")
   for b in allBooks do
     if args.contains "--all" then verifyBook b
     IO.println s!"{b.name} {b.size}"

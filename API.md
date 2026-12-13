@@ -313,6 +313,9 @@ The [Lean check](Metro/Lebanon.lean) models the mailing area for the initial dec
 ## Local coverage and municipal PDFs
 
 ```jsonl
+{"action":"jurisdiction","place":"city/ashland"}
+{"action":"lookup","place":"city/ashland","citation":"1.04.010"}
+{"action":"lookup","place":"city/ukiah","citation":"11.20","book":"CitySupplement/ukiah"}
 {"action":"jurisdiction","place":"city/irrigon"}
 {"action":"jurisdiction","place":"county/benton"}
 {"action":"lookup","place":"city/irrigon","book":"CityIrrigon","citation":"Title 10"}
@@ -320,9 +323,17 @@ The [Lean check](Metro/Lebanon.lean) models the mailing area for the initial dec
 {"action":"publicationSection","place":"city/adams","number":"1.2.100"}
 ```
 
-`jurisdiction` returns the [inventory row](audit/jurisdictions.csv) and the
-local map labels for a registered city or county. Counts in the inventory
-are CSV strings. Empty fields indicate no indexed source in that category.
+`jurisdiction` returns current `coverage`, the original [coreCoverage](audit/jurisdictions.csv)
+and local map labels. For cities, `cityCode` identifies the [book and scope](audit/city-code-coverage.csv).
+Counts are CSV strings. For supplemental cities, `coverage.review` reports the
+collection scope. A zero core missing-body count does not imply full coverage.
+
+Supplemental `lookup` results with text include `provenance` with the source
+document, extraction kind and zero-based character offsets (end exclusive).
+A section can occur in multiple documents. Keep the book, source and document
+identifier with each result. See [the 80-city review](audit/expansion.md) for
+candidate extraction limits and [lookup examples](tools/expansion-examples.csv).
+
 `publicationSection` searches PDF heading candidates in a single place.
 Filter by `document` to narrow results. The returned text includes offsets,
 the extraction method, source kind and publisher link. Verify page breaks,
@@ -377,8 +388,9 @@ base and an unreachable exception.
 
 ## Statute timelines and citation review
 
-Rebuild the local index with `python tools/index_law.py` after upgrading to
-0.6.0. Schema 2 includes audit evidence. It retains the previous lookup actions.
+Rebuild the local index with `python tools/index_law.py` after upgrading.
+Index version 3 adds the supplemental city books to the v0.6.0 core and its
+audit evidence. The `snapshot` action still describes the published core release.
 
 ```jsonl
 {"action":"timeline","citation":"ORS 90.600","day":"2025-08-31"}

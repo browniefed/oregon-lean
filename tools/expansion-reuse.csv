@@ -203,9 +203,7 @@ Fossil,Publication d29001f928b45b0d,local_pdf
 Fossil,Publication f76fc6890765a569,local_pdf
 Gaston,Publication 5304dec40153db2c,local_ocr
 Gaston,Publication 5e7235558ba29dfa,local_ocr
-Gaston,Publication 7f01038cc5d01efd,local_ocr
 Gaston,Publication aa4d30ba0399334f,local_ocr
-Gaston,Publication ae8791826b53895d,local_ocr
 Gaston,Publication e5cf2d253839b820,local_ocr
 Gaston,Publication f79ce36a986d0c7b,local_ocr
 Gates,Publication 16bc0e695ae3b6b6,local_pdf
@@ -239,16 +237,12 @@ Gold Hill,Publication e06a70aca802e366,local_pdf
 Gold Hill,Publication e356c83629497fbd,local_pdf
 Gold Hill,Publication e9b00d90c4273a5f,local_ocr
 Grass Valley,UO 1794/14645,planning_archive
-Greenhorn,Publication 3531447341d4e859,local_ocr
-Haines,Publication 022ca433d20878e0,local_ocr
-Haines,Publication a7a38c5d9d486e65,local_ocr
 Hood River,Publication e471e9e764db5ba1,local_pdf
 Idanha,Publication 418b18a6daf9d8c9,local_pdf
 Idanha,Publication e452ce20eb7d204b,local_pdf
 Ione,Publication feaf741b0023a0c2,local_pdf
 Island City,Publication 9fc7c7d1a30ef85a,local_pdf
 Island City,Publication bc9120a9330965b0,local_ocr
-Jordan Valley,Publication 94fb7592fa266da2,local_pdf
 Lafayette,Publication d0675abd6375635d,local_pdf
 Lakeview,Publication 4a1ec03f2552e2a6,local_ocr
 Lostine,Publication 7816f0017bb542e2,local_pdf
@@ -319,7 +313,6 @@ Rivergrove,Publication 3ef5cf50f69cba9a,local_pdf
 Rivergrove,Publication 9560ca4d9ab28cfd,local_ocr
 Seaside,UO 1794/3211,planning_archive
 Seneca,Publication 17f711f43f7d47e4,local_ocr
-Seneca,Publication 2a986ced5c495aa3,local_ocr
 Seneca,Publication 46486a1aeb11eade,local_ocr
 Seneca,Publication 494be4921b5b8bbe,local_ocr
 Seneca,Publication 54126a5b7291a7ca,local_ocr
@@ -333,7 +326,6 @@ Seneca,Publication fe9d3dd8f8de59c0,local_ocr
 St. Helens,UO 1794/2243,planning_archive
 Stayton,Publication 1ffa9dd0231b3cc2,local_ocr
 Sumpter,Publication 5b912e1e86e6f0fa,local_ocr
-Sumpter,Publication 5d7105fed6c0af8f,local_ocr
 Tangent,UO 1794/5840,planning_archive
 Turner,Publication 0cc592332a441605,local_pdf
 Turner,Publication 2c129953f8996b5d,local_pdf
@@ -348,6 +340,7 @@ Turner,Publication dbfe77279a4ebf3f,local_ocr
 Turner,Publication e701edf842200f3b,local_pdf
 Turner,Publication f8d031b9ec1bb127,local_pdf
 Ukiah,UO 1794/15467,planning_archive
+Ukiah,UO 1794/9085,planning_archive
 Vale,Publication f18823d2e31a5407,local_ocr
 Wallowa,Publication 00d28b43141f9001,local_pdf
 Wallowa,Publication 02486268637616c7,local_pdf

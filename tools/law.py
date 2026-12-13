@@ -18,7 +18,7 @@ MISSING = "Run python tools/index_law.py from the repository root to build or re
 @lru_cache(maxsize=2)
 def checked(version):
     with sqlite3.connect(DB.as_uri() + "?mode=ro", uri=True) as db:
-        if db.execute("PRAGMA user_version").fetchone()[0] != 2:
+        if db.execute("PRAGMA user_version").fetchone()[0] != 3:
             raise ValueError(MISSING)
         count = 0
         for path, size, stamp in db.execute("SELECT * FROM inputs"):
@@ -83,6 +83,8 @@ def read(entry):
         row = json.loads(f.readline())
     if any(entry[k] != row[k] for k in ("source", "citation", "kind", "heading")):
         raise ValueError(MISSING)
+    if entry["book"].startswith("CitySupplement/"):
+        entry["provenance"] = {k: row[k] for k in ("document", "sourceKind", "start", "stop")}
     return row["text"]
 
 
@@ -369,8 +371,16 @@ def jurisdiction(place):
     if not info:
         raise ValueError("Unknown Oregon city or county")
     labels = [r for r in table("zoning") if r["type"] + "/" + r["slug"] == place]
+    city_code = next((r for r in table("city-code-coverage")
+                      if "city/" + r["slug"] == place), None)
+    current = info
+    if city_code and city_code["supplement_sha256"]:
+        current = dict(info, codeBook=city_code["book"], codeRecords=city_code["records"],
+                       review=city_code["scope"])
     return dict(
-        coverage=info,
+        coverage=current,
+        coreCoverage=info,
+        cityCode=city_code,
         zoning=labels,
         warning="Coverage counts and published symbols only. Verify editions and boundaries.",
     )

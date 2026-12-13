@@ -19,8 +19,9 @@ checks for selected questions about housing, zoning and other topics.
 | [Municipal PDFs](audit/publication-sections.csv) | 10,064 candidate section ranges from 52 cities. Check the original pages for boundaries, tables and OCR errors. |
 | [LOCUS supplement](supplements/locus/README.md) | 42,106 records for 29 cities and three counties. This separately licensed collection overlaps the core. |
 
-**After v0.6.0** the [80-city expansion](audit/expansion.md) added a separate
-Lean lookup for 80 of the 109 cities without a core code book. Coverage includes
+**After v0.6.0** the [80-city expansion](audit/expansion.md) added 29,483
+entries to standard Lean lookup and offline search. The [combined city inventory](audit/city-code-coverage.csv)
+lists a book for 212 of Oregon’s 241 cities. The additional 80 include
 seven compilations, 69 partial collections, three historical collections and
 one charter. See the [city inventory](audit/expansion.csv), [29 remaining cities](audit/expansion-remaining.csv)
 and [unmatched citations](audit/expansion-unmatched.csv).
@@ -101,9 +102,10 @@ Use [the catalogue](Metro/Catalog.lean) for registered slugs. Read the record's 
 before using its text. A `missing_body` entry can return a heading or filing
 pointer alone. `section_candidate` entries are derived from PDF headings.
 
-For the [80 additional city inventories](audit/expansion.md), use
-`Metro.Expansion.lookup (.city "ashland") "1.04.010"`. Results retain the source
-document and candidate offsets. Verify the edition and the section boundary.
+For the [80 additional city books](audit/expansion.md), use
+`Metro.lookup (.city "ashland") "1.04.010"`. The broader candidate index at
+`Metro.Expansion.lookup` also returns source document IDs and offsets.
+Check the record kind, edition and section boundaries before relying on the text.
 
 The default build includes the separately named LOCUS library. Use its
 [collection manifest](supplements/locus/collection.json) to check available places.
@@ -304,6 +306,7 @@ lake env lean --run tools/CheckExpansion.lean
 lake env lean --run supplements/locus/Check.lean
 ```
 
+The combined Lean check reads 882 books with 446,812 records.
 For v0.6.0, expect 802 core books with 417,329 records, 10,679 distinct
 municipal review keys covering 10,685 missing entries, and 42,106 LOCUS
 records. To check the complete vendored Oregon modules as well, run
@@ -312,7 +315,7 @@ records. To check the complete vendored Oregon modules as well, run
 Use Python 3.12 to match the [release workflow](.github/workflows/verify.yml).
 The following checks validate the audit against the packaged sources, rebuild
 the local SQLite index and run the offline API tests. Rebuild the index after
-upgrading to schema 2 or changing the snapshot.
+upgrading to the city supplement (index version 3) or changing the snapshot.
 
 ```sh
 python3 -m venv .venv

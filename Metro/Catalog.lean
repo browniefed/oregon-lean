@@ -1,3 +1,4 @@
+import Metro.Expansion.Books
 import Portland.Corpus
 import Portland.Corpus.PlansAdairVillage
 import Portland.Corpus.TransportAdairVillage
@@ -1083,6 +1084,6 @@ private def places270 : Array Collection := #[
   ⟨.county "yamhill", #[countyCodeYamhill, countyPlansYamhill, countyTransportYamhill]⟩
 ]
 
-def localities : Array Collection := #[places0, places30, places60, places90, places120, places150, places180, places210, places240, places270].flatten
+def localities : Array Collection := #[places0, places30, places60, places90, places120, places150, places180, places210, places240, places270].flatten.map Expansion.attach
 
 end Metro

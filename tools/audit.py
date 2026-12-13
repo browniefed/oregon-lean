@@ -77,6 +77,8 @@ def scope(book, citation):
         return "OctoberRules" if book == "OctoberRules" else "AdministrativeRules"
     if book == "GreshamSections":
         return "Gresham"
+    if book.startswith("CitySupplement/") and not citation.startswith(("ORS ", "ORCP ", "PCC ", "Charter ")):
+        return "city/" + book.split("/", 1)[1]
     if book in METRO and not citation.startswith(("OAR ", "ORS ", "ORCP ", "PCC ", "Charter ")):
         return LOCAL_CODE.get(book, book)
     return "shared"
@@ -211,7 +213,7 @@ def references(book, text):
     if " Or" in text:
         for match in REPORTER.finditer(text):
             yield "reporter", match
-    if book in METRO:
+    if book in METRO or book.startswith("CitySupplement/"):
         local = LOCAL_CODE.get(book, book)
         expanded = local.startswith(("City", "CountyCode")) or local.startswith(
             ("city/", "county/")
@@ -241,7 +243,7 @@ def references(book, text):
             continue
         if k == "ORCP" and "ORCP" not in text:
             continue
-        if k == "Charter" and (book in METRO or "Charter" not in text):
+        if k == "Charter" and (book in METRO or book.startswith("CitySupplement/") or "Charter" not in text):
             continue
         if k in ("Charter", "PCC") and book in {
             "OregonReports",
