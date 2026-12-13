@@ -1,0 +1,153 @@
+import UsLaw.Kernel.Basic
+import UsLaw.Kernel.Index
+
+namespace States.OR.Code.T486
+open UsLaw
+
+noncomputable def «s486.005» : Sec := ⟨"/us/or/code/t486/s486.005", .repealed, []⟩
+noncomputable def «s486.010» : Sec := ⟨"/us/or/code/t486/s486.010", .repealed, []⟩
+noncomputable def «s486.011» : Sec := ⟨"/us/or/code/t486/s486.011", .repealed, []⟩
+noncomputable def «s486.015» : Sec := ⟨"/us/or/code/t486/s486.015", .repealed, []⟩
+noncomputable def «s486.020» : Sec := ⟨"/us/or/code/t486/s486.020", .repealed, []⟩
+noncomputable def «s486.021» : Sec := ⟨"/us/or/code/t486/s486.021", .repealed, []⟩
+noncomputable def «s486.025» : Sec := ⟨"/us/or/code/t486/s486.025", .repealed, []⟩
+noncomputable def «s486.030» : Sec := ⟨"/us/or/code/t486/s486.030", .repealed, []⟩
+noncomputable def «s486.031» : Sec := ⟨"/us/or/code/t486/s486.031", .repealed, []⟩
+noncomputable def «s486.035» : Sec := ⟨"/us/or/code/t486/s486.035", .repealed, []⟩
+noncomputable def «s486.040» : Sec := ⟨"/us/or/code/t486/s486.040", .repealed, []⟩
+noncomputable def «s486.041» : Sec := ⟨"/us/or/code/t486/s486.041", .repealed, []⟩
+noncomputable def «s486.045» : Sec := ⟨"/us/or/code/t486/s486.045", .repealed, []⟩
+noncomputable def «s486.046» : Sec := ⟨"/us/or/code/t486/s486.046", .repealed, []⟩
+noncomputable def «s486.050» : Sec := ⟨"/us/or/code/t486/s486.050", .repealed, []⟩
+noncomputable def «s486.051» : Sec := ⟨"/us/or/code/t486/s486.051", .repealed, []⟩
+noncomputable def «s486.054» : Sec := ⟨"/us/or/code/t486/s486.054", .repealed, []⟩
+noncomputable def «s486.055» : Sec := ⟨"/us/or/code/t486/s486.055", .repealed, []⟩
+noncomputable def «s486.056» : Sec := ⟨"/us/or/code/t486/s486.056", .repealed, []⟩
+noncomputable def «s486.060» : Sec := ⟨"/us/or/code/t486/s486.060", .repealed, []⟩
+noncomputable def «s486.061» : Sec := ⟨"/us/or/code/t486/s486.061", .repealed, []⟩
+noncomputable def «s486.065» : Sec := ⟨"/us/or/code/t486/s486.065", .repealed, []⟩
+noncomputable def «s486.066» : Sec := ⟨"/us/or/code/t486/s486.066", .repealed, []⟩
+noncomputable def «s486.068» : Sec := ⟨"/us/or/code/t486/s486.068", .repealed, []⟩
+noncomputable def «s486.070» : Sec := ⟨"/us/or/code/t486/s486.070", .repealed, []⟩
+noncomputable def «s486.071» : Sec := ⟨"/us/or/code/t486/s486.071", .repealed, []⟩
+noncomputable def «s486.075» : Sec := ⟨"/us/or/code/t486/s486.075", .repealed, []⟩
+noncomputable def «s486.080» : Sec := ⟨"/us/or/code/t486/s486.080", .repealed, []⟩
+noncomputable def «s486.081» : Sec := ⟨"/us/or/code/t486/s486.081", .repealed, []⟩
+noncomputable def «s486.085» : Sec := ⟨"/us/or/code/t486/s486.085", .repealed, []⟩
+noncomputable def «s486.090» : Sec := ⟨"/us/or/code/t486/s486.090", .repealed, []⟩
+noncomputable def «s486.095» : Sec := ⟨"/us/or/code/t486/s486.095", .repealed, []⟩
+noncomputable def «s486.097» : Sec := ⟨"/us/or/code/t486/s486.097", .renumbered, []⟩
+noncomputable def «s486.100» : Sec := ⟨"/us/or/code/t486/s486.100", .repealed, []⟩
+noncomputable def «s486.103» : Sec := ⟨"/us/or/code/t486/s486.103", .repealed, []⟩
+noncomputable def «s486.105» : Sec := ⟨"/us/or/code/t486/s486.105", .repealed, []⟩
+noncomputable def «s486.106» : Sec := ⟨"/us/or/code/t486/s486.106", .repealed, []⟩
+noncomputable def «s486.110» : Sec := ⟨"/us/or/code/t486/s486.110", .repealed, []⟩
+noncomputable def «s486.111» : Sec := ⟨"/us/or/code/t486/s486.111", .repealed, []⟩
+noncomputable def «s486.115» : Sec := ⟨"/us/or/code/t486/s486.115", .repealed, []⟩
+noncomputable def «s486.116» : Sec := ⟨"/us/or/code/t486/s486.116", .repealed, []⟩
+noncomputable def «s486.120» : Sec := ⟨"/us/or/code/t486/s486.120", .repealed, []⟩
+noncomputable def «s486.125» : Sec := ⟨"/us/or/code/t486/s486.125", .repealed, []⟩
+noncomputable def «s486.130» : Sec := ⟨"/us/or/code/t486/s486.130", .repealed, []⟩
+noncomputable def «s486.131» : Sec := ⟨"/us/or/code/t486/s486.131", .repealed, []⟩
+noncomputable def «s486.135» : Sec := ⟨"/us/or/code/t486/s486.135", .repealed, []⟩
+noncomputable def «s486.136» : Sec := ⟨"/us/or/code/t486/s486.136", .repealed, []⟩
+noncomputable def «s486.140» : Sec := ⟨"/us/or/code/t486/s486.140", .repealed, []⟩
+noncomputable def «s486.141» : Sec := ⟨"/us/or/code/t486/s486.141", .repealed, []⟩
+noncomputable def «s486.145» : Sec := ⟨"/us/or/code/t486/s486.145", .repealed, []⟩
+noncomputable def «s486.146» : Sec := ⟨"/us/or/code/t486/s486.146", .repealed, []⟩
+noncomputable def «s486.150» : Sec := ⟨"/us/or/code/t486/s486.150", .repealed, []⟩
+noncomputable def «s486.155» : Sec := ⟨"/us/or/code/t486/s486.155", .repealed, []⟩
+noncomputable def «s486.156» : Sec := ⟨"/us/or/code/t486/s486.156", .repealed, []⟩
+noncomputable def «s486.205» : Sec := ⟨"/us/or/code/t486/s486.205", .repealed, []⟩
+noncomputable def «s486.210» : Sec := ⟨"/us/or/code/t486/s486.210", .repealed, []⟩
+noncomputable def «s486.211» : Sec := ⟨"/us/or/code/t486/s486.211", .repealed, []⟩
+noncomputable def «s486.215» : Sec := ⟨"/us/or/code/t486/s486.215", .repealed, []⟩
+noncomputable def «s486.216» : Sec := ⟨"/us/or/code/t486/s486.216", .repealed, []⟩
+noncomputable def «s486.220» : Sec := ⟨"/us/or/code/t486/s486.220", .repealed, []⟩
+noncomputable def «s486.221» : Sec := ⟨"/us/or/code/t486/s486.221", .repealed, []⟩
+noncomputable def «s486.225» : Sec := ⟨"/us/or/code/t486/s486.225", .repealed, []⟩
+noncomputable def «s486.230» : Sec := ⟨"/us/or/code/t486/s486.230", .repealed, []⟩
+noncomputable def «s486.235» : Sec := ⟨"/us/or/code/t486/s486.235", .repealed, []⟩
+noncomputable def «s486.240» : Sec := ⟨"/us/or/code/t486/s486.240", .repealed, []⟩
+noncomputable def «s486.245» : Sec := ⟨"/us/or/code/t486/s486.245", .repealed, []⟩
+noncomputable def «s486.250» : Sec := ⟨"/us/or/code/t486/s486.250", .repealed, []⟩
+noncomputable def «s486.251» : Sec := ⟨"/us/or/code/t486/s486.251", .repealed, []⟩
+noncomputable def «s486.255» : Sec := ⟨"/us/or/code/t486/s486.255", .repealed, []⟩
+noncomputable def «s486.256» : Sec := ⟨"/us/or/code/t486/s486.256", .repealed, []⟩
+noncomputable def «s486.260» : Sec := ⟨"/us/or/code/t486/s486.260", .repealed, []⟩
+noncomputable def «s486.261» : Sec := ⟨"/us/or/code/t486/s486.261", .repealed, []⟩
+noncomputable def «s486.265» : Sec := ⟨"/us/or/code/t486/s486.265", .repealed, []⟩
+noncomputable def «s486.266» : Sec := ⟨"/us/or/code/t486/s486.266", .repealed, []⟩
+noncomputable def «s486.270» : Sec := ⟨"/us/or/code/t486/s486.270", .repealed, []⟩
+noncomputable def «s486.275» : Sec := ⟨"/us/or/code/t486/s486.275", .repealed, []⟩
+noncomputable def «s486.276» : Sec := ⟨"/us/or/code/t486/s486.276", .repealed, []⟩
+noncomputable def «s486.280» : Sec := ⟨"/us/or/code/t486/s486.280", .repealed, []⟩
+noncomputable def «s486.281» : Sec := ⟨"/us/or/code/t486/s486.281", .repealed, []⟩
+noncomputable def «s486.285» : Sec := ⟨"/us/or/code/t486/s486.285", .repealed, []⟩
+noncomputable def «s486.290» : Sec := ⟨"/us/or/code/t486/s486.290", .repealed, []⟩
+noncomputable def «s486.291» : Sec := ⟨"/us/or/code/t486/s486.291", .repealed, []⟩
+noncomputable def «s486.295» : Sec := ⟨"/us/or/code/t486/s486.295", .repealed, []⟩
+noncomputable def «s486.300» : Sec := ⟨"/us/or/code/t486/s486.300", .repealed, []⟩
+noncomputable def «s486.301» : Sec := ⟨"/us/or/code/t486/s486.301", .repealed, []⟩
+noncomputable def «s486.405» : Sec := ⟨"/us/or/code/t486/s486.405", .repealed, []⟩
+noncomputable def «s486.410» : Sec := ⟨"/us/or/code/t486/s486.410", .repealed, []⟩
+noncomputable def «s486.411» : Sec := ⟨"/us/or/code/t486/s486.411", .repealed, []⟩
+noncomputable def «s486.415» : Sec := ⟨"/us/or/code/t486/s486.415", .repealed, []⟩
+noncomputable def «s486.416» : Sec := ⟨"/us/or/code/t486/s486.416", .repealed, []⟩
+noncomputable def «s486.420» : Sec := ⟨"/us/or/code/t486/s486.420", .repealed, []⟩
+noncomputable def «s486.421» : Sec := ⟨"/us/or/code/t486/s486.421", .repealed, []⟩
+noncomputable def «s486.425» : Sec := ⟨"/us/or/code/t486/s486.425", .repealed, []⟩
+noncomputable def «s486.426» : Sec := ⟨"/us/or/code/t486/s486.426", .repealed, []⟩
+noncomputable def «s486.430» : Sec := ⟨"/us/or/code/t486/s486.430", .repealed, []⟩
+noncomputable def «s486.431» : Sec := ⟨"/us/or/code/t486/s486.431", .repealed, []⟩
+noncomputable def «s486.435» : Sec := ⟨"/us/or/code/t486/s486.435", .repealed, []⟩
+noncomputable def «s486.440» : Sec := ⟨"/us/or/code/t486/s486.440", .repealed, []⟩
+noncomputable def «s486.505» : Sec := ⟨"/us/or/code/t486/s486.505", .repealed, []⟩
+noncomputable def «s486.506» : Sec := ⟨"/us/or/code/t486/s486.506", .repealed, []⟩
+noncomputable def «s486.510» : Sec := ⟨"/us/or/code/t486/s486.510", .repealed, []⟩
+noncomputable def «s486.511» : Sec := ⟨"/us/or/code/t486/s486.511", .repealed, []⟩
+noncomputable def «s486.515» : Sec := ⟨"/us/or/code/t486/s486.515", .repealed, []⟩
+noncomputable def «s486.520» : Sec := ⟨"/us/or/code/t486/s486.520", .repealed, []⟩
+noncomputable def «s486.521» : Sec := ⟨"/us/or/code/t486/s486.521", .repealed, []⟩
+noncomputable def «s486.525» : Sec := ⟨"/us/or/code/t486/s486.525", .repealed, []⟩
+noncomputable def «s486.530» : Sec := ⟨"/us/or/code/t486/s486.530", .repealed, []⟩
+noncomputable def «s486.535» : Sec := ⟨"/us/or/code/t486/s486.535", .repealed, []⟩
+noncomputable def «s486.540» : Sec := ⟨"/us/or/code/t486/s486.540", .repealed, []⟩
+noncomputable def «s486.541» : Sec := ⟨"/us/or/code/t486/s486.541", .renumbered, []⟩
+noncomputable def «s486.545» : Sec := ⟨"/us/or/code/t486/s486.545", .repealed, []⟩
+noncomputable def «s486.546» : Sec := ⟨"/us/or/code/t486/s486.546", .renumbered, []⟩
+noncomputable def «s486.550» : Sec := ⟨"/us/or/code/t486/s486.550", .repealed, []⟩
+noncomputable def «s486.551» : Sec := ⟨"/us/or/code/t486/s486.551", .renumbered, []⟩
+noncomputable def «s486.555» : Sec := ⟨"/us/or/code/t486/s486.555", .repealed, []⟩
+noncomputable def «s486.556» : Sec := ⟨"/us/or/code/t486/s486.556", .renumbered, []⟩
+noncomputable def «s486.560» : Sec := ⟨"/us/or/code/t486/s486.560", .repealed, []⟩
+noncomputable def «s486.561» : Sec := ⟨"/us/or/code/t486/s486.561", .renumbered, []⟩
+noncomputable def «s486.564» : Sec := ⟨"/us/or/code/t486/s486.564", .renumbered, []⟩
+noncomputable def «s486.565» : Sec := ⟨"/us/or/code/t486/s486.565", .repealed, []⟩
+noncomputable def «s486.566» : Sec := ⟨"/us/or/code/t486/s486.566", .renumbered, []⟩
+noncomputable def «s486.570» : Sec := ⟨"/us/or/code/t486/s486.570", .repealed, []⟩
+noncomputable def «s486.575» : Sec := ⟨"/us/or/code/t486/s486.575", .repealed, []⟩
+noncomputable def «s486.605» : Sec := ⟨"/us/or/code/t486/s486.605", .repealed, []⟩
+noncomputable def «s486.606» : Sec := ⟨"/us/or/code/t486/s486.606", .repealed, []⟩
+noncomputable def «s486.610» : Sec := ⟨"/us/or/code/t486/s486.610", .repealed, []⟩
+noncomputable def «s486.611» : Sec := ⟨"/us/or/code/t486/s486.611", .repealed, []⟩
+noncomputable def «s486.615» : Sec := ⟨"/us/or/code/t486/s486.615", .repealed, []⟩
+noncomputable def «s486.616» : Sec := ⟨"/us/or/code/t486/s486.616", .repealed, []⟩
+noncomputable def «s486.620» : Sec := ⟨"/us/or/code/t486/s486.620", .repealed, []⟩
+noncomputable def «s486.621» : Sec := ⟨"/us/or/code/t486/s486.621", .repealed, []⟩
+noncomputable def «s486.625» : Sec := ⟨"/us/or/code/t486/s486.625", .repealed, []⟩
+noncomputable def «s486.626» : Sec := ⟨"/us/or/code/t486/s486.626", .repealed, []⟩
+noncomputable def «s486.680» : Sec := ⟨"/us/or/code/t486/s486.680", .repealed, []⟩
+noncomputable def «s486.990» : Sec := ⟨"/us/or/code/t486/s486.990", .repealed, []⟩
+noncomputable def «s486.991» : Sec := ⟨"/us/or/code/t486/s486.991", .repealed, []⟩
+noncomputable def «s486.993» : Sec := ⟨"/us/or/code/t486/s486.993", .repealed, []⟩
+
+namespace S0
+/-- The sections of this file, in the order of the unit's index. -/
+noncomputable def secs : List Sec := [«s486.005», «s486.010», «s486.011», «s486.015», «s486.020», «s486.021», «s486.025», «s486.030», «s486.031», «s486.035», «s486.040», «s486.041», «s486.045», «s486.046», «s486.050», «s486.051», «s486.054», «s486.055», «s486.056», «s486.060», «s486.061», «s486.065», «s486.066», «s486.068», «s486.070», «s486.071», «s486.075», «s486.080», «s486.081», «s486.085», «s486.090», «s486.095», «s486.097», «s486.100», «s486.103», «s486.105», «s486.106», «s486.110», «s486.111», «s486.115», «s486.116», «s486.120», «s486.125», «s486.130», «s486.131», «s486.135», «s486.136», «s486.140», «s486.141», «s486.145», «s486.146», «s486.150», «s486.155», «s486.156», «s486.205», «s486.210», «s486.211», «s486.215», «s486.216», «s486.220», «s486.221», «s486.225», «s486.230», «s486.235», «s486.240», «s486.245», «s486.250», «s486.251», «s486.255», «s486.256», «s486.260», «s486.261», «s486.265», «s486.266», «s486.270», «s486.275», «s486.276», «s486.280», «s486.281», «s486.285», «s486.290», «s486.291», «s486.295», «s486.300», «s486.301», «s486.405», «s486.410», «s486.411», «s486.415», «s486.416», «s486.420», «s486.421», «s486.425», «s486.426», «s486.430», «s486.431», «s486.435», «s486.440», «s486.505», «s486.506», «s486.510», «s486.511», «s486.515», «s486.520», «s486.521», «s486.525», «s486.530», «s486.535», «s486.540», «s486.541», «s486.545», «s486.546», «s486.550», «s486.551», «s486.555», «s486.556», «s486.560», «s486.561», «s486.564», «s486.565», «s486.566», «s486.570», «s486.575», «s486.605», «s486.606», «s486.610», «s486.611», «s486.615», «s486.616», «s486.620», «s486.621», «s486.625», «s486.626», «s486.680», «s486.990», «s486.991», «s486.993»]
+/-- This file's part of the unit's index: checked against `secs` when the file is built. -/
+noncomputable def index : IndexPart := ⟨false, "/us/or/code/t486/s486.", "", "", secs,
+  [⟨"005", ["005"]⟩, ⟨"010", ["010"]⟩, ⟨"011", ["011"]⟩, ⟨"015", ["015"]⟩, ⟨"020", ["020"]⟩, ⟨"021", ["021"]⟩, ⟨"025", ["025"]⟩, ⟨"030", ["030"]⟩, ⟨"031", ["031"]⟩, ⟨"035", ["035"]⟩, ⟨"040", ["040"]⟩, ⟨"041", ["041"]⟩, ⟨"045", ["045"]⟩, ⟨"046", ["046"]⟩, ⟨"050", ["050"]⟩, ⟨"051", ["051"]⟩, ⟨"054", ["054"]⟩, ⟨"055", ["055"]⟩, ⟨"056", ["056"]⟩, ⟨"060", ["060"]⟩, ⟨"061", ["061"]⟩, ⟨"065", ["065"]⟩, ⟨"066", ["066"]⟩, ⟨"068", ["068"]⟩, ⟨"070", ["070"]⟩, ⟨"071", ["071"]⟩, ⟨"075", ["075"]⟩, ⟨"080", ["080"]⟩, ⟨"081", ["081"]⟩, ⟨"085", ["085"]⟩, ⟨"090", ["090"]⟩, ⟨"095", ["095"]⟩, ⟨"097", ["097"]⟩, ⟨"100", ["100"]⟩, ⟨"103", ["103"]⟩, ⟨"105", ["105"]⟩, ⟨"106", ["106"]⟩, ⟨"110", ["110"]⟩, ⟨"111", ["111"]⟩, ⟨"115", ["115"]⟩, ⟨"116", ["116"]⟩, ⟨"120", ["120"]⟩, ⟨"125", ["125"]⟩, ⟨"130", ["130"]⟩, ⟨"131", ["131"]⟩, ⟨"135", ["135"]⟩, ⟨"136", ["136"]⟩, ⟨"140", ["140"]⟩, ⟨"141", ["141"]⟩, ⟨"145", ["145"]⟩, ⟨"146", ["146"]⟩, ⟨"150", ["150"]⟩, ⟨"155", ["155"]⟩, ⟨"156", ["156"]⟩, ⟨"205", ["205"]⟩, ⟨"210", ["210"]⟩, ⟨"211", ["211"]⟩, ⟨"215", ["215"]⟩, ⟨"216", ["216"]⟩, ⟨"220", ["220"]⟩, ⟨"221", ["221"]⟩, ⟨"225", ["225"]⟩, ⟨"230", ["230"]⟩, ⟨"235", ["235"]⟩, ⟨"240", ["240"]⟩, ⟨"245", ["245"]⟩, ⟨"250", ["250"]⟩, ⟨"251", ["251"]⟩, ⟨"255", ["255"]⟩, ⟨"256", ["256"]⟩, ⟨"260", ["260"]⟩, ⟨"261", ["261"]⟩, ⟨"265", ["265"]⟩, ⟨"266", ["266"]⟩, ⟨"270", ["270"]⟩, ⟨"275", ["275"]⟩, ⟨"276", ["276"]⟩, ⟨"280", ["280"]⟩, ⟨"281", ["281"]⟩, ⟨"285", ["285"]⟩, ⟨"290", ["290"]⟩, ⟨"291", ["291"]⟩, ⟨"295", ["295"]⟩, ⟨"300", ["300"]⟩, ⟨"301", ["301"]⟩, ⟨"405", ["405"]⟩, ⟨"410", ["410"]⟩, ⟨"411", ["411"]⟩, ⟨"415", ["415"]⟩, ⟨"416", ["416"]⟩, ⟨"420", ["420"]⟩, ⟨"421", ["421"]⟩, ⟨"425", ["425"]⟩, ⟨"426", ["426"]⟩, ⟨"430", ["430"]⟩, ⟨"431", ["431"]⟩, ⟨"435", ["435"]⟩, ⟨"440", ["440"]⟩, ⟨"505", ["505"]⟩, ⟨"506", ["506"]⟩, ⟨"510", ["510"]⟩, ⟨"511", ["511"]⟩, ⟨"515", ["515"]⟩, ⟨"520", ["520"]⟩, ⟨"521", ["521"]⟩, ⟨"525", ["525"]⟩, ⟨"530", ["530"]⟩, ⟨"535", ["535"]⟩, ⟨"540", ["540"]⟩, ⟨"541", ["541"]⟩, ⟨"545", ["545"]⟩, ⟨"546", ["546"]⟩, ⟨"550", ["550"]⟩, ⟨"551", ["551"]⟩, ⟨"555", ["555"]⟩, ⟨"556", ["556"]⟩, ⟨"560", ["560"]⟩, ⟨"561", ["561"]⟩, ⟨"564", ["564"]⟩, ⟨"565", ["565"]⟩, ⟨"566", ["566"]⟩, ⟨"570", ["570"]⟩, ⟨"575", ["575"]⟩, ⟨"605", ["605"]⟩, ⟨"606", ["606"]⟩, ⟨"610", ["610"]⟩, ⟨"611", ["611"]⟩, ⟨"615", ["615"]⟩, ⟨"616", ["616"]⟩, ⟨"620", ["620"]⟩, ⟨"621", ["621"]⟩, ⟨"625", ["625"]⟩, ⟨"626", ["626"]⟩, ⟨"680", ["680"]⟩, ⟨"990", ["990"]⟩, ⟨"991", ["991"]⟩, ⟨"993", ["993"]⟩], by decide +kernel⟩
+end S0
+
+end States.OR.Code.T486

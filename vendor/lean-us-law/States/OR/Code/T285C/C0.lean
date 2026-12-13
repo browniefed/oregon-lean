@@ -1,0 +1,13 @@
+import States.OR.Code.T285C.S0
+
+/-! References whose subdivision is not placed in the structure: each is checked at its section
+(the section exists and is in force), so these theorems claim less than those in the R modules. -/
+
+namespace States.OR.Code.T285C.Coarse0
+open UsLaw States.OR.Code
+
+noncomputable def c0 : List Ref := [
+  ⟨⟨«s285C.210», "2/c", some 10⟩, ⟨«s285C.210», "", none⟩⟩]
+theorem c0_ok : c0.all Ref.ok = true := by decide +kernel
+
+end States.OR.Code.T285C.Coarse0

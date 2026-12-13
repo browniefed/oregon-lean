@@ -1,0 +1,83 @@
+import States.OR.Admin.T646.S0
+import States.OR.Code.T171.S0
+import States.OR.Code.T183.S0
+import States.OR.Code.T192.S0
+import States.OR.Code.T292.S0
+import States.OR.Code.T576.S0
+
+namespace States.OR.Admin.T646.Refs0
+open UsLaw States.OR.Admin
+
+noncomputable def r0 : List Ref := [
+  ⟨⟨«s646-001-0000», "1", some 0⟩, ⟨States.OR.Code.T183.«s183.360», "", none⟩⟩,
+  ⟨⟨«s646-001-0000», "2", some 1⟩, ⟨States.OR.Code.T183.«s183.335», "7", some 40⟩⟩,
+  ⟨⟨«s646-001-0000», "3", some 2⟩, ⟨States.OR.Code.T183.«s183.335», "14", some 66⟩⟩,
+  ⟨⟨«s646-001-0000», "", none⟩, ⟨States.OR.Code.T183.«s183.335», "1/b", some 2⟩⟩,
+  ⟨⟨«s646-001-0000», "", none⟩, ⟨States.OR.Code.T183.«s183.341», "4", some 6⟩⟩,
+  ⟨⟨«s646-010-0020», "", none⟩, ⟨States.OR.Code.T576.«s576.355», "", none⟩⟩,
+  ⟨⟨«s646-010-0020», "", none⟩, ⟨States.OR.Code.T576.«s576.265», "", none⟩⟩,
+  ⟨⟨«s646-010-0020», "", none⟩, ⟨States.OR.Code.T576.«s576.355», "1", some 0⟩⟩,
+  ⟨⟨«s646-010-0025», "", none⟩, ⟨«s646-010-0015», "", none⟩⟩,
+  ⟨⟨«s646-020-0010», "1", some 0⟩, ⟨States.OR.Code.T192.«s192.324», "7", some 17⟩⟩,
+  ⟨⟨«s646-020-0010», "1", some 0⟩, ⟨States.OR.Code.T192.«s192.318», "", none⟩⟩,
+  ⟨⟨«s646-020-0010», "1", some 0⟩, ⟨States.OR.Code.T192.«s192.311», "", none⟩⟩,
+  ⟨⟨«s646-020-0010», "2", some 1⟩, ⟨States.OR.Code.T192.«s192.311», "", none⟩⟩,
+  ⟨⟨«s646-020-0010», "", none⟩, ⟨States.OR.Code.T192.«s192.318», "2", some 1⟩⟩,
+  ⟨⟨«s646-020-0010», "", none⟩, ⟨States.OR.Code.T576.«s576.304», "14", some 26⟩⟩,
+  ⟨⟨«s646-020-0010», "", none⟩, ⟨States.OR.Code.T192.«s192.324», "", none⟩⟩,
+  ⟨⟨«s646-020-0010», "", none⟩, ⟨States.OR.Code.T192.«s192.329», "", none⟩⟩,
+  ⟨⟨«s646-020-0020», "", none⟩, ⟨States.OR.Code.T192.«s192.318», "2", some 1⟩⟩,
+  ⟨⟨«s646-020-0020», "", none⟩, ⟨States.OR.Code.T576.«s576.304», "14", some 26⟩⟩,
+  ⟨⟨«s646-020-0020», "", none⟩, ⟨States.OR.Code.T192.«s192.324», "", none⟩⟩,
+  ⟨⟨«s646-020-0020», "", none⟩, ⟨States.OR.Code.T192.«s192.329», "", none⟩⟩,
+  ⟨⟨«s646-020-0030», "4/b", some 10⟩, ⟨States.OR.Code.T192.«s192.355», "8", some 13⟩⟩,
+  ⟨⟨«s646-020-0030», "4/f", some 14⟩, ⟨States.OR.Code.T192.«s192.401», "", none⟩⟩,
+  ⟨⟨«s646-020-0030», "4/f", some 14⟩, ⟨States.OR.Code.T192.«s192.411», "", none⟩⟩,
+  ⟨⟨«s646-020-0030», "4/f", some 14⟩, ⟨States.OR.Code.T192.«s192.415», "", none⟩⟩,
+  ⟨⟨«s646-020-0030», "4/f", some 14⟩, ⟨States.OR.Code.T192.«s192.418», "", none⟩⟩,
+  ⟨⟨«s646-020-0030», "4/f", some 14⟩, ⟨States.OR.Code.T192.«s192.422», "", none⟩⟩,
+  ⟨⟨«s646-020-0030», "4/f", some 14⟩, ⟨States.OR.Code.T192.«s192.427», "", none⟩⟩,
+  ⟨⟨«s646-020-0030», "4/f", some 14⟩, ⟨States.OR.Code.T192.«s192.431», "", none⟩⟩,
+  ⟨⟨«s646-020-0030», "", none⟩, ⟨States.OR.Code.T192.«s192.318», "2", some 1⟩⟩,
+  ⟨⟨«s646-020-0030», "", none⟩, ⟨States.OR.Code.T576.«s576.304», "14", some 26⟩⟩,
+  ⟨⟨«s646-020-0030», "", none⟩, ⟨States.OR.Code.T192.«s192.324», "", none⟩⟩,
+  ⟨⟨«s646-020-0030», "", none⟩, ⟨States.OR.Code.T192.«s192.329», "", none⟩⟩,
+  ⟨⟨«s646-020-0040», "", none⟩, ⟨States.OR.Code.T192.«s192.318», "2", some 1⟩⟩,
+  ⟨⟨«s646-020-0040», "", none⟩, ⟨States.OR.Code.T576.«s576.304», "14", some 26⟩⟩,
+  ⟨⟨«s646-020-0040», "", none⟩, ⟨States.OR.Code.T192.«s192.324», "", none⟩⟩,
+  ⟨⟨«s646-020-0040», "", none⟩, ⟨States.OR.Code.T192.«s192.329», "", none⟩⟩,
+  ⟨⟨«s646-020-0050», "4", some 10⟩, ⟨States.OR.Code.T192.«s192.311», "", none⟩⟩,
+  ⟨⟨«s646-020-0050», "", none⟩, ⟨States.OR.Code.T192.«s192.318», "2", some 1⟩⟩,
+  ⟨⟨«s646-020-0050», "", none⟩, ⟨States.OR.Code.T576.«s576.304», "14", some 26⟩⟩,
+  ⟨⟨«s646-020-0050», "", none⟩, ⟨States.OR.Code.T192.«s192.324», "", none⟩⟩,
+  ⟨⟨«s646-020-0050», "", none⟩, ⟨States.OR.Code.T192.«s192.329», "", none⟩⟩,
+  ⟨⟨«s646-020-0060», "", none⟩, ⟨States.OR.Code.T192.«s192.318», "2", some 1⟩⟩,
+  ⟨⟨«s646-020-0060», "", none⟩, ⟨States.OR.Code.T576.«s576.304», "14", some 26⟩⟩,
+  ⟨⟨«s646-020-0060», "", none⟩, ⟨States.OR.Code.T192.«s192.324», "", none⟩⟩,
+  ⟨⟨«s646-020-0060», "", none⟩, ⟨States.OR.Code.T192.«s192.329», "", none⟩⟩,
+  ⟨⟨«s646-030-0020», "3", some 7⟩, ⟨«s646-030-0020», "2", some 3⟩⟩,
+  ⟨⟨«s646-030-0020», "", none⟩, ⟨States.OR.Code.T576.«s576.225», "", none⟩⟩,
+  ⟨⟨«s646-040-0100», "", none⟩, ⟨States.OR.Code.T576.«s576.265», "", none⟩⟩,
+  ⟨⟨«s646-040-0100», "", none⟩, ⟨States.OR.Code.T576.«s576.304», "", none⟩⟩,
+  ⟨⟨«s646-040-0100», "", none⟩, ⟨States.OR.Code.T292.«s292.495», "", none⟩⟩,
+  ⟨⟨«s646-040-0110», "1", some 0⟩, ⟨«s646-040-0130», "", none⟩⟩,
+  ⟨⟨«s646-040-0110», "1", some 0⟩, ⟨«s646-040-0140», "", none⟩⟩,
+  ⟨⟨«s646-040-0110», "1/a", some 1⟩, ⟨States.OR.Code.T171.«s171.072», "", none⟩⟩,
+  ⟨⟨«s646-040-0110», "", none⟩, ⟨States.OR.Code.T576.«s576.265», "", none⟩⟩,
+  ⟨⟨«s646-040-0110», "", none⟩, ⟨States.OR.Code.T576.«s576.304», "", none⟩⟩,
+  ⟨⟨«s646-040-0110», "", none⟩, ⟨States.OR.Code.T292.«s292.495», "", none⟩⟩,
+  ⟨⟨«s646-040-0120», "1", some 0⟩, ⟨«s646-040-0130», "", none⟩⟩,
+  ⟨⟨«s646-040-0120», "1", some 0⟩, ⟨States.OR.Code.T171.«s171.072», "", none⟩⟩,
+  ⟨⟨«s646-040-0120», "2", some 1⟩, ⟨«s646-040-0140», "", none⟩⟩,
+  ⟨⟨«s646-040-0120», "", none⟩, ⟨States.OR.Code.T576.«s576.265», "", none⟩⟩,
+  ⟨⟨«s646-040-0120», "", none⟩, ⟨States.OR.Code.T576.«s576.304», "", none⟩⟩,
+  ⟨⟨«s646-040-0120», "", none⟩, ⟨States.OR.Code.T292.«s292.495», "", none⟩⟩,
+  ⟨⟨«s646-040-0130», "", none⟩, ⟨States.OR.Code.T576.«s576.265», "", none⟩⟩,
+  ⟨⟨«s646-040-0130», "", none⟩, ⟨States.OR.Code.T576.«s576.304», "", none⟩⟩,
+  ⟨⟨«s646-040-0130», "", none⟩, ⟨States.OR.Code.T292.«s292.495», "", none⟩⟩,
+  ⟨⟨«s646-040-0140», "", none⟩, ⟨States.OR.Code.T576.«s576.265», "", none⟩⟩,
+  ⟨⟨«s646-040-0140», "", none⟩, ⟨States.OR.Code.T576.«s576.304», "", none⟩⟩,
+  ⟨⟨«s646-040-0140», "", none⟩, ⟨States.OR.Code.T292.«s292.495», "", none⟩⟩]
+theorem r0_ok : r0.all Ref.ok = true := by decide +kernel
+
+end States.OR.Admin.T646.Refs0
