@@ -19,6 +19,12 @@ checks for selected questions about housing, zoning and other topics.
 | [Municipal PDFs](audit/publication-sections.csv) | 10,064 candidate section ranges from 52 cities. Check the original pages for boundaries, tables and OCR errors. |
 | [LOCUS supplement](supplements/locus/README.md) | 42,106 records for 29 cities and three counties. This separately licensed collection overlaps the core. |
 
+**After v0.6.0** the [80-city expansion](audit/expansion.md) added a separate
+Lean lookup for 80 of the 109 cities without a core code book. Coverage includes
+seven compilations, 69 partial collections, three historical collections and
+one charter. See the [city inventory](audit/expansion.csv), [29 remaining cities](audit/expansion-remaining.csv)
+and [unmatched citations](audit/expansion-unmatched.csv).
+
 **A successful build verifies the encoded claims under their stated assumptions.**
 It cannot establish that the source collection is complete or that a particular
 version governs a case. The [snapshot manifest](audit/snapshot.json) identifies
@@ -94,6 +100,10 @@ A municipal lookup does not decide whether a county ordinance also applies.
 Use [the catalogue](Metro/Catalog.lean) for registered slugs. Read the record's `kind`
 before using its text. A `missing_body` entry can return a heading or filing
 pointer alone. `section_candidate` entries are derived from PDF headings.
+
+For the [80 additional city inventories](audit/expansion.md), use
+`Metro.Expansion.lookup (.city "ashland") "1.04.010"`. Results retain the source
+document and candidate offsets. Verify the edition and the section boundary.
 
 The default build includes the separately named LOCUS library. Use its
 [collection manifest](supplements/locus/collection.json) to check available places.
@@ -232,8 +242,9 @@ unresolved questions with the evidence needed to answer them. The
 [seven-workstream report](audit/progress.md) tracks what each tool already covers.
 
 - [ ] **1. Complete and check the source text.** Use the [jurisdiction queue](audit/jurisdiction-review.csv)
-  to obtain dedicated code text for 109 cities and for Deschutes, Douglas,
-  Harney and Polk counties. Use the [Playwright city survey](tools/README.md#review-city-sites-with-playwright)
+  to review the [80 supplemental collections](audit/expansion.md#verification-queue),
+  obtain codes for the [other 29 cities](audit/expansion-remaining.csv) and
+  address Deschutes, Douglas, Harney and Polk counties. Use the [Playwright city survey](tools/README.md#review-city-sites-with-playwright)
   to review sites that request human verification. Compare the [10,685 missing-body records](supplements/locus/review/README.md)
   with official editions, starting with the [edition alerts](supplements/locus/review/edition-alerts.csv).
   Retrieve [Irrigon Title 3](audit/irrigon-titles.csv) and compare Title 10
@@ -288,6 +299,8 @@ lake build
 lake env lean --run tools/Check.lean --all
 lake env lean --run tools/CheckReview.lean
 lake env lean --run tools/CheckPublishers.lean
+python tools/expansion.py --check
+lake env lean --run tools/CheckExpansion.lean
 lake env lean --run supplements/locus/Check.lean
 ```
 

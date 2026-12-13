@@ -26,6 +26,7 @@ jobs:
       - run: lake env lean --run tools/Check.lean --all
       - run: lake env lean --run tools/CheckReview.lean
       - run: lake env lean --run tools/CheckPublishers.lean
+      - run: lake env lean --run tools/CheckExpansion.lean
       - run: lake env lean --run supplements/locus/Check.lean
       - run: python -m pip install -r tools/requirements.txt
       - name: Reproduce the review queues
@@ -44,6 +45,7 @@ jobs:
           python tools/map_codes.py
           python tools/report.py
           python tools/verify.py
+          python tools/expansion.py --check
           git diff --exit-code --stat -- audit Metro/Historical.jsonl Metro/Publications.jsonl supplements/locus/review
       - name: Exercise the public API
         run: |
