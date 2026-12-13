@@ -8,11 +8,13 @@ root. Ordinary Lean builds require no Python, OCR or publisher access.
 lake build
 lake env lean --run tools/Check.lean --all
 lake env lean --run supplements/locus/Check.lean
+lake env lean --run tools/CheckReview.lean
 lake build States.OR States.OR.Rules States.OR.Faults
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r tools/requirements.txt
 python tools/audit.py
+python tools/municipal_review.py
 python tools/verify.py
 python tools/compare.py
 python tools/report.py
@@ -79,11 +81,13 @@ python tools/catalog.py
 python tools/local_structure.py
 python tools/compare.py
 python tools/audit.py
+python tools/municipal_review.py
 python tools/report.py
 python tools/verify.py
 lake build
 lake env lean --run tools/Check.lean --all
 lake env lean --run supplements/locus/Check.lean
+lake env lean --run tools/CheckReview.lean
 ```
 
 The Oregon Legislature's public index provides each year's chapter links.
@@ -174,6 +178,7 @@ python tools/events.py
 python tools/definitions.py
 python tools/archive_sections.py
 python tools/audit.py
+python tools/municipal_review.py
 python tools/reporter_leads.py
 python tools/diagnostics.py
 python tools/report.py
@@ -181,6 +186,7 @@ python tools/verify.py
 lake build
 lake env lean --run tools/Check.lean --all
 lake env lean --run supplements/locus/Check.lean
+lake env lean --run tools/CheckReview.lean
 python tools/index_law.py
 python -m unittest discover -s tools -p 'test_*.py'
 python tools/package.py
@@ -231,3 +237,17 @@ network access. To regenerate from the pinned upstream Parquet files, run
 `python tools/locus.py --fetch` then `python tools/locus.py` after updating
 the core gap tables and before generating the coverage report. Use
 `python tools/locus.py --archive` for the standalone download.
+
+
+## Municipal review inputs
+
+The [comparison generator](municipal_review.py) reads the packaged audit and
+LOCUS edition offline. Rebuild after either changes and before running the
+coverage report. Run the Lean checks after rebuilding. The two small manual
+inputs are [chapter links](lebanon-chapters.csv) from Lebanon's
+[development code directory](https://www.lebanonoregon.gov/223/Development-Code)
+and [selected adoption flags](local-adoptions.csv) from its
+[ordinance register](https://lebanonoregon.gov/596/Ordinances).
+Review these links and adoption dates when changing editions. The alert scan
+is scoped to the printed 2026 dates. It does not automatically discover new
+ordinances.

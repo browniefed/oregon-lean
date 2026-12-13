@@ -4,6 +4,8 @@ The core collection contains **417,137 records in 800 books**. A record may be a
 
 The bundled [LOCUS collection](../supplements/locus/README.md) adds **42,106 records in 32 books** under CC BY-NC 4.0. Its [separate audit](../supplements/locus/unmatched.csv) contains 8,144 unmatched occurrences. Editions overlap. The counts below describe the core collection.
 
+The [municipal comparison](../supplements/locus/review/README.md) found candidate text for **5,118 of 10,679 distinct missing section keys**. The [citation leads](../supplements/locus/review/citation-leads.csv) point to 1,126 unmatched occurrences. The core audit keeps all original detections.
+
 The Legislature lists 12,448 chapters in 40 sessions from 1999 through 2026. The snapshot includes 12,448 of those chapter texts. See the [session counts](sessions.csv), [individual chapters](session-chapters.csv) and [extraction issues](session-issues.csv).
 
 The [unmatched export](unmatched.csv) has **177,562 rows**, including 175,854 detected occurrences in these books and 1,708 separately labeled findings from lean-us-law. The two sources can overlap.

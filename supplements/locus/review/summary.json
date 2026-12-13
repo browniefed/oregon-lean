@@ -1,0 +1,20 @@
+{
+  "alerts": 29,
+  "byStatus": {
+    "archive_only": 975,
+    "chapter_review": 18,
+    "check_2026_table": 5,
+    "duplicate": 6,
+    "heading_match": 1590,
+    "no_match": 5558,
+    "ordinance_overlap": 2527
+  },
+  "distinctKeys": 10679,
+  "missingRecords": 10685,
+  "table2026": {
+    "False": 36,
+    "True": 10
+  },
+  "unmatchedWithTextLead": 1126,
+  "withTextLead": 5118
+}

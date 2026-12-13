@@ -1,5 +1,17 @@
 # Oregon Lean releases
 
+## 0.5.0 · December 13, 2026
+
+* Compared 10,685 municipal and county missing-body records. The new
+  [review index](supplements/locus/review/README.md) identifies 5,118 distinct
+  local numbers with secondary or archival text, 29 edition and duplicate alerts
+  and 1,126 unmatched citation occurrences with possible target text.
+* Added a [separate Lean import](MunicipalReview.lean) and JSON lookup that
+  preserve original evidence, duplicate numbering, adoption notices and edition
+  boundaries. The original citation audits remain unchanged.
+* Added [Lebanon interpretation checks](Metro/Lebanon.lean) and verified
+  classification and source joins in the release workflow.
+
 ## 0.4.0 · December 13, 2026
 
 * Licensed original project software under [MIT](LICENSE). Added [source and data notices](LICENSING.md).

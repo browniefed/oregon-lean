@@ -38,6 +38,7 @@ def write_report():
     books = [json.loads(p.read_text()) for p in sorted(ROOT.glob("*/manifest.json"))]
     supplement = OUT.parent / "supplements/locus"
     locus = json.loads((supplement / "collection.json").read_text())
+    comparison = json.loads((supplement / "review/summary.json").read_text())
     with (supplement / "unmatched.csv").open() as f:
         locus_unmatched = sum(1 for _ in csv.DictReader(f))
     unresolved = json.loads((OUT / "unmatched-summary.json").read_text())
@@ -57,6 +58,12 @@ def write_report():
         line()
         line(
             f"The bundled [LOCUS collection](../supplements/locus/README.md) adds **{locus['records']:,} records in {len(locus['books'])} books** under CC BY-NC 4.0. Its [separate audit](../supplements/locus/unmatched.csv) contains {locus_unmatched:,} unmatched occurrences. Editions overlap. The counts below describe the core collection."
+        )
+        line()
+        line(
+            "The [municipal comparison](../supplements/locus/review/README.md) found candidate text for **{withTextLead:,} of {distinctKeys:,} distinct missing section keys**. The [citation leads](../supplements/locus/review/citation-leads.csv) point to {unmatchedWithTextLead:,} unmatched occurrences. The core audit keeps all original detections.".format(
+                **comparison
+            )
         )
         line()
         line(

@@ -26,3 +26,5 @@ From this directory, run `lake env lean --run Check.lean` after the standalone b
 * [Unmatched citations](unmatched.csv) contains 8,144 occurrences. The scan checks local numbers against this collection and explicit shared authorities against Oregon Lean. It does not merge overlapping editions or mark earlier audit findings resolved.
 
 To rebuild from the pinned source, run `python tools/locus.py --fetch` followed by `python tools/locus.py` at the Oregon Lean root. Use `python tools/locus.py --archive` for a standalone ZIP.
+
+The [municipal review](review/README.md) links the candidate list to core records, archives, edition warnings and citation occurrences. Its source-file locators and the separate `MunicipalReview` Lean module require the full Oregon Lean release. The standalone `LocusOR` library works independently.

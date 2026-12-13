@@ -1,4 +1,4 @@
-# Seven workstreams in Oregon Lean 0.4.0
+# Seven workstreams in Oregon Lean 0.5.0
 
 Each workstream has working code or data. A successful build checks the encoded definitions and the integrity of the records. Completeness, currency and legal interpretation require separate review.
 
@@ -11,6 +11,10 @@ Each workstream has working code or data. A successful build checks the encoded 
 | 5. Drafting review | [Unmatched occurrences](unmatched.csv), [prioritized findings](findings.csv), [definition chains](definition-links.csv) and [reporter leads](reporter-leads.csv) retain sources. | Compare original pages and editions, verify responsible offices and test conditional conflicts and unreachable exceptions individually. |
 | 6. Downstream use | The [JSON interface](../API.md) and Lean library support lookup, cross-references, selected proofs and versioned snapshots. | Extend rule coverage and backwards-compatibility testing. Only specific properties have proofs. |
 | 7. Publication updates | [Daily monitoring](../.github/workflows/monitor.yml), [weekly candidate builds](../.github/workflows/refresh.yml) and [tag checks](../.github/workflows/verify.yml) are configured. | Expand staged regeneration beyond Portland HTML and ORS chapters 90 and 197A. Review changed sources, extraction failures and legal effects before publishing. |
+
+## Review progress in 0.5.0
+
+[Candidate texts](../supplements/locus/review/README.md) cover 5,118 of 10,679 distinct missing local section numbers. Verify the [29 alerts](../supplements/locus/review/edition-alerts.csv) first. Check the first-party sources before treating any lead as current. The 110 cities without core code text include Hood River and St. Helens, which have secondary LOCUS records. This leaves 108 cities without dedicated code text across either collection.
 
 ## Coverage changes in 0.3.0 and 0.4.0
 

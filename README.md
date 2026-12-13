@@ -11,10 +11,16 @@ and [local source guide](audit/local.md). All 241 cities and 36 counties have
 a registered lookup scope. Coverage ranges from complete documents to
 isolated sections, links or an empty collection.
 
-[Version 0.4.0](CHANGELOG.md) ships 417,137 core records plus 42,106 [LOCUS records](supplements/locus/README.md)
+[Version 0.5.0](CHANGELOG.md) ships 417,137 core records plus 42,106 [LOCUS records](supplements/locus/README.md)
 for 29 cities and three counties. Editions overlap. See the
 [seven workstreams and remaining gaps](audit/progress.md), [JSON API](API.md)
 and [review queue](audit/findings.csv).
+
+Start with the [municipal edition alerts](supplements/locus/review/edition-alerts.csv)
+or compare [missing section bodies](supplements/locus/review/README.md)
+through the [Lean and JSON interfaces](API.md#municipal-review).
+A [Lebanon check](API.md#lebanon-interpretation-decisions) covers selected
+notice and appeal criteria for formal code interpretations.
 
 ## Licensing
 

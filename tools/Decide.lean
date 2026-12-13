@@ -1,3 +1,4 @@
+import Metro.Lebanon
 import Oregon.Rent
 import Oregon.Authority
 import Portland.Title33.Uses
@@ -11,6 +12,7 @@ def param [FromJson α] (data : Json) (name : String) : Except String α :=
 def decideInput (j : Json) : Except String Json := do
   let action : String ← param j "action"
   match action with
+  | "lebanonStanding" => return Metro.Lebanon.evaluate (← param j "facts")
   | "rentControl" => return toJson (Authority.rentControl (← param j "facts"))
   | "primaryUse" => return toJson (Portland.Development.primaryUse (← param j "zone")
       (← param j "category") (← param j "groupArea"))

@@ -206,3 +206,33 @@ results require review. The live example uses hypothetical project facts.
 `site` runs the two base checks only for one matching confirmed zone and
 incorporated map evidence. Confirm Portland jurisdiction independently.
 The site result always requires review, even if the two screens succeed.
+
+## Municipal review
+
+```jsonl
+{"action":"municipalReview","place":"city/lebanon","citation":"2.13.010"}
+{"action":"municipalReview","place":"city/aurora","citation":"16.02.010"}
+```
+
+Use these queries for recorded municipal and county gaps. They return preserved core locators, candidate texts grouped by edition, chapter links where available and the [review classification](supplements/locus/review/README.md). The response includes LOCUS attribution. The `not_indexed` result means the key is outside this particular missing-body index. It says nothing about whether a law exists. Existing `lookup` results remain unchanged.
+
+In a downstream Lean project with the full dependency, use the separate import below. This import embeds [CC BY-NC 4.0 data](LICENSING.md).
+
+```lean
+import MunicipalReview
+
+#eval (MunicipalReview.lookup (.city "lebanon") "2.13.010").map
+  (·.map fun e => (e.evidence.status, e.secondary.size))
+```
+
+## Lebanon interpretation decisions
+
+```jsonl
+{"action":"lebanonStanding","facts":{"formal":true,"propertySpecific":true,"applicant":false,"writtenNoticeRequest":false,"subjectOwner":false,"nearbyRollOwner":true,"otherNoticeEntitlement":false}}
+```
+
+The [Lean check](Metro/Lebanon.lean) models the mailing area for the initial decision and standing to appeal a formal code interpretation under the [city's November 2025 chapter 16.25, printed pages 1–2](https://www.lebanonoregon.gov/DocumentCenter/View/209/Chapter-1625-Code-Interpretations-PDF#page=3). Verify that edition and any later changes. Use `formal:false` for a use-type interpretation excluded by 16.25.010. Results are null outside scope or when a decisive fact is missing.
+
+* Set `applicant` for the applicant and `writtenNoticeRequest` for a written request for notification of formal interpretations. Check authorized representation and other bases for entitlement separately in `otherNoticeEntitlement`. Set it to false only when ruled out.
+* `subjectOwner` means owner of record. `nearbyRollOwner` requires ownership on the most recent assessment roll of a property within the prescribed 250-foot area. Establish that fact independently, including boundary questions. An address alone does not identify a person with standing.
+* `mailNearbyOwnersAndAddresses` addresses only the nearby mailing requirement. Other recipients, notice contents, affidavits, appeal steps and deadlines require separate review. A negative result for nearby mail does not eliminate those requirements.

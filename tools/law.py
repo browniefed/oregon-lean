@@ -151,6 +151,14 @@ def table(name):
         yield from csv.DictReader(f)
 
 
+def locus_notice():
+    info = json.loads((ROOT / "supplements/locus/collection.json").read_text())
+    return {
+        k: info[k]
+        for k in ("name", "source", "license", "licenseUrl", "attribution", "modifications")
+    }
+
+
 def locus(q):
     root = ROOT / "supplements/locus"
     info = json.loads((root / "collection.json").read_text())
@@ -172,10 +180,7 @@ def locus(q):
                         items.append(dict(row, place=q["place"], book=book))
     return dict(
         items=items,
-        collection={
-            k: info[k]
-            for k in ("name", "source", "license", "licenseUrl", "attribution", "modifications")
-        },
+        collection=locus_notice(),
         warning="Secondary LOCUS edition. Check the original publication and effective date.",
     )
 
@@ -201,6 +206,50 @@ def historical(q):
     return dict(
         items=matches,
         warning="Archived document dates are not effective dates. Verify extracted boundaries.",
+    )
+
+
+def municipal_review(q):
+    place, key = q["place"], q["citation"]
+    if not isinstance(key, str) or not key.strip():
+        raise ValueError("Expected a local citation")
+    if place not in {
+        kind + "/" + r["slug"]
+        for kind, name in (("city", "cities"), ("county", "counties"))
+        for r in table(name)
+    }:
+        raise ValueError("Unknown municipal jurisdiction")
+    # Match both JSON fields as encoded by the generator before parsing a row.
+    prefix = (
+        json.dumps(dict(place=place, citation=key), ensure_ascii=False, separators=(",", ":"))[:-1]
+        + ","
+    )
+    with (ROOT / "supplements/locus/review/evidence.jsonl").open() as f:
+        record = next((json.loads(line) for line in f if line.startswith(prefix)), None)
+    if record is None:
+        return dict(
+            status="not_indexed", warning="This review only indexes recorded missing bodies."
+        )
+    secondary = []
+    archive = []
+    if record["candidates"]:
+        secondary = [r for r in locus(q)["items"] if r["source"] in record["candidates"]]
+    if record["archive"]:
+        wanted = {(r["document"], r["start"], r["stop"]) for r in record["archive"]}
+        archive = [
+            r
+            for r in historical(dict(place=place, number=key))["items"]
+            if (r["document"], int(r["start"]), int(r["stop"])) in wanted
+        ]
+    if len(secondary) != len(record["candidates"]) or len(archive) != len(record["archive"]):
+        raise ValueError("Stale municipal review evidence")
+    return dict(
+        status=record["status"],
+        evidence=record,
+        secondary=secondary,
+        historical=archive,
+        collection=locus_notice(),
+        warning="Candidate texts only. Check the source edition, amendments and effective date.",
     )
 
 
@@ -272,6 +321,7 @@ def located_term(q):
 
 
 THEOREMS = {
+    "lebanonStanding": "Metro.Lebanon.no_assumed_scope",
     "dependent": "Oregon.Authority.unchecked_link",
     "rentControl": "Oregon.Authority.restoration_ends_disaster_exception",
     "windows": "Oregon.Authority.no_common_value",
@@ -287,6 +337,8 @@ THEOREMS = {
 def query(q):
     if not isinstance(q, dict):
         raise ValueError("Expected a JSON object")
+    if q["action"] == "municipalReview":
+        return municipal_review(q)
     if q["action"] == "locus":
         return locus(q)
     if q["action"] == "term":
@@ -310,6 +362,7 @@ def query(q):
             return point(q["longitude"], q["latitude"])
         return lookup(q.get("address"), q.get("parcel"), q.get("city"))
     if action in (
+        "lebanonStanding",
         "portland",
         "density",
         "adu",

@@ -40,6 +40,7 @@ jobs:
           python tools/archive_sections.py
           python tools/audit.py
           python tools/refresh.py --report
+          python tools/municipal_review.py
           python tools/reporter_leads.py
           python tools/diagnostics.py
           python tools/report.py
@@ -53,6 +54,7 @@ jobs:
           build: 'true'
           use-github-cache: 'false'
       - run: lake env lean --run tools/Check.lean --all
+      - run: lake env lean --run tools/CheckReview.lean
       - name: Record review status
         if: always()
         run: |
