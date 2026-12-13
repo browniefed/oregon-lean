@@ -1,0 +1,487 @@
+city,url,kind,initial,shared_browser,destination_host
+Adair Village,https://adairvillage.org/city-council/land-use-development-code/,entry,loaded,loaded,adairvillage.org
+Adair Village,https://adairvillage.org/,entry,loaded,loaded,adairvillage.org
+Adams,https://www.cityofadamsoregon.com/ordinances.html,entry,http_error,http_error,www.cityofadamsoregon.com
+Adams,https://www.cityofadamsoregon.com/,entry,loaded,loaded,www.cityofadamsoregon.com
+Adrian,https://sos.oregon.gov/blue-book/government/Pages/adrian.aspx,state_profile,loaded,not_observed,
+Albany,https://www.cityofalbany.net/council/municipal-code,entry,loaded,loaded,ecode360.com
+Albany,https://albanyoregon.gov/,entry,loaded,loaded,albanyoregon.gov
+Albany,https://ecode360.com/AL4334,sample,challenge,loaded,ecode360.com
+Albany,https://www.albanyoregon.gov/council/municipal-code?municode=CH,sample,challenge,loaded,ecode360.com
+Amity,https://www.amityoregon.gov/,entry,loaded,loaded,www.amityoregon.gov
+Amity,https://codelibrary.amlegal.com/codes/amityor/latest/amity_or/0-0-0-5,sample,challenge,loaded,codelibrary.amlegal.com
+Antelope,https://www.cityofantelope.us/wp-content/uploads/2016/08/Ordinances-and-info.pdf,entry,http_error,not_observed,
+Antelope,https://www.cityofantelope.us/,entry,loaded,loaded,www.cityofantelope.us
+Arlington,https://www.cityofarlingtonoregon.com/forms---ordinances-.html,entry,http_error,http_error,cityofarlingtonoregon.com
+Arlington,https://cityofarlingtonoregon.com/,entry,loaded,loaded,cityofarlingtonoregon.com
+Ashland,https://ashland.municipal.codes/AMC,entry,denied,loaded,ashland.municipal.codes
+Ashland,https://ashlandoregon.gov/,entry,loaded,loaded,ashlandoregon.gov
+Astoria,https://www.astoria.or.us/City_Code.aspx,entry,loaded,loaded,www.astoria.gov
+Astoria,https://www.astoria.gov/,entry,loaded,loaded,www.astoria.gov
+Athena,https://www.cityofathena.com/ordinances/,entry,http_error,http_error,www.cityofathena.com
+Athena,https://www.cityofathena.com/,entry,loaded,loaded,www.cityofathena.com
+Aumsville,https://www.aumsville.us/ordinances,entry,challenge,loaded,www.aumsville.us
+Aumsville,https://www.aumsville.us/,entry,challenge,loaded,www.aumsville.us
+Aurora,https://library.municode.com/or/aurora/codes/code_of_ordinances,entry,challenge,loaded,library.municode.com
+Aurora,https://www.ci.aurora.or.us/,entry,challenge,loaded,www.ci.aurora.or.us
+Baker City,https://library.municode.com/or/baker_city/codes/code_of_ordinances?nodeId=BAKER_OREGONCOOR,entry,challenge,loaded,library.municode.com
+Baker City,https://www.bakercity.com/,entry,loaded,loaded,www.bakercity.com
+Bandon,https://www.cityofbandon.org/general/page/municipal-code,entry,challenge,http_error,www.bandon-or.gov
+Bandon,https://www.bandon-or.gov/,entry,loaded,loaded,www.bandon-or.gov
+Banks,https://codelibrary.amlegal.com/codes/banks/latest/banks_or/0-0-0-1,entry,challenge,loaded,codelibrary.amlegal.com
+Banks,https://www.cityofbanks.org/,entry,loaded,loaded,www.cityofbanks.org
+Barlow,https://sos.oregon.gov/blue-book/government/Pages/barlow.aspx,state_profile,loaded,not_observed,
+Bay City,https://www.ci.bay-city.or.us/cityhall/page/ordinances,entry,challenge,loaded,www.ci.bay-city.or.us
+Bay City,https://www.ci.bay-city.or.us/,entry,challenge,loaded,www.ci.bay-city.or.us
+Beaverton,https://www.beavertonoregon.gov/153/City-Charter-Code,entry,http_error,loaded,www.beavertonoregon.gov
+Beaverton,https://www.beavertonoregon.gov/,entry,loaded,loaded,www.beavertonoregon.gov
+Bend,https://www.codepublishing.com/OR/Bend/,entry,challenge,loaded,bend.municipal.codes
+Bend,https://www.bendoregon.gov/,entry,denied,loaded,bendoregon.gov
+Bend,https://bendoregon.gov/resources/city-codes-policies-ordinances-and-resolutions/ordinances/,curated,denied,loaded,bendoregon.gov
+Bend,https://bendoregon.gov/resources/city-codes-policies-ordinances-and-resolutions/city-codes/,curated,denied,loaded,bendoregon.gov
+Boardman,https://www.cityofboardman.com/animal-codecompliance/page/municipal-code,entry,http_error,http_error,www.cityofboardman.com
+Boardman,https://www.cityofboardman.com/,entry,loaded,loaded,www.cityofboardman.com
+Boardman,https://library.municode.com/or/boardman/codes/code_of_ordinances,sample,challenge,loaded,library.municode.com
+Bonanza,https://www.townofbonanza.com/,entry,navigation_error,not_observed,
+Brookings,https://www.codepublishing.com/OR/Brookings/,entry,challenge,loaded,ecode360.com
+Brookings,https://www.brookings.or.us/,entry,loaded,loaded,www.brookings.or.us
+Brownsville,https://www.codepublishing.com/OR/Brownsville/,entry,challenge,loaded,ecode360.com
+Brownsville,https://www.ci.brownsville.or.us/,entry,loaded,loaded,www.ci.brownsville.or.us
+Brownsville,https://ecode360.com/BR4367,sample,challenge,loaded,ecode360.com
+Burns,https://www.codepublishing.com/OR/Burns/,entry,challenge,loaded,ecode360.com
+Burns,https://www.cityofburnsor.gov/,entry,loaded,loaded,www.cityofburnsor.gov
+Burns,https://ecode360.com/BU4373,sample,challenge,loaded,ecode360.com
+Butte Falls,https://www.townofbuttefalls.com/,entry,loaded,loaded,www.townofbuttefalls.com
+Canby,https://canbyoregon.gov/Departments/develop_services/municode.htm,entry,loaded,loaded,www.canbyoregon.gov
+Canby,https://www.canbyoregon.gov/,entry,loaded,loaded,www.canbyoregon.gov
+Cannon Beach,https://www.qcode.us/codes/cannonbeach/,entry,challenge,loaded,ecode360.com
+Cannon Beach,https://www.ci.cannon-beach.or.us/,entry,challenge,loaded,www.ci.cannon-beach.or.us
+Canyon City,https://townofcanyoncityor.com/,entry,loaded,loaded,townofcanyoncityor.com
+Canyonville,https://www.cityofcanyonville.com/,entry,loaded,loaded,www.cityofcanyonville.com
+Canyonville,https://library.municode.com/or/canyonville/codes/code_of_ordinances,sample,challenge,loaded,library.municode.com
+Carlton,https://library.municode.com/or/carlton/codes/code_of_ordinances,entry,challenge,loaded,library.municode.com
+Carlton,https://www.ci.carlton.or.us/,entry,http_error,loaded,www.ci.carlton.or.us
+Cascade Locks,https://codelibrary.amlegal.com/codes/cascadelocks/latest/overview,entry,challenge,loaded,codelibrary.amlegal.com
+Cascade Locks,https://www.cascade-locks.or.us/,entry,loaded,loaded,www.cascade-locks.or.us
+Cave Junction,https://library.municode.com/or/cave_junction/codes/code_of_ordinances,entry,challenge,loaded,library.municode.com
+Cave Junction,https://www.cavejunctionoregon.us/,entry,challenge,loaded,www.cavejunctionoregon.us
+Central Point,https://www.codepublishing.com/OR/CentralPoint/,entry,challenge,loaded,ecode360.com
+Central Point,https://www.centralpointoregon.gov/,entry,loaded,loaded,www.centralpointoregon.gov
+Chiloquin,https://library.municode.com/or/chiloquin/codes/code_of_ordinances,entry,challenge,loaded,library.municode.com
+Chiloquin,https://www.cityofchiloquin.org/,entry,challenge,loaded,www.cityofchiloquin.org
+Clatskanie,https://www.sterlingcodifiers.com/codebook/index.php?book_id=7022,entry,navigation_error,not_observed,
+Clatskanie,https://www.cityofclatskanie.com/,entry,loaded,unrelated_redirect,sgaa.me
+Coburg,https://www.coburgoregon.org/sites/default/files/fileattachments/planning/page/421/coburg_development_code_linked_final_6_1_18_002.pdf,entry,http_error,not_observed,
+Coburg,https://www.coburgoregon.gov/,entry,challenge,loaded,www.coburgoregon.gov
+Columbia City,https://www.columbia-city.org/menupages/publicrecords/ordinancescharter.html,entry,http_error,http_error,columbia-city.org
+Columbia City,https://columbia-city.org/,entry,loaded,loaded,columbia-city.org
+Condon,https://cityofcondon.com/ordinances/,entry,loaded,loaded,cityofcondon.com
+Condon,https://cityofcondon.com/,entry,loaded,loaded,cityofcondon.com
+Condon,https://cityofcondon.com/wp-content/uploads/2023/09/CondonCHR.pdf,curated,inspect,not_observed,
+Condon,https://cityofcondon.com/wp-content/uploads/2015/03/Charter.pdf,curated,inspect,not_observed,
+Coos Bay,https://www.codepublishing.com/OR/CoosBay/,entry,challenge,loaded,ecode360.com
+Coos Bay,https://www.coosbayor.gov/,entry,denied,loaded,www.coosbayor.gov
+Coquille,https://library.municode.com/or/coquille/codes/code_of_ordinances,entry,challenge,loaded,library.municode.com
+Coquille,https://www.cityofcoquille.org/,entry,loaded,loaded,www.cityofcoquille.org
+Cornelius,https://www.codepublishing.com/OR/Cornelius/,entry,challenge,loaded,ecode360.com
+Cornelius,https://www.corneliusor.gov/,entry,loaded,loaded,www.corneliusor.gov
+Corvallis,https://library.municode.com/or/corvallis/codes/code_of_ordinances?nodeId=COMUCO,entry,challenge,loaded,library.municode.com
+Corvallis,https://www.corvallisoregon.gov/,entry,loaded,loaded,www.corvallisoregon.gov
+Cottage Grove,https://www.codepublishing.com/OR/CottageGrove/,entry,challenge,loaded,ecode360.com
+Cottage Grove,https://www.cottagegroveor.gov/,entry,loaded,loaded,www.cottagegroveor.gov
+Cove,https://cityofcove.org/city-ordinances/,entry,loaded,loaded,cityofcove.org
+Cove,https://cityofcove.org/home-page/,entry,loaded,loaded,cityofcove.org
+Creswell,https://www.codepublishing.com/OR/Creswell/,entry,challenge,loaded,ecode360.com
+Creswell,https://www.ci.creswell.or.us/,entry,loaded,loaded,www.ci.creswell.or.us
+Culver,https://www.codepublishing.com/OR/Culver/,entry,challenge,loaded,ecode360.com
+Culver,https://www.cityofculver.net/,entry,challenge,loaded,www.cityofculver.net
+Dallas,https://dallasor.municipalcodeonline.com/book?type=ordinances,entry,loaded,loaded,dallasor.municipalcodeonline.com
+Dallas,https://www.dallasor.gov/,entry,loaded,loaded,www.dallasor.gov
+Dayton,https://www.ci.dayton.or.us/page/municipal_code,entry,denied,inspect,www.daytonoregon.gov
+Dayton,https://www.daytonoregon.gov/,entry,loaded,loaded,www.daytonoregon.gov
+Dayville,https://sos.oregon.gov/blue-book/government/Pages/dayville.aspx,state_profile,loaded,not_observed,
+Depoe Bay,https://www.cityofdepoebay.org/,entry,challenge,loaded,www.cityofdepoebay.org
+Detroit,https://detroitoregon.us/ordinances/,entry,loaded,loaded,detroitoregon.us
+Detroit,https://detroitoregon.us/,entry,loaded,loaded,detroitoregon.us
+Donald,https://9691ef72-b877-4bd6-bf1c-6e0f079bdf40.filesusr.com/ugd/cdd7a4_68bfdc0c3ba945eeb7e8f96235d40119.pdf,entry,inspect,not_observed,
+Donald,https://www.donaldoregon.gov/,entry,loaded,loaded,www.donaldoregon.gov
+Drain,https://www.cityofdrain.org/,entry,challenge,loaded,www.cityofdrain.org
+Dufur,https://cityofdufur.org/,entry,loaded,loaded,cityofdufur.org
+Dundee,https://www.codepublishing.com/OR/Dundee/,entry,challenge,loaded,ecode360.com
+Dundee,https://www.dundeecity.org/,entry,loaded,loaded,www.dundeecity.org
+Dundee,https://codepublishing.com/OR/Dundee/,sample,challenge,loaded,ecode360.com
+Dunes City,https://dunescityhall.com/ordinances/,entry,loaded,loaded,www.dunescity.gov
+Dunes City,https://www.dunescity.gov/,entry,loaded,loaded,www.dunescity.gov
+Durham,https://durham-oregon.us/wp-content/uploads/2020/04/1.-Codified-Ordinances-edit-4.29.20.pdf,entry,http_error,not_observed,
+Durham,https://durham-oregon.us/,entry,loaded,loaded,durham-oregon.us
+Eagle Point,https://www.codepublishing.com/OR/EaglePoint/,entry,challenge,loaded,ecode360.com
+Eagle Point,https://www.cityofeaglepoint.org/,entry,loaded,loaded,www.cityofeaglepoint.org
+Echo,https://www.echo-oregon.com/pub/charter.pdf,entry,http_error,not_observed,
+Echo,https://echo-oregon.com/,entry,loaded,loaded,echo-oregon.com
+Elgin,https://library.municode.com/or/elgin/codes/code_of_ordinances,entry,challenge,inspect,library.municode.com
+Elgin,https://cityofelginor.org/,entry,loaded,loaded,cityofelginor.org
+Elkton,https://elkton-oregon.com/,entry,loaded,loaded,elkton-oregon.com
+Enterprise,https://library.municode.com/or/enterprise/codes/code_of_ordinances,entry,challenge,loaded,library.municode.com
+Enterprise,https://www.enterpriseoregon.gov/,entry,loaded,loaded,www.enterpriseoregon.gov
+Estacada,https://estacada.municipalcodeonline.com/book?type=ordinances,entry,loaded,loaded,estacada.municipalcodeonline.com
+Estacada,https://www.cityofestacada.org/,entry,loaded,loaded,www.cityofestacada.org
+Eugene,https://eugene.municipal.codes/,entry,denied,loaded,eugene.municipal.codes
+Eugene,https://www.eugene-or.gov/,entry,challenge,loaded,www.eugene-or.gov
+Fairview,https://fairvieworegon.gov/209/Municipal-Code,entry,http_error,http_error,fairvieworegon.gov
+Fairview,https://www.fairvieworegon.gov/,entry,loaded,loaded,www.fairvieworegon.gov
+Falls City,https://12b21bdc-acbd-f231-56d0-4449d83daafa.filesusr.com/ugd/e20ccb_8a2289f63adc4dce83f12d734ec75d2e.pdf,entry,inspect,not_observed,
+Falls City,https://www.fallscityoregon.gov/,entry,loaded,loaded,www.fallscityoregon.gov
+Florence,https://www.ci.florence.or.us/sites/default/files/fileattachments/mayor_and_council/page/976/florence_city_code_-_complete.pdf,entry,http_error,not_observed,
+Florence,https://www.ci.florence.or.us/,entry,loaded,loaded,www.ci.florence.or.us
+Forest Grove,https://www.forestgrove-or.gov/planning/page/city-code,entry,http_error,http_error,www.forestgrove-or.gov
+Forest Grove,https://www.forestgrove-or.gov/,entry,navigation_error,loaded,www.forestgrove-or.gov
+Fossil,https://cityoffossil.com/ordinances/,entry,loaded,loaded,cityoffossil.com
+Fossil,https://cityoffossil.com/,entry,loaded,loaded,cityoffossil.com
+Garibaldi,https://www.codepublishing.com/OR/Garibaldi/,entry,challenge,loaded,ecode360.com
+Garibaldi,https://garibaldi.gov/,entry,loaded,loaded,garibaldi.gov
+Garibaldi,https://ecode360.com/GA4455,sample,challenge,loaded,ecode360.com
+Gaston,https://www.cityofgaston.com/?SEC=C220FE80-BDE8-41E6-904D-DF111434EF02,entry,loaded,loaded,www.cityofgaston.com
+Gaston,https://www.cityofgaston.com/,entry,loaded,loaded,www.cityofgaston.com
+Gates,https://www.cityofgates.com/,entry,loaded,loaded,www.cityofgates.com
+Gates,https://www.cityofgates.com/s/Zoning-ORD-121-CURRENT.pdf,curated,inspect,not_observed,
+Gates,https://static1.squarespace.com/static/6113e3f312fe4244220a0a01/t/6729211038263c4176ec6de8/1730748690965/2024%2BZoning%2BORD%2B237%2BFinal.pdf,curated,inspect,not_observed,
+Gearhart,https://www.cityofgearhart.com/sites/default/files/fileattachments/general/page/661/gzo_1.20206.pdf,entry,http_error,not_observed,
+Gearhart,https://www.cityofgearhart.com/,entry,loaded,loaded,www.cityofgearhart.com
+Gearhart,https://www.cityofgearhart.com/DocumentCenter/View/402/Gearhart-Zoning-Ordinance-684-most-current,curated,inspect,inspect,www.cityofgearhart.com
+Gearhart,https://www.cityofgearhart.com/sites/default/files/fileattachments/general/page/661/gearhart_zoning_ord_684_may_2024.pdf,curated,http_error,not_observed,
+Gervais,https://library.municode.com/or/gervais/codes/code_of_ordinances,entry,challenge,loaded,library.municode.com
+Gervais,https://www.gervaisoregon.org/,entry,challenge,loaded,www.gervaisoregon.org
+Gladstone,https://www.codepublishing.com/OR/Gladstone,entry,challenge,loaded,ecode360.com
+Gladstone,https://www.ci.gladstone.or.us/,entry,challenge,loaded,www.ci.gladstone.or.us
+Glendale,https://www.glendaleaz.com/cms/One.aspx?portalId=15209085&pageId=15329361,entry,http_error,http_error,www.glendaleaz.gov
+Glendale,https://cityofglendaleor.com/,entry,loaded,loaded,cityofglendaleor.com
+Glendale,https://codelibrary.amlegal.com/codes/glendaleor/latest/overview,sample,challenge,loaded,codelibrary.amlegal.com
+Gold Beach,https://www.goldbeachoregon.gov/vertical/sites/%7B95824C9A-6BB0-47B3-83E2-3D2AE3179E09%7D/uploads/2019_CONSOLIDATED_CITY_CODES.pdf,entry,http_error,not_observed,
+Gold Beach,https://www.goldbeachoregon.gov/,entry,loaded,loaded,www.goldbeachoregon.gov
+Gold Hill,https://www.ci.goldhill.or.us/municipal-court/municipal-code/municipal-code-standard-pdf.html,entry,navigation_error,not_observed,
+Gold Hill,https://www.cityofgoldhill.gov/,entry,loaded,loaded,www.cityofgoldhill.gov
+Granite,https://sos.oregon.gov/blue-book/government/Pages/granite.aspx,state_profile,loaded,not_observed,
+Grants Pass,https://www.grantspassoregon.gov/316/Municipal-Code,entry,loaded,loaded,www.grantspassoregon.gov
+Grants Pass,https://www.grantspassoregon.gov/,entry,loaded,loaded,www.grantspassoregon.gov
+Grass Valley,https://www.grassvalleyoregon.com/,entry,loaded,loaded,grassvalleyoregon.com
+Greenhorn,https://www.orcities.org/application/files/1115/7420/7324/Greenhorn_05.pdf,curated,inspect,not_observed,
+Gresham,https://greshamoregon.gov/Gresham-Revised-Code/,entry,loaded,loaded,www.greshamoregon.gov
+Gresham,https://www.greshamoregon.gov/,entry,loaded,loaded,www.greshamoregon.gov
+Haines,https://library.municode.com/or/hines/codes/code_of_ordinances,entry,challenge,wrong_jurisdiction,library.municode.com
+Haines,https://www.cityofhainesor.org/,entry,loaded,loaded,www.cityofhainesor.org
+Halfway,https://www.halfwayoregon.org/,entry,loaded,loaded,www.halfwayoregon.org
+Halsey,https://www.codepublishing.com/OR/Halsey/,entry,challenge,loaded,ecode360.com
+Halsey,https://www.halseyor.gov/,entry,loaded,loaded,www.halseyor.gov
+Halsey,https://ecode360.com/HA4471,sample,challenge,loaded,ecode360.com
+Happy Valley,https://qcode.us/codes/happyvalley/,entry,challenge,loaded,ecode360.com
+Happy Valley,https://www.happyvalleyor.gov/,entry,loaded,loaded,www.happyvalleyor.gov
+Harrisburg,https://www.ci.harrisburg.or.us/community/page/municipal-code,entry,loaded,loaded,www.ci.harrisburg.or.us
+Harrisburg,https://www.ci.harrisburg.or.us/,entry,loaded,loaded,www.ci.harrisburg.or.us
+Helix,https://sos.oregon.gov/blue-book/government/Pages/helix.aspx,state_profile,loaded,not_observed,
+Heppner,https://www.sterlingcodifiers.com/codebook/index.php?book_id=952,entry,navigation_error,not_observed,
+Heppner,https://cityofheppner.org/,entry,loaded,loaded,cityofheppner.org
+Heppner,https://codelibrary.amlegal.com/codes/heppneror/latest/overview,sample,challenge,loaded,codelibrary.amlegal.com
+Hermiston,https://www.codepublishing.com/OR/Hermiston/,entry,challenge,loaded,ecode360.com
+Hermiston,https://www.hermiston.gov/,entry,loaded,loaded,www.hermiston.gov
+Hillsboro,https://qcode.us/codes/hillsboro/,entry,challenge,loaded,ecode360.com
+Hillsboro,https://www.hillsboro-oregon.gov/,entry,denied,loaded,www.hillsboro-oregon.gov
+Hines,https://library.municode.com/or/hines/codes/code_of_ordinances,entry,challenge,inspect,library.municode.com
+Hines,https://www.cityofhines.gov/,entry,loaded,loaded,www.cityofhines.gov
+Hood River,https://hoodriver.municipal.codes/,entry,denied,loaded,hoodriver.municipal.codes
+Hood River,https://cityofhoodriver.gov/,entry,loaded,loaded,cityofhoodriver.gov
+Hubbard,https://www.codepublishing.com/OR/Hubbard/,entry,challenge,loaded,ecode360.com
+Hubbard,https://www.cityofhubbard.org/,entry,challenge,loaded,www.cityofhubbard.org
+Huntington,https://library.municode.com/wv/huntington/codes/code_of_ordinances,entry,challenge,wrong_jurisdiction,library.municode.com
+Huntington,https://www.visithuntingtonor.org/city-of-huntington.html,entry,http_error,http_error,www.visithuntingtonor.org
+Idanha,https://www.cityofidanha.us/blank-5,curated,loaded,loaded,www.cityofidanha.us
+Idanha,https://www.cityofidanha.us/_files/ugd/d02600_0480bc9b66d84ac89a48a629e719f58f.pdf,curated,inspect,not_observed,
+Idanha,https://www.cityofidanha.us/_files/ugd/0f2e04_bcd4ff5c7acf41ecb223eb5bb23347c9.pdf,curated,inspect,not_observed,
+Imbler,https://cityofimbler.org/,entry,loaded,loaded,cityofimbler.org
+Independence,https://library.municode.com/or/independence/codes/code_of_ordinances,entry,challenge,loaded,library.municode.com
+Independence,https://www.ci.independence.or.us/,entry,loaded,loaded,www.ci.independence.or.us
+Ione,https://www.cityofioneoregon.com/ordinances/,entry,navigation_error,not_observed,
+Ione,https://cityofioneoregon.gov/,entry,loaded,loaded,cityofioneoregon.gov
+Irrigon,https://ci.irrigon.or.us/city-code/,entry,loaded,loaded,ci.irrigon.or.us
+Irrigon,https://ci.irrigon.or.us/,entry,loaded,loaded,ci.irrigon.or.us
+Island City,https://islandcityoregon.com/wp-content/uploads/2018/08/islandcitydevelopmentcode2013.pdf,entry,loaded,not_observed,
+Island City,https://islandcityoregon.gov/,entry,loaded,loaded,islandcityoregon.gov
+Jacksonville,https://library.municode.com/or/jacksonville/codes/code_of_ordinances,entry,challenge,loaded,library.municode.com
+Jacksonville,https://www.jacksonvilleor.us/,entry,loaded,loaded,www.jacksonvilleor.us
+Jefferson,https://qcode.us/codes/jefferson/?view=desktop,entry,challenge,loaded,ecode360.com
+Jefferson,https://jeffersonoregon.org/,entry,loaded,loaded,jeffersonoregon.org
+Jefferson,https://ecode360.com/JE4945,sample,challenge,loaded,ecode360.com
+John Day,https://www.cityofjohnday.com/administration/page/city-charter-and-code-ordinances,entry,loaded,loaded,www.cityofjohnday.com
+John Day,https://www.cityofjohnday.com/,entry,loaded,loaded,www.cityofjohnday.com
+Johnson City,https://www.johnsoncityoregon.gov/,curated,loaded,loaded,www.johnsoncityoregon.gov
+Jordan Valley,https://www.cityofjordanvalley.com/id14.html,entry,loaded,loaded,www.cityofjordanvalley.com
+Jordan Valley,https://www.cityofjordanvalley.com/,entry,loaded,loaded,www.cityofjordanvalley.com
+Joseph,https://josephoregon.org/,entry,loaded,loaded,josephoregon.org
+Junction City,https://www.codepublishing.com/OR/JunctionCity/,entry,challenge,loaded,ecode360.com
+Junction City,https://www.junctioncityoregon.gov/,entry,loaded,loaded,www.junctioncityoregon.gov
+Keizer,https://www.keizer.org/ordinances-51782,entry,http_error,http_error,www.keizer.org
+Keizer,https://www.keizeror.gov/,entry,loaded,loaded,www.keizeror.gov
+Keizer,https://library.municode.com/or/keizer/codes/code_of_ordinances,sample,challenge,loaded,library.municode.com
+King City,https://www.ci.king-city.or.us/government/municipal_code/index.php,entry,loaded,loaded,www.ci.king-city.or.us
+King City,https://www.ci.king-city.or.us/,entry,loaded,loaded,www.ci.king-city.or.us
+King City,https://library.municode.com/or/king_city/codes/code_of_ordinances,sample,challenge,inspect,library.municode.com
+Klamath Falls,https://qcode.us/codes/klamathfalls/?view=desktop,entry,challenge,loaded,ecode360.com
+Klamath Falls,https://www.klamathfalls.city/,entry,loaded,loaded,www.klamathfalls.city
+La Grande,https://www.cityoflagrande.org/muraProjects/muraLAG/lagcity/index.cfm/city-offices/community-development/planning-division/ordinances/land-development-code-zoning-code/,entry,http_error,http_error,www.cityoflagrande.org
+La Grande,https://www.cityoflagrande.org/,entry,loaded,loaded,www.cityoflagrande.org
+La Pine,https://www.lapineoregon.gov/cd/page/la-pine-development-code,entry,http_error,http_error,www.lapineoregon.gov
+La Pine,https://www.lapineoregon.gov/,entry,loaded,loaded,www.lapineoregon.gov
+Lafayette,https://www.ci.lafayette.or.us/?SEC=BEC86EA2-87A7-4231-962B-83AD860F9242,entry,loaded,loaded,lafayetteoregon.gov
+Lafayette,https://lafayetteoregon.gov/,entry,loaded,loaded,lafayetteoregon.gov
+Lake Oswego,https://www.codepublishing.com/OR/LakeOswego/,entry,challenge,loaded,ecode360.com
+Lake Oswego,https://www.ci.oswego.or.us/,entry,loaded,loaded,www.ci.oswego.or.us
+Lakeside,https://www.cityoflakeside.org/citycouncil/page/code-book,entry,challenge,loaded,www.cityoflakeside.org
+Lakeside,https://www.cityoflakeside.org/,entry,challenge,loaded,www.cityoflakeside.org
+Lakeview,https://www.lakevieworegon.org/ordinances.html,entry,loaded,loaded,www.lakevieworegon.org
+Lakeview,https://townoflakeview.org/,entry,loaded,loaded,townoflakeview.org
+Lebanon,https://library.municode.com/or/lebanon/codes/code_of_ordinances,entry,challenge,loaded,library.municode.com
+Lebanon,https://www.lebanonoregon.gov/,entry,loaded,loaded,www.lebanonoregon.gov
+Lexington,https://lexingtonoregon.com/,entry,loaded,loaded,lexingtonoregon.com
+Lincoln City,https://www.codepublishing.com/OR/LincolnCity/,entry,challenge,loaded,ecode360.com
+Lincoln City,https://www.lincolncityor.gov/,entry,denied,inspect,www.lincolncityor.gov
+Lonerock,https://sos.oregon.gov/blue-book/government/Pages/lonerock.aspx,state_profile,loaded,not_observed,
+Long Creek,https://www.cityoflongcreek.org/,entry,loaded,loaded,www.cityoflongcreek.org
+Lostine,https://www.cityoflostine.com/,entry,loaded,loaded,www.cityoflostine.com
+Lowell,https://www.ci.lowell.or.us/sites/default/files/fileattachments/city_council/page/2131/lowellrevisedcodeshort_withoutldccompplan_1.pdff,entry,http_error,http_error,www.lowelloregon.gov
+Lowell,https://www.lowelloregon.gov/,entry,loaded,loaded,www.lowelloregon.gov
+Lyons,https://www.cityoflyons.org/wp-content/uploads/2020/06/Lyons-Full-Code-0520.pdf,entry,http_error,not_observed,
+Lyons,https://www.cityoflyons.org/,entry,loaded,loaded,www.cityoflyons.org
+Lyons,https://ecode360.com/LY4522,sample,challenge,loaded,ecode360.com
+Madras,https://madras.municipal.codes/,entry,denied,loaded,madras.municipal.codes
+Madras,https://www.madras.gov/,entry,loaded,loaded,www.madras.gov
+Malin,https://cityofmalin.org/docs/,entry,navigation_error,inspect,www.cityofmalin.org
+Malin,https://cityofmalin.org/,entry,loaded,loaded,www.cityofmalin.org
+Manzanita,https://ci.manzanita.or.us/ordinances/,entry,loaded,loaded,ci.manzanita.or.us
+Manzanita,https://ci.manzanita.or.us/,entry,loaded,loaded,ci.manzanita.or.us
+Maupin,https://cityofmaupin.org/city-documents/,entry,http_error,http_error,cityofmaupin.org
+Maupin,https://cityofmaupin.org/,entry,loaded,loaded,cityofmaupin.org
+Maupin,https://maupin.municipal.codes/,sample,denied,loaded,maupin.municipal.codes
+Maywood Park,https://cityofmaywoodpark.com/government/ordinances/,entry,http_error,loaded,cityofmaywoodpark.com
+Maywood Park,https://cityofmaywoodpark.com/,entry,loaded,loaded,cityofmaywoodpark.com
+Maywood Park,https://maywoodpark.municipal.codes,sample,denied,inspect,maywoodpark.municipal.codes
+McMinnville,https://mcminnville.municipal.codes/MMC,entry,denied,inspect,mcminnville.municipal.codes
+McMinnville,https://www.mcminnvilleoregon.gov/,entry,loaded,loaded,www.mcminnvilleoregon.gov
+Medford,https://www.ci.medford.or.us/code.asp,entry,navigation_error,not_observed,
+Medford,https://www.medfordoregon.gov/Home,entry,loaded,loaded,www.medfordoregon.gov
+Merrill,https://cityofmerrill.org/,entry,loaded,loaded,cityofmerrill.org
+Metolius,https://www.cityofmetolius.org/public-notice-codes-and-forms,entry,challenge,denied,www.cityofmetolius.org
+Metolius,https://www.cityofmetolius.org/,entry,challenge,denied,www.cityofmetolius.org
+Mill City,https://www.ci.mill-city.or.us/documents/searchable-city-code,entry,challenge,http_error,www.ci.mill-city.or.us
+Mill City,https://www.ci.mill-city.or.us/,entry,challenge,loaded,www.ci.mill-city.or.us
+Millersburg,https://millersburg.municipal.codes/MMC,entry,denied,loaded,millersburg.municipal.codes
+Millersburg,https://www.millersburgoregon.gov/,entry,loaded,loaded,www.millersburgoregon.gov
+Milton-Freewater,https://sterlingcodifiers.com/codebook/index.php?book_id=337,entry,navigation_error,not_observed,
+Milton-Freewater,https://www.mfcity.com/,entry,loaded,loaded,www.mfcity.com
+Milwaukie,https://www.qcode.us/codes/milwaukie/,entry,challenge,loaded,ecode360.com
+Milwaukie,https://www.milwaukieoregon.gov/,entry,loaded,loaded,www.milwaukieoregon.gov
+Milwaukie,https://ecode360.com/MI4969,sample,challenge,loaded,ecode360.com
+Mitchell,https://www.mitchelloregon.us/,entry,loaded,loaded,mitchelloregon.us
+Molalla,https://qcode.us/codes/molalla/?view=desktop,entry,challenge,loaded,ecode360.com
+Molalla,https://www.cityofmolalla.com/,entry,loaded,loaded,www.cityofmolalla.com
+Molalla,https://ecode360.com/43126175,sample,challenge,loaded,ecode360.com
+Monmouth,https://www.codepublishing.com/OR/Monmouth/,entry,challenge,loaded,ecode360.com
+Monmouth,https://www.ci.monmouth.or.us/,entry,challenge,loaded,www.ci.monmouth.or.us
+Monroe,https://ci.monroe.or.us/city-code-ordinances/,entry,navigation_error,not_observed,
+Monroe,https://monroeoregon.gov/,entry,loaded,loaded,monroeoregon.gov
+Monument,https://www.angelfire.com/or2/MonumenT,entry,navigation_error,not_observed,
+Moro,https://cityofmoro.net/,entry,loaded,loaded,cityofmoro.net
+Mosier,https://cityofmosier.com/public-documents-2/code-book/,entry,http_error,http_error,cityofmosier.com
+Mosier,https://cityofmosier.gov/,entry,loaded,loaded,cityofmosier.gov
+Mount Angel,https://qcode.us/codes/mtangel/,entry,challenge,inspect,resolve.ecode360.com
+Mount Angel,https://www.ci.mt-angel.or.us/,entry,challenge,loaded,www.ci.mt-angel.or.us
+Mount Vernon,https://www.cityofmtvernonor.com/,entry,loaded,loaded,www.cityofmtvernonor.com
+Myrtle Creek,https://www.codepublishing.com/OR/MyrtleCreek/,entry,challenge,loaded,ecode360.com
+Myrtle Creek,https://www.cityofmyrtlecreek.com/,entry,loaded,loaded,www.cityofmyrtlecreek.com
+Myrtle Creek,https://ecode360.com/MY4553,sample,challenge,loaded,ecode360.com
+Myrtle Point,https://www.ci.myrtlepoint.or.us/sites/default/files/fileattachments/general/page/1706/myrtleptdevcode.pdf,entry,navigation_error,not_observed,
+Myrtle Point,https://www.ci.myrtlepoint.or.us/,entry,loaded,loaded,www.ci.myrtlepoint.or.us
+Nehalem,https://nehalem.municipal.codes/,entry,denied,loaded,nehalem.municipal.codes
+Nehalem,https://www.nehalem.gov/,entry,challenge,loaded,www.nehalem.gov
+Newberg,https://www.newbergoregon.gov/citymanager/page/city-newberg-municipal-code,entry,http_error,http_error,www.newbergoregon.gov
+Newberg,https://www.newbergoregon.gov/,entry,loaded,loaded,www.newbergoregon.gov
+Newport,https://www.newportoregon.gov/dept/adm/documents/newportmunicipalcode.pdf,entry,http_error,not_observed,
+Newport,https://www.newportoregon.gov/,entry,loaded,loaded,www.newportoregon.gov
+Newport,https://newportoregon.gov/dept/adm/documents/newportmunicipalcode.pdf,sample,http_error,not_observed,
+North Bend,https://www.northbendoregon.gov/,entry,challenge,loaded,www.northbendoregon.gov
+North Plains,https://www.northplains.org/cityhall/page/municipal-code,entry,http_error,inspect,northplains.org
+North Plains,https://northplains.gov/,entry,loaded,loaded,northplains.gov
+North Plains,https://codelibrary.amlegal.com/codes/northplainsor/latest/northplains_or/0-0-0-1,sample,challenge,loaded,codelibrary.amlegal.com
+North Powder,https://northpowderoregon.org/wp-content/uploads/2018/04/City-of-North-Powder-Charter.pdf,entry,inspect,not_observed,
+North Powder,https://northpowderoregon.org/,entry,loaded,loaded,northpowderoregon.org
+Nyssa,https://www.sterlingcodifiers.com/codebook/index.php?book_id=988,entry,navigation_error,not_observed,
+Nyssa,https://nyssacity.org/,entry,loaded,loaded,nyssacity.org
+Oakland,https://oaklandoregon.org/Files/Ordinance/Oakland%20Developement%20Code.pdf,entry,inspect,not_observed,
+Oakland,https://www.oaklandoregon.org/,entry,loaded,loaded,www.oaklandoregon.org
+Oakland,https://oaklandoregon.org/Files/Ordinance/Devevelopment%20Code%20Revised%202017.pdf,curated,inspect,not_observed,
+Oakridge,https://www.ci.oakridge.or.us/community/page/city-oakridge-code-and-land-use-ordinance,entry,challenge,loaded,www.ci.oakridge.or.us
+Oakridge,https://www.ci.oakridge.or.us/,entry,challenge,loaded,www.ci.oakridge.or.us
+Ontario,https://library.municode.com/or/ontario/codes/code_of_ordinances,entry,challenge,loaded,library.municode.com
+Ontario,https://www.ontariooregon.org/,entry,loaded,loaded,www.ontariooregon.org
+Oregon City,https://library.municode.com/or/oregon_city/codes/code_of_ordinances,entry,challenge,loaded,library.municode.com
+Oregon City,https://www.orcity.org/,entry,loaded,loaded,www.orcity.org
+Paisley,https://cityofpaisley.net/,entry,loaded,loaded,cityofpaisley.net
+Pendleton,https://cityofpendletonor.civicweb.net/filepro/documents/11319,entry,loaded,loaded,cityofpendletonor.civicweb.net
+Pendleton,https://www.pendletonor.gov/,entry,loaded,loaded,www.pendletonor.gov
+Philomath,https://www.codepublishing.com/OR/Philomath/,entry,challenge,loaded,ecode360.com
+Philomath,https://www.philomathoregon.gov/,entry,challenge,loaded,www.philomathoregon.gov
+Phoenix,https://www.phoenixoregon.gov/ordinances,entry,http_error,http_error,www.phoenixoregon.gov
+Phoenix,https://www.phoenixoregon.gov/,entry,loaded,loaded,www.phoenixoregon.gov
+Phoenix,https://www.codepublishing.com/OR/Phoenix/,sample,challenge,loaded,ecode360.com
+Pilot Rock,https://www.codepublishing.com/OR/PilotRock/,entry,challenge,loaded,ecode360.com
+Pilot Rock,https://www.cityofpilotrock.org/,entry,challenge,loaded,www.cityofpilotrock.org
+Port Orford,https://qcode.us/codes/portorford/,entry,challenge,loaded,ecode360.com
+Port Orford,https://portorford.org/,entry,loaded,inspect,portorford.org
+Portland,https://www.portlandoregon.gov/citycode/26811,entry,loaded,loaded,www.portland.gov
+Portland,https://www.portland.gov/,entry,loaded,loaded,www.portland.gov
+Powers,https://sos.oregon.gov/blue-book/government/Pages/powers.aspx,state_profile,loaded,not_observed,
+Prairie City,https://library.amlegal.com/nxt/gateway.dll/Iowa/prairiecity_ia/codeofordinancesofthecityofprairiecityio?f=templates$fn=default.htm$3.0$vid=amlegal:prairiecity_ia,entry,challenge,inspect,codelibrary.amlegal.com
+Prairie City,https://cityofprairiecity.com/,entry,navigation_error,not_observed,
+Prescott,https://sos.oregon.gov/blue-book/government/Pages/prescott.aspx,state_profile,loaded,not_observed,
+Prineville,https://www.codepublishing.com/OR/Prineville/,entry,challenge,loaded,ecode360.com
+Prineville,https://www.cityofprineville.com/,entry,loaded,loaded,www.cityofprineville.com
+Prineville,https://ecode360.com/PR4598,sample,challenge,loaded,ecode360.com
+Rainier,https://www.codepublishing.com/OR/Rainier/,entry,challenge,loaded,ecode360.com
+Rainier,https://cityofrainier.com/,entry,loaded,loaded,cityofrainier.com
+Rainier,https://ecode360.com/49092389,sample,challenge,loaded,ecode360.com
+Redmond,https://www.redmondoregon.gov/home/showdocument?id=28,entry,denied,inspect,www.redmondoregon.gov
+Redmond,https://www.redmondoregon.gov/,entry,denied,loaded,www.redmondoregon.gov
+Reedsport,https://www.cityofreedsport.org/index.asp?Type=B_BASIC&SEC=%7B2209BD16-1FC7-499C-AD17-44F91ED1B803%7D&DE=%7B3C0228ED-F29C-4394-9E71-969477CA3668%7D,entry,challenge,http_error,www.cityofreedsport.org
+Reedsport,https://www.cityofreedsport.org/,entry,challenge,loaded,www.cityofreedsport.org
+Richland,https://sos.oregon.gov/blue-book/government/Pages/richland.aspx,state_profile,loaded,not_observed,
+Riddle,https://sos.oregon.gov/blue-book/government/Pages/riddle.aspx,state_profile,loaded,not_observed,
+Rivergrove,https://www.cityofrivergrove.org/rivergrove-land-development-ordinances,entry,loaded,loaded,www.cityofrivergrove.org
+Rivergrove,https://www.cityofrivergrove.org/,entry,loaded,loaded,www.cityofrivergrove.org
+Rockaway Beach,https://codelibrary.amlegal.com/codes/rockawaybeach/latest/overview,entry,challenge,loaded,codelibrary.amlegal.com
+Rockaway Beach,https://www.rockawaybeachoregon.gov/,entry,loaded,loaded,www.rockawaybeachoregon.gov
+Rogue River,https://www.codepublishing.com/OR/RogueRiver/,entry,challenge,loaded,ecode360.com
+Rogue River,https://www.cityofrogueriver.org/,entry,loaded,loaded,www.cityofrogueriver.org
+Rogue River,https://ecode360.com/49022167,sample,challenge,loaded,ecode360.com
+Roseburg,https://library.municode.com/or/roseburg/codes/code_of_ordinances,entry,challenge,inspect,library.municode.com
+Roseburg,https://roseburgor.gov/,entry,loaded,loaded,roseburgor.gov
+Roseburg,https://ecode360.com/43084979,sample,challenge,loaded,ecode360.com
+Rufus,https://cityofrufus.gov/,entry,loaded,loaded,cityofrufus.gov
+Salem,https://www.cityofsalem.net/salem-revised-code,entry,denied,loaded,www.cityofsalem.net
+Salem,https://www.cityofsalem.net/,entry,denied,loaded,www.cityofsalem.net
+Sandy,https://www.ci.sandy.or.us/administration/page/city-sandy-municipal-code,entry,loaded,loaded,www.ci.sandy.or.us
+Sandy,https://www.ci.sandy.or.us/,entry,loaded,loaded,www.ci.sandy.or.us
+Scappoose,https://www.ci.scappoose.or.us/municipalcode,entry,http_error,http_error,www.scappoose.gov
+Scappoose,https://www.scappoose.gov/,entry,loaded,loaded,www.scappoose.gov
+Scio,https://library.municode.com/or/scio/codes/code_of_ordinances,entry,challenge,loaded,library.municode.com
+Scio,https://www.sciooregon.gov/,entry,challenge,loaded,www.sciooregon.gov
+Scotts Mills,https://www.scottsmills.org/forms-ordinances/,entry,loaded,loaded,www.scottsmills.org
+Scotts Mills,https://www.scottsmills.org/,entry,loaded,loaded,www.scottsmills.org
+Scotts Mills,https://www.scottsmills.org/wp-content/uploads/2021/05/2007-Chapter-3.pdf,curated,inspect,not_observed,
+Scotts Mills,https://scottsmills.org/wp-content/uploads/2016/01/NuisanceOrdinance79-2.pdf,sample,inspect,not_observed,
+Seaside,https://www.cityofseaside.us/departments-services/city-ordinances/city-ordinances-2019,entry,http_error,http_error,www.cityofseaside.us
+Seaside,https://www.cityofseaside.us/,entry,loaded,loaded,www.cityofseaside.us
+Seneca,https://www.senecaoregon.com/city-government,entry,loaded,loaded,www.senecaoregon.com
+Seneca,https://www.senecaoregon.com/,entry,loaded,loaded,www.senecaoregon.com
+Shady Cove,https://library.amlegal.com/nxt/gateway.dll/Oregon/shadycove_or/cityofshadycoveoregoncodeofordinances?f=templates$fn=default.htm$3.0$vid=amlegal:shadycove_or,entry,challenge,inspect,codelibrary.amlegal.com
+Shady Cove,https://shadycove.org/,entry,loaded,loaded,shadycove.org
+Shady Cove,https://codelibrary.amlegal.com/codes/shadycove/latest/overview,sample,challenge,loaded,codelibrary.amlegal.com
+Shaniko,https://cityofshaniko.org/,entry,loaded,loaded,cityofshaniko.org
+Sheridan,https://library.municode.com/or/sheridan/codes/code_of_ordinances,entry,challenge,loaded,library.municode.com
+Sheridan,https://www.cityofsheridanor.com/,entry,loaded,loaded,www.cityofsheridanor.com
+Sherwood,"https://www.sherwoodoregon.gov/ordinances,https://library.municode.com/or/sherwood/codes/code_of_ordinances",entry,http_error,http_error,www.sherwoodoregon.gov
+Sherwood,https://www.sherwoodoregon.gov/,entry,loaded,loaded,www.sherwoodoregon.gov
+Sherwood,https://library.municode.com/or/sherwood/codes/code_of_ordinances,sample,challenge,loaded,library.municode.com
+Siletz,https://library.municode.com/or/siletz/codes/code_of_ordinances,entry,challenge,loaded,library.municode.com
+Siletz,https://cityofsiletz.org/,entry,loaded,loaded,www.cityofsiletz.org
+Silverton,https://www.codepublishing.com/OR/Silverton/,entry,challenge,loaded,ecode360.com
+Silverton,https://www.silverton.or.us/,entry,loaded,loaded,www.silvertonoregon.gov
+Silverton,https://ecode360.com/SI4642,sample,challenge,loaded,ecode360.com
+Sisters,https://www.codepublishing.com/OR/Sisters/,entry,challenge,loaded,ecode360.com
+Sisters,https://www.ci.sisters.or.us/,entry,challenge,loaded,www.ci.sisters.or.us
+Sodaville,https://sodaville.org/ordinances-and-codes,entry,navigation_error,not_observed,
+Sodaville,https://www.sodaville.org/,entry,navigation_error,not_observed,
+Sodaville,https://mobile.cityofsodaville.comcastbiz.net/ordinances-and-codes.shtml,curated,navigation_error,not_observed,
+Sodaville,https://www.cityofsodaville.org/var/m_6/62/62b/36911/958288-Ordinance_17-01_SETTING_MUNICIPAL_FEES_AND_UTILITY_SERVICE_RATES_AND_CHARGES-d3d94.pdf?download=,curated,navigation_error,not_observed,
+Sodaville,https://mobile.cityofsodaville.comcastbiz.net/var/m_6/62/62b/36911/958285-Ordinance_12-02_Zoning_and_Development_Chapter_2.3_Special_Development_Provisions_and_Exceptions-45c48.pdf?download=,curated,navigation_error,not_observed,
+Spray,https://sprayoregon.us/,entry,loaded,loaded,sprayoregon.us
+Springfield,https://www.qcode.us/codes/springfield/,entry,challenge,loaded,ecode360.com
+Springfield,https://springfield-or.gov/,entry,loaded,loaded,springfield-or.gov
+Springfield,https://ecode360.com/44441877,sample,challenge,loaded,ecode360.com
+Springfield,https://qcode.us/codes/springfield-development/,sample,challenge,loaded,ecode360.com
+St. Helens,https://www.codepublishing.com/OR/StHelens/,entry,challenge,loaded,ecode360.com
+St. Helens,https://www.sthelensoregon.gov/,entry,loaded,loaded,www.sthelensoregon.gov
+St. Paul,https://www.cityofstpaul.us/,entry,loaded,loaded,www.cityofstpaul.us
+Stanfield,https://library.municode.com/or/stanfield/codes/code_of_ordinances,entry,challenge,loaded,library.municode.com
+Stanfield,https://cityofstanfield.com/,entry,loaded,loaded,cityofstanfield.com
+Stayton,https://drive.google.com/drive/folders/0B1PICGIPNpuFTmRaanBtdk1ySWM,entry,http_error,http_error,drive.google.com
+Stayton,https://www.staytonoregon.gov/,entry,loaded,loaded,www.staytonoregon.gov
+Sublimity,https://www.cityofsublimity.org/documents/city-codes,entry,challenge,http_error,www.cityofsublimity.org
+Sublimity,https://www.cityofsublimity.org/,entry,challenge,loaded,www.cityofsublimity.org
+Summerville,https://sos.oregon.gov/blue-book/government/Pages/summerville.aspx,state_profile,loaded,not_observed,
+Sumpter,https://cityofsumpteror.com/,entry,loaded,loaded,cityofsumpteror.com
+Sutherlin,https://www.codepublishing.com/OR/Sutherlin/,entry,challenge,loaded,ecode360.com
+Sutherlin,https://www.sutherlinoregon.gov/,entry,challenge,loaded,www.sutherlinoregon.gov
+Sweet Home,https://codelibrary.amlegal.com/codes/sweethome/latest/overview,entry,challenge,http_error,codelibrary.amlegal.com
+Sweet Home,https://www.sweethomeor.gov/,entry,loaded,loaded,www.sweethomeor.gov
+Talent,https://talent.municipal.codes/,entry,denied,loaded,talent.municipal.codes
+Talent,https://www.cityoftalent.org/,entry,loaded,loaded,www.cityoftalent.org
+Tangent,https://www.cityoftangent.org/municipal-code/,entry,navigation_error,inspect,www.cityoftangent.org
+Tangent,https://www.tangentor.gov/,entry,loaded,loaded,www.tangentor.gov
+The Dalles,https://dallascityhall.com/government/Pages/city-codes.aspx,entry,loaded,wrong_jurisdiction,dallascityhall.com
+The Dalles,https://www.thedalles.gov/,entry,loaded,loaded,www.thedalles.gov
+The Dalles,https://codelibrary.amlegal.com/codes/dallas/latest/overview,sample,challenge,wrong_jurisdiction,codelibrary.amlegal.com
+The Dalles,https://ecode360.com/TH5023,sample,challenge,loaded,ecode360.com
+Tigard,https://www.tigard-or.gov/business/municipal_code.php,entry,denied,http_error,www.tigard-or.gov
+Tigard,https://www.tigard-or.gov/,entry,denied,loaded,www.tigard-or.gov
+Tillamook,https://tillamookor.gov/appointed-officials/city-council/code-of-ordinances/,entry,challenge,http_error,www.tillamookor.gov
+Tillamook,https://www.tillamookor.gov/,entry,challenge,loaded,www.tillamookor.gov
+Toledo,https://library.municode.com/or/toledo/codes/municipal_code,entry,challenge,loaded,library.municode.com
+Toledo,https://www.cityoftoledo.org/,entry,loaded,loaded,www.cityoftoledo.org
+Troutdale,https://library.municode.com/search?stateId=37&clientId=4663&searchText=municipal%20code,entry,challenge,loaded,library.municode.com
+Troutdale,https://www.troutdaleoregon.gov/,entry,loaded,loaded,www.troutdaleoregon.gov
+Tualatin,https://library.municode.com/or/tualatin,entry,challenge,loaded,library.municode.com
+Tualatin,https://www.tualatinoregon.gov/,entry,loaded,loaded,tualatinoregon.gov
+Turner,https://cityofturner.org/index.asp?SEC=14CD4F13-7BF8-4260-8892-F5FD3284B384,entry,loaded,loaded,turneroregon.gov
+Turner,https://turneroregon.gov/,entry,loaded,loaded,turneroregon.gov
+Ukiah,https://cityofukiahoregon.com/,entry,loaded,loaded,cityofukiahoregon.com
+Umatilla,https://www.sterlingcodifiers.com/codebook/index.php?book_id=901,entry,navigation_error,not_observed,
+Umatilla,https://www.umatilla.gov/,entry,navigation_error,loaded,www.umatilla.gov
+Union,https://codelibrary.amlegal.com/codes/unionor/latest/overview,entry,challenge,loaded,codelibrary.amlegal.com
+Union,https://www.cityofunionor.gov/,entry,loaded,loaded,www.cityofunionor.gov
+Unity,https://www.bakercountyor.gov/,entry,loaded,county_source,
+Unity,https://ecode360.com/BA6896/home,sample,challenge,county_source,ecode360.com
+Vale,https://www.cityofvale.com/city-code/,entry,loaded,loaded,www.cityofvale.com
+Vale,https://www.cityofvale.com/,entry,loaded,loaded,www.cityofvale.com
+Veneta,https://www.codepublishing.com/OR/Veneta/,entry,challenge,loaded,ecode360.com
+Veneta,https://www.venetaoregon.gov/,entry,loaded,loaded,www.venetaoregon.gov
+Vernonia,https://www.vernonia-or.gov/municipal-code/,entry,loaded,loaded,www.vernonia-or.gov
+Vernonia,https://www.vernonia-or.gov/,entry,loaded,loaded,www.vernonia-or.gov
+Waldport,https://www.waldport.org/Documents/WaldportMunicipalCode.php,entry,http_error,http_error,www.waldport.org
+Waldport,https://www.waldportoregon.gov/,entry,loaded,loaded,www.waldportoregon.gov
+Wallowa,https://cityofwallowa.weebly.com/,entry,loaded,loaded,cityofwallowa.weebly.com
+Warrenton,https://qcode.us/codes/warrenton/,entry,challenge,loaded,ecode360.com
+Warrenton,https://www.warrentonoregon.us/,entry,challenge,loaded,www.warrentonoregon.us
+Wasco,https://wascooregon.com/,entry,loaded,loaded,wascooregon.com
+Waterloo,https://sos.oregon.gov/blue-book/government/Pages/waterloo.aspx,state_profile,loaded,not_observed,
+West Linn,https://www.codepublishing.com/OR/WestLinn/,entry,challenge,loaded,www.codepublishing.com
+West Linn,https://westlinnoregon.gov/,entry,loaded,loaded,westlinnoregon.gov
+Westfir,"https://www.westfir-oregon.com/?page_id=490, https://www.westfir-oregon.com/wp-content/uploads/2014/06/Westfir-Land-Development-Code.pdf",entry,loaded,not_observed,
+Westfir,https://www.ci.westfir.or.us/,entry,loaded,loaded,www.ci.westfir.or.us
+Weston,https://www.cityofwestonoregon.com/ordinances/,entry,loaded,loaded,www.cityofwestonoregon.com
+Weston,https://www.cityofwestonoregon.com/,entry,loaded,loaded,www.cityofwestonoregon.com
+Wheeler,https://ci.wheeler.or.us/wp-content/uploads/2012/07/City-Charter.pdf,entry,denied,not_observed,
+Wheeler,https://www.cityofwheeleror.gov/,entry,challenge,loaded,www.cityofwheeleror.gov
+Willamina,https://www.willaminaoregon.gov/index.asp?SEC=752387E3-8CF9-4471-AF63-362DD10B4345&Type=B_BASIC,entry,denied,denied,www.willaminaoregon.gov
+Willamina,https://www.willaminaoregon.gov/,entry,denied,loaded,www.willaminaoregon.gov
+Wilsonville,https://www.ci.wilsonville.or.us/administration/page/city-charter-and-code,entry,http_error,http_error,www.wilsonvilleoregon.gov
+Wilsonville,https://www.wilsonvilleoregon.gov/,entry,loaded,loaded,www.wilsonvilleoregon.gov
+Winston,https://winstoncity.org/government/municipal-code/,entry,http_error,http_error,winstoncity.org
+Winston,https://winstoncity.org/,entry,loaded,loaded,winstoncity.org
+Wood Village,https://woodvillage.municipal.codes/WVMC,entry,denied,loaded,woodvillage.municipal.codes
+Wood Village,https://www.woodvillageor.gov/,entry,loaded,loaded,www.woodvillageor.gov
+Woodburn,https://www.woodburn-or.gov/sites/default/files/fileattachments/administration/page/10621/july11-10_revised_web_ordinance_bookcopywmasterjuly_2020.pdf,entry,http_error,not_observed,
+Woodburn,https://www.woodburn-or.gov/,entry,loaded,loaded,www.woodburn-or.gov
+Yachats,https://qcode.us/codes/yachats/?view=desktop,entry,challenge,loaded,ecode360.com
+Yachats,https://yachatsoregon.org/,entry,loaded,loaded,yachatsoregon.org
+Yamhill,https://cityofyamhill.org/municipal-code/,entry,loaded,loaded,cityofyamhill.org
+Yamhill,https://cityofyamhill.org/,entry,loaded,loaded,cityofyamhill.org
+Yoncalla,https://www.cityofyoncalla.org/,entry,loaded,loaded,www.cityofyoncalla.org
+Yoncalla,https://yoncalla.municipal.codes/YMC,sample,denied,loaded,yoncalla.municipal.codes

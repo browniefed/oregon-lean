@@ -55,7 +55,8 @@ class CityBrowserTests(unittest.IsolatedAsyncioTestCase):
             ("Other", "https://example.org/new", "entry"),
             ("Third", "https://other.example.org/", "entry"),
         ]
-        browser = Mock(new_page=AsyncMock(return_value=Mock(http=429, close=AsyncMock())))
+        context = Mock(new_page=AsyncMock(return_value=Mock(http=429, close=AsyncMock())))
+        browser = Mock(new_context=AsyncMock(return_value=context))
         with (
             patch.object(cb, "navigate", AsyncMock(return_value=("rate_limited", []))) as nav,
             redirect_stdout(io.StringIO()),
@@ -70,7 +71,12 @@ class CityBrowserTests(unittest.IsolatedAsyncioTestCase):
         jobs = [self.job, ("Other", *self.job[1:])]
         guide = Mock(is_closed=Mock(return_value=False), set_content=AsyncMock())
         guide.locator.return_value.evaluate = AsyncMock()
-        page = Mock(http=200, close=AsyncMock(), is_closed=Mock(return_value=False))
+        page = Mock(
+            http=200,
+            bring_to_front=AsyncMock(),
+            close=AsyncMock(),
+            is_closed=Mock(return_value=False),
+        )
         context = Mock(new_page=AsyncMock(side_effect=[guide, page]))
         browser = Mock(new_context=AsyncMock(return_value=context))
         nav = AsyncMock(return_value=("loaded", ["https://example.org/ordinances"]))
@@ -86,7 +92,12 @@ class CityBrowserTests(unittest.IsolatedAsyncioTestCase):
     async def test_skip_then_resume(self):
         guide = Mock(is_closed=Mock(return_value=False), set_content=AsyncMock())
         guide.locator.return_value.evaluate = AsyncMock()
-        page = Mock(http=200, close=AsyncMock(), is_closed=Mock(return_value=True))
+        page = Mock(
+            http=200,
+            bring_to_front=AsyncMock(),
+            close=AsyncMock(),
+            is_closed=Mock(return_value=True),
+        )
         context = Mock(new_page=AsyncMock(side_effect=[guide, page, guide, page]))
         browser = Mock(new_context=AsyncMock(return_value=context))
         link = "https://example.org/ordinances"

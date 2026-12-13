@@ -76,4 +76,43 @@ def lookup (place : Jurisdiction) (number : String) : Except String (Option Comp
     return some ⟨e, secondary, historical⟩
   return none
 
+/-- SHA-256 comparisons of whitespace-normalized text in two publications. -/
+structure Fingerprint where
+  book : String
+  citation : String
+  source : String
+  publisher : String
+  ambiguous : Bool
+  published : String
+  supplemental : String
+  status : String
+  deriving Lean.FromJson
+
+def compareText (r : Fingerprint) : String :=
+  if r.ambiguous then "ambiguous"
+  else if r.published.isEmpty then "unavailable"
+  else if r.published == r.supplemental then "same_text"
+  else "different_text"
+
+theorem same_requires_unique_digest (r : Fingerprint)
+    (h : compareText r = "same_text") :
+    r.ambiguous = false ∧ r.published.isEmpty = false ∧ r.published = r.supplemental := by
+  simp [compareText] at h
+  split at h <;> simp_all
+  split at h <;> simp_all
+
+def fingerprints : String := include_str "supplements/locus/review/publisher-comparison.jsonl"
+
+def comparePublisher (book citation : String) : Except String (Array Fingerprint) := do
+  let mut rows := #[]
+  let key := "{\"book\":" ++ (Lean.toJson book).compress ++ ",\"citation\":" ++
+    (Lean.toJson citation).compress ++ ","
+  for line in fingerprints.splitOn "\n" do
+    if !line.startsWith key then continue
+    let r : Fingerprint ← Lean.Json.parse line >>= Lean.fromJson?
+    unless r.book == book && r.citation == citation && r.status == compareText r do
+      throw "Inconsistent publisher comparison"
+    rows := rows.push r
+  return rows
+
 end MunicipalReview

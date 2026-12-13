@@ -5,6 +5,9 @@ import json
 from collections import Counter, defaultdict
 from pathlib import Path
 
+import city_access
+import publisher_comparison
+import publisher_review
 from check_local import check_local, table
 from pdftext import digest
 
@@ -78,6 +81,9 @@ def verify():
             c["file"] for c in book["chunks"]
         ]
     check_local()
+    print("City challenge review", city_access.verify())
+    print("Publisher review", publisher_review.verify())
+    print("LOCUS comparison", publisher_comparison.verify())
     other = defaultdict(list)
     for r in csv.DictReader((OUT / "document-numbers.csv").open()):
         other[(r["file"], int(r["line"]))].append(

@@ -9,6 +9,7 @@ lake build
 lake env lean --run tools/Check.lean --all
 lake env lean --run supplements/locus/Check.lean
 lake env lean --run tools/CheckReview.lean
+lake env lean --run tools/CheckPublishers.lean
 lake build States.OR States.OR.Rules States.OR.Faults
 python3 -m venv .venv
 source .venv/bin/activate
@@ -98,6 +99,7 @@ lake build
 lake env lean --run tools/Check.lean --all
 lake env lean --run supplements/locus/Check.lean
 lake env lean --run tools/CheckReview.lean
+lake env lean --run tools/CheckPublishers.lean
 ```
 
 The Oregon Legislature's public index provides each year's chapter links.
@@ -189,6 +191,44 @@ A loaded page only establishes browser access. Check the publisher, city,
 edition and actual text before promoting a link to the catalog. The survey
 leaves the publication cache, audit files and Lean corpus unchanged.
 
+## Recheck publisher evidence
+
+See the [publisher review](../audit/publisher-review.md) for coverage and
+limitations. The browser scanner shares a temporary context within a run.
+It skips known misdirected links. Keep the original source register for
+the historical snapshot.
+
+For offline verification, run the following from the repository root after
+the Lean build and Python setup above.
+
+```sh
+python tools/publisher_comparison.py
+python tools/verify.py
+lake env lean --run tools/CheckPublishers.lean
+```
+
+The first command regenerates the two LOCUS comparison files from the
+committed fingerprints and local supplement. The verifier also accepts a
+clean checkout without regenerating them. Rebuild the modules containing
+`include_str` when the underlying files change. The checker rejects stale
+compiled indexes.
+
+For a live check of one chapter, install Playwright as above and run
+`python tools/publisher_page.py CityLebanon 2.04.010 --chrome` after any
+publisher retry interval. This opens a visible browser for the selected
+document's parent, checks the city and code path, and writes observations
+to `dist/publisher-recheck.jsonl`. Check the edition, missing children and
+publisher notices before accepting changes. A rate limit or denial ends
+the check. The command leaves the snapshot untouched.
+
+`city_access.py` and `publisher_review.py` are importers for the original local
+browser captures under `.sources/city-live/` and `.sources/municipal-check/`.
+Those transient captures are excluded from the release. The former joins
+city observations to the initial URL roster. The latter reads title and
+chapter node lists and writes the fingerprint index and review queues.
+Run these importers only when preparing a new snapshot with the corresponding
+inputs. Inspect the resulting changes before updating release counts.
+
 ## Adding a jurisdiction
 
 Use a publisher-specific reader that exports records through
@@ -250,6 +290,7 @@ lake build
 lake env lean --run tools/Check.lean --all
 lake env lean --run supplements/locus/Check.lean
 lake env lean --run tools/CheckReview.lean
+lake env lean --run tools/CheckPublishers.lean
 python tools/index_law.py
 python -m unittest discover -s tools -p 'test_*.py'
 python tools/package.py

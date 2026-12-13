@@ -12,6 +12,34 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 OUT = Path(".sources/city-browser")
+# Keep these leads in the audit, but do not reopen unrelated destinations.
+QUARANTINE = {
+    ("Clatskanie", "https://www.cityofclatskanie.com/"): "unrelated_redirect",
+    (
+        "Haines",
+        "https://library.municode.com/or/hines/codes/code_of_ordinances",
+    ): "wrong_jurisdiction",
+    (
+        "Huntington",
+        "https://library.municode.com/wv/huntington/codes/code_of_ordinances",
+    ): "wrong_jurisdiction",
+    (
+        "The Dalles",
+        "https://dallascityhall.com/government/Pages/city-codes.aspx",
+    ): "wrong_jurisdiction",
+    (
+        "The Dalles",
+        "https://codelibrary.amlegal.com/codes/dallas/latest/overview",
+    ): "wrong_jurisdiction",
+    ("Unity", "https://www.bakercountyor.gov/"): "county_source",
+    ("Unity", "https://ecode360.com/BA6896/home"): "county_source",
+}
+
+
+def quarantine(city, url):
+    return QUARANTINE.get((city, url))
+
+
 CHALLENGE = re.compile(
     r"\b(?:verify (?:that )?you(?:'re| are) (?:a )?human|confirm you(?:'re| are) (?:a )?human"
     r"|checking (?:your browser|if (?:the )?site connection is secure)|are you (?:a )?robot"
@@ -72,8 +100,16 @@ def inventory():
 
 
 def classify(status, title, body, widget=False):
-    if status == 429:
+    if status == 429 or re.search(
+        r"you are being rate limited|too many requests", body[:200], re.IGNORECASE
+    ):
         return "rate_limited"
+    if re.search(
+        r"not found|\b404\b|custom404|internal server error|bad gateway", title, re.IGNORECASE
+    ):
+        return "http_error"
+    if "requested content cannot be found" in body.lower() or "Initializing application..." in body:
+        return "inspect"
     if CHALLENGE.search(body[:1800]) or (widget and len(body) < 800):
         return "challenge"
     if DENIED.search(title + " " + body[:300]):
@@ -155,6 +191,7 @@ async def scan(browser, jobs, error):
     locks = defaultdict(asyncio.Lock)
     limited = set()
     slots = asyncio.Semaphore(4)
+    context = await browser.new_context(accept_downloads=False)
 
     async def visit(job):
         host = urlsplit(job[1]).hostname
@@ -162,7 +199,7 @@ async def scan(browser, jobs, error):
             if host in limited:
                 save(job, "deferred")
                 return
-            page = await browser.new_page(accept_downloads=False)
+            page = await context.new_page()
             try:
                 state, links = await navigate(page, job)
                 if state == "rate_limited":
@@ -207,6 +244,7 @@ async def review(browser, jobs, error):
         await guide.locator("#progress").evaluate("(p, s) => p.textContent = s", label)
         page = await context.new_page()
         try:
+            await page.bring_to_front()
             state, links = await navigate(page, job)
             if state == "challenge":
                 print("Waiting for manual verification", job[0], job[1], flush=True)
@@ -290,6 +328,11 @@ async def main():
     queue = []
     for job in selected:
         state = read(job)["state"]
+        hold = quarantine(*job[:2])
+        if hold:
+            if args.mode != "status" and state != hold:
+                save(job, hold)
+            continue
         if args.mode == "scan" and (state == "pending" or args.refresh):
             if job[2] == "manual_url":
                 save(job, job[2])

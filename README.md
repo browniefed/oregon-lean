@@ -216,6 +216,14 @@ session laws, case law, agency filings, local enactments, incorporated
 standards or policy attachments. Printed maps, scanned pages, tables,
 deletions, footnotes and boundaries can be lost during extraction or OCR.
 
+## Municipal publisher checks
+
+The [December 13 publisher review](audit/publisher-review.md) records the
+browser checks for 241 cities, section-level evidence and remaining work.
+It includes [access results](audit/city-access.csv), [237 exceptions](audit/publisher-exceptions.csv)
+and [801 LOCUS text differences](supplements/locus/review/publisher-differences.csv).
+These checks supplement v0.6.0. The original records remain available.
+
 ## Remaining verification work
 
 Verify one **jurisdiction, provision and date** at a time. Record the source
@@ -272,13 +280,14 @@ of that conclusion. Reopen it when the source, map, facts or model change.
 
 Run these commands from the repository root with [Elan](https://lean-lang.org/install/manual/)
 and the [pinned Lean toolchain](lean-toolchain). The default build checks
-the library and examples. The next three commands decode the core and LOCUS
-records and check the municipal review index.
+the library and examples. The next commands decode the core and LOCUS
+records and check the municipal review and publisher indexes.
 
 ```sh
 lake build
 lake env lean --run tools/Check.lean --all
 lake env lean --run tools/CheckReview.lean
+lake env lean --run tools/CheckPublishers.lean
 lake env lean --run supplements/locus/Check.lean
 ```
 

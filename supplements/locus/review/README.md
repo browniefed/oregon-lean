@@ -2,6 +2,15 @@
 
 Use [edition alerts](edition-alerts.csv) to start a manual review. For a specific section, find its jurisdiction and printed number in [missing bodies](missing-bodies.csv) and open the corresponding line of [evidence](evidence.jsonl). The [summary](summary.json) provides machine-readable counts.
 
+## Publisher fingerprints
+
+The [December 13 comparison](publisher-comparison.jsonl) links each LOCUS
+candidate to publisher evidence when the book and printed number are unique.
+The [801 differences](publisher-differences.csv) need text and edition
+review. Oregon Lean contributors derived these comparisons from LOCUS v1.1
+and publisher page fingerprints. Retain the [CC BY-NC 4.0 attribution](../README.md#attribution-and-terms).
+See the [method and remaining work](../../../audit/publisher-review.md).
+
 ## What the matches mean
 
 The core has 10,685 missing-body records representing 10,679 distinct pairs of jurisdiction and section number. For 5,118 of those pairs there is text worth comparing. LOCUS supplies 4,142 pairs with the same normalized heading and at least 40 body characters. The historical index supplies another 976 without a LOCUS match. One of those 976 has a duplicate number. All 5,561 other pairs still lack a candidate from these comparisons.
