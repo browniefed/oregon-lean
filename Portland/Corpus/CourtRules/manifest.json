@@ -1,0 +1,70 @@
+{
+  "book": "CourtRules",
+  "chunks": [
+    {
+      "count": 16,
+      "file": "000.jsonl",
+      "first": "ORAP 2026-10-16",
+      "last": "SLR 2026 Klamath",
+      "sha256": "1b6f57560ba0c3b7cb3afa0a360cc65f6e15d6db712a04054d507ff5cacadf09"
+    },
+    {
+      "count": 14,
+      "file": "001.jsonl",
+      "first": "SLR 2026 Lake",
+      "last": "TCR 2026",
+      "sha256": "ce7909bf0c0c1e1a80d6e8e45979f1393bc8ab438c11cc04369313a4474e0272"
+    },
+    {
+      "count": 2,
+      "file": "002.jsonl",
+      "first": "TCR-MD 2026",
+      "last": "UTCR 2026",
+      "sha256": "43c485d6e21194ac440768ea7c8eb6ba9e3a733b509ca2042a4f05602ae69e8d"
+    }
+  ],
+  "distinct": 32,
+  "kinds": {
+    "ocr": 1,
+    "pdf": 31
+  },
+  "records": 32,
+  "sources": {
+    "https://www.courts.oregon.gov/rules/Documents/Baker_SLR_2026.pdf": "923f95f94d549179389f3850327dc25a92c4b1156c7c46d4b542513f96bbe55c",
+    "https://www.courts.oregon.gov/rules/Documents/Benton_SLR_2026.pdf": "f7098e6ba7f27c0d53c4374bc546ef40b177740e8821bfe942f2d4cfcc4f3d3d",
+    "https://www.courts.oregon.gov/rules/Documents/Clackamas_SLR_2026.pdf": "002e6894aec4338559ef56249452e621be5b54f692a1c5a1959606f627fd8ae0",
+    "https://www.courts.oregon.gov/rules/Documents/Clatsop_SLR_2026.pdf": "ec914578c990f8ca23096497240ece727a5638612388709f7e63dafc5a064573",
+    "https://www.courts.oregon.gov/rules/Documents/Columbia_SLR_2026.pdf": "08f022ea7357eca7cc20349c3167f3ad825493b9f61a4c66df2f581f8d05ba93",
+    "https://www.courts.oregon.gov/rules/Documents/Coos-Curry_SLR_2026.pdf": "65caa0b1f72d09e14566fd7fd9b2cb0849d45d09ffd740739b2748822318450e",
+    "https://www.courts.oregon.gov/rules/Documents/Crook-Jefferson_SLR_2026.pdf": "ef65447b684c324575f3f25eb2bbb86993eafccf41d42cadb1a4dc51f47050ba",
+    "https://www.courts.oregon.gov/rules/Documents/Deschutes_SLR_2026.pdf": "372089e933a70a6bd53144cc7441edae736356ea45d6f60e7f2c1d31f2659270",
+    "https://www.courts.oregon.gov/rules/Documents/Douglas_SLR_2026.pdf": "a0d80bf5cdde24e81c71f69e22e8698d027d4baff02e3bfb9c83dc1023c11598",
+    "https://www.courts.oregon.gov/rules/Documents/Grant-Harney_SLR_2026.pdf": "aab1669e80441c1a95686d0a3c6f8ffbf13af57afe778357eaf2dd4520c1b0eb",
+    "https://www.courts.oregon.gov/rules/Documents/Hood-River-7th-JD_SLR_2026.pdf": "20ae86d7cd51e19d7adb9621b0a945006429cf1045447d792cee373deced2db7",
+    "https://www.courts.oregon.gov/rules/Documents/Jackson_SLR_2026.pdf": "c553460156525a73a757e85051328c78ded7528b6f174e97fbc46849d7f672ea",
+    "https://www.courts.oregon.gov/rules/Documents/Josephine_SLR_2026.pdf": "1f5d50627d85377c43592f20b256a6a488c2605d07c25e7c59f6eee5175f7d31",
+    "https://www.courts.oregon.gov/rules/Documents/Klamath_SLR_2026.pdf": "13722741e94a08b4a51012b359f1fae4f0fe4c6e0455680c4801ebafba156cb9",
+    "https://www.courts.oregon.gov/rules/Documents/Lake_SLR_2026.pdf": "b96bb71c3bf68678ae93d4e8d1a89752d09ae97240a6c73189b041e2fd8e0739",
+    "https://www.courts.oregon.gov/rules/Documents/Lane_SLR_2026.pdf": "ef21c9a13c14d39716e58a8868d2b0ce7e795096c80c434608b8d9923065f1f6",
+    "https://www.courts.oregon.gov/rules/Documents/Lincoln_SLR_2026.pdf": "60859a931f5a04e828a9b559da81b0dc94ca5a6f873519bb4e3f2d755df55dd6",
+    "https://www.courts.oregon.gov/rules/Documents/Linn_SLR_2026.pdf": "630ac6527bf66515a478c94167e6fcf7c119511ef27534d7f043418daeab02b3",
+    "https://www.courts.oregon.gov/rules/Documents/Malheur_SLR_2026.pdf": "60395eff62aac7ba67237f27ad36b1e52fbb7b80a1eb2f1b41aabaf26411674a",
+    "https://www.courts.oregon.gov/rules/Documents/Marion_SLR_2026.pdf": "5789e6e2d1f1ae7af39c33da547da86b5fd8ee26e80113d8ae1416fcf9f50dc9",
+    "https://www.courts.oregon.gov/rules/Documents/Multnomah_SLR_2026.pdf": "4c4eb02f71a2ccf39277600b8d1ed20bcf54a39c4dabf7a93e9368ddc0d91c62",
+    "https://www.courts.oregon.gov/rules/Documents/Polk_SLR_2026.pdf": "77dfa77de6285b97b52673fc4762ab65b0047d162397adc89cbc3c95d871841a",
+    "https://www.courts.oregon.gov/rules/Documents/TAX-MagistrateDivisionRules_2026.pdf": "061cf1f19c6c4e850670c2999830261e13985ce26edc72421d1dfa5363f97d18",
+    "https://www.courts.oregon.gov/rules/Documents/TAX-RegularDivisionRules_2026.pdf": "a3bb60f5160921453b00ea0533ab998ff8811525f9db7081f6a35e4369282ad9",
+    "https://www.courts.oregon.gov/rules/Documents/Tillamook_SLR_2026.pdf": "f227ec882f72b74b15c209f5537c0114506e4a7ccd1b4a09d73aa4069d520b3f",
+    "https://www.courts.oregon.gov/rules/Documents/Umatilla-Morrow_SLR_2026.pdf": "42fdb70a0569378afdff8fd06908339e4385f3b07abbf567a858df9b2e3a97a1",
+    "https://www.courts.oregon.gov/rules/Documents/Union-Wallowa_SLR_2026.pdf": "826d440ff79c7695c3822a4002909e135c5e0b21cdbd696e77d23ac1cca2f609",
+    "https://www.courts.oregon.gov/rules/Documents/Washington_SLR_2026.pdf": "e41b08818e4f30adbc838b08f12999cb2514011245229665b7fa1b7d04339769",
+    "https://www.courts.oregon.gov/rules/Documents/Yamhill_SLR_2026.pdf": "351b0930dd28addc2df1fea0c650a614cbb470d2cc8b9291ae00594dc773b129",
+    "https://www.courts.oregon.gov/rules/ORAP/ORAP_2026-FullPermanentAndTempAmendments-Eff_2026-10-16.pdf": "ba5ceab5b0e6278daf19f31dfbaac3700c72b3cdc97c1593cac01b7d4a63fcae",
+    "https://www.courts.oregon.gov/rules/Other%20Rules/OregonCodeJudicialConduct2026.pdf": "d70349cf57303f1a2ae8b0ed24f4320d6d0abbf67c0ac71c81c6502d5b6f6ac1",
+    "https://www.courts.oregon.gov/rules/UTCR/2026_UTCR.pdf": "60fb5d46ba7645cb7c02884cc718c64626a46cbce8453d9a2f66eed8449f4e26",
+    "https://www.courts.oregon.gov/rules/_api/web/GetList('/rules/Documents')/items?$select=FileRef,Title&$top=5000": "ee994a6febaf7eb639d98a970a727b89082b38ca5c69b91d6d6d2c2caa354398",
+    "https://www.courts.oregon.gov/rules/_api/web/GetList('/rules/ORAP')/items?$select=FileRef,Title&$top=5000": "1ee9b4f16da1882fa767ecfa7c9242a75dbadf868b07b5c4b9e5166c3a139a49",
+    "https://www.courts.oregon.gov/rules/_api/web/GetList('/rules/Other%20Rules')/items?$select=FileRef,Title&$top=5000": "b872c0c2b08f66049da2ae8853494855e2505285371eecf127191e5fa9e14807",
+    "https://www.courts.oregon.gov/rules/_api/web/GetList('/rules/UTCR')/items?$select=FileRef,Title&$top=5000": "8f4449b87f554c891bf5c43eac0e453a35d92f3233bcda221d511c3bb028db86"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "book": "Milwaukie",
+  "chunks": [
+    {
+      "count": 877,
+      "file": "000.jsonl",
+      "first": "1.01.010",
+      "last": "19.403.5",
+      "sha256": "5577eb787241b048e364349e68ba17f9e6885fbd7bc1e3975ef210196f41eb1e"
+    },
+    {
+      "count": 989,
+      "file": "001.jsonl",
+      "first": "19.403.6",
+      "last": "Doc 47633744",
+      "sha256": "7090a2e64be1844e6f252393a79dec52b0a35ca5675fc4b8d3deda6da7ac7259"
+    }
+  ],
+  "distinct": 1866,
+  "kinds": {
+    "heading": 189,
+    "history": 11,
+    "secondary": 1666
+  },
+  "records": 1866,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/2411116_html.parquet": "a9f51c40f5a2ab349b535007650bfe5f78a8d2692023a8f058f1cbcb2ba12942",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/metadata/2411116.json": "32dfa7c163d0697cfe4d1966c151d361b3b2e39da7ab1df9effebb96f59c4412"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "book": "Cornelius",
+  "chunks": [
+    {
+      "count": 943,
+      "file": "000.jsonl",
+      "first": "1.01.010",
+      "last": "9.10.135",
+      "sha256": "0cb25bef273964e256bb638263094e78e38ebb64b8e9d0ec837499f7459f0492"
+    },
+    {
+      "count": 294,
+      "file": "001.jsonl",
+      "first": "9.10.140",
+      "last": "Doc 47339847",
+      "sha256": "d6359a02be95ff1343c07ef4e2fbf1de930fccdcb3f28f4f324154bddbaad08f"
+    }
+  ],
+  "distinct": 1237,
+  "kinds": {
+    "heading": 167,
+    "history": 7,
+    "secondary": 1063
+  },
+  "records": 1237,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_2/2410230_html.parquet": "8520034258028f9fe0cf0bf03d2af4727be19c68b4804a6c559b357ac8dff09e",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_2/metadata/2410230.json": "edd9673c012d97129dc1c2a2c0093ea255e260a541b945a59bbf727df3e532f6"
+  }
+}

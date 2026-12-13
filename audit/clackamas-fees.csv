@@ -1,0 +1,1394 @@
+fee_description,as_printed,target,source_url,record_offset
+10061 INCISION & DRAINAGE ABSCESS COMPLICATED/MULTIPLE,Code §1.01.091,1.01.091,https://www.clackamas.us/code/appendixa,52485
+10080 INCISION & DRAINAGE PILONIDAL CYST SIMPLE,Code §1.01.092,1.01.092,https://www.clackamas.us/code/appendixa,52557
+10120 INCISION & REMOVAL FOREIGN BODY SUBQ TISS SIMPLE,Code §1.01.093,1.01.093,https://www.clackamas.us/code/appendixa,52636
+10121 INCISION & REMOVAL FOREIGN BODY SUBQ TISS COMP,Code §1.01.094,1.01.094,https://www.clackamas.us/code/appendixa,52713
+10140 I&D HEMATOMA SEROMA/FLUID COLLECTION,Code §1.01.095,1.01.095,https://www.clackamas.us/code/appendixa,52780
+10160 PUNCTURE ASPIRATION ABSCESS HEMATOMA BULLA/CYST,Code §1.01.096,1.01.096,https://www.clackamas.us/code/appendixa,52858
+11055 PARING/CUTTING BENIGN HYPERKERATOTIC LESION 1,Code §1.01.097,1.01.097,https://www.clackamas.us/code/appendixa,52934
+11056 PARING/CUTTING BENIGN HYPERKERATOTIC LESION 2-4,Code §1.01.098,1.01.098,https://www.clackamas.us/code/appendixa,53012
+11057 PARING/CUTTING BENIGN HYPERKERATOTIC LESION >4,Code §1.01.099,1.01.099,https://www.clackamas.us/code/appendixa,53089
+11102 TANGENTIAL BIOPSY SKIN SINGLE LESION,Code §1.01.102,1.01.102,https://www.clackamas.us/code/appendixa,53156
+11103 TANGENTIAL BIOPSY SKIN EA SEP/ADDITIONAL LESION,Code §1.01.103,1.01.103,https://www.clackamas.us/code/appendixa,53234
+11104 PUNCH BIOPSY SKIN SINGLE LESION,Code §1.01.104,1.01.104,https://www.clackamas.us/code/appendixa,53296
+11105 PUNCH BIOPSY SKIN EA SEP/ADDITIONAL LESION,Code §1.01.105,1.01.105,https://www.clackamas.us/code/appendixa,53369
+11106 INCISIONAL BIOPSY SKIN SINGLE LESION,Code §1.01.106,1.01.106,https://www.clackamas.us/code/appendixa,53436
+11107 INCISIONAL BIOPSY SKIN EA SEP/ADDITIONAL LESION,Code §1.01.107,1.01.107,https://www.clackamas.us/code/appendixa,53514
+11200 RMVL SKIN TAGS MLT FIBRQ TAGS ANY UP TO&INC 15,Code §1.01.108,1.01.108,https://www.clackamas.us/code/appendixa,53591
+11201 RMVL SKIN TAGS MLT FIBRQ TAGS ANY EA ADDL 10,Code §1.01.109,1.01.109,https://www.clackamas.us/code/appendixa,53666
+11300 SHAVING SKIN LESION 1 TRUNK/ARM/LEG DIAM 0.5CM/<,Code §1.01.110,1.01.110,https://www.clackamas.us/code/appendixa,53744
+11301 SHVG SKIN LESION 1 TRUNK/ARM/LEG DIAM 0.6-1.0 CM,Code §1.01.111,1.01.111,https://www.clackamas.us/code/appendixa,53823
+11302 SHVG SKN LESION 1 TRUNK/ARM/LEG DIAM 1.1-2.0 CM,Code §1.01.112,1.01.112,https://www.clackamas.us/code/appendixa,53901
+11305 SHAVING SKIN LESION 1 S/N/H/F/G DIAM 0.5 CM/<,Code §1.01.113,1.01.113,https://www.clackamas.us/code/appendixa,53977
+11306 SHAVING SKIN LESION 1 S/N/H/F/G DIAM 0.6-1.0 CM,Code §1.01.114,1.01.114,https://www.clackamas.us/code/appendixa,54055
+11307 SHAVING SKIN LESION 1 S/N/H/F/G DIAM 1.1-2.0 CM,Code §1.01.115,1.01.115,https://www.clackamas.us/code/appendixa,54133
+11310 SHAVING SKIN LESION 1 F/E/E/N/L/M DIAM 0.5 CM/<,Code §1.01.116,1.01.116,https://www.clackamas.us/code/appendixa,54211
+11311 SHVG SKIN LESION 1 F/E/E/N/L/M DIAM 0.6-1.0 CM,Code §1.01.117,1.01.117,https://www.clackamas.us/code/appendixa,54288
+11312 SHVG SKIN LESION 1 F/E/E/N/L/M DIAM 1.1-2.0 CM,Code §1.01.118,1.01.118,https://www.clackamas.us/code/appendixa,54365
+11313 SHAVING SKIN LESION 1 F/E/E/N/L/M DIAM >2.0 CM,Code §1.01.119,1.01.119,https://www.clackamas.us/code/appendixa,54442
+11400 EXC B9 LESION MRGN XCP SK TG T/A/L 0.5 CM/<,Code §1.01.120,1.01.120,https://www.clackamas.us/code/appendixa,54516
+11401 EXC B9 LESION MRGN XCP SK TG T/A/L 0.6-1.0 CM,Code §1.01.121,1.01.121,https://www.clackamas.us/code/appendixa,54592
+11402 EXC B9 LESION MRGN XCP SK TG T/A/L 1.1-2.0 CM,Code §1.01.122,1.01.122,https://www.clackamas.us/code/appendixa,54668
+11403 EXC B9 LESION MRGN XCP SK TG T/A/L 2.1-3.0 CM,Code §1.01.123,1.01.123,https://www.clackamas.us/code/appendixa,54744
+11404 EXC B9 LESION MRGN XCP SK TG T/A/L 3.1-4.0 CM,Code §1.01.124,1.01.124,https://www.clackamas.us/code/appendixa,54820
+11406 EXC B9 LESION MRGN XCP SK TG T/A/L >4.0 CM,Code §1.01.125,1.01.125,https://www.clackamas.us/code/appendixa,54893
+11420 EXC B9 LESION MRGN XCP SK TG S/N/H/F/G 0.5 CM/<,Code §1.01.126,1.01.126,https://www.clackamas.us/code/appendixa,54974
+11421 EXC B9 LESION MRGN XCP SK TG S/N/H/F/G 0.6-1.0CM,Code §1.01.127,1.01.127,https://www.clackamas.us/code/appendixa,55053
+11422 EXC B9 LESION MRGN XCP SK TG S/N/H/F/G 1.1-2.0CM,Code §1.01.128,1.01.128,https://www.clackamas.us/code/appendixa,55132
+11423 EXC B9 LESION MRGN XCP SK TG S/N/H/F/G 2.1-3.0CM,Code §1.01.129,1.01.129,https://www.clackamas.us/code/appendixa,55211
+11440 EXC B9 LESION MRGN XCP SK TG F/E/E/N/L/M 0.5CM/<,Code §1.01.130,1.01.130,https://www.clackamas.us/code/appendixa,55290
+11441 EXC B9 LES MRGN XCP SK TG F/E/E/N/L/M 0.6-1.0CM,Code §1.01.131,1.01.131,https://www.clackamas.us/code/appendixa,55368
+11442 EXC B9 LES MRGN XCP SK TG F/E/E/N/L/M 1.1-2.0CM,Code §1.01.132,1.01.132,https://www.clackamas.us/code/appendixa,55446
+11443 EXC B9 LES MRGN XCP SK TG F/E/E/N/L/M 2.1-3.0CM,Code §1.01.133,1.01.133,https://www.clackamas.us/code/appendixa,55524
+11601 EXCISION MAL LESION TRUNK/ARM/LEG 0.6-1.0 CM,Code §1.01.134,1.01.134,https://www.clackamas.us/code/appendixa,55599
+11603 EXCISION MAL LESION TRUNK/ARM/LEG 2.1-3.0 CM,Code §1.01.135,1.01.135,https://www.clackamas.us/code/appendixa,55674
+11719 TRIMMING NONDYSTROPHIC NAILS ANY NUMBER,Code §1.01.136,1.01.136,https://www.clackamas.us/code/appendixa,55744
+11720 DEBRIDEMENT NAIL ANY METHOD 1-5,Code §1.01.137,1.01.137,https://www.clackamas.us/code/appendixa,55805
+11721 DEBRIDEMENT NAIL ANY METHOD 6/>,Code §1.01.138,1.01.138,https://www.clackamas.us/code/appendixa,55866
+11730 AVULSION NAIL PLATE PARTIAL/COMPLETE SIMPLE 1,Code §1.01.139,1.01.139,https://www.clackamas.us/code/appendixa,55942
+11732 AVULSION NAIL PLATE PARTIAL/COMP SIMPLE EA ADDL,Code §1.01.140,1.01.140,https://www.clackamas.us/code/appendixa,56020
+11740 EVACUATION SUBUNGUAL HEMATOMA,Code §1.01.141,1.01.141,https://www.clackamas.us/code/appendixa,56080
+11750 EXCISION NAIL MATRIX PERMANENT REMOVAL,Code §1.01.142,1.01.142,https://www.clackamas.us/code/appendixa,56149
+11900 INJECTION INTRALESIONAL UP TO & INCLUD 7 LESIONS,Code §1.01.143,1.01.143,https://www.clackamas.us/code/appendixa,56228
+11976 REMOVAL IMPLANTABLE CONTRACEPTIVE CAPSULES,Code §1.01.145,1.01.145,https://www.clackamas.us/code/appendixa,56301
+11981 INSERTION DRUG DELIVERY IMPLANT,Code §1.01.147,1.01.147,https://www.clackamas.us/code/appendixa,56363
+11982 REMOVAL NON-BIODEGRADABLE DRUG DELIVERY IMPLANT,Code §1.01.148,1.01.148,https://www.clackamas.us/code/appendixa,56441
+11983 RMVL W/RINSJ NON-BIODEGRADABLE DRUG DLVR IMPLT,Code §1.01.149,1.01.149,https://www.clackamas.us/code/appendixa,56518
+12001 SIMPLE REPAIR SCALP/NECK/AX/GENIT/TRUNK 2.5CM/<,Code §1.01.150,1.01.150,https://www.clackamas.us/code/appendixa,56596
+12002 SMPL REPAIR SCALP/NECK/AX/GENIT/TRUNK 2.6-7.5CM,Code §1.01.151,1.01.151,https://www.clackamas.us/code/appendixa,56674
+12011 SIMPLE REPAIR F/E/E/N/L/M 2.5CM/<,Code §1.01.152,1.01.152,https://www.clackamas.us/code/appendixa,56738
+12021 TX SUPERFICIAL WOUND DEHISCENCE W/PACKING,Code §1.01.153,1.01.153,https://www.clackamas.us/code/appendixa,56810
+12031 REPAIR INTERMEDIATE S/A/T/E 2.5 CM/<,Code §1.01.154,1.01.154,https://www.clackamas.us/code/appendixa,56877
+15853 REMOVAL SUTURES/STAPLES NOT REQUIRING ANESTHESIA,Code §1.01.155,1.01.155,https://www.clackamas.us/code/appendixa,56956
+17000 DESTRUCTION PREMALIGNANT LESION 1ST,Code §1.01.156,1.01.156,https://www.clackamas.us/code/appendixa,57021
+17003 DESTRUCTION PREMALIGNANT LESION 2-14 EA,Code §1.01.157,1.01.157,https://www.clackamas.us/code/appendixa,57091
+17004 DESTRUCTION PREMALIGNANT LESION 15/>,Code §1.01.158,1.01.158,https://www.clackamas.us/code/appendixa,57157
+17106 DESTRUCTION CUTANEOUS VASC PROLIFERATIVE <10CM,Code §1.01.159,1.01.159,https://www.clackamas.us/code/appendixa,57234
+17110 DESTRUCTION BENIGN LESIONS UP TO 14,Code §1.01.160,1.01.160,https://www.clackamas.us/code/appendixa,57303
+17111 DESTRUCTION BENIGN LESIONS 15/>,Code §1.01.161,1.01.161,https://www.clackamas.us/code/appendixa,57365
+19000 PUNCTURE ASPIRATION CYST OF BREAST,Code §1.01.162,1.01.162,https://www.clackamas.us/code/appendixa,57430
+19001 PUNCTURE ASPIRATION CYST BREAST EACH ADDL CYST,Code §1.01.163,1.01.163,https://www.clackamas.us/code/appendixa,57507
+19081 BX BREAST W/DEVICE 1ST LESION STEREOTACTIC GUID,Code §1.01.164,1.01.164,https://www.clackamas.us/code/appendixa,57585
+20103 EXPLORATION PENETRATING WOUND SPX EXTREMITY,Code §1.01.165,1.01.165,https://www.clackamas.us/code/appendixa,57659
+20526 INJECTION THERAPEUTIC CARPAL TUNNEL,Code §1.01.166,1.01.166,https://www.clackamas.us/code/appendixa,57728
+20550 INJECTION 1 TENDON SHEATH/LIGAMENT APONEUROSIS,Code §1.01.167,1.01.167,https://www.clackamas.us/code/appendixa,57805
+20551 INJECTION SINGLE TENDON ORIGIN/INSERTION,Code §1.01.168,1.01.168,https://www.clackamas.us/code/appendixa,57876
+20552 INJECTION SINGLE/MLT TRIGGER POINT 1/2 MUSCLES,Code §1.01.169,1.01.169,https://www.clackamas.us/code/appendixa,57953
+20553 INJECTION SINGLE/MLT TRIGGER POINT 3/> MUSCLES,Code §1.01.170,1.01.170,https://www.clackamas.us/code/appendixa,58030
+20600 ARTHROCENTESIS ASPIR&/INJ SMALL JT/BURSA W/O US,Code §1.01.171,1.01.171,https://www.clackamas.us/code/appendixa,58108
+20605 ARTHROCENTESIS ASPIR&/INJ INTERM JT/BURS W/O US,Code §1.01.172,1.01.172,https://www.clackamas.us/code/appendixa,58186
+20610 ARTHROCENTESIS ASPIR&/INJ MAJOR JT/BURSA W/O US,Code §1.01.173,1.01.173,https://www.clackamas.us/code/appendixa,58264
+20612 ASPIRATION&/INJECTION GANGLION CYST ANY LOCATJ,Code §1.01.174,1.01.174,https://www.clackamas.us/code/appendixa,58341
+21012 EXCISION TUMOR SOFT TISS FACE/SCALP SUBQ 2 CM/>,Code §1.01.175,1.01.175,https://www.clackamas.us/code/appendixa,58419
+21085 IMPRESSION & PREPARATION ORAL SURGICAL SPLINT,Code §1.01.176,1.01.176,https://www.clackamas.us/code/appendixa,58498
+21555 EXC TUMOR SOFT TISSUE NECK/ANT THORAX SUBQ <3CM,Code §1.01.177,1.01.177,https://www.clackamas.us/code/appendixa,58579
+23930 I&D UPPER ARM/ELBOW DEEP ABSCESS/HEMATOMA,Code §1.01.178,1.01.178,https://www.clackamas.us/code/appendixa,58654
+27604 INCISION & DRAINAGE LEG/ANKLE INFECTED BURSA,Code §1.01.179,1.01.179,https://www.clackamas.us/code/appendixa,58732
+28190 REMOVAL FOREIGN BODY FOOT SUBCUTANEOUS,Code §1.01.180,1.01.180,https://www.clackamas.us/code/appendixa,58804
+29125 APPLICATION SHORT ARM SPLINT FOREARM-HAND STATIC,Code §1.01.181,1.01.181,https://www.clackamas.us/code/appendixa,58883
+36415 COLLECTION VENOUS BLOOD VENIPUNCTURE,Code §1.01.182,1.01.182,https://www.clackamas.us/code/appendixa,58950
+36416 COLLECTION CAPILLARY BLOOD SPECIMEN,Code §1.01.183,1.01.183,https://www.clackamas.us/code/appendixa,59015
+40800 DRG ABSC CST HMTMA VESTIBULE MOUTH SMPL,Code §1.01.184,1.01.184,https://www.clackamas.us/code/appendixa,59084
+41010 INCISION LINGUAL FRENUM FRENOTOMY,Code §1.01.185,1.01.185,https://www.clackamas.us/code/appendixa,59148
+46083 INCISION THROMBOSED HEMORRHOID EXTERNAL,Code §1.01.186,1.01.186,https://www.clackamas.us/code/appendixa,59218
+46600 ANOSCOPY DX W/COLLJ SPEC BR/WA SPX WHEN PRFRMD,Code §1.01.187,1.01.187,https://www.clackamas.us/code/appendixa,59295
+51701 INSJ NON-NDWELLG BLADDER CATHETER,Code §1.01.188,1.01.188,https://www.clackamas.us/code/appendixa,59359
+51702 INSJ TEMP NDWELLG BLADDER CATHETER SIMPLE,Code §1.01.189,1.01.189,https://www.clackamas.us/code/appendixa,59431
+54056 DSTRJ LESION PENIS SIMPLE CRYOSURGERY,Code §1.01.190,1.01.190,https://www.clackamas.us/code/appendixa,59499
+54700 I&D EPIDIDYMIS TSTIS&/SCROTAL SPACE,Code §1.01.191,1.01.191,https://www.clackamas.us/code/appendixa,59565
+56405 I&D VULVA/PERINEAL ABSCESS,Code §1.01.192,1.01.192,https://www.clackamas.us/code/appendixa,59622
+56420 I&D OF BARTHOLINS GLAND ABSCESS,Code §1.01.193,1.01.193,https://www.clackamas.us/code/appendixa,59684
+56501 DESTRUCTION LESIONS VULVA SIMPLE,Code §1.01.194,1.01.194,https://www.clackamas.us/code/appendixa,59747
+57061 DESTRUCTION VAGINAL LESIONS SIMPLE,Code §1.01.195,1.01.195,https://www.clackamas.us/code/appendixa,59812
+57065 DESTRUCTION VAGINAL LESIONS EXTENSIVE,Code §1.01.196,1.01.196,https://www.clackamas.us/code/appendixa,59880
+57170 DIAPHRAGM/CERVICAL CAP FITTING W/INSTRUCTIONS,Code §1.01.197,1.01.197,https://www.clackamas.us/code/appendixa,59959
+57452 COLPOSCOPY CERVIX UPPER/ADJACENT VAGINA,Code §1.01.198,1.01.198,https://www.clackamas.us/code/appendixa,60029
+57454 COLPOSCOPY CERVIX BX CERVIX & ENDOCRV CURRETAGE,Code §1.01.199,1.01.199,https://www.clackamas.us/code/appendixa,60107
+57455 COLPOSCOPY CERVIX UPPR/ADJCNT VAGINA W/CERVIX BX,Code §1.01.200,1.01.200,https://www.clackamas.us/code/appendixa,60186
+57456 COLPOSCOPY CERVIX ENDOCERVICAL CURETTAGE,Code §1.01.201,1.01.201,https://www.clackamas.us/code/appendixa,60257
+57500 BIOPSY CERVIX SINGLE/MULT/EXCISION OF LESION SPX,Code §1.01.202,1.01.202,https://www.clackamas.us/code/appendixa,60336
+57511 CAUTERY CERVIX CRYOCAUTERY INITIAL/REPEAT,Code §1.01.203,1.01.203,https://www.clackamas.us/code/appendixa,60408
+58100 ENDOMETRIAL BX W/WO ENDOCERVIX BX W/O DILAT SPX,Code §1.01.204,1.01.204,https://www.clackamas.us/code/appendixa,60486
+58300 INSERTION INTRAUTERINE DEVICE IUD,Code §1.01.205,1.01.205,https://www.clackamas.us/code/appendixa,60550
+58301 REMOVAL INTRAUTERINE DEVICE IUD,Code §1.01.206,1.01.206,https://www.clackamas.us/code/appendixa,60612
+59025 FETAL NONSTRESS TEST,Code §1.01.207,1.01.207,https://www.clackamas.us/code/appendixa,60663
+59430 POSTPARTUM CARE ONLY SEPARATE PROCEDURE,Code §1.01.208,1.01.208,https://www.clackamas.us/code/appendixa,60733
+62270 DIAGNOSTIC LUMBAR SPINAL PUNCTURE,Code §1.01.209,1.01.209,https://www.clackamas.us/code/appendixa,60797
+62328 DIAGNOSTIC LUMBAR SPINAL PUNCTURE W/FLUOR OR CT,Code §1.01.210,1.01.210,https://www.clackamas.us/code/appendixa,60875
+64435 INJECTION AA&/STRD PARACERVICAL NERVE,Code §1.01.212,1.01.212,https://www.clackamas.us/code/appendixa,60943
+64450 INJECTION AA&/STRD OTHER PERIPHERAL NERVE/BRANCH,Code §1.01.213,1.01.213,https://www.clackamas.us/code/appendixa,61022
+64455 NJX AA&/STRD PLANTAR COMMON DIGITAL NERVES,Code §1.01.214,1.01.214,https://www.clackamas.us/code/appendixa,61095
+69000 DRAINAGE EXTERNAL EAR ABSCESS/HEMATOMA SIMPLE,Code §1.01.215,1.01.215,https://www.clackamas.us/code/appendixa,61171
+69209 REMOVAL IMPACTED CERUMEN IRRIGATION/LVG UNILAT,Code §1.01.216,1.01.216,https://www.clackamas.us/code/appendixa,61248
+69210 REMOVAL IMPACTED CERUMEN INSTRUMENTATION UNILAT,Code §1.01.217,1.01.217,https://www.clackamas.us/code/appendixa,61325
+72080 RADEX SPINE THORACOLUMBAR JUNCTION MIN 2 VIEWS,Code §1.01.220,1.01.220,https://www.clackamas.us/code/appendixa,61402
+73502 RADEX HIP UNILATERAL WITH PELVIS 2-3 VIEWS,Code §1.01.221,1.01.221,https://www.clackamas.us/code/appendixa,61475
+73522 RADEX HIPS BILATERAL WITH PELVIS 3-4 VIEWS,Code §1.01.222,1.01.222,https://www.clackamas.us/code/appendixa,61548
+73525 RADEX HIP ARTHROGRAPHY RS&I,Code §1.01.223,1.01.223,https://www.clackamas.us/code/appendixa,61606
+76641 US BREAST UNI REAL TIME WITH IMAGE COMPLETE,Code §1.01.224,1.01.224,https://www.clackamas.us/code/appendixa,61680
+76801 US PREGNANT UTERUS 14 WK TRANSABDL 1/1ST GESTAT,Code §1.01.225,1.01.225,https://www.clackamas.us/code/appendixa,61758
+76815 US PREGNANT UTERUS LIMITED 1/> FETUSES,Code §1.01.226,1.01.226,https://www.clackamas.us/code/appendixa,61827
+80048 BASIC METABOLIC PANEL CALCIUM TOTAL,Code §1.01.227,1.01.227,https://www.clackamas.us/code/appendixa,61893
+80051 ELECTROLYTE PANEL,Code §1.01.228,1.01.228,https://www.clackamas.us/code/appendixa,61940
+80053 COMPREHENSIVE METABOLIC PANEL,Code §1.01.229,1.01.229,https://www.clackamas.us/code/appendixa,61999
+80055 OBSTETRIC PANEL,Code §1.01.230,1.01.230,https://www.clackamas.us/code/appendixa,62044
+80061 LIPID PANEL,Code §1.01.231,1.01.231,https://www.clackamas.us/code/appendixa,62086
+80069 RENAL FUNCTION PANEL,Code §1.01.232,1.01.232,https://www.clackamas.us/code/appendixa,62136
+80074 ACUTE HEPATITIS PANEL,Code §1.01.233,1.01.233,https://www.clackamas.us/code/appendixa,62187
+80076 HEPATIC FUNCTION PANEL,Code §1.01.234,1.01.234,https://www.clackamas.us/code/appendixa,62240
+80100 DRUG SCREEN MULT CLASSES,Code §1.01.235,1.01.235,https://www.clackamas.us/code/appendixa,62294
+80156 DRUG ASSAY CARBAMAZEPINE TOTAL,Code §1.01.237,1.01.237,https://www.clackamas.us/code/appendixa,62352
+80162 DRUG SCREEN QUANTITATIVE DIGOXIN TOTAL,Code §1.01.238,1.01.238,https://www.clackamas.us/code/appendixa,62421
+80164 DRUG ASSAY VALPROIC DIPROPYLACETIC ACID TOTAL,Code §1.01.239,1.01.239,https://www.clackamas.us/code/appendixa,62496
+80178 DRUG SCREEN QUANTITATIVE LITHIUM,Code §1.01.241,1.01.241,https://www.clackamas.us/code/appendixa,62559
+80184 DRUG SCREEN QUANTITATIVE PHENOBARBITAL,Code §1.01.242,1.01.242,https://www.clackamas.us/code/appendixa,62627
+80185 DRUG SCREEN QUANTITATIVE PHENYTOIN TOTAL,Code §1.01.243,1.01.243,https://www.clackamas.us/code/appendixa,62697
+80186 DRUG SCREEN QUANTITATIVE PHENYTOIN FREE,Code §1.01.244,1.01.244,https://www.clackamas.us/code/appendixa,62766
+81001 URNLS DIP STICK/TABLET REAGENT AUTO MICROSCOPY,Code §1.01.245,1.01.245,https://www.clackamas.us/code/appendixa,62843
+81002 URNLS DIP STICK/TABLET RGNT NON-AUTO W/O MICRSCP,Code §1.01.246,1.01.246,https://www.clackamas.us/code/appendixa,62921
+81003 URNLS DIP STICK/TABLET RGNT AUTO W/O MICROSCOPY,Code §1.01.247,1.01.247,https://www.clackamas.us/code/appendixa,62998
+81025 URINE PREGNANCY TEST VISUAL COLOR CMPRSN METHS,Code §1.01.248,1.01.248,https://www.clackamas.us/code/appendixa,63074
+81490 AUTOIMMUNE RHEUMATOID ARTHRITIS ALYS 12 BMRK,Code §1.01.249,1.01.249,https://www.clackamas.us/code/appendixa,63148
+82024 ADRENOCORTICOTROPIC HORMONE ACTH,Code §1.01.251,1.01.251,https://www.clackamas.us/code/appendixa,63214
+82043 URINE ALBUMIN QUANTITATIVE,Code §1.01.252,1.01.252,https://www.clackamas.us/code/appendixa,63271
+82085 ASSAY OF ALDOLASE,Code §1.01.254,1.01.254,https://www.clackamas.us/code/appendixa,63318
+82088 ASSAY OF ALDOSTERONE,Code §1.01.255,1.01.255,https://www.clackamas.us/code/appendixa,63368
+82103 ALPHA-1-ANTITRYPSIN TOTAL,Code §1.01.256,1.01.256,https://www.clackamas.us/code/appendixa,63424
+82105 ALPHA-FETOPROTEIN SERUM,Code §1.01.257,1.01.257,https://www.clackamas.us/code/appendixa,63477
+82140 ASSAY OF AMMONIA,Code §1.01.258,1.01.258,https://www.clackamas.us/code/appendixa,63524
+82150 ASSAY OF AMYLASE,Code §1.01.259,1.01.259,https://www.clackamas.us/code/appendixa,63570
+82239 BILE ACIDS TOTAL,Code §1.01.260,1.01.260,https://www.clackamas.us/code/appendixa,63616
+82247 BILIRUBIN TOTAL,Code §1.01.261,1.01.261,https://www.clackamas.us/code/appendixa,63661
+82270 BLOOD OCCULT PEROXIDASE ACTV QUAL FECES 1 DETER,Code §1.01.262,1.01.262,https://www.clackamas.us/code/appendixa,63738
+82274 FECAL GLOBIN BY IMMUNOCHEMISTRY (FIT),Code §1.01.263,1.01.263,https://www.clackamas.us/code/appendixa,63805
+82306 25 HYDROXY INCLUDES FRACTIONS IF PERFORMED,Code §1.01.264,1.01.264,https://www.clackamas.us/code/appendixa,63877
+82310 CALCIUM TOTAL,Code §1.01.265,1.01.265,https://www.clackamas.us/code/appendixa,63920
+82330 CALCIUM IONIZED,Code §1.01.266,1.01.266,https://www.clackamas.us/code/appendixa,63965
+82360 CALCULUS QUANTITATIVE CHEMICAL,Code §1.01.267,1.01.267,https://www.clackamas.us/code/appendixa,64025
+82384 CATECHOLAMINES FRACTIONATED,Code §1.01.268,1.01.268,https://www.clackamas.us/code/appendixa,64082
+82390 CERULOPLASMIN,Code §1.01.269,1.01.269,https://www.clackamas.us/code/appendixa,64126
+82436 CHLORIDE URINE,Code §1.01.270,1.01.270,https://www.clackamas.us/code/appendixa,64170
+82465 CHOLESTEROL SERUM/WHOLE BLOOD TOTAL,Code §1.01.271,1.01.271,https://www.clackamas.us/code/appendixa,64235
+82525 ASSAY OF COPPER,Code §1.01.272,1.01.272,https://www.clackamas.us/code/appendixa,64280
+82530 CORTISOL FREE,Code §1.01.273,1.01.273,https://www.clackamas.us/code/appendixa,64324
+82533 CORTISOL TOTAL,Code §1.01.274,1.01.274,https://www.clackamas.us/code/appendixa,64368
+82550 CREATINE KINASE TOTAL,Code §1.01.275,1.01.275,https://www.clackamas.us/code/appendixa,64419
+82553 CREATINE KINASE MB FRACTION ONLY,Code §1.01.276,1.01.276,https://www.clackamas.us/code/appendixa,64481
+82570 CREATININE OTHER SOURCE,Code §1.01.277,1.01.277,https://www.clackamas.us/code/appendixa,64534
+82595 CRYOGLOBULIN QUALITATIVE/SEMI-QUANTITATIVE,Code §1.01.278,1.01.278,https://www.clackamas.us/code/appendixa,64606
+82607 CYANOCOBALAMIN VITAMIN B-12,Code §1.01.279,1.01.279,https://www.clackamas.us/code/appendixa,64663
+82626 DEHYDROEPIANDROSTERONE,Code §1.01.280,1.01.280,https://www.clackamas.us/code/appendixa,64715
+82627 DEHYDROEPIANDROSTERONE-SULFATE,Code §1.01.281,1.01.281,https://www.clackamas.us/code/appendixa,64775
+82652 1 25 DIHYDROXY INCLUDES FRACTIONS IF PERFORMED,Code §1.01.282,1.01.282,https://www.clackamas.us/code/appendixa,64851
+82670 ASSAY OF TOTAL ESTRADIOL,Code §1.01.283,1.01.283,https://www.clackamas.us/code/appendixa,64906
+82705 FAT/LIPIDS FECES QUALITATIVE,Code §1.01.284,1.01.284,https://www.clackamas.us/code/appendixa,64964
+82728 ASSAY OF FERRITIN,Code §1.01.285,1.01.285,https://www.clackamas.us/code/appendixa,65011
+82746 ASSAY OF FOLIC ACID SERUM,Code §1.01.286,1.01.286,https://www.clackamas.us/code/appendixa,65066
+82947 GLUCOSE QUANTITATIVE BLOOD XCPT REAGENT STRIP,Code §1.01.287,1.01.287,https://www.clackamas.us/code/appendixa,65141
+82948 GLUCOSE BLOOD REAGENT STRIP,Code §1.01.288,1.01.288,https://www.clackamas.us/code/appendixa,65198
+82950 GLUCOSE POST GLUCOSE DOSE,Code §1.01.289,1.01.289,https://www.clackamas.us/code/appendixa,65253
+82951 GLUCOSE TOLERANCE TEST GTT 3 SPECIMENS,Code §1.01.290,1.01.290,https://www.clackamas.us/code/appendixa,65321
+82977 ASSAY OF GLUTAMYLTRASE GAMMA,Code §1.01.291,1.01.291,https://www.clackamas.us/code/appendixa,65379
+83001 GONADOTROPIN FOLLICLE STIMULATING HORMONE,Code §1.01.292,1.01.292,https://www.clackamas.us/code/appendixa,65450
+83002 GONADOTROPIN LUTEINIZING HORMONE,Code §1.01.293,1.01.293,https://www.clackamas.us/code/appendixa,65512
+83036 HEMOGLOBIN GLYCOSYLATED A1C,Code §1.01.294,1.01.294,https://www.clackamas.us/code/appendixa,65570
+83090 ASSAY OF HOMOCYSTEINE,Code §1.01.295,1.01.295,https://www.clackamas.us/code/appendixa,65621
+83525 ASSAY OF INSULIN TOTAL,Code §1.01.296,1.01.296,https://www.clackamas.us/code/appendixa,65674
+83540 ASSAY OF IRON,Code §1.01.297,1.01.297,https://www.clackamas.us/code/appendixa,65717
+83550 IRON BINDING CAPACITY,Code §1.01.298,1.01.298,https://www.clackamas.us/code/appendixa,65770
+83615 LACTATE DEHYDROGENASE LDH,Code §1.01.299,1.01.299,https://www.clackamas.us/code/appendixa,65827
+83655 ASSAY OF LEAD,Code §1.01.300,1.01.300,https://www.clackamas.us/code/appendixa,65870
+83690 ASSAY OF LIPASE,Code §1.01.301,1.01.301,https://www.clackamas.us/code/appendixa,65915
+83695 LIPOPROTEIN (A),Code §1.01.302,1.01.302,https://www.clackamas.us/code/appendixa,65960
+83718 LIPOPROTEIN DIR MEAS HIGH DENSITY CHOLESTEROL,Code §1.01.303,1.01.303,https://www.clackamas.us/code/appendixa,66036
+83721 LIPOPROTEIN DIRECT MEASUREMENT LDL CHOLESTEROL,Code §1.01.304,1.01.304,https://www.clackamas.us/code/appendixa,66112
+83735 ASSAY OF MAGNESIUM,Code §1.01.305,1.01.305,https://www.clackamas.us/code/appendixa,66160
+83880 NATRIURETIC PEPTIDE,Code §1.01.307,1.01.307,https://www.clackamas.us/code/appendixa,66209
+83930 ASSAY OF OSMOLALITY BLOOD,Code §1.01.308,1.01.308,https://www.clackamas.us/code/appendixa,66265
+83935 ASSAY OF OSMOLALITY URINE,Code §1.01.309,1.01.309,https://www.clackamas.us/code/appendixa,66320
+83970 ASSAY OF PARATHORMONE,Code §1.01.310,1.01.310,https://www.clackamas.us/code/appendixa,66371
+84030 ASSAY OF PHENYLALANINE BLOOD,Code §1.01.311,1.01.311,https://www.clackamas.us/code/appendixa,66430
+84075 ASSAY OF PHOSPHATASE ALKALINE,Code §1.01.312,1.01.312,https://www.clackamas.us/code/appendixa,66489
+84100 ASSAY OF PHOSPHORUS INORGANIC,Code §1.01.313,1.01.313,https://www.clackamas.us/code/appendixa,66547
+84132 POTASSIUM SERUM PLASMA/WHOLE BLOOD,Code §1.01.314,1.01.314,https://www.clackamas.us/code/appendixa,66611
+84134 PREALBUMIN,Code §1.01.315,1.01.315,https://www.clackamas.us/code/appendixa,66651
+84144 ASSAY OF PROGESTERONE,Code §1.01.316,1.01.316,https://www.clackamas.us/code/appendixa,66702
+84146 ASSAY OF PROLACTIN,Code §1.01.317,1.01.317,https://www.clackamas.us/code/appendixa,66750
+84153 ASSAY OF PROSTATE SPECIFIC ANTIGEN TOTAL,Code §1.01.318,1.01.318,https://www.clackamas.us/code/appendixa,66820
+84165 PROTEIN ELECTROPHORETIC FRACTJ&QUANTJ SERUM,Code §1.01.319,1.01.319,https://www.clackamas.us/code/appendixa,66893
+84207 ASSAY OF PYRIDOXAL PHOSPHATE,Code §1.01.320,1.01.320,https://www.clackamas.us/code/appendixa,66951
+84244 ASSAY OF RENIN,Code §1.01.321,1.01.321,https://www.clackamas.us/code/appendixa,66996
+84270 ASSAY OF SEX HORMONE BINDING GLOBULIN,Code §1.01.322,1.01.322,https://www.clackamas.us/code/appendixa,67064
+84300 ASSAY OF URINE SODIUM,Code §1.01.323,1.01.323,https://www.clackamas.us/code/appendixa,67115
+84315 SPECIFIC GRAVITY EXCEPT URINE,Code §1.01.324,1.01.324,https://www.clackamas.us/code/appendixa,67174
+84402 ASSAY OF TESTOSTERONE FREE,Code §1.01.325,1.01.325,https://www.clackamas.us/code/appendixa,67230
+84403 ASSAY OF TESTOSTERONE TOTAL,Code §1.01.326,1.01.326,https://www.clackamas.us/code/appendixa,67287
+84432 ASSAY OF THYROGLOBULIN,Code §1.01.327,1.01.327,https://www.clackamas.us/code/appendixa,67339
+84439 ASSAY OF FREE THYROXINE,Code §1.01.328,1.01.328,https://www.clackamas.us/code/appendixa,67393
+84443 ASSAY OF THYROID STIMULATING HORMONE TSH,Code §1.01.329,1.01.329,https://www.clackamas.us/code/appendixa,67463
+84460 TRANSFERASE ALANINE AMINO ALT SGPT,Code §1.01.330,1.01.330,https://www.clackamas.us/code/appendixa,67527
+84466 ASSAY OF TRANSFERRIN,Code §1.01.331,1.01.331,https://www.clackamas.us/code/appendixa,67577
+84478 ASSAY OF TRIGLYCERIDES,Code §1.01.332,1.01.332,https://www.clackamas.us/code/appendixa,67632
+84480 ASSAY OF TRIIODOTHYRONINE T3 TOTAL TT3,Code §1.01.333,1.01.333,https://www.clackamas.us/code/appendixa,67700
+84481 ASSAY OF TRIIODOTHYRONINE T3 FREE,Code §1.01.334,1.01.334,https://www.clackamas.us/code/appendixa,67764
+84550 ASSAY OF BLOOD/URIC ACID,Code §1.01.335,1.01.335,https://www.clackamas.us/code/appendixa,67818
+84590 ASSAY OF VITAMIN A,Code §1.01.336,1.01.336,https://www.clackamas.us/code/appendixa,67866
+84630 ASSAY OF ZINC,Code §1.01.337,1.01.337,https://www.clackamas.us/code/appendixa,67910
+84702 GONADOTROPIN CHORIONIC QUANTITATIVE,Code §1.01.338,1.01.338,https://www.clackamas.us/code/appendixa,67975
+84703 GONADOTROPIN CHORIONIC QUALITATIVE,Code §1.01.339,1.01.339,https://www.clackamas.us/code/appendixa,68039
+85008 BLD COUNT SMEAR MCRSCP W/O MNL DIFRNTL WBC COUNT,Code §1.01.340,1.01.340,https://www.clackamas.us/code/appendixa,68117
+85025 BLOOD COUNT COMPLETE AUTO&AUTO DIFRNTL WBC,Code §1.01.341,1.01.341,https://www.clackamas.us/code/appendixa,68189
+85027 BLOOD COUNT COMPLETE AUTOMATED,Code §1.01.342,1.01.342,https://www.clackamas.us/code/appendixa,68249
+85045 BLOOD COUNT RETICULOCYTE AUTOMATED,Code §1.01.343,1.01.343,https://www.clackamas.us/code/appendixa,68313
+85060 BLOOD SMEAR PERIPHERAL INTERP PHYS W/WRIT REPORT,Code §1.01.344,1.01.344,https://www.clackamas.us/code/appendixa,68391
+85246 CLOTTING FACTOR VIII VW FACTOR ANTIGEN,Code §1.01.345,1.01.345,https://www.clackamas.us/code/appendixa,68459
+85610 PROTHROMBIN TIME,Code §1.01.346,1.01.346,https://www.clackamas.us/code/appendixa,68506
+85652 SEDIMENTATION RATE RBC AUTOMATED,Code §1.01.347,1.01.347,https://www.clackamas.us/code/appendixa,68568
+85730 THROMBOPLASTIN TIME PARTIAL PLASMA/WHOLE BLOOD,Code §1.01.348,1.01.348,https://www.clackamas.us/code/appendixa,68644
+86003 ALLERGEN SPEC IGE CRUDE ALLERGEN EXTRACT EACH,Code §1.01.349,1.01.349,https://www.clackamas.us/code/appendixa,68719
+86038 ANTINUCLEAR ANTIBODIES ANA,Code §1.01.350,1.01.350,https://www.clackamas.us/code/appendixa,68775
+86060 ANTISTREPTOLYSIN O TITER,Code §1.01.351,1.01.351,https://www.clackamas.us/code/appendixa,68829
+86140 C-REACTIVE PROTEIN,Code §1.01.352,1.01.352,https://www.clackamas.us/code/appendixa,68877
+86141 C-REACTIVE PROTEIN HIGH SENSITIVITY,Code §1.01.353,1.01.353,https://www.clackamas.us/code/appendixa,68942
+86200 CYCLIC CITRULLINATED PEPTIDE ANTIBODY,Code §1.01.354,1.01.354,https://www.clackamas.us/code/appendixa,69009
+86226 DNA ANTIBODY SINGLE STRANDED,Code §1.01.355,1.01.355,https://www.clackamas.us/code/appendixa,69068
+86235 EXTRACTABLE NUCLEAR ANTIGEN ANTIBODY ANY METHOD,Code §1.01.356,1.01.356,https://www.clackamas.us/code/appendixa,69145
+86304 IMMUNOASSAY TUMOR ANTIGEN QUANTITATIVE CA 125,Code §1.01.357,1.01.357,https://www.clackamas.us/code/appendixa,69221
+86308 HETEROPHILE ANTIBODIES SCREEN,Code §1.01.358,1.01.358,https://www.clackamas.us/code/appendixa,69281
+86317 IMMUNOASSAY INFECTIOUS AGENT ANTIBODY QUAN NOS,Code §1.01.359,1.01.359,https://www.clackamas.us/code/appendixa,69357
+86337 INSULIN ANTIBODIES,Code §1.01.360,1.01.360,https://www.clackamas.us/code/appendixa,69405
+86340 INTRINSIC FACTOR ANTIBODIES,Code §1.01.361,1.01.361,https://www.clackamas.us/code/appendixa,69463
+86341 ISLET CELL ANTIBODY,Code §1.01.362,1.01.362,https://www.clackamas.us/code/appendixa,69513
+86361 T CELLS ABSOLUTE CD4 COUNT,Code §1.01.363,1.01.363,https://www.clackamas.us/code/appendixa,69570
+86376 MICROSOMAL ANTIBODIES EACH,Code §1.01.364,1.01.364,https://www.clackamas.us/code/appendixa,69627
+86431 RHEUMATOID FACTOR QUANTITATIVE,Code §1.01.365,1.01.365,https://www.clackamas.us/code/appendixa,69687
+86480 TB CELL MEDIATED ANTIGN RESPNSE GAMMA INTERFERON,Code §1.01.366,1.01.366,https://www.clackamas.us/code/appendixa,69765
+86580 SKIN TEST TUBERCULOSIS INTRADERMAL,Code §1.01.367,1.01.367,https://www.clackamas.us/code/appendixa,69830
+86592 SYPHILIS TEST NON-TREPONEMAL ANTIBODY QUAL,Code §1.01.368,1.01.368,https://www.clackamas.us/code/appendixa,69902
+86618 ANTIBODY BORRELIA BURGDORFERI LYME DISEASE,Code §1.01.369,1.01.369,https://www.clackamas.us/code/appendixa,69974
+86658 ANTIBODY ENTEROVIRUS,Code §1.01.370,1.01.370,https://www.clackamas.us/code/appendixa,70025
+86677 ANTIBODY HELICOBACTER PYLORI,Code §1.01.371,1.01.371,https://www.clackamas.us/code/appendixa,70083
+86682 ANTIBODY HELMINTH NOT ELSEWHERE SPECIFIED,Code §1.01.372,1.01.372,https://www.clackamas.us/code/appendixa,70155
+86694 ANTIBODY HERPES SMPLX NON-SPECIFIC TYPE TEST,Code §1.01.373,1.01.373,https://www.clackamas.us/code/appendixa,70230
+86695 ANTIBODY HERPES SMPLX TYPE 1,Code §1.01.374,1.01.374,https://www.clackamas.us/code/appendixa,70288
+86696 ANTIBODY HERPES SMPLX TYPE 2,Code §1.01.375,1.01.375,https://www.clackamas.us/code/appendixa,70346
+86701 ANTIBODY HIV-1,Code §1.01.376,1.01.376,https://www.clackamas.us/code/appendixa,70390
+86702 ANTIBODY HIV-2,Code §1.01.377,1.01.377,https://www.clackamas.us/code/appendixa,70434
+86703 ANTIBODY HIV-1&HIV-2 SINGLE RESULT,Code §1.01.378,1.01.378,https://www.clackamas.us/code/appendixa,70499
+86704 HEPATITIS B CORE ANTIBODY HBCAB TOTAL,Code §1.01.379,1.01.379,https://www.clackamas.us/code/appendixa,70566
+86705 HEPATITIS B CORE ANTIBODY HBCAB IGM ANTIBODY,Code §1.01.380,1.01.380,https://www.clackamas.us/code/appendixa,70641
+86706 HEPATITIS B SURF ANTIBODY HBSAB,Code §1.01.381,1.01.381,https://www.clackamas.us/code/appendixa,70703
+86708 HEPATITIS A ANTIBODY HAAB,Code §1.01.382,1.01.382,https://www.clackamas.us/code/appendixa,70758
+86709 HEPATITIS ANTIBODY HAAB IGM ANTIBODY,Code §1.01.383,1.01.383,https://www.clackamas.us/code/appendixa,70824
+86765 ANTIBODY RUBEOLA,Code §1.01.384,1.01.384,https://www.clackamas.us/code/appendixa,70870
+86778 ANTIBODY TOXOPLASMA IGM,Code §1.01.385,1.01.385,https://www.clackamas.us/code/appendixa,70924
+86800 THYROGLOBULIN ANTIBODY,Code §1.01.386,1.01.386,https://www.clackamas.us/code/appendixa,70977
+86803 HEPATITIS C ANTIBODY,Code §1.01.387,1.01.387,https://www.clackamas.us/code/appendixa,71028
+86850 ANTIBODY SCREEN RBC EACH SERUM TECHNIQUE,Code §1.01.388,1.01.388,https://www.clackamas.us/code/appendixa,71098
+86870 ANTIBODY ID RBC ANTIBODIES EA PANEL EA SERUM TQ,Code §1.01.389,1.01.389,https://www.clackamas.us/code/appendixa,71175
+86900 BLOOD TYPING SEROLOGIC ABO,Code §1.01.390,1.01.390,https://www.clackamas.us/code/appendixa,71231
+86901 BLOOD TYPING SEROLOGIC RH (D),Code §1.01.391,1.01.391,https://www.clackamas.us/code/appendixa,71290
+87070 CUL BACT XCPT URINE BLOOD/STOOL AEROBIC ISOL,Code §1.01.392,1.01.392,https://www.clackamas.us/code/appendixa,71364
+87075 CULTURE BACTERIAL ANY SOURCE ANAEROBIC ISO&ID,Code §1.01.393,1.01.393,https://www.clackamas.us/code/appendixa,71439
+87077 CUL BACT AEROBIC ADDL METHS DEFINITIVE EA ISOL,Code §1.01.394,1.01.394,https://www.clackamas.us/code/appendixa,71515
+87086 CULTURE BACTERIAL QUANTTATIVE COLONY COUNT URINE,Code §1.01.395,1.01.395,https://www.clackamas.us/code/appendixa,71593
+87101 CUL FNGI MOLD/YEAST PRSMPTV ID SKN HAIR/NAIL,Code §1.01.396,1.01.396,https://www.clackamas.us/code/appendixa,71667
+87177 OVA&PARASITES DIRECT SMEARS CONCENTRATION & ID,Code §1.01.397,1.01.397,https://www.clackamas.us/code/appendixa,71743
+87186 SUSCEPTIBLTY STDY ANTIMICRBIAL MICRO/AGAR DILUTJ,Code §1.01.398,1.01.398,https://www.clackamas.us/code/appendixa,71821
+87207 SMR PRIM SRC SPEC STAIN BODIES/PARASITS,Code §1.01.399,1.01.399,https://www.clackamas.us/code/appendixa,71890
+87220 TISS KOH SLIDE SAMPS SKN/HR/NLS FNGI/ECTOPARASIT,Code §1.01.400,1.01.400,https://www.clackamas.us/code/appendixa,71968
+87255 VIRUS ID NON-IMMUNOLOGIC OTH/THN CYTOPATHIC,Code §1.01.401,1.01.401,https://www.clackamas.us/code/appendixa,72041
+87324 IAAD IA CLOSTRIDIUM DIFFICILE TOXIN,Code §1.01.402,1.01.402,https://www.clackamas.us/code/appendixa,72107
+87338 IAAD IA HPYLORI STOOL,Code §1.01.403,1.01.403,https://www.clackamas.us/code/appendixa,72158
+87340 IAAD IA HEPATITIS B SURFACE ANTIGEN,Code §1.01.404,1.01.404,https://www.clackamas.us/code/appendixa,72224
+87350 IAAD IA HEPATITIS BE ANTIGEN,Code §1.01.405,1.01.405,https://www.clackamas.us/code/appendixa,72282
+87426 IAAD IA SEVERE AQT RESPIR SYND CORONAVIRUS,Code §1.01.406,1.01.406,https://www.clackamas.us/code/appendixa,72354
+87430 IAAD IA STREPTOCOCCUS GROUP A,Code §1.01.407,1.01.407,https://www.clackamas.us/code/appendixa,72414
+87480 IADNA CANDIDA SPECIES DIRECT PROBE TQ,Code §1.01.408,1.01.408,https://www.clackamas.us/code/appendixa,72481
+87491 IADNA CHLAMYDIA TRACHOMATIS AMPLIFIED PROBE TQ,Code §1.01.409,1.01.409,https://www.clackamas.us/code/appendixa,72558
+87510 IADNA GARDNERELLA VAGINALIS DIRECT PROBE TQ,Code §1.01.410,1.01.410,https://www.clackamas.us/code/appendixa,72632
+87517 IADNA HEPATITIS B VIRUS QUANTIFICATION,Code §1.01.411,1.01.411,https://www.clackamas.us/code/appendixa,72701
+87521 IADNA HEPATITIS C AMPLIFIED PROBE&REVRSE TRANSCR,Code §1.01.412,1.01.412,https://www.clackamas.us/code/appendixa,72780
+87522 IADNA HEPATITIS C QUANT & REVERSE TRANSCRIPTION,Code §1.01.413,1.01.413,https://www.clackamas.us/code/appendixa,72858
+87529 IADNA HERPES SOMPLX VIRUS AMPLIFIED PROBE TQ,Code §1.01.414,1.01.414,https://www.clackamas.us/code/appendixa,72933
+"87536 HIV 1, QUANT, REAL-TIME PCR",Code §1.01.415,1.01.415,https://www.clackamas.us/code/appendixa,72991
+87591 IADNA NEISSERIA GONORRHOEAE AMPLIFIED PROBE TQ,Code §1.01.416,1.01.416,https://www.clackamas.us/code/appendixa,73068
+87635 IADNA SARS-COV-2 COVID-19 AMPLIFIED PROBE TQ,Code §1.01.417,1.01.417,https://www.clackamas.us/code/appendixa,73143
+87660 IADNA TRICHOMONAS VAGINALIS DIRECT PROBE TQ,Code §1.01.418,1.01.418,https://www.clackamas.us/code/appendixa,73214
+87661 IADNA TRICHOMONAS VAGINALIS AMPLIFIED PROBE TECH,Code §1.01.419,1.01.419,https://www.clackamas.us/code/appendixa,73399
+87798 IADNA NOS AMPLIFIED PROBE TQ EACH ORGANISM,Code §1.01.420,1.01.420,https://www.clackamas.us/code/appendixa,73472
+87801 IADNA MULTIPLE ORGANISMS AMPLIFIED PROBE TQ,Code §1.01.421,1.01.421,https://www.clackamas.us/code/appendixa,73545
+87804 IAADIADOO INFLUENZA,Code §1.01.422,1.01.422,https://www.clackamas.us/code/appendixa,73595
+87880 IAADIADOO STREPTOCOCCUS GROUP A,Code §1.01.423,1.01.423,https://www.clackamas.us/code/appendixa,73656
+87902 NFCT AGENT GENOTYPE ALYS NUCLEIC ACD HEP C VIRUS,Code §1.01.424,1.01.424,https://www.clackamas.us/code/appendixa,73734
+88141 CYTP CERVICAL/VAGINAL REQ INTERP PHYSICIAN,Code §1.01.425,1.01.425,https://www.clackamas.us/code/appendixa,73807
+88175 CYTP C/V AUTO THIN LYR PREPJ SCR MNL RESCR PHYS,Code §1.01.426,1.01.426,https://www.clackamas.us/code/appendixa,73884
+88300 LEVEL I SURG PATHOLOGY GROSS EXAMINATION ONLY,Code §1.01.427,1.01.427,https://www.clackamas.us/code/appendixa,73959
+88304 LEVEL III SURG PATHOLOGY GROSS&MICROSCOPIC EXAM,Code §1.01.428,1.01.428,https://www.clackamas.us/code/appendixa,74036
+90281 IMMUNE GLOBULIN IG HUMAN IM USE,Code §1.01.429,1.01.429,https://www.clackamas.us/code/appendixa,74098
+90371 HEPATITIS B IMMUNE GLOBULIN HBIG HUMAN IM,Code §1.01.430,1.01.430,https://www.clackamas.us/code/appendixa,74170
+90378 RESPIRATORY SYNCYTIAL VIRUS IG IM 50 MG E,Code §1.01.431,1.01.431,https://www.clackamas.us/code/appendixa,74242
+90380 RSV MONOCLONAL ANTB SEASONAL DOSE 0.5ML IM USE,Code §1.01.432,1.01.432,https://www.clackamas.us/code/appendixa,74322
+90381 RSV MONOCLONAL ANTB SEASONAL DOSE 1 ML IM USE,Code §1.01.433,1.01.433,https://www.clackamas.us/code/appendixa,74401
+90471 IM ADM PRQ ID SUBQ/IM NJXS 1 VACCINE,Code §1.01.434,1.01.434,https://www.clackamas.us/code/appendixa,74471
+90472 IM ADM PRQ ID SUBQ/IM NJXS EA VACCINE,Code §1.01.435,1.01.435,https://www.clackamas.us/code/appendixa,74538
+90473 IM ADM INTRANSL/ORAL 1 VACCINE,Code §1.01.436,1.01.436,https://www.clackamas.us/code/appendixa,74598
+90474 IM ADM INTRANSL/ORAL EA VACCINE,Code §1.01.437,1.01.437,https://www.clackamas.us/code/appendixa,74659
+90480 IMM ADMN SARSCOV2 VACCINE SINGLE DOSE,Code §1.01.438,1.01.438,https://www.clackamas.us/code/appendixa,74726
+90611 SMALLPOX&MONKEYPOX VACC 0.5ML DOS FOR SUBQ USE,Code §1.01.439,1.01.439,https://www.clackamas.us/code/appendixa,74802
+90619 MENACWY-TT CONJ VACC SEROGROUPS ACWY FOR IM USE,Code §1.01.440,1.01.440,https://www.clackamas.us/code/appendixa,74883
+90620 MENB-4C RECOMBNT PROT & OUTER MEMB VESIC VACC IM,Code §1.01.441,1.01.441,https://www.clackamas.us/code/appendixa,74962
+90621 MENB-FHBP RECOMBNT LIPOPROTEIN VACC 2/3 DOSE IM,Code §1.01.442,1.01.442,https://www.clackamas.us/code/appendixa,75043
+90623 PR MENIGCCAL PNTVLNT MENACWY TT MENB FHBP VACC IM,Code §1.01.443,1.01.443,https://www.clackamas.us/code/appendixa,75126
+90632 HEPA VACCINE ADULT DOSE FOR INTRAMUSCULAR USE,Code §1.01.444,1.01.444,https://www.clackamas.us/code/appendixa,75205
+90633 HEPA VACCINE 2 DOSE SCHEDULE PED/ADOLESC IM USE,Code §1.01.445,1.01.445,https://www.clackamas.us/code/appendixa,75285
+90636 HEPATITIS A & B VACCINE HEPA-HEPB ADULT IM,Code §1.01.446,1.01.446,https://www.clackamas.us/code/appendixa,75360
+90647 HIB PRP-OMP VACCINE 3 DOSE SCHEDULE IM USE,Code §1.01.447,1.01.447,https://www.clackamas.us/code/appendixa,75436
+90648 HIB PRP-T VACCINE 4 DOSE SCHEDULE IM USE,Code §1.01.448,1.01.448,https://www.clackamas.us/code/appendixa,75509
+90649 4VHPV VACCINE 3 DOSE SCHEDULE FOR IM USE,Code §1.01.449,1.01.449,https://www.clackamas.us/code/appendixa,75582
+90651 9VHPV VACC 2/3 DOSE SCHED IM USE,Code §1.01.450,1.01.450,https://www.clackamas.us/code/appendixa,75645
+90653 IIV ADJUVANTED VACCINE FOR INTRAMUSCULAR USE,Code §1.01.451,1.01.451,https://www.clackamas.us/code/appendixa,75723
+90654 INFLUENZA VACC IIV3 SPLIT VIRUS PRSRV FREE ID,Code §1.01.452,1.01.452,https://www.clackamas.us/code/appendixa,75799
+90655 IIV3 VACC PRESRV FREE 0.25 ML DOSAGE IM USE,Code §1.01.453,1.01.453,https://www.clackamas.us/code/appendixa,75875
+90656 IIV3 VACC PRESERVATIVE FREE 0.5 ML DOSAGE IM USE,Code §1.01.454,1.01.454,https://www.clackamas.us/code/appendixa,75953
+90657 IIV3 VACCINE SPLIT VIRUS 0.25 ML DOSAGE IM USE,Code §1.01.455,1.01.455,https://www.clackamas.us/code/appendixa,76029
+90658 IIV3 VACCINE SPLIT VIRUS 0.5 ML DOSAGE IM USE,Code §1.01.456,1.01.456,https://www.clackamas.us/code/appendixa,76104
+90661 CCIIV3 VACCINE ABX FREE 0.5 ML FOR IM USE,Code §1.01.457,1.01.457,https://www.clackamas.us/code/appendixa,76175
+90662 IIV VACCINE PRESERV FREE INCREASED AG CONTENT IM,Code §1.01.458,1.01.458,https://www.clackamas.us/code/appendixa,76253
+90670 PCV13 VACCINE FOR INTRAMUSCULAR USE,Code §1.01.459,1.01.459,https://www.clackamas.us/code/appendixa,76318
+90671 PCV15 VACCINE FOR INTRAMUSCULAR USE,Code §1.01.460,1.01.460,https://www.clackamas.us/code/appendixa,76384
+90672 LAIV4 VACCINE FOR INTRANASAL USE,Code §1.01.461,1.01.461,https://www.clackamas.us/code/appendixa,76450
+90674 CCIIV4 VACCINE PRESERVATIVE FREE 0.5 ML IM USE,Code §1.01.462,1.01.462,https://www.clackamas.us/code/appendixa,76526
+90677 PCV20 VACCINE FOR INTRAMUSCULAR USE,Code §1.01.463,1.01.463,https://www.clackamas.us/code/appendixa,76591
+90678 RSV VACCINE PREF SUBUNIT BIVALENT FOR IM USE,Code §1.01.464,1.01.464,https://www.clackamas.us/code/appendixa,76669
+90679 RSV VACC PREF RECOMBINANT ADJUVANTED FOR IM USE,Code §1.01.465,1.01.465,https://www.clackamas.us/code/appendixa,76750
+90680 RV5 VACCINE 3 DOSE SCHEDULE LIVE FOR ORAL USE,Code §1.01.466,1.01.466,https://www.clackamas.us/code/appendixa,76829
+90681 RV1 VACCINE 2 DOSE SCHEDULE LIVE FOR ORAL USE,Code §1.01.467,1.01.467,https://www.clackamas.us/code/appendixa,76908
+90684 PR PCV21 VACCINE FOR INTRAMUSCULAR USE,Code §1.01.468,1.01.468,https://www.clackamas.us/code/appendixa,76980
+90685 IIV4 VACC PRSRV FREE 0.25 ML DOS FOR IM USE,Code §1.01.469,1.01.469,https://www.clackamas.us/code/appendixa,77057
+90686 IIV4 VACC PRESRV FREE 0.5 ML DOS FOR IM USE,Code §1.01.470,1.01.470,https://www.clackamas.us/code/appendixa,77130
+90687 IIV4 VACC SPLIT VIRUS 0.25 ML DOS FOR IM USE,Code §1.01.471,1.01.471,https://www.clackamas.us/code/appendixa,77207
+90688 IIV4 VACC SPLIT VIRUS 0.5 ML DOS FOR IM USE,Code §1.01.472,1.01.472,https://www.clackamas.us/code/appendixa,77280
+90694 AIIV4 VACC INACTIVATED PRSRV FR 0.5ML DOS IM USE,Code §1.01.473,1.01.473,https://www.clackamas.us/code/appendixa,77361
+90696 DTAP-IPV VACCINE CHILD 4-6 YRS FOR IM USE,Code §1.01.474,1.01.474,https://www.clackamas.us/code/appendixa,77433
+90697 DTAP-IPV-HIB-HEPB VACCINE INTRAMUSCULAR,Code §1.01.475,1.01.475,https://www.clackamas.us/code/appendixa,77505
+90698 DTAP-IPV/HIB VACCINE FOR INTRAMUSCULAR USE,Code §1.01.476,1.01.476,https://www.clackamas.us/code/appendixa,77581
+90700 DIPHTH TETANUS TOX ACELL PERTUSSIS VACC<7 YR IM,Code §1.01.477,1.01.477,https://www.clackamas.us/code/appendixa,77662
+90702 DT VACCINE YOUNGER THAN 7 YRS FOR IM USE,Code §1.01.478,1.01.478,https://www.clackamas.us/code/appendixa,77735
+90707 MEASLES MUMPS RUBELLA VIRUS VACCINE LIVE SUBQ,Code §1.01.479,1.01.479,https://www.clackamas.us/code/appendixa,77810
+90710 MEASLES MUMPS RUBELLA VARICELLA VACC LIVE SUBQ,Code §1.01.480,1.01.480,https://www.clackamas.us/code/appendixa,77889
+90713 POLIOVIRUS VACCINE INACTIVATED SUBQ/IM,Code §1.01.481,1.01.481,https://www.clackamas.us/code/appendixa,77961
+90714 TD VACCINE PRSRV FREE 7 YRS OR OLDER FOR IM USE,Code §1.01.482,1.01.482,https://www.clackamas.us/code/appendixa,78041
+90715 TDAP VACCINE 7 YRS/> IM,Code §1.01.483,1.01.483,https://www.clackamas.us/code/appendixa,78097
+90716 VAR VACCINE LIVE FOR SUBCUTANEOUS USE,Code §1.01.484,1.01.484,https://www.clackamas.us/code/appendixa,78167
+90723 DTAP-HEPB-IPV VACCINE INTRAMUSCULAR,Code §1.01.485,1.01.485,https://www.clackamas.us/code/appendixa,78236
+90732 PPSV23 VACCINE 2 YRS OR OLDER FOR SUBQ/IM USE,Code §1.01.486,1.01.486,https://www.clackamas.us/code/appendixa,78314
+90733 MPSV4 VACCINE GROUPS ACYW-135 SUBQ USE,Code §1.01.487,1.01.487,https://www.clackamas.us/code/appendixa,78386
+90734 MENACWYD/MENACWY-CRM CONJ VACC GRPS ACWY IM USE,Code §1.01.488,1.01.488,https://www.clackamas.us/code/appendixa,78464
+90739 HEPB VACCINE ADULT 2/4 DOSE SCHEDULE FOR IM USE,Code §1.01.489,1.01.489,https://www.clackamas.us/code/appendixa,78545
+90743 HEPB VACCINE ADOLESCENT 2 DOSE SCHEDULE IM,Code §1.01.490,1.01.490,https://www.clackamas.us/code/appendixa,78621
+90744 HEPB VACCINE PED/ADOLESC 3 DOSE SCHEDULE IM,Code §1.01.491,1.01.491,https://www.clackamas.us/code/appendixa,78695
+90746 HEPB VACCINE ADULT 3 DOSE SCHEDULE FOR IM USE,Code §1.01.492,1.01.492,https://www.clackamas.us/code/appendixa,78773
+90750 HZV ZOSTER VACC RECOMBINANT ADJUVANTED IM USE,Code §1.01.493,1.01.493,https://www.clackamas.us/code/appendixa,78851
+90756 CCIIV4 VACCINE ANTIBIOTIC FREE 0.5 ML DOS IM USE,Code §1.01.494,1.01.494,https://www.clackamas.us/code/appendixa,78933
+90759 HEP B VACC 3 AG 10 MCG 3 DOSE SCHED FOR IM USE,Code §1.01.495,1.01.495,https://www.clackamas.us/code/appendixa,79009
+90785 PSYCHOTHERAPY COMPLEX INTERACTIVE,Code §1.01.496,1.01.496,https://www.clackamas.us/code/appendixa,79073
+90839 PSYCHOTHERAPY FOR CRISIS INITIAL 60 MINUTES,Code §1.01.507,1.01.507,https://www.clackamas.us/code/appendixa,79146
+90840 PSYCHOTHERAPY FOR CRISIS EACH ADDL 30 MINUTES,Code §1.01.508,1.01.508,https://www.clackamas.us/code/appendixa,79222
+90882 ENVIRONMENTAL IVNTJ MGMT PURPOSES PSYC PT,Code §1.01.510,1.01.510,https://www.clackamas.us/code/appendixa,79294
+90887 INTERPJ/EXPLNAJ RESULTS PSYCHIATRIC EXAM FAMILY,Code §1.01.511,1.01.511,https://www.clackamas.us/code/appendixa,79372
+90899 UNLISTED PSYCHIATRIC SERVICE/PROCEDURE,Code §1.01.512,1.01.512,https://www.clackamas.us/code/appendixa,79441
+91020 GASTRIC MOTILITY MANOMETRIC STUDIES,Code §1.01.513,1.01.513,https://www.clackamas.us/code/appendixa,79504
+91300 PFIZER-BIONTECH COVID-19 VACCINE,Code §1.01.514,1.01.514,https://www.clackamas.us/code/appendixa,79567
+91301 MODERNA COVID-19 100MCG/0.5ML IM VACCINE,Code §1.01.515,1.01.515,https://www.clackamas.us/code/appendixa,79639
+"91303 JANSSEN SARS-COV-2 (COVID-19) VACCINE, AD26, PRESERVATIVE FREE, 0.5 ML",Code §1.01.516,1.01.516,https://www.clackamas.us/code/appendixa,79741
+91304 SARSCOV2 VACC SAPONIN-BSD ADJT 5MCG/0.5ML IM USE,Code §1.01.517,1.01.517,https://www.clackamas.us/code/appendixa,79821
+91305 SARSCOV2 VACCINE 30MCG/0.3ML TRIS-SUCROSE IM USE,Code §1.01.518,1.01.518,https://www.clackamas.us/code/appendixa,79900
+91306 SARSCOV2 VACCINE 50 MCG/0.25 ML IM USE,Code §1.01.519,1.01.519,https://www.clackamas.us/code/appendixa,79970
+91307 SARSCOV2 VACCINE 10MCG/0.2ML TRIS-SUCROSE IM USE,Code §1.01.520,1.01.520,https://www.clackamas.us/code/appendixa,80050
+91308 SARSCOV2 VACCINE 3MCG/0.2ML TRIS-SUCROSE IM USE,Code §1.01.521,1.01.521,https://www.clackamas.us/code/appendixa,80129
+91309 SARSCOV2 VACCINE 50 MCG/0.5 ML IM USE,Code §1.01.522,1.01.522,https://www.clackamas.us/code/appendixa,80198
+91311 SARSCOV2 VACCINE 25 MCG/0.25 ML IM USE,Code §1.01.523,1.01.523,https://www.clackamas.us/code/appendixa,80268
+91312 PFIZER (COVID-19) SARSCOV2 VACCINE BIVALENT 30 MCG/0.3 ML IM USE,Code §1.01.524,1.01.524,https://www.clackamas.us/code/appendixa,80364
+91313 MODERNA (COVID-19) SARSCOV2 VACCINE BIVALENT 50 MCG/0.5 ML IM USE,Code §1.01.525,1.01.525,https://www.clackamas.us/code/appendixa,80461
+91314 MODERNA (COVID-19) SARSCOV2 VACCINE BIVALENT 25 MCG/0.25 ML IM USE,Code §1.01.526,1.01.526,https://www.clackamas.us/code/appendixa,80559
+91315 PFIZER (COVID-19) SARSCOV2 VACCINE BIVALENT 10 MCG/0.2 ML IM USE,Code §1.01.527,1.01.527,https://www.clackamas.us/code/appendixa,80655
+91317 PFIZER (COVID-19) SARSCOV2 VACCINE BIVALENT 3 MCG/0.2 ML IM USE,Code §1.01.528,1.01.528,https://www.clackamas.us/code/appendixa,80750
+91318 SARSCOV2 VACC 3MCG/0.3ML TRIS-SUCROSE IM USE,Code §1.01.529,1.01.529,https://www.clackamas.us/code/appendixa,80826
+91319 SARSCOV2 VACC 10MCG/0.3ML TRIS-SUCROSE IM USE,Code §1.01.530,1.01.530,https://www.clackamas.us/code/appendixa,80901
+91320 SARSCOV2 VACC 30MCG/0.3ML TRIS-SUCROSE IM USE,Code §1.01.531,1.01.531,https://www.clackamas.us/code/appendixa,80977
+91321 SARSCOV2 VACCINE 25 MCG/0.25 ML FOR IM USE,Code §1.01.532,1.01.532,https://www.clackamas.us/code/appendixa,81050
+91322 SARSCOV2 VACCINE 50 MCG/0.5 ML FOR IM USE,Code §1.01.533,1.01.533,https://www.clackamas.us/code/appendixa,81125
+92015 DETERMINATION REFRACTIVE STATE,Code §1.01.534,1.01.534,https://www.clackamas.us/code/appendixa,81189
+92551 SCREENING TEST PURE TONE AIR ONLY,Code §1.01.535,1.01.535,https://www.clackamas.us/code/appendixa,81252
+92552 PURE TONE AUDIOMETRY AIR ONLY,Code §1.01.536,1.01.536,https://www.clackamas.us/code/appendixa,81311
+92567 TYMPANOMETRY,Code §1.01.537,1.01.537,https://www.clackamas.us/code/appendixa,81353
+93000 ECG ROUTINE ECG W/LEAST 12 LDS W/I&R,Code §1.01.538,1.01.538,https://www.clackamas.us/code/appendixa,81419
+93016 CV STRS TST XERS&/OR RX CONT ECG W/O I&R,Code §1.01.539,1.01.539,https://www.clackamas.us/code/appendixa,81489
+93040 RHYTHM ECG 1-3 LEADS W/INTERPRETATION & REPORT,Code §1.01.540,1.01.540,https://www.clackamas.us/code/appendixa,81565
+93041 RHYTHM ECG 1-3 LEADS TRACING ONLY W/O I&R,Code §1.01.541,1.01.541,https://www.clackamas.us/code/appendixa,81636
+94010 SPMTRY W/VC EXPIRATORY FLO W/WO MXML VOL VNTJ,Code §1.01.542,1.01.542,https://www.clackamas.us/code/appendixa,81711
+94060 BRNCDILAT RSPSE SPMTRY PRE&POST-BRNCDILAT ADMN,Code §1.01.543,1.01.543,https://www.clackamas.us/code/appendixa,81787
+94200 MAX BREATHING CAPACITY MAXIMAL VOLUNTARY VENTJ,Code §1.01.544,1.01.544,https://www.clackamas.us/code/appendixa,81864
+94640 PRESSURIZED/NONPRESSURIZED INHALATION TREATMENT,Code §1.01.545,1.01.545,https://www.clackamas.us/code/appendixa,81941
+94760 NONINVASIVE EAR/PULSE OXIMETRY SINGLE DETER,Code §1.01.546,1.01.546,https://www.clackamas.us/code/appendixa,82014
+95933 ORBICULARIS OCULI REFLX ELECTRODIAGNOSTIC TEST,Code §1.01.547,1.01.547,https://www.clackamas.us/code/appendixa,82088
+96110 DEVELOPMENTAL SCREEN W/SCORING & DOC STD INSTRM,Code §1.01.549,1.01.549,https://www.clackamas.us/code/appendixa,82166
+96127 BEHAV ASSMT W/SCORE & DOCD/STAND INSTRUMENT,Code §1.01.550,1.01.550,https://www.clackamas.us/code/appendixa,82239
+96136 PSYL/NRPSYCL TST PHYS/QHP 2+ TST 1ST 30 MIN,Code §1.01.551,1.01.551,https://www.clackamas.us/code/appendixa,82312
+96137 PSYCL/NRPSYCL TST PHYS/QHP 2+ TST EA ADDL 30 MIN,Code §1.01.552,1.01.552,https://www.clackamas.us/code/appendixa,82391
+96138 PSYCL/NRPSYCL TST TECH 2+ TST 1ST 30 MIN,Code §1.01.553,1.01.553,https://www.clackamas.us/code/appendixa,82462
+96139 PSYCL/NRPSYCL TST TECH 2+ TST EA ADDL 30 MIN,Code §1.01.554,1.01.554,https://www.clackamas.us/code/appendixa,82537
+96156 HEALTH BEHAVIOR ASSESSMENT/RE-ASSESSMENT,Code §1.01.560,1.01.560,https://www.clackamas.us/code/appendixa,82608
+96158 HEALTH BEHAVIOR IVNTJ INDIV F2F 1ST 30 MIN,Code §1.01.561,1.01.561,https://www.clackamas.us/code/appendixa,82681
+96159 HEALTH BEHAVIOR IVNTJ INDIV F2F EA ADDL 15 MIN,Code §1.01.562,1.01.562,https://www.clackamas.us/code/appendixa,82758
+96160 PT-FOCUSED HLTH RISK ASSMT SCORE DOC STND INSTRM,Code §1.01.563,1.01.563,https://www.clackamas.us/code/appendixa,82836
+96164 HEALTH BEHAVIOR IVNTJ GROUP F2F 1ST 30 MIN,Code §1.01.564,1.01.564,https://www.clackamas.us/code/appendixa,82908
+96165 HEALTH BEHAVIOR IVNTJ GROUP F2F EA ADDL 15 MIN,Code §1.01.565,1.01.565,https://www.clackamas.us/code/appendixa,82984
+96167 HEALTH BEHAVIOR IVNTJ FAM W/PT F2F 1ST 30 MIN,Code §1.01.566,1.01.566,https://www.clackamas.us/code/appendixa,83059
+96168 HEALTH BEHAVIOR IVNTJ FAM W/PT F2F EA ADD 15 MIN,Code §1.01.567,1.01.567,https://www.clackamas.us/code/appendixa,83138
+96170 HEALTH BEHAVIOR IVNTJ FAM W/O PT F2F 1ST 30 MIN,Code §1.01.568,1.01.568,https://www.clackamas.us/code/appendixa,83215
+96171 HEALTH BEHAVIOR IVNTJ FAM W/O PT F2F EA ADDL 15,Code §1.01.569,1.01.569,https://www.clackamas.us/code/appendixa,83293
+96372 THERAPEUTIC PROPHYLACTIC/DX INJECTION SUBQ/IM,Code §1.01.570,1.01.570,https://www.clackamas.us/code/appendixa,83369
+97163 PHYSICAL THERAPY EVALUATION HIGH COMPLEX 45 MINS,Code §1.01.571,1.01.571,https://www.clackamas.us/code/appendixa,83447
+97602 RMVL DEVITAL TISS N-SLCTV DBRDMT W/O ANES 1 SESS,Code §1.01.572,1.01.572,https://www.clackamas.us/code/appendixa,83526
+97802 MEDICAL NUTRITION ASSMT&IVNTJ INDIV EACH 15 MI,Code §1.01.573,1.01.573,https://www.clackamas.us/code/appendixa,83603
+97803 MEDICAL NUTRITION RE-ASSMT&IVNTJ INDIV EA 15 M,Code §1.01.574,1.01.574,https://www.clackamas.us/code/appendixa,83680
+97804 MEDICAL NUTRITION THERAPY GRP2/ INDIV EA 30 MI,Code §1.01.575,1.01.575,https://www.clackamas.us/code/appendixa,83756
+98925 OSTEOPATHIC MANIPULATIVE TX 1-2 BODY REGIONS,Code §1.01.576,1.01.576,https://www.clackamas.us/code/appendixa,83830
+98926 OSTEOPATHIC MANIPULATIVE TX 3-4 BODY REGIONS,Code §1.01.577,1.01.577,https://www.clackamas.us/code/appendixa,83904
+98927 OSTEOPATHIC MANIPULATIVE TX 5-6 BODY REGIONS,Code §1.01.578,1.01.578,https://www.clackamas.us/code/appendixa,83979
+98928 OSTEOPATHIC MANIPULATIVE TX 7-8 BODY REGIONS,Code §1.01.579,1.01.579,https://www.clackamas.us/code/appendixa,84054
+98929 OSTEOPATHIC MANIPULATIVE TX 9-10 BODY REGIONS,Code §1.01.580,1.01.580,https://www.clackamas.us/code/appendixa,84130
+98966 TELEPHONE ASSMT&MGMT SVC NQHP EST PT 5-10 MIN,Code §1.01.581,1.01.581,https://www.clackamas.us/code/appendixa,84206
+98967 TELEPHONE ASSMT&MGMT SVC NQHP EST PT 11-20 MIN,Code §1.01.582,1.01.582,https://www.clackamas.us/code/appendixa,84282
+98968 TELEPHONE ASSMT&MGMT SVC NQHP EST PT 21-30 MIN,Code §1.01.583,1.01.583,https://www.clackamas.us/code/appendixa,84358
+99024 POSTOP FOLLOW UP VISIT RELATED TO ORIGINAL PX,Code §1.01.585,1.01.585,https://www.clackamas.us/code/appendixa,84434
+99173 SCREENING TEST VISUAL ACUITY QUANTITATIVE BILAT,Code §1.01.586,1.01.586,https://www.clackamas.us/code/appendixa,84511
+99188 APPLICATION TOPICAL FLUORIDE VARNISH BY PHS/QHP,Code §1.01.587,1.01.587,https://www.clackamas.us/code/appendixa,84588
+99347 HOME/RES VISIT EST PATIENT SF MDM 20 MINUTES,Code §1.01.589,1.01.589,https://www.clackamas.us/code/appendixa,84662
+99348 HOME/RES VISIT EST PATIENT LOW MDM 30 MINUTES,Code §1.01.590,1.01.590,https://www.clackamas.us/code/appendixa,84738
+99349 HOME/RES VISIT EST PATIENT MOD MDM 40 MINUTES,Code §1.01.591,1.01.591,https://www.clackamas.us/code/appendixa,84814
+99350 HOME/RES VISIT EST PATIENT HIGH MDM 60 MINUTES,Code §1.01.592,1.01.592,https://www.clackamas.us/code/appendixa,84891
+99381 INITIAL PREVENTIVE MEDICINE NEW PATIENT <1YEAR,Code §1.01.593,1.01.593,https://www.clackamas.us/code/appendixa,84968
+99382 INITIAL PREVENTIVE MEDICINE NEW PT AGE 1-4 YRS,Code §1.01.594,1.01.594,https://www.clackamas.us/code/appendixa,85045
+99383 INITIAL PREVENTIVE MEDICINE NEW PT AGE 5-11 YRS,Code §1.01.595,1.01.595,https://www.clackamas.us/code/appendixa,85123
+99384 INITIAL PREVENTIVE MEDICINE NEW PT AGE 12-17 YR,Code §1.01.596,1.01.596,https://www.clackamas.us/code/appendixa,85201
+99385 INITIAL PREVENTIVE MEDICINE NEW PT AGE 18-39YRS,Code §1.01.597,1.01.597,https://www.clackamas.us/code/appendixa,85279
+99386 INITIAL PREVENTIVE MEDICINE NEW PATIENT 40-64YRS,Code §1.01.598,1.01.598,https://www.clackamas.us/code/appendixa,85358
+99387 INITIAL PREVENTIVE MEDICINE NEW PATIENT 65YRS&>,Code §1.01.599,1.01.599,https://www.clackamas.us/code/appendixa,85436
+99391 PERIODIC PREVENTIVE MED ESTABLISHED PATIENT <1Y,Code §1.01.600,1.01.600,https://www.clackamas.us/code/appendixa,85514
+99392 PERIODIC PREVENTIVE MED EST PATIENT 1-4YRS,Code §1.01.601,1.01.601,https://www.clackamas.us/code/appendixa,85587
+99393 PERIODIC PREVENTIVE MED EST PATIENT 5-11YRS,Code §1.01.602,1.01.602,https://www.clackamas.us/code/appendixa,85661
+99394 PERIODIC PREVENTIVE MED EST PATIENT 12-17YRS,Code §1.01.603,1.01.603,https://www.clackamas.us/code/appendixa,85736
+99395 PERIODIC PREVENTIVE MED EST PATIENT 18-39 YRS,Code §1.01.604,1.01.604,https://www.clackamas.us/code/appendixa,85812
+99396 PERIODIC PREVENTIVE MED EST PATIENT 40-64YRS,Code §1.01.605,1.01.605,https://www.clackamas.us/code/appendixa,85887
+99397 PERIODIC PREVENTIVE MED EST PATIENT 65YRS& OLDER,Code §1.01.606,1.01.606,https://www.clackamas.us/code/appendixa,85966
+99401 PREV MED CNSL&/RSK FCTR RDCTJ INDV APPROX 15 MIN,Code §1.01.607,1.01.607,https://www.clackamas.us/code/appendixa,86045
+99402 PREV MED CNSL&/RSK FCTR RDCTJ INDV APPROX 30 MIN,Code §1.01.608,1.01.608,https://www.clackamas.us/code/appendixa,86124
+99403 PREV MED CNSL&/RSK FCTR RDCTJ INDV APPROX 45 MIN,Code §1.01.609,1.01.609,https://www.clackamas.us/code/appendixa,86203
+99404 PREV MED CNSL&/RSK FCTR RDCTJ INDV APPROX 60 MIN,Code §1.01.610,1.01.610,https://www.clackamas.us/code/appendixa,86282
+99406 TOBACCO USE CESSATION INTERMEDIATE 3-10 MINUTES,Code §1.01.611,1.01.611,https://www.clackamas.us/code/appendixa,86360
+99407 TOBACCO USE CESSATION INTENSIVE >10 MINUTES,Code §1.01.612,1.01.612,https://www.clackamas.us/code/appendixa,86433
+99408 ALCOHOL/SUBSTANCE SCREEN & INTERVEN 15-30 MIN,Code §1.01.613,1.01.613,https://www.clackamas.us/code/appendixa,86508
+99409 ALCOHOL/SUBSTANCE SCREEN & INTERVENTION >30 MIN,Code §1.01.614,1.01.614,https://www.clackamas.us/code/appendixa,86585
+99411 PREV MED COUNSEL & RISK FACTOR REDJ GRP SPX 30 M,Code §1.01.615,1.01.615,https://www.clackamas.us/code/appendixa,86664
+99412 PREV MED COUNSEL & RISK FACTOR REDJ GRP SPX 60 M,Code §1.01.616,1.01.616,https://www.clackamas.us/code/appendixa,86743
+99421 ONLINE DIGITAL E/M SVC EST PT <7 D 5-10 MINUTES,Code §1.01.617,1.01.617,https://www.clackamas.us/code/appendixa,86820
+99422 ONLINE DIGITAL E/M SVC EST PT <7 D 11-20 MINUTES,Code §1.01.618,1.01.618,https://www.clackamas.us/code/appendixa,86898
+99423 ONLINE DIGITAL E/M SVC EST PT <7 D 21+ MINUTES,Code §1.01.619,1.01.619,https://www.clackamas.us/code/appendixa,86974
+99437 CHRONIC CARE MGMT SVC PHYS EA ADDL 30 MIN CAL MO,Code §1.01.620,1.01.620,https://www.clackamas.us/code/appendixa,87053
+99439 CHRONIC CARE MGMT SVC STAF EA ADDL 20 MIN CAL MO,Code §1.01.621,1.01.621,https://www.clackamas.us/code/appendixa,87132
+99452 NTRPROF PHONE/NTRNET/EHR REFERRAL SVC 30 MIN,Code §1.01.626,1.01.626,https://www.clackamas.us/code/appendixa,87207
+99459 PR PELVIC EXAMINATION,Code §1.01.627,1.01.627,https://www.clackamas.us/code/appendixa,87259
+99490 CHRONIC CARE MGMT SVCS STAFF 1ST 20 MIN CAL MO,Code §1.01.628,1.01.628,https://www.clackamas.us/code/appendixa,87335
+99491 CHRONIC CARE MGMT SVC PHYS 1ST 30 MIN CAL MONTH,Code §1.01.629,1.01.629,https://www.clackamas.us/code/appendixa,87413
+99492 1ST PSYCHIATRIC COLLAB CARE MGMT 1ST 70 MINS,Code §1.01.630,1.01.630,https://www.clackamas.us/code/appendixa,87488
+99495 TRANSJ CARE MGMT MOD MDM F2F 14 CAL D DISCHARGE,Code §1.01.631,1.01.631,https://www.clackamas.us/code/appendixa,87566
+99496 TRANSJ CARE MGMT HIGH MDM F2F 7 CAL D DISCHARGE,Code §1.01.632,1.01.632,https://www.clackamas.us/code/appendixa,87644
+99497 ADVANCE CARE PLANNING FIRST 30 MINS,Code §1.01.633,1.01.633,https://www.clackamas.us/code/appendixa,87710
+99498 ADVANCE CARE PLANNING EA ADDL 30 MINS,Code §1.01.634,1.01.634,https://www.clackamas.us/code/appendixa,87778
+99600 UNLISTED HOME VISIT SERVICE/PROCEDURE,Code §1.01.635,1.01.635,https://www.clackamas.us/code/appendixa,87846
+99605 MEDICATION THERAPY INITIAL 15 MIN NEW PATIENT,Code §1.01.636,1.01.636,https://www.clackamas.us/code/appendixa,87919
+99606 MEDICATION THERAPY INITIAL 15 MIN ESTABLISHED PT,Code §1.01.637,1.01.637,https://www.clackamas.us/code/appendixa,87998
+99607 MEDICATION THERAPY EACH ADDITIONAL 15 MIN,Code §1.01.638,1.01.638,https://www.clackamas.us/code/appendixa,88069
+182192 TOBACCO QUITLINE REFERRAL,Code §1.01.639,1.01.639,https://www.clackamas.us/code/appendixa,88125
+0001A IMM ADMN SARSCOV2 30MCG/0.3ML DIL RECON 1ST DOSE,Code §1.01.640,1.01.640,https://www.clackamas.us/code/appendixa,88201
+0002A IMM ADMN SARSCOV2 30MCG/0.3ML DIL RECON 2ND DOSE,Code §1.01.641,1.01.641,https://www.clackamas.us/code/appendixa,88279
+0003A IMM ADMN SARSCOV2 30MCG/0.3ML DIL RECON 3RD DOSE,Code §1.01.642,1.01.642,https://www.clackamas.us/code/appendixa,88357
+0004A IMM ADMN SARSCOV2 30MCG/0.3ML DIL RECON BST DOSE,Code §1.01.643,1.01.643,https://www.clackamas.us/code/appendixa,88435
+0011A IMM ADMN SARSCOV2 100 MCG/0.5 ML 1ST DOSE,Code §1.01.644,1.01.644,https://www.clackamas.us/code/appendixa,88506
+0012A IMM ADMN SARSCOV2 100 MCG/0.5 ML 2ND DOSE,Code §1.01.645,1.01.645,https://www.clackamas.us/code/appendixa,88577
+0013A IMM ADMN SARSCOV2 100 MCG/0.5 ML 3RD DOSE,Code §1.01.646,1.01.646,https://www.clackamas.us/code/appendixa,88648
+0031A IMM ADMN SARSCOV2 AD26 5X1010VP/0.5 ML 1 DOSE,Code §1.01.647,1.01.647,https://www.clackamas.us/code/appendixa,88723
+0034A IMM ADMN SARSCOV2 AD26 5X1010 VP/0.5 ML BST DOSE,Code §1.01.648,1.01.648,https://www.clackamas.us/code/appendixa,88801
+0051A IMM ADMN SARSCOV2 30MCG/0.3ML TRIS-SUCROSE 1ST,Code §1.01.649,1.01.649,https://www.clackamas.us/code/appendixa,88877
+0052A IMM ADMN SARSCOV2 30MCG/0.3ML TRIS-SUCROSE 2ND,Code §1.01.650,1.01.650,https://www.clackamas.us/code/appendixa,88953
+0053A IMM ADMN SARSCOV2 30MCG/0.3ML TRIS-SUCROSE 3RD,Code §1.01.651,1.01.651,https://www.clackamas.us/code/appendixa,89029
+0054A IMM ADMN SARSCOV2 30MCG/0.3ML TRIS-SUCROSE BST,Code §1.01.652,1.01.652,https://www.clackamas.us/code/appendixa,89105
+0064A IMM ADMN SARSCOV2 50 MCG/0.25 ML BOOSTER DOSE,Code §1.01.653,1.01.653,https://www.clackamas.us/code/appendixa,89180
+0071A IMM ADMN SARSCOV2 10MCG/0.2ML TRIS-SUCROSE 1ST,Code §1.01.654,1.01.654,https://www.clackamas.us/code/appendixa,89256
+0072A IMM ADMN SARSCOV2 10MCG/0.2ML TRIS-SUCROSE 2ND,Code §1.01.655,1.01.655,https://www.clackamas.us/code/appendixa,89332
+0073A IMM ADMN SARSCOV2 10MCG/0.2ML TRIS-SUCROSE 3RD,Code §1.01.656,1.01.656,https://www.clackamas.us/code/appendixa,89408
+0074A IMM ADMN SARSCOV2 10MCG/0.2ML TRIS-SUCROSE BST,Code §1.01.657,1.01.657,https://www.clackamas.us/code/appendixa,89484
+0081A IMM ADMN SARSCOV2 3MCG/0.2ML TRIS-SUCROSE 1ST,Code §1.01.658,1.01.658,https://www.clackamas.us/code/appendixa,89559
+0082A IMM ADMN SARSCOV2 3MCG/0.2ML TRIS-SUCROSE 2ND,Code §1.01.659,1.01.659,https://www.clackamas.us/code/appendixa,89634
+0083A IMM ADMN SARSCOV2 3MCG/0.2ML TRIS-SUCROSE 3RD,Code §1.01.660,1.01.660,https://www.clackamas.us/code/appendixa,89709
+0111A IMM ADMN SARSCOV2 25 MCG/0.25 ML 1ST DOSE,Code §1.01.661,1.01.661,https://www.clackamas.us/code/appendixa,89780
+0121A IMM ADMIN PFIZER BIVALENT 30 MCG/.3ML AGE 12+ (1ST/SINGLE DOSE),Code §1.01.662,1.01.662,https://www.clackamas.us/code/appendixa,89873
+0124A IMM ADMIN PFIZER BIVALENT 30 MCG/.3ML AGE 12+ (ADDITIONAL DOSE),Code §1.01.663,1.01.663,https://www.clackamas.us/code/appendixa,89966
+0134A IMM ADMIN MODERNA BIVALENT 50MCG/.5ML AGE 12+,Code §1.01.664,1.01.664,https://www.clackamas.us/code/appendixa,90041
+0144A IMM ADMIN MODERNA BIVALENT 25MCG/.25 ML AGE 6M-11Y (ADDITIONAL DOSE),Code §1.01.665,1.01.665,https://www.clackamas.us/code/appendixa,90139
+0151A IMM ADMIN PFIZER BIVALENT 10MCG/.2ML AGES 5-11 (1ST/SINGLE DOSE),Code §1.01.666,1.01.666,https://www.clackamas.us/code/appendixa,90233
+0154A IMM ADMIN PFIZER BIVALENT 10MCG/.2ML AGES 5-11 (ADDITIONAL DOSE),Code §1.01.667,1.01.667,https://www.clackamas.us/code/appendixa,90327
+0171A IMM ADMIN PFIZER BIVALENT 3MCG/.2ML 6MO-4Y (1ST DOSE),Code §1.01.668,1.01.668,https://www.clackamas.us/code/appendixa,90410
+1159F MEDICATION LIST DOCUMENTED IN MEDICAL RECORD,Code §1.01.669,1.01.669,https://www.clackamas.us/code/appendixa,90484
+1160F RVW ALL MEDS BY RXNG PRCTIONR OR CLIN RPH DOCD,Code §1.01.670,1.01.670,https://www.clackamas.us/code/appendixa,90558
+A4253 BLOOD GLUCOSE/REAGENT STRIPS,Code §1.01.671,1.01.671,https://www.clackamas.us/code/appendixa,90614
+A4269 SPERMICIDE,Code §1.01.672,1.01.672,https://www.clackamas.us/code/appendixa,90657
+A4466 ELASTIC GARMENT/COVERING,Code §1.01.673,1.01.673,https://www.clackamas.us/code/appendixa,90713
+A4550 SURGICAL TRAYS,Code §1.01.674,1.01.674,https://www.clackamas.us/code/appendixa,90760
+A4565 SLINGS,Code §1.01.675,1.01.675,https://www.clackamas.us/code/appendixa,90796
+"A6451 MOD COMPRES BAND W>=3""<5""/YD",Code §1.01.676,1.01.676,https://www.clackamas.us/code/appendixa,90856
+A9150 MISC/EXPER NON-PRESCRIPT DRU,Code §1.01.677,1.01.677,https://www.clackamas.us/code/appendixa,90913
+A9270 NON-COVERED ITEM OR SERVICE,Code §1.01.678,1.01.678,https://www.clackamas.us/code/appendixa,90972
+"C9290 INJ, BUPIVACAINE LIPOSOME",Code §1.01.679,1.01.679,https://www.clackamas.us/code/appendixa,91027
+D0145 ORAL EVAL PT UND 3 YR AGE CNSL W/PRIM CAREGIVER,Code §1.01.680,1.01.680,https://www.clackamas.us/code/appendixa,91107
+D0160 DETAILED AND EXT ORAL EVAL PROB FOCUS BY REPORT,Code §1.01.681,1.01.681,https://www.clackamas.us/code/appendixa,91185
+D0170 RE-EVALUATION - LIMITED PROBLEM FOCUSED,Code §1.01.682,1.01.682,https://www.clackamas.us/code/appendixa,91255
+D0171 RE-EVALUATION - POST-OPERATIVE OFFICE VISIT,Code §1.01.683,1.01.683,https://www.clackamas.us/code/appendixa,91329
+D0180 COMP PERIODONTAL EVALUATION - NEW/EST PATIENT,Code §1.01.684,1.01.684,https://www.clackamas.us/code/appendixa,91405
+D0191 ASSESSMENT OF A PATIENT,Code §1.01.685,1.01.685,https://www.clackamas.us/code/appendixa,91459
+D0210 INTRAORAL - COMP SERIES OF RADIOGRAPHIC IMAGES,Code §1.01.686,1.01.686,https://www.clackamas.us/code/appendixa,91535
+D0230 INTRAORAL - PERIAPICAL EACH ADD RADIOGRAPH IMAGE,Code §1.01.687,1.01.687,https://www.clackamas.us/code/appendixa,91614
+D0240 INTRAORAL - OCCLUSAL RADIOGRAPHIC IMAGE,Code §1.01.688,1.01.688,https://www.clackamas.us/code/appendixa,91683
+D0250 EXTRA-ORAL - 2D PROJECTION X-RAY,Code §1.01.689,1.01.689,https://www.clackamas.us/code/appendixa,91745
+D0270 BITEWING - SINGLE RADIOGRAPHIC IMAGE,Code §1.01.690,1.01.690,https://www.clackamas.us/code/appendixa,91811
+D0272 BITEWINGS - TWO RADIOGRAPHIC IMAGES,Code §1.01.691,1.01.691,https://www.clackamas.us/code/appendixa,91876
+D0273 BITEWINGS - THREE RADIOGRAPHIC IMAGES,Code §1.01.692,1.01.692,https://www.clackamas.us/code/appendixa,91943
+D0277 VERTICAL BITEWINGS - 7 TO 8 RADIOGRAPHIC IMAGES,Code §1.01.693,1.01.693,https://www.clackamas.us/code/appendixa,92020
+D0321 OTHER TMJ RADIOGRAPHIC IMAGES BY REPORT,Code §1.01.694,1.01.694,https://www.clackamas.us/code/appendixa,92090
+D0330 PANORAMIC RADIOGRAPHIC IMAGE,Code §1.01.695,1.01.695,https://www.clackamas.us/code/appendixa,92146
+D0411 HBA1C IN-OFFICE POINT OF SERVICE TESTING,Code §1.01.696,1.01.696,https://www.clackamas.us/code/appendixa,92217
+D0460 PULP VITALITY TESTS,Code §1.01.697,1.01.697,https://www.clackamas.us/code/appendixa,92266
+D0470 DIAGNOSTIC CASTS,Code §1.01.698,1.01.698,https://www.clackamas.us/code/appendixa,92312
+D0601 CARIES RISK ASSESSMENT & DOC FINDING LOW RISK,Code §1.01.699,1.01.699,https://www.clackamas.us/code/appendixa,92388
+D0602 CARIES RISK ASSESSMENT & DOC FINDING MOD RISK,Code §1.01.700,1.01.700,https://www.clackamas.us/code/appendixa,92463
+D0603 CARIES RISK ASSESSMENT & DOC FINDING HIGH RISK,Code §1.01.701,1.01.701,https://www.clackamas.us/code/appendixa,92539
+D0999 UNSPECIFIED DIAGNOSTIC PROCEDURE BY REPORT,Code §1.01.702,1.01.702,https://www.clackamas.us/code/appendixa,92611
+D1110 PROPHYLAXIS - ADULT,Code §1.01.703,1.01.703,https://www.clackamas.us/code/appendixa,92658
+D1111 NO CHARGE DENTAL VISIT,Code §1.01.704,1.01.704,https://www.clackamas.us/code/appendixa,92711
+D1208 TOPICAL APPLICATION OF FLUORIDE,Code §1.01.706,1.01.706,https://www.clackamas.us/code/appendixa,92770
+D1310 NUTRITIONAL COUNSELING CONTROL OF DENTAL DISEASE,Code §1.01.707,1.01.707,https://www.clackamas.us/code/appendixa,92848
+D1320 TOBACCO CNSL CONTROL&PREVENTION ORAL DISEASE,Code §1.01.708,1.01.708,https://www.clackamas.us/code/appendixa,92922
+D1330 ORAL HYGIENE INSTRUCTIONS,Code §1.01.709,1.01.709,https://www.clackamas.us/code/appendixa,92977
+D1352 PREV RSN REST MOD HIGH CARIES RISK PT-PERM TOOTH,Code §1.01.710,1.01.710,https://www.clackamas.us/code/appendixa,93055
+D1353 SEALANT REPAIR - PER TOOTH,Code §1.01.711,1.01.711,https://www.clackamas.us/code/appendixa,93111
+D1510 SPACE MAINTAINER - FIXED UNILATERAL - PER QUAD,Code §1.01.712,1.01.712,https://www.clackamas.us/code/appendixa,93187
+"D1516 SPACE MAINTAINER - FIXED - BILATERAL, MAXILLARY""""",Code §1.01.714,1.01.714,https://www.clackamas.us/code/appendixa,93267
+"D1517 SPACE MAINTAINER - FIXED - BILATERAL, MANDIBULAR""""",Code §1.01.715,1.01.715,https://www.clackamas.us/code/appendixa,93348
+D1520 SPACE MAINTAINER - REMOVABLE UNI - PER QUADRANT,Code §1.01.716,1.01.716,https://www.clackamas.us/code/appendixa,93426
+"D1526 SPACE MAINTAIN- REMOVABLE- BILATERAL, MAXILLARY""""",Code §1.01.718,1.01.718,https://www.clackamas.us/code/appendixa,93506
+"D1527 SPACE MAINTAINER - REMOVABLE - BILATERAL, MANDIB""""",Code §1.01.719,1.01.719,https://www.clackamas.us/code/appendixa,93587
+D1553 RE-CEMENT/RE-BOND UNI SPACE MAINTAINR - PER QUAD,Code §1.01.721,1.01.721,https://www.clackamas.us/code/appendixa,93666
+D1556 REMOVAL OF FIXED UNI SPACE MAINTAINER - PER QUAD,Code §1.01.722,1.01.722,https://www.clackamas.us/code/appendixa,93744
+D1557 REMOVAL OF FIXED BILATERAL SPACE MNTNR - MAX,Code §1.01.723,1.01.723,https://www.clackamas.us/code/appendixa,93818
+D1558 REMOVAL FIXED BILATERAL SPACE MAINTAINER - MAND,Code §1.01.724,1.01.724,https://www.clackamas.us/code/appendixa,93895
+D1575 DISTAL SHOE SPACE MNTNER - FIXED UNI - PER QUAD,Code §1.01.725,1.01.725,https://www.clackamas.us/code/appendixa,93972
+D1999 UNSPECIFIED PREVENTIVE PROCEDURE BY REPORT,Code §1.01.726,1.01.726,https://www.clackamas.us/code/appendixa,94045
+D2140 AMALGAM-ONE SURFACE PRIMARY OR PERMANENT,Code §1.01.727,1.01.727,https://www.clackamas.us/code/appendixa,94113
+D2150 AMALGAM-TWO SURFACES PRIMARY OR PERMANENT,Code §1.01.728,1.01.728,https://www.clackamas.us/code/appendixa,94185
+D2160 AMALGAM-THREE SURFACES PRIMARY OR PERMANENT,Code §1.01.729,1.01.729,https://www.clackamas.us/code/appendixa,94259
+D2161 AMALGAM-FOUR/MORE SURFACES PRIMARY/PERMANENT,Code §1.01.730,1.01.730,https://www.clackamas.us/code/appendixa,94334
+D2330 RESIN-BASED COMPOSITE ONE SURFACE ANTERIOR,Code §1.01.731,1.01.731,https://www.clackamas.us/code/appendixa,94407
+D2331 RESIN-BASED COMPOSITE TWO SURFACES ANTERIOR,Code §1.01.732,1.01.732,https://www.clackamas.us/code/appendixa,94481
+D2332 RESIN-BASED COMPOSITE THREE SURFACES ANTERIOR,Code §1.01.733,1.01.733,https://www.clackamas.us/code/appendixa,94557
+D2335 RESIN-BASED COMPOSITE-4/> SURFACES ANTERIOR,Code §1.01.734,1.01.734,https://www.clackamas.us/code/appendixa,94631
+D2390 RESIN-BASED COMPOSITE CROWN ANTERIOR,Code §1.01.735,1.01.735,https://www.clackamas.us/code/appendixa,94698
+D2393 RESIN-BASED COMPOSITE - THREE SURFACES POSTERIOR,Code §1.01.736,1.01.736,https://www.clackamas.us/code/appendixa,94777
+D2394 RESIN COMPOS - FOUR OR MORE SURFACES POSTERIOR,Code §1.01.737,1.01.737,https://www.clackamas.us/code/appendixa,94854
+D2650 INLAY RESIN BASED COMPOSITE ONE SURFACE,Code §1.01.738,1.01.738,https://www.clackamas.us/code/appendixa,94924
+D2740 CROWN - PORCELAIN/CERAMIC,Code §1.01.739,1.01.739,https://www.clackamas.us/code/appendixa,94980
+D2750 CROWN - PORCELAIN FUSED TO HIGH NOBLE METAL,Code §1.01.740,1.01.740,https://www.clackamas.us/code/appendixa,95057
+D2751 CROWN - PORCELAIN FUSED PREDOMINANTLY BASE METAL,Code §1.01.741,1.01.741,https://www.clackamas.us/code/appendixa,95139
+D2752 CROWN - PORCELAIN FUSED TO NOBLE METAL,Code §1.01.742,1.01.742,https://www.clackamas.us/code/appendixa,95211
+D2780 CROWN - 3/4 CAST HIGH NOBLE METAL,Code §1.01.743,1.01.743,https://www.clackamas.us/code/appendixa,95278
+D2781 CROWN - 3/4 CAST PREDOMINATELY BASE METAL,Code §1.01.744,1.01.744,https://www.clackamas.us/code/appendixa,95353
+D2782 CROWN - 3/4 CAST NOBLE METAL,Code §1.01.745,1.01.745,https://www.clackamas.us/code/appendixa,95415
+D2783 CROWN - 3/4 PORCELAIN/CERAMIC,Code §1.01.746,1.01.746,https://www.clackamas.us/code/appendixa,95478
+D2790 CROWN - FULL CAST HIGH NOBLE METAL,Code §1.01.747,1.01.747,https://www.clackamas.us/code/appendixa,95546
+D2791 CROWN - FULL CAST PREDOMINANTLY BASE METAL,Code §1.01.748,1.01.748,https://www.clackamas.us/code/appendixa,95622
+D2792 CROWN - FULL CAST NOBLE METAL,Code §1.01.749,1.01.749,https://www.clackamas.us/code/appendixa,95685
+D2910 RECEMENT INLAY ONLAY/PART COVERAGE RESTORATION,Code §1.01.750,1.01.750,https://www.clackamas.us/code/appendixa,95765
+D2920 RECEMENT CROWN,Code §1.01.751,1.01.751,https://www.clackamas.us/code/appendixa,95810
+D2929 PREFAB PORCELAIN/CERAMIC CROWN - PRIMARY TOOTH,Code §1.01.752,1.01.752,https://www.clackamas.us/code/appendixa,95887
+D2930 PREFABR STAINLESS STEEL CROWN - PRIMARY TOOTH,Code §1.01.753,1.01.753,https://www.clackamas.us/code/appendixa,95963
+D2931 PREFABR STAINLESS STEEL CROWN - PERMANENT TOOTH,Code §1.01.754,1.01.754,https://www.clackamas.us/code/appendixa,96041
+D2932 PREFABRICATED RESIN CROWN,Code §1.01.755,1.01.755,https://www.clackamas.us/code/appendixa,96097
+D2933 PREFABR STAINLESS STEEL CROWN W/RESIN WINDOW,Code §1.01.756,1.01.756,https://www.clackamas.us/code/appendixa,96172
+D2940 PLACEMENT OF INTERIM DIRECT RESTORATION,Code §1.01.757,1.01.757,https://www.clackamas.us/code/appendixa,96242
+D2950 CORE BUILDUP INCLUDING ANY PINS WHEN REQUIRED,Code §1.01.759,1.01.759,https://www.clackamas.us/code/appendixa,96318
+D2951 PIN RETENTION - PER TOOTH ADDITION RESTORATION,Code §1.01.760,1.01.760,https://www.clackamas.us/code/appendixa,96395
+D2952 POST AND CORE ADDITION TO CROWN INDIRECTLY FAB,Code §1.01.761,1.01.761,https://www.clackamas.us/code/appendixa,96471
+D2953 EACH ADDITIONAL INDIRECTLY FAB POST SAME TOOTH,Code §1.01.762,1.01.762,https://www.clackamas.us/code/appendixa,96548
+D2954 PREFABRICATED POST AND CORE IN ADDITION TO CROWN,Code §1.01.763,1.01.763,https://www.clackamas.us/code/appendixa,96627
+D2955 POST REMOVAL,Code §1.01.764,1.01.764,https://www.clackamas.us/code/appendixa,96670
+D2957 EACH ADDITIONAL PREFABRICATED POST - SAME TOOTH,Code §1.01.765,1.01.765,https://www.clackamas.us/code/appendixa,96748
+D2999 UNSPECIFIED RESTORATIVE PROCEDURE BY REPORT,Code §1.01.766,1.01.766,https://www.clackamas.us/code/appendixa,96822
+D3110 PULP CAP - DIRECT,Code §1.01.767,1.01.767,https://www.clackamas.us/code/appendixa,96867
+D3120 PULP CAP - INDIRECT,Code §1.01.768,1.01.768,https://www.clackamas.us/code/appendixa,96917
+D3220 TX PULP-REMV PULP CORONAL DENTINOCEMENTL JUNC,Code §1.01.769,1.01.769,https://www.clackamas.us/code/appendixa,96993
+D3221 PULPAL DEBRIDEMENT PRIMARY AND PERMANENT TEETH,Code §1.01.770,1.01.770,https://www.clackamas.us/code/appendixa,97070
+D3222 PART PULPOTOMY FOR APEXOGENEIS PERM TOOTH,Code §1.01.771,1.01.771,https://www.clackamas.us/code/appendixa,97142
+D3230 PULPAL THERAPY - ANTERIOR PRIMARY TOOTH,Code §1.01.772,1.01.772,https://www.clackamas.us/code/appendixa,97212
+D3240 PULPAL THERAPY - POSTERIOR PRIMARY TOOTH,Code §1.01.773,1.01.773,https://www.clackamas.us/code/appendixa,97283
+D3310 ENDODONTIC THERAPY ANTERIOR TOOTH,Code §1.01.774,1.01.774,https://www.clackamas.us/code/appendixa,97347
+D3320 ENDODONTIC THERAPY PREMOLAR TOOTH,Code §1.01.775,1.01.775,https://www.clackamas.us/code/appendixa,97414
+D3330 ENDODONTIC THERAPY MOLAR TOOTH,Code §1.01.776,1.01.776,https://www.clackamas.us/code/appendixa,97478
+D3331 TREATMENT RC OBSTRUCTION; NON-SURGICAL ACCESS,Code §1.01.777,1.01.777,https://www.clackamas.us/code/appendixa,97557
+D3999 UNSPECIFIED ENDODONTIC PROCEDURE BY REPORT,Code §1.01.778,1.01.778,https://www.clackamas.us/code/appendixa,97630
+D4211 GINGIVECT/PLSTY 1-3 CNTIG/TOOTH BOUND SPACE-QUAD,Code §1.01.779,1.01.779,https://www.clackamas.us/code/appendixa,97706
+D4240 GING FLAP PROC-4/>CONTIG TH/TOOTH BND SPS/QUAD,Code §1.01.780,1.01.780,https://www.clackamas.us/code/appendixa,97783
+D4249 CLINICAL CROWN LENGTHENING - HARD TISSUE,Code §1.01.781,1.01.781,https://www.clackamas.us/code/appendixa,97857
+D4341 PRDONTAL SCALING&ROOT PLANING 4/MORE TEETH-QUAD,Code §1.01.783,1.01.783,https://www.clackamas.us/code/appendixa,97938
+D4342 PRDONTAL SCALING&ROOT PLANING 1-3 TEETH-QUAD,Code §1.01.784,1.01.784,https://www.clackamas.us/code/appendixa,98013
+D4355 FULL MOUTH DEB ENABLE COMP PDL EVAL & DX SUBS V,Code §1.01.785,1.01.785,https://www.clackamas.us/code/appendixa,98091
+D4910 PERIODONTAL MAINTENANCE,Code §1.01.786,1.01.786,https://www.clackamas.us/code/appendixa,98145
+D4999 UNSPECIFIED PERIODONTAL PROCEDURE BY REPORT,Code §1.01.787,1.01.787,https://www.clackamas.us/code/appendixa,98219
+D5110 COMPLETE DENTURE - MAXILLARY,Code §1.01.788,1.01.788,https://www.clackamas.us/code/appendixa,98275
+D5120 COMPLETE DENTURE - MANDIBULAR,Code §1.01.789,1.01.789,https://www.clackamas.us/code/appendixa,98338
+D5130 IMMEDIATE DENTURE - MAXILLARY,Code §1.01.790,1.01.790,https://www.clackamas.us/code/appendixa,98401
+D5140 IMMEDIATE DENTURE - MANDIBULAR,Code §1.01.791,1.01.791,https://www.clackamas.us/code/appendixa,98465
+D5211 MAXILLARY PARTIAL DENTURE - RESIN BASE,Code §1.01.792,1.01.792,https://www.clackamas.us/code/appendixa,98537
+D5212 MANDIBULAR PARTIAL DENTURE - RESIN BASE,Code §1.01.793,1.01.793,https://www.clackamas.us/code/appendixa,98610
+D5213 MAXILLARY PARTIAL DENTURE - CAST METAL FRAMEWORK,Code §1.01.794,1.01.794,https://www.clackamas.us/code/appendixa,98692
+D5214 MANDIBULAR PRTL DENTURE - CAST METAL FRAMEWORK,Code §1.01.795,1.01.795,https://www.clackamas.us/code/appendixa,98772
+D5410 ADJUST COMPLETE DENTURE - MAXILLARY,Code §1.01.797,1.01.797,https://www.clackamas.us/code/appendixa,98841
+D5411 ADJUST COMPLETE DENTURE - MANDIBULAR,Code §1.01.798,1.01.798,https://www.clackamas.us/code/appendixa,98908
+D5421 ADJUST PARTIAL DENTURE - MAXILLARY,Code §1.01.799,1.01.799,https://www.clackamas.us/code/appendixa,98973
+D5422 ADJUST PARTIAL DENTURE - MANDIBULAR,Code §1.01.800,1.01.800,https://www.clackamas.us/code/appendixa,99039
+D5520 REPLACE MISSING/BROKEN TEETH - COMPLETE DENTURE,Code §1.01.802,1.01.802,https://www.clackamas.us/code/appendixa,99117
+D5611 REPAIR RESIN PARTIAL DENTURE BASE MANDIBULAR,Code §1.01.804,1.01.804,https://www.clackamas.us/code/appendixa,99192
+D5612 REPAIR RESIN PARTIAL DENTURE BASE MAXILLARY,Code §1.01.805,1.01.805,https://www.clackamas.us/code/appendixa,99266
+D5621 REPAIR CAST PARTIAL FRAMEWORK MANDIBULAR,Code §1.01.807,1.01.807,https://www.clackamas.us/code/appendixa,99337
+D5622 REPAIR CAST PARTIAL FRAMEWORK MAXILLARY,Code §1.01.808,1.01.808,https://www.clackamas.us/code/appendixa,99407
+D5630 REPAIR OR REPLACE BROKEN CLASP - PER TOOTH,Code §1.01.809,1.01.809,https://www.clackamas.us/code/appendixa,99480
+D5640 REPLACE BROKEN TEETH PARTIAL DENTURE PER TOOTH,Code §1.01.810,1.01.810,https://www.clackamas.us/code/appendixa,99557
+D5650 ADD TOOTH TO EXISTING PARTIAL DENTURE,Code §1.01.811,1.01.811,https://www.clackamas.us/code/appendixa,99625
+D5660 ADD CLASP TO EXISTING PARTIAL DENTURE-PER TOOTH,Code §1.01.812,1.01.812,https://www.clackamas.us/code/appendixa,99703
+D5670 REPLACE ALL TEETH&ACRYLIC CAST METAL FRMEWRK MAX,Code §1.01.813,1.01.813,https://www.clackamas.us/code/appendixa,99782
+D5671 REPLACE ALL TEETH&ACRYLIC CAST METL FRMEWRK MAND,Code §1.01.814,1.01.814,https://www.clackamas.us/code/appendixa,99861
+D5710 REBASE COMPLETE MAXILLARY DENTURE,Code §1.01.815,1.01.815,https://www.clackamas.us/code/appendixa,99925
+D5711 REBASE COMPLETE MANDIBULAR DENTURE,Code §1.01.816,1.01.816,https://www.clackamas.us/code/appendixa,99990
+D5720 REBASE MAXILLARY PARTIAL DENTURE,Code §1.01.817,1.01.817,https://www.clackamas.us/code/appendixa,100053
+D5721 REBASE MANDIBULAR PARTIAL DENTURE,Code §1.01.818,1.01.818,https://www.clackamas.us/code/appendixa,100117
+D5750 RELINE COMPLETE MAXILLARY DENTURE INDIRECT,Code §1.01.819,1.01.819,https://www.clackamas.us/code/appendixa,100190
+D5751 RELINE COMPLETE MANDIBULAR DENTURE INDIRECT,Code §1.01.820,1.01.820,https://www.clackamas.us/code/appendixa,100264
+D5760 RELINE MAXILLARY PARTIAL DENTURE INDIRECT,Code §1.01.821,1.01.821,https://www.clackamas.us/code/appendixa,100336
+D5761 RELINE MANDIBULAR PARTIAL DENTURE INDIRECT,Code §1.01.822,1.01.822,https://www.clackamas.us/code/appendixa,100409
+D5810 INTERIM COMPLETE DENTURE MAXILLARY,Code §1.01.823,1.01.823,https://www.clackamas.us/code/appendixa,100474
+D5811 INTERIM COMPLETE DENTURE MANDIBULAR,Code §1.01.824,1.01.824,https://www.clackamas.us/code/appendixa,100543
+D5820 INTERIM PARTIAL DENTURE MAXILLARY,Code §1.01.825,1.01.825,https://www.clackamas.us/code/appendixa,100610
+D5821 INTERIM PARTIAL DENTURE MANDIBULAR,Code §1.01.826,1.01.826,https://www.clackamas.us/code/appendixa,100675
+D5850 TISSUE CONDITIONING MAXILLARY,Code §1.01.827,1.01.827,https://www.clackamas.us/code/appendixa,100735
+D5851 TISSUE CONDITIONING MANDIBULAR,Code §1.01.828,1.01.828,https://www.clackamas.us/code/appendixa,100796
+D5899 UNS REMOVABLE PROSTHODONTIC PROCEDURE REPORT,Code §1.01.829,1.01.829,https://www.clackamas.us/code/appendixa,100871
+D5999 UNSPECIFIED MAXILLOFACIAL PROSTHESIS BY REPORT,Code §1.01.830,1.01.830,https://www.clackamas.us/code/appendixa,100945
+D6210 PONTIC - CAST HIGH NOBLE METAL,Code §1.01.831,1.01.831,https://www.clackamas.us/code/appendixa,101003
+D6211 PONTIC - CAST PREDOMINANTLY BASE METAL,Code §1.01.832,1.01.832,https://www.clackamas.us/code/appendixa,101075
+D6212 PONTIC - CAST NOBLE METAL,Code §1.01.833,1.01.833,https://www.clackamas.us/code/appendixa,101134
+D6240 PONTIC - PORCELAIN FUSED TO HIGH NOBLE METAL,Code §1.01.834,1.01.834,https://www.clackamas.us/code/appendixa,101212
+D6241 PONTIC - PORCELN FUSED PREDOMINANTLY BASE METAL,Code §1.01.835,1.01.835,https://www.clackamas.us/code/appendixa,101293
+D6242 PONTIC - PORCELAIN FUSED TO NOBLE METAL,Code §1.01.836,1.01.836,https://www.clackamas.us/code/appendixa,101366
+D6245 PONTIC - PORCELAIN/CERAMIC,Code §1.01.837,1.01.837,https://www.clackamas.us/code/appendixa,101426
+D6740 RETAINER CROWN - PORCELAIN/CERAMIC,Code §1.01.838,1.01.838,https://www.clackamas.us/code/appendixa,101494
+D6750 RETAINER CROWN - PORCELAIN FUSED HI NOBLE METAL,Code §1.01.839,1.01.839,https://www.clackamas.us/code/appendixa,101575
+D6751 RETAINER CROWN-PORCELAIN FUSED PDMT BASE METAL,Code §1.01.840,1.01.840,https://www.clackamas.us/code/appendixa,101655
+D6752 RETAINER CROWN - PORCELAIN FUSED TO NOBLE METAL,Code §1.01.841,1.01.841,https://www.clackamas.us/code/appendixa,101736
+D6790 RETAINER CROWN - FULL CAST HIGH NOBLE METAL,Code §1.01.842,1.01.842,https://www.clackamas.us/code/appendixa,101813
+D6791 RETAINER CROWN-FULL CAST PREDOMINANTLY BASE METL,Code §1.01.843,1.01.843,https://www.clackamas.us/code/appendixa,101895
+D6792 RETAINER CROWN - FULL CAST NOBLE METAL,Code §1.01.844,1.01.844,https://www.clackamas.us/code/appendixa,101967
+D6930 RECEMENT FIXED PARTIAL DENTURE,Code §1.01.845,1.01.845,https://www.clackamas.us/code/appendixa,102031
+D6999 UNSPECIFIED FIXED PROSTHODONTIC PROCEDURE REPORT,Code §1.01.847,1.01.847,https://www.clackamas.us/code/appendixa,102110
+D7111 EXTRACTION CORONAL REMNANTS-PRIMARY TOOTH,Code §1.01.849,1.01.849,https://www.clackamas.us/code/appendixa,102179
+D7140 EXTRACTION ERUPTED TOOTH OR EXPOSED ROOT,Code §1.01.850,1.01.850,https://www.clackamas.us/code/appendixa,102250
+D7210 EXTRACTION ERU TOOTH RQR REMV BONE &/SECTN TOOTH,Code §1.01.851,1.01.851,https://www.clackamas.us/code/appendixa,102329
+D7220 REMOVAL OF IMPACTED TOOTH - SOFT TISSUE,Code §1.01.852,1.01.852,https://www.clackamas.us/code/appendixa,102399
+D7230 REMOVAL OF IMPACTED TOOTH - PARTIALLY BONY,Code §1.01.853,1.01.853,https://www.clackamas.us/code/appendixa,102472
+D7240 REMOVAL OF IMPACTED TOOTH - COMPLETELY BONY,Code §1.01.854,1.01.854,https://www.clackamas.us/code/appendixa,102546
+D7241 REMV IMP TOOTH - CMPL BONY W/UNUSUAL SURG COMPS,Code §1.01.855,1.01.855,https://www.clackamas.us/code/appendixa,102624
+D7250 REMOVAL OF RESIDUAL TOOTH ROOTS,Code §1.01.856,1.01.856,https://www.clackamas.us/code/appendixa,102686
+D7310 ALVEOLOPLASTY W/EXTRACTION 4/> TEETH/SPACE QUAD,Code §1.01.857,1.01.857,https://www.clackamas.us/code/appendixa,102764
+D7311 ALVEOLOPLSTY CONJNC XTRACT 1-3 TEETH/SPACES QUAD,Code §1.01.858,1.01.858,https://www.clackamas.us/code/appendixa,102843
+D7320 ALVEOLOPLASTY NOT W/EXTRACTIONS 4/> TEETH/SPACE,Code §1.01.859,1.01.859,https://www.clackamas.us/code/appendixa,102921
+D7321 ALVEOLOPLSTY NOT CNJNC XTRCT 1-3 TEETH/SPCE QUAD,Code §1.01.860,1.01.860,https://www.clackamas.us/code/appendixa,103000
+D7510 INCISION & DRAINAGE ABSCESS-INTRAORAL SOFT TISS,Code §1.01.861,1.01.861,https://www.clackamas.us/code/appendixa,103078
+D7511 I & D ABSCESS INTRAORAL SOFT TISSUE COMPLICATED,Code §1.01.862,1.01.862,https://www.clackamas.us/code/appendixa,103156
+D7521 I & D ABSCESS EXTRAORAL SOFT TISSUE COMPLICATED,Code §1.01.863,1.01.863,https://www.clackamas.us/code/appendixa,103234
+D7999 UNSPECIFIED ORAL SURGERY PROCEDURE BY REPORT,Code §1.01.865,1.01.865,https://www.clackamas.us/code/appendixa,103312
+D8660 PREORTHODONTIC TREATMENT VISIT,Code §1.01.866,1.01.866,https://www.clackamas.us/code/appendixa,103370
+D8695 REMV FIX ORTHODONT APPLINC RSN OTH THAN CMPL TX,Code §1.01.867,1.01.867,https://www.clackamas.us/code/appendixa,103448
+D9110 PALLIATIVE TREATMENT OF DENTAL PAIN - PER VISIT,Code §1.01.868,1.01.868,https://www.clackamas.us/code/appendixa,103523
+D9120 FIXED PARTIAL DENTURE SECTIONING,Code §1.01.869,1.01.869,https://www.clackamas.us/code/appendixa,103586
+D9210 LOCAL ANES-NOT CONJUNCTION W/OP/SURGICAL PROC,Code §1.01.870,1.01.870,https://www.clackamas.us/code/appendixa,103662
+D9215 LOCAL ANESTHESIA CONJUCTION OPERATIVE/SURG PROC,Code §1.01.871,1.01.871,https://www.clackamas.us/code/appendixa,103739
+D9230 INHALATION OF NITROUS OXIDE/ANALGESIA ANXIOLYSIS,Code §1.01.872,1.01.872,https://www.clackamas.us/code/appendixa,103817
+D9310 CONSULT DX SERV DENT/PHY NOT REQUESTING DENT/PHY,Code §1.01.873,1.01.873,https://www.clackamas.us/code/appendixa,103896
+D9430 OFFICE VISIT OBSERVATION NO OTHER SRVC PERFORMED,Code §1.01.874,1.01.874,https://www.clackamas.us/code/appendixa,103975
+D9920 BEHAVIOR MANAGEMENT BY REPORT,Code §1.01.875,1.01.875,https://www.clackamas.us/code/appendixa,104032
+D9930 TX COMPLICATIONS - UNUSUAL CIRCUMSTANCES REPORT,Code §1.01.876,1.01.876,https://www.clackamas.us/code/appendixa,104107
+D9951 OCCLUSAL ADJUSTMENT - LIMITED,Code §1.01.877,1.01.877,https://www.clackamas.us/code/appendixa,104167
+D9952 OCCLUSAL ADJUSTMENT - COMPLETE,Code §1.01.878,1.01.878,https://www.clackamas.us/code/appendixa,104228
+D9971 ODONTOPLASTY - PER TOOTH,Code §1.01.879,1.01.879,https://www.clackamas.us/code/appendixa,104286
+D9992 DENTAL CASE MANAGEMENT - CARE COORDINATION,Code §1.01.880,1.01.880,https://www.clackamas.us/code/appendixa,104359
+D9993 DENTAL CASE MANAGEMENT - MOTIVATIONAL INTV,Code §1.01.881,1.01.881,https://www.clackamas.us/code/appendixa,104431
+D9995 TELEDENTISTRY - SYNCHRONOUS; REAL-TIME ENCOUNTER,Code §1.01.882,1.01.882,https://www.clackamas.us/code/appendixa,104509
+D9999 UNSPECIFIED ADJUNCTIVE PROCEDURE BY REPORT,Code §1.01.883,1.01.883,https://www.clackamas.us/code/appendixa,104582
+DEN15 READY TO START PERIO MAINTENANCE HM,Code §1.01.884,1.01.884,https://www.clackamas.us/code/appendixa,104645
+EA150 CHRONIC COND - IND TEACHING,Code §1.01.885,1.01.885,https://www.clackamas.us/code/appendixa,104700
+EA151 CHRONIC COND - CASE MGMT,Code §1.01.886,1.01.886,https://www.clackamas.us/code/appendixa,104752
+EX021 FLUORIDE VARNISH,Code §1.01.887,1.01.887,https://www.clackamas.us/code/appendixa,104796
+G0008 ADMIN INFLUENZA VIRUS VAC,Code §1.01.888,1.01.888,https://www.clackamas.us/code/appendixa,104851
+G0009 ADMIN PNEUMOCOCCAL VACCINE,Code §1.01.889,1.01.889,https://www.clackamas.us/code/appendixa,104907
+G0010 ADMIN HEPATITIS B VACCINE,Code §1.01.890,1.01.890,https://www.clackamas.us/code/appendixa,104962
+G0101 CA SCREEN;PELVIC/BREAST EXAM,Code §1.01.891,1.01.891,https://www.clackamas.us/code/appendixa,105020
+G0102 PROSTATE CA SCREENING; DRE,Code §1.01.892,1.01.892,https://www.clackamas.us/code/appendixa,105077
+G0176 OPPS/PHP/IOP; ACTIVITY THRPY,Code §1.01.893,1.01.893,https://www.clackamas.us/code/appendixa,105136
+G0177 OPPS/PHP/IOP; TRAIN & EDUC,Code §1.01.894,1.01.894,https://www.clackamas.us/code/appendixa,105193
+G0179 MD RECERTIFICATION HHA PT,Code §1.01.895,1.01.895,https://www.clackamas.us/code/appendixa,105249
+G0180 MD CERTIFICATION HHA PATIENT,Code §1.01.896,1.01.896,https://www.clackamas.us/code/appendixa,105305
+G0181 HOME HEALTH CARE SUPERVISION,Code §1.01.897,1.01.897,https://www.clackamas.us/code/appendixa,105361
+G0247 ROUTINE FOOTCARE PT W LOPS,Code §1.01.898,1.01.898,https://www.clackamas.us/code/appendixa,105415
+G0333 DISPENSE FEE INITIAL 30 DAY,Code §1.01.899,1.01.899,https://www.clackamas.us/code/appendixa,105475
+G0396 ALCOHOL/SUBS INTERV 15-30MN,Code §1.01.900,1.01.900,https://www.clackamas.us/code/appendixa,105532
+G0397 ALCOHOL/SUBS INTERV >30 MIN,Code §1.01.901,1.01.901,https://www.clackamas.us/code/appendixa,105590
+G0402 INITIAL PREVENTIVE EXAM,Code §1.01.902,1.01.902,https://www.clackamas.us/code/appendixa,105644
+"G0438 PPPS, INITIAL VISIT",Code §1.01.903,1.01.903,https://www.clackamas.us/code/appendixa,105694
+"G0439 PPPS, SUBSEQ VISIT",Code §1.01.904,1.01.904,https://www.clackamas.us/code/appendixa,105743
+G0442 ANNUAL ALCOHOL SCREEN 15 MIN,Code §1.01.905,1.01.905,https://www.clackamas.us/code/appendixa,105802
+G0444 DEPRESSION SCREEN ANNUAL,Code §1.01.906,1.01.906,https://www.clackamas.us/code/appendixa,105854
+G0447 BEHAVIOR COUNSEL OBESITY 15M,Code §1.01.907,1.01.907,https://www.clackamas.us/code/appendixa,105912
+G0466 FQHC VISIT NEW PATIENT,Code §1.01.908,1.01.908,https://www.clackamas.us/code/appendixa,105965
+"G0467 FQHC VISIT, ESTAB PT",Code §1.01.909,1.01.909,https://www.clackamas.us/code/appendixa,106013
+"G0468 FQHC VISIT, IPPE OR AWV",Code §1.01.910,1.01.910,https://www.clackamas.us/code/appendixa,106064
+"G0469 FQHC VISIT, MH NEW PT",Code §1.01.911,1.01.911,https://www.clackamas.us/code/appendixa,106113
+"G0470 FQHC VISIT, MH ESTAB PT",Code §1.01.912,1.01.912,https://www.clackamas.us/code/appendixa,106164
+G8431 POS CLIN DEPRES SCRN F/U DOC,Code §1.01.913,1.01.913,https://www.clackamas.us/code/appendixa,106220
+"G9001 MCCD, INITIAL RATE",Code §1.01.914,1.01.914,https://www.clackamas.us/code/appendixa,106266
+"G9002 MCCD,MAINTENANCE RATE",Code §1.01.915,1.01.915,https://www.clackamas.us/code/appendixa,106321
+"G9005 MCCD, RISK ADJ, MAINTENANCE",Code §1.01.916,1.01.916,https://www.clackamas.us/code/appendixa,106382
+"G9006 MCCD, HOME MONITORING",Code §1.01.917,1.01.917,https://www.clackamas.us/code/appendixa,106437
+"G9011 MCCD, RISK ADJ, LEVEL 5",Code §1.01.918,1.01.918,https://www.clackamas.us/code/appendixa,106494
+G9012 OTHER SPECIFIED CASE MGMT,Code §1.01.919,1.01.919,https://www.clackamas.us/code/appendixa,106553
+H0002 BEHAVIORAL HEALTH SCREENING TO DETERMINE ELIGIBILITY FOR ADMISSION TO TREATMENT PROGRAM,Code §1.01.920,1.01.920,https://www.clackamas.us/code/appendixa,106668
+H0023 BEHAVIORAL HEALTH OUTREACH SERVICE,Code §1.01.921,1.01.921,https://www.clackamas.us/code/appendixa,106736
+H0032 MH SVC PLAN DEV BY NON-MD,Code §1.01.922,1.01.922,https://www.clackamas.us/code/appendixa,106795
+H0034 MED TRNG & SUPPORT PER 15MIN,Code §1.01.923,1.01.923,https://www.clackamas.us/code/appendixa,106851
+H0036 COMM PSY FACE-FACE PER 15MIN,Code §1.01.924,1.01.924,https://www.clackamas.us/code/appendixa,106909
+H0048 SPEC COLL NON-BLOOD:A/D TEST,Code §1.01.925,1.01.925,https://www.clackamas.us/code/appendixa,106965
+"H2021 COM WRAP-AROUND SV, 15 MIN",Code §1.01.926,1.01.926,https://www.clackamas.us/code/appendixa,107019
+"H2027 PSYCHOED SVC, PER 15 MIN",Code §1.01.927,1.01.927,https://www.clackamas.us/code/appendixa,107071
+"H2032 ACTIVITY THERAPY, PER 15 MIN",Code §1.01.928,1.01.928,https://www.clackamas.us/code/appendixa,107133
+J0558 PENG BENZATHINE/PROCAINE INJ,Code §1.01.929,1.01.929,https://www.clackamas.us/code/appendixa,107195
+J0561 PENICILLIN G BENZATHINE INJ,Code §1.01.930,1.01.930,https://www.clackamas.us/code/appendixa,107254
+"J0578 PR INJ BRIXADI, MORE THAN 7 DAY",Code §1.01.931,1.01.931,https://www.clackamas.us/code/appendixa,107317
+J0696 CEFTRIAXONE SODIUM INJECTION,Code §1.01.932,1.01.932,https://www.clackamas.us/code/appendixa,107382
+"J0885 EPOETIN ALFA, NON-ESRD",Code §1.01.933,1.01.933,https://www.clackamas.us/code/appendixa,107436
+J1050 PR MEDROXYPROGESTERONE ACETATE,Code §1.01.934,1.01.934,https://www.clackamas.us/code/appendixa,107498
+J1071 INJ TESTOSTERONE CYPIONATE,Code §1.01.935,1.01.935,https://www.clackamas.us/code/appendixa,107556
+J1100 DEXAMETHASONE SODIUM PHOS,Code §1.01.936,1.01.936,https://www.clackamas.us/code/appendixa,107613
+J1110 INJ DIHYDROERGOTAMINE MESYLT,Code §1.01.937,1.01.937,https://www.clackamas.us/code/appendixa,107673
+J1380 ESTRADIOL VALERATE 10 MG INJ,Code §1.01.938,1.01.938,https://www.clackamas.us/code/appendixa,107734
+J1631 HALOPERIDOL DECANOATE INJ,Code §1.01.939,1.01.939,https://www.clackamas.us/code/appendixa,107792
+J1885 KETOROLAC TROMETHAMINE INJ,Code §1.01.940,1.01.940,https://www.clackamas.us/code/appendixa,107850
+J2001 LIDOCAINE INJECTION,Code §1.01.941,1.01.941,https://www.clackamas.us/code/appendixa,107901
+"J2315 NALTREXONE, DEPOT FORM",Code §1.01.942,1.01.942,https://www.clackamas.us/code/appendixa,107955
+J2788 RHO D IMMUNE GLOBULIN 50 MCG,Code §1.01.943,1.01.943,https://www.clackamas.us/code/appendixa,108017
+J2790 RHO D IMMUNE GLOBULIN INJ,Code §1.01.944,1.01.944,https://www.clackamas.us/code/appendixa,108075
+"J2794 INJ RISPERDAL CONSTA, 0.5 MG",Code §1.01.945,1.01.945,https://www.clackamas.us/code/appendixa,108136
+J2796 ROMIPLOSTIM INJECTION,Code §1.01.946,1.01.946,https://www.clackamas.us/code/appendixa,108189
+"J2802 PR INJ, ROMIPLOSTIM 1 MICROGRAM",Code §1.01.947,1.01.947,https://www.clackamas.us/code/appendixa,108254
+J3301 TRIAMCINOLONE ACET INJ NOS,Code §1.01.948,1.01.948,https://www.clackamas.us/code/appendixa,108314
+J3420 VITAMIN B12 INJECTION,Code §1.01.949,1.01.949,https://www.clackamas.us/code/appendixa,108367
+J3490 DRUGS UNCLASSIFIED INJECTION,Code §1.01.950,1.01.950,https://www.clackamas.us/code/appendixa,108427
+J7295 ETH ESTR AND ETON MONTHLY,Code §1.01.951,1.01.951,https://www.clackamas.us/code/appendixa,108480
+"J7298 MIRENA, 52 MG",Code §1.01.952,1.01.952,https://www.clackamas.us/code/appendixa,108527
+J7300 INTRAUT COPPER CONTRACEPTIVE,Code §1.01.953,1.01.953,https://www.clackamas.us/code/appendixa,108589
+"J7301 SKYLA, 13.5 MG",Code §1.01.954,1.01.954,https://www.clackamas.us/code/appendixa,108634
+J7303 CONTRACEPTIVE VAGINAL RING,Code §1.01.955,1.01.955,https://www.clackamas.us/code/appendixa,108694
+J7304 CONTRACEPTIVE HORMONE PATCH,Code §1.01.956,1.01.956,https://www.clackamas.us/code/appendixa,108755
+J7307 ETONOGESTREL IMPLANT SYSTEM,Code §1.01.957,1.01.957,https://www.clackamas.us/code/appendixa,108815
+J7613 PR ALBUTEROL NON-COMP UNIT,Code §1.01.958,1.01.958,https://www.clackamas.us/code/appendixa,108875
+J7620 ALBUTEROL IPRATROP NON-COMP,Code §1.01.959,1.01.959,https://www.clackamas.us/code/appendixa,108934
+J7644 IPRATROPIUM BROMIDE NON-COMP,Code §1.01.960,1.01.960,https://www.clackamas.us/code/appendixa,108994
+J8499 ORAL PRESCRIP DRUG NON CHEMO,Code §1.01.961,1.01.961,https://www.clackamas.us/code/appendixa,109054
+J9260 INJ METHOTREXATE SODIUM 50MG,Code §1.01.962,1.01.962,https://www.clackamas.us/code/appendixa,109110
+L1812 KO ELASTIC W/JOINTS PRE OTS,Code §1.01.963,1.01.963,https://www.clackamas.us/code/appendixa,109169
+L1902 AFO ANKLE GAUNTLET PRE OTS,Code §1.01.964,1.01.964,https://www.clackamas.us/code/appendixa,109228
+L1906 AFO MULTILIG ANK SUP PRE OTS,Code §1.01.965,1.01.965,https://www.clackamas.us/code/appendixa,109289
+L3710 EO ELAS W/METAL JNTS PRE OTS,Code §1.01.966,1.01.966,https://www.clackamas.us/code/appendixa,109350
+L3908 WHO COCK-UP NONMOLDE PRE OTS,Code §1.01.967,1.01.967,https://www.clackamas.us/code/appendixa,109412
+LAS279 COVID BINAX NOW POCT,Code §1.01.968,1.01.968,https://www.clackamas.us/code/appendixa,109466
+"LBS842 HGBA1C FINGERSTICK, POCT [D0411]",Code §1.01.969,1.01.969,https://www.clackamas.us/code/appendixa,109531
+"LES010 COVID-19, ID NOW, ABBOTT (POCT)",Code §1.01.970,1.01.970,https://www.clackamas.us/code/appendixa,109593
+LES225 QUICKVUE® SARS RAPID ANTIGEN POCT,Code §1.01.971,1.01.971,https://www.clackamas.us/code/appendixa,109657
+LP008 OVA AND PARASITES,Code §1.01.972,1.01.972,https://www.clackamas.us/code/appendixa,109706
+"LP019 CULTURE, AEROBIC AND ANAEROBIC W/GRAM STAIN",Code §1.01.973,1.01.973,https://www.clackamas.us/code/appendixa,109782
+LP030 EPSTEIN-BARR VIRUS PANEL,Code §1.01.974,1.01.974,https://www.clackamas.us/code/appendixa,109839
+"LP038 GTT, GESTATIONAL, 3 HR,4 SPEC (100G)",Code §1.01.975,1.01.975,https://www.clackamas.us/code/appendixa,109908
+LP040 VITAMIN B12 & FOLATE,Code §1.01.976,1.01.976,https://www.clackamas.us/code/appendixa,109961
+"LP042 THYROID AUTOANTIBODIES (TBG, TPO)",Code §1.01.977,1.01.977,https://www.clackamas.us/code/appendixa,110024
+LP044 IRON PANEL W TOTAL IRON BINDING CAPACITY,Code §1.01.978,1.01.978,https://www.clackamas.us/code/appendixa,110094
+LP047 ABO GROUP & RH TYPE,Code §1.01.979,1.01.979,https://www.clackamas.us/code/appendixa,110143
+"LP053 PTH, INTACT AND CALCIUM",Code §1.01.980,1.01.980,https://www.clackamas.us/code/appendixa,110196
+LP067 HIV 1 VIRTUALPHENOTYPE (TM) FOR DRUG RESISTANCE T*,Code §1.01.981,1.01.981,https://www.clackamas.us/code/appendixa,110279
+LP075 TISSUE TRANSGLUTAMINASE (TTG) IGG/IGA,Code §1.01.982,1.01.982,https://www.clackamas.us/code/appendixa,110350
+"LP078 HEP C RNA QT, RT PCR W/RFLX GENO LIPA",Code §1.01.983,1.01.983,https://www.clackamas.us/code/appendixa,110420
+LP079 CHLAMYDIA/GONORRHOEAE NAA URINE/SWAB,Code §1.01.984,1.01.984,https://www.clackamas.us/code/appendixa,110490
+"LP082 HEPATITIS C VIRAL RNA, QUALITATIVE PCR WITH REFLE*",Code §1.01.985,1.01.985,https://www.clackamas.us/code/appendixa,110573
+"LP086 DRUG SCREENING PANEL 10 + ETHANOL, URINE",Code §1.01.986,1.01.986,https://www.clackamas.us/code/appendixa,110647
+"LP087 DRUG SCREEN PANEL 10, URINE",Code §1.01.987,1.01.987,https://www.clackamas.us/code/appendixa,110705
+LP093 MATERNAL SERUM SCREEN 4,Code §1.01.988,1.01.988,https://www.clackamas.us/code/appendixa,110761
+LP1058 OVA AND PARASITES W/ GIARDIA,Code §1.01.989,1.01.989,https://www.clackamas.us/code/appendixa,110823
+LP1059 GC/CT BY NUCLEIC ACID AMPLIFICATION,Code §1.01.990,1.01.990,https://www.clackamas.us/code/appendixa,110892
+LP1067 ANCA PROFILE WITH MPO AND PR3,Code §1.01.991,1.01.991,https://www.clackamas.us/code/appendixa,110955
+"LP1093 CHLAMYDIA + GONORRHOEAE + TRICH, NAA",Code §1.01.992,1.01.992,https://www.clackamas.us/code/appendixa,111022
+"LP1095 PAIN MGMT SCR PROFILE (14 DRUGS), URINE",Code §1.01.993,1.01.993,https://www.clackamas.us/code/appendixa,111095
+LP1102 TESTICULAR FUNCTION PROFILE 1,Code §1.01.994,1.01.994,https://www.clackamas.us/code/appendixa,111156
+LP1116 ALLERGEN FOOD PROFILE BASIC (10),Code §1.01.995,1.01.995,https://www.clackamas.us/code/appendixa,111223
+"LP114 TESTOSTERONE, FREE AND TOTAL",Code §1.01.996,1.01.996,https://www.clackamas.us/code/appendixa,111284
+"LP1143 CMV ABS, IGG/IGM",Code §1.01.997,1.01.997,https://www.clackamas.us/code/appendixa,111334
+LP1179 1ST TRIMESTER SCREEN WITH NUCHAL TRANSLUCENCY,Code §1.01.998,1.01.998,https://www.clackamas.us/code/appendixa,111413
+"LP1184 TESTOSTERONE, FREE-MASS SPECTRMTRY/EQUILIBRIUM DIALYSIS",Code §1.01.999,1.01.999,https://www.clackamas.us/code/appendixa,111500
+"LP1219 PAIN MGMT PROFILE (13 DRUGS), URINE",Code §1.01.1000,1.01.1000,https://www.clackamas.us/code/appendixa,111566
+LP1224 CELIAC DISEASE COMPLETE PANEL,Code §1.01.1001,1.01.1001,https://www.clackamas.us/code/appendixa,111630
+"LP1225 URINE SODIUM, CHLORIDE, POTASSIUM",Code §1.01.1002,1.01.1002,https://www.clackamas.us/code/appendixa,111699
+"LP1255 CHLAMYDIA/GONOCOCCUS, NAA WITH CONFIRM",Code §1.01.1003,1.01.1003,https://www.clackamas.us/code/appendixa,111772
+LP1261 NMR LIPOPROFILE,Code §1.01.1004,1.01.1004,https://www.clackamas.us/code/appendixa,111822
+"LP1273 PAP LIQ BASED, HPV W/ RFX HPV 16/18",Code §1.01.1005,1.01.1005,https://www.clackamas.us/code/appendixa,111892
+"LP1285 BACTERIAL VAGINOSIS (SIALIDASE), TV(NAA) VAG YEAST CULT",Code §1.01.1006,1.01.1006,https://www.clackamas.us/code/appendixa,111983
+LP1297 CELIAC DISEASE ANTIBODY SCREEN,Code §1.01.1007,1.01.1007,https://www.clackamas.us/code/appendixa,112049
+LP1301 CMP + LIPID PANEL,Code §1.01.1008,1.01.1008,https://www.clackamas.us/code/appendixa,112101
+LP1302 PRENATAL PANEL,Code §1.01.1009,1.01.1009,https://www.clackamas.us/code/appendixa,112150
+LP1304 UDS 5 DRUG BUND (L789297),Code §1.01.1010,1.01.1010,https://www.clackamas.us/code/appendixa,112210
+LP1305 AFP WITH AFP-L3%,Code §1.01.1011,1.01.1011,https://www.clackamas.us/code/appendixa,112258
+LP1306 CT/GC NAA RECTAL OR PHARYNGEAL,Code §1.01.1012,1.01.1012,https://www.clackamas.us/code/appendixa,112324
+"LP1307 ANEMIA, MEGALOBLASTIC, SERUM",Code §1.01.1013,1.01.1013,https://www.clackamas.us/code/appendixa,112385
+"LP1376 MICRALBUMIN/CREATININE RATIO, TIMED, URINE",Code §1.01.1014,1.01.1014,https://www.clackamas.us/code/appendixa,112463
+"LP1389 PAP,LIQ BASED, + CT/NG NAA + HPV HR DNA",Code §1.01.1015,1.01.1015,https://www.clackamas.us/code/appendixa,112537
+LP1400 CMP (12),Code §1.01.1016,1.01.1016,https://www.clackamas.us/code/appendixa,112581
+LP1412 BOWEL DISORDER CASCADE,Code §1.01.1017,1.01.1017,https://www.clackamas.us/code/appendixa,112637
+"LP144 GLUCOSE, FASTING AND 2 HR",Code §1.01.1018,1.01.1018,https://www.clackamas.us/code/appendixa,112694
+"LP1477 VAGINITIS, NUSWAB",Code §1.01.1019,1.01.1019,https://www.clackamas.us/code/appendixa,112746
+"LP1478 VAGINITIS PLUS, NUSWAB",Code §1.01.1020,1.01.1020,https://www.clackamas.us/code/appendixa,112801
+LP1479 ANTIBODY SCREEN + ANTIBODY TITER (BB),Code §1.01.1021,1.01.1021,https://www.clackamas.us/code/appendixa,112871
+LP1491 HEMOGLOBINOPATHY FRACTIONATE PROFILE,Code §1.01.1022,1.01.1022,https://www.clackamas.us/code/appendixa,112937
+LP1628 IRON + TIBC + FER + RETIC,Code §1.01.1023,1.01.1023,https://www.clackamas.us/code/appendixa,112997
+"LP1642 GTT 2 HR (2 SPEC, WHO PROTOCOL)",Code §1.01.1024,1.01.1024,https://www.clackamas.us/code/appendixa,113063
+LP1645 HIV 1 GENOTYPE W/VIRCOTYPE,Code §1.01.1025,1.01.1025,https://www.clackamas.us/code/appendixa,113124
+"LP1647 CYSTIC FIBROSIS PROFILE, 32 MUTATIONS",Code §1.01.1026,1.01.1026,https://www.clackamas.us/code/appendixa,113194
+LP1654 H PYLORI AB IGA/IGM,Code §1.01.1027,1.01.1027,https://www.clackamas.us/code/appendixa,113249
+LP1745 ACID FAST SMEAR+CULTURE W/RFLX,Code §1.01.1028,1.01.1028,https://www.clackamas.us/code/appendixa,113314
+LP1765 CHLAMYDIA + GONORRHEAE + HSV 1/2,Code §1.01.1029,1.01.1029,https://www.clackamas.us/code/appendixa,113381
+LP1845 I-CUP 12 DRUG TEST (POCT),Code §1.01.1030,1.01.1030,https://www.clackamas.us/code/appendixa,113439
+"LP1953 PROTEIN ELECTROPHORESIS W/INTERP, W/RFLX IFE, URINE 24HR",Code §1.01.1031,1.01.1031,https://www.clackamas.us/code/appendixa,113527
+"LP2022 DRUG PANEL 11 W/CONF, SERUM OR PLASMA",Code §1.01.1032,1.01.1032,https://www.clackamas.us/code/appendixa,113597
+LP2030 RPR+FTA+TP-PA+VDRL,Code §1.01.1033,1.01.1033,https://www.clackamas.us/code/appendixa,113651
+"LP2036 METHYPHENIDATE & METABOLITE, URINE (RITALIN)",Code §1.01.1034,1.01.1034,https://www.clackamas.us/code/appendixa,113725
+LP2336 GROUP B STREP COLONIZATION DETECTION (BROTH/DNA),Code §1.01.1035,1.01.1035,https://www.clackamas.us/code/appendixa,113809
+LP2347 HPV GENO 16/18 + 45,Code §1.01.1036,1.01.1036,https://www.clackamas.us/code/appendixa,113863
+"LP2406 GROUP B STREP COLONIZATION DETECTION, NAA, W/RFLX/SUSCEPT",Code §1.01.1037,1.01.1037,https://www.clackamas.us/code/appendixa,113952
+"LP2412 GROUP B STREP COLONIZATION DETECTION, NAA",Code §1.01.1038,1.01.1038,https://www.clackamas.us/code/appendixa,114028
+"LP2437 17-0H PROGESTERONE/CREAT RATIO, RANDOM URINE",Code §1.01.1039,1.01.1039,https://www.clackamas.us/code/appendixa,114107
+"LP2454 DRUG SCREEN 11 W/MEPERIDINE + TRAMADOL, SERUM/PLASMA",Code §1.01.1040,1.01.1040,https://www.clackamas.us/code/appendixa,114195
+"LP2563 HEAVY METALS PROFILE I, BLOOD",Code §1.01.1041,1.01.1041,https://www.clackamas.us/code/appendixa,114260
+"LP2564 CHLAMYDIA, GONORRHOEAE, AND TRICHOMONAS VAGINALIS, NAA",Code §1.01.1042,1.01.1042,https://www.clackamas.us/code/appendixa,114347
+"LP2584 CALCIUM, URINE 24 HR W/CREATININE",Code §1.01.1043,1.01.1043,https://www.clackamas.us/code/appendixa,114412
+LP2785 EPSTEIN BARR VIRUS (EBV) ACUTE INFECTION AB PROFILE,Code §1.01.1044,1.01.1044,https://www.clackamas.us/code/appendixa,114498
+"LP304 CBC W/DIFF, NO PLT",Code §1.01.1045,1.01.1045,https://www.clackamas.us/code/appendixa,114551
+"LP305 MICROALBUMIN/CREATININE RATIO, URINE, RANDOM",Code §1.01.1046,1.01.1046,https://www.clackamas.us/code/appendixa,114628
+"LP3070 CLONAZEPAM AND LORAZEPAM CONFIRM, URINE",Code §1.01.1047,1.01.1047,https://www.clackamas.us/code/appendixa,114702
+"LP309 GLUCOSE TOLERANCE(GTT)3 HR, 4 SPEC (75G)",Code §1.01.1048,1.01.1048,https://www.clackamas.us/code/appendixa,114774
+"LP311 AFP PANEL (AFP, ESTRIOL, BHCG)",Code §1.01.1049,1.01.1049,https://www.clackamas.us/code/appendixa,114838
+"LP316 HEMOGLOBINOPATHY EVALUATION, BLOOD",Code §1.01.1050,1.01.1050,https://www.clackamas.us/code/appendixa,114906
+LP317 LEAD STANDARD PROFILE (W/ ZINC PROTOPORPHYRIN),Code §1.01.1051,1.01.1051,https://www.clackamas.us/code/appendixa,114986
+LP322 ANAEROBIC AND AEROBIC CULTURE,Code §1.01.1052,1.01.1052,https://www.clackamas.us/code/appendixa,115046
+LP326 CELIAC DISEASE AB PROFILE,Code §1.01.1053,1.01.1053,https://www.clackamas.us/code/appendixa,115105
+"LP327 CELL COUNT W/CRYSTALS, SYNOVIAL FLUID",Code §1.01.1054,1.01.1054,https://www.clackamas.us/code/appendixa,115176
+LP331 FUNGUS CULTURE WITH STAIN,Code §1.01.1055,1.01.1055,https://www.clackamas.us/code/appendixa,115235
+LP334 HCV FIBROSURE,Code §1.01.1056,1.01.1056,https://www.clackamas.us/code/appendixa,115282
+LP340 HLA B 27 DISEASE ASSOCIATION,Code §1.01.1057,1.01.1057,https://www.clackamas.us/code/appendixa,115345
+"LP344 PAP, LIQUID BASED, W/RFLX HPV ASCUS",Code §1.01.1058,1.01.1058,https://www.clackamas.us/code/appendixa,115414
+LP347 MEASLES/MUMPS/RUBELLA IMMUNITY,Code §1.01.1059,1.01.1059,https://www.clackamas.us/code/appendixa,115475
+LP349 PAP SMEAR (LIQUID BASED) + HPV,Code §1.01.1060,1.01.1060,https://www.clackamas.us/code/appendixa,115539
+LP353 PT AND PTT,Code §1.01.1061,1.01.1061,https://www.clackamas.us/code/appendixa,115581
+LP354 RENIN ACTIVITY AND ALDOSTERONE,Code §1.01.1062,1.01.1062,https://www.clackamas.us/code/appendixa,115641
+"LP369 ANTINEUTROPHIL CYTOPLASMIC AB, EIA",Code §1.01.1063,1.01.1063,https://www.clackamas.us/code/appendixa,115709
+LP370 HERPES SIMPLEX AB 1 AND 2 IGG,Code §1.01.1064,1.01.1064,https://www.clackamas.us/code/appendixa,115772
+LP371 HEREDITARY HEMOCHROMATOSIS DNA ANALYSIS,Code §1.01.1065,1.01.1065,https://www.clackamas.us/code/appendixa,115846
+"LP398 LYME DISEASE ANTIBODIES, INC.RFLX TO WESTERN BLOT*",Code §1.01.1066,1.01.1066,https://www.clackamas.us/code/appendixa,115931
+LP402 CELIAC DISEASE COMPREHENSIVE ANTIBODY PROFILE,Code §1.01.1067,1.01.1067,https://www.clackamas.us/code/appendixa,116010
+"LP468 BORDETELLA PERTUSSIS/PARAPERTUSSIS, PCR (SWAB)",Code §1.01.1068,1.01.1068,https://www.clackamas.us/code/appendixa,116088
+"LP481 CHLAMYDIA/GC AMPLIFIED PROBE, URINE/SWAB",Code §1.01.1069,1.01.1069,https://www.clackamas.us/code/appendixa,116163
+"LP525 HERPES SIMPLEX (HSV) 1/2 IGG, SERUM",Code §1.01.1070,1.01.1070,https://www.clackamas.us/code/appendixa,116232
+LP557 DRUG SCREEN 5 URINE,Code §1.01.1071,1.01.1071,https://www.clackamas.us/code/appendixa,116285
+LP565 POLIOVIRUS AB 1/2/3 (IMMUNE STATUS),Code §1.01.1072,1.01.1072,https://www.clackamas.us/code/appendixa,116354
+"LP606 TRANSFERRIN, SATURATION, SERUM/PLASMA (INCLUDES I*",Code §1.01.1073,1.01.1073,https://www.clackamas.us/code/appendixa,116439
+"LP621 ALKALINE PHOSPHATASE ISOENZYMES, SERUM",Code §1.01.1074,1.01.1074,https://www.clackamas.us/code/appendixa,116511
+LP670 FACTOR V (LEIDEN) MUTATION ANALYSIS,Code §1.01.1075,1.01.1075,https://www.clackamas.us/code/appendixa,116580
+LP699 ALLERGEN PROFILE REGIONAL ALLERGEN ZONE 13,Code §1.01.1076,1.01.1076,https://www.clackamas.us/code/appendixa,116657
+LP701 STOOL CULTURE,Code §1.01.1077,1.01.1077,https://www.clackamas.us/code/appendixa,116705
+"LP702 HERPES SIMPLEX VIRUS (HSV) TYPES I/II, DNA PCR",Code §1.01.1078,1.01.1078,https://www.clackamas.us/code/appendixa,116782
+LP712 ALLERGEN PROFILE FOOD BASIC (6),Code §1.01.1079,1.01.1079,https://www.clackamas.us/code/appendixa,116845
+LP718 PREGNANCY INDUCED HYPERTENSION,Code §1.01.1080,1.01.1080,https://www.clackamas.us/code/appendixa,116910
+LP723 FRAGILE X SYN CHROM/DNA ANALYSIS,Code §1.01.1081,1.01.1081,https://www.clackamas.us/code/appendixa,116973
+"LP841 KIDNEY STONE,URINE W SATURATION CALCULATION",Code §1.01.1082,1.01.1082,https://www.clackamas.us/code/appendixa,117048
+"LP849 PROTEIN ELECTROPHORESIS, RANDOM URINE",Code §1.01.1083,1.01.1083,https://www.clackamas.us/code/appendixa,117120
+"LP872 CYCLOSPORA SMEAR, STOOL",Code §1.01.1084,1.01.1084,https://www.clackamas.us/code/appendixa,117177
+"LP881 DRUGS SCRN, 10 SERUM",Code §1.01.1085,1.01.1085,https://www.clackamas.us/code/appendixa,117231
+LP886 UDS7-URINE DRUG SCREEN 7 DRUGS,Code §1.01.1086,1.01.1086,https://www.clackamas.us/code/appendixa,117296
+LP892 HPV DETECTION AND TYPING,Code §1.01.1087,1.01.1087,https://www.clackamas.us/code/appendixa,117354
+LP908 HEPATITIS B PROFILE VI,Code §1.01.1088,1.01.1088,https://www.clackamas.us/code/appendixa,117410
+LP917 THYROID PANEL WITH TSH,Code §1.01.1089,1.01.1089,https://www.clackamas.us/code/appendixa,117463
+LP919 TSH + FREE T4,Code §1.01.1090,1.01.1090,https://www.clackamas.us/code/appendixa,117510
+"LP923 PAP LB,NAA, CT-NG, RFLX HPV ASCU",Code §1.01.1091,1.01.1091,https://www.clackamas.us/code/appendixa,117576
+"LP924 PAP LIQUID-BASED WITH HPV, HIGH AND LOW RISK",Code §1.01.1092,1.01.1092,https://www.clackamas.us/code/appendixa,117654
+"LP925 PROTEIN & CREATININE, URINE RANDOM",Code §1.01.1093,1.01.1093,https://www.clackamas.us/code/appendixa,117723
+LP935 ANEMIA PROFILE B,Code §1.01.1094,1.01.1094,https://www.clackamas.us/code/appendixa,117770
+LP956 VITAMIN A AND CAROTENE,Code §1.01.1095,1.01.1095,https://www.clackamas.us/code/appendixa,117823
+"LP966 VITAMIN A, E, BETA CAROTENE PROFILE",Code §1.01.1096,1.01.1096,https://www.clackamas.us/code/appendixa,117893
+"LP971 PAP, IMAGE GUIDED + HPV, HIGH RISK DNA",Code §1.01.1097,1.01.1097,https://www.clackamas.us/code/appendixa,117966
+"LP985 VAGINITIS/VAGINOSIS, DNA PROBE",Code §1.01.1098,1.01.1098,https://www.clackamas.us/code/appendixa,118031
+LP988 URINE DRUG SCREEN 13+ALC+BUND,Code §1.01.1099,1.01.1099,https://www.clackamas.us/code/appendixa,118094
+"LP997 IMMUNOFIXATN/PROT ELECTROPHORESIS, SERUM",Code §1.01.1100,1.01.1100,https://www.clackamas.us/code/appendixa,118168
+LR1009 RFLX-LAB COMMENT - SPEC ID MISSING 2ND ID,Code §1.01.1101,1.01.1101,https://www.clackamas.us/code/appendixa,118244
+LR1042 METHDONE GC/MS CONF,Code §1.01.1102,1.01.1102,https://www.clackamas.us/code/appendixa,118293
+LR1048 RFLX-LAB COMMENT-TEST CHG RESP,Code §1.01.1103,1.01.1103,https://www.clackamas.us/code/appendixa,118353
+LR1049 RFLX-LAB COMMENT-TEST CHGE GEN,Code §1.01.1104,1.01.1104,https://www.clackamas.us/code/appendixa,118413
+LR1051 RFLX - NOT AVAILABLE,Code §1.01.1105,1.01.1105,https://www.clackamas.us/code/appendixa,118463
+LR1056 RFLX-HSV 1/2 TYPE SPECIFIC,Code §1.01.1106,1.01.1106,https://www.clackamas.us/code/appendixa,118524
+"LR1059 RFLX - TRAMADOL GC/MS, URINE",Code §1.01.1107,1.01.1107,https://www.clackamas.us/code/appendixa,118587
+LR1078 RFLX-ADD ON TESTS,Code §1.01.1108,1.01.1108,https://www.clackamas.us/code/appendixa,118640
+LR1088 RFLX-LAB COMMENT - 2ND SPEC ID REQ'D,Code §1.01.1109,1.01.1109,https://www.clackamas.us/code/appendixa,118706
+LR1102 URINE OPIATES CONF,Code §1.01.1110,1.01.1110,https://www.clackamas.us/code/appendixa,118754
+LR1142 RFLX-LAB COMMENT - 2ND SPEC HANDLING,Code §1.01.1111,1.01.1111,https://www.clackamas.us/code/appendixa,118826
+LR1143 RFLX - HCV AB VERIFICATION,Code §1.01.1112,1.01.1112,https://www.clackamas.us/code/appendixa,118882
+LR1269 MISC COMBINATION PANEL (LABCORP),Code §1.01.1113,1.01.1113,https://www.clackamas.us/code/appendixa,118950
+"LR1304 RFLX - OXYCODONE/OXYMORPHONE GC/MS, URINE",Code §1.01.1114,1.01.1114,https://www.clackamas.us/code/appendixa,119027
+LR1417 RFLX - HIV 1/2 SUPPLEMENTAL AB TEST,Code §1.01.1115,1.01.1115,https://www.clackamas.us/code/appendixa,119092
+LR503 RFLX - N GONORRHEA CONFIRMATION,Code §1.01.1116,1.01.1116,https://www.clackamas.us/code/appendixa,119157
+LR505 RFLX - PROPOXYPHENE CONFIRMATION BY GC/MS,Code §1.01.1117,1.01.1117,https://www.clackamas.us/code/appendixa,119229
+LR523 RFLX - HBSAG CONFIRMATION,Code §1.01.1118,1.01.1118,https://www.clackamas.us/code/appendixa,119283
+LR533 RFLX - CHLAMYDIA COMPETITION RFLX NB,Code §1.01.1119,1.01.1119,https://www.clackamas.us/code/appendixa,119348
+"LR537 RFLX - ENA, DNA/DS, ANTI-H CENTRO NB",Code §1.01.1120,1.01.1120,https://www.clackamas.us/code/appendixa,119415
+LR563 RFLX - FANA STAIN PATTERN,Code §1.01.1121,1.01.1121,https://www.clackamas.us/code/appendixa,119472
+LR565 RFLX - URINE DRUG,Code §1.01.1122,1.01.1122,https://www.clackamas.us/code/appendixa,119518
+LR573 RFLX - URINE DRUG SCRN,Code §1.01.1123,1.01.1123,https://www.clackamas.us/code/appendixa,119569
+"LR574 RFLX - BENZODIAZEPENES CONF, GC/MS",Code §1.01.1124,1.01.1124,https://www.clackamas.us/code/appendixa,119632
+LR575 RFLX - HCV RNA INTERNATIONAL UNITS,Code §1.01.1125,1.01.1125,https://www.clackamas.us/code/appendixa,119695
+LR577 RFLX - OPIATES BY GC/MS,Code §1.01.1126,1.01.1126,https://www.clackamas.us/code/appendixa,119747
+"LR591 RFLX - CALCIUM, RANDOM URINE",Code §1.01.1127,1.01.1127,https://www.clackamas.us/code/appendixa,119806
+LR592 RFLX - DRUG PROFILE,Code §1.01.1128,1.01.1128,https://www.clackamas.us/code/appendixa,119859
+LR595 RFLX - BENZODIAZEPENES,Code §1.01.1129,1.01.1129,https://www.clackamas.us/code/appendixa,119910
+LR608 RFLX - FENTANYL,Code §1.01.1130,1.01.1130,https://www.clackamas.us/code/appendixa,119954
+LR611 RFLX - ANTIBODY SCRN AND IDENTIFICATION,Code §1.01.1131,1.01.1131,https://www.clackamas.us/code/appendixa,120028
+LR617 RFLX - SPUTUM CULTURE,Code §1.01.1132,1.01.1132,https://www.clackamas.us/code/appendixa,120078
+LR618 RFLX - HPV ASR,Code §1.01.1133,1.01.1133,https://www.clackamas.us/code/appendixa,120126
+LR620 RFLX - PANEL,Code §1.01.1134,1.01.1134,https://www.clackamas.us/code/appendixa,120169
+"LR633 RFLX - OXYCODONE/MORPHONE, GC/MS",Code §1.01.1135,1.01.1135,https://www.clackamas.us/code/appendixa,120235
+LR640 RFLX - MANUAL REFLEX TO TITER,Code §1.01.1136,1.01.1136,https://www.clackamas.us/code/appendixa,120293
+LR664 RFLX - URINE AMPHETAMINE CONF,Code §1.01.1137,1.01.1137,https://www.clackamas.us/code/appendixa,120351
+LR666 URINE OPIATES CONF,Code §1.01.1138,1.01.1138,https://www.clackamas.us/code/appendixa,120398
+LR673 RFLX - ALKALINE PHOSPHATASE FRACTION,Code §1.01.1139,1.01.1139,https://www.clackamas.us/code/appendixa,120469
+LR677 RFLX - PATHOLOGY REVIEW,Code §1.01.1140,1.01.1140,https://www.clackamas.us/code/appendixa,120521
+"LR684 RFLX - OXYCODONE, OXYMORPHONE",Code §1.01.1141,1.01.1141,https://www.clackamas.us/code/appendixa,120579
+"LR703 RFLX - NORPROPOXYPHENE CONFIRMATION, URINE",Code §1.01.1142,1.01.1142,https://www.clackamas.us/code/appendixa,120653
+LS077 AEROBIC SUSCEPTIBILITY,Code §1.01.1143,1.01.1143,https://www.clackamas.us/code/appendixa,120710
+LS125 PSA W/RFLX FREE PSA,Code §1.01.1144,1.01.1144,https://www.clackamas.us/code/appendixa,120763
+"LS135 URINALYSIS, COMPLETE W/REFLEX TO CULTURE",Code §1.01.1145,1.01.1145,https://www.clackamas.us/code/appendixa,120837
+LS139 TSH W/REFLEX TO FT4,Code §1.01.1146,1.01.1146,https://www.clackamas.us/code/appendixa,120889
+"LS144 CULTURE, THROAT",Code §1.01.1147,1.01.1147,https://www.clackamas.us/code/appendixa,120937
+LS151 HERPES SIMPLEX VIRUS 1 AND 2 PCR,Code §1.01.1148,1.01.1148,https://www.clackamas.us/code/appendixa,121003
+LS152 SUREPATH FGPS PAP W/RFLX E6/E7 HPV MRNA,Code §1.01.1149,1.01.1149,https://www.clackamas.us/code/appendixa,121073
+LS153 HEMOGLOBIN FINGERSTICK (85018),Code §1.01.1150,1.01.1150,https://www.clackamas.us/code/appendixa,121137
+LS199 UA MICROSCOPIC ONLY,Code §1.01.1151,1.01.1151,https://www.clackamas.us/code/appendixa,121187
+"LS221 BILIRUBIN, TOTAL AND FRACTIONATED",Code §1.01.1152,1.01.1152,https://www.clackamas.us/code/appendixa,121253
+"LS225 STONE ANALYSIS, RENAL",Code §1.01.1153,1.01.1153,https://www.clackamas.us/code/appendixa,121307
+"LS231 PTH-RELATED PEPTIDE, PLASMA",Code §1.01.1154,1.01.1154,https://www.clackamas.us/code/appendixa,121368
+"LS275 MITOCHONDRIAL ANTIBODY, M2, SERUM",Code §1.01.1155,1.01.1155,https://www.clackamas.us/code/appendixa,121435
+LS285 THYROTROPIN RECEPTOR ANTIBODY,Code §1.01.1156,1.01.1156,https://www.clackamas.us/code/appendixa,121498
+"LS315 METANEPHRINES, FRACT, 24 HR URINE",Code §1.01.1157,1.01.1157,https://www.clackamas.us/code/appendixa,121565
+LS459 ANTI-HCV BY RIBA,Code §1.01.1158,1.01.1158,https://www.clackamas.us/code/appendixa,121615
+LS513 QUANTIFERON TB GOLD,Code §1.01.1159,1.01.1159,https://www.clackamas.us/code/appendixa,121669
+"LS521 OPIATE (4 DRUGS) CONFIRMATION, URINE",Code §1.01.1160,1.01.1160,https://www.clackamas.us/code/appendixa,121736
+"LS522 SPECIFIC GRAVITY, URINE",Code §1.01.1161,1.01.1161,https://www.clackamas.us/code/appendixa,121793
+"LS524 CANNABOID CONF, URINE",Code §1.01.1162,1.01.1162,https://www.clackamas.us/code/appendixa,121843
+"LS527 BENZODIAZEPINE CONFIRMATION, URINE",Code §1.01.1163,1.01.1163,https://www.clackamas.us/code/appendixa,121911
+"LS528 BARBITURATE CONF, URINE",Code §1.01.1164,1.01.1164,https://www.clackamas.us/code/appendixa,121968
+"LS529 AMPHETAMINES CONFIRMATION, URINE",Code §1.01.1165,1.01.1165,https://www.clackamas.us/code/appendixa,122034
+"LS530 CANNABINOID CONFIRM, URINE",Code §1.01.1166,1.01.1166,https://www.clackamas.us/code/appendixa,122094
+"LS532 OXYCODONE CONFIRMATION, URINE",Code §1.01.1167,1.01.1167,https://www.clackamas.us/code/appendixa,122158
+"LS575 ALCOHOL (ETHANOL), URINE",Code §1.01.1168,1.01.1168,https://www.clackamas.us/code/appendixa,122213
+"LS645 FENTANYL, URINE",Code §1.01.1169,1.01.1169,https://www.clackamas.us/code/appendixa,122262
+LS653 ANA IFA,Code §1.01.1170,1.01.1170,https://www.clackamas.us/code/appendixa,122300
+LS654 CREATINE KINASE W RFLX TO CK ISOENZYMES,Code §1.01.1171,1.01.1171,https://www.clackamas.us/code/appendixa,122373
+"LS659 METHYLPHENIDATE,QUANT, URINE, RANDOM",Code §1.01.1172,1.01.1172,https://www.clackamas.us/code/appendixa,122442
+"LS663 HBV QUANTASURE BY REAL-TIME PCR W/REFLEX, I",Code §1.01.1173,1.01.1173,https://www.clackamas.us/code/appendixa,122520
+"LS669 MDMA CONFIRMATION, URINE",Code §1.01.1174,1.01.1174,https://www.clackamas.us/code/appendixa,122579
+"LS670 PHENCYCLIDINE (PCP) CONFIRMATION, URINE",Code §1.01.1175,1.01.1175,https://www.clackamas.us/code/appendixa,122653
+"LS671 COCAINE METABOLITE CONFIRMATION, URINE",Code §1.01.1176,1.01.1176,https://www.clackamas.us/code/appendixa,122725
+"LS672 OVA AND PARASITES EXAM, FORMALIN ONLY",Code §1.01.1177,1.01.1177,https://www.clackamas.us/code/appendixa,122796
+"LS680 CALCIUM, URINE 24 HR",Code §1.01.1178,1.01.1178,https://www.clackamas.us/code/appendixa,122847
+"LS685 URINE CULTURE, COMPREHENSIVE",Code §1.01.1179,1.01.1179,https://www.clackamas.us/code/appendixa,122909
+LS686 LYME IGG/IGM AB,Code §1.01.1180,1.01.1180,https://www.clackamas.us/code/appendixa,122958
+"LS688 VANILLYLMANDELIC ACID (VMA), URINE 24 HR",Code §1.01.1181,1.01.1181,https://www.clackamas.us/code/appendixa,123032
+LS689 HSV I/II IGG RFLX I-II TYPE SP,Code §1.01.1182,1.01.1182,https://www.clackamas.us/code/appendixa,123096
+"LS691 HEP C, QUANTITATIVE, PCR (NON-GRAPH)",Code §1.01.1183,1.01.1183,https://www.clackamas.us/code/appendixa,123166
+"LS696 C1 ESTERASE INHIBITOR, SERUM",Code §1.01.1184,1.01.1184,https://www.clackamas.us/code/appendixa,123229
+LS698 WHEAT F 4 IGE,Code §1.01.1185,1.01.1185,https://www.clackamas.us/code/appendixa,123276
+LS712 IA-2 AUTOANTIBODY,Code §1.01.1186,1.01.1186,https://www.clackamas.us/code/appendixa,123326
+LS716 ZONISAMIDE (ZONEGRAN) SERUM,Code §1.01.1187,1.01.1187,https://www.clackamas.us/code/appendixa,123385
+"LS717 PROTEIN ELECTROPHORESIS, SERUM",Code §1.01.1188,1.01.1188,https://www.clackamas.us/code/appendixa,123449
+"LS719 C. DIFFICILE CULTURE, STOOL",Code §1.01.1189,1.01.1189,https://www.clackamas.us/code/appendixa,123510
+"LS721 CLONAZEPAM AND 7 AMINO CLONAZEPAM, URINE",Code §1.01.1190,1.01.1190,https://www.clackamas.us/code/appendixa,123584
+LS728 CHLAMYDIA/GONOCOCCUS DNA PROBE,Code §1.01.1191,1.01.1191,https://www.clackamas.us/code/appendixa,123646
+LS743 HGB FRACTIONATION W/O SOLUBILITY,Code §1.01.1192,1.01.1192,https://www.clackamas.us/code/appendixa,123712
+"LS745 CULTURE(NASOPHARYNG), BORDETELLA PERTUSSIS (87070)",Code §1.01.1193,1.01.1193,https://www.clackamas.us/code/appendixa,123796
+"LS755 GLOMERULAR FILTRATION RATE,SERUM",Code §1.01.1194,1.01.1194,https://www.clackamas.us/code/appendixa,123862
+"LS756 GRAM STAIN, SPUTUM, W SPUTUM CULTURE REFLEX",Code §1.01.1195,1.01.1195,https://www.clackamas.us/code/appendixa,123938
+"LS764 URIC ACID, BODY FLUID",Code §1.01.1196,1.01.1196,https://www.clackamas.us/code/appendixa,123993
+"LS770 LEAD, BLOOD",Code §1.01.1197,1.01.1197,https://www.clackamas.us/code/appendixa,124037
+"LS783 HCV, RNA PCR, QN (GRAPH), RFLX TO GENOTYPE",Code §1.01.1198,1.01.1198,https://www.clackamas.us/code/appendixa,124113
+LS786 NICOTINIC ACID (VITAMIN B-3),Code §1.01.1199,1.01.1199,https://www.clackamas.us/code/appendixa,124176
+"LS787 OPIATES CONFIRMATION, BLOOD",Code §1.01.1200,1.01.1200,https://www.clackamas.us/code/appendixa,124235
+"LS791 CALCULI, URINARY, WITH PHOTO",Code §1.01.1201,1.01.1201,https://www.clackamas.us/code/appendixa,124298
+"LS805 NICOTINE AND METABOLITE, SERUM/PLASMA",Code §1.01.1202,1.01.1202,https://www.clackamas.us/code/appendixa,124369
+LS819 IMAGE-GUIDED PAP W/RFLX HR DNA HPV,Code §1.01.1203,1.01.1203,https://www.clackamas.us/code/appendixa,124434
+LS821 GYN CYTOLOGY REPORT,Code §1.01.1204,1.01.1204,https://www.clackamas.us/code/appendixa,124487
+"LS842 RAPID FLU A&B, 2 NASAL SWABS",Code §1.01.1205,1.01.1205,https://www.clackamas.us/code/appendixa,124544
+"LS843 TSH, REFLEXIVE",Code §1.01.1206,1.01.1206,https://www.clackamas.us/code/appendixa,124589
+"LS847 PAP, LIQ-BASED W RFLX HPV HR DNA ON ASCUS",Code §1.01.1207,1.01.1207,https://www.clackamas.us/code/appendixa,124664
+LS857 CMP W/ EGFR,Code §1.01.1208,1.01.1208,https://www.clackamas.us/code/appendixa,124706
+"LS871 BILIRUBIN TOTAL AND DIRECT, NEONATAL",Code §1.01.1209,1.01.1209,https://www.clackamas.us/code/appendixa,124776
+LS873 CULTURE YEAST W/ID,Code §1.01.1210,1.01.1210,https://www.clackamas.us/code/appendixa,124828
+LS907 HEPATIC FUNCTION PANEL 6,Code §1.01.1211,1.01.1211,https://www.clackamas.us/code/appendixa,124886
+LS924 FUNGUS CULTURE W RFLX TO RAPID IDENTIFICATI,Code §1.01.1212,1.01.1212,https://www.clackamas.us/code/appendixa,124959
+LT001 NEG URINE PREGNANCY TEST FP,Code §1.01.1213,1.01.1213,https://www.clackamas.us/code/appendixa,125020
+LT003 POS URINE PREGNANCY TEST FP,Code §1.01.1214,1.01.1214,https://www.clackamas.us/code/appendixa,125078
+LT011 CLOMIPRAMINE (ANAFRANIL) ASSAY,Code §1.01.1215,1.01.1215,https://www.clackamas.us/code/appendixa,125139
+"LT017 ALPHA-FETOPROTEIN, TUMOR MARKER",Code §1.01.1216,1.01.1216,https://www.clackamas.us/code/appendixa,125205
+LT033 BARBITURATES BY GC/MS,Code §1.01.1217,1.01.1217,https://www.clackamas.us/code/appendixa,125260
+"LT051 CORTISOL, A.M.",Code §1.01.1218,1.01.1218,https://www.clackamas.us/code/appendixa,125303
+"LT055 ESTROGENS, FRACTIONATED, SERUM",Code §1.01.1219,1.01.1219,https://www.clackamas.us/code/appendixa,125367
+"LT062 GLUCOSE, GESTATIONAL SCREEN (50G)",Code §1.01.1220,1.01.1220,https://www.clackamas.us/code/appendixa,125435
+LT065 LH (LUTEINIZING HORMONE),Code §1.01.1221,1.01.1221,https://www.clackamas.us/code/appendixa,125489
+"LT101 TITANIUM, SERUM/PLASMA",Code §1.01.1222,1.01.1222,https://www.clackamas.us/code/appendixa,125542
+LT112 ACTIN (SMOOTH MUSCLE) ANTIBODY (IGG),Code §1.01.1223,1.01.1223,https://www.clackamas.us/code/appendixa,125609
+LT114 GAD-65 AUTO ANTIBODY,Code §1.01.1224,1.01.1224,https://www.clackamas.us/code/appendixa,125663
+"LT142 PROTEIN, TOTAL, 24 HOUR URINE",Code §1.01.1225,1.01.1225,https://www.clackamas.us/code/appendixa,125727
+"LT150 SEROTONIN, SERUM",Code §1.01.1226,1.01.1226,https://www.clackamas.us/code/appendixa,125773
+"LT151 SODIUM, 24 HOUR URINE (W/ CREATININE)",Code §1.01.1227,1.01.1227,https://www.clackamas.us/code/appendixa,125841
+LT156 TROPONIN I,Code §1.01.1228,1.01.1228,https://www.clackamas.us/code/appendixa,125881
+LT195 EOSINOPHIL COUNT (BLOOD),Code §1.01.1229,1.01.1229,https://www.clackamas.us/code/appendixa,125939
+"LT200 FACTOR X, CHROMOGENIC",Code §1.01.1230,1.01.1230,https://www.clackamas.us/code/appendixa,125993
+LT224 ANA SCREEN EIA W/REFL SM AND SM/RNP ANTIBODIES,Code §1.01.1231,1.01.1231,https://www.clackamas.us/code/appendixa,126071
+LT234 COMPLEMENT COMPONENT C3C,Code §1.01.1232,1.01.1232,https://www.clackamas.us/code/appendixa,126129
+LT235 COMPLEMENT COMPONENT C3C & C4C,Code §1.01.1233,1.01.1233,https://www.clackamas.us/code/appendixa,126193
+"LT256 IMMUNOFIXATION, SERUM",Code §1.01.1234,1.01.1234,https://www.clackamas.us/code/appendixa,126248
+LT261 RPR (MONITOR) W/REFL TITER,Code §1.01.1235,1.01.1235,https://www.clackamas.us/code/appendixa,126308
+LT264 RPR W/RFLX TITER+FTA+CONF,Code §1.01.1236,1.01.1236,https://www.clackamas.us/code/appendixa,126366
+LT307 MUMPS VIRUS ANTIBODY IGG,Code §1.01.1237,1.01.1237,https://www.clackamas.us/code/appendixa,126419
+LT309 MUMPS VIRUS ANTIBODY (IGM),Code §1.01.1238,1.01.1238,https://www.clackamas.us/code/appendixa,126479
+LT321 RUBELLA ANTIBODY IGG,Code §1.01.1239,1.01.1239,https://www.clackamas.us/code/appendixa,126533
+LT322 RUBELLA AB IGM,Code §1.01.1240,1.01.1240,https://www.clackamas.us/code/appendixa,126577
+"LT325 RUBEOLA (MEASLES) ANTIBODY, IGM",Code §1.01.1241,1.01.1241,https://www.clackamas.us/code/appendixa,126642
+LT326 TOXOPLASMA ANTIBODY IGG,Code §1.01.1242,1.01.1242,https://www.clackamas.us/code/appendixa,126699
+"LT328 FTA-ABS, SERUM",Code §1.01.1243,1.01.1243,https://www.clackamas.us/code/appendixa,126747
+LT330 VARICELLA-ZOSTER VIRUS AB IGM,Code §1.01.1244,1.01.1244,https://www.clackamas.us/code/appendixa,126807
+LT331 VARICELLA ZOSTER VIRUS ANTIBODIES,Code §1.01.1245,1.01.1245,https://www.clackamas.us/code/appendixa,126874
+LT348 YERSINIA CULTURE,Code §1.01.1246,1.01.1246,https://www.clackamas.us/code/appendixa,126921
+LT351 MYCOPLASMA/UREAPLASMA CULTURE,Code §1.01.1247,1.01.1247,https://www.clackamas.us/code/appendixa,126984
+LT366 HERPES SIMPLEX VIRUS CULTURE W TYPING,Code §1.01.1248,1.01.1248,https://www.clackamas.us/code/appendixa,127055
+LT371 HEPATITIS C VIRAL RNA QUANTITATIVE TMA,Code §1.01.1249,1.01.1249,https://www.clackamas.us/code/appendixa,127127
+LT393 TRICHOMONAS VAGINALIS CULTURE,Code §1.01.1250,1.01.1250,https://www.clackamas.us/code/appendixa,127191
+"LT394 CULTURE, BORDETELLA PERTUSSIS",Code §1.01.1251,1.01.1251,https://www.clackamas.us/code/appendixa,127254
+LT396 STOOL WBC,Code §1.01.1252,1.01.1252,https://www.clackamas.us/code/appendixa,127292
+"LT419 DRUG SCREEN PANEL 10 50 + ETHANOL RFLX/CONF, URINE",Code §1.01.1253,1.01.1253,https://www.clackamas.us/code/appendixa,127372
+LT422 TISSUE PATHOLOGY REPORT,Code §1.01.1254,1.01.1254,https://www.clackamas.us/code/appendixa,127427
+"LT428 CREATININE, 24-HOUR URINE",Code §1.01.1255,1.01.1255,https://www.clackamas.us/code/appendixa,127483
+LT429 HEPATITIS C ANTIBODY W/REFLEX TO HCV RIBA,Code §1.01.1256,1.01.1256,https://www.clackamas.us/code/appendixa,127558
+"LT448 CYCLIC CITRULLINATED PEPTIDE IGG ANTIBODIES, ELISA",Code §1.01.1257,1.01.1257,https://www.clackamas.us/code/appendixa,127642
+LT450 URINE DRUG SCREEN 7 DRUGS + ETOH,Code §1.01.1258,1.01.1258,https://www.clackamas.us/code/appendixa,127705
+"LT454 GENITAL CULTURE, ROUTINE",Code §1.01.1259,1.01.1259,https://www.clackamas.us/code/appendixa,127763
+"LT456 GLUCOSE, FASTING, BLOOD/PLASMA",Code §1.01.1260,1.01.1260,https://www.clackamas.us/code/appendixa,127827
+LT457 H. PYLORI IGG ANTIBODIES,Code §1.01.1261,1.01.1261,https://www.clackamas.us/code/appendixa,127881
+"LT458 HEP C, QUANTITATIVE, PCR (GRAPH)",Code §1.01.1262,1.01.1262,https://www.clackamas.us/code/appendixa,127944
+LT465 HPV DNA HIGH RISK,Code §1.01.1263,1.01.1263,https://www.clackamas.us/code/appendixa,127996
+"LT466 HSV, TYPES I/II, IGM",Code §1.01.1264,1.01.1264,https://www.clackamas.us/code/appendixa,128047
+"LT468 LOWER RESPIRATORY CULTURE, SPUTUM/WASH",Code §1.01.1265,1.01.1265,https://www.clackamas.us/code/appendixa,128116
+"LT469 METHADONE CONFIRMATION, URINE",Code §1.01.1266,1.01.1266,https://www.clackamas.us/code/appendixa,128179
+LT473 THYROID CASCADE PROFILE,Code §1.01.1267,1.01.1267,https://www.clackamas.us/code/appendixa,128236
+LT474 UPPER RESPIRATORY CULTURE,Code §1.01.1268,1.01.1268,https://www.clackamas.us/code/appendixa,128291
+LT475 URINE CYTOLOGY,Code §1.01.1269,1.01.1269,https://www.clackamas.us/code/appendixa,128339
+"LT514 CANNABINOID GC/MS, URINE",Code §1.01.1270,1.01.1270,https://www.clackamas.us/code/appendixa,128397
+LT534 RAPID PLASMA REAGIN (RPR) QUANTITATION,Code §1.01.1272,1.01.1272,https://www.clackamas.us/code/appendixa,128469
+LT559 RFLX - METHADONE CONFIRM,Code §1.01.1273,1.01.1273,https://www.clackamas.us/code/appendixa,128524
+LT575 PROPOXYPHENE & METBOLITE CONF,Code §1.01.1274,1.01.1274,https://www.clackamas.us/code/appendixa,128582
+LT585 RFLX - MICROSCOPIC EXAM URINE,Code §1.01.1275,1.01.1275,https://www.clackamas.us/code/appendixa,128642
+LT587 HEPATITIS C GENOTYPE,Code §1.01.1276,1.01.1276,https://www.clackamas.us/code/appendixa,128691
+LT593 CANNABINOID (GC/MS) CONF,Code §1.01.1277,1.01.1277,https://www.clackamas.us/code/appendixa,128750
+LT595 OPIATES CONF (GC/MS),Code §1.01.1278,1.01.1278,https://www.clackamas.us/code/appendixa,128799
+LT597 RFLX - OPIATES CONF (GC/MS),Code §1.01.1279,1.01.1279,https://www.clackamas.us/code/appendixa,128860
+LT599 RFLX - DRUG PROFILE,Code §1.01.1280,1.01.1280,https://www.clackamas.us/code/appendixa,128908
+LT605 PATH REVIEW,Code §1.01.1281,1.01.1281,https://www.clackamas.us/code/appendixa,128948
+LT612 OXCARBAZEPINE/TRILEPTAL,Code §1.01.1282,1.01.1282,https://www.clackamas.us/code/appendixa,129000
+"LT613 METHYLPHENIDATE, SERUM",Code §1.01.1283,1.01.1283,https://www.clackamas.us/code/appendixa,129057
+LT624 BILIRUBIN DIRECT & TOTAL,Code §1.01.1284,1.01.1284,https://www.clackamas.us/code/appendixa,129116
+"LT641 METHADONE BY GC/MS, URINE",Code §1.01.1285,1.01.1285,https://www.clackamas.us/code/appendixa,129171
+LT650 IGF-1 (SOMATOMEDIN-C),Code §1.01.1286,1.01.1286,https://www.clackamas.us/code/appendixa,129226
+"LT651 HCG BETA SUBUNIT,QUANTITATIVE (SERIAL MONITOR)",Code §1.01.1287,1.01.1287,https://www.clackamas.us/code/appendixa,129306
+LT652 D-DIMER,Code §1.01.1288,1.01.1288,https://www.clackamas.us/code/appendixa,129347
+LT661 COMPLEMENT COMPONENT 4,Code §1.01.1289,1.01.1289,https://www.clackamas.us/code/appendixa,129403
+LT664 JO-1 ANTIBODY IGG,Code §1.01.1290,1.01.1290,https://www.clackamas.us/code/appendixa,129454
+LT672 HEPATITIS B SURFACE AB QUANTITATIVE,Code §1.01.1291,1.01.1291,https://www.clackamas.us/code/appendixa,129523
+LT701 PARASITE IDENTIFICATION,Code §1.01.1292,1.01.1292,https://www.clackamas.us/code/appendixa,129580
+"LT702 BENZODIAZEPINE CONFIRMATION, URINE",Code §1.01.1293,1.01.1293,https://www.clackamas.us/code/appendixa,129644
+LT703 LIVER-KIDNEY MICROSOMAL (LKM) ANTIBODIES,Code §1.01.1294,1.01.1294,https://www.clackamas.us/code/appendixa,129718
+"LT704 METHYLMALONIC ACID, SERUM",Code §1.01.1295,1.01.1295,https://www.clackamas.us/code/appendixa,129774
+LT710 MYCOBACTERIA SMEAR/ACID FAST STAIN,Code §1.01.1296,1.01.1296,https://www.clackamas.us/code/appendixa,129839
+"LT802 DNA PROBE, GC/CHLAM, SWAB",Code §1.01.1297,1.01.1297,https://www.clackamas.us/code/appendixa,129895
+LT817 FREE VALPROIC ACID,Code §1.01.1298,1.01.1298,https://www.clackamas.us/code/appendixa,129947
+"LT864 LAMOTRIGINE, SERUM",Code §1.01.1299,1.01.1299,https://www.clackamas.us/code/appendixa,129999
+LT869 LEVETIRACETAM (KEPPRA),Code §1.01.1300,1.01.1300,https://www.clackamas.us/code/appendixa,130055
+"LT877 METHOTREXATE, SERUM",Code §1.01.1301,1.01.1301,https://www.clackamas.us/code/appendixa,130108
+"LT907 BENZODIAZEPINE SCREEN,URINE",Code §1.01.1302,1.01.1302,https://www.clackamas.us/code/appendixa,130169
+"LT920 ETHANOL (ALCOHOL) SCR, URINE",Code §1.01.1303,1.01.1303,https://www.clackamas.us/code/appendixa,130228
+"LT921 ETHANOL (ALCOHOL) CONF,URINE",Code §1.01.1304,1.01.1304,https://www.clackamas.us/code/appendixa,130291
+"LT935 CULTURE, BODY FLUID, STERILE, ROUTINE",Code §1.01.1305,1.01.1305,https://www.clackamas.us/code/appendixa,130357
+LT955 THYROID PEROXIDASE ANTIBODY,Code §1.01.1306,1.01.1306,https://www.clackamas.us/code/appendixa,130418
+LV054 GLIADIN PEPTIDE ANTIBODY IGG,Code §1.01.1307,1.01.1307,https://www.clackamas.us/code/appendixa,130477
+LV113 IGF1 INSULIN-LIKE GROWTH FACTOR,Code §1.01.1308,1.01.1308,https://www.clackamas.us/code/appendixa,130540
+LV119 T4 FREE,Code §1.01.1309,1.01.1309,https://www.clackamas.us/code/appendixa,130581
+"LV1226 C DIFF, NAA",Code §1.01.1310,1.01.1310,https://www.clackamas.us/code/appendixa,130626
+LV1427 HCV AB W/RFLX HCV AB VERIF,Code §1.01.1311,1.01.1311,https://www.clackamas.us/code/appendixa,130685
+LV1516 THYROXINE,Code §1.01.1312,1.01.1312,https://www.clackamas.us/code/appendixa,130729
+LV1644 C DIFF TOXIGENIC CULTURE,Code §1.01.1313,1.01.1313,https://www.clackamas.us/code/appendixa,130787
+LV173 ALLERGEN FOOD MILK (COW),Code §1.01.1314,1.01.1314,https://www.clackamas.us/code/appendixa,130845
+"LV1777 CLONAZEPAM METABOLITE, URINE",Code §1.01.1315,1.01.1315,https://www.clackamas.us/code/appendixa,130908
+"LV1823 D/L METHAMPHETAMINE, URINE",Code §1.01.1316,1.01.1316,https://www.clackamas.us/code/appendixa,130964
+LV1857 FENTANYL AND ANALOGUES,Code §1.01.1317,1.01.1317,https://www.clackamas.us/code/appendixa,131022
+"LV1864 FENTANYL/NORFENTANYL CONF, URINE",Code §1.01.1318,1.01.1318,https://www.clackamas.us/code/appendixa,131089
+"LV1961 C. TRACHOMATIS, NAA, CONFIRMATION",Code §1.01.1319,1.01.1319,https://www.clackamas.us/code/appendixa,131158
+"LV1987 OPIATES CONF, URINE",Code §1.01.1320,1.01.1320,https://www.clackamas.us/code/appendixa,131210
+LV2067 HEPATITIS B (HBV) DRUG RESISTANCE,Code §1.01.1321,1.01.1321,https://www.clackamas.us/code/appendixa,131273
+LV2156 HSV TYPE SPECIFIC IMMUNOBLOT,Code §1.01.1322,1.01.1322,https://www.clackamas.us/code/appendixa,131334
+LV2182 HIV 1/0/2 AG/AB W/CASCADE RFLX SUPPLEMENTAL TESTING,Code §1.01.1323,1.01.1323,https://www.clackamas.us/code/appendixa,131420
+"LV2187 LORAZEPAM CONF, QT, URINE",Code §1.01.1324,1.01.1324,https://www.clackamas.us/code/appendixa,131480
+"LV2188 QUETIAPINE, SERUM/PLASMA",Code §1.01.1325,1.01.1325,https://www.clackamas.us/code/appendixa,131540
+LV282 POLIOVIRUS ANTIBODIES,Code §1.01.1326,1.01.1326,https://www.clackamas.us/code/appendixa,131596
+"LV2832 HPV DNA W/RFLX GENO 16, 18, 45",Code §1.01.1327,1.01.1327,https://www.clackamas.us/code/appendixa,131658
+LV2833 FACTOR 5 LEIDEN W/RFLX F2,Code §1.01.1328,1.01.1328,https://www.clackamas.us/code/appendixa,131718
+LV3811 CHLAMYDIA/GONORRHEA SCREEN (OR STATE),Code §1.01.1329,1.01.1329,https://www.clackamas.us/code/appendixa,131788
+LV383 FE+TIBC+FER,Code §1.01.1330,1.01.1330,https://www.clackamas.us/code/appendixa,131833
+LV3832 HIV SCREEN WITH CONFIRMATION (OR STATE),Code §1.01.1331,1.01.1331,https://www.clackamas.us/code/appendixa,131907
+"LV3878 FUNGUS CULTURE, YEAST CULTURE FOR VAGINITIS",Code §1.01.1332,1.01.1332,https://www.clackamas.us/code/appendixa,131985
+LV3879 FUNGUS (MYCOLOGY) CULTURE,Code §1.01.1333,1.01.1333,https://www.clackamas.us/code/appendixa,132042
+LV389 TETANUS/DIPHTHERIA AB,Code §1.01.1334,1.01.1334,https://www.clackamas.us/code/appendixa,132097
+"LV3903 TRICHOMONAS VAGINALIS, NAA",Code §1.01.1335,1.01.1335,https://www.clackamas.us/code/appendixa,132155
+"LV3910 LEAD, WHOLE BLOOD (PEDIATRIC) LABCORP",Code §1.01.1336,1.01.1336,https://www.clackamas.us/code/appendixa,132224
+"LV407 BORDETELLA PERTUSSIS, BLOOD",Code §1.01.1337,1.01.1337,https://www.clackamas.us/code/appendixa,132285
+LV412 VARICELLA-ZOSTER VIRUS CULTURE,Code §1.01.1338,1.01.1338,https://www.clackamas.us/code/appendixa,132344
+LV413 TRICHOMONAS VAGINALIS NAA,Code §1.01.1339,1.01.1339,https://www.clackamas.us/code/appendixa,132403
+"LV4222 SEMEN ANALYSIS, BASIC",Code §1.01.1340,1.01.1340,https://www.clackamas.us/code/appendixa,132459
+LV424 ANTI-DSDNA (DOUBLE-STRANDED) ANTIBODIES,Code §1.01.1341,1.01.1341,https://www.clackamas.us/code/appendixa,132530
+LV425 IMMUNOGLOBULIN A,Code §1.01.1342,1.01.1342,https://www.clackamas.us/code/appendixa,132580
+LV426 URINE DRUG 8 SMART CUP,Code §1.01.1343,1.01.1343,https://www.clackamas.us/code/appendixa,132636
+"LV437 HGBA1C FINGERSTICK, POCT (83036)",Code §1.01.1344,1.01.1344,https://www.clackamas.us/code/appendixa,132699
+LV446 BENZODIAZEPINES CONFIRMATION GC/MS,Code §1.01.1345,1.01.1345,https://www.clackamas.us/code/appendixa,132763
+"LV458 2 HR GLUCOSE TOLERANCE, MATERNAL",Code §1.01.1346,1.01.1346,https://www.clackamas.us/code/appendixa,132829
+"LV4667 CORTISONE, LC/MS-MS",Code §1.01.1347,1.01.1347,https://www.clackamas.us/code/appendixa,132883
+LV4692 SYPHILIS (RPR) (OR STATE),Code §1.01.1348,1.01.1348,https://www.clackamas.us/code/appendixa,132941
+LV474 TREPONEMA PALLIDUM ANTIBODIES,Code §1.01.1349,1.01.1349,https://www.clackamas.us/code/appendixa,133004
+LV484 LIPID PANEL W/TOT CHOL/HDL RATIO,Code §1.01.1350,1.01.1350,https://www.clackamas.us/code/appendixa,133070
+LV489 CMP14+LP+1AC+CBC/D/PLT+T4+T3+UA/MICROSCOPIC (332083),Code §1.01.1351,1.01.1351,https://www.clackamas.us/code/appendixa,133155
+LV4891 INFLUENZA A & B BINAXNOW (87804),Code §1.01.1352,1.01.1352,https://www.clackamas.us/code/appendixa,133222
+LV4917 TOXCUP DRUG SCREEN CUP (POCT),Code §1.01.1353,1.01.1353,https://www.clackamas.us/code/appendixa,133283
+"LV5029 KRATOM (MITRAGYNINE), SCREEN AND CONFIRMATION, URINE",Code §1.01.1354,1.01.1354,https://www.clackamas.us/code/appendixa,133369
+LV505 WET MOUNT (CHC IN-HOUSE),Code §1.01.1355,1.01.1355,https://www.clackamas.us/code/appendixa,133424
+"LV513 RISPERIDONE, SERUM",Code §1.01.1356,1.01.1356,https://www.clackamas.us/code/appendixa,133472
+"LV515 VITAMIN D 25-HYDROXY, D2 + D3",Code §1.01.1357,1.01.1357,https://www.clackamas.us/code/appendixa,133536
+LV535 URINE SPECIF GRAVITY,Code §1.01.1358,1.01.1358,https://www.clackamas.us/code/appendixa,133588
+"LV575 FENTANYL W/RFLX CONF, URINE",Code §1.01.1359,1.01.1359,https://www.clackamas.us/code/appendixa,133649
+"LV5940 MONO, CONSULT (POCT)",Code §1.01.1360,1.01.1360,https://www.clackamas.us/code/appendixa,133704
+LV597 DIFFERENTIAL AND TOTAL WBC COUNT,Code §1.01.1361,1.01.1361,https://www.clackamas.us/code/appendixa,133767
+"LV598 HCT FINGERSTICK, IN-HOUSE (85013)",Code §1.01.1362,1.01.1362,https://www.clackamas.us/code/appendixa,133833
+LV611 URINALYSIS (CAREOREGON IN-HOUSE),Code §1.01.1363,1.01.1363,https://www.clackamas.us/code/appendixa,133895
+"LV612 RAPID STREP, IN-HOUSE TEST",Code §1.01.1364,1.01.1364,https://www.clackamas.us/code/appendixa,133951
+"LV632 17-OH-PROGESTERONE, LC/MS/MS",Code §1.01.1365,1.01.1365,https://www.clackamas.us/code/appendixa,134009
+LV661 RFLX-LAB COMMENT - AMBIG ABBREV LIPID,Code §1.01.1366,1.01.1366,https://www.clackamas.us/code/appendixa,134080
+LV662 RFLX-LAB COMMENT - AMBIG ABBREV CMP 14,Code §1.01.1367,1.01.1367,https://www.clackamas.us/code/appendixa,134147
+LV663 CHAIN-OF-CUSTODY PROTOCOL,Code §1.01.1368,1.01.1368,https://www.clackamas.us/code/appendixa,134201
+"LV745 PAP, LIQUID BASED",Code §1.01.1369,1.01.1369,https://www.clackamas.us/code/appendixa,134251
+"LV746 QUANTIFERON,TB GOLD",Code §1.01.1370,1.01.1370,https://www.clackamas.us/code/appendixa,134301
+LV752 TESTOSTERONE TOTAL FEMALE/CHILD,Code §1.01.1371,1.01.1371,https://www.clackamas.us/code/appendixa,134363
+LV785 PARTIAL THROMBOPLASTIN TIME (PTT)-LUPUS COAGULANT,Code §1.01.1372,1.01.1372,https://www.clackamas.us/code/appendixa,134446
+"LV786 DERMATOPHYTE CULTURE, HAIR/SKIN/NAIL",Code §1.01.1373,1.01.1373,https://www.clackamas.us/code/appendixa,134516
+LV787 STACHYBOTRYS CHATARUM IGE AKA BLACK MOLD,Code §1.01.1374,1.01.1374,https://www.clackamas.us/code/appendixa,134590
+LV788 URINE DIP (POCT),Code §1.01.1375,1.01.1375,https://www.clackamas.us/code/appendixa,134640
+"LV789 WET MOUNT, (POCT) 87210",Code §1.01.1376,1.01.1376,https://www.clackamas.us/code/appendixa,134693
+LV792 IMMUNOHISTOCHEM; 1ST ANTIBODY,Code §1.01.1377,1.01.1377,https://www.clackamas.us/code/appendixa,134752
+LV793 IMMUNOHISTOCHEM; 2ND ANTIBODY,Code §1.01.1378,1.01.1378,https://www.clackamas.us/code/appendixa,134813
+LV794 FIBRINOGEN ANTIGEN,Code §1.01.1379,1.01.1379,https://www.clackamas.us/code/appendixa,134863
+LV795 LYME (B BURGDORFERI) PCR,Code §1.01.1380,1.01.1380,https://www.clackamas.us/code/appendixa,134922
+LV799 AMPHETAMINE GC/MS RETEST,Code §1.01.1381,1.01.1381,https://www.clackamas.us/code/appendixa,134978
+"LV801 VENIPUNCTURE, LABCORP",Code §1.01.1382,1.01.1382,https://www.clackamas.us/code/appendixa,135031
+LV806 OXYCODONE/OXYMORPHONE SCREEN W/CONF,Code §1.01.1383,1.01.1383,https://www.clackamas.us/code/appendixa,135099
+LV847 INR & PROTIME FINGERSTICK POCT (85610),Code §1.01.1384,1.01.1384,https://www.clackamas.us/code/appendixa,135168
+"LV849 BNP,NT PRO BNP",Code §1.01.1385,1.01.1385,https://www.clackamas.us/code/appendixa,135215
+"LV850 HEMOGLOBIN FINGERSTICK, IN-HOUSE (85018)",Code §1.01.1386,1.01.1386,https://www.clackamas.us/code/appendixa,135289
+"LV853 CT, PHAYRNGEAL SWAB, NAA",Code §1.01.1387,1.01.1387,https://www.clackamas.us/code/appendixa,135344
+LV873 GROWTH HORMONE AB,Code §1.01.1388,1.01.1388,https://www.clackamas.us/code/appendixa,135395
+LV950 GLUTEN SENSITIVITY SCR W/RFLX,Code §1.01.1389,1.01.1389,https://www.clackamas.us/code/appendixa,135456
+LX074 SERUM FREE LIGHT CHAINS,Code §1.01.1390,1.01.1390,https://www.clackamas.us/code/appendixa,135511
+M0243 CASIRIVI AND IMDEVI INJ,Code §1.01.1391,1.01.1391,https://www.clackamas.us/code/appendixa,135566
+Q0091 OBTAINING SCREEN PAP SMEAR,Code §1.01.1392,1.01.1392,https://www.clackamas.us/code/appendixa,135624
+"Q0144 AZITHROMYCIN DIHYDRATE, ORAL",Code §1.01.1393,1.01.1393,https://www.clackamas.us/code/appendixa,135686
+Q0162 ONDANSETRON ORAL,Code §1.01.1394,1.01.1394,https://www.clackamas.us/code/appendixa,135735
+"Q2036 FLULAVAL VACC, 3 YRS & >, IM",Code §1.01.1395,1.01.1395,https://www.clackamas.us/code/appendixa,135796
+"Q2037 FLUVIRIN VACC, 3 YRS & >, IM",Code §1.01.1396,1.01.1396,https://www.clackamas.us/code/appendixa,135858
+"Q2039 INFLUENZA VIRUS VACCINE, NOS",Code §1.01.1397,1.01.1397,https://www.clackamas.us/code/appendixa,135917
+"Q4081 EPOETIN ALFA, 100 UNITS ESRD",Code §1.01.1398,1.01.1398,https://www.clackamas.us/code/appendixa,135979
+Q9991 BUPRENORPH XR 100 MG OR LESS,Code §1.01.1399,1.01.1399,https://www.clackamas.us/code/appendixa,136040
+Q9992 BUPRENORPHINE XR OVER 100 MG,Code §1.01.1400,1.01.1400,https://www.clackamas.us/code/appendixa,136106
+S0630 REMOVAL OF SUTURES,Code §1.01.1401,1.01.1401,https://www.clackamas.us/code/appendixa,136162
+S4993 CONTRACEPTIVE PILLS FOR BC,Code §1.01.1402,1.01.1402,https://www.clackamas.us/code/appendixa,136222
+S9453 SMOKING CESSATION CLASS,Code §1.01.1403,1.01.1403,https://www.clackamas.us/code/appendixa,136276
+"S9470 NUTRITIONAL COUNSELING, DIET",Code §1.01.1404,1.01.1404,https://www.clackamas.us/code/appendixa,136335
+SUP103 TOOTHBURSH PROPHY,Code §1.01.1405,1.01.1405,https://www.clackamas.us/code/appendixa,136384
+T1006 FAMILY/COUPLE COUNSELING,Code §1.01.1406,1.01.1406,https://www.clackamas.us/code/appendixa,136437
+T1023 PROGRAM INTAKE ASSESSMENT,Code §1.01.1407,1.01.1407,https://www.clackamas.us/code/appendixa,136491
+TA007 NO CHARGE VISIT,Code §1.01.1408,1.01.1408,https://www.clackamas.us/code/appendixa,136538
+TA059 PATIENT ASSISTANCE PROGRAM,Code §1.01.1409,1.01.1409,https://www.clackamas.us/code/appendixa,136593
+TC005 CLIENT EDUCATION INDIVIDUAL,Code §1.01.1410,1.01.1410,https://www.clackamas.us/code/appendixa,136649
+TC011 TOBACCO ADVISE QUIT,Code §1.01.1411,1.01.1411,https://www.clackamas.us/code/appendixa,136697
+TC208 ASQ DEVELOPMENTAL SCREEN,Code §1.01.1412,1.01.1412,https://www.clackamas.us/code/appendixa,136750
+TC210 MCHAT DEVELOPMENTAL SCREEN,Code §1.01.1413,1.01.1413,https://www.clackamas.us/code/appendixa,136807
+TC230 DENTAL TREATMENT PLAN COMPLETED,Code §1.01.1414,1.01.1414,https://www.clackamas.us/code/appendixa,136869
+TC247 TRANSPORTATION ASSIST,Code §1.01.1415,1.01.1415,https://www.clackamas.us/code/appendixa,136919
+TF218 REFERRAL FROM HOME HEALTH,Code §1.01.1416,1.01.1416,https://www.clackamas.us/code/appendixa,136973
+TI775 EXCISION OF CYST,Code §1.01.1417,1.01.1417,https://www.clackamas.us/code/appendixa,137018
+"TM018 MENINGOCOCCAL (GRP A,C,Y,W-135) OLIGOSACCHARIDE DIPHTHERIA CRM197 CONJ",Code §1.01.1418,1.01.1418,https://www.clackamas.us/code/appendixa,137126
+TM108 PNEUMOCOCCAL VACCINE,Code §1.01.1419,1.01.1419,https://www.clackamas.us/code/appendixa,137178
+TM120 DEPO PROVERA 150 MG,Code §1.01.1420,1.01.1420,https://www.clackamas.us/code/appendixa,137232
+TM992 ADMINISTRATION OF 2 IMMUNIZATIONS,Code §1.01.1421,1.01.1421,https://www.clackamas.us/code/appendixa,137298
+TM993 ADMINISTRATION OF 3 IMMUNIZATIONS,Code §1.01.1422,1.01.1422,https://www.clackamas.us/code/appendixa,137362
+TM994 ADMINISTRATION OF 4 IMMUNIZATIONS,Code §1.01.1423,1.01.1423,https://www.clackamas.us/code/appendixa,137427
+TM995 ADMINISTRATION OF 5 IMMUNIZATIONS,Code §1.01.1424,1.01.1424,https://www.clackamas.us/code/appendixa,137492
+TM996 ADMINISTRATION OF 6 IMMUNIZATIONS,Code §1.01.1425,1.01.1425,https://www.clackamas.us/code/appendixa,137557
+"TN204 INJECTION, PALIPERIDONE PALMITATE (3-MONTH) 273 MG/0.875 ML",Code §1.01.1426,1.01.1426,https://www.clackamas.us/code/appendixa,137648
+"TO021 OB WORKUP (INITIAL PRENATAL VISIT, GLOBAL)",Code §1.01.1427,1.01.1427,https://www.clackamas.us/code/appendixa,137725
+"TO023 OB VISIT (SUBSEQUENT PRENATAL VISIT, GLOBAL)",Code §1.01.1428,1.01.1428,https://www.clackamas.us/code/appendixa,137798
+TO029 POSTPARTUM VISIT (GLOBAL),Code §1.01.1429,1.01.1429,https://www.clackamas.us/code/appendixa,137852
+TO031 PREOPERATIVE VISIT (GLOBAL),Code §1.01.1430,1.01.1430,https://www.clackamas.us/code/appendixa,137908
+TO033 POSTOPERATIVE VISIT (GLOBAL),Code §1.01.1431,1.01.1431,https://www.clackamas.us/code/appendixa,137965
+TP011 CHARGE FOR VCF VAGINAL CONTRACEPTIVE FILM,Code §1.01.1432,1.01.1432,https://www.clackamas.us/code/appendixa,138035
+TP021 CHARGE FOR FLUORIDE TAB/LIQ,Code §1.01.1433,1.01.1433,https://www.clackamas.us/code/appendixa,138095
+"TP048 CHARGE FOR ALBUTEROL 2.5 MG/3ML, NEBULIZER",Code §1.01.1434,1.01.1434,https://www.clackamas.us/code/appendixa,138170
+TP082 CHARGE FOR METRONIDAZOLE 250MG (8 COUNT),Code §1.01.1435,1.01.1435,https://www.clackamas.us/code/appendixa,138243
+TP1021 CHARGE FOR MICONAZOLE 2% CRM 45GM,Code §1.01.1436,1.01.1436,https://www.clackamas.us/code/appendixa,138310
+TP1129 TORADOL 60 MG INJ,Code §1.01.1437,1.01.1437,https://www.clackamas.us/code/appendixa,138361
+"TP1210 CHARGE FOR ACETAMINOPHEN 160 MG/5 ML, PER 160MG (5ML)",Code §1.01.1438,1.01.1438,https://www.clackamas.us/code/appendixa,138448
+TP126 CHARGE FOR LIDOCAINE HCL INJ 2 %,Code §1.01.1439,1.01.1439,https://www.clackamas.us/code/appendixa,138513
+"TP130 INJECTION, XYLOCAINE 2% W / EPINEPHRINE, INTRADERMAL",Code §1.01.1440,1.01.1440,https://www.clackamas.us/code/appendixa,138598
+TP1322 CHARGE FOR (MY WAY) LEVONORGESTREL 1.5 MG,Code §1.01.1441,1.01.1441,https://www.clackamas.us/code/appendixa,138673
+"TP134 INJECTION, TRIAMCINOLONE ACE 40MG/ML,PER 10",Code §1.01.1442,1.01.1442,https://www.clackamas.us/code/appendixa,138749
+TP148 CHARGE FOR DOXYCYCLINE 100MG 14CT,Code §1.01.1443,1.01.1443,https://www.clackamas.us/code/appendixa,138816
+"TP1591 CHARGE FOR NORETHINDRONE (LUPIN,ERRIN) 0.35 MG TAB (28)",Code §1.01.1446,1.01.1446,https://www.clackamas.us/code/appendixa,138905
+TP1594 CHARGE FOR XULANE CONTRACEPTIVE PATCH,Code §1.01.1448,1.01.1448,https://www.clackamas.us/code/appendixa,138976
+TP193 CHARGE FOR CONDOMS,Code §1.01.1449,1.01.1449,https://www.clackamas.us/code/appendixa,139028
+TP2150 CHARGE FOR LYZA (NORETHINDRONE) 0.35 MG TAB (28),Code §1.01.1450,1.01.1450,https://www.clackamas.us/code/appendixa,139106
+TP2378 CHARGE FOR VIENVA,Code §1.01.1451,1.01.1451,https://www.clackamas.us/code/appendixa,139157
+TP23800 WRIST BRACE ELASTIC BLK XS-2XL,Code §1.01.1452,1.01.1452,https://www.clackamas.us/code/appendixa,139222
+TP272 CHARGE FOR AVIANE ORAL CONTRACEPTIVE,Code §1.01.1453,1.01.1453,https://www.clackamas.us/code/appendixa,139291
+"TP337 CHARGE FOR INJECTION, KETOROLAC 30 MG/ML 1 ML, PER 15 MG",Code §1.01.1454,1.01.1454,https://www.clackamas.us/code/appendixa,139380
+TP373 CHARGE FOR METRONIDAZOLE 250MG 21CT,Code §1.01.1455,1.01.1455,https://www.clackamas.us/code/appendixa,139448
+"TP457 INJECTION, PENICILLIN G BENZ IM BICILLIN LA 1.2M",Code §1.01.1456,1.01.1456,https://www.clackamas.us/code/appendixa,139529
+"TP495 INJECTION, PROMETHAZINE 25MG/ML 1ML",Code §1.01.1457,1.01.1457,https://www.clackamas.us/code/appendixa,139597
+TP549 CHARGE FOR TERCONAZOLE VAG CR,Code §1.01.1458,1.01.1458,https://www.clackamas.us/code/appendixa,139659
+TP595 CHARGE FOR NORINYL 1/35 OR EQUIVALENT 28 DAY 1PK,Code §1.01.1459,1.01.1459,https://www.clackamas.us/code/appendixa,139740
+TP5956 ROAR-REACH OUT & READ,Code §1.01.1460,1.01.1460,https://www.clackamas.us/code/appendixa,139795
+TP599 CHARGE FOR ORTHO-CYCLEN (28) 0.25 MG-35 MCG TABLET,Code §1.01.1461,1.01.1461,https://www.clackamas.us/code/appendixa,139874
+TP621 CHARGE FOR PLAN B ONE-STEP 1.5 MG 1CT PK (FUTURE),Code §1.01.1463,1.01.1463,https://www.clackamas.us/code/appendixa,139956
+TP622 CHARGE FOR PLAN B ONE-STEP 1.5 MG 1CT PK (NOW),Code §1.01.1464,1.01.1464,https://www.clackamas.us/code/appendixa,140036
+TP625 CHARGE FOR MICRONOR 35 28 DAY 1PK,Code §1.01.1465,1.01.1465,https://www.clackamas.us/code/appendixa,140103
+TP692 CHARGE FOR PREVIFEM 28 DAY,Code §1.01.1466,1.01.1466,https://www.clackamas.us/code/appendixa,140162
+TP694 CHARGE FOR DESOGESTREL 0.15 MG-ETHINYL ESTRADIOL 0.03 MG TABLET,Code §1.01.1467,1.01.1467,https://www.clackamas.us/code/appendixa,140258
+TP702 CHARGE FOR LUTERA,Code §1.01.1468,1.01.1468,https://www.clackamas.us/code/appendixa,140308
+TP772 CHARGE FOR METRONIDAZOLE 250MG (40 COUNT),Code §1.01.1470,1.01.1470,https://www.clackamas.us/code/appendixa,140382
+TP809 CHARGE FOR METRONIDAZOLE 250MG 28CT,Code §1.01.1471,1.01.1471,https://www.clackamas.us/code/appendixa,140450
+TP909 CHARGE FOR NUVARING,Code §1.01.1475,1.01.1475,https://www.clackamas.us/code/appendixa,140502
+"TP913 CHARGE FOR CONTRACEPTIVE FOAM LG, 40MG",Code §1.01.1476,1.01.1476,https://www.clackamas.us/code/appendixa,140575
+TP972 CHARGE FOR SRONYX 0.1 MG-20 MCG TAB,Code §1.01.1477,1.01.1477,https://www.clackamas.us/code/appendixa,140643
+TP973 CHARGE FOR DESOGEN 0.15 MG-30 MCG TAB,Code §1.01.1478,1.01.1478,https://www.clackamas.us/code/appendixa,140713
+TP982 CHARGE FOR LEVONORGESTREL-ETHINYL ESTRADIOL 0.1 MG-20 MCG TABLET,Code §1.01.1479,1.01.1479,https://www.clackamas.us/code/appendixa,140810
+TP991 MEDICINE DISPENSE,Code §1.01.1480,1.01.1480,https://www.clackamas.us/code/appendixa,140860
+TP992 CHARGE FOR METRONIDAZOLE 250MG (56 COUNT),Code §1.01.1481,1.01.1481,https://www.clackamas.us/code/appendixa,140930
+TR050 FLUORIDE VARNISH TREATMENT W/O PROPHY,Code §1.01.1482,1.01.1482,https://www.clackamas.us/code/appendixa,141000
+TS005 LIQUID NITROGEN,Code §1.01.1483,1.01.1483,https://www.clackamas.us/code/appendixa,141046
+TS045 AEROCHAMBER WITH MASK CHILD,Code §1.01.1484,1.01.1484,https://www.clackamas.us/code/appendixa,141103
+TS100 CANE W/TIPS,Code §1.01.1485,1.01.1485,https://www.clackamas.us/code/appendixa,141147
+TS174 CHARGE FOR NORTREL 1/35 (28) 1 MG-35 MCG TABLET,Code §1.01.1486,1.01.1486,https://www.clackamas.us/code/appendixa,141227
+TS178 CHARGE FOR SPRINTEC 0.25 -0.035 MG (28),Code §1.01.1487,1.01.1487,https://www.clackamas.us/code/appendixa,141299
+TS216 TRAY - CONTRACEPTIVE IMPLANT REMOVAL,Code §1.01.1488,1.01.1488,https://www.clackamas.us/code/appendixa,141368
+TS284 CHARGE FOR ELLA,Code §1.01.1489,1.01.1489,https://www.clackamas.us/code/appendixa,141412
+TT005 ROUTINE CASE COMPLETE,Code §1.01.1490,1.01.1490,https://www.clackamas.us/code/appendixa,141467
+TT010 BH WARM HANDOFF,Code §1.01.1491,1.01.1491,https://www.clackamas.us/code/appendixa,141511
+TT023 DENTAL RECALL 6 MONTHS,Code §1.01.1492,1.01.1492,https://www.clackamas.us/code/appendixa,141562
+TT043 BABY DAY VISIT,Code §1.01.1493,1.01.1493,https://www.clackamas.us/code/appendixa,141605
+TT048 POST OP CHECK,Code §1.01.1494,1.01.1494,https://www.clackamas.us/code/appendixa,141647
+TT051 DIABETIC PATIENT,Code §1.01.1495,1.01.1495,https://www.clackamas.us/code/appendixa,141692
+TT1010 INTERNAL BILLING,Code §1.01.1496,1.01.1496,https://www.clackamas.us/code/appendixa,141738
+TT1011 FIT AND FUN,Code §1.01.1497,1.01.1497,https://www.clackamas.us/code/appendixa,141779
+TT1012 PREGNANCY,Code §1.01.1498,1.01.1498,https://www.clackamas.us/code/appendixa,141818
+TT1013 PILOT PROGRAM ONE,Code §1.01.1499,1.01.1499,https://www.clackamas.us/code/appendixa,141865
+TT1014 PILOT PROGRAM TWO,Code §1.01.1500,1.01.1500,https://www.clackamas.us/code/appendixa,141912
+TX001 NURSE ONLY VISIT,Code §1.01.1501,1.01.1501,https://www.clackamas.us/code/appendixa,141957
+TX016 NP NON-BILLABLE VISIT,Code §1.01.1502,1.01.1502,https://www.clackamas.us/code/appendixa,142007
+TX021 PPD READING,Code §1.01.1503,1.01.1503,https://www.clackamas.us/code/appendixa,142047
+TX023 LAB ONLY,Code §1.01.1504,1.01.1504,https://www.clackamas.us/code/appendixa,142084
+TX035 HIGH RISK INFANT TCM,Code §1.01.1505,1.01.1505,https://www.clackamas.us/code/appendixa,142133
+TX036 LEFT WITHOUT SEEN,Code §1.01.1506,1.01.1506,https://www.clackamas.us/code/appendixa,142179
+TX0463 POST OPERATIVE TREATMENT,Code §1.01.1507,1.01.1507,https://www.clackamas.us/code/appendixa,142233
+TX092 HEALTHY HOMES NON-BILLABLE TCM SERVICES,Code §1.01.1508,1.01.1508,https://www.clackamas.us/code/appendixa,142301
+TX093 DENTAL FOLLOW-UP VISIT,Code §1.01.1509,1.01.1509,https://www.clackamas.us/code/appendixa,142352
+TX0998 DASR BH SCHEDULED,Code §1.01.1510,1.01.1510,https://www.clackamas.us/code/appendixa,142399
+TX1019 REMOVAL OF FIXED SPACER (KC),Code §1.01.1511,1.01.1511,https://www.clackamas.us/code/appendixa,142457
+TX1068 TX DRY SOCKET (KC) OR OTHER OSURG COMPLICATIONS,Code §1.01.1512,1.01.1512,https://www.clackamas.us/code/appendixa,142534
+TX1069 PALLIATIVE TX (KC) WITH LIMITED ORAL EVAL ONLY,Code §1.01.1513,1.01.1513,https://www.clackamas.us/code/appendixa,142610
+TX1139 DELIVER APPLIANCE,Code §1.01.1514,1.01.1514,https://www.clackamas.us/code/appendixa,142657
+TX1145 CLIENT RELATED COORDINATION,Code §1.01.1515,1.01.1515,https://www.clackamas.us/code/appendixa,142714
+TX117 IMMUNIZATION ONLY VISIT,Code §1.01.1516,1.01.1516,https://www.clackamas.us/code/appendixa,142766
+TX119 PROCEDURE ONLY VISIT,Code §1.01.1517,1.01.1517,https://www.clackamas.us/code/appendixa,142815
+TX1222 IMPRESSION FOR SPACE MAINTAINER,Code §1.01.1518,1.01.1518,https://www.clackamas.us/code/appendixa,142876
+TX1450 CLIENT RELATED TRAVEL,Code §1.01.1519,1.01.1519,https://www.clackamas.us/code/appendixa,142930
+TX1451 CLIENT COORDINATION W/MULTIPLE PROVIDER,Code §1.01.1520,1.01.1520,https://www.clackamas.us/code/appendixa,142999
+TX1452 CLIENT RELATED TRAVEL - NO SHOW,Code §1.01.1521,1.01.1521,https://www.clackamas.us/code/appendixa,143060
+TX1463 SPACE MAINTAINER DELIVERY,Code §1.01.1522,1.01.1522,https://www.clackamas.us/code/appendixa,143115
+TX1481 ZS CASE MANAGEMENT,Code §1.01.1523,1.01.1523,https://www.clackamas.us/code/appendixa,143163
+TX153 SUTURE REMOVAL,Code §1.01.1524,1.01.1524,https://www.clackamas.us/code/appendixa,143206
+TX1550 DIABETES INTEGRATION - NON BILLABLE,Code §1.01.1525,1.01.1525,https://www.clackamas.us/code/appendixa,143271
+TX195 TRACKING DIAB COUNSELING NO CHARGE,Code §1.01.1526,1.01.1526,https://www.clackamas.us/code/appendixa,143334
+TX216 DENTAL TREATMENT COMPLETE,Code §1.01.1527,1.01.1527,https://www.clackamas.us/code/appendixa,143388
+TX2220 PROS 0 EVALUATION,Code §1.01.1528,1.01.1528,https://www.clackamas.us/code/appendixa,143435
+TX235 DIABETIC FOOT EXAM,Code §1.01.1529,1.01.1529,https://www.clackamas.us/code/appendixa,143482
+TX259 SEAT DENTURE,Code §1.01.1530,1.01.1530,https://www.clackamas.us/code/appendixa,143523
+TX452 DENTAL CONSULTATION,Code §1.01.1531,1.01.1531,https://www.clackamas.us/code/appendixa,143571
+TX5012 DENTAL ENDO COMPLETE,Code §1.01.1532,1.01.1532,https://www.clackamas.us/code/appendixa,143621
+TX590 DENTAL NO OBVIOUS PROBLEMS,Code §1.01.1533,1.01.1533,https://www.clackamas.us/code/appendixa,143676
+TX592 EARLY DENTAL CARE NEEDED,Code §1.01.1534,1.01.1534,https://www.clackamas.us/code/appendixa,143729
+TX594 URGENT DENTAL CARE NEEDED,Code §1.01.1535,1.01.1535,https://www.clackamas.us/code/appendixa,143783
+TX610 JAW RELATIONS,Code §1.01.1536,1.01.1536,https://www.clackamas.us/code/appendixa,143825
+TX693 PERIO CHARTING,Code §1.01.1537,1.01.1537,https://www.clackamas.us/code/appendixa,143868
+TXCO TXCOMPLETE,Code §1.01.1538,1.01.1538,https://www.clackamas.us/code/appendixa,143906
+TY009 SPORTS/CAMP PHYSICAL < 18 YEARS OF AGE,Code §1.01.1539,1.01.1539,https://www.clackamas.us/code/appendixa,143973
+TY588 UNABLE TO SEAL ALL FIRST PERMANENT MOLARS,Code §1.01.1540,1.01.1540,https://www.clackamas.us/code/appendixa,144043

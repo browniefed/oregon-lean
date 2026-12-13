@@ -1,0 +1,31 @@
+{
+  "book": "OregonCity",
+  "chunks": [
+    {
+      "count": 1168,
+      "file": "000.jsonl",
+      "first": "1.01.010",
+      "last": "17.49.180",
+      "sha256": "b50c32a7e9b1df284bcd643ae0f966898851b3f71b540ba9452f1467a31b89d0"
+    },
+    {
+      "count": 783,
+      "file": "001.jsonl",
+      "first": "17.49.190",
+      "last": "Doc TIT9PUPEMOWE_CH9.36CIEXZO",
+      "sha256": "89d0cd412b099d80e7af2175242c0231151633a8695712798b511f012f7ab940"
+    }
+  ],
+  "distinct": 1951,
+  "kinds": {
+    "heading": 114,
+    "history": 5,
+    "missing_body": 1,
+    "secondary": 1831
+  },
+  "records": 1951,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/2411332_html.parquet": "109376c56eef57f8aa81ebbcbeab5d2e4c9e96ddf391720e3a65aca1604b3889",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/metadata/2411332.json": "1f5dc7ac68bb14df0ecea50c5ddda8522c99a565d52efd646fa17596d8a2c41c"
+  }
+}

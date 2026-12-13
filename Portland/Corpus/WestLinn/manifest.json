@@ -1,0 +1,36 @@
+{
+  "book": "WestLinn",
+  "chunks": [
+    {
+      "count": 863,
+      "file": "000.jsonl",
+      "first": "01.010",
+      "last": "56.100",
+      "sha256": "057800fbb270684b0694505bdf4c059cae9ffcbea9ff3d123081d24d9d593d2c"
+    },
+    {
+      "count": 702,
+      "file": "001.jsonl",
+      "first": "56.110",
+      "last": "Doc RT",
+      "sha256": "a943048272193677202c7aca447e0fd1f67ab9543bd0a7c847af0e2e977925f7"
+    },
+    {
+      "count": 31,
+      "file": "002.jsonl",
+      "first": "Doc Revenue%20and%20Finance",
+      "last": "Doc search_form.html%3A%3A0%3A%3ASearch_Code",
+      "sha256": "bc9a881d8d6d7c26ac41e1477e4926aa86f9481c1c0c3db0cab1c255d794c534"
+    }
+  ],
+  "distinct": 1596,
+  "kinds": {
+    "heading": 89,
+    "secondary": 1507
+  },
+  "records": 1596,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/2412224_html.parquet": "aa88c6f3b33085e3efc45eb4eb308846be2cebd7a461573f20a2aa25738ace88",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/metadata/2412224.json": "963a0ba24241f56afe5386ad38ea44472d95e8e6a92ca0cbcf1c994c388ab6c9"
+  }
+}

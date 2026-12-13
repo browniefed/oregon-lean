@@ -1,0 +1,30 @@
+{
+  "book": "Tigard",
+  "chunks": [
+    {
+      "count": 820,
+      "file": "000.jsonl",
+      "first": "1.01.010",
+      "last": "18.780.020",
+      "sha256": "d832a6c00f39bedb3f728ed629446cf58e115100978d3cf61dd4d8f75dc7c4d7"
+    },
+    {
+      "count": 960,
+      "file": "001.jsonl",
+      "first": "18.780.030",
+      "last": "Doc 50035938",
+      "sha256": "de46c74504693be53b383ac29949e90bb4727eeff85ab6f96240254856c623d8"
+    }
+  ],
+  "distinct": 1780,
+  "kinds": {
+    "heading": 206,
+    "history": 18,
+    "secondary": 1556
+  },
+  "records": 1780,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/2412069_html.parquet": "ae4188662aaf768da997df90ec0930c504a3954b7b16462580df5ffe255b5472",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/metadata/2412069.json": "451e28a4a525129e0b0ba9ed27f50c9db814dfeaed166aafc6e8a09783102e57"
+  }
+}

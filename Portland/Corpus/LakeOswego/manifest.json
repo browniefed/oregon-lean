@@ -1,0 +1,30 @@
+{
+  "book": "LakeOswego",
+  "chunks": [
+    {
+      "count": 1029,
+      "file": "000.jsonl",
+      "first": "10.02.010",
+      "last": "50.05.004",
+      "sha256": "670ac1603153f7f2832a0e33a8ba3608f4da1e5c858d5fe8180b5b5f220faa39"
+    },
+    {
+      "count": 440,
+      "file": "001.jsonl",
+      "first": "50.05.005",
+      "last": "Doc 46290432",
+      "sha256": "2f8940664503c4d3a16ae768240c9aa0be614117554786b9aba5a7c4ca3da069"
+    }
+  ],
+  "distinct": 1468,
+  "kinds": {
+    "heading": 195,
+    "history": 170,
+    "secondary": 1104
+  },
+  "records": 1469,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/2411606_html.parquet": "064f66a1219ff8144ea7d028d702c5772e9968a83462b3dbcedbd6efcbc2fe7c",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/metadata/2411606.json": "4039d239434858646c0a35732d7b23070ad01a0d6a6204f1975ba8298cb07f5d"
+  }
+}

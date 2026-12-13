@@ -1,0 +1,776 @@
+{
+  "book": "AdministrativeRules",
+  "chunks": [
+    {
+      "count": 654,
+      "file": "000.jsonl",
+      "first": "OAR 101-001-0000",
+      "last": "OAR 123-049-0005",
+      "sha256": "6f49cd0a4eefd2ee055682b60a5ff019e24774716d1eabaef8080205cff4975e"
+    },
+    {
+      "count": 579,
+      "file": "001.jsonl",
+      "first": "OAR 123-049-0010",
+      "last": "OAR 125-055-0005",
+      "sha256": "1bc8b2c20c456dbcfe58df3527d516827228a94154fb8ada3a43677bce8e97ba"
+    },
+    {
+      "count": 514,
+      "file": "002.jsonl",
+      "first": "OAR 125-055-0010",
+      "last": "OAR 137-020-0010",
+      "sha256": "c9ec1f3cd5cced127d943e98967a552db1d0a3283109d062cd90faeae9a4d8b6"
+    },
+    {
+      "count": 370,
+      "file": "003.jsonl",
+      "first": "OAR 137-020-0015",
+      "last": "OAR 137-055-6022",
+      "sha256": "60c51959d8c9c6f7335b2b64ca43cd90468b2a4724d9b4e7efd450d34600b863"
+    },
+    {
+      "count": 623,
+      "file": "004.jsonl",
+      "first": "OAR 137-055-6023",
+      "last": "OAR 141-089-0620",
+      "sha256": "444f2130c7e210dddf691ab2b8f4177d976be29a380c9901b529a918938a9292"
+    },
+    {
+      "count": 576,
+      "file": "005.jsonl",
+      "first": "OAR 141-089-0625",
+      "last": "OAR 150-307-0370",
+      "sha256": "25f9b4599a9b8cbf6a01811e4696283133db3796b1330b6487271aa6525f578c"
+    },
+    {
+      "count": 414,
+      "file": "006.jsonl",
+      "first": "OAR 150-307-0380",
+      "last": "OAR 150-316-0173",
+      "sha256": "6ec07813060d70525cb10db1789f1006a2bff2d7e2671639be3a955a79ffddc0"
+    },
+    {
+      "count": 515,
+      "file": "007.jsonl",
+      "first": "OAR 150-316-0175",
+      "last": "OAR 160-100-1030",
+      "sha256": "39fe9581132a130181a368c5e8ea11853ede780abbd229efb92974a1108728aa"
+    },
+    {
+      "count": 386,
+      "file": "008.jsonl",
+      "first": "OAR 160-100-1040",
+      "last": "OAR 166-450-0000",
+      "sha256": "95f4c079d2869ca2685a51956aa8ed9a303119384d14c456496de4f3e98bef20"
+    },
+    {
+      "count": 521,
+      "file": "009.jsonl",
+      "first": "OAR 166-450-0005",
+      "last": "OAR 199-005-0027",
+      "sha256": "d6f7da5f1bbd794599a730656708f57659f70a1582bd97951b07aab54cedb565"
+    },
+    {
+      "count": 776,
+      "file": "010.jsonl",
+      "first": "OAR 199-005-0030",
+      "last": "OAR 255-070-0001",
+      "sha256": "d79415d5722045312f7c23da830220836d8f58617af27e96fd8efb69c342835f"
+    },
+    {
+      "count": 448,
+      "file": "011.jsonl",
+      "first": "OAR 255-070-0003",
+      "last": "OAR 274-020-0200",
+      "sha256": "d7ef515746a28adb8f779a1508be7d878cc63bad9b41ca4f80dd228503929e4c"
+    },
+    {
+      "count": 650,
+      "file": "012.jsonl",
+      "first": "OAR 274-020-0241",
+      "last": "OAR 291-086-0010",
+      "sha256": "421b63ab1a80aaac92fcf8e0f865f179b7896dacd6aa4cb891381f1507d477ce"
+    },
+    {
+      "count": 502,
+      "file": "013.jsonl",
+      "first": "OAR 291-086-0020",
+      "last": "OAR 309-012-0033",
+      "sha256": "6ec196403594b28a2deb3e51fe378ef001d2f1ea0927690d4a07d7d48d933b75"
+    },
+    {
+      "count": 305,
+      "file": "014.jsonl",
+      "first": "OAR 309-012-0034",
+      "last": "OAR 309-036-0110",
+      "sha256": "70afb46be586aac3f5898870851dfb1c05352e3c50c83a3e094ee35888c88148"
+    },
+    {
+      "count": 475,
+      "file": "015.jsonl",
+      "first": "OAR 309-036-0115",
+      "last": "OAR 330-110-0036",
+      "sha256": "f55a3283827069bbeb416010be61da5014eaf396ed8c95c57dbd9c185900cc10"
+    },
+    {
+      "count": 587,
+      "file": "016.jsonl",
+      "first": "OAR 330-110-0040",
+      "last": "OAR 332-025-0022",
+      "sha256": "477ef4738a6cf8fbe4448c41449ea0c20b14415a6a42a943705c4a5d61b42e9f"
+    },
+    {
+      "count": 469,
+      "file": "017.jsonl",
+      "first": "OAR 332-025-0110",
+      "last": "OAR 333-016-2060",
+      "sha256": "5b47caa26b7e595c02e889ab534adc21b85d6634b9aef326d436a31b11b058c1"
+    },
+    {
+      "count": 490,
+      "file": "018.jsonl",
+      "first": "OAR 333-016-2065",
+      "last": "OAR 333-061-0034",
+      "sha256": "bba83230ca9be7c458c3b8fad69430195037665fe25b719c5b36b42f315f95d4"
+    },
+    {
+      "count": 344,
+      "file": "019.jsonl",
+      "first": "OAR 333-061-0036",
+      "last": "OAR 333-102-0106",
+      "sha256": "3b486d61c3d00c14afaf5c6ec1630c0d409db1347433172d5e9eff3149318479"
+    },
+    {
+      "count": 534,
+      "file": "020.jsonl",
+      "first": "OAR 333-102-0110",
+      "last": "OAR 333-123-0115",
+      "sha256": "ecfbe1b91fabbf7fc38c7e7b1a370889219b01ba09140448d0a7148235e62534"
+    },
+    {
+      "count": 463,
+      "file": "021.jsonl",
+      "first": "OAR 333-123-0120",
+      "last": "OAR 333-536-0010",
+      "sha256": "ee8254a0988f6db0a3602ec0882c29bddef819b52550a5c8a93109a8b11af57a"
+    },
+    {
+      "count": 507,
+      "file": "022.jsonl",
+      "first": "OAR 333-536-0015",
+      "last": "OAR 340-035-0015",
+      "sha256": "a3da1ac1492618f457f1a0d6d47ddae537d3288211edfcc8541d01c105ae0326"
+    },
+    {
+      "count": 380,
+      "file": "023.jsonl",
+      "first": "OAR 340-035-0025",
+      "last": "OAR 340-081-0036",
+      "sha256": "762f61c6c44d3beb843a5205797ebc3c40750100e117c33006dd82b0549b1132"
+    },
+    {
+      "count": 378,
+      "file": "024.jsonl",
+      "first": "OAR 340-081-0041",
+      "last": "OAR 340-122-0240",
+      "sha256": "29b0362a4579b9530eae74bfdae7480f87efd9176d5075f7fccaf74436e6b993"
+    },
+    {
+      "count": 422,
+      "file": "025.jsonl",
+      "first": "OAR 340-122-0243",
+      "last": "OAR 340-218-0060",
+      "sha256": "f2ee6b4661ea52623db7bdf72c676abdc8e1766e156a0d4bed99d2149dd35999"
+    },
+    {
+      "count": 390,
+      "file": "026.jsonl",
+      "first": "OAR 340-218-0070",
+      "last": "OAR 340-248-0130",
+      "sha256": "8f73b00afc1b70ea68b8e7e5c733fb34147e1798b7337f8fe8bc64e3bb45865f"
+    },
+    {
+      "count": 342,
+      "file": "027.jsonl",
+      "first": "OAR 340-248-0140",
+      "last": "OAR 340-273-0110",
+      "sha256": "225e5cda684b634a15dc2b70e743680b44ade569a1bf30993294e3a86236300d"
+    },
+    {
+      "count": 469,
+      "file": "028.jsonl",
+      "first": "OAR 340-273-0120",
+      "last": "OAR 350-082-0360",
+      "sha256": "1d8fa248860d1f5e192fdc9600e36289687fec17705bc2931b58e31223d1a5b4"
+    },
+    {
+      "count": 345,
+      "file": "029.jsonl",
+      "first": "OAR 350-082-0370",
+      "last": "OAR 409-070-0060",
+      "sha256": "6b91abbe84546e4af99852e99974bdeee0f59a68ada27fb1c870fac4a53bad37"
+    },
+    {
+      "count": 236,
+      "file": "030.jsonl",
+      "first": "OAR 409-070-0062",
+      "last": "OAR 410-125-0190",
+      "sha256": "fd563e89c9c893356e97f9060170eb76281172e72e3a1e0385de4a7adf0776c2"
+    },
+    {
+      "count": 296,
+      "file": "031.jsonl",
+      "first": "OAR 410-125-0195",
+      "last": "OAR 410-141-5310",
+      "sha256": "51c11490a410f54228754bc3cc030ef61130db7c8b2a5c6d5451b8a2159e6f7d"
+    },
+    {
+      "count": 345,
+      "file": "032.jsonl",
+      "first": "OAR 410-141-5315",
+      "last": "OAR 411-016-0190",
+      "sha256": "cf4fe30267962deec091f9c42811ae1d3007fa8952dbdce88ca7c577a533811d"
+    },
+    {
+      "count": 296,
+      "file": "033.jsonl",
+      "first": "OAR 411-016-0200",
+      "last": "OAR 411-054-0300",
+      "sha256": "6725fb5f8629b9db962c6801975c7511e9dcb78b636eff3c49c0dba01e1678b3"
+    },
+    {
+      "count": 427,
+      "file": "034.jsonl",
+      "first": "OAR 411-054-0320",
+      "last": "OAR 411-320-0030",
+      "sha256": "49873db9501d228a66df479cbe44f87c7fa0336aaad96437f7ba23b62ff0af1e"
+    },
+    {
+      "count": 276,
+      "file": "035.jsonl",
+      "first": "OAR 411-320-0040",
+      "last": "OAR 411-450-0030",
+      "sha256": "81ad05e1d6ccdb62bd5a641b30558c1c55a2e850f943ae41a2ae874e8cea52f7"
+    },
+    {
+      "count": 453,
+      "file": "036.jsonl",
+      "first": "OAR 411-450-0040",
+      "last": "OAR 413-100-0240",
+      "sha256": "debd092aae5eb059266a56379d152a732106276cb41751c51641b576124c105c"
+    },
+    {
+      "count": 391,
+      "file": "037.jsonl",
+      "first": "OAR 413-100-0270",
+      "last": "OAR 414-175-0060",
+      "sha256": "4a91972173eb57cad6afda75898eea2b62d7023764adf5fe9e97f0a7c006c941"
+    },
+    {
+      "count": 471,
+      "file": "038.jsonl",
+      "first": "OAR 414-175-0065",
+      "last": "OAR 415-012-0060",
+      "sha256": "d84d1d9d65cce7588fd2718ed1252c93815dc610462892981e8b774e9cc96277"
+    },
+    {
+      "count": 500,
+      "file": "039.jsonl",
+      "first": "OAR 415-012-0065",
+      "last": "OAR 419-400-0005",
+      "sha256": "257b686873785538491d6898fc5eda91e375879d426c4837ab2b00c5bc3fc6b8"
+    },
+    {
+      "count": 403,
+      "file": "040.jsonl",
+      "first": "OAR 419-400-0010",
+      "last": "OAR 436-035-0410",
+      "sha256": "0d67ab514b05e4f245cbe6fc4dd040e0fb5664337fa3fd4109fbc10d1a230ee3"
+    },
+    {
+      "count": 437,
+      "file": "041.jsonl",
+      "first": "OAR 436-035-0420",
+      "last": "OAR 437-002-0156",
+      "sha256": "9c6846b410712ca182fe64b553a66ec67d2b9dc58974a8fd900a423389f48356"
+    },
+    {
+      "count": 260,
+      "file": "042.jsonl",
+      "first": "OAR 437-002-0161",
+      "last": "OAR 437-004-1275",
+      "sha256": "5498b7a422d0367b0f04fff7fbefabd0d498a0d5d8f8a678d0d0563d52ff0a53"
+    },
+    {
+      "count": 622,
+      "file": "043.jsonl",
+      "first": "OAR 437-004-1305",
+      "last": "OAR 441-205-0030",
+      "sha256": "d42c3c26871ccd14a66cd517d74ce6476ab8e54872ead9cd9872878caf9f6ee2"
+    },
+    {
+      "count": 604,
+      "file": "044.jsonl",
+      "first": "OAR 441-205-0040",
+      "last": "OAR 459-050-0065",
+      "sha256": "80a6294729bd1909c90c0200c2adc3bf2a84ffc622adcdf86772c0119be707d1"
+    },
+    {
+      "count": 378,
+      "file": "045.jsonl",
+      "first": "OAR 459-050-0070",
+      "last": "OAR 461-150-0095",
+      "sha256": "b58b15b1bacc1f87f3fd59302bdc11d4a8879d66d96622fb5ed0d90e6cbb160f"
+    },
+    {
+      "count": 448,
+      "file": "046.jsonl",
+      "first": "OAR 461-150-0100",
+      "last": "OAR 471-030-0036",
+      "sha256": "6396bde27b8d848e9f6a28fadc5cf963aec5e1b7fc82207ad2e6378a28329909"
+    },
+    {
+      "count": 623,
+      "file": "047.jsonl",
+      "first": "OAR 471-030-0037",
+      "last": "OAR 581-015-2155",
+      "sha256": "3e1ef37a0e1db5de06c1d2e8b4977fe771a5b08dd3649b38c709e7d023f688d8"
+    },
+    {
+      "count": 583,
+      "file": "048.jsonl",
+      "first": "OAR 581-015-2160",
+      "last": "OAR 581-022-2050",
+      "sha256": "7a6f53d42dbbc048b5c3acc911fec7986b750e1e590ffcd56453e76bc84372f5"
+    },
+    {
+      "count": 398,
+      "file": "049.jsonl",
+      "first": "OAR 581-022-2055",
+      "last": "OAR 583-030-0035",
+      "sha256": "2300df676de94a1ceb5058b260a2ccbbb6a7544fe7a5a6070ea3ec80411a2c22"
+    },
+    {
+      "count": 367,
+      "file": "050.jsonl",
+      "first": "OAR 583-030-0036",
+      "last": "OAR 586-030-0040",
+      "sha256": "3bb53cf46b192401913e1d99aebc3911bf82f4a7ec05670c6c7d8d4ce090068c"
+    },
+    {
+      "count": 617,
+      "file": "051.jsonl",
+      "first": "OAR 586-030-0044",
+      "last": "OAR 603-029-0925",
+      "sha256": "80ce6f4bb9e4d6d7a2e96ba346b95214290135446c941f2874fd25c08d955e71"
+    },
+    {
+      "count": 506,
+      "file": "052.jsonl",
+      "first": "OAR 603-029-0930",
+      "last": "OAR 603-052-1040",
+      "sha256": "426df10c146b1f28cef73f352e192d7e56ca3664c960cfdb2934e0a9724fdf5a"
+    },
+    {
+      "count": 580,
+      "file": "053.jsonl",
+      "first": "OAR 603-052-1050",
+      "last": "OAR 607-040-0040",
+      "sha256": "e1d28dcdd469fb3aa400130e11cea9cc4b9fa319a342f4b14496b0208ffaedfe"
+    },
+    {
+      "count": 578,
+      "file": "054.jsonl",
+      "first": "OAR 607-040-0050",
+      "last": "OAR 629-643-0140",
+      "sha256": "5cf23e2a66cb87c72de8b0ef809e82361a21780fe556727752f4cd08f1c8b7f0"
+    },
+    {
+      "count": 710,
+      "file": "055.jsonl",
+      "first": "OAR 629-643-0141",
+      "last": "OAR 635-007-0970",
+      "sha256": "55d38e057899b18b25c4b81cebd0f74754b63f65d50aa7732037db0f891174d2"
+    },
+    {
+      "count": 539,
+      "file": "056.jsonl",
+      "first": "OAR 635-007-0975",
+      "last": "OAR 635-065-0735",
+      "sha256": "46eca6e2fc4bc1bbcd8be239cc9cac53ad085aadd9a8dbf10e83384a2ff0023b"
+    },
+    {
+      "count": 759,
+      "file": "057.jsonl",
+      "first": "OAR 635-065-0740",
+      "last": "OAR 635-500-6525",
+      "sha256": "8df81a58abeefa6469b9bfff16734f44a166d5adc542f380da31c6ea22ae86fc"
+    },
+    {
+      "count": 506,
+      "file": "058.jsonl",
+      "first": "OAR 635-500-6550",
+      "last": "OAR 660-021-0040",
+      "sha256": "07957d186c45d05e4a12e8bce924a0b0147f31a0270e244745b824ccdb01ec7e"
+    },
+    {
+      "count": 435,
+      "file": "059.jsonl",
+      "first": "OAR 660-021-0050",
+      "last": "OAR 678-020-0060",
+      "sha256": "345efb7812e13b52f1e94d75963019d4f0e18d94ca76ee693ad3da84c8526fc0"
+    },
+    {
+      "count": 625,
+      "file": "060.jsonl",
+      "first": "OAR 678-030-0025",
+      "last": "OAR 690-240-0010",
+      "sha256": "25362518f34648b4696bc45401fd4993595024f98daacc3d13c2d9ea3e6e2ace"
+    },
+    {
+      "count": 589,
+      "file": "061.jsonl",
+      "first": "OAR 690-240-0011",
+      "last": "OAR 695-046-0200",
+      "sha256": "cebf557a2b5eda03e3cadf4282932c7cb041c5e7ca0aa622831f09f8a7a3a0d3"
+    },
+    {
+      "count": 570,
+      "file": "062.jsonl",
+      "first": "OAR 695-046-0201",
+      "last": "OAR 733-030-0011",
+      "sha256": "42a65bdaa4f60a121bf49b3ac4d8f92eafd8bc781d8a52fb84e6ec8355707a9b"
+    },
+    {
+      "count": 552,
+      "file": "063.jsonl",
+      "first": "OAR 733-030-0016",
+      "last": "OAR 735-024-0030",
+      "sha256": "651700f6470d8b19787c627b39da3be9f12ce5c749d9e03427ad50c487454621"
+    },
+    {
+      "count": 492,
+      "file": "064.jsonl",
+      "first": "OAR 735-024-0050",
+      "last": "OAR 735-176-0110",
+      "sha256": "d89e567beab7e13801120b345e7fcba6a6c1005e3fdd9639012295a2c34ac04e"
+    },
+    {
+      "count": 511,
+      "file": "065.jsonl",
+      "first": "OAR 735-176-0120",
+      "last": "OAR 737-015-0120",
+      "sha256": "7d89605db3aef5860a1a4670bbbb56d3beb223bc5bbab7f3dbebfa523a8be204"
+    },
+    {
+      "count": 678,
+      "file": "066.jsonl",
+      "first": "OAR 737-015-0130",
+      "last": "OAR 801-010-0085",
+      "sha256": "afe6f3ec027e866243535da770cafbef77c42cb1cb182f0573d8e18bc87fdcb5"
+    },
+    {
+      "count": 648,
+      "file": "067.jsonl",
+      "first": "OAR 801-010-0100",
+      "last": "OAR 812-005-0110",
+      "sha256": "4f908cdcfd9c5ad10948796e3b4c0f8652dc5b05404470f4d960259bffc42fed"
+    },
+    {
+      "count": 719,
+      "file": "068.jsonl",
+      "first": "OAR 812-005-0120",
+      "last": "OAR 813-202-0052",
+      "sha256": "e945842208451b10955af3d43a96a9659eb9eda55391c179ac0889c2cfd64da9"
+    },
+    {
+      "count": 656,
+      "file": "069.jsonl",
+      "first": "OAR 813-202-0054",
+      "last": "OAR 833-110-0081",
+      "sha256": "c66523b0733c3f08cf9ed4ca786f2d07fe7abb222f6757ac07682284b2c2de86"
+    },
+    {
+      "count": 546,
+      "file": "070.jsonl",
+      "first": "OAR 833-120-0011",
+      "last": "OAR 836-052-0192",
+      "sha256": "0a6a135e0b6c2a99a882f5f65b2dded6d472d43a250d41a366aeb25ecf540341"
+    },
+    {
+      "count": 564,
+      "file": "071.jsonl",
+      "first": "OAR 836-052-0194",
+      "last": "OAR 837-012-0325",
+      "sha256": "80d206ead57a9938d6eb299e32f76c41ac1449e5ae012e73112bfe3101197547"
+    },
+    {
+      "count": 603,
+      "file": "072.jsonl",
+      "first": "OAR 837-012-0330",
+      "last": "OAR 839-011-0082",
+      "sha256": "c14d8240765cc69b0483e95d845e1aac1f50245c4df27ad8f44c218f8d13552c"
+    },
+    {
+      "count": 507,
+      "file": "073.jsonl",
+      "first": "OAR 839-011-0084",
+      "last": "OAR 845-006-0425",
+      "sha256": "b6b29b3089e2c34dddb877e5044561e3fd47d02824276e9e0486831f9646d346"
+    },
+    {
+      "count": 490,
+      "file": "074.jsonl",
+      "first": "OAR 845-006-0426",
+      "last": "OAR 847-035-0001",
+      "sha256": "871a0c0cb67e3f8f2bab3983a509946237a819003ee95ae42cf173e73e0f5ec7"
+    },
+    {
+      "count": 600,
+      "file": "075.jsonl",
+      "first": "OAR 847-035-0011",
+      "last": "OAR 855-060-0005",
+      "sha256": "6533f6774700a77a8ae5691c767ec1848120be64871febb06f88ba9176dbe345"
+    },
+    {
+      "count": 718,
+      "file": "076.jsonl",
+      "first": "OAR 855-060-0010",
+      "last": "OAR 860-021-0200",
+      "sha256": "512cd571fda8b32a262b46481094e94d3881d336ec8f914894ad330fcbc5140f"
+    },
+    {
+      "count": 528,
+      "file": "077.jsonl",
+      "first": "OAR 860-021-0205",
+      "last": "OAR 860-038-0360",
+      "sha256": "6ea7b1cbcd3733052b945940a9b1031c9bdb50d921e4b485d40f124ad5bf30c1"
+    },
+    {
+      "count": 503,
+      "file": "078.jsonl",
+      "first": "OAR 860-038-0380",
+      "last": "OAR 877-020-0005",
+      "sha256": "dfb49a21d003c3fb7a31ccb6f98bfa882c71590eb0fd6d856d167180dcf9d235"
+    },
+    {
+      "count": 714,
+      "file": "079.jsonl",
+      "first": "OAR 877-020-0008",
+      "last": "OAR 918-695-0400",
+      "sha256": "1e208fd435fbd164161a20e86cccb52d2408752140384892fcf8a6da8ae40c0a"
+    },
+    {
+      "count": 347,
+      "file": "080.jsonl",
+      "first": "OAR 918-695-0410",
+      "last": "OAR Chapter 333",
+      "sha256": "64cd539f081ce836397a63dd51f7e61724498ee25daab3dc454f4fdd096e8044"
+    },
+    {
+      "count": 108,
+      "file": "081.jsonl",
+      "first": "OAR Chapter 334",
+      "last": "OAR Chapter 836",
+      "sha256": "b4fe64e119a5a039f5b2d279f05461f92ac55261444e10af41bb07cfecf4c5c3"
+    },
+    {
+      "count": 28,
+      "file": "082.jsonl",
+      "first": "OAR Chapter 837",
+      "last": "OAR Chapter 976",
+      "sha256": "cc7c0adcf1ae184987a033668af04fd2c35126a85c755713eaa8ffbecc362abf"
+    }
+  ],
+  "distinct": 40763,
+  "kinds": {
+    "heading": 181,
+    "pdf": 40587
+  },
+  "records": 40768,
+  "sources": {
+    "https://secure.sos.state.or.us/oard/displayCompilation.action?compRsn=143": "ed92ab3f59158d9b375200bc2ea5794b10a336170a14ed318bddc9bad86c4da2",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1491": "23ff0d3f95090e2796034b6ccd8bdfd182a3eb74cb532c57eafe0e6519b3163d",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1492": "0481f1ff169fa1f817acf984150718666bfd3d1eea303cbc6e808e82e429c6a9",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1493": "a3851ab401ed9073699197bc06451260126fa6bc19b7526a9572c0bf9b9aefce",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1494": "404dc5906650208b4135908f13342c2b51755418f2afa42caa67a0e97c8ec984",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1495": "28ac73d31a30e183fde47e19ac966f2f6a4f9d7430a3a00e0a360c3be14d704a",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1496": "756c889ec76f534ffe11b8eb2a21aa739018265af3df814b14c13569a38d2633",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1497": "53ab1bec2a30b50b5ddfaad6025365cde9166b0bccc967c5af5d77f2cae0e065",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1498": "46a82851378557aa3551a42886cfe0f5b07e1ebdf9b0d3006777681da2b94387",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1499": "b5a6d6d9f0d00468b6153fd1795aea7bf7efc8319cc68b563c169bc4c690f0d4",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1500": "fefb8090cc2262f292a833ddcc471e0dbb4b45eebb084fbdc120a42b6aa1211d",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1501": "af98e0362ac41d001785165d906b16c8c944dd9ab8466a851de85281e87b3aa6",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1502": "e82eb9cd68734d415c1550caf3c8fc5866f47ce0e66e395d3258062d98da1ddd",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1503": "6d1330a8bed3a00b9ab15f783cf13d581e3437d06420b62d51f4053beed37988",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1504": "711c81db8818c278486de250c46f3ab18a72fd2760c39ff3330fee87e34e3d0a",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1505": "249f48438401214287e7ab7c36600cbba496f11dde76c5fdc174965a383b49da",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1506": "4d22e793a32936de07c65df860ab301695d1c882b2d38d5e5284919bbc2b5641",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1507": "a9680b4e7806f9efef4edff25dcde8786ca8229fc70945846b091b0384e33fba",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1508": "27791cf7bc5541c42bfd9e2ce460368cbf9ab71501cdbed37553bfb8c7d76a8d",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1509": "6dc166b545618344f183b7e5387543e6b6f150b74379a7981cc6fafccda53fc0",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1510": "496b2e5bb78944c6bc8b78aadab344b479d6a76559befc59195bf5e77667af78",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1511": "9555b66876cb67b04c39612bf71c97b77c7a9f2063938aae1da24c70c581abd4",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1512": "57c253115ada929b94bd3d769c64802f0f273022d1331ed8a046c2040aa926cb",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1513": "78289acdc52bdf87ddad31db0c4e45f181562e17856af1b99f1bf53212c7578d",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1514": "b97763a8b1fb5af5de529f14d310fb674d1ad13d996cd0bb315e776ef2044dfe",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1515": "086d9827fc1fb8b6038382c45b7ffd52f6ece9a8795956e764328f9a09711104",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1516": "b28e190c013d83fd46fca6b450329015b9bf0b9499ff29702777c01c8b5e6fa2",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1517": "2810bcf4a925cd66a3b8f38f3dfe878ccf4cd498162727f3718521f382e1e743",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1518": "dd73d4cf2f65e44e89ccfaebbadcde900a4919c0a22f338d910f8ca0bd005e3e",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1519": "c59d8a23f4a09d46bb7a4376c01da08c473cfceba089c81e5d1aec4a2e5870cd",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1520": "ea23493dc110c710d8b56a297b72d3e17403f8ce7c8606ad5ca0d119974851c0",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1521": "5d7d954abdb59448efc5178c6f53da49f08827def9fc6da00897984adf41267e",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1522": "e75fff033df6b05dac0919aba843ddada1eaeef714d6af941a63dda14a8eb4b0",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1523": "796055857e33810be3b5f919f7b471e2c1dea904d9198ee2ca1b0f1f85316ca7",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1524": "25bdf8686139a21a96796e0289ab1031f7016e58a907bfbb59fb2dd7634c56b3",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1525": "e880b7ee7d4feb7df5f9600f34958f05dc7544fa1a813f0f714e87fb0c512509",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1526": "2db9f9081bdb737d43f8314ab36ec2191e40551cf97e1575cc70b52eeab5155f",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1527": "4c07c1dd554f639f5fdb83c83c4063a9eb91b3897d2465152f1290e6b0cedc25",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1528": "5f6d0a2e2578bfd38dba1cea6dd82000d6b069fa1f789b4e7082a864feb56e23",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1529": "403618fbf63ee156a815ae30c94f1b8e8f2a5a62cf7cc501a16c47d6fa69cba7",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1530": "c6b482ebda833fc2819f7f397e55aa812e8fdaff445abd66de27b5699d1302c0",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1531": "f780259184c9cdfed7d130ad7aa3967de38783a1214ee01920f95f8cadc7babd",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1532": "18d4d6d91b85e804662b9b1b37555739726fb9dfff47d82c79dbff8a603f52af",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1533": "ec16ecb1a6416cfbfc375225be98fe0f62903501c339b6226d1de96220017ba9",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1534": "2a329704ed787adfd11ec7ab1eec127334a00a23fcb54a9d7559c00c6b3c73f5",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1535": "6faa34914d17532bc15684d937608a330c26602db20fb4b7bdbb5c4d96cf31e5",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1536": "7d36f796cc4d0cfa96334da905ddfe5b1235bbdf1387f21e964798b552705f89",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1537": "f34c05a3f66b6d210a0dc2d9ae4ae8fd760f59953794e7892fb6aed09e2cebe3",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1538": "d98ccbcc3f5bf6d670d5a82f0a07d01a8df04e68742026fb6294a21ddcce1ecf",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1539": "586f6d515e97a4a7d359914e4e8ae10a3645c8304c3570704aa5ce09c5218aca",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1540": "c115ec2f5bc921f08cbe508470ab31b40119fedf5977ed4eddfe7b86c6bacee8",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1541": "aba566a863ba67b296729bd333529cc66ffd628f8e8cc77532f2f7ca78321b1b",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1542": "850ced218a4f01bc7232ad2d3e43dd1109e1d640b847a32627fc45173903149d",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1543": "c207e47bb903fc91cbe64c6423d131b3185560f3c7b09270fb62cb3cb098787c",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1544": "c896bb625d973566d79455b63b3f3ee5e6d482687e8a1bb821db8755af1bd6bf",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1545": "f43867e53a807ceff5dd25c3bfaea3792588222cf1aed37571ac103699ca9c5c",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1546": "50388c9e633d9834689a748e8f3cea98e7eea116c086644871abe490970ef8a2",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1547": "be4aee7c496284875f9beb95205551007d1671e2b11acaa8a0e05ade429a945a",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1548": "0731289b3b582235ced8775d2aa323d00a494c38ba3005317fd4b38d08e22cfa",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1549": "b293d10066663086b9d944626b61a1e4d765afc033f4242350a8c40d45f5b5d0",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1550": "82e312e2047e8b7f9a814342e76ecf64e281480b7aa4d664a6e974f576b1530e",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1551": "21668286e2713752993e373eef71c060d2293f82a7b561c4b9d97917cd3a905d",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1552": "8b85249fd68a06461e7d22014c7f80fee76a154e4343dbdb8316a5ce082bba17",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1553": "61f9036648134b9ae39a35e7cebb57b16356f7de35cd141ff875e13f4903e6f7",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1554": "d7f36132d98a2c773807a03952ecc3d026342152840a22d316fc85cd0860e5c4",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1555": "18ad71e7411c88a57645ccb10354f8fd851df7d33b186c8521254cfada12c487",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1556": "4c54bc14c7f3bab9d997a42db3c796c8ac639c7beb56aa8dd49134ff1986e66b",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1557": "2f49ce89828305b7d8d811eaa47628c5d92982d9223fc12b3472f488f0fe3a79",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1558": "223aab9e14b6d43d8d9f5b1c970c04fd419efa0ce0aaec1755f208cc50c4bf7a",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1559": "05ba3a9b83237de688dc688cccc88a140d2bdabefba613fdf8e3bffaa8a7c95c",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1560": "c71ecbb44cdd3b19983f67610d45037f11474567f3c923a512e97368f43fa9f2",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1561": "b2080d2346983fefd2b89fc5a9c4d5cc44ffad639a81d6c4876b965db9a2f05a",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1562": "cbd63f801a013a14b60b602a0ba1b67e444893006a58f1881bd66760a83b092a",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1563": "139d60021b422ffaf5e296c3f837b6782cd7ab7c2438e3a74fd554a74ab89f54",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1564": "9eddffab63f38dbd98e1ace75ca6cbb550fd30b67412968575a837138b5901a5",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1565": "c41e805071ff02c1de949961e7f380bd3541095b9575fd857fe5e26cb2c5842d",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1566": "e8ffbea629e5cf58ad2ec4713002e229e02571c2aa9b91cd2d67ec98195fdcff",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1567": "b04ff93be31b0029b165240275ad08f6777f8b740ade1b9c5071388aa33aae1f",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1568": "6040928196ea40b3b9c4a67dcf7f9404547eb5663cf5d6e2ee2e17efb5558f68",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1569": "1d872f71c98a3ffc8dfc06400500182d1e1249a6a857cb12fc8f55d461fde190",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1570": "db68883f9f5a37cf38079c2254324da1aba9caa4212d2012ca528ef8f06557aa",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1571": "a75f9cb9320cbf5b32cb6f3c7ab90c671c80bb00e7ae3dfe6f878470aa421daa",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1572": "b61d0cc3e7e120c744e2fffa1f0410dfab6302c2702e3e19ca7070562aaef087",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1573": "a5fcc90ffb0ddb126b70af349ebb6efcfbe090a4e4e6fa1595b0119dd5df35d6",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1574": "9051d503ef1480c7edba7cf44103fccfb93c1ae76f9469ab4476d841b0228ce1",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1575": "3a4db4d100e5be764d567417e155fd9e9f93fc8e6e6b34525e6adabb549bc5a9",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1576": "321355432962eca688c3ad4f8746d59b79217be32f54b07a0e4894e0d3635908",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1577": "02268d6a23b8f4d21575c3b5f4d424eba765758ed5f9e96ccd3e52a3f454febe",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1578": "5e89d1986712d2c2b3ec8693e74a73dad5105d157bf0da77e05df18678c4e47a",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1579": "db5709ce97db500939889a70666c4d7bd8a287bc4e55c8533399be515795dba7",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1580": "009bcea3cd375057aeee66168d3c50b181602ac087b3744eb477005b8914a170",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1581": "5bafbe7dc3f32aa6be678d235e1957292e3f13c648c14dfa0fd7cedb6e308908",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1582": "21e60b270d1bf9943d287b232f9e9bea0e8de159c7f6ed0370b35c9c720a6b8e",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1583": "b6b0c85f477e602a749923de2673fe9684c1d655f514b581d725ff34eb4fcdae",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1584": "983574c6b6352df5629e1ef16d3b784040350705b4c2b3f3354bb845b6989c92",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1585": "01ef15032ed62a182f6cf646e4ab2bf02401722e5a808c7278d053110224eef3",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1586": "50c438a69b72ce1f490184757f8517d7b2f73896e477a74c90eebc12192639f3",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1587": "94fff717d1def947bd4d64b087c566a28c484924e0d0e105e1654bb8f3a0cccf",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1588": "25c25991636ac708bdde90ed42eb0073305596768de12723eb0ac3c6f46f5999",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1589": "6b2815130ebedabb2ad300fc2f5041f2124a771ef0ee579b894a1cf5bf58f2b5",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1590": "a3e523e5c2b21b3540eb5dcae0cc35b113975110110d5815ba8eeb094a25f516",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1591": "3e31c2f65cea6e5988cccc778993364be412a53fe1a8b1c3e286c748701b8e0b",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1592": "ef7390fc6904ca51afd7d6809e09c0c7e7968c969868d4839a0c2cb67170b738",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1593": "c0d3d2cd72df3ab40cc5983856c88c449bb64c0107307ed3b560479ef59f4377",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1594": "fb43535ae974cbb11338dd87caa137a75b078eeb6298372308a2af0897cccc8b",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1595": "83b8a2bf486c8ab7325ac36c4fb6fec0c0f085c941f57bd342c3247a664d8735",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1596": "db88c907247ae1a73dd619f2f5723522ff9ad07713f63accb71c14cc8e812d51",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1597": "74ecdc0e3a2534d910ffc68557a2d16c621fbfde3e1f21c4a9df5ee78f1c6843",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1598": "3edcdb32c4b4bd0bbf16979546d4debf136f54b7246a12752e7bc6d145a07923",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1599": "c54f3d8e4807ca875ccb48b6009d1be20998cef8b40479d6b0c6ff653e9d20af",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1600": "e6928baaa7a7efde60933a51d5a6a1208a1c2c12a956ad4f286f7b52329e128a",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1601": "b0f29f209d08431866ddb23d4fff4c760efd00b47960975861b7f4c18be53a05",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1602": "02bc64fcff246512bd5aefac520286d5c1fcd03e0ff4f957c320910379730590",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1603": "c58026190f2fc6f32cf3fdd75cb9cd967bfc2a02c724281a64f31fc1ed8341a8",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1604": "38897259242f8de04bee2e5936c441fa36597d8441f06aa4c9de76a5da19ee2b",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1605": "b947cca152635ba79693fd5c903f6376e0fcc64d882e943fe4a28525f8340219",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1606": "af6ac3696e8e8808ddcec35ed12e998168b10526f429cb7cea551979bd14d8c4",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1607": "b9c9bd5f42ae47b01fe7610ef772246231fd77ebea383f86f0972e2bd733dff4",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1608": "470286c9460127217dc41ad5c280304addce1beaa606a63e1dcc909c39f9d05a",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1609": "dd4cfc6205dfa0c1e7c4c2234864ade760f5d6707cde17567b1040e13fd5a9fd",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1610": "6bc67829729ba128479457fa0cf3ff6171a91be2b579dfbb099e2dd8ae6b6719",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1611": "33ab7520539b5756cf4dca3ba4e5704cc7811c80f61a8171e2aa05de075ead3b",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1612": "bb2ab4d0be760354e5f19f840de10130a0ecfa8e3227fd78b3ac510e44ea2505",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1613": "dfc3db12ff4a88f3ba697689faadf5a511a2710b70ea11dc93bf1ab67c708f56",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1614": "9dae514a88e4e99209a7a3e2552f78e23d869f9bff9f9df2219ad0f6335daf1b",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1615": "0f9ceae4061de8614f99f49144cea8da8449ec84f12e9fa73e6c71056d01f86c",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1616": "f519fc540a6ba94bda4ce6978ce5fc18549cc18f919de8834a8ce29bff4947c1",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1617": "61970936d96c9bad0aab4adbcd848236e41cfaef88e5ccc7699010fcf64ec17d",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1618": "df5359ff5bcb75a1dadea4c5ab71e07edb4b58fcba8775da436a4bc7069dada0",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1619": "7bc8cdea00ca43e82dabbdf170d67c7f9f31f9153a9de0c24201755eef34a8fa",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1620": "0ccfaef7fb80d6a4360493f467aa039c023f5717e29993bc2860ede2dfce8282",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1621": "09848edf262da9616162ff89211ec3bdf7cbd80ba226ec8b060ac63e539c8fe6",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1622": "3e5383baa81344dcc402ce9e0aeb06803d4e20fc28c9662305536468458ef463",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1623": "87f672baac89e85499c1526edd256374aa76566fc6a9d6ed256df35546dcfb8d",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1624": "87dd13eec5c6b881c53de41be28824a2eb83fda768ec396015c6e451ad08eaa8",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1625": "1b6984162346683206e73faf00bc95b5af86a2b00f804c1b0681cbd78d42fee0",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1626": "22e0fa42e69576c4505f6f1662acb11f86baa9151cd75074e2c4911f57a721f8",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1627": "7816696de599e51721f553cb6128e6033ecffc8fb60111e1b0ccf8e2a0f00e71",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1628": "caa0b9d78f185a8cd1464d40e029c622e6db5f47a476bffe2daf619ec935ca63",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1629": "2c7f7c8730f65dbf2e9488897270f846143be2022ed8bc280447cda807ec441d",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1630": "7c9f24ed8dc62f6b8c0cf01feb3f025a6d434b9d384fbf7519c47f9c4b366316",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1631": "30087cd5e50d85679e4e17f02575a16ee78482657a567546cdaab4adc4417c83",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1632": "bd638033ba6f2ac0db92f17f4ff928925c25d86cdc95dfeb54fb868c54cc7d54",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1633": "10a43dc81af65af5875760875ecce0e482ca1526e3cdc252b488d7263338a8df",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1634": "7e96cd42f7e73c4403cf4d7d8790ad59fb5287fc174f6c7fdfde009ff20af87d",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1635": "833c0613d58c599d6b28dbd80d55e2b78c13b6f24e2160f7195e7569613e8043",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1636": "d52bcfafe965cd73e391edfbab3c2f254e4fb975b5d310707a3e1f4578600630",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1637": "5dd7048773144b69b0d2ca56032b8e1b8eaa3fffb38f54ffeabcc78954c84d6b",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1638": "0d666a7539441065a1fff71113bdb11fff8b12f4123f7bce381b1b2680248595",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1639": "2a179dc049e9690207f788a5b8b5e1ebaff5e3ee97d854d90e3220d5df99986f",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1640": "bafd99f295b393c0e224e5b6d6334ccfcdb312ee9d1c649185aea7a5e70ae225",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1641": "b428ca057940ec01cae8e4ba531f88258fe0181a31ffec3619f6553302dc62c2",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1642": "453b3089cbe7c46337596ad4150af0d8ee3dee35dbe01085291bca1bbbc72fdb",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1643": "737e703aa7c12a7e3bfe606def1006ec1e0b58f0992c63e36691b70b974e300f",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1644": "c3593c69ba4e7fbd3a96460c9bbf226231691eaef46604362c88c73805fc27a2",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1645": "5a367f611dd8b55c58a656712ec32509afc76beed620ba20c481291836847c3d",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1646": "0d1eb41e2dc9c940fcd1894314fb8ab3882c22700a20f70e64e0d0f8d41bebd7",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1647": "a7ee0c1202f2ad4907539fec547efb9dfa35bf63b5738b0ffda048801429ac81",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1648": "4d4ec8ff63af38ec29cf542440bc67048469350433561438b25e49454c8f8ed7",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1649": "40b60c003e79b10abdc153ecdd05680e72eaa90c99675ee608608a598cdf13e3",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1650": "c52f0fad9b6561cc99b6534c7de6d8d0abd06686920db04ee40e603a6bdd0aac",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1651": "ebc51e7409e202c5f2b76357bc4a691fc46da6c5db41f6e45c094ff84b0a2650",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1652": "6053b3f5ffac3de21fc398f104564e7d07d239dc38de61ce4321edee8d55f616",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1653": "58cede8a33f953c3882e071c08f9af51bb4cb1e94a98569bf9c31b471d5198ae",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1654": "bec1501dd38b6261353c470c25dcf0a0aec77938485f5bcb4ddf873d3ffc4e25",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1655": "7f22c888e02d4752d2b4910f9022e742a09f78216c5c85db2b7af222e427cb1f",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1656": "95ac0b69df7e21ff0e2dcb3b89980d10285b340a709635eb3cc057de47f3bbcd",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1657": "2048054dd1477f20d8f606ed9049aafdab46177d9b305d53026f5f9523aaadc4",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1658": "6a79b81c214ad5f03a964102ed5a47d62d22a3b45c571546442ff5474a7b6676",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1659": "d5116e50af8372e358f4b23bcc120c9b5b4d677749f1e92132be419e2a7cb092",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1660": "30cc24c8dbcbcfd49513d28295b0b7623ce105cf10b7853bd41d6799acb9b257",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1661": "f1fe61aa7188ba297c8c3465d37f6f28b294d2123ed1cd9fbd0e8fb73d2db740",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1662": "2dd6c4f853a771ea5c2b7ad3b0100cb437f9004548ce7c5b511eecc34b484b76",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1663": "6396042403a1a8bf6d530c9a1fc0c0d2ab26b6e4bb91158bef4e98876ad6756d",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1664": "ce4f8a452a13caed6fa878be940f107d7f9d4f28af2f0c6857611d6ff7d64ef8",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1665": "b5ba66c233082b034fa28d14fad26cf19140ea4ec9f346ae0ab41f6fe45bd1fb",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1666": "c440ce2153f9837f8f3962090f1a68235615dd27060be570042a58e430c9de8c",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1667": "ab4e408afeacee0be8f8a04216835e37c07d0fa91afc981cf39b79029929834c",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1668": "af4ece5e4dd697ab8d55807aa1b1672583e6348976d12ff0255594c889bd11b9",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1669": "a9add6bd094c15caeec2e7c7c000bbe57e9c957b1290437757e18a8b624491ca",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1670": "bab0d7942395504ed1268734f71b8630e99cc62cf70ac0e3e0d6fb8140515fc8",
+    "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1671": "7bbbd6bf355f8da6278d1d352352ce3729205d119f7c8a4896dac8d21fb64b31"
+  }
+}

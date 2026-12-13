@@ -1,0 +1,20 @@
+{
+  "book": "CivilProcedure",
+  "chunks": [
+    {
+      "count": 81,
+      "file": "000.jsonl",
+      "first": "ORCP 1",
+      "last": "ORCP 9",
+      "sha256": "6f8bd0e1e0893c312a530569dc5e3d012d6df2f1f1a2761e3d81c08e0553b07b"
+    }
+  ],
+  "distinct": 81,
+  "kinds": {
+    "text": 81
+  },
+  "records": 81,
+  "sources": {
+    "https://www.oregonlegislature.gov/bills_laws/Pages/orcp.aspx": "a06416ca65253db00fe474fd187edbda2ecc18d76228b60289b22f1cc92cff0e"
+  }
+}

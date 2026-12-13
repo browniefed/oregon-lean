@@ -1,0 +1,25 @@
+name = "portland"
+version = "0.1.0"
+defaultTargets = ["Oregon", "Portland", "Metro", "Examples"]
+
+[[lean_lib]]
+name = "Portland"
+
+[[lean_lib]]
+name = "Examples"
+
+[[lean_lib]]
+name = "UsLaw"
+srcDir = "vendor/lean-us-law"
+roots = ["UsLaw.Kernel.Basic", "UsLaw.Kernel.Norm", "UsLaw.Kernel.Fault", "UsLaw.Kernel.Index", "UsLaw.Kernel.Chars", "UsLaw.Kernel.Words"]
+
+[[lean_lib]]
+name = "States"
+srcDir = "vendor/lean-us-law"
+roots = ["States.OR"]
+
+[[lean_lib]]
+name = "Oregon"
+
+[[lean_lib]]
+name = "Metro"

@@ -1,0 +1,30 @@
+{
+  "book": "HappyValley",
+  "chunks": [
+    {
+      "count": 426,
+      "file": "000.jsonl",
+      "first": "1.04.010",
+      "last": "16.65.120",
+      "sha256": "3a78bf8c3b36a547a30eec30cedc2d9a59dbce9d2cb99fb987ba92bb1466e4b0"
+    },
+    {
+      "count": 523,
+      "file": "001.jsonl",
+      "first": "16.66.010",
+      "last": "Doc 50492159",
+      "sha256": "df93563cf7999b12f131e8498dbf9f7984b964b83ec9ff8d22b8eb2a47b5ed27"
+    }
+  ],
+  "distinct": 949,
+  "kinds": {
+    "heading": 125,
+    "history": 16,
+    "secondary": 808
+  },
+  "records": 949,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/2410698_html.parquet": "78426c1861b18d530eff9e043ff8c322613427dd82d65d840875f052934c4391",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/metadata/2410698.json": "a54da4bc2a28e4f302541c3a26ecc35c70b88ee4cc9327b9b075ff03cf933f02"
+  }
+}

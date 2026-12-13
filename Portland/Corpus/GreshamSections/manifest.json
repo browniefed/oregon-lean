@@ -1,0 +1,27 @@
+{
+  "book": "GreshamSections",
+  "chunks": [
+    {
+      "count": 825,
+      "file": "000.jsonl",
+      "first": "1.05.005",
+      "last": "7.90.160",
+      "sha256": "0b9e2dad862714e2cd5a8f1a205a6ca71d6bebb8f6a7c590107c8f60fe71d4a7"
+    },
+    {
+      "count": 260,
+      "file": "001.jsonl",
+      "first": "7.90.170",
+      "last": "9.99.050",
+      "sha256": "dac47110f7532cb1065bd469ea59fadccbc40f9ea07f8491a7d54b183a0142fe"
+    }
+  ],
+  "distinct": 1085,
+  "kinds": {
+    "section_candidate": 1085
+  },
+  "records": 1085,
+  "sources": {
+    "https://www.greshamoregon.gov/globalassets/government/city-codes-and-policies/gresham-revised-code/gresham-revised-code.pdf": "a094971247902edbd25eb3e8fb55884cdad4c27818e4af7e186602741bf6c4f7"
+  }
+}

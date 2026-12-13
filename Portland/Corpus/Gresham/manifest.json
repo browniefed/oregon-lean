@@ -1,0 +1,27 @@
+{
+  "book": "Gresham",
+  "chunks": [
+    {
+      "count": 11,
+      "file": "000.jsonl",
+      "first": "GRC Chapter 1",
+      "last": "GRC Chapter 9",
+      "sha256": "6d10b0dfde36f0690483a53ad071b82f7570267941a4828c4d779464599ecbeb"
+    },
+    {
+      "count": 1,
+      "file": "001.jsonl",
+      "first": "GRC Cover",
+      "last": "GRC Cover",
+      "sha256": "b63a320272c9fcec88d159523d80038a5e165f97db614aec0403785c462520bd"
+    }
+  ],
+  "distinct": 12,
+  "kinds": {
+    "pdf": 12
+  },
+  "records": 12,
+  "sources": {
+    "https://www.greshamoregon.gov/globalassets/government/city-codes-and-policies/gresham-revised-code/gresham-revised-code.pdf": "a094971247902edbd25eb3e8fb55884cdad4c27818e4af7e186602741bf6c4f7"
+  }
+}

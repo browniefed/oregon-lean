@@ -1,0 +1,22 @@
+{
+  "book": "Hillsboro",
+  "chunks": [
+    {
+      "count": 1008,
+      "file": "000.jsonl",
+      "first": "1.01.010",
+      "last": "Doc n2011RECOCRFETA",
+      "sha256": "7407bbf50e066733ded482149604370efff0993a264e908efa0cc948564f6e71"
+    }
+  ],
+  "distinct": 1008,
+  "kinds": {
+    "heading": 126,
+    "missing_body": 507,
+    "secondary": 375
+  },
+  "records": 1008,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_3/2410765_html.parquet": "f59da0ccb47998d186416c95e646e5d0c17f735a7242b582df343f0a821c4520"
+  }
+}

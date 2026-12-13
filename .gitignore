@@ -1,0 +1,5 @@
+/.lake/
+/.venv/
+/.sources/
+__pycache__/
+/dist/

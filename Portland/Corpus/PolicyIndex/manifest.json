@@ -1,0 +1,41 @@
+{
+  "book": "PolicyIndex",
+  "chunks": [
+    {
+      "count": 1518,
+      "file": "000.jsonl",
+      "first": "Policy 0010.00",
+      "last": "Policy View Ombudsman Policies",
+      "sha256": "a1f46ce6c72080acd41c935deaedbea3cb270609b3dfb50ec17e59b9edae2e02"
+    }
+  ],
+  "distinct": 1514,
+  "kinds": {
+    "link": 1518
+  },
+  "records": 1518,
+  "sources": {
+    "https://www.portland.gov/policies": "2bdab98df822fe3f0d5e356b27f065b34c123b37e73feb326e20038010f04db2",
+    "https://www.portland.gov/policies/administrative": "05c02c439195b421124ebcb963cd1044a529534968a5044eebd7310ba33cdb99",
+    "https://www.portland.gov/policies/adopted-rules-auditors-office": "dbcb20da2cf2bd4c3b87ff53f087dedbdacd49474ade3dea0714af1a6eb42426",
+    "https://www.portland.gov/policies/arts-and-culture": "8a087482445cac809b2eb3c5cd0bece80d949b16a6da7cc8941092ad92b554b9",
+    "https://www.portland.gov/policies/economy": "8c408e6d85d267b1c00505ac8103dc42bd8f6106fb74043106d4d9f51da8ba5d",
+    "https://www.portland.gov/policies/emergency-management": "3ca670537aac4ba29d8fcc063ec5fee85d4772772e49ac9c161d60c52cb02583",
+    "https://www.portland.gov/policies/environment-built": "e43dc15e485c2d4a48f03d19e6a60d6b6ae516a12e502aebd4cdfe2e20f7d553",
+    "https://www.portland.gov/policies/environment-natural": "ed774a14c3e160dc4f77b5348544efffda95f6891a981f5499e8b92fe669a190",
+    "https://www.portland.gov/policies/finance": "68d8de845d2956e3275cfc7e7de069c66a13bf123d646b248acb33b8d1d95243",
+    "https://www.portland.gov/policies/fpdr-administrative-rules": "8874b60cce934be21dc0df88f5ac454d4db4c137a11e712143d9ab4ae43f4920",
+    "https://www.portland.gov/policies/housing": "2e19259d0bfed4baa745cc330b25e9caa144c0e37dd14fff8fe194a2915fe1ef",
+    "https://www.portland.gov/policies/human-resources-administrative-rules": "807d567551dc6dee93140d828f1effa224769e9ec8ef133d055fec09abf1506a",
+    "https://www.portland.gov/policies/human-resources-policies": "c50c537ed7a90dda2f723e13afbba0ab8e12f86208ef2311944189271414363c",
+    "https://www.portland.gov/policies/licensing-and-income-taxes": "3d11b8594cd5efda12b0e4b676b6185706ae3a9919fafc38520f1cc957d10dc9",
+    "https://www.portland.gov/policies/parks-and-recreation": "10d4f555259218e3fa02ccc80c530b4e9bba51d5b17f28e225b9dfbe6efb2960",
+    "https://www.portland.gov/policies/police-directives": "f45d55afa50dadea48e934dfead839b262d408d455ceff23c4f43a6fbdb727fa",
+    "https://www.portland.gov/policies/portland-fire-and-rescue": "453128dd3640f55b44af6f7b008871ecfac9e36ccc11c920eb1deae934195587",
+    "https://www.portland.gov/policies/public-contracting-rules": "e07abada52078804ba193a28ccd6a00361ef839e29286763bb414db2db2865ff",
+    "https://www.portland.gov/policies/public-safety": "a7a6b2beeb33aa05377b6cd4917405688046666ac397bbd74478250d3cfc3306",
+    "https://www.portland.gov/policies/technology-services": "7d7cad01092dec497206cf46db87a714aae88b415eb9782d03ddf95a4b2ed032",
+    "https://www.portland.gov/policies/transportation": "ba1f1bcbeb8812a27ce81bb2af1a4dc409ef44d66dbc9daa7647cd49775675f6",
+    "https://www.portland.gov/policies/utilities": "975a47e68f199af55dee2405e2b84e6451539acb3e1aaa67ef7e7601fdad89a0"
+  }
+}

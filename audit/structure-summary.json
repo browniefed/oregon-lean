@@ -1,0 +1,20 @@
+{
+  "Statutes": {
+    "agrees on identifier and broad status": 72641,
+    "only in Lean structure": 343,
+    "only in publication": 5,
+    "review status": 8
+  },
+  "AdministrativeRules": {
+    "agrees on identifier and broad status": 40093,
+    "only in Lean structure": 731,
+    "only in publication": 476,
+    "review status": 13
+  },
+  "OctoberRules": {
+    "agrees on identifier and broad status": 40781,
+    "review status": 14,
+    "only in publication": 24,
+    "only in Lean structure": 42
+  }
+}

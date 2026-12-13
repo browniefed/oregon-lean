@@ -1,0 +1,568 @@
+{
+  "book": "OctoberRules",
+  "chunks": [
+    {
+      "count": 690,
+      "file": "000.jsonl",
+      "first": "OAR 101-001-0000",
+      "last": "OAR 123-052-1610",
+      "sha256": "e4235a16a386c39468b71f2d251ac91c2d09dd5a122e48a4209f05fdda9a272e"
+    },
+    {
+      "count": 590,
+      "file": "001.jsonl",
+      "first": "OAR 123-052-1700",
+      "last": "OAR 125-050-0400",
+      "sha256": "e116fa5af8befc835758c556cba4564a4a4cd7d447e50d7d762dbca26a33ce67"
+    },
+    {
+      "count": 518,
+      "file": "002.jsonl",
+      "first": "OAR 125-055-0005",
+      "last": "OAR 137-020-0020",
+      "sha256": "f56b728c4af9aba0423a4f05314f89dae1ca1b4048db6f8afc45abf95422ce21"
+    },
+    {
+      "count": 403,
+      "file": "003.jsonl",
+      "first": "OAR 137-020-0025",
+      "last": "OAR 137-076-0025",
+      "sha256": "b32d9d578e16a35d8ef87be6384ff2646f5ab0c72c8c2334c7c4f10137dc21f6"
+    },
+    {
+      "count": 638,
+      "file": "004.jsonl",
+      "first": "OAR 137-076-0030",
+      "last": "OAR 141-093-0187",
+      "sha256": "b0b6e7f16a216d763b7788efe8724274450f56cb10dcb2455cd0407b938ef204"
+    },
+    {
+      "count": 594,
+      "file": "005.jsonl",
+      "first": "OAR 141-093-0190",
+      "last": "OAR 150-308-0710",
+      "sha256": "0f6aed9985a05da687ddda5e256eae6e32fae195f62288315c668d888750b8c1"
+    },
+    {
+      "count": 421,
+      "file": "006.jsonl",
+      "first": "OAR 150-308-0720",
+      "last": "OAR 150-316-0663",
+      "sha256": "a32a8958ca4aed020e0faa0f3b6ff8dc7bd1578d45304dac3a0a4ffdf2a25352"
+    },
+    {
+      "count": 572,
+      "file": "007.jsonl",
+      "first": "OAR 150-316-0664",
+      "last": "OAR 165-001-0090",
+      "sha256": "e391aed897e344688f0c9089c35d206a35289f3259dec573bd44069b5cadc370"
+    },
+    {
+      "count": 378,
+      "file": "008.jsonl",
+      "first": "OAR 165-001-0095",
+      "last": "OAR 170-140-0005",
+      "sha256": "4fa6ad9ccc42d120ad5f40d72ef22399599dc442bc61f449087d0cb2b5770916"
+    },
+    {
+      "count": 645,
+      "file": "009.jsonl",
+      "first": "OAR 170-140-0010",
+      "last": "OAR 230-030-0350",
+      "sha256": "89d5a4928e1631933905bfa3aa384de5d752d708f30950d66c94f8824943329d"
+    },
+    {
+      "count": 688,
+      "file": "010.jsonl",
+      "first": "OAR 230-030-0360",
+      "last": "OAR 257-100-0080",
+      "sha256": "bf174245b0b2b7e2a9ffae00f379788d6644ce4dfc0e5f6d1a492234a7349328"
+    },
+    {
+      "count": 529,
+      "file": "011.jsonl",
+      "first": "OAR 257-100-0085",
+      "last": "OAR 291-019-0110",
+      "sha256": "c6d6d6148205423696f18122b3197be995bcb47ac246abf9a882c60736e16190"
+    },
+    {
+      "count": 565,
+      "file": "012.jsonl",
+      "first": "OAR 291-019-0120",
+      "last": "OAR 291-127-0515",
+      "sha256": "b6fbb1bab70e6cb71a927a2ecb0ac1a6202ddc67ae60e3c62db6d35e486ac4a1"
+    },
+    {
+      "count": 457,
+      "file": "013.jsonl",
+      "first": "OAR 291-130-0005",
+      "last": "OAR 309-019-0280",
+      "sha256": "066574a4ee8de3796a668f75ae61e5ee4c8e7f75f28640df23405880855da2c5"
+    },
+    {
+      "count": 334,
+      "file": "014.jsonl",
+      "first": "OAR 309-019-0282",
+      "last": "OAR 309-090-0015",
+      "sha256": "a3df33309491825ed7f0cdaa1b1984aa5facb7ff63126f382c724a94e91bb7d5"
+    },
+    {
+      "count": 574,
+      "file": "015.jsonl",
+      "first": "OAR 309-090-0020",
+      "last": "OAR 330-290-0100",
+      "sha256": "8bbbe220530542431adfcc10b74e39b654c5c3a4b4b56abab377e1495ca3c7bf"
+    },
+    {
+      "count": 591,
+      "file": "016.jsonl",
+      "first": "OAR 330-290-0110",
+      "last": "OAR 333-010-0135",
+      "sha256": "a8325605dbd3744d715d643718d715dad798c4b1d14385bda9cdd02f409809aa"
+    },
+    {
+      "count": 505,
+      "file": "017.jsonl",
+      "first": "OAR 333-010-0140",
+      "last": "OAR 333-030-0105",
+      "sha256": "11b5e0edea6fb8640879cb274b3a6a120165a033cbc523588dbd990ae92357f7"
+    },
+    {
+      "count": 297,
+      "file": "018.jsonl",
+      "first": "OAR 333-030-0110",
+      "last": "OAR 333-064-0140",
+      "sha256": "f7071177bac43a042844cc7594d4093578e0aefeca67dcbe133a10586a09747d"
+    },
+    {
+      "count": 558,
+      "file": "019.jsonl",
+      "first": "OAR 333-064-0150",
+      "last": "OAR 333-116-0687",
+      "sha256": "4a7d76b8781abcb0db3821da10edc539c5a77d8e132bbbf06f96be1be08ea472"
+    },
+    {
+      "count": 545,
+      "file": "020.jsonl",
+      "first": "OAR 333-116-0690",
+      "last": "OAR 333-333-4100",
+      "sha256": "36bb011c797bc1b656f6b1787c4efd838a7e71b7baddc29bd821df425ae1d314"
+    },
+    {
+      "count": 496,
+      "file": "021.jsonl",
+      "first": "OAR 333-333-4110",
+      "last": "OAR 338-010-0065",
+      "sha256": "bbf27bec89ed175f4bae869268e5aba7edb6ee11e7326d15ac4f050e944d9c7b"
+    },
+    {
+      "count": 464,
+      "file": "022.jsonl",
+      "first": "OAR 338-010-0070",
+      "last": "OAR 340-054-0025",
+      "sha256": "bee2efdbaf6b94cbca198c20c9703b625a7f0c255912d4e019142cce52221390"
+    },
+    {
+      "count": 304,
+      "file": "023.jsonl",
+      "first": "OAR 340-054-0026",
+      "last": "OAR 340-098-0245",
+      "sha256": "c85d907553bbe05f68df6138f79ce4edbc1daf6a380a45004f44de16655c150f"
+    },
+    {
+      "count": 517,
+      "file": "024.jsonl",
+      "first": "OAR 340-098-0250",
+      "last": "OAR 340-210-0225",
+      "sha256": "1f84e621be0c0a1a0b28a26ddd4a64022a42e2dfd1aad138ed9af287b3536eeb"
+    },
+    {
+      "count": 410,
+      "file": "025.jsonl",
+      "first": "OAR 340-210-0230",
+      "last": "OAR 340-244-0246",
+      "sha256": "79cea4f5899bfea8d1028d469e9f2d0e52534732de7c6182236f2d6602762678"
+    },
+    {
+      "count": 344,
+      "file": "026.jsonl",
+      "first": "OAR 340-244-0247",
+      "last": "OAR 340-271-0310",
+      "sha256": "32089d291bd457a2114eaf63af07d489976c3ecb1976e50ee11b4986161e0163"
+    },
+    {
+      "count": 505,
+      "file": "027.jsonl",
+      "first": "OAR 340-271-0320",
+      "last": "OAR 350-082-0070",
+      "sha256": "7500918626ab9637ebf119919ab776f8890aa1b0ab6243edb93a529ef257f395"
+    },
+    {
+      "count": 308,
+      "file": "028.jsonl",
+      "first": "OAR 350-082-0080",
+      "last": "OAR 409-039-0050",
+      "sha256": "8bba2525f9f4f3d014eb0c052120187bc59c01c10db18765aeff1c468b18e515"
+    },
+    {
+      "count": 267,
+      "file": "029.jsonl",
+      "first": "OAR 409-039-0060",
+      "last": "OAR 410-123-1260",
+      "sha256": "d33f4a1a8a868f33ac7b64ee0a06c3005ce03fbec37e60660943a67e25beacc1"
+    },
+    {
+      "count": 311,
+      "file": "030.jsonl",
+      "first": "OAR 410-123-1262",
+      "last": "OAR 410-141-5185",
+      "sha256": "05246641ffa1c6dc2e0a5509929af73d770303b832404e19cc742aa9ff469a0e"
+    },
+    {
+      "count": 356,
+      "file": "031.jsonl",
+      "first": "OAR 410-141-5186",
+      "last": "OAR 411-015-0006",
+      "sha256": "dcb0ef59e39cd98a16b81a135ff5b9d79a65ffdf4e6bf10a59b58f24ab2e9245"
+    },
+    {
+      "count": 311,
+      "file": "032.jsonl",
+      "first": "OAR 411-015-0007",
+      "last": "OAR 411-054-0070",
+      "sha256": "008e38ddc429448e91259119e4da3df41c88dc3f7c134633dcec1d0d6ee03aa1"
+    },
+    {
+      "count": 436,
+      "file": "033.jsonl",
+      "first": "OAR 411-054-0080",
+      "last": "OAR 411-318-0010",
+      "sha256": "1194455ccbcfccb4405ea8d0b3bb045b09d34c98ee7a4ffcec81829761ecd773"
+    },
+    {
+      "count": 269,
+      "file": "034.jsonl",
+      "first": "OAR 411-318-0015",
+      "last": "OAR 411-435-0080",
+      "sha256": "4c342a55a87ab6d2a06fed881265200e3d583088b20f5f6ba7a9c8c635e4b069"
+    },
+    {
+      "count": 464,
+      "file": "035.jsonl",
+      "first": "OAR 411-440-0010",
+      "last": "OAR 413-100-0230",
+      "sha256": "d3160c9e6852c8c600af6fa0bae805e862c5ba66ad0fb29a88b9268f3a404b08"
+    },
+    {
+      "count": 399,
+      "file": "036.jsonl",
+      "first": "OAR 413-100-0240",
+      "last": "OAR 414-175-0035",
+      "sha256": "a5709a8e58a47f69fa12122e2a97fd856341e0e38db4d1cdfdd23e0023a71db4"
+    },
+    {
+      "count": 480,
+      "file": "037.jsonl",
+      "first": "OAR 414-175-0040",
+      "last": "OAR 415-012-0060",
+      "sha256": "71fa11897ebd70412e856509cb99c35118c84824e6a013993c6e8d5085ef8085"
+    },
+    {
+      "count": 512,
+      "file": "038.jsonl",
+      "first": "OAR 415-012-0065",
+      "last": "OAR 419-400-0130",
+      "sha256": "1af2d5d58bce229bdf32fd3e514fcd334c2e31d4f2a5735ac387ec175d3fe190"
+    },
+    {
+      "count": 432,
+      "file": "039.jsonl",
+      "first": "OAR 419-400-0140",
+      "last": "OAR 436-050-0150",
+      "sha256": "6bbe1ba74e434b63b6f685cde2baf376b48c741b441cf2df93a2ff3902a8e315"
+    },
+    {
+      "count": 433,
+      "file": "040.jsonl",
+      "first": "OAR 436-050-0160",
+      "last": "OAR 437-002-0299",
+      "sha256": "403b3724acb5a4e381b9448899c496b8b520e9595eecb51ed5b2732e696b06c5"
+    },
+    {
+      "count": 272,
+      "file": "041.jsonl",
+      "first": "OAR 437-002-0300",
+      "last": "OAR 437-004-6000",
+      "sha256": "22373036165b04ee97882d116c97d4146b4410eddad382dcf5e13cec9796245b"
+    },
+    {
+      "count": 696,
+      "file": "042.jsonl",
+      "first": "OAR 437-004-6001",
+      "last": "OAR 441-730-0027",
+      "sha256": "75c13d34ac749be1145d8066d33c229df7f4a4528bd4fa6b92226ca82f9c1bf8"
+    },
+    {
+      "count": 546,
+      "file": "043.jsonl",
+      "first": "OAR 441-730-0030",
+      "last": "OAR 461-001-0025",
+      "sha256": "76a71d5dab2c4a0b6a17266ca3059b6e66ecdbc07b621a7e72b8bc52caf7f5d9"
+    },
+    {
+      "count": 430,
+      "file": "044.jsonl",
+      "first": "OAR 461-001-0027",
+      "last": "OAR 461-180-0006",
+      "sha256": "d84c74acf5daf48719f1b2e0a51cf04a42bff14f21624cd4c590ca352aee3ed9"
+    },
+    {
+      "count": 499,
+      "file": "045.jsonl",
+      "first": "OAR 461-180-0010",
+      "last": "OAR 471-070-1310",
+      "sha256": "7e38a7bc5383df07e62099576371f5ed946882935a451dc9cb2285902d4aa54e"
+    },
+    {
+      "count": 608,
+      "file": "046.jsonl",
+      "first": "OAR 471-070-1320",
+      "last": "OAR 581-017-0365",
+      "sha256": "ced89d33ec87df0c9583285f76a8de44c60e4ebce759d6059da832a44cc84cf3"
+    },
+    {
+      "count": 540,
+      "file": "047.jsonl",
+      "first": "OAR 581-017-0367",
+      "last": "OAR 581-030-4000",
+      "sha256": "ff3593897f0a92d88b193dd59f6ffbad71031a955ffbceb25a7b9ef62c456705"
+    },
+    {
+      "count": 408,
+      "file": "048.jsonl",
+      "first": "OAR 581-030-4100",
+      "last": "OAR 584-220-0200",
+      "sha256": "b9e9868d1e86b43dd50bde84d380db4cd9ebeb68961fb2573f88af86a862cea0"
+    },
+    {
+      "count": 444,
+      "file": "049.jsonl",
+      "first": "OAR 584-220-0205",
+      "last": "OAR 603-018-0005",
+      "sha256": "3b286198c8848955adf83231e26a06d6fd2560460fdc4c6a1e975293dee7a36d"
+    },
+    {
+      "count": 584,
+      "file": "050.jsonl",
+      "first": "OAR 603-018-0010",
+      "last": "OAR 603-029-2655",
+      "sha256": "4a0077d5a1315ffa7062cf2b9b7a4d476af18be964be759cbc82764820161acc"
+    },
+    {
+      "count": 560,
+      "file": "051.jsonl",
+      "first": "OAR 603-029-2700",
+      "last": "OAR 603-075-0030",
+      "sha256": "48c370e244c88c5bcb2c84f2cd04f993f5a2dcf1d8577d349264952de97fc188"
+    },
+    {
+      "count": 648,
+      "file": "052.jsonl",
+      "first": "OAR 603-075-0035",
+      "last": "OAR 629-041-0570",
+      "sha256": "39af360f727ea8451177b5eb9ba84478567b262ff499a0f9da694a05ee34e747"
+    },
+    {
+      "count": 621,
+      "file": "053.jsonl",
+      "first": "OAR 629-041-0575",
+      "last": "OAR 635-004-0220",
+      "sha256": "b3bd5ce4a6adfda09d88a491ab5610149abeecf43d66988ceeee138ec6b1f161"
+    },
+    {
+      "count": 646,
+      "file": "054.jsonl",
+      "first": "OAR 635-004-0223",
+      "last": "OAR 635-043-0270",
+      "sha256": "06798e74601df16cbf0eff97bc4313796ac92f76b54a5b5132909799aa22ee90"
+    },
+    {
+      "count": 622,
+      "file": "055.jsonl",
+      "first": "OAR 635-043-0280",
+      "last": "OAR 635-430-0010",
+      "sha256": "bbac43c332368c14579eb429982a82067d9233c3cd526cfcbfe99d9c6e91121a"
+    },
+    {
+      "count": 746,
+      "file": "056.jsonl",
+      "first": "OAR 635-430-0020",
+      "last": "OAR 660-011-0035",
+      "sha256": "a42eb43264bfca83328184a3e1f4fb0073e52ede112b98511415295efdeb30a8"
+    },
+    {
+      "count": 380,
+      "file": "057.jsonl",
+      "first": "OAR 660-011-0040",
+      "last": "OAR 660-044-0040",
+      "sha256": "9e9903e78914b869a169f08e0410fe34e4395392a0bace1e5057349542cc8844"
+    },
+    {
+      "count": 639,
+      "file": "058.jsonl",
+      "first": "OAR 660-044-0045",
+      "last": "OAR 690-093-0030",
+      "sha256": "25e5188d2ae0dca919cb7f0707ef346d7c541b9b0996f8f8124cb0ab5d65827c"
+    },
+    {
+      "count": 616,
+      "file": "059.jsonl",
+      "first": "OAR 690-093-0040",
+      "last": "OAR 690-512-0020",
+      "sha256": "713fda6d467903a94144dcab1d096884500f11ab9133cbcbecd709ee96d13070"
+    },
+    {
+      "count": 657,
+      "file": "060.jsonl",
+      "first": "OAR 690-512-0030",
+      "last": "OAR 731-146-0025",
+      "sha256": "789844ab900766d6ce31ea99b25a5332890f87040a20116cea354aeceb3e06d6"
+    },
+    {
+      "count": 551,
+      "file": "061.jsonl",
+      "first": "OAR 731-146-0030",
+      "last": "OAR 735-010-0010",
+      "sha256": "94a65083f644d02479f383497087d30b0c9fd8b28bb99611817104a7684e1b9e"
+    },
+    {
+      "count": 497,
+      "file": "062.jsonl",
+      "first": "OAR 735-010-0020",
+      "last": "OAR 735-152-0005",
+      "sha256": "f315185cb0cfee0a7c993d9e8b79ed6c5b88110e03d3c2c3240741f7a7357fc7"
+    },
+    {
+      "count": 524,
+      "file": "063.jsonl",
+      "first": "OAR 735-152-0007",
+      "last": "OAR 736-070-0050",
+      "sha256": "daf9038ff967900165f24f8a77ef1fd4f464574e1d8819c3fadaea668ec093a5"
+    },
+    {
+      "count": 643,
+      "file": "064.jsonl",
+      "first": "OAR 736-070-0060",
+      "last": "OAR 741-200-0050",
+      "sha256": "b6e49465ca6533af698ae9cb0a259bd52fc7d9ef28620ea8e17095f409396b58"
+    },
+    {
+      "count": 651,
+      "file": "065.jsonl",
+      "first": "OAR 741-200-0060",
+      "last": "OAR 811-010-0095",
+      "sha256": "29b42ec7672fb9f303d0d1992617bcf6aa635378de69025028cdbf191215bdc1"
+    },
+    {
+      "count": 758,
+      "file": "066.jsonl",
+      "first": "OAR 811-010-0110",
+      "last": "OAR 813-100-0056",
+      "sha256": "6fb200b31f8a6559c7340d4759c03143ed84b96f3f212fd8490117d9be9ae630"
+    },
+    {
+      "count": 699,
+      "file": "067.jsonl",
+      "first": "OAR 813-100-0061",
+      "last": "OAR 830-020-0040",
+      "sha256": "8a480a7b0e6205695a82bd89a4a1d5bd5711cc0c5fbe584549941e87b53841a9"
+    },
+    {
+      "count": 613,
+      "file": "068.jsonl",
+      "first": "OAR 830-020-0050",
+      "last": "OAR 836-051-0915",
+      "sha256": "85b2f2d401f19d9f2ac70a718c7ad19c2c48202784402d37cb2d3aae15dd3673"
+    },
+    {
+      "count": 541,
+      "file": "069.jsonl",
+      "first": "OAR 836-051-0920",
+      "last": "OAR 836-200-0406",
+      "sha256": "848e19c24566718b4b2be81a7326ae3f7595c0db3b0a5707a67546d5e119b3f3"
+    },
+    {
+      "count": 636,
+      "file": "070.jsonl",
+      "first": "OAR 836-200-0411",
+      "last": "OAR 839-009-0380",
+      "sha256": "8dc31ef49fb942bdb439d682e35f5b7095342bef7b722fd927c055765e34229e"
+    },
+    {
+      "count": 538,
+      "file": "071.jsonl",
+      "first": "OAR 839-009-0390",
+      "last": "OAR 845-006-0392",
+      "sha256": "0eb06b4297c005c0105bb5399c7026eeb6df99fcd26bda7ae421a56debd744ac"
+    },
+    {
+      "count": 502,
+      "file": "072.jsonl",
+      "first": "OAR 845-006-0396",
+      "last": "OAR 847-050-0021",
+      "sha256": "faa046a990e38f146db69e9dca92719beafdec5e728291c2ca64fbd280abe55b"
+    },
+    {
+      "count": 626,
+      "file": "073.jsonl",
+      "first": "OAR 847-050-0022",
+      "last": "OAR 855-080-0021",
+      "sha256": "047d90302e5cd4aefd141e59eb02a5d58c194653d0ee0f38555d971e3cdb358b"
+    },
+    {
+      "count": 739,
+      "file": "074.jsonl",
+      "first": "OAR 855-080-0022",
+      "last": "OAR 860-022-0038",
+      "sha256": "7e070d92973c7324d79f7993e569c66937e71cf2a8790e721f1d1740c917a2dd"
+    },
+    {
+      "count": 535,
+      "file": "075.jsonl",
+      "first": "OAR 860-022-0040",
+      "last": "OAR 860-082-0030",
+      "sha256": "ce323a844732d53aeb5beafafd2d795dc3c379b96eab2ace285494d4f4c3e7a2"
+    },
+    {
+      "count": 549,
+      "file": "076.jsonl",
+      "first": "OAR 860-082-0033",
+      "last": "OAR 918-008-0090",
+      "sha256": "0347ccb60d1086de84356e1dc4701af5a8aed3e728b227590f705523bf30e701"
+    },
+    {
+      "count": 703,
+      "file": "077.jsonl",
+      "first": "OAR 918-008-0095",
+      "last": "OAR 943-014-0030",
+      "sha256": "1b8d169b26f45e97262e10b815f1fe53bc31117c7bd5626df89eefdfcf032431"
+    },
+    {
+      "count": 247,
+      "file": "078.jsonl",
+      "first": "OAR 943-014-0040",
+      "last": "OAR 976-002-0040",
+      "sha256": "e0765938b08886ecc2aef5ca822a9b0af2727a4c1badc0cc87a13b7b27cd663c"
+    }
+  ],
+  "distinct": 40819,
+  "kinds": {
+    "history": 11,
+    "missing_body": 91,
+    "secondary": 40722
+  },
+  "records": 40824,
+  "sources": {
+    "https://huggingface.co/datasets/tocqueville-civic-library/tocqueville/resolve/53aa5868e37f7d201602c5ed3776ca427ab608c3/laws/sqlite/us-or.sqlite": "608634a1d6d0bc6c0d42cb1127ec2bf5edd159d65e97f91c0f1d3d9df9b4beac"
+  }
+}

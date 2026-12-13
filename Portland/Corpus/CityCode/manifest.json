@@ -1,0 +1,76 @@
+{
+  "book": "CityCode",
+  "chunks": [
+    {
+      "count": 835,
+      "file": "000.jsonl",
+      "first": "PCC 1.01.010",
+      "last": "PCC 17.08.060",
+      "sha256": "62319749fd9a43a4b14b35994f0b9d3bc6016d87012a7e5112821faf30597a0b"
+    },
+    {
+      "count": 936,
+      "file": "001.jsonl",
+      "first": "PCC 17.08.070",
+      "last": "PCC 22.03.070",
+      "sha256": "33c1ecf1aa0fa08de9dbebe5617322332ee10020b989a5eedd0a311e7a7875ca"
+    },
+    {
+      "count": 925,
+      "file": "002.jsonl",
+      "first": "PCC 22.03.075",
+      "last": "PCC 32.38.030",
+      "sha256": "1e36510021122408b2d23321aec8b07e3018899ded1d873e379345dfc0a355a7"
+    },
+    {
+      "count": 829,
+      "file": "003.jsonl",
+      "first": "PCC 32.38.040",
+      "last": "PCC Title 9",
+      "sha256": "24974f2e1df365982b1430bb48623b0d525021cbeda137365262a55b3daa4314"
+    }
+  ],
+  "distinct": 3525,
+  "kinds": {
+    "heading": 405,
+    "history": 11,
+    "text": 3109
+  },
+  "records": 3525,
+  "sources": {
+    "https://www.portland.gov/code": "f584e58844a9a68069c6c502d7a1771e1014f7ad6a8f10b5460a823c6ca7c873",
+    "https://www.portland.gov/code/1/all": "2f2d8b5e0a24ff1ec8f740cac2928cfdb5c823167e3d3c5459e4a79bdcb6c6b2",
+    "https://www.portland.gov/code/10/all": "a3b0cd069c7ed715d698e6b740a6ad4a6f7a56facdf903529d239950ba6088ea",
+    "https://www.portland.gov/code/11/all": "5131fd691b7af822d8552e3cf887740ac0817369b07af14be578e0d863212ad4",
+    "https://www.portland.gov/code/12/all": "2cfaea49012abf4dd5c6aa25b87dc46ce8b53bc6e68cfefa695b64aad8f2fdba",
+    "https://www.portland.gov/code/13/all": "a0755d3a5d0b9dbb08fe70d7351d70c5e4ed368bb412a144cf939f0eedd95f93",
+    "https://www.portland.gov/code/14/all": "6dc4b2e0c527fc5f8c94b6737f9931359b20431e28ea81f49675aff6ff5c5fb1",
+    "https://www.portland.gov/code/15/all": "19f14a77f82513188df297a181efba8a0be11dd376059e6dfa4f374b4f2d61ea",
+    "https://www.portland.gov/code/16/all": "e16406b33720d0d43170237dfa37362ed56e872420c11d1baccf7ad40f88bdea",
+    "https://www.portland.gov/code/17/all": "d304eacfe57c622ffe1774b8d2c07b4e370131dd6d7f35899e066566029ac91a",
+    "https://www.portland.gov/code/18/all": "206396c7aac9548bccbae6811ad1004a57fb2ec937dff678035e12da0b3a8bc9",
+    "https://www.portland.gov/code/19/all": "26f10c4bfc4ac4c2a8a59ee7dc2464853c77b5a51fbc9726f53c5935b972a99b",
+    "https://www.portland.gov/code/2/all": "3b905661072189245bde0917315da182103ef377209ecb7b0a8ded2e8d4b3ff7",
+    "https://www.portland.gov/code/20/all": "8e8718429f14670d66e338e266b5a2f9a8d6cb82325f0085538017b179620554",
+    "https://www.portland.gov/code/21/all": "d1f3c1b0a81faec30383d6529c1598ab0151fe416390dce56f4d86df46a01642",
+    "https://www.portland.gov/code/22/all": "8ed2a5674da73a9c94cb06695637ba7d333eb3b3d0b5b1257581228130befeb0",
+    "https://www.portland.gov/code/23/all": "c10bf5c20a607d6a51c36e38ddef1c1f24b4aff6bc286b9e8241bc2184ebdaef",
+    "https://www.portland.gov/code/24/all": "6d7f93ed81618432b43c2b9a59e398637efe764fae4dcf496d8d7cb002e132ab",
+    "https://www.portland.gov/code/25/all": "7ca0e19898aebba59f1ff60ce4da819be08ae7588f77d2ee92dcc6bcae7d4b47",
+    "https://www.portland.gov/code/26/all": "31338f7b93b8e7a0b8ec784cc64fc04f2d9257a9cbae171fe1614f78e8ba9745",
+    "https://www.portland.gov/code/27/all": "9a192cac81395df12a3d39f1b96b1191350a95d3c62aa3bb42dfd6d9bbfbb45b",
+    "https://www.portland.gov/code/28/all": "4650db60da86db17a5adf8a9111c99011b0629ac3a5d4f253a6b5c021c5efc41",
+    "https://www.portland.gov/code/29/all": "6446da5d6542712d26440304ef6499a8ecd432c611ca3702bc066f6ba5888404",
+    "https://www.portland.gov/code/3/all": "4db3a813aed7557016911f8ba757fde94212fddbc2ba2b6a00d3d63f457d4b76",
+    "https://www.portland.gov/code/30/all": "243f164fac0999325419712541bf83a64cd57acb1d0abe1a45efbde1c300adf2",
+    "https://www.portland.gov/code/31/all": "bbf3922689a81a99803c1f0226f348f9a5d80fb274827e64708bc31155c0a3dc",
+    "https://www.portland.gov/code/32/all": "4b9a655b8b86417dae7d33e5b172575eb5124b9582e9411c4d8a10c52a138097",
+    "https://www.portland.gov/code/34/all": "8053cd404fd4b8086f23961432a5bb535612ba3b9ce1c97643c3c08a4d5a18fe",
+    "https://www.portland.gov/code/35/all": "467ef6d4df40e35e4fb5ec0e6791c1b50752017fdb23421f43b1764d6de0dd9c",
+    "https://www.portland.gov/code/4/all": "572e834c34f10532ef3f8b3ab20ead0331550bac30ebb686b659cb21b573aa2d",
+    "https://www.portland.gov/code/5/all": "022352e7d4480d4af2032526c8014a273ccc03e13ee26fac71cb26c773a7ac1d",
+    "https://www.portland.gov/code/6/all": "bf3a0cbd5ecb65718f98de842ab291fe78a534cfbc5817fd5147ecb23effa806",
+    "https://www.portland.gov/code/7/all": "8b179d5b9de6dad134e38800ad989bbb3924e50066711e8eb18bf9dca25caeef",
+    "https://www.portland.gov/code/9/all": "9ef214fce15eca5c5611f65e1c14b13d624b4ecdbcb5fd6d7b29e05c20c82e5f"
+  }
+}

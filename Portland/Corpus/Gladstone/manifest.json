@@ -1,0 +1,22 @@
+{
+  "book": "Gladstone",
+  "chunks": [
+    {
+      "count": 80,
+      "file": "000.jsonl",
+      "first": "Doc 1",
+      "last": "Doc Zoning",
+      "sha256": "35b3eca35180a641f8b92a2b45297c84afba383bd4fdb36f7cf6969807332305"
+    }
+  ],
+  "distinct": 80,
+  "kinds": {
+    "history": 3,
+    "secondary": 77
+  },
+  "records": 80,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/2410593_html.parquet": "a327801051e22c04a0d6547aed33fb50abb0a8671ecfda35242cc0813eb6607d",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/metadata/2410593.json": "92d7af3f0dc3a1d1aafe6d1218c6a5e18d22b4cbba24f9c70d7da22344140663"
+  }
+}

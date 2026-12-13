@@ -1,0 +1,24 @@
+{
+  "book": "Sherwood",
+  "chunks": [
+    {
+      "count": 607,
+      "file": "000.jsonl",
+      "first": "1.01.010",
+      "last": "Doc TIT8HESA_CH8.22BUFOWAPR",
+      "sha256": "244f90cdbeebbbdfcce08ad8380d70bca4d558a679f00485c244e2522c06e774"
+    }
+  ],
+  "distinct": 606,
+  "kinds": {
+    "heading": 46,
+    "history": 1,
+    "missing_body": 1,
+    "secondary": 559
+  },
+  "records": 607,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/2411889_html.parquet": "c3dc48269c05482daf410e56c8a5f0e2d3c70d289922236f45a52df6d06d6c94",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/metadata/2411889.json": "ce64e4d2c74717fc73216ca26944e88e0200aff2b749f46b452c1568b5144b43"
+  }
+}

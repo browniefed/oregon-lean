@@ -1,0 +1,31 @@
+{
+  "book": "Wilsonville",
+  "chunks": [
+    {
+      "count": 662,
+      "file": "000.jsonl",
+      "first": "1.005",
+      "last": "Doc CH4PLLADE_GEDERE_S4.179MISOWARESTNEMUMIRENSIBU",
+      "sha256": "7af593c13caeb4782f71d40cb237094784de77be5de748e5eda14e2ffe5160c2"
+    },
+    {
+      "count": 325,
+      "file": "001.jsonl",
+      "first": "Doc CH4PLLADE_GEDERE_S4.180EXMOROINREYA",
+      "last": "Doc SUHITA",
+      "sha256": "d883369f5018f5881520edea93cdf70513790ab99ac9376382880eaa6cfac0de"
+    }
+  ],
+  "distinct": 987,
+  "kinds": {
+    "heading": 92,
+    "history": 3,
+    "missing_body": 3,
+    "secondary": 889
+  },
+  "records": 987,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/2412277_html.parquet": "cfdbe7867dadd11902c856bb5a99d66231c6559f2e787cf514dd93d622f59642",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/metadata/2412277.json": "f126cd9acaf675dd9d774e3ed5c8986b585fb4309c605f8da43aa5f1a1859a39"
+  }
+}

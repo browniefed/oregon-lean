@@ -1,0 +1,23 @@
+{
+  "book": "Troutdale",
+  "chunks": [
+    {
+      "count": 1054,
+      "file": "000.jsonl",
+      "first": "1.01.010",
+      "last": "Doc TROUTDALE_OREGONMUCO",
+      "sha256": "59edc84335a4013ca2871da6896758bfad88c68248e2684188ecd38458c85ab9"
+    }
+  ],
+  "distinct": 1053,
+  "kinds": {
+    "heading": 17,
+    "history": 3,
+    "secondary": 1034
+  },
+  "records": 1054,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/2412098_html.parquet": "1f72e7e90836cac20f3f1b5e7b4a99da157f3a724c1b907f78f63c92523c33ad",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/metadata/2412098.json": "b200733ac13256f06314b6821b851a0fc3d6f7b2090f98076f62dbd5072c0c91"
+  }
+}

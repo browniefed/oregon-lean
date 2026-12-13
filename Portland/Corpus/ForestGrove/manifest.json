@@ -1,0 +1,22 @@
+{
+  "book": "ForestGrove",
+  "chunks": [
+    {
+      "count": 797,
+      "file": "000.jsonl",
+      "first": "10.01",
+      "last": "Doc 0-0-0-999",
+      "sha256": "2e748df8cc96ea7374376b06a2db9248cacf65c5c0e06c8953ac916ff6793e50"
+    }
+  ],
+  "distinct": 797,
+  "kinds": {
+    "history": 2,
+    "secondary": 795
+  },
+  "records": 797,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/2410518_html.parquet": "75d3f6947097fdc472a06ed344939fb350b347ad9db49688ea0b7b2af2ef3d32",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/metadata/2410518.json": "09cd56b71ebd65e386efd023263eca05142cfdbca1e83903d9e3776031b7024e"
+  }
+}

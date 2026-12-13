@@ -1,0 +1,36 @@
+{
+  "book": "Charter",
+  "chunks": [
+    {
+      "count": 362,
+      "file": "000.jsonl",
+      "first": "Charter 1-101",
+      "last": "Charter Chapter 9",
+      "sha256": "285e7a9bc47898bcd90a8348895e02d3e2a263533573f3714f98ca1ecdb5d07f"
+    }
+  ],
+  "distinct": 362,
+  "kinds": {
+    "heading": 65,
+    "text": 297
+  },
+  "records": 362,
+  "sources": {
+    "https://www.portland.gov/charter": "81e78bf213133cadf470b9831b8db7a06f48290cc4cb804d392cea110433c0a5",
+    "https://www.portland.gov/charter/1/all-articles": "127f3e2e6fef3193247f7337aa2a581bd05f15139e33b37c1de74629a8928998",
+    "https://www.portland.gov/charter/10/all-articles": "baae906624c7375bab334ced2c39c598cb39cbe50a16ca7edbd758031c4a5265",
+    "https://www.portland.gov/charter/11/all-articles": "ee3b1b2b624965e26518df3be4765700b472a843cbd1604fb7865ef059b4d8df",
+    "https://www.portland.gov/charter/12/all-articles": "b7fbfdd6782fc366eaca468d9c7e745a13f569a5e03e96056e28d64dd26e9050",
+    "https://www.portland.gov/charter/13/all-articles": "88db9aa7aeb6e32b3a7ed867b75c20ad783376d3d83d794875d2bf75ab31c7c3",
+    "https://www.portland.gov/charter/14/all-articles": "0a16a0ffdcd37c8efc094b7e0493a7ef07aa65919d0f929b2f2d0c03004ec02b",
+    "https://www.portland.gov/charter/15/all-articles": "a1a694cb48e6501bd82329f7dbaad3be31256654368daf865b92bb64f9d41f11",
+    "https://www.portland.gov/charter/2/all-articles": "26eea2ec3b095e11f1ba0c9b52428a42aade94073b2322dcfe21b7fad0d7e676",
+    "https://www.portland.gov/charter/3/all-articles": "c2bf21de105b0cbcb07b663d184516473432a81adb512355df401d3ab148233b",
+    "https://www.portland.gov/charter/4/all-articles": "13cc69bd2fda7d566423c38f15108e3973d46681123e21c85356d8a3a57ec27b",
+    "https://www.portland.gov/charter/5/all-articles": "f369bbb8abeae5c83d08f28292f78ad2fe35d45c836b4bcc8ac7837f380c1bfa",
+    "https://www.portland.gov/charter/6/all-articles": "6bb79aecaf202e83be93e2e24b02836bdbef59bf584a2ae3a963699149422c58",
+    "https://www.portland.gov/charter/7/all-articles": "88424d630f58c22fcbc2fb6ef5067321a0ff0135640fe1f3b58e23b4e3875878",
+    "https://www.portland.gov/charter/8/all-articles": "7ba870524cf17b016422361d3593813f5f84ff3adfdc9f0c0792075019678ccc",
+    "https://www.portland.gov/charter/9/all-articles": "eccaa5a07e73c11dea0481e9d5fa5a6e182b1122ed8e9b73a02b15b8c65d48a6"
+  }
+}

@@ -1,0 +1,259 @@
+{
+  "by_book": {
+    "AdministrativeRules": {
+      "administrative_history": 7363,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 2854,
+      "other_edition_only": 2,
+      "zoning_chapter_only": 0
+    },
+    "Beaverton": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 271,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityCode": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 51,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 10
+    },
+    "Clackamas": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 1474,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "Cornelius": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 520,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CourtArchive": {
+      "administrative_history": 0,
+      "archive_no_match": 344,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CourtRules": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 10,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "ExecutiveOrders": {
+      "administrative_history": 0,
+      "archive_no_match": 20,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "Fairview": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 29,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "ForestGrove": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 42,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "Gladstone": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 778,
+      "missing_body": 0,
+      "no_match": 2,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "Gresham": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 44,
+      "missing_body": 0,
+      "no_match": 1,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "HappyValley": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 192,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "Hillsboro": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 785,
+      "no_match": 1443,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "LakeOswego": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 1221,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "Milwaukie": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 160,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "OctoberRules": {
+      "administrative_history": 7850,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 4,
+      "no_match": 2744,
+      "other_edition_only": 96,
+      "zoning_chapter_only": 0
+    },
+    "OregonCity": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 275,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PolicyDocuments": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 1181,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 53
+    },
+    "SessionArchive": {
+      "administrative_history": 0,
+      "archive_no_match": 164,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "Sherwood": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 119,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "Statutes": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 11,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "Tigard": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 190,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "Troutdale": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 252,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "Tualatin": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 14,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "WestLinn": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 65,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "Wilsonville": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 205,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "Zoning": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 2,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 74
+    }
+  },
+  "snapshot": 30915,
+  "upstream": 1708,
+  "total": 32623
+}

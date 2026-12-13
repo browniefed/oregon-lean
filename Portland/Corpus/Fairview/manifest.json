@@ -1,0 +1,30 @@
+{
+  "book": "Fairview",
+  "chunks": [
+    {
+      "count": 857,
+      "file": "000.jsonl",
+      "first": "1.01.010",
+      "last": "2.16.010",
+      "sha256": "5ced615ae479e1ccf0de568217df6d11bbeb3e078c00bd6b131bab97cd299522"
+    },
+    {
+      "count": 665,
+      "file": "001.jsonl",
+      "first": "2.16.020",
+      "last": "Doc 50517323",
+      "sha256": "159554c35beb830360cf25e8766cf263c59a00a6ef411b8bae71161611186f44"
+    }
+  ],
+  "distinct": 1522,
+  "kinds": {
+    "heading": 186,
+    "history": 4,
+    "secondary": 1332
+  },
+  "records": 1522,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_2/2410478_html.parquet": "2e4abc48a93437557577e29e2a1920612787c8209f3742ae1bc2e1f4f0e983f3",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_2/metadata/2410478.json": "1e93e62bb2b3e501c328b2d47607838e8db72d8ae380546069c25b6f3eebe678"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "book": "Beaverton",
+  "chunks": [
+    {
+      "count": 1412,
+      "file": "000.jsonl",
+      "first": "1.01.010",
+      "last": "9.05.010",
+      "sha256": "5eae7395d0347852f371ad19c36f4a92bfa849d8db723460653d5d23c1124626"
+    },
+    {
+      "count": 169,
+      "file": "001.jsonl",
+      "first": "9.05.015",
+      "last": "Doc BC_9.09_ArtIII",
+      "sha256": "a8a4e1100052573f767005904bc1bbd75894333425e5961be955a8fbdf84f3e6"
+    }
+  ],
+  "distinct": 1581,
+  "kinds": {
+    "history": 233,
+    "secondary": 1348
+  },
+  "records": 1581,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_3/2409808_html.parquet": "8b474be34359b11866f01fddd10a10c9640a4789f8e7bfba4afc3cccd9e9268f",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_3/metadata/2409808.json": "2e00aae8365cd638b248926b7f8a0dc516c387b14746dfe9e46ae8c6e015ba61"
+  }
+}

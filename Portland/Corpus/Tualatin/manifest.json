@@ -1,0 +1,30 @@
+{
+  "book": "Tualatin",
+  "chunks": [
+    {
+      "count": 909,
+      "file": "000.jsonl",
+      "first": "1-1-005",
+      "last": "Doc CH_CHVIIVAOF_S36WHORSHTAEF",
+      "sha256": "c5371c8503fc5e78976b34b4a4b781755a6acd1657035bd014385d4543489f7f"
+    },
+    {
+      "count": 151,
+      "file": "001.jsonl",
+      "first": "Doc CH_CHVPODUOF",
+      "last": "Doc TUALATIN_MUNICIPAL_CODE_TIT9RE_CH9-12RE",
+      "sha256": "fdbb272e0dc00037ad1288553b5c0b4495d2568fd299c7036364e906b69bab69"
+    }
+  ],
+  "distinct": 1059,
+  "kinds": {
+    "heading": 33,
+    "history": 20,
+    "secondary": 1007
+  },
+  "records": 1060,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/2412103_html.parquet": "c6a26335dc144201d09b15b41e09ab8ead0fe2f45fa62e909c9665741c66adc0",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/metadata/2412103.json": "aeacffa8c431e69d5106ab0c941247e73d91098b7b726c9c580e76a1227d8a6a"
+  }
+}

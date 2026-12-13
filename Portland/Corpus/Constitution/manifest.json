@@ -1,0 +1,20 @@
+{
+  "book": "Constitution",
+  "chunks": [
+    {
+      "count": 41,
+      "file": "000.jsonl",
+      "first": "Or Const ARTICLE I",
+      "last": "Or Const PREAMBLE",
+      "sha256": "dfd0059685f580d563babf8fb3fa148dddfc058368646bb7ac0e87711eedb146"
+    }
+  ],
+  "distinct": 40,
+  "kinds": {
+    "text": 41
+  },
+  "records": 41,
+  "sources": {
+    "https://www.oregonlegislature.gov/bills_laws/Pages/OrConst.aspx": "51a90213b8e804aa4f3a621f7f68ee7f6b894e2e8a6d1a41f5b38c2b680e3135"
+  }
+}
