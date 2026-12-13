@@ -87,19 +87,39 @@ Core searches and citations stay independent of this secondary edition.
 ```jsonl
 {"action":"parcel","address":"1120 SW 5TH AVE","city":"Portland","live":true}
 {"action":"parcel","parcel":"R246103","live":true}
+{"action":"parcel","longitude":-122.67871,"latitude":45.515671,"live":true}
 {"action":"point","longitude":-123.0868,"latitude":44.0521,"live":true}
 ```
 
-A parcel request sends the supplied address or identifier to PortlandMaps.
-It requires one exact result after whitespace and case normalization.
-`PROPERTYID`, `STATE_ID` and `TLID` are supported. The resulting polygon or the
-supplied WGS84 point goes to the listed public GIS services. No ownership or
-financial fields are requested. The statewide layer supports points across
-Oregon. Portland parcel, hazard, landmark and regional layers have smaller
-extents. Responses distinguish a failed request from no reported intersection.
-A parcel can touch an adjacent zone. Use `chapterLeads` as lookup arguments
-with `action` set to `lookup`. The crosswalk covers selected Portland zones
-and overlays only. Verify boundaries, effective maps and site conditions.
+A `parcel` request sends one address, identifier or WGS84 point to
+[PortlandMaps tax lots](https://www.portlandmaps.com/arcgis/rest/services/Public/Taxlots/MapServer/0).
+Text matches are exact after whitespace and case normalization. Supported
+identifiers include `PROPERTYID`, `STATE_ID` and `TLID`. A point shared by
+several lots returns candidates. Only a unique lot proceeds to polygon queries.
+The optional `city` filter uses the address city and cannot establish jurisdiction.
+The separate `point` action samples the coordinates directly, including the
+statewide zoning layer. Regional layers have smaller extents. Polygon and
+point queries send geometry to the listed services. They request no ownership
+or financial fields.
+
+For a parcel, `siting.status` becomes `contained` only when the service places
+the whole tax lot inside the [Portland boundary](https://www.portlandmaps.com/arcgis/rest/services/Public/Boundaries/MapServer/13)
+and one incorporated [zoning feature](https://www.portlandmaps.com/arcgis/rest/services/Public/Zoning/MapServer/0)
+with recognized codes. Every other intersecting zoning feature must match
+the service's touches predicate by object ID. See `layers.portlandWithin`,
+`zoneWithin`, `zoneTouches` and `zoning` for the evidence. Other results include
+`split_or_unresolved`, `county_zoning`, `unrecognized_designation` and
+`unavailable`. A failed query or an empty result cannot establish clearance.
+
+Pass each `chapterLeads` entry to `lookup` by adding `"action":"lookup"`.
+Confirmed touch-only neighbors are excluded from parcel leads. Unresolved
+intersections can still suggest chapters to review. The December 13, 2026
+[map inventory](audit/portland-map-codes.csv) covers the distinct base,
+overlay and plan district symbols returned for `UNINC='N'`. The [review file](audit/portland-map-review.csv)
+keeps county designations and both records for each reused chapter number.
+Check the headings for 33.566 and 33.575 before selecting a record.
+Run `python tools/map_codes.py` to rebuild both files offline from the saved
+symbols and local chapters. Add `--live` to refresh the symbol list.
 
 ## Executable Lean checks
 
@@ -202,10 +222,58 @@ qualifying conduit under [33.266](https://www.portland.gov/sites/default/files/c
 `division` requires independent confirmation of single-zone, no-new-street
 eligibility under [33.610 Table 610-1 column C](https://www.portland.gov/sites/default/files/code/610-rf-r2.5-lots.pdf).
 Supply the union of excluded areas once, in square feet. Fractional density
-results require review. The live example uses hypothetical project facts.
-`site` runs the two base checks only for one matching confirmed zone and
-incorporated map evidence. Confirm Portland jurisdiction independently.
-The site result always requires review, even if the two screens succeed.
+results require review.
+
+The live example deliberately pairs a downtown tax lot with hypothetical R5
+facts to demonstrate a mismatch. `site` requires `siting.status` to be
+`contained` and the mapped zone to match both `confirmedPortlandZone` and
+`proposal.zone`. Otherwise it returns an empty `checks` list. For a match
+it returns the use and development checks. Household proposals also receive
+`infill` with the optional `facts` below. A mapped `z` triggers review even
+when the caller reports no constraint. The site always requires legal review.
+Check the effective map, legal lot boundaries and measured areas independently.
+The tool never substitutes tax lot square footage for the proposed legal lot area.
+
+### Portland infill
+
+Run this example offline after `lake build`. The same `proposal` and `facts`
+objects work with `site`.
+
+```jsonl
+{"action":"infill","proposal":{"zone":"R5","lotSqFt":5000,"units":3,"footprintSqFt":2250,"heightIn":360,"frontIn":120,"sideIn":60,"rearIn":60,"garageIn":null,"qualifyingFrontage":true},"facts":{"constrained":false,"floorAreaSqFt":3500,"dwellings":[{"stepFreeFromStreetOrParking":true,"riseIn":1,"runIn":8,"accessibleSinkAndToilet":true,"clearCircleIn":60,"qualifyingRectangles":false,"accessibleLivingSqFt":200,"narrowestDoorIn":34}]}}
+```
+
+[Lean](Portland/Title33/Infill.lean) returns `baseChecks` plus three separate
+checks for the ordinary triplex or fourplex path in R20 through R2.5.
+The example has a base floor area ratio of 0.7 and a 3,500 square foot
+limit, returned as `baseFarTenths: 7` and `maxFloorAreaTenthsSqFt: 35000`.
+The overall status remains `requiresLegalReview`.
+
+* Under [33.418.040 B](https://www.portland.gov/sites/default/files/code/418-constrained_0.pdf),
+  set `constrained` to true if any part of the legal lot is confirmed in the
+  Constrained Sites overlay. This excludes the 33.110.265 E option only.
+  Omit the field if unknown. Offline `mappedConstraint` can flag a map hit.
+  A missing map hit cannot establish that the lot is clear.
+* Under [33.110.210 and Table 110-4](https://www.portland.gov/sites/default/files/code/110-sd-zone_2.pdf),
+  supply total dwelling units and counted floor area across all buildings.
+  Check exclusions, bonus options and adjustments separately. The ordinary
+  R10 and R20 maximum applies below 10,000 square feet. A null limit
+  means the screen computed no cap.
+* Under 33.110.265 E.3, each `dwellings` entry describes one unit. Use the
+  steepest segment on a step-free route from the street lot line or on-site
+  parking to the entrance. Supply absolute rise and positive horizontal run
+  in inches. The bathroom must have a sink and toilet and either a clear
+  60-inch circle or two unobstructed rectangles at least 36 by 60 inches at
+  right angles. Count only a bathroom and living area on the entrance floor
+  or reachable from that entrance by ramp, elevator or lift. Include all
+  required doors, including the entrance, in the narrowest opening.
+  Omit unassessed units. A partial list can establish a qualifying example.
+  A negative result requires all units and known exemption facts.
+* Optional exemption facts are `averageSlopeBps` (2,000 means 20%),
+  `frontRiseIn` (rise from the highest street lot line elevation to the lowest
+  grade at the front setback, strictly over 36 inches), and
+  `residentialConversion` (conversion of an existing residential structure).
+  Use whole measurements. Review fractional inputs separately.
 
 ## Municipal review
 

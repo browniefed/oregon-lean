@@ -2,7 +2,7 @@ import Metro.Lebanon
 import Oregon.Rent
 import Oregon.Authority
 import Portland.Title33.Uses
-import Portland.Title33.Development
+import Portland.Title33.Infill
 
 open Lean Oregon Oregon.Review
 
@@ -40,6 +40,8 @@ def decideInput (j : Json) : Except String Json := do
       ("evidence",toJson (versions.map fun v =>
         Json.mkObj [("version",toJson v),("status",toJson (screen day (Authority.assessed v)))]))]
   | "facilityAmendment" => return toJson (Authority.facilityAmendment (← param j "dateCode"))
+  | "infill" => return (Portland.Infill.evaluate (← param j "proposal")
+      (← param j "facts") (← param j "mappedConstraint"))
   | "portland" =>
     let p : Portland.Development.Proposal ← param j "proposal"
     return Json.mkObj [("standard", toJson (Portland.Development.standard p.zone)),

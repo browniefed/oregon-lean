@@ -277,14 +277,14 @@ def site(q):
     out = dict(map=live, status="requiresLegalReview", checks=[])
     if live["status"] != "review":
         return out
-    rows = live["layers"]["zoning"].get("features", [])
-    zones = {r.get("ZONE") for r in rows}
+    siting = live.get("siting", {})
+    if siting.get("status") != "contained":
+        out["reason"] = (
+            "Verify Portland jurisdiction and whole-lot zoning before applying standards."
+        )
+        return out
     zone = q["proposal"]["zone"]
-    if (
-        q.get("confirmedPortlandZone") != zone
-        or zones != {zone}
-        or any(r.get("UNINC") != "N" for r in rows)
-    ):
+    if q.get("confirmedPortlandZone") != zone or siting["zone"] != zone:
         out["reason"] = (
             "Confirm jurisdiction and resolve zone discrepancies before applying base standards."
         )
@@ -297,8 +297,18 @@ def site(q):
         ),
         query(dict(action="portland", proposal=q["proposal"])),
     ]
+    if q["category"] == "household":
+        out["infill"] = query(
+            dict(
+                action="infill",
+                proposal=q["proposal"],
+                facts=q.get("facts", {}),
+                mappedConstraint="z" in siting["overlays"],
+            )
+        )
     out["reason"] = (
-        "Base screens only. Verify measured areas, plan district, overlays, exceptions and other authorities."
+        "Verify the legal lot, measurements, effective maps, plan district, overlays and exceptions. "
+        "A tax lot may differ from the legal lot."
     )
     return out
 
@@ -327,6 +337,7 @@ THEOREMS = {
     "windows": "Oregon.Authority.no_common_value",
     "bounds": "Oregon.Review.contradiction",
     "portland": "Portland.Development.coverage_monotone",
+    "infill": "Portland.Infill.mapped_constraint",
     "rentCap": "Oregon.Rent.cap_monotone",
     "rent": "Oregon.Review.annual_bar",
     "fairHousing": "Oregon.Review.housing_scope",
@@ -360,8 +371,14 @@ def query(q):
             from parcel import lookup, point
         if action == "point":
             return point(q["longitude"], q["latitude"])
-        return lookup(q.get("address"), q.get("parcel"), q.get("city"))
+        return lookup(
+            q.get("address"), q.get("parcel"), q.get("city"), q.get("longitude"), q.get("latitude")
+        )
+    if action == "infill":
+        q = {"mappedConstraint": False, "facts": {}, **q}
+        q["facts"] = {"dwellings": [], **q["facts"]}
     if action in (
+        "infill",
         "lebanonStanding",
         "portland",
         "density",

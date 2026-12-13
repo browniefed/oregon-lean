@@ -45,7 +45,10 @@ before redistributing data or binaries that embed it.
 * **Executable interpretations.** Handwritten proofs cover selected
   Oregon deposit deadlines, [rent increases](Oregon/Rent.lean), ADUs,
   [dated rules and conflict checks](Oregon/Review.lean), Portland relocation
-  assistance, parking and [residential site standards](Portland/Title33/Development.lean).
+  assistance, parking, [residential site standards](Portland/Title33/Development.lean)
+  and [triplex and fourplex checks](API.md#portland-infill). The optional
+  [parcel lookup](API.md#live-map-evidence) checks Portland boundary and zoning
+  containment and links map symbols to chapters for review.
   The upstream proofs check structural properties of an extraction.
   Most laws still need substantive modeling and legal review.
 

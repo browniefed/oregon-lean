@@ -2,6 +2,7 @@ import Metro.Lebanon
 import Metro.Historical
 import Portland.Title33.Uses
 import Portland.Title33.Development
+import Portland.Title33.Infill
 import Metro.Search
 import Metro.Planning
 import Metro.Catalog

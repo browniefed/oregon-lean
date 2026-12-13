@@ -1,5 +1,13 @@
 # Oregon Lean releases
 
+## Unreleased
+
+* Added [Portland parcel containment](API.md#live-map-evidence), coordinate
+  lookup and a [review file](audit/portland-map-review.csv) for map symbols
+  with county zoning or multiple chapter records.
+* Added [Lean infill checks](API.md#portland-infill) for floor area,
+  visitability and the Constrained Sites overlay.
+
 ## 0.5.0 · December 13, 2026
 
 * Compared 10,685 municipal and county missing-body records. The new

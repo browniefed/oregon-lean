@@ -1,0 +1,8 @@
+field,code,citation,status,heading,source
+PLDIST,PR,PCC 33.566,multiple_records,33.566 [removed] Powell Butte / Mt Scott Plan District,https://www.portland.gov/sites/default/files/code/566-old-pb-mt-scott-pd.pdf
+PLDIST,PR,PCC 33.566,multiple_records,33.566 Portland International Raceway Plan District,https://www.portland.gov/sites/default/files/code/566-pir-pd.pdf
+PLDIST,SD,PCC 33.575,multiple_records,33.575 Sandy Boulevard Plan District,https://www.portland.gov/sites/default/files/code/575-sandy-blvd-pd.pdf
+PLDIST,SD,PCC 33.575,multiple_records,33.575 Skyline Plan District - Renamed; renumbered; see 33.563,https://www.portland.gov/sites/default/files/code/33.575-skyline-plan-district-renamed-renumbered-see-33.563.pdf
+ZONE,CL,,county_zoning,Clackamas,https://www.portlandmaps.com/arcgis/rest/services/Public/Zoning/MapServer/0
+ZONE,MC,,county_zoning,Multnomah,https://www.portlandmaps.com/arcgis/rest/services/Public/Zoning/MapServer/0
+ZONE,WC,,county_zoning,Washington,https://www.portlandmaps.com/arcgis/rest/services/Public/Zoning/MapServer/0

@@ -1,0 +1,91 @@
+field,code,citation,status,heading,source
+OVRLY,b,PCC 33.410,matched,33.410 Buffer Zone,https://www.portland.gov/sites/default/files/code/410-buffer.pdf
+OVRLY,c,PCC 33.430,matched,33.430 Environmental Zones,https://www.portland.gov/sites/default/files/code/430-envir.pdf
+OVRLY,d,PCC 33.420,matched,33.420 Design Overlay Zone,https://www.portland.gov/sites/default/files/code/420-design_1.pdf
+OVRLY,e,PCC 33.475,matched,33.475 River Overlay Zones,https://www.portland.gov/sites/default/files/code/475-river-overlay-zones.pdf
+OVRLY,f,PCC 33.435,matched,33.435 Future Urban Zone,https://www.portland.gov/sites/default/files/code/435-future-urban.pdf
+OVRLY,g,PCC 33.440,matched,33.440 Greenway Overlay Zones,https://www.portland.gov/sites/default/files/code/440-greenway_0.pdf
+OVRLY,g*,PCC 33.475,matched,33.475 River Overlay Zones,https://www.portland.gov/sites/default/files/code/475-river-overlay-zones.pdf
+OVRLY,h,PCC 33.400,matched,33.400 Aircraft Landing Zone,https://www.portland.gov/sites/default/files/code/400-landing.pdf
+OVRLY,i,PCC 33.440,matched,33.440 Greenway Overlay Zones,https://www.portland.gov/sites/default/files/code/440-greenway_0.pdf
+OVRLY,k,PCC 33.471,matched,33.471 Prime Industrial Overlay Zone,https://www.portland.gov/sites/default/files/code/471-prime-indust-overlay.pdf
+OVRLY,m,PCC 33.415,matched,33.415 Centers Main Street Overlay Zone,https://www.portland.gov/sites/default/files/code/415-centers-main-st-overlay.pdf
+OVRLY,n,PCC 33.440,matched,33.440 Greenway Overlay Zones,https://www.portland.gov/sites/default/files/code/440-greenway_0.pdf
+OVRLY,p,PCC 33.430,matched,33.430 Environmental Zones,https://www.portland.gov/sites/default/files/code/430-envir.pdf
+OVRLY,q,PCC 33.440,matched,33.440 Greenway Overlay Zones,https://www.portland.gov/sites/default/files/code/440-greenway_0.pdf
+OVRLY,r,PCC 33.440,matched,33.440 Greenway Overlay Zones,https://www.portland.gov/sites/default/files/code/440-greenway_0.pdf
+OVRLY,r*,PCC 33.475,matched,33.475 River Overlay Zones,https://www.portland.gov/sites/default/files/code/475-river-overlay-zones.pdf
+OVRLY,s,PCC 33.480,matched,33.480 Scenic Resource Zone,https://www.portland.gov/sites/default/files/code/480-scenic_0.pdf
+OVRLY,v,PCC 33.465,matched,33.465 Pleasant Valley Natural Resources Overlay Zone,https://www.portland.gov/sites/default/files/code/465-pleasant-valley-natural-res-overlay-zone_0.pdf
+OVRLY,x,PCC 33.470,matched,33.470 Portland International Airport Noise Impact Zone,https://www.portland.gov/sites/default/files/code/470-pdx-noise.pdf
+OVRLY,z,PCC 33.418,matched,33.418 Constrained Sites Overlay Zone,https://www.portland.gov/sites/default/files/code/418-constrained_0.pdf
+PLDIST,AC,PCC 33.505,matched,33.505 Albina Community Plan District,https://www.portland.gov/sites/default/files/code/505-albina-plan-district.pdf
+PLDIST,CC,PCC 33.510,matched,33.510 Central City Plan District,https://www.portland.gov/sites/default/files/code/510-central-city_0.pdf
+PLDIST,CCSA,PCC 33.510,matched,33.510 Central City Plan District,https://www.portland.gov/sites/default/files/code/510-central-city_0.pdf
+PLDIST,CCSA,PCC 33.580,matched,33.580 South Auditorium Plan District,https://www.portland.gov/sites/default/files/code/580-south-auditorium-pd.pdf
+PLDIST,CP,PCC 33.508,matched,33.508 Cascade Station/Portland International Center (CS/PIC) Plan District,https://www.portland.gov/sites/default/files/code/508-cs-pic_0.pdf
+PLDIST,CY,PCC 33.560,matched,33.560 North Cully Plan District,https://www.portland.gov/sites/default/files/code/560-north-cully-pd_0.pdf
+PLDIST,DV,PCC 33.520,matched,33.520 Division Street Plan District,https://www.portland.gov/sites/default/files/code/520-division-pd_0.pdf
+PLDIST,EC,PCC 33.521,matched,33.521 East Corridor Plan District,https://www.portland.gov/sites/default/files/code/521-east-corridor-pd_1.pdf
+PLDIST,EM,PCC 33.540,matched,33.540 Laurelhurst-Eastmoreland Plan District,https://www.portland.gov/sites/default/files/code/540-laurelhurst-pd.pdf
+PLDIST,GA,PCC 33.526,matched,33.526 Gateway Plan District,https://www.portland.gov/sites/default/files/code/526-gateway-pd_2.pdf
+PLDIST,GL,PCC 33.530,matched,33.530 Glendoveer Plan District,https://www.portland.gov/sites/default/files/code/530-glendoveer-pd_0.pdf
+PLDIST,GS,PCC 33.531,matched,33.531 Guild's Lake Industrial Sanctuary Plan District,https://www.portland.gov/sites/default/files/code/531-guilds-lake-pd.pdf
+PLDIST,HD,PCC 33.534,matched,33.534 Hillsdale Plan District,https://www.portland.gov/sites/default/files/code/534-hillsdale-pd_1.pdf
+PLDIST,HH,PCC 33.533,matched,33.533 Healy Heights Plan District,https://www.portland.gov/sites/default/files/code/533-healy-hts-pd.pdf
+PLDIST,HI,PCC 33.532,matched,33.532 Hayden Island Plan District,https://www.portland.gov/sites/default/files/code/532-hayden-island-pd_0.pdf
+PLDIST,HW,PCC 33.536,matched,33.536 Hollywood Plan District,https://www.portland.gov/sites/default/files/code/536-hollywood-pd_0.pdf
+PLDIST,JC,PCC 33.537,matched,33.537 Johnson Creek Basin Plan District,https://www.portland.gov/sites/default/files/code/537-johnson-creek-basin-pd.pdf
+PLDIST,KN,PCC 33.538,matched,33.538 Kenton Plan District,https://www.portland.gov/sites/default/files/code/538-kenton-pd_1.pdf
+PLDIST,LB,PCC 33.545,matched,33.545 Lombard Street Plan District,https://www.portland.gov/sites/default/files/code/545-lombard-pd_0.pdf
+PLDIST,LH,PCC 33.540,matched,33.540 Laurelhurst-Eastmoreland Plan District,https://www.portland.gov/sites/default/files/code/540-laurelhurst-pd.pdf
+PLDIST,MA,PCC 33.550,matched,33.550 Macadam Plan District,https://www.portland.gov/sites/default/files/code/550-macadam-pd_0.pdf
+PLDIST,MH,PCC 33.555,matched,33.555 Marquam Hill Plan District,https://www.portland.gov/sites/default/files/code/555-marquam-hill-pd_1.pdf
+PLDIST,NH,PCC 33.563,matched,33.563 Northwest Hills Plan District,https://www.portland.gov/sites/default/files/code/563-northwest-hills-pd_0.pdf
+PLDIST,NI,PCC 33.561,matched,33.561 North Interstate Plan District,https://www.portland.gov/sites/default/files/code/561-north-interstate-pd_1.pdf
+PLDIST,NP,PCC 33.562,matched,33.562 Northwest Plan District,https://www.portland.gov/sites/default/files/code/562-northwest-pd_0.pdf
+PLDIST,PA,PCC 33.565,matched,33.565 Portland International Airport Plan District,https://www.portland.gov/sites/default/files/code/565-portland-international-airport-pd.pdf
+PLDIST,PB,PCC 33.567,matched,33.567 Powell Boulevard Plan District,https://www.portland.gov/sites/default/files/code/567-powell-boulevard-pd_0.pdf
+PLDIST,PR,PCC 33.566,multiple_records,33.566 [removed] Powell Butte / Mt Scott Plan District,https://www.portland.gov/sites/default/files/code/566-old-pb-mt-scott-pd.pdf
+PLDIST,PR,PCC 33.566,multiple_records,33.566 Portland International Raceway Plan District,https://www.portland.gov/sites/default/files/code/566-pir-pd.pdf
+PLDIST,PV,PCC 33.564,matched,33.564 Pleasant Valley Plan District,https://www.portland.gov/sites/default/files/code/564-pleasant-valley-pd.pdf
+PLDIST,RB,PCC 33.570,matched,33.570 Rocky Butte Plan District,https://www.portland.gov/sites/default/files/code/570-rocky-butte-pd.pdf
+PLDIST,SA,PCC 33.580,matched,33.580 South Auditorium Plan District,https://www.portland.gov/sites/default/files/code/580-south-auditorium-pd.pdf
+PLDIST,SD,PCC 33.575,multiple_records,33.575 Sandy Boulevard Plan District,https://www.portland.gov/sites/default/files/code/575-sandy-blvd-pd.pdf
+PLDIST,SD,PCC 33.575,multiple_records,33.575 Skyline Plan District - Renamed; renumbered; see 33.563,https://www.portland.gov/sites/default/files/code/33.575-skyline-plan-district-renamed-renumbered-see-33.563.pdf
+PLDIST,SI,PCC 33.585,matched,33.585 Swan Island Plan District,https://www.portland.gov/sites/default/files/code/585-swan-is-pd.pdf
+PLDIST,SJ,PCC 33.583,matched,33.583 St. Johns Plan District,https://www.portland.gov/sites/default/files/code/583-st-johns-pd_0.pdf
+PLDIST,SS,PCC 33.515,matched,33.515 Columbia South Shore Plan District,https://www.portland.gov/sites/default/files/code/515-columbia-ss-pd.pdf
+PLDIST,WP,PCC 33.595,matched,33.595 West Portland Multicultural Plan District,https://www.portland.gov/sites/default/files/code/595-west-port-multi-pd_1.pdf
+PLDIST,YO,PCC 33.597,matched,33.597 York Plan District,https://www.portland.gov/sites/default/files/code/597-york-plan-dist_0.pdf
+ZONE,CE,PCC 33.130,matched,33.130 Commercial Mixed Use Zones,https://www.portland.gov/sites/default/files/code/130-c-zones_3.pdf
+ZONE,CI1,PCC 33.150,matched,33.150 Campus Institutional Zones,https://www.portland.gov/sites/default/files/code/150-campus-inst-zones_1.pdf
+ZONE,CI2,PCC 33.150,matched,33.150 Campus Institutional Zones,https://www.portland.gov/sites/default/files/code/150-campus-inst-zones_1.pdf
+ZONE,CL,,county_zoning,Clackamas,https://www.portlandmaps.com/arcgis/rest/services/Public/Zoning/MapServer/0
+ZONE,CM1,PCC 33.130,matched,33.130 Commercial Mixed Use Zones,https://www.portland.gov/sites/default/files/code/130-c-zones_3.pdf
+ZONE,CM2,PCC 33.130,matched,33.130 Commercial Mixed Use Zones,https://www.portland.gov/sites/default/files/code/130-c-zones_3.pdf
+ZONE,CM3,PCC 33.130,matched,33.130 Commercial Mixed Use Zones,https://www.portland.gov/sites/default/files/code/130-c-zones_3.pdf
+ZONE,CR,PCC 33.130,matched,33.130 Commercial Mixed Use Zones,https://www.portland.gov/sites/default/files/code/130-c-zones_3.pdf
+ZONE,CX,PCC 33.130,matched,33.130 Commercial Mixed Use Zones,https://www.portland.gov/sites/default/files/code/130-c-zones_3.pdf
+ZONE,EG1,PCC 33.140,matched,33.140 Employment and Industrial Zones,https://www.portland.gov/sites/default/files/code/140-ind-zones_1.pdf
+ZONE,EG2,PCC 33.140,matched,33.140 Employment and Industrial Zones,https://www.portland.gov/sites/default/files/code/140-ind-zones_1.pdf
+ZONE,EX,PCC 33.140,matched,33.140 Employment and Industrial Zones,https://www.portland.gov/sites/default/files/code/140-ind-zones_1.pdf
+ZONE,IG1,PCC 33.140,matched,33.140 Employment and Industrial Zones,https://www.portland.gov/sites/default/files/code/140-ind-zones_1.pdf
+ZONE,IG2,PCC 33.140,matched,33.140 Employment and Industrial Zones,https://www.portland.gov/sites/default/files/code/140-ind-zones_1.pdf
+ZONE,IH,PCC 33.140,matched,33.140 Employment and Industrial Zones,https://www.portland.gov/sites/default/files/code/140-ind-zones_1.pdf
+ZONE,IR,PCC 33.150,matched,33.150 Campus Institutional Zones,https://www.portland.gov/sites/default/files/code/150-campus-inst-zones_1.pdf
+ZONE,MC,,county_zoning,Multnomah,https://www.portlandmaps.com/arcgis/rest/services/Public/Zoning/MapServer/0
+ZONE,OS,PCC 33.100,matched,33.100 Open Space Zone,https://www.portland.gov/sites/default/files/code/100-os-zone_0.pdf
+ZONE,R10,PCC 33.110,matched,33.110 Single-Dwelling Residential Zones,https://www.portland.gov/sites/default/files/code/110-sd-zone_2.pdf
+ZONE,R2.5,PCC 33.110,matched,33.110 Single-Dwelling Residential Zones,https://www.portland.gov/sites/default/files/code/110-sd-zone_2.pdf
+ZONE,R20,PCC 33.110,matched,33.110 Single-Dwelling Residential Zones,https://www.portland.gov/sites/default/files/code/110-sd-zone_2.pdf
+ZONE,R5,PCC 33.110,matched,33.110 Single-Dwelling Residential Zones,https://www.portland.gov/sites/default/files/code/110-sd-zone_2.pdf
+ZONE,R7,PCC 33.110,matched,33.110 Single-Dwelling Residential Zones,https://www.portland.gov/sites/default/files/code/110-sd-zone_2.pdf
+ZONE,RF,PCC 33.110,matched,33.110 Single-Dwelling Residential Zones,https://www.portland.gov/sites/default/files/code/110-sd-zone_2.pdf
+ZONE,RM1,PCC 33.120,matched,33.120 Multi-Dwelling Residential Zones,https://www.portland.gov/sites/default/files/code/120-md-zones_3.pdf
+ZONE,RM2,PCC 33.120,matched,33.120 Multi-Dwelling Residential Zones,https://www.portland.gov/sites/default/files/code/120-md-zones_3.pdf
+ZONE,RM3,PCC 33.120,matched,33.120 Multi-Dwelling Residential Zones,https://www.portland.gov/sites/default/files/code/120-md-zones_3.pdf
+ZONE,RM4,PCC 33.120,matched,33.120 Multi-Dwelling Residential Zones,https://www.portland.gov/sites/default/files/code/120-md-zones_3.pdf
+ZONE,RMP,PCC 33.120,matched,33.120 Multi-Dwelling Residential Zones,https://www.portland.gov/sites/default/files/code/120-md-zones_3.pdf
+ZONE,RX,PCC 33.120,matched,33.120 Multi-Dwelling Residential Zones,https://www.portland.gov/sites/default/files/code/120-md-zones_3.pdf
+ZONE,WC,,county_zoning,Washington,https://www.portlandmaps.com/arcgis/rest/services/Public/Zoning/MapServer/0
