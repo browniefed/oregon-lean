@@ -874,8 +874,8 @@ A dash means the index or derived sections were excluded from the scan. A zero m
 | [Headings in archived development and zoning publications](historical-sections.csv) | 42,259 |
 | [Chapters needing date review](commencement-gaps.csv) | 26 |
 | [Printed chapter dates and operative clauses](commencements.csv) | 27,109 |
-| [Quoted definition candidates](defined-terms.csv) | 111,292 |
-| [Explicit definition references](definition-links.csv) | 3,846 |
+| [Quoted definition candidates](defined-terms.csv) | 111,310 |
+| [Explicit definition references](definition-links.csv) | 3,847 |
 | [County extraction issues](county-gaps.csv) | 40 |
 | [Possible reporter volume transcription errors](reporter-leads.csv) | 166 |
 | [Follow-up on definitions, exceptions, fees and historical numbers](findings.csv) | 9,731 |

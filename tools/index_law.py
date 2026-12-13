@@ -91,6 +91,16 @@ def collections(mapping, track):
                 path = Path("Metro/Expansion/Books") / (slug + ".jsonl")
                 yield row["book"], "city/" + slug, [(path, row["supplement_sha256"])]
 
+    register = OUT / "recovery.csv"
+    track(register)
+    with register.open() as f:
+        for row in csv.DictReader(f):
+            original = row["original_book"]
+            if mapping[original] != row["place"]:
+                raise ValueError(original)
+            path = Path("Metro/Recovered") / (original + ".jsonl")
+            yield "Recovered/" + original, row["place"], [(path, row["file_sha256"])]
+
 
 def build(db):
     db.executescript(
@@ -133,7 +143,7 @@ def build(db):
                             count,
                             place,
                             book,
-                            scope(book, key),
+                            scope(book.removeprefix("Recovered/"), key),
                             key,
                             row["heading"],
                             row["kind"],
@@ -149,7 +159,7 @@ def build(db):
                     )
                     db.executemany(
                         "INSERT INTO refs VALUES(?,?,?,?,?)",
-                        ((count, *e) for e in edges(book, row)),
+                        ((count, *e) for e in edges(book.removeprefix("Recovered/"), row)),
                     )
                     pos += len(raw)
         if count - before > 3000:

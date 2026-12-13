@@ -47,6 +47,24 @@ def verifyFeeTable : IO Unit := do
 
 def main (args : List String) : IO Unit := do
   verifyFeeTable
+  let old ← IO.ofExcept (Oregon.Printed.lookup "ORS 105.136" 740251)
+  let current ← IO.ofExcept (Oregon.Printed.lookup "ORS 105.136" 740252)
+  unless old.isSome && current.isSome && old.map (·.text) != current.map (·.text) do
+    throw (IO.userError "Printed transition failed")
+  for (key, first, stop, i) in Oregon.Printed.intervals do
+    unless Oregon.Printed.index? key first == some i &&
+        (stop == 0 || (first < stop &&
+         Oregon.Printed.index? key (stop - 1) == some i &&
+         (Oregon.Printed.index? key stop).isSome &&
+         Oregon.Printed.index? key stop != some i)) do
+      throw (IO.userError s!"Invalid printed interval for {key} at {first}")
+  for (place, book) in Metro.Recovered.books do
+    let some part := book.chunks[0]? | throw (IO.userError book.name)
+    let localHits ← IO.ofExcept (Metro.lookup place part.first)
+    let recovered ← IO.ofExcept (book.lookup part.first)
+    unless !recovered.isEmpty && recovered.all (fun e => localHits.any (fun x =>
+        x.kind == e.kind && x.source == e.source && x.text == e.text)) do
+      throw (IO.userError s!"Recovered body lookup failed for {book.name}")
   let historical ← IO.ofExcept (Metro.Historical.lookup (.county "deschutes") "18.04.010")
   unless historical.any (fun (range,e) => range.issued == "2008-02" &&
       e.kind == "historical_candidate" && e.text.contains "Deschutes County Zoning Ordinance") do
@@ -70,6 +88,13 @@ def main (args : List String) : IO Unit := do
         let name := "CitySupplement/" ++ (item.fileName.dropEnd 6).toString
         unless allBooks.any (·.name == name) do
           throw (IO.userError s!"Unregistered supplemental book {name}")
+        listed := listed + 1
+    for item in ← System.FilePath.readDir "Metro/Recovered" do
+      if item.path.extension == some "jsonl" then
+        let name := "Recovered/" ++ (item.fileName.dropEnd 6).toString
+        let some b := allBooks.find? (·.name == name) | throw (IO.userError name)
+        let #[chunk] := b.chunks | throw (IO.userError name)
+        unless chunk.data == (← IO.FS.readFile item.path) do throw (IO.userError s!"Stale {name}")
         listed := listed + 1
     unless listed == allBooks.size do throw (IO.userError "Missing book manifest or supplement")
   for b in allBooks do
@@ -125,8 +150,9 @@ def main (args : List String) : IO Unit := do
   unless (← IO.ofExcept (Metro.lookup .oregon "PCC 30.01.085")).isEmpty do
     throw (IO.userError "municipal result in state lookup")
   let h ← IO.ofExcept (Metro.lookup (.city "hillsboro") "2.04.010")
-  unless h.size == 1 && h.any (·.kind == "missing_body") do
-    throw (IO.userError "revisit missing Hillsboro text")
+  unless h.size == 2 && h.any (·.kind == "missing_body") &&
+      h.any (fun e => e.kind == "publisher_match" && e.text.contains "Municipal Judge") do
+    throw (IO.userError "Check Hillsboro publisher text and original gap")
   for city in ["granite", "lonerock"] do
     let #[lead] := Metro.planningLeads (.city city) | throw (IO.userError "Missing county lead")
     let docs ← IO.ofExcept (Metro.lookup lead.publisher lead.key)

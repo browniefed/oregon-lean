@@ -28,6 +28,14 @@ The [handoff for the last 29 cities](audit/expansion-handoff.csv) starts with th
 next for each city. Review [unmatched](audit/expansion-unmatched.csv) and
 [ambiguous citations](audit/expansion-ambiguous.csv) separately.
 
+**Latest verification pass.** [Read the results and remaining work](audit/followup.md).
+The publisher books now supply text for **10,337 of 10,685** original
+missing bodies in 15 cities, including all 507 Hillsboro gaps. See [recovery by city](audit/recovery.csv),
+[unmatched references from this text](audit/recovered-unmatched.csv) and
+[items for a reviewer](audit/intervention.csv). The API also supports
+[citation triage](API.md#citation-triage), [printed ORS alternatives](API.md#printed-ors-alternatives)
+and [rental and permit checks](API.md#rental-and-permit-checks).
+
 **A successful build verifies the encoded claims under their stated assumptions.**
 It cannot establish that the source collection is complete or that a particular
 version governs a case. The [snapshot manifest](audit/snapshot.json) identifies
@@ -102,7 +110,9 @@ For example, `1.01.010` in Beaverton and Hillsboro gives different text.
 A municipal lookup does not decide whether a county ordinance also applies.
 Use [the catalogue](Metro/Catalog.lean) for registered slugs. Read the record's `kind`
 before using its text. A `missing_body` entry can return a heading or filing
-pointer alone. `section_candidate` entries are derived from PDF headings.
+pointer alone. A separate `publisher_match` or `publisher_capture` can now
+supply text for that key. Retain both records and check the edition.
+`section_candidate` entries are derived from PDF headings.
 
 For the [100 additional city books](audit/expansion.md), use
 `Metro.lookup (.city "ashland") "1.04.010"`. The broader candidate index at
@@ -213,8 +223,8 @@ The [municipal index](audit/municipal-index.csv) gives the original document
 ID, GNIS place identifier and dataset update date when supplied. Dates are
 dataset metadata. Verify enactment and effective dates separately. Secondary
 links are locators assembled from the publisher and document IDs. Some
-publishers restricted direct downloads. In particular, **507 Hillsboro
-section headings lack body text**. Review the [municipal gaps](audit/municipal-gaps.csv)
+publishers restricted direct downloads. The 507 Hillsboro headings without body text in
+the core now have [matching publisher records](Metro/Recovered/Hillsboro.jsonl). Review the [municipal gaps](audit/municipal-gaps.csv)
 and consult [Hillsboro](https://www.hillsboro-oregon.gov/our-city/city-code-charter),
 [Happy Valley](https://www.happyvalleyor.gov/city-hall/municipal-code/) or
 [Beaverton](https://www.beavertonoregon.gov/city-charter-city-code) before relying on a provision.
@@ -308,12 +318,18 @@ lake env lean --run tools/Check.lean --all
 lake env lean --run tools/CheckReview.lean
 lake env lean --run tools/CheckPublishers.lean
 python tools/expansion.py --check
+python tools/recovery.py --check
 python tools/local_todo.py --check
+python tools/edition.py --check
+python tools/triage.py --check
+python tools/followup.py --check
 lake env lean --run tools/CheckExpansion.lean
 lake env lean --run supplements/locus/Check.lean
 ```
 
-The combined Lean check reads 902 books with 449,801 records.
+The core and expansion supply 902 books with 449,801 records. The combined
+check also reads the [recovered books](audit/recovery.csv) for a total of
+917 books and 460,138 records.
 For v0.6.0, expect 802 core books with 417,329 records, 10,679 distinct
 municipal review keys covering 10,685 missing entries, and 42,106 LOCUS
 records. To check the complete vendored Oregon modules as well, run
@@ -322,7 +338,7 @@ records. To check the complete vendored Oregon modules as well, run
 Use Python 3.12 to match the [release workflow](.github/workflows/verify.yml).
 The following checks validate the audit against the packaged sources, rebuild
 the local SQLite index and run the offline API tests. Rebuild the index after
-upgrading to the city supplement (index version 3) or changing the snapshot.
+upgrading to the city supplement, adding recovered text or changing the snapshot.
 
 ```sh
 python3 -m venv .venv

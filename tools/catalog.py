@@ -98,7 +98,7 @@ def coverage():
 
 
 def main():
-    imports = ["import Metro.Expansion.Books", "import Portland.Corpus"]
+    imports = ["import Metro.Recovered", "import Metro.Expansion.Books", "import Portland.Corpus"]
     locations = []
     for kind, r in coverage():
         names = []
@@ -145,7 +145,7 @@ open Portland.Corpus
                 file=out,
             )
         print(
-            "def localities : Array Collection := #[" + ", ".join(parts) + "].flatten.map Expansion.attach\n\nend Metro",
+            "def localities : Array Collection := #[" + ", ".join(parts) + "].flatten.map Expansion.attach |>.map Recovered.attach\n\nend Metro",
             file=out,
         )
 

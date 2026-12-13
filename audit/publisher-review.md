@@ -4,6 +4,8 @@ This December 13, 2026 review supplements the v0.6.0 snapshot. It leaves the
 original corpus and [unmatched citations](unmatched.csv) intact. Each result
 is limited to the document, publisher view and text examined on that date.
 
+For later body imports and outstanding IDs see [the follow-up](followup.md).
+
 ## Browser access
 
 The [access register](city-access.csv) covers 486 entries for 241 cities.

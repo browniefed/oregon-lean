@@ -416,3 +416,97 @@ Check the subsection and the edition separately. `unmatchedRow` and `amendmentRo
 are one-based data records in their respective CSV files, excluding the
 header. Embedded line breaks do not start a new record. Keep LOCUS leads in
 the [separate supplemental review](supplements/locus/review/README.md).
+
+## Recovered municipal text
+
+Rebuild the local index after upgrading. A lookup can return the old
+`missing_body` entry and a separate transcription of the publisher's page.
+Use the jurisdiction and `provenance.document` to distinguish repeated numbers.
+
+```jsonl
+{"action":"jurisdiction","place":"city/hillsboro"}
+{"action":"lookup","place":"city/hillsboro","citation":"2.04.010"}
+```
+
+`recovery` on the jurisdiction gives the supplemental totals.
+`publisher_match` has the earlier normalized body hash, document ID and heading.
+`publisher_capture` has a matching ID and heading with a newly measured hash.
+The `provenance.capturedOn` date records the UTC day of observation.
+Neither kind establishes the edition in effect. See the [review notes](audit/followup.md).
+
+## Citation triage
+
+```jsonl
+{"action":"citationTriage","dataset":"core","book_or_place":"CityAurora","route":"publisher_body","limit":5}
+{"action":"citationTriage","dataset":"variants","route":"numbering_text_candidate","limit":2}
+{"action":"citationTriage","dataset":"unmatched","book_or_place":"Mount Angel","target":"92.06"}
+```
+
+Use at least one exact filter from `book_or_place`, `target`, `route` and
+`fingerprint`. The [route counts](audit/triage-summary.csv) enumerate available
+values. Pagination uses `limit` from 1 to 200, `offset` and `nextOffset`.
+Each item includes the original CSV record. The one-based `source_row` counts
+data records excluding the header, including skipped records in `variants`.
+The fingerprint covers the original row, so identical rows can share one.
+
+| Dataset | Input |
+| --- | --- |
+| `core` | [Unmatched and upstream findings](audit/unmatched.csv) |
+| `variants` | Historical markers and multiple records in [review.csv](audit/review.csv) |
+| `unmatched`, `ambiguous` | [Expansion misses](audit/expansion-unmatched.csv) and [multiple candidates](audit/expansion-ambiguous.csv) |
+| `locus` | [Separate LOCUS review](supplements/locus/unmatched.csv), subject to its own terms |
+
+A candidate cannot establish what the drafter intended. For the new municipal
+books see [recovered citation review](audit/recovered-citations.csv) and
+[unmatched occurrences](audit/recovered-unmatched.csv). The offset in those
+two files starts at the first character of the printed number, counting from
+zero in the recovered text.
+
+## Printed ORS alternatives
+
+```jsonl
+{"action":"printVersion","citation":"ORS 105.136","day":"2027-09-28"}
+```
+
+The [2025 edition index](audit/ors-print-versions.csv) covers 262 ORS
+sections. `selected` is the printed record, including any notes. Check
+`history`, `laterChanges` when present and the warning. A missing transition
+or a day before January 1, 2026 gives `selected: null`. Boundaries include
+the start day and exclude the end day. Blank bounds indicate an open end
+within that review window. `check_later_legislation` flags post-2025
+session evidence. No result consolidates subsequent law or resolves facts
+that condition operation. Compare [ORS chapter 105](https://www.oregonlegislature.gov/bills_laws/ors/ors105.html).
+
+Lean callers can use `Oregon.Printed.lookup "ORS 105.136" 740252` with a
+Gregorian day ordinal, where January 1 of year 1 is day 1. This returns
+only the edition alternative. Consult the timeline separately.
+
+## Rental and permit checks
+
+```jsonl
+{"action":"lateFee","facts":{"covered":true,"unpaidThroughDayFour":true,"agreementComplete":true,"method":"daily","proposedCents":600,"marketFlatCents":10000,"periodicRentCents":100000,"eligibleDays":6,"alreadyChargedFlat":false}}
+{"action":"nonpaymentNotice","facts":{"covered":true,"weekly":false,"rentalDay":8,"noticePeriod":10,"unit":"days","writtenWithRequiredContents":true,"unpaidRent":true,"assistanceNotice":true}}
+{"action":"permitClock","facts":{"ordinaryCityClockConfirmed":true,"expeditedDivision":true,"qualifyingAffordable":true,"approvedExtensionDays":0,"elapsedDays":63}}
+```
+
+These [Lean checks](Oregon/Applications.lean) assume the caller has verified
+the 2025 printed version, coverage and applicable exceptions. Use `null`
+for unknown optional facts. The first two examples return
+`conditionallyPermitted` for the modeled prerequisites. The third returns
+`last_day`. A linked theorem concerns only its stated property.
+
+* `lateFee` screens one method under [ORS 90.260](https://www.oregonlegislature.gov/bills_laws/ors/ors090.html).
+  Use integer cents and one rental period. Count eligible delinquent days
+  starting with day five, through payment or the end of that period. The
+  caller checks the period length, agreed charge, due date and market evidence.
+  `flat` tests a one-time amount, `daily` a per-day amount and `fiveDay`
+  a cumulative amount. More than 27 eligible days requires review.
+* `nonpaymentNotice` screens [ORS 90.260, 90.394 and 90.395](https://www.oregonlegislature.gov/bills_laws/ors/ors090.html).
+  Count the due date as day one. Use `hours` for week-to-week and `days`
+  otherwise. Check service time, payment, relief and defenses independently.
+  The result cannot authorize termination or eviction.
+* `permitClock` screens the ordinary city final-action period in
+  [ORS 227.178](https://www.oregonlegislature.gov/bills_laws/ors/ors227.html).
+  Supply elapsed days from deemed completeness and the total of independently
+  checked written extensions. Verify eligibility, special procedures, mediation,
+  calendar rules and any restart before use. The result does not decide a permit.

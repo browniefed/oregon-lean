@@ -19,6 +19,8 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /Portland/Corpus/*/manifest.json
+            /audit/expansion-files.csv
+            /audit/expansion-sources.csv
             /tools/watch_sources.py
             /tools/requirements.txt
       - uses: actions/setup-python@v7

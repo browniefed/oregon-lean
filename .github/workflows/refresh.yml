@@ -49,7 +49,14 @@ jobs:
           python tools/local_evidence.py
           python tools/lineage.py
           python tools/map_codes.py
+          python tools/expansion.py
+          python tools/recovery.py
+          python tools/local_todo.py
+          python tools/edition.py
+          python tools/triage.py
+          python tools/followup.py
           python tools/report.py
+          git diff -- audit/triage-summary.csv audit/structure-review.csv audit/ors-print-versions.csv audit/recovered-citations.csv audit/intervention.csv > dist/refresh/review.patch
           git diff --stat > dist/refresh/files.txt
           git diff -- Portland/Structure Oregon/Supplement.lean > dist/refresh/definitions.patch
           python tools/verify.py
@@ -61,6 +68,12 @@ jobs:
           use-github-cache: 'false'
       - run: lake env lean --run tools/Check.lean --all
       - run: lake env lean --run tools/CheckReview.lean
+      - run: lake env lean --run tools/CheckExpansion.lean
+      - run: lake env lean --run tools/CheckPublishers.lean
+      - name: Exercise the staged edition
+        run: |
+          python tools/index_law.py
+          python -m unittest discover -s tools -p 'test_*.py'
       - name: Record review status
         if: always()
         run: |

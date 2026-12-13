@@ -19,6 +19,7 @@ CORE = {
     "https://www.portland.gov/code/33",
     "https://www.oregonlegislature.gov/bills_laws/Pages/ORS.aspx",
     "https://www.oregonlegislature.gov/bills_laws/ors/ors090.html",
+    "https://www.oregonlegislature.gov/bills_laws/ors/ors227.html",
     "https://www.oregonlegislature.gov/bills_laws/ors/ors197A.html",
     "https://www.oregon.gov/bcd/codes-stand/Pages/adopted-codes.aspx",
     "https://www.oregonmetro.gov/metro-code",
@@ -61,6 +62,15 @@ def inventory():
             if not eligible(url) or not re.fullmatch("[0-9a-f]{64}", sha):
                 continue
             result.setdefault((url, sha), set()).add(book["book"])
+    for name, url_column, hash_column in (
+        ("expansion-files", "download", "sha256"),
+        ("expansion-sources", "source", "file_sha256"),
+    ):
+        with Path(f"audit/{name}.csv").open() as f:
+            for row in csv.DictReader(f):
+                url, sha = row[url_column], row[hash_column]
+                if eligible(url) and re.fullmatch("[0-9a-f]{64}", sha):
+                    result.setdefault((url, sha), set()).add("Expansion/" + row["city"])
     return result
 
 

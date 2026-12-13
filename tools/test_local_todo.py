@@ -32,7 +32,9 @@ class LocalTodoTest(unittest.TestCase):
 
     def test_publisher_observations_are_not_imported_bodies(self):
         places = {r["place"]: r for r in rows("local-todo.csv")}
-        self.assertEqual(places["city/hillsboro"]["task"], "restore_bodies")
+        self.assertEqual(places["city/hillsboro"]["task"], "verify_recovery")
+        self.assertEqual(places["city/hillsboro"]["pending_bodies"], "0")
+        self.assertEqual(places["city/hillsboro"]["recovered"], "507")
         self.assertEqual(places["city/hillsboro"]["body_observed"], "507")
         self.assertEqual(places["city/happy-valley"]["task"], "inspect_documents")
         self.assertEqual(places["city/happy-valley"]["missing_bodies"], "0")

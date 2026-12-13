@@ -25,6 +25,7 @@ def tasks():
     cities = by_city("city-code-coverage.csv")
     handoff = by_city("expansion-handoff.csv")
     supplements = by_city("expansion.csv")
+    recovered = {r["place"]: int(r["records"]) for r in rows("recovery.csv")}
     web = Counter(r["city"] for r in rows("expansion-web-gaps.csv"))
     unmatched = Counter(r["city"] for r in rows("expansion-unmatched.csv"))
     ambiguous = Counter(r["city"] for r in rows("expansion-ambiguous.csv"))
@@ -50,6 +51,10 @@ def tasks():
         stats = evidence.get(book, Counter())
         exceptions = sum(stats.values()) - stats["body_observed"] - stats["heading_only"]
         missing = int(r["missingBodies"])
+        restored = recovered.get(place, 0)
+        pending = missing - restored
+        if pending < 0:
+            raise ValueError(f"Check recovery scope for {place}")
         if scope == "missing":
             task = "obtain_code"
             action = "Locate the enacted code, zoning rules and amendment register."
@@ -59,9 +64,12 @@ def tasks():
         elif r["review"] == "title_review":
             task = "check_titles"
             action = "Retrieve Irrigon Title 3 and compare Title 10 to its original pages."
-        elif missing:
+        elif pending:
             task = "restore_bodies"
             action = "Compare publisher evidence by document ID and edition. Restore verified missing text."
+        elif restored:
+            task = "verify_recovery"
+            action = "Check captured bodies for omissions, tables, later amendments and applicability."
         elif exceptions:
             task = "inspect_documents"
             action = "Inspect the publisher exceptions for maps, empty documents and other extraction gaps."
@@ -80,7 +88,8 @@ def tasks():
             leads.insert(0, handoff[name]["lead_url"])
         lead = next((u for u in leads if u and not quarantine(name, u)), "")
         yield dict(place=place, name=name, task=task, scope=scope, book=book,
-                   missing_bodies=missing, body_observed=stats["body_observed"],
+                   missing_bodies=missing, recovered=restored, pending_bodies=pending,
+                   body_observed=stats["body_observed"],
                    heading_only=stats["heading_only"], publisher_exceptions=exceptions,
                    expansion_web_gaps=web[name], expansion_unmatched=unmatched[name],
                    expansion_ambiguous=ambiguous[name], next_step=action, lead_url=lead)

@@ -68,8 +68,8 @@
     },
     "definition-links": {
       "path": "audit/definition-links.csv",
-      "records": 3846,
-      "sha256": "33de12d0455b0e6e6492e6191672ef0f64d7ca2b71f6e59cc86724abc15d374e"
+      "records": 3847,
+      "sha256": "46de788f7aeb3e8bcba625393f9deca2608120131b43f23222d03830c0d51a77"
     }
   },
   "warning": "Counts describe this edition. Verify current law and source terms independently."

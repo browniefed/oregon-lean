@@ -20,6 +20,8 @@ def checked(version):
     with sqlite3.connect(DB.as_uri() + "?mode=ro", uri=True) as db:
         if db.execute("PRAGMA user_version").fetchone()[0] != 3:
             raise ValueError(MISSING)
+        if not db.execute("SELECT 1 FROM inputs WHERE file='audit/recovery.csv'").fetchone():
+            raise ValueError(MISSING)
         count = 0
         for path, size, stamp in db.execute("SELECT * FROM inputs"):
             p = ROOT / path
@@ -85,6 +87,8 @@ def read(entry):
         raise ValueError(MISSING)
     if entry["book"].startswith("CitySupplement/"):
         entry["provenance"] = {k: row[k] for k in ("document", "sourceKind", "start", "stop")}
+    if entry["book"].startswith("Recovered/"):
+        entry["provenance"] = {k: row[k] for k in ("document", "bodySha256", "capturedOn")}
     return row["text"]
 
 
@@ -175,6 +179,12 @@ def run(db, q):
     offset = q.get("offset", 0)
     if type(limit) != int or not 1 <= limit <= 200 or type(offset) != int or offset < 0:
         raise ValueError("Expected limit 1–200 and nonnegative offset")
+    if action == "printVersion":
+        if __package__:
+            from .edition import published
+        else:
+            from edition import published
+        return published(q, timeline(db, q))
     if action == "timeline":
         return timeline(db, q)
     if action == "citationReview":
@@ -379,6 +389,7 @@ def jurisdiction(place):
                        review=city_code["scope"])
     return dict(
         coverage=current,
+        recovery=next((r for r in table("recovery") if r["place"] == place), None),
         coreCoverage=info,
         cityCode=city_code,
         zoning=labels,
@@ -450,6 +461,9 @@ THEOREMS = {
     "authorityReview": "Oregon.Assessment.unresolved_blocks_permission",
     "constraintSet": "Oregon.Assessment.feasible",
     "dependent": "Oregon.Authority.unchecked_link",
+    "lateFee": "Oregon.Applications.block_bounds",
+    "nonpaymentNotice": "Oregon.Applications.early_notice",
+    "permitClock": "Oregon.Applications.base_bound",
     "rentControl": "Oregon.Authority.restoration_ends_disaster_exception",
     "windows": "Oregon.Authority.no_common_value",
     "bounds": "Oregon.Review.contradiction",
@@ -465,6 +479,15 @@ THEOREMS = {
 def query(q):
     if not isinstance(q, dict):
         raise ValueError("Expected a JSON object")
+    if q["action"] == "citationTriage":
+        if __package__:
+            from .triage import lookup
+        else:
+            from triage import lookup
+        result = lookup(q)
+        if q["dataset"] == "locus":
+            result["collection"] = locus_notice()
+        return result
     if q["action"] == "snapshot":
         return json.loads((ROOT / "audit/snapshot.json").read_text())
     if q["action"] == "municipalReview":
@@ -524,6 +547,9 @@ def query(q):
         "authorityReview",
         "constraintSet",
         "dependent",
+        "lateFee",
+        "nonpaymentNotice",
+        "permitClock",
         "rentControl",
         "asOf",
         "windows",

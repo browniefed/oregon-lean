@@ -9,12 +9,17 @@ This checklist covers all seven workstreams as of **December 13, 2026**.
 The data baseline is [commit 845c1e3](https://github.com/browniefed/oregon-lean/commit/845c1e3f3cb9e0f5bc927eb129771c5473366dd2).
 Use the current branch for the city expansion. The v0.6.0 release predates it.
 
+The [latest verification pass](audit/followup.md) updates L3, C1, A3, T2 and
+R1. Start with [the intervention list](audit/intervention.csv) for cases
+requiring documents, visual inspection or independent judgment. The original
+edition counts below remain the baseline for measuring progress.
+
 ## Pick up the next task
 
 | If you have… | Start with | Save before handing off |
 | --- | --- | --- |
-| An offline checkout | **C1** below. Trace Mount Angel’s three unmatched references without legacy mappings. | Three dispositions or specific open questions with source offsets. |
-| Public web access | **L3**. Start with one Hillsboro chapter. All 507 missing entries have publisher evidence. | Compare the edition and body to the stored fingerprint. Import a verified sample with a regression test. |
+| An offline checkout | **C1** below. Check the three [Mount Angel leads](audit/followup.md#mount-angel) against available enactments. | Enactment, section, edition and support for or against each lead. |
+| Public web access | **L3**. Filter [pending IDs](audit/recovery-pending.csv) by outcome. | Capture missing children or record the specific reason an ID has no body. |
 | New PDFs or a response from a recorder | **L1** and [intake](#bring-in-a-document). Check whether the city already has a partial collection. | Original file hash, provenance, section coverage, unresolved gaps and test results. |
 | Time for records requests | **L1**. Start with [Antelope’s request page](https://www.cityofantelope.us/public-records-request) or [Johnson City’s documents](https://www.johnsoncityoregon.gov/documents.php). | Draft the request, record the office and track replies. Get authorization before contacting anyone. |
 | A consuming project | **D1**. Pick a real lookup and a decision that depends on it. | Pin the data revision and add a fixture that exercises both interfaces. |
@@ -32,20 +37,17 @@ Use the current branch for the city expansion. The v0.6.0 release predates it.
 
 ### First example for a new contributor
 
-After building the local index, compare a known gap with an available section.
+After building the local index, compare the original gap with the recovery.
 
 ```sh
 python tools/law.py '{"action":"jurisdiction","place":"city/hillsboro"}'
-python tools/law.py '{"action":"lookup","place":"city/mount-angel","citation":"Charter 1"}'
+python tools/law.py '{"action":"lookup","place":"city/hillsboro","citation":"2.04.010"}'
 ```
 
-The first query reports 507 missing bodies. The second returns a local charter
-section with provenance. For a live **L3** check, follow the
-[publisher setup](tools/README.md#recheck-publisher-evidence) and, when access
-permits, run `python tools/publisher_page.py Hillsboro 2.04.010 --chrome`.
-Compare the output in `dist/publisher-recheck.jsonl` with the original ID in
-[municipal-gaps.csv](audit/municipal-gaps.csv). The checker records fingerprints.
-Acquiring and verifying the actual text is a separate step.
+The first query preserves 507 missing core bodies and identifies 507
+recoveries. The second should return the heading and a `publisher_match`.
+Check the heading, document ID and hash before reviewing the substance.
+For additional records use [the capture guide](tools/README.md#add-municipal-text).
 
 ## 1. Complete the source collections
 
@@ -58,8 +60,8 @@ Verify the issuer, jurisdiction and edition before using it.
 
 - `scope` describes the inventory. A city with one historical ordinance has
   a book. Even a compilation may omit later amendments.
-- `missing_bodies` counts absent core text. The next three columns summarize
-  publisher observations. They overlap the missing bodies and include 26
+- `missing_bodies` counts absent core text. Subtract `recovered` to obtain
+  `pending_bodies`. The publisher observations are baseline counts. They overlap the missing bodies and include 26
   other document gaps. A rendered body or matching hash still needs intake.
 - The three `expansion_*` columns refer only to the supplement. A zero there
   says nothing about [core citations](audit/unmatched.csv). Continue checking
@@ -103,14 +105,22 @@ Verify the issuer, jurisdiction and edition before using it.
     2026-01. The [PDF manifest](audit/expansion-files.csv) identifies these
     four copies under `confirm-adoption`. Obtain a signed copy or independent
     adoption evidence. Preserve uncertainty about any blank fields.
-- [ ] **L3 · Restore 10,685 missing bodies.** Filter `restore_bodies` for
+- [ ] **L3 · Restore the remaining 348 of 10,685 missing bodies.** The baseline covered
   33 cities (10,645 entries) and Benton, Malheur and Washington counties
   (14, 8 and 18). Join [city](audit/city-code-gaps.csv), [regional](audit/municipal-gaps.csv)
   and [county](audit/county-gaps.csv) gaps to [publisher evidence](audit/publisher-review.jsonl)
   by **book and document ID**. Printed numbers repeat.
-  - [ ] Verify the 4,783 observed bodies. After Hillsboro, try one-entry
-    cases such as Canby, Millersburg, Oregon City, Sherwood or Springfield.
-  - [ ] Investigate 5,691 heading-only entries via [836 candidate parent pages](audit/publisher-recheck.csv).
+  - [x] Match the 4,783 previously observed text hashes and retain the
+    original headings alongside their [publisher text](Metro/Recovered).
+  - [ ] Check 1,501 [new unmatched references](audit/recovered-unmatched.csv)
+    and [63 ambiguous or uncertain numbers](audit/recovered-citations.csv).
+  - [ ] Verify completeness against the applicable edition. Filter
+    `verify_recovery` or `restore_bodies` and check `pending_bodies` first.
+  - [x] Recheck the 836 candidate parent pages and import 5,554 more
+    bodies with matching document IDs and headings.
+  - [ ] Resolve the remaining 137 heading-only cases. Review the
+    [remaining IDs](audit/recovery-pending.csv) before revisiting the
+    [836 candidate parent pages](audit/publisher-recheck.csv).
     Record containers, reserved numbers and missing child sections separately.
   - [ ] Resolve [237 exceptions](audit/publisher-exceptions.csv), including
     223 unchecked, 12 unconfirmed IDs and two changed headings. The eight
@@ -244,7 +254,8 @@ Verify the issuer, jurisdiction and edition before using it.
   by `city = Mount Angel`. Join the [crosswalk](audit/mount-angel-crosswalk.csv)
   on document and offset. Check the 213 matches against the [prior table](tools/mount-angel-1993.csv)
   and [ordinance history](audit/mount-angel-ordinances.csv), including ranges
-  and repeals. Begin with the three occurrences lacking a mapping.
+  and repeals. Use the [triage](audit/triage-unmatched.csv) and
+  [specific leads](audit/followup.md#mount-angel) for the three remaining cases.
 
   | Printed target | Document in [the city source](Metro/Expansion/Sources/mount-angel.jsonl) | Offset |
   | --- | --- | ---: |
@@ -326,7 +337,11 @@ The index command writes the local database to `.sources/law.sqlite`.
 
 ```sh
 python tools/expansion.py --check
+python tools/recovery.py --check
 python tools/local_todo.py --check
+python tools/edition.py --check
+python tools/triage.py --check
+python tools/followup.py --check
 python tools/verify.py
 lake build
 lake env lean --run tools/Check.lean --all
@@ -340,7 +355,8 @@ git diff --check
 git status --short
 ```
 
-The baseline combined check covers **902 books and 449,801 records**. LOCUS
+The baseline combined check covers **902 books and 449,801 records**. Add
+the totals from [recovery.csv](audit/recovery.csv) for the current checkout. LOCUS
 has a separate 42,106 records. If counts change, explain the difference and
 update affected fixtures. Passing checks establish consistency within the
 encoded scope. Independent source, date and interpretation review remains open.
@@ -353,3 +369,4 @@ the work is blocked. Record failed checks and checks you could not run.
 | Date and reviewer | Task ID, scope and revision | Evidence and result | Checks, blocker and next action |
 | --- | --- | --- | --- |
 | 2026-12-13 · Codex | L1–L3 · [845c1e3](https://github.com/browniefed/oregon-lean/commit/845c1e3f3cb9e0f5bc927eb129771c5473366dd2) | [Last 29 cities](audit/expansion-handoff.csv) yielded six partial and 14 historical-only collections. Nine still need a first code source. | Combined Lean check passed. Start C1 at Mount Angel 92.06 or L3 at Hillsboro. |
+| 2026-12-13 · Codex | L3, C1, A3, T2, R1 · baseline 6956571 | [Six automated passes](audit/followup.md) with reproducible queues and new Lean examples. | Review Mount Angel Ordinance 717 and the [outstanding publisher IDs](audit/recovery-pending.csv). |

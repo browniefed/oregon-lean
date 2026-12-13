@@ -381,3 +381,81 @@ and jurisdiction inventories. `python tools/lineage.py` uses the session
 dates, amendment observations, unmatched occurrences and diagnostic tables.
 Run both before the report, integrity check and SQLite rebuild. The directory
 check CSVs in this release retain the initial search before importing Irrigon.
+
+## Rebuild the municipal and edition reviews
+
+Start at the repository root after updating the core, expansion and publisher
+evidence. The following checks need only the checkout and Python dependencies.
+Omit `--check` to regenerate after an intentional data change. Keep the order.
+
+```sh
+python tools/recovery.py --check
+python tools/local_todo.py --check
+python tools/edition.py --check
+python tools/triage.py --check
+python tools/followup.py --check
+```
+
+`recovery.py` rechecks the ID, normalized heading, allowed chapter, recorded
+body hash, file hash and ordering. `edition.py` pairs printed notes with
+upstream date tags. `triage.py` replays the occurrence classifications and
+`followup.py` checks page coverage, the stored reference text, thresholds,
+the intervention list and recovered references. Rebuild the Lean library
+and local search index after changing the inputs. Run the
+[full checks](../TODO.md#before-handing-off) before committing.
+
+### Add municipal text
+
+Install Playwright as described under [publisher review](#recheck-publisher-evidence).
+Choose a book from [pending documents](../audit/recovery-pending.csv). The
+capture command visits one chapter by default and skips cached URLs.
+For a fresh comparison, use a separate cache. Remove `--pending` to revisit
+already captured sections. Remove `--chrome` to use Playwright Chromium.
+
+```sh
+python tools/recovery_capture.py --pending --include-headings --book CityKeizer --chrome --limit 1
+python tools/recovery.py --import-cache .sources/recovery
+```
+
+For `not_rendered` and `empty_body` records, try `--direct` to request the exact publisher
+document ID when the chapter view omitted it. Compare the [child
+index](../audit/recovery-children.csv) before treating a parent heading as
+missing content. The capture date is the UTC observation day.
+
+Only use available public pages. Stop on a rate limit, denial or challenge.
+Inspect the browser error before resuming. Retain the local cache for review
+and inspect its `conflicts.csv`. A new hash must be reviewed separately.
+The importer keeps the older capture on conflicts and records unfilled IDs in
+[recovery-attempts.csv](../audit/recovery-attempts.csv). Review missing nodes,
+empty sections, child headings, tables and effective dates before claiming
+coverage. Keep raw pages, local browser state and cookies out of Git.
+
+### Repeat the page comparison
+
+To repeat image recognition, supply the exact original PDFs from the
+[manifest](../audit/expansion-files.csv) under their listed file names.
+The recorded run used PyMuPDF, tesserocr 2.12.0, Pillow 11.3.0 and English
+Tesseract data. Point `--tessdata` to the folder containing `eng.traineddata`.
+Use a fresh `.sources/page-review` cache to compare OCR engines or settings.
+Cached results are keyed by original PDF hash and one-based page.
+
+```sh
+python -m pip install tesserocr==2.12.0 Pillow==11.3.0
+OMP_THREAD_LIMIT=1 python tools/page_review.py --pdf-root dist/oregon-city-handoff --tessdata /path/to/tessdata --workers 3
+python tools/followup.py
+```
+
+Review changes to the OCR hashes and flagged pages. Engines and model files
+can produce different text. The offline workflow checks the recorded results
+against the manifest and reference text. Repeating recognition requires the
+original PDFs. See [the methodology](../audit/followup.md).
+
+### Continuous checks
+
+The [verification workflow](../.github/workflows/verify.yml) builds and tests
+pushes and pull requests to main. Snapshot packaging runs on manual dispatch
+and version tags. The [daily monitor](../.github/workflows/monitor.yml) samples
+eligible source URLs, including hashed expansion sources. The [weekly refresh](../.github/workflows/refresh.yml)
+stages candidate Portland and ORS changes, reruns the new generators and
+includes a review patch in its artifact. Inspect the candidate sources and
+tests before promotion. These jobs do not publish candidate legal text.

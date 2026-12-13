@@ -1,0 +1,322 @@
+review,jurisdiction,item,question,source
+obtain_source,city/adrian,Adrian,"Ask the recorder for the adopted zoning ordinance, subdivision rules and city ordinance register.",https://scholarsbank.uoregon.edu/items/3bfd2f0d-cc23-4cb4-8fa3-5177e4ada995
+obtain_source,city/antelope,Antelope,"Request the current ordinance file and amendments, including lighting and land use rules.",https://www.cityofantelope.us/public-records-request
+obtain_source,city/barlow,Barlow,"Ask for the charter, ordinance book and any land use rules administered by Clackamas County.",https://www.barloworegon.com/information
+obtain_source,city/bonanza,Bonanza,Get the adopted charter and the latest ordinance register from the town. Check election certification before using the amendment.,https://www.klamathcountyor.gov/DocumentCenter/View/37022/18-135-Town-of-Bonanza-Amends-Town-Charter-pdf
+obtain_source,city/granite,Granite,Request city enactments and the agreement identifying which land use rules the county administers.,https://scholarsbank.uoregon.edu/server/api/core/bitstreams/1169acdd-a5e0-4aa7-bc83-81697320a041/content
+obtain_source,city/johnson-city,Johnson City,"Ask for enacted ordinances, amendments and the city charter. Use meeting dates to locate attachments.",https://www.johnsoncityoregon.gov/documents.php
+obtain_source,city/lonerock,Lonerock,"Ask for the city register, charter and any ordinance adopting county rules by reference.",https://sos.oregon.gov/blue-book/government/Pages/lonerock.aspx
+obtain_source,city/powers,Powers,"Request the municipal and zoning codes, including amendments since the posted plan.",https://powersor.govoffice3.com/ordinances
+obtain_source,city/summerville,Summerville,Request the city ordinance register and city approval of any joint planning rules.,https://scholarsbank.uoregon.edu/server/api/core/bitstreams/350383d6-468c-4165-b65e-e0c67abbb5ac/content
+obtain_source,county/deschutes,Deschutes County,"Locate the enacted code, zoning rules and amendment register.",https://www.deschutescounty.gov/543/Planning-Zoning
+obtain_source,county/douglas,Douglas County,"Locate the enacted code, zoning rules and amendment register.",https://www.douglascountyor.gov/978/Land-Use-Development-Ordinance-LUDO
+obtain_source,county/harney,Harney County,"Locate the enacted code, zoning rules and amendment register.",https://harneycountyor.gov/land-use-zoning-program/
+obtain_source,county/polk,Polk County,"Locate the enacted code, zoning rules and amendment register.",https://www.polkcountyor.gov/540/Code-of-Ordinances
+adoption,Moro,confirm-adoption/moro/moro-ordinance-246.pdf,Check signed text or independent adoption record.,https://img1.wsimg.com/blobby/go/56508e58-528f-42dd-929b-f8e2b5b2755c/downloads/246_nuisance_pdf.pdf?ver=1795635662515
+adoption,Moro,confirm-adoption/moro/moro-ordinance-258.pdf,Check signed text or independent adoption record.,https://img1.wsimg.com/blobby/go/56508e58-528f-42dd-929b-f8e2b5b2755c/downloads/water%20ordinance%20258.pdf?ver=1795635662515
+adoption,Prairie City,confirm-adoption/prairie-city/prairie-city-ordinance-2026-01.pdf,Check signed text or independent adoption record.,https://files.prairiecityor.gov/ordinances/Ordinance-NO-2026-01.pdf
+adoption,Rufus,confirm-adoption/rufus/rufus-lodging-tax-2026-01.pdf,Check signed text or independent adoption record.,https://drive.google.com/uc?id=1r6eC0qmvzxisXJp8aImWNtx0yliAe1fA&export=download
+date,Oregon,Or Laws 2026 c.142,review_following_note,https://www.oregonlegislature.gov/bills_laws/lawsstatutes/2026orlaw0142.pdf
+date,Oregon,Or Laws 2025S1 c.1,review_following_note,https://www.oregonlegislature.gov/bills_laws/lawsstatutes/2025S1OrLaw0001.pdf
+date,Oregon,Or Laws 2025 c.1,review_following_note,https://www.oregonlegislature.gov/bills_laws/lawsstatutes/2025orlaw0001.pdf
+date,Oregon,Or Laws 2025 c.381,review_following_note,https://www.oregonlegislature.gov/bills_laws/lawsstatutes/2025orlaw0381.pdf
+date,Oregon,Or Laws 2023 c.1,no_single_footer,https://www.oregonlegislature.gov/bills_laws/lawsstatutes/2023orlaw0001.pdf
+date,Oregon,Or Laws 2023 c.220,no_single_footer,https://www.oregonlegislature.gov/bills_laws/lawsstatutes/2023orlaw0220.pdf
+date,Oregon,Or Laws 2021 c.146,review_following_note,https://www.oregonlegislature.gov/bills_laws/lawsstatutes/2021orlaw0146.pdf
+date,Oregon,Or Laws 2021 c.233,review_following_note,https://www.oregonlegislature.gov/bills_laws/lawsstatutes/2021orlaw0233.pdf
+date,Oregon,Or Laws 2021 c.551,review_following_note,https://www.oregonlegislature.gov/bills_laws/lawsstatutes/2021orlaw0551.pdf
+date,Oregon,Or Laws 2019 c.525,no_single_footer,https://www.oregonlegislature.gov/bills_laws/lawsstatutes/2019orlaw0525.pdf
+date,Oregon,Or Laws 2019 c.687,no_single_footer,https://www.oregonlegislature.gov/bills_laws/lawsstatutes/2019orlaw0687.pdf
+date,Oregon,Or Laws 2015 c.603,no_single_footer,https://www.oregonlegislature.gov/bills_laws/lawsstatutes/2015orLaw0603.pdf
+date,Oregon,Or Laws 2013 c.48,no_single_footer,https://www.oregonlegislature.gov/bills_laws/lawsstatutes/2013orLaw0048.pdf
+date,Oregon,Or Laws 2009 c.634,no_single_footer,https://www.oregonlegislature.gov/bills_laws/lawsstatutes/2009orLaw0634.html
+date,Oregon,Or Laws 2009 c.745,no_single_footer,https://www.oregonlegislature.gov/bills_laws/lawsstatutes/2009orLaw0745.html
+date,Oregon,Or Laws 2009 c.746,no_single_footer,https://www.oregonlegislature.gov/bills_laws/lawsstatutes/2009orLaw0746.html
+date,Oregon,Or Laws 2008S1 c.14,no_single_footer,https://www.oregonlegislature.gov/bills_laws/lawsstatutes/2008orLaw0014.html
+date,Oregon,Or Laws 2007 c.3,review_following_note,https://www.oregonlegislature.gov/bills_laws/lawsstatutes/2007orLaw0003.html
+date,Oregon,Or Laws 2007 c.424,no_single_footer,https://www.oregonlegislature.gov/bills_laws/lawsstatutes/2007orLaw0424.html
+date,Oregon,Or Laws 2007 c.788,no_single_footer,https://www.oregonlegislature.gov/bills_laws/lawsstatutes/2007orLaw0788.html
+date,Oregon,Or Laws 2003 c.542,no_single_footer,https://www.oregonlegislature.gov/bills_laws/lawsstatutes/2003orLaw0542ses.html
+date,Oregon,Or Laws 2002S5 c.4,no_single_footer,https://www.oregonlegislature.gov/bills_laws/lawsstatutes/2002orLaw0004ss5.pdf
+date,Oregon,Or Laws 2001 c.5,no_single_footer,https://www.oregonlegislature.gov/bills_laws/lawsstatutes/2001orLaw0005ses.html
+date,Oregon,Or Laws 1999 c.917,no_single_footer,https://www.oregonlegislature.gov/bills_laws/lawsstatutes/1999orLaw0917.html
+date,Oregon,Or Laws 1999 c.919,no_single_footer,https://www.oregonlegislature.gov/bills_laws/lawsstatutes/1999orLaw0919.html
+date,Oregon,Or Laws 1999 c.955,no_single_footer,https://www.oregonlegislature.gov/bills_laws/lawsstatutes/1999orLaw0955.html
+map,Portland,PLDIST/PR,multiple_records,https://www.portland.gov/sites/default/files/code/566-old-pb-mt-scott-pd.pdf
+map,Portland,PLDIST/PR,multiple_records,https://www.portland.gov/sites/default/files/code/566-pir-pd.pdf
+map,Portland,PLDIST/SD,multiple_records,https://www.portland.gov/sites/default/files/code/575-sandy-blvd-pd.pdf
+map,Portland,PLDIST/SD,multiple_records,https://www.portland.gov/sites/default/files/code/33.575-skyline-plan-district-renamed-renumbered-see-33.563.pdf
+map,Portland,ZONE/CL,county_zoning,https://www.portlandmaps.com/arcgis/rest/services/Public/Zoning/MapServer/0
+map,Portland,ZONE/MC,county_zoning,https://www.portlandmaps.com/arcgis/rest/services/Public/Zoning/MapServer/0
+map,Portland,ZONE/WC,county_zoning,https://www.portlandmaps.com/arcgis/rest/services/Public/Zoning/MapServer/0
+page,Dayville,UO 1794/14880 p.2,compare_image,audit/expansion-files.csv
+page,Dayville,UO 1794/14880 p.14,compare_image,audit/expansion-files.csv
+page,Dayville,UO 1794/14880 p.15,compare_image,audit/expansion-files.csv
+page,Dayville,UO 1794/14880 p.16,compare_image,audit/expansion-files.csv
+page,Dayville,UO 1794/14880 p.17,compare_image,audit/expansion-files.csv
+page,Helix,UO 1794/15296 p.14,compare_image,audit/expansion-files.csv
+page,Helix,UO 1794/15296 p.15,compare_image,audit/expansion-files.csv
+page,Huntington,Expansion 1546ee479e1fa094 p.1,compare_image,audit/expansion-files.csv
+page,Huntington,Expansion 1546ee479e1fa094 p.2,short_or_image,audit/expansion-files.csv
+page,Huntington,Expansion 1546ee479e1fa094 p.8,short_or_image,audit/expansion-files.csv
+page,Huntington,Expansion 1546ee479e1fa094 p.32,short_or_image,audit/expansion-files.csv
+page,Huntington,Expansion 1546ee479e1fa094 p.34,short_or_image,audit/expansion-files.csv
+page,Huntington,Expansion 186a6797f202f560 p.2,short_or_image,audit/expansion-files.csv
+page,Huntington,Expansion 186a6797f202f560 p.30,short_or_image,audit/expansion-files.csv
+page,Huntington,Expansion 186a6797f202f560 p.42,short_or_image,audit/expansion-files.csv
+page,Huntington,Expansion 186a6797f202f560 p.56,short_or_image,audit/expansion-files.csv
+page,Huntington,Expansion 186a6797f202f560 p.60,short_or_image,audit/expansion-files.csv
+page,Huntington,Expansion 186a6797f202f560 p.62,short_or_image,audit/expansion-files.csv
+page,Huntington,Expansion 262009a30fe253dc p.1,compare_image,audit/expansion-files.csv
+page,Huntington,Expansion 262009a30fe253dc p.2,short_or_image,audit/expansion-files.csv
+page,Huntington,Expansion 262009a30fe253dc p.6,short_or_image,audit/expansion-files.csv
+page,Huntington,Expansion 262009a30fe253dc p.12,short_or_image,audit/expansion-files.csv
+page,Huntington,Expansion 262009a30fe253dc p.24,short_or_image,audit/expansion-files.csv
+page,Huntington,Expansion 262009a30fe253dc p.26,short_or_image,audit/expansion-files.csv
+page,Huntington,Expansion 262009a30fe253dc p.30,short_or_image,audit/expansion-files.csv
+page,Huntington,Expansion 262009a30fe253dc p.50,short_or_image,audit/expansion-files.csv
+page,Huntington,Expansion 56625343c4db5d62 p.2,short_or_image,audit/expansion-files.csv
+page,Huntington,Expansion 56625343c4db5d62 p.6,short_or_image,audit/expansion-files.csv
+page,Huntington,Expansion 56625343c4db5d62 p.18,short_or_image,audit/expansion-files.csv
+page,Huntington,Expansion 56625343c4db5d62 p.28,short_or_image,audit/expansion-files.csv
+page,Huntington,Expansion 56625343c4db5d62 p.32,short_or_image,audit/expansion-files.csv
+page,Huntington,Expansion 56625343c4db5d62 p.35,compare_image,audit/expansion-files.csv
+page,Huntington,Expansion 56625343c4db5d62 p.37,compare_image,audit/expansion-files.csv
+page,Huntington,Expansion 56625343c4db5d62 p.44,short_or_image,audit/expansion-files.csv
+page,Huntington,Expansion 56625343c4db5d62 p.54,short_or_image,audit/expansion-files.csv
+page,Huntington,Expansion 5f8e73d5f75d8548 p.2,short_or_image,audit/expansion-files.csv
+page,Huntington,Expansion 5f8e73d5f75d8548 p.6,short_or_image,audit/expansion-files.csv
+page,Huntington,Expansion 69f73e2837c8778a p.1,short_or_image,audit/expansion-files.csv
+page,Huntington,Expansion 69f73e2837c8778a p.2,short_or_image,audit/expansion-files.csv
+page,Huntington,Expansion 69f73e2837c8778a p.8,short_or_image,audit/expansion-files.csv
+page,Huntington,Expansion 979e0116326a7bbf p.1,compare_image,audit/expansion-files.csv
+page,Huntington,Expansion 979e0116326a7bbf p.2,short_or_image,audit/expansion-files.csv
+page,Huntington,Expansion 979e0116326a7bbf p.10,short_or_image,audit/expansion-files.csv
+page,Huntington,Expansion 979e0116326a7bbf p.16,short_or_image,audit/expansion-files.csv
+page,Huntington,Expansion 979e0116326a7bbf p.18,short_or_image,audit/expansion-files.csv
+page,Huntington,Expansion 979e0116326a7bbf p.22,short_or_image,audit/expansion-files.csv
+page,Huntington,Expansion c34c801776d5cfa6 p.1,short_or_image,audit/expansion-files.csv
+page,Huntington,Expansion c34c801776d5cfa6 p.2,short_or_image,audit/expansion-files.csv
+page,Imbler,UO 1794/13893 p.7,compare_image,audit/expansion-files.csv
+page,Lexington,UO 1794/14382 p.2,compare_image,audit/expansion-files.csv
+page,Lexington,UO 1794/14382 p.18,compare_image,audit/expansion-files.csv
+page,Lexington,UO 1794/14382 p.34,compare_image,audit/expansion-files.csv
+page,Lexington,UO 1794/14382 p.35,short_or_image,audit/expansion-files.csv
+page,Lexington,UO 1794/14382 p.36,short_or_image,audit/expansion-files.csv
+page,Lexington,UO 1794/9346 p.1,short_or_image,audit/expansion-files.csv
+page,Lexington,UO 1794/9346 p.7,compare_image,audit/expansion-files.csv
+page,Lexington,UO 1794/9346 p.44,compare_image,audit/expansion-files.csv
+page,Lexington,UO 1794/9346 p.45,compare_image,audit/expansion-files.csv
+page,Lexington,UO 1794/9346 p.47,short_or_image,audit/expansion-files.csv
+page,Lexington,UO 1794/9346 p.48,short_or_image,audit/expansion-files.csv
+page,Lexington,UO 1794/9346 p.54,short_or_image,audit/expansion-files.csv
+page,Lexington,UO 1794/9346 p.57,short_or_image,audit/expansion-files.csv
+page,Lexington,UO 1794/9346 p.62,short_or_image,audit/expansion-files.csv
+page,Lexington,UO 1794/9346 p.68,compare_image,audit/expansion-files.csv
+page,Lexington,UO 1794/9346 p.70,compare_image,audit/expansion-files.csv
+page,Lexington,UO 1794/9346 p.73,compare_image,audit/expansion-files.csv
+page,Lexington,UO 1794/9346 p.81,compare_image,audit/expansion-files.csv
+page,Lexington,UO 1794/9346 p.82,compare_image,audit/expansion-files.csv
+page,Lexington,UO 1794/9346 p.83,compare_image,audit/expansion-files.csv
+page,Lexington,UO 1794/9346 p.84,compare_image,audit/expansion-files.csv
+page,Lexington,UO 1794/9346 p.85,compare_image,audit/expansion-files.csv
+page,Lexington,UO 1794/9346 p.86,compare_image,audit/expansion-files.csv
+page,Lexington,UO 1794/9346 p.87,compare_image,audit/expansion-files.csv
+page,Lexington,UO 1794/9346 p.88,compare_image,audit/expansion-files.csv
+page,Lexington,UO 1794/9346 p.89,short_or_image,audit/expansion-files.csv
+page,Lexington,UO 1794/9346 p.95,short_or_image,audit/expansion-files.csv
+page,Lexington,UO 1794/9346 p.101,compare_image,audit/expansion-files.csv
+page,Lexington,UO 1794/9346 p.102,compare_image,audit/expansion-files.csv
+page,Lexington,UO 1794/9346 p.105,compare_image,audit/expansion-files.csv
+page,Lexington,UO 1794/9346 p.111,short_or_image,audit/expansion-files.csv
+page,Lexington,UO 1794/9346 p.114,short_or_image,audit/expansion-files.csv
+page,Lexington,UO 1794/9346 p.121,compare_image,audit/expansion-files.csv
+page,Lexington,UO 1794/9346 p.122,compare_image,audit/expansion-files.csv
+page,Lexington,UO 1794/9346 p.125,compare_image,audit/expansion-files.csv
+page,Lexington,UO 1794/9346 p.132,compare_image,audit/expansion-files.csv
+page,Lexington,UO 1794/9346 p.133,compare_image,audit/expansion-files.csv
+page,Lexington,UO 1794/9346 p.137,compare_image,audit/expansion-files.csv
+page,Lexington,UO 1794/9346 p.147,compare_image,audit/expansion-files.csv
+page,Lexington,UO 1794/9346 p.156,compare_image,audit/expansion-files.csv
+page,Lexington,UO 1794/9346 p.158,compare_image,audit/expansion-files.csv
+page,Lexington,UO 1794/9346 p.166,compare_image,audit/expansion-files.csv
+page,Lexington,UO 1794/9346 p.168,compare_image,audit/expansion-files.csv
+page,Lexington,UO 1794/9346 p.169,short_or_image,audit/expansion-files.csv
+page,Lexington,UO 1794/9346 p.172,short_or_image,audit/expansion-files.csv
+page,Lexington,UO 1794/9346 p.173,compare_image,audit/expansion-files.csv
+page,Lexington,UO 1794/9346 p.174,compare_image,audit/expansion-files.csv
+page,Lexington,UO 1794/9346 p.175,compare_image,audit/expansion-files.csv
+page,Lexington,UO 1794/9346 p.176,compare_image,audit/expansion-files.csv
+page,Lexington,UO 1794/9346 p.177,compare_image,audit/expansion-files.csv
+page,Lexington,UO 1794/9346 p.187,compare_image,audit/expansion-files.csv
+page,Lexington,UO 1794/9346 p.188,compare_image,audit/expansion-files.csv
+page,Lexington,UO 1794/9346 p.203,compare_image,audit/expansion-files.csv
+page,Lexington,UO 1794/9346 p.204,compare_image,audit/expansion-files.csv
+page,Lexington,UO 1794/9346 p.212,compare_image,audit/expansion-files.csv
+page,Lexington,UO 1794/9346 p.214,compare_image,audit/expansion-files.csv
+page,Lexington,UO 1794/9346 p.234,compare_image,audit/expansion-files.csv
+page,Lexington,UO 1794/9346 p.236,compare_image,audit/expansion-files.csv
+page,Lexington,UO 1794/9346 p.243,compare_image,audit/expansion-files.csv
+page,Lexington,UO 1794/9346 p.244,compare_image,audit/expansion-files.csv
+page,Lexington,UO 1794/9346 p.273,compare_image,audit/expansion-files.csv
+page,Lexington,UO 1794/9346 p.274,compare_image,audit/expansion-files.csv
+page,Lexington,UO 1794/9346 p.303,compare_image,audit/expansion-files.csv
+page,Lexington,UO 1794/9346 p.311,compare_image,audit/expansion-files.csv
+page,Long Creek,UO 1794/9157 p.3,compare_image,audit/expansion-files.csv
+page,Long Creek,UO 1794/9157 p.11,compare_image,audit/expansion-files.csv
+page,Long Creek,UO 1794/9157 p.15,compare_image,audit/expansion-files.csv
+page,Long Creek,UO 1794/9157 p.16,compare_image,audit/expansion-files.csv
+page,Long Creek,UO 1794/9157 p.17,compare_image,audit/expansion-files.csv
+page,Long Creek,UO 1794/9157 p.22,compare_image,audit/expansion-files.csv
+page,Long Creek,UO 1794/9157 p.35,compare_image,audit/expansion-files.csv
+page,Monument,UO 1794/15012 p.9,compare_image,audit/expansion-files.csv
+page,Monument,UO 1794/15012 p.10,short_or_image,audit/expansion-files.csv
+page,Moro,UO 1794/14412 p.8,compare_image,audit/expansion-files.csv
+page,Moro,UO 1794/14412 p.15,short_or_image,audit/expansion-files.csv
+page,Moro,UO 1794/14412 p.18,short_or_image,audit/expansion-files.csv
+page,Moro,UO 1794/14412 p.20,compare_image,audit/expansion-files.csv
+page,Moro,UO 1794/14412 p.40,compare_image,audit/expansion-files.csv
+page,Moro,UO 1794/14412 p.53,compare_image,audit/expansion-files.csv
+page,Moro,UO 1794/14412 p.60,compare_image,audit/expansion-files.csv
+page,Moro,Expansion 01e47690855601b9 p.2,compare_image,audit/expansion-files.csv
+page,Moro,Expansion 1dfd8c19dc798cce p.2,short_or_image,audit/expansion-files.csv
+page,Moro,Expansion 1dfd8c19dc798cce p.5,compare_image,audit/expansion-files.csv
+page,Moro,Expansion ee51d30e9e69ef9d p.3,compare_image,audit/expansion-files.csv
+page,Prairie City,UO 1794/17471 p.7,compare_image,audit/expansion-files.csv
+page,Prairie City,UO 1794/17471 p.9,compare_image,audit/expansion-files.csv
+page,Prairie City,UO 1794/17471 p.35,compare_image,audit/expansion-files.csv
+page,Prairie City,UO 1794/17471 p.58,compare_image,audit/expansion-files.csv
+page,Prairie City,UO 1794/17471 p.70,compare_image,audit/expansion-files.csv
+page,Prairie City,UO 1794/17471 p.76,compare_image,audit/expansion-files.csv
+page,Richland,UO 1794/15694 p.8,compare_image,audit/expansion-files.csv
+page,Richland,UO 1794/15694 p.10,compare_image,audit/expansion-files.csv
+page,Richland,UO 1794/15694 p.13,compare_image,audit/expansion-files.csv
+page,Richland,UO 1794/15694 p.18,compare_image,audit/expansion-files.csv
+page,Richland,UO 1794/15694 p.30,compare_image,audit/expansion-files.csv
+page,Richland,UO 1794/15694 p.34,compare_image,audit/expansion-files.csv
+page,Richland,UO 1794/15694 p.39,compare_image,audit/expansion-files.csv
+page,Riddle,UO 1794/16068 p.19,compare_image,audit/expansion-files.csv
+page,Riddle,UO 1794/16069 p.4,compare_image,audit/expansion-files.csv
+page,Riddle,UO 1794/16069 p.7,compare_image,audit/expansion-files.csv
+page,Riddle,UO 1794/16069 p.9,compare_image,audit/expansion-files.csv
+page,Riddle,UO 1794/16069 p.11,compare_image,audit/expansion-files.csv
+page,Riddle,UO 1794/16069 p.12,compare_image,audit/expansion-files.csv
+page,Riddle,UO 1794/16069 p.13,compare_image,audit/expansion-files.csv
+page,Riddle,UO 1794/16069 p.15,short_or_image,audit/expansion-files.csv
+page,Riddle,UO 1794/16069 p.16,compare_image,audit/expansion-files.csv
+page,Riddle,UO 1794/16069 p.35,compare_image,audit/expansion-files.csv
+page,Rufus,UO 1794/15401 p.2,compare_image,audit/expansion-files.csv
+page,Rufus,UO 1794/15401 p.10,short_or_image,audit/expansion-files.csv
+page,Rufus,UO 1794/15401 p.11,short_or_image,audit/expansion-files.csv
+page,Rufus,UO 1794/15401 p.12,short_or_image,audit/expansion-files.csv
+page,Rufus,UO 1794/15401 p.13,compare_image,audit/expansion-files.csv
+page,Rufus,UO 1794/15401 p.14,compare_image,audit/expansion-files.csv
+page,Rufus,UO 1794/15401 p.16,compare_image,audit/expansion-files.csv
+page,Sodaville,UO 1794/16015 p.2,short_or_image,audit/expansion-files.csv
+page,Sodaville,UO 1794/16015 p.3,short_or_image,audit/expansion-files.csv
+page,Sodaville,UO 1794/16015 p.7,compare_image,audit/expansion-files.csv
+page,Sodaville,UO 1794/16054 p.6,short_or_image,audit/expansion-files.csv
+page,Sodaville,UO 1794/16054 p.8,compare_image,audit/expansion-files.csv
+page,Sodaville,UO 1794/16073 p.8,compare_image,audit/expansion-files.csv
+page,Sodaville,UO 1794/16073 p.9,compare_image,audit/expansion-files.csv
+page,Sodaville,UO 1794/16073 p.10,compare_image,audit/expansion-files.csv
+page,Sodaville,UO 1794/16073 p.11,compare_image,audit/expansion-files.csv
+page,Sodaville,UO 1794/16073 p.28,compare_image,audit/expansion-files.csv
+page,Sodaville,UO 1794/16073 p.45,compare_image,audit/expansion-files.csv
+page,Sodaville,UO 1794/16073 p.72,compare_image,audit/expansion-files.csv
+page,Spray,UO 1794/16074 p.9,compare_image,audit/expansion-files.csv
+page,Spray,UO 1794/16074 p.10,compare_image,audit/expansion-files.csv
+page,Spray,UO 1794/16074 p.11,compare_image,audit/expansion-files.csv
+page,Spray,UO 1794/16074 p.12,compare_image,audit/expansion-files.csv
+page,Spray,UO 1794/16074 p.13,compare_image,audit/expansion-files.csv
+page,St. Paul,UO 1794/14777 p.10,compare_image,audit/expansion-files.csv
+page,St. Paul,Expansion c9a09b703c14e35e p.1,short_or_image,audit/expansion-files.csv
+page,St. Paul,Expansion c9a09b703c14e35e p.2,compare_image,audit/expansion-files.csv
+page,St. Paul,Expansion c9a09b703c14e35e p.3,compare_image,audit/expansion-files.csv
+page,St. Paul,Expansion c9a09b703c14e35e p.4,compare_image,audit/expansion-files.csv
+page,St. Paul,Expansion c9a09b703c14e35e p.5,compare_image,audit/expansion-files.csv
+page,St. Paul,Expansion c9a09b703c14e35e p.6,compare_image,audit/expansion-files.csv
+page,St. Paul,Expansion c9a09b703c14e35e p.7,compare_image,audit/expansion-files.csv
+page,St. Paul,Expansion c9a09b703c14e35e p.8,compare_image,audit/expansion-files.csv
+page,St. Paul,Expansion c9a09b703c14e35e p.9,compare_image,audit/expansion-files.csv
+page,St. Paul,Expansion c9a09b703c14e35e p.10,compare_image,audit/expansion-files.csv
+page,St. Paul,Expansion c9a09b703c14e35e p.11,compare_image,audit/expansion-files.csv
+page,St. Paul,Expansion c9a09b703c14e35e p.17,compare_image,audit/expansion-files.csv
+page,St. Paul,Expansion c9a09b703c14e35e p.34,compare_image,audit/expansion-files.csv
+page,St. Paul,Expansion c9a09b703c14e35e p.35,compare_image,audit/expansion-files.csv
+page,St. Paul,Expansion c9a09b703c14e35e p.59,compare_image,audit/expansion-files.csv
+page,St. Paul,Expansion c9a09b703c14e35e p.60,compare_image,audit/expansion-files.csv
+page,St. Paul,Expansion c9a09b703c14e35e p.101,compare_image,audit/expansion-files.csv
+page,St. Paul,Expansion c9a09b703c14e35e p.102,compare_image,audit/expansion-files.csv
+page,St. Paul,Expansion c9a09b703c14e35e p.118,compare_image,audit/expansion-files.csv
+page,St. Paul,Expansion c9a09b703c14e35e p.125,compare_image,audit/expansion-files.csv
+page,St. Paul,Expansion c9a09b703c14e35e p.126,compare_image,audit/expansion-files.csv
+page,St. Paul,Expansion c9a09b703c14e35e p.127,compare_image,audit/expansion-files.csv
+page,St. Paul,Expansion c9a09b703c14e35e p.130,compare_image,audit/expansion-files.csv
+page,St. Paul,Expansion c9a09b703c14e35e p.131,compare_image,audit/expansion-files.csv
+page,St. Paul,Expansion c9a09b703c14e35e p.164,compare_image,audit/expansion-files.csv
+page,St. Paul,Expansion c9a09b703c14e35e p.165,compare_image,audit/expansion-files.csv
+page,Unity,Expansion 550eee39856a317f p.11,compare_image,audit/expansion-files.csv
+page,Unity,Expansion 550eee39856a317f p.12,compare_image,audit/expansion-files.csv
+page,Waterloo,UO 1794/14556 p.5,compare_image,audit/expansion-files.csv
+page,Waterloo,UO 1794/14556 p.7,compare_image,audit/expansion-files.csv
+page,Waterloo,UO 1794/9103 p.1,compare_image,audit/expansion-files.csv
+page,Waterloo,UO 1794/9103 p.9,compare_image,audit/expansion-files.csv
+page,Waterloo,UO 1794/9103 p.10,short_or_image,audit/expansion-files.csv
+page,Waterloo,UO 1794/9103 p.11,compare_image,audit/expansion-files.csv
+page,Waterloo,UO 1794/9103 p.12,compare_image,audit/expansion-files.csv
+page,Waterloo,UO 1794/9103 p.13,short_or_image,audit/expansion-files.csv
+page,Waterloo,UO 1794/9103 p.14,compare_image,audit/expansion-files.csv
+page,Waterloo,UO 1794/9103 p.18,compare_image,audit/expansion-files.csv
+page,Waterloo,UO 1794/9103 p.22,compare_image,audit/expansion-files.csv
+page,Waterloo,UO 1794/9103 p.24,short_or_image,audit/expansion-files.csv
+page,Waterloo,UO 1794/9103 p.28,compare_image,audit/expansion-files.csv
+page,Waterloo,UO 1794/9103 p.30,compare_image,audit/expansion-files.csv
+page,Waterloo,UO 1794/9103 p.34,compare_image,audit/expansion-files.csv
+page,Willamina,UO 1794/15481 p.23,compare_image,audit/expansion-files.csv
+page,Willamina,UO 1794/15481 p.25,short_or_image,audit/expansion-files.csv
+page,Willamina,UO 1794/15481 p.34,compare_image,audit/expansion-files.csv
+page,Willamina,UO 1794/15481 p.35,compare_image,audit/expansion-files.csv
+page,Willamina,UO 1794/15481 p.36,compare_image,audit/expansion-files.csv
+page,Willamina,UO 1794/15481 p.37,compare_image,audit/expansion-files.csv
+page,Willamina,Expansion 1d58e158c2772a1a p.1,compare_image,audit/expansion-files.csv
+page,Willamina,Expansion 1d58e158c2772a1a p.24,compare_image,audit/expansion-files.csv
+page,Willamina,Expansion 1d58e158c2772a1a p.89,compare_image,audit/expansion-files.csv
+page,Willamina,Expansion 1d58e158c2772a1a p.90,compare_image,audit/expansion-files.csv
+page,Willamina,Expansion 1d58e158c2772a1a p.93,short_or_image,audit/expansion-files.csv
+page,Willamina,Expansion 1d58e158c2772a1a p.100,short_or_image,audit/expansion-files.csv
+page,Willamina,Expansion 1d58e158c2772a1a p.151,compare_image,audit/expansion-files.csv
+page,Willamina,Expansion 1d58e158c2772a1a p.175,short_or_image,audit/expansion-files.csv
+page,Willamina,Expansion 1d58e158c2772a1a p.178,compare_image,audit/expansion-files.csv
+page,Willamina,Expansion 1d58e158c2772a1a p.230,compare_image,audit/expansion-files.csv
+page,Willamina,Expansion 7c2e8b6bc93b1fd0 p.1,compare_image,audit/expansion-files.csv
+page,Willamina,Expansion 7c2e8b6bc93b1fd0 p.4,short_or_image,audit/expansion-files.csv
+page,Willamina,Expansion 7c2e8b6bc93b1fd0 p.5,short_or_image,audit/expansion-files.csv
+page,Willamina,Expansion 7c2e8b6bc93b1fd0 p.6,short_or_image,audit/expansion-files.csv
+page,Willamina,Expansion 7c2e8b6bc93b1fd0 p.13,short_or_image,audit/expansion-files.csv
+page,Willamina,Expansion 7c2e8b6bc93b1fd0 p.15,short_or_image,audit/expansion-files.csv
+page,Willamina,Expansion 7c2e8b6bc93b1fd0 p.16,short_or_image,audit/expansion-files.csv
+page,Willamina,Expansion 7c2e8b6bc93b1fd0 p.21,compare_image,audit/expansion-files.csv
+page,Willamina,Expansion 7c2e8b6bc93b1fd0 p.25,short_or_image,audit/expansion-files.csv
+page,Willamina,Expansion 7c2e8b6bc93b1fd0 p.54,short_or_image,audit/expansion-files.csv
+page,Willamina,Expansion 7c2e8b6bc93b1fd0 p.61,compare_image,audit/expansion-files.csv
+page,Willamina,Expansion 7c2e8b6bc93b1fd0 p.62,compare_image,audit/expansion-files.csv
+page,Willamina,Expansion 7c2e8b6bc93b1fd0 p.63,compare_image,audit/expansion-files.csv
+page,Willamina,Expansion 7c2e8b6bc93b1fd0 p.64,compare_image,audit/expansion-files.csv
+page,Willamina,Expansion 7c2e8b6bc93b1fd0 p.65,compare_image,audit/expansion-files.csv
+page,Willamina,Expansion 7c2e8b6bc93b1fd0 p.80,short_or_image,audit/expansion-files.csv
+page,Willamina,Expansion 7c2e8b6bc93b1fd0 p.82,short_or_image,audit/expansion-files.csv
+page,Willamina,Expansion 7c2e8b6bc93b1fd0 p.104,compare_image,audit/expansion-files.csv
+page,Willamina,Expansion 7c2e8b6bc93b1fd0 p.105,short_or_image,audit/expansion-files.csv
+page,Willamina,Expansion 7c2e8b6bc93b1fd0 p.119,short_or_image,audit/expansion-files.csv
+page,Willamina,Expansion 7c2e8b6bc93b1fd0 p.130,short_or_image,audit/expansion-files.csv
+page,Willamina,Expansion 7c2e8b6bc93b1fd0 p.131,short_or_image,audit/expansion-files.csv
+page,Willamina,Expansion 7c2e8b6bc93b1fd0 p.133,short_or_image,audit/expansion-files.csv
+page,Willamina,Expansion 7c2e8b6bc93b1fd0 p.143,short_or_image,audit/expansion-files.csv
+page,Willamina,Expansion 7c2e8b6bc93b1fd0 p.150,short_or_image,audit/expansion-files.csv
+page,Willamina,Expansion 7c2e8b6bc93b1fd0 p.178,short_or_image,audit/expansion-files.csv
+page,Willamina,Expansion 7c2e8b6bc93b1fd0 p.180,short_or_image,audit/expansion-files.csv
+page,Willamina,Expansion 7c2e8b6bc93b1fd0 p.187,short_or_image,audit/expansion-files.csv
+intent,Mount Angel,92.06,Check Ord. 717 and former 92.06 against 97.07(B).,https://ecode360.com/43328416
+intent,Mount Angel,1-13,Compare the 1993 edition and the history of 10.18 including its example.,https://ecode360.com/43328462
+intent,Mount Angel,33.33,Check original Ord. 715 and amendments to 33.12 against 33.08.,https://ecode360.com/43329562
