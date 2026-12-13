@@ -1,0 +1,20 @@
+{
+  "book": "TransportLebanon",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_lebanon_tsp_2007",
+      "last": "ODOT city_of_lebanon_tsp_2007",
+      "sha256": "bcca58825c604a9efdc52b8a9967e11aafa49fdef100592e98298b815c64a199"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_lebanon_tsp_2007.pdf": "ff05f138a82e636afcd93527f711b64ce341f01012dfc6af9c4e8c08dc8b5e4d"
+  }
+}

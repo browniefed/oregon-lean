@@ -1,0 +1,23 @@
+{
+  "book": "CityPortOrford",
+  "chunks": [
+    {
+      "count": 849,
+      "file": "000.jsonl",
+      "first": "1.08.010",
+      "last": "Doc 44188837",
+      "sha256": "d54bd9d61cfa8a66fc43cad93af93dda4477ade545b80fecc14848e0b3df7244"
+    }
+  ],
+  "distinct": 849,
+  "kinds": {
+    "heading": 111,
+    "history": 6,
+    "secondary": 732
+  },
+  "records": 849,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/2411467_html.parquet": "28b99ba2394af4290251b4aad9f2ec6b61e84d6841b0807c598b2516c1d725d0",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/metadata/2411467.json": "d0f65e0b912588dda92554703296ed1cd9b478c19f8193acb03d836b0f950ad3"
+  }
+}

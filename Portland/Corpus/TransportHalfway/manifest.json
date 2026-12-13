@@ -1,0 +1,20 @@
+{
+  "book": "TransportHalfway",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_halfway_tsp_2001",
+      "last": "ODOT city_of_halfway_tsp_2001",
+      "sha256": "1fbfbaad10a1eb1a1cacdc3975d347ace22228b5cf735bed7aa1eb7838fc82e4"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_halfway_tsp_2001.pdf": "f26b9ebf67fca066b75584b0a2f9f9c9534bd1a738dc8c34f31b4827e2e77bbf"
+  }
+}

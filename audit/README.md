@@ -107,6 +107,29 @@ A broken URL does not establish that a policy has been rescinded. The
 [full log](portland-policies.csv) includes retrieved pages and first-level
 city documents with extraction status.
 
+## City review queue
+
+[Local citations to state law](local-priority.csv) narrows the statewide
+export to missing ORS, OAR and ORCP targets cited in municipal and county
+sources, with the first occurrence per source key, URL and target. Historical
+planning records are excluded. Review both the local source and the state
+edition before proposing a correction.
+
+One example to verify is Culver §16.12.030 in the [secondary code index](city-code-index.csv).
+The archived text prints `ORS 92.000`. There is no matching whole section
+in the imported [2025 chapter 92](https://www.oregonlegislature.gov/bills_laws/ors/ors092.html).
+This could be shorthand for the chapter. Check the original ordinance and
+the city's intended scope before treating this as a drafting problem.
+
+The [local source guide](local.md) explains city coverage and the [additional
+heading and body gaps](city-code-gaps.csv). The [ambiguous numbers](document-numbers.csv)
+file preserves unmatched bare numbers from planning and municipal documents,
+including likely dates, list numbers and internal headings. Each row has a
+file, line and character offset. These are excluded from the citation totals.
+A label such as “section” or “§” makes a local number a stronger candidate.
+Some dates, internal headings or OCR artifacts can still enter the main
+export. Neither file establishes a legal defect.
+
 ## Evidence and reproducibility
 
 Start with [unmatched.csv](unmatched.csv) to check each occurrence, including
@@ -143,6 +166,7 @@ numbers broken across lines, fall outside these patterns.
 | `missing_body` | A heading or placeholder is present without substantive text |
 | `other_edition_only` | The other OAR edition has an entry under this number |
 | `administrative_history` | Unmatched reference after a rule history marker |
+| `guidance_no_match` | Missing target in a DLCD model or guidance document |
 | `archive_no_match` | Reference from an archival publication or executive order that could have used another edition |
 | `zoning_chapter_only`, `chapter_only` | The section may be inside a larger document |
 | `historical_marker` | All targets are marked as historical or reserved |

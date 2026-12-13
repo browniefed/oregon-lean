@@ -1,0 +1,26 @@
+{
+  "book": "LocalFossil",
+  "chunks": [
+    {
+      "count": 6,
+      "file": "000.jsonl",
+      "first": "Publication 30ce39bdbca6dbea",
+      "last": "Publication f76fc6890765a569",
+      "sha256": "5cbdfef90d80b74642910192a5f36539e5e957e8828abbde8aef42c4106052d0"
+    }
+  ],
+  "distinct": 6,
+  "kinds": {
+    "local_ocr": 1,
+    "local_pdf": 5
+  },
+  "records": 6,
+  "sources": {
+    "https://cityoffossil.com/wp-content/uploads/2017/03/2003-City-Charter.pdf": "f76fc6890765a56904acf04699d01387fb72fec980ce3dc50045e3f415ab42a2",
+    "https://cityoffossil.com/wp-content/uploads/2017/03/Ordinance-436-Nuisance.pdf": "b99aa3e5bea56adc5f41ae789135fce085e6e7342bcd2a65677759246b5b8a6e",
+    "https://cityoffossil.com/wp-content/uploads/2017/03/Ordinance-436A-Nuisance-Amendment.pdf": "d29001f928b45b0dd57e58226907119778dcd2a54d316c425cebc58e1055d7da",
+    "https://cityoffossil.com/wp-content/uploads/2017/03/Ordinance-440-Historic-Preservation.pdf": "30ce39bdbca6dbeaa69f95bbb760aac1d829960d740f05c0327f8b5c8adcb466",
+    "https://cityoffossil.com/wp-content/uploads/2017/03/Ordinance-441-Dogs.pdf": "36a3e454ef91550665df1b655c3bacb312d9010880cf2f4ffd5d7ea9b7afaa0a",
+    "https://cityoffossil.com/wp-content/uploads/2021/04/417_Zoning-Ordinance.pdf": "95331563df28558225d9f87a5b6536182ed66728cca11811f7d397444d5d731a"
+  }
+}

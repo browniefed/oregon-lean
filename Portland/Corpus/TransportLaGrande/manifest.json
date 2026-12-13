@@ -1,0 +1,21 @@
+{
+  "book": "TransportLaGrande",
+  "chunks": [
+    {
+      "count": 2,
+      "file": "000.jsonl",
+      "first": "ODOT City_of_LaGrande_BikePed_2007",
+      "last": "ODOT city_of_la_grande_tsp_2012",
+      "sha256": "d9b2362adaceeb939d450e3def1b50389c9c3fce1f39cd8b4c4fbac3abf8d059"
+    }
+  ],
+  "distinct": 2,
+  "kinds": {
+    "transport_plan": 2
+  },
+  "records": 2,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/City_of_LaGrande_BikePed_2007.pdf": "afb182be9db1a7b3de0b68a11162c334d5eeb03dfb59c9de7466fdc111aec53d",
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_la_grande_tsp_2012.pdf": "f82a8c9c6a18d249bf4bb7602f3c90e4ba29473590028cce1ae6c211112d518d"
+  }
+}

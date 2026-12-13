@@ -1,0 +1,24 @@
+{
+  "book": "PlansMyrtleCreek",
+  "chunks": [
+    {
+      "count": 18,
+      "file": "000.jsonl",
+      "first": "UO 1794/1374",
+      "last": "UO 1794/4857",
+      "sha256": "c120fc79b9f5e0f5dc6415addb5dd57cc62de6b3dc90ac03f1bf219d7f957470"
+    }
+  ],
+  "distinct": 18,
+  "kinds": {
+    "link": 15,
+    "planning_archive": 3
+  },
+  "records": 18,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/155af35c-f792-4a30-aea1-25140d2e124d/content": "d3251c682704d7e5878fb22f7fc399be2445b1ef6a38dca68c72f1e2c6e96314",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/4f8c8c4d-062a-4537-88d7-863da0645be3/content": "7d720136baebff7e4b0361d29c622bf4cc2a8a7b409919e8d3ec8c2f4e852f54",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/8c22cb7d-8fb2-40fe-af04-91fbd82c80d0/content": "36c6e1baf6cc288899f036d4ffc4fea6d2a9347ad04a65ee46c721a8452f8cf5",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/d75e2652-261f-4326-a018-c2410b56cd0e/content": "9b33bac0a456fc5352a4a69cc252835d4043a666cd462c6bed2d8b7377dcab0f"
+  }
+}

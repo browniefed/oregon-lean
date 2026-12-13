@@ -1,0 +1,24 @@
+{
+  "book": "PlansTangent",
+  "chunks": [
+    {
+      "count": 10,
+      "file": "000.jsonl",
+      "first": "UO 1794/14125",
+      "last": "UO 1794/9156",
+      "sha256": "6105456f7d5f0e9af58ed20503f639c131837ffd660536c711d9046991c6d26a"
+    }
+  ],
+  "distinct": 10,
+  "kinds": {
+    "link": 6,
+    "planning_archive": 4
+  },
+  "records": 10,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/14307e20-fe23-4cbe-ba73-b7215e17e64c/content": "b7a9a56be7e13f37a72becd1fb3593cbb6bf6086dd1917199234263c5566c4e6",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/7fbf1440-c1d1-461f-84a8-ca66d456bde3/content": "f6f47b9cf235890b3933d1aa05dff13e9d54eb6d3329280d2f0fec8d7c514847",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/b318590a-e0e4-470e-a195-86016dd0a748/content": "aceb8d5c8e54f18d95833830f98927c55309019e3cc40cabd249f59d55d86046",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/e7df085e-dbf6-4165-b7f8-038648f69c62/content": "c68dafb07416b582df9f9b613aa038dd5f538716ac0273c95c2ce1568b49beb2"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "book": "TransportImbler",
+  "chunks": [
+    {
+      "count": 2,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_imbler_bike_ped_plan_1996",
+      "last": "ODOT city_of_imbler_tsp_1999",
+      "sha256": "536cdfeb2c4196927c089454a085f319dc8860f36d9153f1b5fc096e7859740f"
+    }
+  ],
+  "distinct": 2,
+  "kinds": {
+    "transport_ocr": 1,
+    "transport_plan": 1
+  },
+  "records": 2,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_imbler_bike_ped_plan_1996.pdf": "4d6589f653f5e1bbc0112b01ed65e0911554b3bdf701d5caef75d8be77b67a03",
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_imbler_tsp_1999.pdf": "9008c20079d1fa6e2c06a5ca4f31edf623746f383a7c555586be0b68371dd2d7"
+  }
+}

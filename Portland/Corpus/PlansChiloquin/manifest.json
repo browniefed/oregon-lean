@@ -1,0 +1,20 @@
+{
+  "book": "PlansChiloquin",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "UO 1794/4519",
+      "last": "UO 1794/4519",
+      "sha256": "17b1e4d5204c4e0f21a35ba0dc12f44004f498148c066afcc55a14151757a187"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "planning_archive": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/007c0a0c-d7bc-4a20-b771-cf08bd40ee4e/content": "669d8e6646b20581a93fde9c6162a5c3cf6c876e62fa3fecfa81fcfc2f646536"
+  }
+}

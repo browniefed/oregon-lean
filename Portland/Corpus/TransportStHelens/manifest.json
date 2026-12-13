@@ -1,0 +1,20 @@
+{
+  "book": "TransportStHelens",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_st_helens_tsp_2011",
+      "last": "ODOT city_of_st_helens_tsp_2011",
+      "sha256": "00785a32b45430b1211f5b1c34371137c643535f20edc0ec146bffeab95cb5a1"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_st_helens_tsp_2011.pdf": "086fddca492e76d96c98cb95af12642720a761bf2a766b9f75b5c2eb9a87ec61"
+  }
+}

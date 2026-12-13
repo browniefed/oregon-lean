@@ -1,0 +1,37 @@
+county,slug,code_book,publication_book,archive_book,transport_book,code_text,missing_body,publication_text,publication_link,pdf_sections,archive_text,archive_link,transport_text,zone_labels
+Baker County,baker,,,CountyPlansBaker,CountyTransportBaker,0,0,0,0,0,3,9,3,13
+Benton County,benton,,,CountyPlansBenton,CountyTransportBenton,0,0,0,0,0,5,22,1,17
+Clackamas County,clackamas,Clackamas,,CountyPlansClackamas,CountyTransportClackamas,775,0,0,0,0,2,68,1,73
+Clatsop County,clatsop,,,CountyPlansClatsop,CountyTransportClatsop,0,0,0,0,0,3,41,1,26
+Columbia County,columbia,,,CountyPlansColumbia,CountyTransportColumbia,0,0,0,0,0,5,19,1,20
+Coos County,coos,,,CountyPlansCoos,CountyTransportCoos,0,0,0,0,0,2,51,1,11
+Crook County,crook,,,CountyPlansCrook,CountyTransportCrook,0,0,0,0,0,3,44,1,14
+Curry County,curry,,,CountyPlansCurry,CountyTransportCurry,0,0,0,0,0,3,18,1,21
+Deschutes County,deschutes,,,CountyPlansDeschutes,CountyTransportDeschutes,0,0,0,0,0,7,92,1,23
+Douglas County,douglas,,,CountyPlansDouglas,CountyTransportDouglas,0,0,0,0,0,2,75,1,27
+Gilliam County,gilliam,,LocalGilliamCounty,CountyPlansGilliam,CountyTransportGilliam,0,0,1,0,0,2,6,2,1
+Grant County,grant,,,CountyPlansGrant,CountyTransportGrant,0,0,0,0,0,3,2,1,1
+Harney County,harney,,,CountyPlansHarney,CountyTransportHarney,0,0,0,0,0,3,10,1,9
+Hood River County,hood-river,,,CountyPlansHoodRiver,CountyTransportHoodRiver,0,0,0,0,0,3,15,4,22
+Jackson County,jackson,,,CountyPlansJackson,CountyTransportJackson,0,0,0,0,0,4,56,1,24
+Jefferson County,jefferson,,,CountyPlansJefferson,CountyTransportJefferson,0,0,0,0,0,3,33,1,12
+Josephine County,josephine,,,CountyPlansJosephine,CountyTransportJosephine,0,0,0,0,0,6,20,1,19
+Klamath County,klamath,,,CountyPlansKlamath,CountyTransportKlamath,0,0,0,0,0,6,58,1,21
+Lake County,lake,,,CountyPlansLake,CountyTransportLake,0,0,0,0,0,2,5,1,1
+Lane County,lane,,,CountyPlansLane,CountyTransportLane,0,0,0,0,0,5,79,1,19
+Lincoln County,lincoln,,,CountyPlansLincoln,CountyTransportLincoln,0,0,0,0,0,4,8,1,18
+Linn County,linn,,,CountyPlansLinn,CountyTransportLinn,0,0,0,0,0,4,35,1,15
+Malheur County,malheur,,,CountyPlansMalheur,CountyTransportMalheur,0,0,0,0,0,3,16,1,9
+Marion County,marion,,,CountyPlansMarion,CountyTransportMarion,0,0,0,0,0,6,50,1,18
+Morrow County,morrow,,,CountyPlansMorrow,CountyTransportMorrow,0,0,0,0,0,3,50,1,1
+Multnomah County,multnomah,,,CountyPlansMultnomah,CountyTransportMultnomah,0,0,0,0,0,3,47,2,57
+Polk County,polk,,,CountyPlansPolk,CountyTransportPolk,0,0,0,0,0,3,39,1,35
+Sherman County,sherman,,,CountyPlansSherman,CountyTransportSherman,0,0,0,0,0,4,11,1,4
+Tillamook County,tillamook,,,CountyPlansTillamook,,0,0,0,0,0,2,23,0,22
+Umatilla County,umatilla,,,CountyPlansUmatilla,CountyTransportUmatilla,0,0,0,0,0,7,48,4,17
+Union County,union,,,CountyPlansUnion,CountyTransportUnion,0,0,0,0,0,3,17,2,9
+Wallowa County,wallowa,,,CountyPlansWallowa,CountyTransportWallowa,0,0,0,0,0,4,1,2,1
+Wasco County,wasco,,,CountyPlansWasco,CountyTransportWasco,0,0,0,0,0,3,18,1,15
+Washington County,washington,,,CountyPlansWashington,CountyTransportWashington,0,0,0,0,0,2,114,2,63
+Wheeler County,wheeler,,,CountyPlansWheeler,CountyTransportWheeler,0,0,0,0,0,2,3,2,9
+Yamhill County,yamhill,,,CountyPlansYamhill,CountyTransportYamhill,0,0,0,0,0,5,65,2,21

@@ -1,0 +1,20 @@
+{
+  "book": "TransportRainier",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_rainier_tsp_1997",
+      "last": "ODOT city_of_rainier_tsp_1997",
+      "sha256": "0416db40e729ad13d1a8d01dddf993eec89574078172dc57cfa83a10f9141ae6"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_rainier_tsp_1997.pdf": "952542728e407e000dd562f101ca13040d1176b5eed95752582329693953a55c"
+  }
+}

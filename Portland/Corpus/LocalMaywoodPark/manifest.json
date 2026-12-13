@@ -1,0 +1,20 @@
+{
+  "book": "LocalMaywoodPark",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "Publication c2fea294674cf9d3",
+      "last": "Publication c2fea294674cf9d3",
+      "sha256": "681ce67ab8b6e83ace4726e42d26d6d01defe94d370c241c12090a09107cb57c"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "local_pdf": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://cityofmaywoodpark.com/s/2010-City-Charter_Original.pdf": "c2fea294674cf9d316b6d430dfc2ab8b8004f8df34232daa558324a090c5b796"
+  }
+}

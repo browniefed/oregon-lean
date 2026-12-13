@@ -1,0 +1,23 @@
+{
+  "book": "CityHeppner",
+  "chunks": [
+    {
+      "count": 588,
+      "file": "000.jsonl",
+      "first": "1-1-1",
+      "last": "Doc 71764104",
+      "sha256": "fa9b41ef43b67a50dcc8cd165cddbef05377db2cda20ae8c7a02f51e97ad50d5"
+    }
+  ],
+  "distinct": 588,
+  "kinds": {
+    "heading": 16,
+    "missing_body": 3,
+    "secondary": 569
+  },
+  "records": 588,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/2410745_html.parquet": "f41de1c86579c5e0f5bfdaf56badba5a0f6002c5ffa81fbfb37925b6ca41697f",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/metadata/2410745.json": "58b461b303a9a4073151c2cf9d4d3404006addc8f2c5f6723ffbfaacdaf8bb3e"
+  }
+}

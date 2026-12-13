@@ -1,0 +1,23 @@
+{
+  "book": "PlansJordanValley",
+  "chunks": [
+    {
+      "count": 2,
+      "file": "000.jsonl",
+      "first": "UO 1794/5632",
+      "last": "UO 1794/9096",
+      "sha256": "b23adfc79dc0754500eaaf285bd50e89704aa8c068762c9b701c541cf4ca2da9"
+    }
+  ],
+  "distinct": 2,
+  "kinds": {
+    "planning_archive": 2
+  },
+  "records": 2,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/23bb9016-a8f9-47cf-b3be-b1509814c03e/content": "ef31cc876c62750129ccafd8fe5d730ec90ff7423567ee735131289206ba9e36",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/84036c48-4791-477a-a455-dd5d1435c275/content": "877623d8dab89a601fabaadbdea934ac08998c1ff10775c339de3a22e5bdaecc",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/8fddbf09-1c11-4564-8769-145745031058/content": "92424bab5e39b97e1ee2a992b7e2baa34eebad3e68ff3de35894c335f6ac89bf",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/b8160fc1-6715-4f73-94fc-d6336dc0364a/content": "8587b8c93dff1a02242f93ef776798415af9ac95ebb50a32093bd1a1ef336553"
+  }
+}

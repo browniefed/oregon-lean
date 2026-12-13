@@ -1,0 +1,24 @@
+{
+  "book": "LocalHalfway",
+  "chunks": [
+    {
+      "count": 4,
+      "file": "000.jsonl",
+      "first": "Publication 2eb14a382d40be10",
+      "last": "Publication d3a42673ef93ae0e",
+      "sha256": "b8e66ff09468302e6db841132b85095cfc956a12cc8e854388efb88fdb4ad5fc"
+    }
+  ],
+  "distinct": 4,
+  "kinds": {
+    "local_ocr": 1,
+    "local_pdf": 3
+  },
+  "records": 4,
+  "sources": {
+    "https://www.halfwayoregon.org/s/ANIMAL-CONTROL-RESOLUTION-2023.pdf": "84d74d0b27fb2f258666425d6d1dbdfa73fa8d382e4c3a7e3ad6bccde792ba17",
+    "https://www.halfwayoregon.org/s/Budget-Resolution-2023.pdf": "5dd8de57fe827282987c245b4165ba251a681a415b2ea959b5c2b1b760f5b8bc",
+    "https://www.halfwayoregon.org/s/Land-use-ordinance-2025.pdf": "2eb14a382d40be100884d1723578e3e38e6dea31c97e19e2129b70d918809fe3",
+    "https://www.halfwayoregon.org/s/charter-Halfway-ptmd.pdf": "d3a42673ef93ae0edaf5c6a82fa500ccfb68bdb611e13d15f87263860deeb8cb"
+  }
+}

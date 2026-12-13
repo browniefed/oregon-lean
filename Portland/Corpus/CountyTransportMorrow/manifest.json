@@ -1,0 +1,20 @@
+{
+  "book": "CountyTransportMorrow",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT county_of_morrow_tsp_2012",
+      "last": "ODOT county_of_morrow_tsp_2012",
+      "sha256": "092c2fcf1aba33d7972a137caec414ace09022b6242db6873bfe4e051a729440"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/county/county_of_morrow_tsp_2012.pdf": "5cf985b55e9d8f4b0117c97e5c30d276643b8b9febe9e27ce33bda171300a9aa"
+  }
+}

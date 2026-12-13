@@ -1,0 +1,20 @@
+{
+  "book": "TransportMolalla",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_molalla_tsp_2018",
+      "last": "ODOT city_of_molalla_tsp_2018",
+      "sha256": "9888328809ab026f96cdccc2369112a03834b5bb799881490fe12bcf1bbf4930"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_molalla_tsp_2018.pdf": "7270a0be4192007da7c15c8d98906c3dc1390e25ed7c346b3698575a2c1dff26"
+  }
+}

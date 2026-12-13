@@ -1,0 +1,20 @@
+{
+  "book": "TransportIndependence",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_independence_tsp_2007",
+      "last": "ODOT city_of_independence_tsp_2007",
+      "sha256": "4f3426c219675acd343b719b327075bb0169be6fc04eb6a2587b0f3c455cbf4e"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_independence_tsp_2007.pdf": "38180fb0503c0c35b1444821f9098f03b305fefa12d27ebfff10bb0eaa06d1b9"
+  }
+}

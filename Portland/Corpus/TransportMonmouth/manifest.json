@@ -1,0 +1,20 @@
+{
+  "book": "TransportMonmouth",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_monmouth_tsp_2009",
+      "last": "ODOT city_of_monmouth_tsp_2009",
+      "sha256": "eff7b0dc85ac18c3675352e0af5ada7d1b11b2c34a1125379120d49678e0cb55"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_monmouth_tsp_2009.pdf": "58104e36624e6b119df46c5abd737df6b664b635583c1adb8abb99d8a540e3f1"
+  }
+}

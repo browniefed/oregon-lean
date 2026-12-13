@@ -1,0 +1,20 @@
+{
+  "book": "TransportDunesCity",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_dunes_city_tsp_2004",
+      "last": "ODOT city_of_dunes_city_tsp_2004",
+      "sha256": "961ab946c105a0b86e8a3631101029cd968b11d926fbf123e1ed2ccf5571e0e2"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_dunes_city_tsp_2004.pdf": "6e7fb708429121c4e0522084e2f28719023f4dbd9934928368b45b8a9125b1a0"
+  }
+}

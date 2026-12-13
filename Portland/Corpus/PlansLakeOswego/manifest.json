@@ -1,0 +1,23 @@
+{
+  "book": "PlansLakeOswego",
+  "chunks": [
+    {
+      "count": 52,
+      "file": "000.jsonl",
+      "first": "UO 1794/13925",
+      "last": "UO 1794/3226",
+      "sha256": "2785d42e002a0f50cf39ce0ba86c787bcabe4997fe144821747b937a05394876"
+    }
+  ],
+  "distinct": 52,
+  "kinds": {
+    "link": 50,
+    "planning_archive": 2
+  },
+  "records": 52,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/265705ae-55e1-4c82-ba73-a8494e13e80e/content": "bf62a979c5acc8c057980a16d05522ae421485ef354916d6cea44f3554cd523e",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/3e93da0b-1656-41a0-ad17-79cc62bf92a9/content": "cb246d20a3e88fbe7c4bfa35e7a555dfc85bcfbe4c84f5696389da1008561e30",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/f077e9d0-ff32-43b2-a8e4-2d2f63c93a18/content": "92102b2726dd9a04afdd0be7d0697e545ea2931086c40d7008036528d5f5df38"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "book": "CountyPlansCurry",
+  "chunks": [
+    {
+      "count": 21,
+      "file": "000.jsonl",
+      "first": "UO 1794/16460",
+      "last": "UO 1794/8762",
+      "sha256": "3972592b55e80bc8569645546ede8e9294f08a14d7aa6e2d560d8a98a05ab68a"
+    }
+  ],
+  "distinct": 21,
+  "kinds": {
+    "link": 18,
+    "planning_archive": 3
+  },
+  "records": 21,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/3babd786-c7d2-4686-8949-881e7d7bf99e/content": "10db2d8c2822f89d5474fda602a48e12325c08b0df5a8e6645ff8ffe9d660f17",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/c011e645-1fc9-43fb-8c4e-49f5b4313333/content": "24e4de08988ea669ea5ccfc21e4c227049794b61e1743326d3ebc0cdb453b4ec",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/f1e40ae6-9b89-4e11-adf2-2d621b2ee444/content": "2ab9c2e995d823edbd4fbf605842425cfd5f699423b6088481a74439b18572a4"
+  }
+}

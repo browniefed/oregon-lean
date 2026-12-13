@@ -1,0 +1,23 @@
+{
+  "book": "CountyPlansUnion",
+  "chunks": [
+    {
+      "count": 20,
+      "file": "000.jsonl",
+      "first": "UO 1794/16567",
+      "last": "UO 1794/9401",
+      "sha256": "4a019669b77abb5c52286c35032fdbf2a4057909c88a810119b0c57803b3c64f"
+    }
+  ],
+  "distinct": 20,
+  "kinds": {
+    "link": 17,
+    "planning_archive": 3
+  },
+  "records": 20,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/537ec983-4502-4811-bff1-b377410fdb98/content": "01ff713acfab0f51034c67c09eb47daf753e08a134ed4dfedf65689083ee01d7",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/563d895e-184e-4bde-81a1-14da4be4058c/content": "71b32f935e51323b3c5754e3a94d0391d7aba883441da28c9174b1dd86437ab8",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/f3ecf105-adf6-4977-9036-ee12d5ef68a0/content": "8dabb8cadad1e08068be155bf4feadc6f1990703a68fea392a29cd899d95e4ff"
+  }
+}

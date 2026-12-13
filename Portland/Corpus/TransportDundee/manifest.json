@@ -1,0 +1,21 @@
+{
+  "book": "TransportDundee",
+  "chunks": [
+    {
+      "count": 2,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_dundee_main_st_refine_plan_2005",
+      "last": "ODOT city_of_dundee_tsp_2015",
+      "sha256": "b7ed78cd27214b2ead38ffbad8f6c1a6644fa3dfe54b11b727b6f9c070dc27e3"
+    }
+  ],
+  "distinct": 2,
+  "kinds": {
+    "transport_plan": 2
+  },
+  "records": 2,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_dundee_main_st_refine_plan_2005.pdf": "19549823de5ff3f5bdd176a24e8186aeb245b757ae9b6ccc14cb4225e4d6559e",
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_dundee_tsp_2015.pdf": "a7393e01c56dc5e3346733b016ff8f0088760ef8acef96da0086cffe9d87e448"
+  }
+}

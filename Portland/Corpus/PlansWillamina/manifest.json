@@ -1,0 +1,23 @@
+{
+  "book": "PlansWillamina",
+  "chunks": [
+    {
+      "count": 7,
+      "file": "000.jsonl",
+      "first": "UO 1794/14805",
+      "last": "UO 1794/9300",
+      "sha256": "58759388eb2f029008648146a6e0d490125b17f091dd28e0393d57a256b486eb"
+    }
+  ],
+  "distinct": 7,
+  "kinds": {
+    "link": 4,
+    "planning_archive": 3
+  },
+  "records": 7,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/196e9260-ec5b-45fc-bd5c-0f11e9fe56c8/content": "76108ad1b8aac6ffb553058660f17e263bc25cce8303522e46cef1ba8e3f8c82",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/983caae6-ecce-49b0-9e51-ad2fcd056a59/content": "67aed959d9a9e5c25339890ed748a15de008e721d09fa1e26af5d132bf958a05",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/ba0b52f7-e833-4cf2-9b54-efac028796a8/content": "c2b39206bacc57e9fa18bf0a6526a889b719b0dcbf00b95330b86dd42ca0e655"
+  }
+}

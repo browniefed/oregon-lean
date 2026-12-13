@@ -1,0 +1,21 @@
+{
+  "book": "PlansCaveJunction",
+  "chunks": [
+    {
+      "count": 13,
+      "file": "000.jsonl",
+      "first": "UO 1794/13748",
+      "last": "UO 1794/4197",
+      "sha256": "b0d6c2775b5a27f6bee308e13c3d721963aff8f23cb2a18d7d60d9221cdfad55"
+    }
+  ],
+  "distinct": 13,
+  "kinds": {
+    "link": 12,
+    "planning_archive": 1
+  },
+  "records": 13,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/976faf1f-c3e7-489a-85e5-f63d561d9912/content": "9730d8901e773d0f216db0435dfa1f845522c2ab7abd8e415cfda361c3262cfe"
+  }
+}

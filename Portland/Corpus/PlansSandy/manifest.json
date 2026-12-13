@@ -1,0 +1,26 @@
+{
+  "book": "PlansSandy",
+  "chunks": [
+    {
+      "count": 38,
+      "file": "000.jsonl",
+      "first": "UO 1794/14071",
+      "last": "UO 1794/6082",
+      "sha256": "bccac782e97cab074522ca220009ed6d6f2ffd88d6647778db2a573e0c33d717"
+    }
+  ],
+  "distinct": 38,
+  "kinds": {
+    "link": 34,
+    "planning_archive": 4
+  },
+  "records": 38,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/00fddf93-7027-441c-88bf-61422948ae65/content": "6855dfa32525bae6be64d420b1d790c78b79c83a5b4b724e7f06bd774a5923f2",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/1c9fec5d-4faa-4276-8f92-6da3d3a4b746/content": "3f0bebdb433c472409b7ab73aaee4b3e3232c6b4c07d7b0282f913d58bb19539",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/82d00ef8-b118-4b95-b7a3-85ba60a7c59c/content": "4fef0ea8dbe8dadde2c711de42eb0b75628707f26d366d06bf728fc0392bc8fe",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/97d06c59-dcc4-42f6-9269-193c50db27d0/content": "936c5bacfa408c2aba541a0ea251668ba3d75b953ccf3c96833a73b9cef2f5ca",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/984cc2b3-7dc9-4d0d-8d36-4d17b773e282/content": "f17425f95746b945b39ec449f520105a66a6b0579582f48dada635487421c14d",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/d246246d-d9ba-4038-ae58-63c6d2e48469/content": "23b47507eef5b238cdaa823b9368e446e1af606dc43554d8b725f5c518543e7b"
+  }
+}

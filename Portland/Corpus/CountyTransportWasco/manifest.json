@@ -1,0 +1,20 @@
+{
+  "book": "CountyTransportWasco",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT county_of_wasco_tsp_2009",
+      "last": "ODOT county_of_wasco_tsp_2009",
+      "sha256": "c2556a8706eaf1071948f824b7b6000039f6442fccebe07a4e155a61d8728b71"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/county/county_of_wasco_tsp_2009.pdf": "35d7f2f114ae97cc1f3c0cccebbf855855881e3de2920d3a55721ffd71be4b78"
+  }
+}

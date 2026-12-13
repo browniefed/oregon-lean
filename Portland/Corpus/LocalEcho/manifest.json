@@ -1,0 +1,29 @@
+{
+  "book": "LocalEcho",
+  "chunks": [
+    {
+      "count": 9,
+      "file": "000.jsonl",
+      "first": "Publication 04102ab3af6a737a",
+      "last": "Publication fa0d29027dd077f5",
+      "sha256": "280221d2fa054dc1d3e70b310477f7b0293229ce4c4e3fb03341b29433b92bb7"
+    }
+  ],
+  "distinct": 9,
+  "kinds": {
+    "local_ocr": 1,
+    "local_pdf": 8
+  },
+  "records": 9,
+  "sources": {
+    "https://storage.googleapis.com/juniper-media-library/503/2026/02/Administrative-Regulations.pdf": "c3d35145cdedcac7b9e3e6a8e145f7cb314ab31b9902e4438e51fae76631a40d",
+    "https://storage.googleapis.com/juniper-media-library/503/2026/02/Building-Regulations.pdf": "45cd2a066d89a49eac0359b2f7faf4d0922f550b913d3e8e02c618278abde091",
+    "https://storage.googleapis.com/juniper-media-library/503/2026/02/Business-Regulations.pdf": "5b011cb07df3ffbd665d803d5146448d04fb91d04934272b8456b6931ae87403",
+    "https://storage.googleapis.com/juniper-media-library/503/2026/02/Comprehensive-Plan.pdf": "e271a375a7bc8a5617c897b6672e441920436d7b77d39193ce80a58ee0a2aa74",
+    "https://storage.googleapis.com/juniper-media-library/503/2026/02/Echo-City-Charter.pdf": "56b500019a3b37286062b6c98062ef013d91041a55eded28a4ce630763618d40",
+    "https://storage.googleapis.com/juniper-media-library/503/2026/02/Health-and-Sanitation.pdf": "04102ab3af6a737aa37cb6676819533700488c0aa762e583c57ebe8a7209b667",
+    "https://storage.googleapis.com/juniper-media-library/503/2026/02/Police-Regulations.pdf": "3d0e0ec66d83e058be6dccb36cb3252af551686bc63f4c0c25fbde27a08535d7",
+    "https://storage.googleapis.com/juniper-media-library/503/2026/02/Public-Ways-and-Property.pdf": "fa0d29027dd077f5846dc213a9a60bc002c076b3a6e36034d8d0bfcf62fefa25",
+    "https://storage.googleapis.com/juniper-media-library/503/2026/02/Zoning-Administration.pdf": "55f80e3348cdbd0d8c7557407869f6a5ff48f31c180acfb3f0b295636d82105e"
+  }
+}

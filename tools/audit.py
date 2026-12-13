@@ -18,10 +18,30 @@ RULES = {"AdministrativeRules", "OctoberRules"}
 with (OUT / "municipal-index.csv").open() as f:
     METRO = {r["book"] for r in csv.DictReader(f)} | {"Clackamas", "Gresham"}
 
+LOCAL_NAMES = {}
+LOCAL_CODE = {}
+for table, field in [("cities", "city"), ("counties", "county")]:
+    with (OUT / (table + ".csv")).open() as f:
+        for r in csv.DictReader(f):
+            for col in ["code_book", "publication_book", "archive_book", "transport_book"]:
+                book = r[col]
+                if not book:
+                    continue
+                LOCAL_NAMES[book] = r[field] + ", OR"
+                if r["code_book"] == "CityCode":
+                    CITY.add(book)
+                else:
+                    METRO.add(book)
+                    LOCAL_CODE[book] = r["code_book"] or field + "/" + r["slug"]
+                if col in ("archive_book", "transport_book"):
+                    ARCHIVE.add(book)
+
 
 def jurisdiction(book):
     if book in CITY:
         return "Portland, OR"
+    if book in LOCAL_NAMES:
+        return LOCAL_NAMES[book]
     if book == "Clackamas":
         return "Clackamas County, OR"
     if book in METRO:
@@ -35,7 +55,7 @@ def scope(book, citation):
     if book == "GreshamSections":
         return "Gresham"
     if book in METRO and not citation.startswith(("OAR ", "ORS ", "ORCP ", "PCC ", "Charter ")):
-        return book
+        return LOCAL_CODE.get(book, book)
     return "shared"
 
 
@@ -93,10 +113,63 @@ LOCAL_SECTION = re.compile(r"(?<![\w.-])(\d{1,2}[A-Z]?\.\d{2,3}\.\d{2,4}(?:\.\d+
 TMC = re.compile(r"(?<![\w.-])(\d{1,2}-\d{1,3}-\d{3})(?!\d)")
 
 
+# Expanded local patterns apply only to the new jurisdictions. Two-part
+# numbers need a section marker so ORS citations and decimals stay separate.
+CITY_NUMBER = re.compile(
+    r"(?<![\w.-])(\d{1,3}[A-Z]?\.\d{1,3}[A-Z]?\.\d{1,4}[A-Z]?(?:\.\d+)*|\d{1,2}-\d{1,2}[A-Z]?-\d{1,3}[A-Z]?)(?![\w-]|\.\d)"
+)
+SHORT_SECTION = re.compile(
+    r"(?:§+|\b[Ss]ec(?:tion)?[s.]?)\s+(\d{1,3}[A-Z]?\.\d{2,4}[A-Z]?)(?!\w|\.\d)"
+)
+
+LABELED = re.compile(
+    r"(?:§+|\bsec(?:tions?|s?\.)?|\b[A-Z]{1,6}(?:MC|DC|CC|ZC)|\b(?:under|per|see|pursuant to|subject to|through|chapter|subsections?))\s*$",
+    re.I,
+)
+HYPHEN_CODES = {
+    "CityFlorence",
+    "CityOntario",
+    "CityNyssa",
+    "CityMiltonFreewater",
+    "CityUmatilla",
+    "CityClatskanie",
+    "CityHeppner",
+    "CityJohnDay",
+}
+DOCUMENT_KINDS = {"local_pdf", "local_ocr", "planning_archive", "transport_plan", "transport_ocr"}
+
+
+def ambiguity(book, kind, text, m):
+    if kind not in DOCUMENT_KINDS and not book.startswith("City"):
+        return ""
+    if m.re is SHORT_SECTION or LABELED.search(text[max(0, m.start(1) - 36) : m.start(1)]):
+        return ""
+    if kind in DOCUMENT_KINDS:
+        return "unlabeled document number"
+    if "-" in m[1]:
+        if book not in HYPHEN_CODES:
+            return "unconfirmed hyphenated number"
+        if re.fullmatch(r"(?:0?[1-9]|1[0-2])-(?:0?[1-9]|[12]\d|3[01])-\d{2}", m[1]):
+            return "possible date"
+    return ""
+
+
 def references(book, text):
     if book in METRO:
-        for m in (TMC if book == "Tualatin" else LOCAL_SECTION).finditer(text):
-            yield "", m
+        local = LOCAL_CODE.get(book, book)
+        expanded = local.startswith("City") or local.startswith(("city/", "county/"))
+        patterns = (
+            [CITY_NUMBER, SHORT_SECTION]
+            if expanded
+            else [TMC if local == "Tualatin" else LOCAL_SECTION]
+        )
+        for pattern in patterns:
+            for m in pattern.finditer(text):
+                if pattern is SHORT_SECTION and re.search(
+                    r"\bORS\s*$", text[max(0, m.start() - 10) : m.start()]
+                ):
+                    continue
+                yield "", m
     for k, pattern in PATTERNS.items():
         bare = (k == "PCC" and book in CITY) or (k == "OAR" and book in RULES)
         if (
@@ -214,6 +287,24 @@ def fee_schedule():
             previous = num
 
 
+def local_state_references():
+    """One missing state target per municipal source, excluding planning archives."""
+    seen = set()
+    with (OUT / "unmatched.csv").open() as src, (OUT / "local-priority.csv").open("w") as dest:
+        rows = csv.DictReader(src)
+        out = csv.DictWriter(dest, fieldnames=rows.fieldnames, lineterminator="\n")
+        out.writeheader()
+        for row in rows:
+            if row["jurisdiction"] == "Oregon" or row["category"] != "no_match":
+                continue
+            if row["book"] in ARCHIVE or not row["target"].startswith(("ORS ", "OAR ", "ORCP ")):
+                continue
+            key = (row["book"], row["source"], row["target"], row["source_url"])
+            if key not in seen:
+                out.writerow(row)
+                seen.add(key)
+
+
 def main():
     OUT.mkdir(exist_ok=True)
     targets = defaultdict(list)
@@ -239,7 +330,9 @@ def main():
     ]
     with (OUT / "review.csv").open("w", newline="") as f, (OUT / "unmatched.csv").open(
         "w", newline=""
-    ) as u:
+    ) as u, (OUT / "document-numbers.csv").open("w", newline="") as ambiguous:
+        other = csv.writer(ambiguous, lineterminator="\n")
+        other.writerow(["book", "source", "as_printed", "file", "line", "record_offset", "reason"])
         w = csv.writer(f, lineterminator="\n")
         unmatched = csv.writer(u, lineterminator="\n")
         w.writerow(columns)
@@ -263,12 +356,21 @@ def main():
                     continue
                 key = (scope(book, target), target)
                 kinds = targets.get(key, [])
+                if not k and not kinds and (reason := ambiguity(book, row["kind"], text, m)):
+                    other.writerow(
+                        [book, row["citation"], m[1], str(path), line, m.start(1), reason]
+                    )
+                    continue
                 in_history = history >= 0 and m.start(1) > history
                 if in_history and kinds:
                     continue
                 status = classify(kinds, target, in_history)
                 if not kinds:
-                    if key in missing_body:
+                    if row["kind"] == "planning_guidance":
+                        status = "guidance_no_match"
+                    elif row["kind"] in ("planning_archive", "transport_plan", "transport_ocr"):
+                        status = "archive_no_match"
+                    elif key in missing_body:
                         status = "missing_body"
                     elif book in ("Gresham", "Gladstone") and not k:
                         status = "chapter_only"
@@ -351,3 +453,4 @@ def main():
 if __name__ == "__main__":
     main()
     fee_schedule()
+    local_state_references()

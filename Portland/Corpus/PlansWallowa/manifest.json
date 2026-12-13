@@ -1,0 +1,21 @@
+{
+  "book": "PlansWallowa",
+  "chunks": [
+    {
+      "count": 2,
+      "file": "000.jsonl",
+      "first": "UO 1794/4531",
+      "last": "UO 1794/9140",
+      "sha256": "c32863e31ba991766fabc3c78130f3a58dc1d0c753fa1b6d96dd5ad4fa8406d5"
+    }
+  ],
+  "distinct": 2,
+  "kinds": {
+    "planning_archive": 2
+  },
+  "records": 2,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/18282d67-1490-4835-abf6-9e4377ff65db/content": "5b8c50b6225cabf374369242e78458b0fbe82fb33990da1613370b095d9c3f7a",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/a150d05a-4d92-4094-a6eb-04d1c40fb8d8/content": "aea1a64d2bddabe909f561c859bc8f8601bafe8d1ae4b8eb4a3d5d6c24a14a63"
+  }
+}

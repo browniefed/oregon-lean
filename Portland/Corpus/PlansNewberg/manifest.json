@@ -1,0 +1,28 @@
+{
+  "book": "PlansNewberg",
+  "chunks": [
+    {
+      "count": 68,
+      "file": "000.jsonl",
+      "first": "UO 1794/1373",
+      "last": "UO 1794/9106",
+      "sha256": "f6d9a7be10d3b2d1ad6b031033bd82666c7767d0527c329caa5a1876af898765"
+    }
+  ],
+  "distinct": 68,
+  "kinds": {
+    "link": 63,
+    "planning_archive": 5
+  },
+  "records": 68,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/1f964f27-9c30-4426-9927-62a8627ba687/content": "8bc8a3ba5f2adc887b1b0f71f87f57eff48d1bedc2cba0ec99f66f35e5849a54",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/22860a93-4b56-4576-b802-0c6ada60761a/content": "3971e0162872e4bb05d59af859a33847eb4be6b9d4d281da380e3ab23b63ad0b",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/25a4fbaf-0498-4067-b2e4-aab9fc41354d/content": "b3208170483dc8b79559294e7fcceb9213c29f6acd28e7e7fe1af6d715b3c226",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/3094d828-7438-4d5c-89e6-5ce0fdf5c2cd/content": "9d7a106bf07862c37be87b538cf0feafe82d4525c76a0499ce9ec37f1a797abd",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/787cfe3b-5f6f-4eaf-bd3e-98968752ee81/content": "a025011abc83d000e09b82bc9a411fb39ce1ebc4195af461c8c19d70637be976",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/7a97ea04-e105-425b-a927-392cdf5b25b6/content": "894ae7e45717b72008a4fdd6f99edc0b86cc8e20e771632f25173952a375aaaa",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/9b73d88c-7d8a-4af5-aac5-d0e9d5a6eb29/content": "d1970378b5414cc36d2fe280e39def4be7bb39ec9bb7a648bd619ee83519a9f2",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/dc3b9a0d-cbdf-4a1a-b4b5-3177d38c886f/content": "17e593de578e0771f2d6b46e9a060a3ae8a2c9585d1936332fff723d074252ef"
+  }
+}

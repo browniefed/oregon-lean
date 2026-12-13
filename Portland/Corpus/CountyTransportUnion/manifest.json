@@ -1,0 +1,22 @@
+{
+  "book": "CountyTransportUnion",
+  "chunks": [
+    {
+      "count": 2,
+      "file": "000.jsonl",
+      "first": "ODOT county_of_union_bikeped_1996",
+      "last": "ODOT county_of_union_tsp_1999",
+      "sha256": "1ca24bb00406de12d758f782a792556e011503183a9afe940c0fb366d4430b24"
+    }
+  ],
+  "distinct": 2,
+  "kinds": {
+    "transport_ocr": 1,
+    "transport_plan": 1
+  },
+  "records": 2,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/county/county_of_union_bikeped_1996.pdf": "f271e8968bd04f38179e0388313a6da3075c578753e7086ffda9e5041c490190",
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/county/county_of_union_tsp_1999.pdf": "acd08b73ef7351c3b1575a21b09c6ecc637a2be40dda14cbb79654281b3ec29b"
+  }
+}

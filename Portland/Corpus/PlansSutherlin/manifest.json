@@ -1,0 +1,23 @@
+{
+  "book": "PlansSutherlin",
+  "chunks": [
+    {
+      "count": 15,
+      "file": "000.jsonl",
+      "first": "UO 1794/14120",
+      "last": "UO 1794/8817",
+      "sha256": "e42a3d71101fd9e5dc59b901bd943597ec4dc4a3aaaf5cddf5eb8b59eeeeba61"
+    }
+  ],
+  "distinct": 15,
+  "kinds": {
+    "link": 12,
+    "planning_archive": 3
+  },
+  "records": 15,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/7cd9dbc1-af86-4b4c-91fb-21555417e9dd/content": "07ac85386044963c8705065bbd666b4e3c0e7bf7c55d01847947d02ab1d20662",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/93974c14-b95f-46f8-a111-ab9547639002/content": "a3e179f1689e474675bccd5be9ee8d62b6800bc5751ee5326bdcd4a117c576a7",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/d3ab4afc-0549-40a8-8a74-f5152a511728/content": "5478218381d58b6fc34286337f6cdbe1a4ed72382d6e967b08a79646f8c6f1da"
+  }
+}

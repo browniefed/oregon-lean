@@ -1,0 +1,21 @@
+{
+  "book": "TransportJohnDay",
+  "chunks": [
+    {
+      "count": 2,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_john_day_lsnp_2009",
+      "last": "ODOT city_of_john_day_tsp_1996",
+      "sha256": "b21b04b836aab1143bcd0f41ea1adbb162b09dcd4783eafc71c18aaab2adfd24"
+    }
+  ],
+  "distinct": 2,
+  "kinds": {
+    "transport_plan": 2
+  },
+  "records": 2,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_john_day_lsnp_2009.pdf": "746dc9cd05b5fb694b4a47165419baa5635a6b926283bcc7071f561ff231b815",
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_john_day_tsp_1996.pdf": "d06a6e29a15a9bf259f25189cc96456ecf5537b47dd2b27cae605c89aa89e6d7"
+  }
+}

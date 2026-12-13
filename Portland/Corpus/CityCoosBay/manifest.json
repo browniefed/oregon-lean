@@ -1,0 +1,29 @@
+{
+  "book": "CityCoosBay",
+  "chunks": [
+    {
+      "count": 838,
+      "file": "000.jsonl",
+      "first": "1.01.010",
+      "last": "3.30.160",
+      "sha256": "79a93ba47301d06982136403b2b259732711fe34f9a474e08bfcaeba6ada1371"
+    },
+    {
+      "count": 574,
+      "file": "001.jsonl",
+      "first": "3.30.170",
+      "last": "Doc search_form.html%3A%3A0%3A%3ASearch_Code",
+      "sha256": "5fa3a28f9e5e802ce67a71e05534bb2ae5052378ac7941e22443093765eccce1"
+    }
+  ],
+  "distinct": 1412,
+  "kinds": {
+    "history": 20,
+    "secondary": 1392
+  },
+  "records": 1412,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/2410223_html.parquet": "843ad7bc4d6356f1761ce2d81e9c53eb023e6c8fb71287c59478ac138dcd9bab",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/metadata/2410223.json": "808e76b63f9f1acf8e454be3641f297a8d34442cafbbb7ad09e75b21d76f345e"
+  }
+}

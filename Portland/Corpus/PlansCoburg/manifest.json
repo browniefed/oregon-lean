@@ -1,0 +1,24 @@
+{
+  "book": "PlansCoburg",
+  "chunks": [
+    {
+      "count": 13,
+      "file": "000.jsonl",
+      "first": "UO 1794/14262",
+      "last": "UO 1794/3841",
+      "sha256": "41ea918cbc549a0155d8cd111f60a0f31d9d16b31c6533e34ce391c72cb0c601"
+    }
+  ],
+  "distinct": 13,
+  "kinds": {
+    "link": 10,
+    "planning_archive": 3
+  },
+  "records": 13,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/2754e9f2-e56c-4c3b-8d41-6430cd047905/content": "de7efbf19cf34e48024c57e6bdeff59bf7f238284218533e1d2c74b4b913bc00",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/59b8da10-6f99-42a3-ba18-be0ecd7a2f76/content": "1cf668abe6fc6f4fef44c46067c244af244d7c3a1da92c5d3b0dd612bbe86234",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/64b29afc-c68f-47e7-9b16-c1135670c731/content": "36f2fb8df0faa9dbc4c1806ec0c37010e4b3cb155a3132025156ffbba564ddb9",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/ed62953a-3da1-4b54-b8b9-8bec15b73bbf/content": "d0bfb3759f786e36c6e6164c8270f225d19db70b8bbf7db79c7a3e9c63866af6"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "book": "TransportElkton",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_elkton_te_1997",
+      "last": "ODOT city_of_elkton_te_1997",
+      "sha256": "38f0e1c5d01d451d1bd9632516127502f53f6edcbd90f29d7e3aa6aec01df3fd"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_elkton_te_1997.pdf": "10bbbedc0304c922b87eef801c32759d17b817d4bb843ebc5c3c4ebf54535add"
+  }
+}

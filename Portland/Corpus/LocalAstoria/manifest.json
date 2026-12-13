@@ -1,0 +1,20 @@
+{
+  "book": "LocalAstoria",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "Publication c96be63f58eb98dd",
+      "last": "Publication c96be63f58eb98dd",
+      "sha256": "216dbbb12412d4e332bc2f4957cc90262d0e35871252be157c76819e898ad82b"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "local_pdf": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.astoria.gov/assets/dept_1/pm/pdf/City Council/current charter 2024.pdf": "c96be63f58eb98dddd80ef80246251c9e281218a2e48573ea17cf4ffe443f99a"
+  }
+}

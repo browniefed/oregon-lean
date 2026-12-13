@@ -1,0 +1,21 @@
+{
+  "book": "PlansIone",
+  "chunks": [
+    {
+      "count": 3,
+      "file": "000.jsonl",
+      "first": "UO 1794/14358",
+      "last": "UO 1794/4250",
+      "sha256": "c13933b1a0fd2165e0995e81a458239dc51edcd87cac466f1fcee6d65bf472e1"
+    }
+  ],
+  "distinct": 3,
+  "kinds": {
+    "link": 2,
+    "planning_archive": 1
+  },
+  "records": 3,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/31ce2260-300c-41d7-ba47-3645e14f3edc/content": "4771f3df20aabfffd036d0e7923e6d428190d2f54ce734a6c409ccdae51a272c"
+  }
+}

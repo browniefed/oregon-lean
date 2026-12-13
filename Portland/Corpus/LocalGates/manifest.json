@@ -1,0 +1,22 @@
+{
+  "book": "LocalGates",
+  "chunks": [
+    {
+      "count": 2,
+      "file": "000.jsonl",
+      "first": "Publication 16bc0e695ae3b6b6",
+      "last": "Publication 3fbc7152ac0d464b",
+      "sha256": "fb0b7eb037ebd8a5e8420c64780195f1e263560eaaa1b671f098e13871be123b"
+    }
+  ],
+  "distinct": 2,
+  "kinds": {
+    "local_ocr": 1,
+    "local_pdf": 1
+  },
+  "records": 2,
+  "sources": {
+    "https://static1.squarespace.com/static/6113e3f312fe4244220a0a01/t/6729211038263c4176ec6de8/1730748690965/2024%2BZoning%2BORD%2B237%2BFinal.pdf": "3fbc7152ac0d464bc71366e2fb6c3bda80c424a789ebc30848cb2e8e93b4fa87",
+    "https://www.cityofgates.com/s/Zoning-ORD-121-CURRENT.pdf": "16bc0e695ae3b6b647663b5972cb960d6bb82185fa690e82ea2ac44516ba5a1d"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "book": "TransportVeneta",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_veneta_tsp_2019",
+      "last": "ODOT city_of_veneta_tsp_2019",
+      "sha256": "76b8d42d27c4a7c30c2ec103ba21e3ff5a68f37a4d8423786ce3d98d6dc63240"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_veneta_tsp_2019.pdf": "61a99199978a2ed301b5618080e610de1fb4dadf175aa716118ed1bac512a03f"
+  }
+}

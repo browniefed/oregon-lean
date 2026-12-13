@@ -1,0 +1,20 @@
+{
+  "book": "TransportLowell",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_lowell_te_2005",
+      "last": "ODOT city_of_lowell_te_2005",
+      "sha256": "aadea9d9295bb7e943e23e45c8ed20adb70422660bc93f66b5778e9c4a39cf3d"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_lowell_te_2005.pdf": "e8ed0dc09d4ed8e0f52a3a3cfbd6a110ddf838924fff9d28180857e3f4a7a638"
+  }
+}

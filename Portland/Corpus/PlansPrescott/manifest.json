@@ -1,0 +1,20 @@
+{
+  "book": "PlansPrescott",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "UO 1794/15689",
+      "last": "UO 1794/15689",
+      "sha256": "a683c78e721cee83efd46740706dabe4167a75a21e32b08006dc359ea988f721"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "planning_archive": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/012f8eea-6db3-4962-9e64-c75e9e759763/content": "e4ed327dff0c6c8228ee10e42aa895b5833b94fd5d26c625afc66789b36feea8"
+  }
+}

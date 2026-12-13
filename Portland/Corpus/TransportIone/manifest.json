@@ -1,0 +1,20 @@
+{
+  "book": "TransportIone",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_ione_tsp_1999",
+      "last": "ODOT city_of_ione_tsp_1999",
+      "sha256": "0ebdfe804f152df6374df83979d2254e7138e7a6522cf71319124992fc19ac50"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_ione_tsp_1999.pdf": "619f43223a15598596e34b158fb934a4f994475d37bb42490552c50857f54c9e"
+  }
+}

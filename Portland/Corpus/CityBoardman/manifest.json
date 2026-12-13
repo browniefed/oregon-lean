@@ -1,0 +1,23 @@
+{
+  "book": "CityBoardman",
+  "chunks": [
+    {
+      "count": 641,
+      "file": "000.jsonl",
+      "first": "1.01.010",
+      "last": "Doc SUHITA",
+      "sha256": "2e0b4eed73fe9c8bf2f29e498e1dfc97e64c8160c07f472e26d82a5198cbdaf5"
+    }
+  ],
+  "distinct": 640,
+  "kinds": {
+    "heading": 65,
+    "history": 15,
+    "secondary": 561
+  },
+  "records": 641,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/2409873_html.parquet": "b839d95ea88f461aa22d830ac9e80197e5681c3797c5eee862a9bcb00a5aa05b",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/metadata/2409873.json": "a7f505937e0457f4fbbe0c038b22c566606cab95977226b125209cc4dcad349d"
+  }
+}

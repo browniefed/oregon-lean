@@ -1,0 +1,20 @@
+{
+  "book": "PlansHuntington",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "UO 1794/4248",
+      "last": "UO 1794/4248",
+      "sha256": "86a820b1426aa9036d145332f716b2143c3c09eb817c42c212d20b2a4d000fc6"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "planning_archive": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/17e99cc5-b433-48b4-9eb0-de4925d25c7e/content": "1bff402a9311d0461435aca46abe81deaa47a732e5e8fb91bba0f95d85de09c9"
+  }
+}

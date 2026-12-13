@@ -1,0 +1,20 @@
+{
+  "book": "LocalBeaverton",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "Publication 40a12ac0ec8678c9",
+      "last": "Publication 40a12ac0ec8678c9",
+      "sha256": "3455963a01cafc5c6fa44b576f1a8ad24788086ccbec6950a395e474406b85a4"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "local_pdf": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://content.civicplus.com/api/assets/69835293-0f01-415d-9223-3b8bffab5a7d": "40a12ac0ec8678c957f38de974ec70f317029daa0108a086f9ff0b61ce81ba53"
+  }
+}

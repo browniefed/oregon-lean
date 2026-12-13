@@ -1,0 +1,20 @@
+{
+  "book": "TransportSheridan",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_sheridan_tsp_1999",
+      "last": "ODOT city_of_sheridan_tsp_1999",
+      "sha256": "e94f6a03dd575486e7493c4f4c194fc918f533727da55c910a14a5b54de36705"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_sheridan_tsp_1999.pdf": "ec3d10e1645a5b259e5ea7bee0f7f214de72d49819448540159dbca47828cc94"
+  }
+}

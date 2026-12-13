@@ -1,0 +1,20 @@
+{
+  "book": "CountyTransportPolk",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT county_of_polk_tsp_2009",
+      "last": "ODOT county_of_polk_tsp_2009",
+      "sha256": "299b75f016de86ed7cac0e404d057389a2f6b6957618ddea68727c0ea341f220"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/county/county_of_polk_tsp_2009.pdf": "72a636460524a084b451fd760d61710becf44c547afb81a9288a9f932bcd2975"
+  }
+}

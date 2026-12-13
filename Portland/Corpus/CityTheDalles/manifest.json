@@ -1,0 +1,30 @@
+{
+  "book": "CityTheDalles",
+  "chunks": [
+    {
+      "count": 855,
+      "file": "000.jsonl",
+      "first": "1-1",
+      "last": "4.12.020",
+      "sha256": "85b3f55b763e4ce3f4b69bd0960ff1b4da31efe68f48c92e2cfd07fde99f72c8"
+    },
+    {
+      "count": 674,
+      "file": "001.jsonl",
+      "first": "4.12.030",
+      "last": "Doc 51189364",
+      "sha256": "aed964d2b74e7ca5b6b5b19d9681924a1c0dd0d7d63330ab4a14d460712d9a04"
+    }
+  ],
+  "distinct": 1529,
+  "kinds": {
+    "heading": 212,
+    "history": 6,
+    "secondary": 1311
+  },
+  "records": 1529,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/2412059_html.parquet": "bfa4796b980326be331126c9f61e1e47b3444edc5531adc5be408db7baa046ab",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/metadata/2412059.json": "edb9f496a53aa7e5f2fd6ae4c61b695d9d32b66bba7b297dad712e99d55c1fef"
+  }
+}

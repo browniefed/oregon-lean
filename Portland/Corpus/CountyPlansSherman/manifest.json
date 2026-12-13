@@ -1,0 +1,24 @@
+{
+  "book": "CountyPlansSherman",
+  "chunks": [
+    {
+      "count": 15,
+      "file": "000.jsonl",
+      "first": "UO 1794/16552",
+      "last": "UO 1794/9297",
+      "sha256": "88d2154999ead8d154440ffa62ed826f43b3d733ef1919cb8656507ba8bacdfb"
+    }
+  ],
+  "distinct": 15,
+  "kinds": {
+    "link": 11,
+    "planning_archive": 4
+  },
+  "records": 15,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/2729a3a1-3120-4804-839c-88890aa191b7/content": "f3368c27f25406cbb3c5c5d2f87b39fddc6469a3c12ba5af16039aecb9986cf1",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/c4c9877c-5f69-480b-801f-8dcb57d71fe3/content": "7005232ae8384d305ed89c250574496f2f4b95283abde74fecfab541a727c13b",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/edbcd52f-c463-44fc-b101-34198a55dde7/content": "fcac1b0d294193f64ad9bc2feadda060e07ad6434252e5259d852ef063b3d34d",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/ef106ba9-31ac-4aeb-ab46-4bf63a231f68/content": "bd7572f38a2484d37d7a337dcfaa54652eb07d68e2bb79e5157812573ec58965"
+  }
+}

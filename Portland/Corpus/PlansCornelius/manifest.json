@@ -1,0 +1,24 @@
+{
+  "book": "PlansCornelius",
+  "chunks": [
+    {
+      "count": 16,
+      "file": "000.jsonl",
+      "first": "UO 1794/1357",
+      "last": "UO 1794/4194",
+      "sha256": "92d936d4973380e110aaada00e045e80284bf5724c50e17a203aca83bb0f2f12"
+    }
+  ],
+  "distinct": 16,
+  "kinds": {
+    "link": 12,
+    "planning_archive": 4
+  },
+  "records": 16,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/5590efd2-c442-4576-acbd-85e69b019d8a/content": "9bffde01deb44baf6676bf676b23181b49231e781c9f9ffdf85537083c5b25c3",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/9d8c0977-7c77-4931-86a1-af79b251bcb6/content": "cea49af5b3ca0cac94cf5f764e956b76b44e6ef9ed5cd70643aeffa324e6f012",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/cfc229d2-3e9f-42f2-b829-58ffdab6aa6f/content": "30892ca9a55d9c26d2485d149b7508ec88a07fd42ca365e457157a5e1b07b578",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/d575ef2e-0832-4a0d-8fb4-ec7f9705221c/content": "9efe80fbb31e61a2f62db6c3e3b8247bcf75ed504fa15010daa46cf9269a7028"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "book": "TransportJefferson",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_jefferson_tsp_2022",
+      "last": "ODOT city_of_jefferson_tsp_2022",
+      "sha256": "9660dc1cdd9836fa3c774550c82bb7901dbcaf36ae5b4b7e8a96c3442e191296"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_jefferson_tsp_2022.pdf": "3accfc2bafac6139bcda279d031b748d98de1d419f0a30e4da795a080ae3d14d"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "book": "CountyPlansDouglas",
+  "chunks": [
+    {
+      "count": 77,
+      "file": "000.jsonl",
+      "first": "UO 1794/16477",
+      "last": "UO 1794/4144",
+      "sha256": "0f268dbd5c9254c1a5b19234c80427abf850b99261dbf61215abc775edcec50d"
+    }
+  ],
+  "distinct": 77,
+  "kinds": {
+    "link": 75,
+    "planning_archive": 2
+  },
+  "records": 77,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/7b3c0b82-d9bd-43f5-bee3-6eae86b4cc8e/content": "8f1379e0329c609301dc25e503d389686d98e08731da14cd5f8523a7ff087e24",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/9196c57f-0553-4af2-bb6d-f9aac28c3ea0/content": "29f093aab08b05bab9d93d666df30617f54c4d9dd03715e4f4c98eefd4f47243",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/b0bb49cb-6476-4d39-901a-d308d0961d5d/content": "3683fae2e0cd58a67fbdad35e96589f00134385bb94f077a1e4f70ab7cf19bf8",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/df416356-0ffd-400c-ab21-5c368454011f/content": "f3eeb29c84bb111a43cc54ea2150030c816b5d7d298fab6391007a88055a1445"
+  }
+}

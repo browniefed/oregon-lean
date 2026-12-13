@@ -1,0 +1,20 @@
+{
+  "book": "TransportScottsMills",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_scotts_mills_te_2002",
+      "last": "ODOT city_of_scotts_mills_te_2002",
+      "sha256": "eee6fc2d9b5e082a7c0242ba19d55ae7dc7c34ec84a9184ac7b4ec3db30b0eab"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_scotts_mills_te_2002.pdf": "c3655e3bd356e6604b4031e3394f982c8faa29354984831fbe2493c2441ea216"
+  }
+}

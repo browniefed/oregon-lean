@@ -1,0 +1,21 @@
+{
+  "book": "TransportEnterprise",
+  "chunks": [
+    {
+      "count": 2,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_enterprise_bike_ped_plan_1995",
+      "last": "ODOT city_of_enterprise_tsp_1999",
+      "sha256": "3db74dc9e2fa33b63add50d5860407f384c18e7881d2864b8f742a364bb98bee"
+    }
+  ],
+  "distinct": 2,
+  "kinds": {
+    "transport_plan": 2
+  },
+  "records": 2,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_enterprise_bike_ped_plan_1995.pdf": "fcfdfea854e3d1a46e36e762a03a674b18c634ff4f871675b872e1c1d0d93047",
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_enterprise_tsp_1999.pdf": "f46ef10bd443808b754da1b0a445bd90c80ee6b7375e5ff4aae9d3b11ab90d9c"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "book": "CityCanyonville",
+  "chunks": [
+    {
+      "count": 1106,
+      "file": "000.jsonl",
+      "first": "1.01.010",
+      "last": "Doc TIT9PUPEMOWE_CH9.44PUADSY",
+      "sha256": "abdd789b3c1f00da1c0a20ad39e1a146541bac7ca4e1cb9e4bf0ed4e222fa016"
+    }
+  ],
+  "distinct": 1106,
+  "kinds": {
+    "heading": 57,
+    "history": 22,
+    "missing_body": 527,
+    "secondary": 500
+  },
+  "records": 1106,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_3/2409980_html.parquet": "e07ff419771463091f83e96650cd7dbf8dc7c993556c00953e09ac4464b9acb8"
+  }
+}

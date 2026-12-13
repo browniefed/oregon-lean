@@ -1,0 +1,20 @@
+{
+  "book": "TransportMerrill",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_merrill_te_1980",
+      "last": "ODOT city_of_merrill_te_1980",
+      "sha256": "0c95dcc18c0fbfaa3aa5a9a444265413de33a3c813078de7ad9c24e0b77aaf7c"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_ocr": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_merrill_te_1980.pdf": "4d2be240d717203596ca37e23d8543bda21d1d1ae3686328e740168743ebbc0e"
+  }
+}

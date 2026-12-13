@@ -1,0 +1,21 @@
+{
+  "book": "PlansMoro",
+  "chunks": [
+    {
+      "count": 5,
+      "file": "000.jsonl",
+      "first": "UO 1794/13973",
+      "last": "UO 1794/4689",
+      "sha256": "f7a8430fd59c7bcfa8d508102b9c980ff4043db9960f5e501e165f5e6549bb73"
+    }
+  ],
+  "distinct": 5,
+  "kinds": {
+    "link": 4,
+    "planning_archive": 1
+  },
+  "records": 5,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/3eaaac64-ddce-44cd-bd78-25dfbd0f757d/content": "29cc3c393e649e29708f87936c32d7447f07b1087fb4a3922ffc12bda0c0d11e"
+  }
+}

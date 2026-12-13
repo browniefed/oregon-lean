@@ -1,0 +1,58 @@
+{
+  "book": "LocalGoldHill",
+  "chunks": [
+    {
+      "count": 114,
+      "file": "000.jsonl",
+      "first": "1.08.010",
+      "last": "Publication 8ec8c2e0264e2dbe",
+      "sha256": "0f24a06b498baa94feb778264ae0ebc33c1bd2b2af31b4fc1d0831366b8b2712"
+    },
+    {
+      "count": 12,
+      "file": "001.jsonl",
+      "first": "Publication 8f273c9daed6a989",
+      "last": "Publication e9b00d90c4273a5f",
+      "sha256": "13968ebc429c62ee8b2e1915e930c4fa7060e1c6a69556b4c4c52aed9cb40a98"
+    }
+  ],
+  "distinct": 126,
+  "kinds": {
+    "link": 5,
+    "local_ocr": 16,
+    "local_pdf": 12,
+    "section_candidate": 93
+  },
+  "records": 126,
+  "sources": {
+    "https://www.cityofgoldhill.gov/government/ordinances-resolutions/": "352806ecf82680fba1eab649eb3dfd39291bd6fee7fd63fd63f22b85be1bd04f",
+    "https://www.cityofgoldhill.gov/wp-content/uploads/ORD-26-07-Livestock-in-City-Parks-Exception.pdf": "3136b7117064357697f2c397af24748e33bef96245ec168a468bd787998e530a",
+    "https://www.cityofgoldhill.gov/wp-content/uploads/Title-18-Annexations.pdf": "8cf860cd565a465c474a8092aaa3321a2d5719c08c06ea9f4d3ab1e25400335f",
+    "https://www.cityofgoldhill.gov/wp-content/uploads/gold_hill_2024_charter_with_outline_hyperlinked_.pdf": "20fcaeeaeb135f862f87ca8c8568313d06957f29d385a73625e47473a69226f8",
+    "https://www.cityofgoldhill.gov/wp-content/uploads/gold_hill_municipal_code_title_10_vehicles_and_traffic.pdf": "c7951d73f0bc4526b4331381a2b466c67d3485f18a4985fb691912b766e47bf6",
+    "https://www.cityofgoldhill.gov/wp-content/uploads/gold_hill_municipal_code_title_12_streets_and_sidewalks.pdf": "d1db8f268a47cea7d6782f0c717db63e42da67e7b5e3411062153236554c55ae",
+    "https://www.cityofgoldhill.gov/wp-content/uploads/gold_hill_municipal_code_title_13_water_and_sewer.pdf": "806896503418d9cea07191654a78216263d77b650bc819d86fcc084c09f237ad",
+    "https://www.cityofgoldhill.gov/wp-content/uploads/gold_hill_municipal_code_title_15_building_and_construction.pdf": "90ce884821af07ac44fdbefc2884ad63f0f3502fc93048a32c57e73911b3d12a",
+    "https://www.cityofgoldhill.gov/wp-content/uploads/gold_hill_municipal_code_title_16_subdivisions.pdf": "ba4c5b72befb0c49926149f972c08c0e13801a97694dc65ed50751753ee8baad",
+    "https://www.cityofgoldhill.gov/wp-content/uploads/gold_hill_municipal_code_title_1_general_provisions.pdf": "db611161ed9987870d6fa847d03b9bded0370892600de39d0c525814be188be9",
+    "https://www.cityofgoldhill.gov/wp-content/uploads/gold_hill_municipal_code_title_2_administration_and_personnel.pdf": "0839bc2be3b0c7eb365f9c8d5ab58352890dd10298299f9e6c0e2210a6e0283a",
+    "https://www.cityofgoldhill.gov/wp-content/uploads/gold_hill_municipal_code_title_3_revenue_finance.pdf": "b704b47e01b53ec22719b0c19b7b360fc23257ad2d24110b89bfeb2ea4af3dda",
+    "https://www.cityofgoldhill.gov/wp-content/uploads/gold_hill_municipal_code_title_5_business_tax_licenses_and_regulations.pdf": "1eb4e97def42cc21ddb9015fe99399953bd1a6bc55e15225367683befb5930d5",
+    "https://www.cityofgoldhill.gov/wp-content/uploads/gold_hill_municipal_code_title_8_health_and_safety.pdf": "37b08fdb470000b9831be79214efdc03200d4c95c2716e1a45679d2f558f4ce9",
+    "https://www.cityofgoldhill.gov/wp-content/uploads/gold_hill_municipal_code_title_9_public_peace_morals_and_welfare.pdf": "e9b00d90c4273a5ffc14267877c497d5d2403cfd1115f3afa295982197b3e78f",
+    "https://www.cityofgoldhill.gov/wp-content/uploads/ordinance_05-08_amending_titles_16_17_private_streets_slopes.pdf": "3a0c42874d8576c8479a9cc05bdcd7b1ffea58aea32c37ff8d0e0605cf9f88c6",
+    "https://www.cityofgoldhill.gov/wp-content/uploads/ordinance_13-02_amending_titles_16_17_low_impact_development.pdf": "5cfd269d18be7d04011e6e5581abf59304e970b7840f54e387df341a42d3d27f",
+    "https://www.cityofgoldhill.gov/wp-content/uploads/ordinance_16-04_marijuana_ordinance_amending_title_5_15_and_17_.pdf": "b4ac22e0b51c1edd0e06f79ea5640e09a9c6ff33141ba4fa271018967b095ec2",
+    "https://www.cityofgoldhill.gov/wp-content/uploads/ordinance_19-03_amending_title_3_transient_lodging_tax.pdf": "1ec783816ea45b068ee7b93c9df79f95a9bdc4747aa911dfee6de7516add7531",
+    "https://www.cityofgoldhill.gov/wp-content/uploads/ordinance_25-06_century_link_franchise_agreement.pdf": "e06a70aca802e366b9be479959a3c00559cac74f8be05e327c59374015fba302",
+    "https://www.cityofgoldhill.gov/wp-content/uploads/ordinance_25-07_park_hours.pdf": "9d421acccaa0619c106d2b07ef713d4cd00889a296ef9efd2dedebc144a56eb2",
+    "https://www.cityofgoldhill.gov/wp-content/uploads/ordinance_26-01_exhibit_1_water_sdc_rate_study_may_2025-1.pdf": "1623f3f9376ab823fbaa845ddc3b6f7492fbfd15e805633ced79abbb00769755",
+    "https://www.cityofgoldhill.gov/wp-content/uploads/ordinance_26-01_water_sdc_rates.pdf": "e356c83629497fbd7e762297bb5e333f58adac334ce80364f665e5789b6035a0",
+    "https://www.cityofgoldhill.gov/wp-content/uploads/ordinance_26-02_riparian_protection_with_exhibit_a.pdf": "5f8b74ab248784573f08fdbecca2004d4d5562b8e744b093d63b58672b6e77ae",
+    "https://www.cityofgoldhill.gov/wp-content/uploads/ordinance_26-03_hunter_communications_franchise.pdf": "4387630b1aa28b9050754207ea9237937e29351bfccbe0fb30d625df89d1ddbe",
+    "https://www.cityofgoldhill.gov/wp-content/uploads/ordinance_26-04_elections.pdf": "8f273c9daed6a989993dd49a4142bdd732183aeef58b82fe78ad58daa3340108",
+    "https://www.cityofgoldhill.gov/wp-content/uploads/ordinance_26-04_elections_title_1_amendment_.pdf": "1d3a7779c454c0e2e81ac640a43da494588717f5883b22b4901d5260177cba98",
+    "https://www.cityofgoldhill.gov/wp-content/uploads/proposed_ordinance_25-05_titles_16_and_17_amendments_with_exhibits.pdf": "49b4c7d9b0552d8682554ce55e2906e4b266b3046b2aea18d828046a2b7248e1",
+    "https://www.cityofgoldhill.gov/wp-content/uploads/title_17_zoning_land_use_code_2026_hyperlinked_.pdf": "8ec8c2e0264e2dbe70adddf8d94cc85388edb252ce94e06b273ad55fc12be752"
+  }
+}

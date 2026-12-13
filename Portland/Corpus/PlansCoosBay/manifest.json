@@ -1,0 +1,24 @@
+{
+  "book": "PlansCoosBay",
+  "chunks": [
+    {
+      "count": 24,
+      "file": "000.jsonl",
+      "first": "UO 1794/13762",
+      "last": "UO 1794/9584",
+      "sha256": "19256308d4dd3016db9e447b5f2054eb33fdad23648931f118275fddfb707ac6"
+    }
+  ],
+  "distinct": 24,
+  "kinds": {
+    "link": 20,
+    "planning_archive": 4
+  },
+  "records": 24,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/7e6ba549-52af-4e56-ab66-630c95066e7a/content": "ba37561ef3de3543d5a86962d2dcfa304f05e166cd9f62729b11c91a60b8c77e",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/c7058243-898c-4e49-83c2-2871d79262d0/content": "912406591a225c8e389fccb161bd5d2f919e3a81c1b1efb51212dfa9da73a149",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/d2273c76-1941-403c-8872-2b89b6243c62/content": "7a9506aedfb43872702f12c46f982ac4dcb204353633b40d86440d282b10c437",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/fddb40d7-0f5a-4bf2-8855-cd80af244584/content": "66a27205ca87956648ba8fb22e880ab357e3d8fb606ee7ddd1de2dba78d89e64"
+  }
+}

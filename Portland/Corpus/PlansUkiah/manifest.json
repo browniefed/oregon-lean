@@ -1,0 +1,22 @@
+{
+  "book": "PlansUkiah",
+  "chunks": [
+    {
+      "count": 4,
+      "file": "000.jsonl",
+      "first": "UO 1794/14144",
+      "last": "UO 1794/9085",
+      "sha256": "5e2a4f95a526dc52474069aaed074c390d6e4683628fc052245578da8b75e161"
+    }
+  ],
+  "distinct": 4,
+  "kinds": {
+    "link": 2,
+    "planning_archive": 2
+  },
+  "records": 4,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/7b7a4663-55e1-4473-ad9c-f5292fa79356/content": "44c9c34f0763db1d034759b21ddf95cab0e10ab895bbb1a8cbb470c44bf33255",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/9837e399-aceb-4e5e-8218-1629f2ba72c0/content": "3b42b3e274203dcc08d7947e6d37f3fb23d90a1e79adcdc318160fcc1b54a4d0"
+  }
+}

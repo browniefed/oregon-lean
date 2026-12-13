@@ -1,0 +1,24 @@
+{
+  "book": "PlansFairview",
+  "chunks": [
+    {
+      "count": 27,
+      "file": "000.jsonl",
+      "first": "UO 1794/13827",
+      "last": "UO 1794/9081",
+      "sha256": "19aa9581ca576340131a494e2910b04047ce15bc2c20bdd236784f9e8e4c616e"
+    }
+  ],
+  "distinct": 27,
+  "kinds": {
+    "link": 23,
+    "planning_archive": 4
+  },
+  "records": 27,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/0ddecb3c-3a2f-4dc3-873c-49b2711a1c5f/content": "c69cea21fbb7de363c6af11e6ed439d62be624ce945f36c00ad0a8ffd8addd7b",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/9a51d9bf-c41f-49af-8a07-863bfdee51c1/content": "3a63ddb21dc74a42c2de6421bae447678a3044ab2550d2660643f50b1626dbf3",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/9acddc5e-b481-4c32-8b12-f2f88ae5879b/content": "a9367cbdc29681a9154f701cc4d343e7b95baf6cffc9ed6d68982a85f27a0403",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/bf38e949-7af3-4f09-b97f-5f984c997f9c/content": "c69d21f01524c1d6d73383f0704362cce957e9d5a53316e67fc2c5d13350ce32"
+  }
+}

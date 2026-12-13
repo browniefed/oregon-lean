@@ -1,0 +1,21 @@
+{
+  "book": "PlansMaupin",
+  "chunks": [
+    {
+      "count": 8,
+      "file": "000.jsonl",
+      "first": "UO 1794/13954",
+      "last": "UO 1794/4898",
+      "sha256": "5b03d95082a895b6f710f522d0986715c5f39e33ee39aec45a16471882ba002d"
+    }
+  ],
+  "distinct": 8,
+  "kinds": {
+    "link": 7,
+    "planning_archive": 1
+  },
+  "records": 8,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/0f5b2b1d-f28d-444f-98e5-eba35c6a9606/content": "f0bb79ec1e281586707d364c2180b353a623ed7a71244b698511c76a3d37f218"
+  }
+}

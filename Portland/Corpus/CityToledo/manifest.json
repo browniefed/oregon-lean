@@ -1,0 +1,24 @@
+{
+  "book": "CityToledo",
+  "chunks": [
+    {
+      "count": 1273,
+      "file": "000.jsonl",
+      "first": "1.01.010",
+      "last": "Doc TOLEDO_OREGONMUCO_PREFACE",
+      "sha256": "e8944dd6f0ab2e0617835abe9d8673b6d96f49a704b1626338ffb750f8b5cbcc"
+    }
+  ],
+  "distinct": 1270,
+  "kinds": {
+    "heading": 132,
+    "history": 1,
+    "missing_body": 514,
+    "secondary": 626
+  },
+  "records": 1273,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/2412076_html.parquet": "9e701005082b469120b72a910c68d367cc34fb2505947e231b6f243c2951801b",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/metadata/2412076.json": "f504ffc466607a97e9c0cc1568e320a562d5676abf9f67aa7bbc19fd8a4c514d"
+  }
+}

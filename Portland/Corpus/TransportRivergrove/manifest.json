@@ -1,0 +1,20 @@
+{
+  "book": "TransportRivergrove",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_rivergrove_te_1989",
+      "last": "ODOT city_of_rivergrove_te_1989",
+      "sha256": "e599af45174953026daa1d1cd6d338b2dc4bdaee629b65c4b81d7a305fb342da"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_rivergrove_te_1989.pdf": "5a2dc4d7453951c9d9e20822724702928298ad2df252cb315846d7c4d2783c18"
+  }
+}

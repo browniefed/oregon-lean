@@ -1,0 +1,21 @@
+{
+  "book": "PlansWheeler",
+  "chunks": [
+    {
+      "count": 2,
+      "file": "000.jsonl",
+      "first": "UO 1794/21121",
+      "last": "UO 1794/4877",
+      "sha256": "3208ca0742cf2989167fd0c720090b97b43775632dd131f9a218cd1bf39d89da"
+    }
+  ],
+  "distinct": 2,
+  "kinds": {
+    "link": 1,
+    "planning_archive": 1
+  },
+  "records": 2,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/0bbcb2a4-401f-4d56-991f-685e8cf6bb91/content": "021be6aea53fb3957bc0dc1c3b3557c069bbd257f98c21a5611980d0e750ba4f"
+  }
+}

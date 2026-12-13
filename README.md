@@ -2,10 +2,14 @@
 
 # Oregon Lean
 
-Lean 4 library and offline source snapshot for Oregon, Portland and the
-surrounding region. Collected December 12, 2026. Start with the
+Lean 4 library and offline source snapshot for Oregon and its local governments. Collected December 12, 2026. Start with the
 [coverage inventory](audit/coverage.md), [staff review memo](audit/README.md),
 [Clackamas fee references](audit/clackamas-fees.csv) or [all detected unmatched citations](audit/unmatched.csv).
+
+See the [city inventory](audit/cities.csv), [county inventory](audit/counties.csv)
+and [local source guide](audit/local.md). All 241 cities and 36 counties have
+a registered lookup scope. Coverage ranges from complete documents to
+isolated sections, links or an empty collection.
 
 ## What the library checks
 
@@ -55,7 +59,7 @@ return an error and absent keys return an empty array. Portland retains
 its `PCC` and `Charter` prefixes. Other cities use local printed numbers.
 For example, `1.01.010` in Beaverton and Hillsboro gives different text.
 A municipal lookup does not decide whether a county ordinance also applies.
-Use [Metro.lean](Metro.lean) for registered slugs. Read the record's `kind`
+Use [the catalogue](Metro/Catalog.lean) for registered slugs. Read the record's `kind`
 before using its text. A `missing_body` entry can return a heading or filing
 pointer alone. `section_candidate` entries are derived from PDF headings.
 
@@ -72,6 +76,35 @@ manifest records the ordered chunks, counts and SHA-256 digests. The book,
 chunk and one-based line identify a row. The compiled library needs no
 network connection or download cache.
 
+## Local law and zoning
+
+```lean
+import Metro
+
+#eval Metro.findHeadings (.city "gold-hill") "zoning" 5
+#eval (Metro.lookup (.city "eugene") "9.0500").map (·.map (·.heading))
+#eval (Metro.lookup (.city "stayton") "1.04.210").map (·.map (·.kind))
+#eval (Oregon.lookup "Planning Goal 10").map (·.map (·.heading))
+#eval Oregon.Zoning.lookup (.city "portland") "CE"
+#eval Oregon.MiddleHousing.threshold (.city 2500 false false)
+#eval (Oregon.planningGuidance.lookup "DLCD Small cities").map (·.size)
+#eval Metro.planningLeads (.city "granite")
+```
+
+[MiddleHousing.lean](Oregon/MiddleHousing.lean) models the residential land
+definition and population thresholds in the [2025 ORS 197A.420](https://www.oregonlegislature.gov/bills_laws/ors/ors197A.html).
+It checks boundary cases and proves conditions for the non-Metro duplex
+threshold and exclusions from the land definition. The caller supplies
+the statutory facts, including special treatment under subsection (1)(b).
+Check implementation dates, exceptions, extensions, later amendments and
+local rules separately. The GIS classifications do not decide eligibility.
+
+The [municipal sources](audit/city-sources.csv), [historical planning index](audit/planning-documents.csv)
+and [transportation plans](audit/transportation.csv) supply document keys.
+The [zoning table](audit/zoning.csv) identifies each publisher's labels.
+Use the [source guide](audit/local.md) to interpret missing text, duplicate
+keys, OCR quality, historical materials and plan status.
+
 ## Publications and limits
 
 | Material | Source and scope |
@@ -83,6 +116,7 @@ network connection or download cache.
 | Other statewide publications | [Governor's executive orders](https://www.oregon.gov/gov/Pages/executive-orders.aspx) and [Judicial Department rules](https://www.courts.oregon.gov/rules/Pages/default.aspx). CourtRules selects 2026 compilations. CourtArchive includes orders, proposals, forms, historic versions and administrative documents with no presumption of authority |
 | Portland | [City Code](https://www.portland.gov/code) with 3,120 numbered HTML sections, [Charter](https://www.portland.gov/charter) with 297 sections and [Title 33](https://www.portland.gov/code/33) with 185 chapter PDFs across 179 chapter numbers. The [policy collection](https://www.portland.gov/policies) includes a 1,518-link directory and separately collected pages and documents |
 | Regional official sources | [Clackamas County](https://www.clackamas.us/code), including [zoning](https://www.clackamas.us/planning/zdo) and linked plan materials, and the [Gresham Revised Code](https://www.greshamoregon.gov/government/city-codes-and-policies/gresham-revised-code/) |
+| Additional municipal snapshots | [Code index](audit/city-code-index.csv) and [source gaps](audit/city-code-gaps.csv) for other Oregon cities |
 | Regional secondary sources | [American Municipal Law](https://huggingface.co/datasets/endomorphosis/american_municipal_law/tree/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda) partitions for Beaverton, Happy Valley, Hillsboro, Cornelius, Fairview, Forest Grove, Gladstone, Lake Oswego, Milwaukie, Oregon City, Sherwood, Tigard, Troutdale, Tualatin, West Linn and Wilsonville |
 
 The [municipal index](audit/municipal-index.csv) gives the original document

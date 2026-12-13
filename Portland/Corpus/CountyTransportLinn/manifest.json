@@ -1,0 +1,20 @@
+{
+  "book": "CountyTransportLinn",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT county_of_linn_tsp_2005",
+      "last": "ODOT county_of_linn_tsp_2005",
+      "sha256": "5cb8274385e2a8ed0ac4f5181e2ca164b7573f9abcdb322a98ff63ea590247f9"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/county/county_of_linn_tsp_2005.pdf": "3202f9cf64b9386bdfbf7e3b6d68f474cf3a11815be91de2b4287dd6794f57b4"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "book": "CityLaGrande",
+  "chunks": [
+    {
+      "count": 771,
+      "file": "000.jsonl",
+      "first": "1-1",
+      "last": "38-164",
+      "sha256": "9343adaae9c13167bf62b67e65e75aa40c61e1b70e36a932e7f1b7d7d55afeeb"
+    },
+    {
+      "count": 482,
+      "file": "001.jsonl",
+      "first": "38-165",
+      "last": "Doc SUHITA",
+      "sha256": "f2ba70ece65eaee2285668496296025e571ddb8074f9737496c80866bb9447cc"
+    }
+  ],
+  "distinct": 1253,
+  "kinds": {
+    "heading": 162,
+    "history": 104,
+    "secondary": 987
+  },
+  "records": 1253,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/2411568_html.parquet": "93592441bfef59398d242916a3fb7eef65001344053514c5d55e6bc233b514f5",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/metadata/2411568.json": "b4d23a97308da2999635037b768e6cb3510c315d0cfb64913bcef01781843b44"
+  }
+}

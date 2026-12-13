@@ -1,0 +1,23 @@
+{
+  "book": "CityEnterprise",
+  "chunks": [
+    {
+      "count": 907,
+      "file": "000.jsonl",
+      "first": "1.01.010",
+      "last": "Doc TIT9PUPEMOWE_CH9.32MIOF",
+      "sha256": "24d6d544c72fa84e3978b004c5695bf8db2fcc1bff782a111ae0930620dfd106"
+    }
+  ],
+  "distinct": 891,
+  "kinds": {
+    "heading": 73,
+    "history": 2,
+    "secondary": 832
+  },
+  "records": 907,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/2410445_html.parquet": "57337c0e7b02fc3c4bc90717d03d4326ae93a366372ed000221668a5816f4cdf",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/metadata/2410445.json": "958d83c8f9413ae38d170ac2f9e8b5ed40976a566e162a04d90e00c59140f60d"
+  }
+}

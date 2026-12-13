@@ -1,0 +1,31 @@
+{
+  "book": "CityCorvallis",
+  "chunks": [
+    {
+      "count": 933,
+      "file": "000.jsonl",
+      "first": "1.01.010",
+      "last": "8.08.070",
+      "sha256": "caba2fed33cf03eec854533d8d4d083a1bf97b4db9d932a0afd63d554981ac48"
+    },
+    {
+      "count": 334,
+      "file": "001.jsonl",
+      "first": "8.08.080",
+      "last": "Doc TIT9BUSACOST_CH9.03ERPRSECO",
+      "sha256": "cee1265402a9e67afc995f5160a0d836eab1a74db2fcff8477d7ea8492f14235"
+    }
+  ],
+  "distinct": 1267,
+  "kinds": {
+    "heading": 105,
+    "history": 64,
+    "missing_body": 4,
+    "secondary": 1094
+  },
+  "records": 1267,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/2410237_html.parquet": "29c017e2c139fe21fd0992d32c420c7d0284605ee24de7d8490767cd51336344",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/metadata/2410237.json": "76f184ab219d2f05f3eb99ef33cb49cbe58d2b08d0409e52a5717dcf31713d21"
+  }
+}

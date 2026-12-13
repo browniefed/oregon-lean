@@ -1,0 +1,23 @@
+{
+  "book": "CityYamhill",
+  "chunks": [
+    {
+      "count": 1336,
+      "file": "000.jsonl",
+      "first": "1.04.010",
+      "last": "Doc 48372476",
+      "sha256": "5a06eb83c4c3e8b0aacf0bccebc27a4a04380fa6bfc123f73c6eee8045e5bacb"
+    }
+  ],
+  "distinct": 1336,
+  "kinds": {
+    "heading": 138,
+    "history": 4,
+    "secondary": 1194
+  },
+  "records": 1336,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/2412316_html.parquet": "f3a1d85f4663b269c32e4731cf85f1ac32f074ba7e404141a7023e0c309ff193",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/metadata/2412316.json": "1d9846f88c87be2aeb7c884428c558905176faab0286d7f082abe4b215a1feeb"
+  }
+}

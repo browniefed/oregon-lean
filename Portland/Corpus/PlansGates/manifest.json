@@ -1,0 +1,21 @@
+{
+  "book": "PlansGates",
+  "chunks": [
+    {
+      "count": 2,
+      "file": "000.jsonl",
+      "first": "UO 1794/15986",
+      "last": "UO 1794/16022",
+      "sha256": "33b4e3525ddf4a043f11b1fef2fa1610cd95db297ef85d0733c443694a23fba4"
+    }
+  ],
+  "distinct": 2,
+  "kinds": {
+    "planning_archive": 2
+  },
+  "records": 2,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/46b803ca-f690-41a5-8aa9-abef91ebabe2/content": "5c9b7add3b7befd3cbedc28b53a57c010f9aa3ed3a3d812d7886aee288595544",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/92208691-7bb0-43ed-9009-9f376a3cdfb8/content": "78a8e4310d0d38f6ad550f0b6e28b24eae583b13aa67c20a81334ae71668a242"
+  }
+}

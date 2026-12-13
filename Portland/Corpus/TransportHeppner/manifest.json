@@ -1,0 +1,20 @@
+{
+  "book": "TransportHeppner",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_heppner_tsp_2018",
+      "last": "ODOT city_of_heppner_tsp_2018",
+      "sha256": "36a5bc24acb50c57b33fd8088dab89ae10f35e1083cfcf6c6e69038008d7405e"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_heppner_tsp_2018.pdf": "b5a25b285b5b9c811afce609248b5fbdcb8acc8e6f721fd93a8606cd40f0160e"
+  }
+}

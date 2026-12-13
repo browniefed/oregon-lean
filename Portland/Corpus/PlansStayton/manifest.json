@@ -1,0 +1,24 @@
+{
+  "book": "PlansStayton",
+  "chunks": [
+    {
+      "count": 44,
+      "file": "000.jsonl",
+      "first": "UO 1794/14102",
+      "last": "UO 1794/9350",
+      "sha256": "67d9eaffe87a363a1e5eb4ba211289d4a07b94597ab8c279e88deeed9ed987b3"
+    }
+  ],
+  "distinct": 44,
+  "kinds": {
+    "link": 41,
+    "planning_archive": 3
+  },
+  "records": 44,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/2eaa78b7-9ed3-4e93-98ee-12b3914e277b/content": "586f7b089743a5d2a582f5fdb28a6c0ecae87ff4f501e8106f1faabfdca329e0",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/54c4919b-4d21-4ad9-90e3-5e8b57b6c5b2/content": "d4ec37a3ccfd8cfc7bb3486a4db627f25b9742d1b0132b3455c8ba4eb75173e1",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/af760bb6-957a-4179-bc1f-bc237b377512/content": "8d1bdad22cc15c8b3299ce1ed0ba9a94c2a24b0e48d8657391546c212800a2fc",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/d0edb477-9b07-44a0-9e9a-2b9cac1ea081/content": "85726d8681f508000fc240d0746332406a2b7e11096405b5a1f021b1654b0f78"
+  }
+}

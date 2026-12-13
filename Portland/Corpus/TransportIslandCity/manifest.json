@@ -1,0 +1,20 @@
+{
+  "book": "TransportIslandCity",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_island_city_tsp_1999",
+      "last": "ODOT city_of_island_city_tsp_1999",
+      "sha256": "21a7ed49054d61cafa3df7e27e9b2da6f0fcb6b9cb1c3ccfe8b768e5ecceea66"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_island_city_tsp_1999.pdf": "8a8dcafd0b8c562a31b4ff83b1e2cc2bf61f194a5933145fec77eb7b5f2c5548"
+  }
+}

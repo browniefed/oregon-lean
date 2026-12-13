@@ -1,0 +1,20 @@
+{
+  "book": "TransportDonald",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_donald_te_2015",
+      "last": "ODOT city_of_donald_te_2015",
+      "sha256": "e178cc0ea656f706d448259302f00b0466a3d820ce8f68fda3e887795bf743d5"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_donald_te_2015.pdf": "ccbc16364bc0a827da7eb5be8927bc3a6b0aef889043fc823a3a9735d77b0970"
+  }
+}

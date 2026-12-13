@@ -1,0 +1,20 @@
+{
+  "book": "PlansCove",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "UO 1794/4843",
+      "last": "UO 1794/4843",
+      "sha256": "fe11cee2005420a255f64e092ecf08593adc211bda3934c3002e76317ac80960"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "planning_archive": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/42524a65-a541-467f-bc2c-ad2de3ed0c49/content": "59a5b6f53ddc0ad08b488b3c6e585adda0698ae6085c701a3686f4c44363b486"
+  }
+}

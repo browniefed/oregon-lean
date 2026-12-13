@@ -1,0 +1,27 @@
+{
+  "book": "PlansOregonCity",
+  "chunks": [
+    {
+      "count": 25,
+      "file": "000.jsonl",
+      "first": "UO 1794/1379",
+      "last": "UO 1794/9073",
+      "sha256": "694cacca5bda69a2a136ce6aba497cddb8d6a4d06257aa90c76addadaeabc044"
+    }
+  ],
+  "distinct": 25,
+  "kinds": {
+    "link": 19,
+    "planning_archive": 6
+  },
+  "records": 25,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/04b8c53b-2547-4aac-8695-5fb28c595cf1/content": "e1576c4feaa893ac03aa7e89a7dd5ebac07760fc814d3863a2601e050d4047d6",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/8ec45532-ab5f-4858-9517-f6a6bb8a3529/content": "6efe712d32b4d5e533e79350fc7b677c44133c9e25e1d87b44083a4a8309de68",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/d9dba366-991f-4a63-9b57-a2f3d0396ad5/content": "d7cc0e9db0baa817970ddd50d0522253c94ae2e9733f54e4e18471531b1a14f9",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/dec02f8b-c411-4a85-b309-5e98a22e6a39/content": "a556d532b7a6a5e6e12f38ffa067c97f4a3b8a182022ba2d00d34c311a452856",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/e0fbb450-efdf-4421-a191-9fc4abed05df/content": "c9c66fcbab43127b3d5a5b52f84714a1f39c8756bc19ad0eb866f0d328086e8e",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/f46e691d-54c2-4e7b-9e95-d0ddde9f4349/content": "63a89f138ea231ebecdc4c6fc3ae606350d01caa93af457fa8d5d8a73a78bf6c",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/ff57ba8f-c871-4049-9945-7aad46b8815e/content": "4d62f41361e7fa10acd4e50ae9adbe3d2a7e56e0a2bfc129f3b050f8e9460e2d"
+  }
+}

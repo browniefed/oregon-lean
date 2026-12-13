@@ -1,0 +1,20 @@
+{
+  "book": "TransportCaveJunction",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_cave_junction_tsp_2014",
+      "last": "ODOT city_of_cave_junction_tsp_2014",
+      "sha256": "e0540b0d4dcb8b9c978ccc1dd1d80e34e8b01cf487cc2a8099caf9576c24d5b7"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_cave_junction_tsp_2014.pdf": "02786dc7ba7d72f1ba63699f0fde5d02b7725179ab63514aced2b5aa9f0c877d"
+  }
+}

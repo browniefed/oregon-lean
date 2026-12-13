@@ -1,0 +1,21 @@
+{
+  "book": "PlansLexington",
+  "chunks": [
+    {
+      "count": 4,
+      "file": "000.jsonl",
+      "first": "UO 1794/14382",
+      "last": "UO 1794/9346",
+      "sha256": "76453befd7610ffe05c79dbe5703be4c1dbbcd939cfdda4dbd8f41a09d6db59b"
+    }
+  ],
+  "distinct": 4,
+  "kinds": {
+    "link": 3,
+    "planning_archive": 1
+  },
+  "records": 4,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/189fba09-0e15-453a-bc63-4cb8dedb9f69/content": "e07a515157b2c5e97bca47e9a5e1a90c9a3c44f294d9d900c50db08949947d99"
+  }
+}

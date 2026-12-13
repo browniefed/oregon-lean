@@ -1,0 +1,26 @@
+{
+  "book": "PlansVeneta",
+  "chunks": [
+    {
+      "count": 22,
+      "file": "000.jsonl",
+      "first": "UO 1794/14147",
+      "last": "UO 1794/3809",
+      "sha256": "6aa3c44e928efe0421a25a78affa3a3f07575cad129dde295358aaa3dcb1d421"
+    }
+  ],
+  "distinct": 22,
+  "kinds": {
+    "link": 18,
+    "planning_archive": 4
+  },
+  "records": 22,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/461cf835-f4d2-4bb1-bebe-d94daa3f18ad/content": "cf8a5a520ecfff640326f73723db66fb48dfd4c5e56b3f5c001d4f9e4f24f259",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/8224c802-8fdc-4930-a171-3a2d2a130b15/content": "5b2692619860dce35306d04b9df662d9af0062cb66ea2c20b723995245c23b1c",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/971accc4-361c-45d5-8742-dd4d69ede94a/content": "a83d8bda520fad4265e0b7c640762b8c537b0a4b2e837d75b7410f7380ce2242",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/9cb54a30-cf80-4875-90b6-82b864cecba9/content": "082f71900521fdfeb9f021fda0965cea2d05dc48c91f6a5f3224f6d63927f369",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/db3479f4-82fd-465b-b907-2ff62abdde7b/content": "2d3f604e76c2936615e1b1bc931b25ee29e1dc31e628d25b70bbcf994f2dfd35",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/ebe9c9ea-0f3b-4f8a-b308-d5fb91139248/content": "c54351cd4c1262722d151261548c7fc5362f40542d0e89a29ddcc18d9b9990f6"
+  }
+}

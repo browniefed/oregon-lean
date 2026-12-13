@@ -1,0 +1,23 @@
+{
+  "book": "PlansNorthPlains",
+  "chunks": [
+    {
+      "count": 23,
+      "file": "000.jsonl",
+      "first": "UO 1794/14001",
+      "last": "UO 1794/2374",
+      "sha256": "9ff0f45f76f74fe432cbb49b1ad7117146bb35113be0c02bca9dac49d8e058d8"
+    }
+  ],
+  "distinct": 23,
+  "kinds": {
+    "link": 20,
+    "planning_archive": 3
+  },
+  "records": 23,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/2e0d0c01-392d-4658-9faa-6acffc177a00/content": "451b0715a6fed6ec2dc65c5ef56b08fd0f682cae9b4af6bfe7b818233fe558ec",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/36d8a2b2-cc92-4fb0-9fb6-5b188b1f5fbd/content": "20a05c4dbdea049b49455a8d63142ee8db07eaeff58da3806871962146d9d4c1",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/b0e0a7d2-71c9-43a8-88c3-75ad0d872519/content": "f1d949449f43f2eb3b327ff6f79c400076601e577cc76c23fd78e85850959e0e"
+  }
+}

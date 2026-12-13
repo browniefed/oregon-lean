@@ -1,0 +1,21 @@
+{
+  "book": "LocalSumpter",
+  "chunks": [
+    {
+      "count": 2,
+      "file": "000.jsonl",
+      "first": "Publication 5b912e1e86e6f0fa",
+      "last": "Publication 5d7105fed6c0af8f",
+      "sha256": "937b2abc5ed01322c4f1d517ade8a755f6d95faa65a25341b699f8ab9d67b092"
+    }
+  ],
+  "distinct": 2,
+  "kinds": {
+    "local_ocr": 2
+  },
+  "records": 2,
+  "sources": {
+    "https://cityofsumpteror.com/documents/363/City_Charter.pdf": "5b912e1e86e6f0fab12a9bfcaf6e4c82e84767d131d41e7627f6f04cac1db78c",
+    "https://cityofsumpteror.com/documents/363/Zoning_Ordinance_-_1984-3.pdf": "5d7105fed6c0af8fb2f511e6e7693e003746218509337dd6312eaed6bf3df402"
+  }
+}

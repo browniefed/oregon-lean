@@ -1,5 +1,6 @@
 """Generate named structural declarations for complete numbered municipal records."""
 
+import csv
 import json
 import re
 from collections import Counter
@@ -12,8 +13,12 @@ from metro import CITIES, slug
 root = Path("Metro/Sections")
 root.mkdir(parents=True, exist_ok=True)
 imports = []
-for book in [*CITIES, "Clackamas", "Gresham"]:
-    scope = ("county/" if book == "Clackamas" else "city/") + slug(book)
+with open("audit/city-code-index.csv") as f:
+    new = {r["book"] for r in csv.DictReader(f)}
+with open("audit/cities.csv") as f:
+    slugs = {r["code_book"]: r["slug"] for r in csv.DictReader(f)}
+for book in [*CITIES, "Clackamas", "Gresham", *sorted(new)]:
+    scope = ("county/" if book == "Clackamas" else "city/") + slugs.get(book, slug(book))
     keys = Counter(
         json.loads(line)["citation"]
         for p in sorted((OUT / ("GreshamSections" if book == "Gresham" else book)).glob("*.jsonl"))

@@ -1,0 +1,25 @@
+{
+  "book": "PlansOntario",
+  "chunks": [
+    {
+      "count": 19,
+      "file": "000.jsonl",
+      "first": "UO 1794/1375",
+      "last": "UO 1794/6024",
+      "sha256": "340dfdfed6a8e0ce298e65e656e3881ba242db24860713bfd6f868992cd13eb1"
+    }
+  ],
+  "distinct": 19,
+  "kinds": {
+    "link": 16,
+    "planning_archive": 3
+  },
+  "records": 19,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/13a8096f-b620-4c58-8351-0055a5582c56/content": "3b9951c4a0e6fbdf39e42536086ac5b55e5f945f5fec3cfab575a1e75a13f66c",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/399720a8-3466-46bc-ad2e-77d064bbbd2a/content": "ee1ce11734f37f699dac8877be783b0e103c8f853d71661107bd343939d45518",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/9cd21ba7-a221-414a-9f78-54d5182d92b0/content": "668c8c03c1186602a907907f24658406f9149738d0f8d4d5741234340c9a3548",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/a925a545-29d1-423c-98fd-df1d3a4d25d8/content": "ca2ee59b011231fb70b3e7fec95f6ed1c5e2ff82b010b755e0ebff6498aa7657",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/e73bd412-3052-4727-bc36-e4f8445c0120/content": "f033961f0ca408db7b6e12e969d2ece35ece7d41ebc18f4756eb7c7d1ce5f471"
+  }
+}

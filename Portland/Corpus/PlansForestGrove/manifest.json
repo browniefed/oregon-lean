@@ -1,0 +1,21 @@
+{
+  "book": "PlansForestGrove",
+  "chunks": [
+    {
+      "count": 14,
+      "file": "000.jsonl",
+      "first": "UO 1794/20843",
+      "last": "UO 1794/4221",
+      "sha256": "0a13a7d5dab14e530141849179dc1f352af6cf7c6e1e1c503b638ba24ad245d9"
+    }
+  ],
+  "distinct": 14,
+  "kinds": {
+    "link": 13,
+    "planning_archive": 1
+  },
+  "records": 14,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/ce47c58f-a8ec-473a-a70d-1269b78b71d1/content": "e6ba103a3d20c757bceead002420100107025b8f792c9f05051205788e635f14"
+  }
+}

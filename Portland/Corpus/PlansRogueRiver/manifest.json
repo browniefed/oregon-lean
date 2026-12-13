@@ -1,0 +1,18 @@
+{
+  "book": "PlansRogueRiver",
+  "chunks": [
+    {
+      "count": 22,
+      "file": "000.jsonl",
+      "first": "UO 1794/15979",
+      "last": "UO 1794/21914",
+      "sha256": "808a825bd80386fe6559389c044676b5f66dc3f194fc8b069a241bd6fbf00ef7"
+    }
+  ],
+  "distinct": 22,
+  "kinds": {
+    "link": 22
+  },
+  "records": 22,
+  "sources": {}
+}

@@ -1,0 +1,20 @@
+{
+  "book": "LocalHalsey",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "Publication debf87b1d2e7091a",
+      "last": "Publication debf87b1d2e7091a",
+      "sha256": "9d63cbaef0dff7d01db92130be2dee3bc1d83baba771dd55bf56beba56de82ca"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "local_ocr": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.halseyor.gov/Document Center/Government/Mayor & City Council/City Charter/Halsey-Charter-1996.pdf": "debf87b1d2e7091a78f838d169c6cb8b3a190814e86df7e790508080e095b7a1"
+  }
+}

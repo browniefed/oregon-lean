@@ -1,0 +1,25 @@
+{
+  "book": "PlansTheDalles",
+  "chunks": [
+    {
+      "count": 15,
+      "file": "000.jsonl",
+      "first": "UO 1794/14126",
+      "last": "UO 1794/7725",
+      "sha256": "2975f3df0784b06be0b299b1b6fc6a76e49c43fa3afed36d624d637bdefc8933"
+    }
+  ],
+  "distinct": 15,
+  "kinds": {
+    "link": 10,
+    "planning_archive": 5
+  },
+  "records": 15,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/013ef4d5-a8eb-4fe5-9358-71d8be186ca4/content": "8605837ca2467fbf0028f5855ece80785d5e6663df7801134ef5e8111ae15cae",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/15cd8dfc-f930-4992-9815-4e29a51ba196/content": "1ee6ce696e21627340ad8d497c01da40d00ba7c5d63f8e6e041fe33d40c86f5d",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/238659ea-295c-4a55-a31c-90f2e43511e1/content": "5fb0efad8bb2ceb33c497499d31e7ca1433d4233987673e503dee302f7ccd0de",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/c94d23de-bbf5-4f2e-9b19-6f5e803a4c7c/content": "5d0518caed2b224e1964a07557440e10ccf9116797c86012c9bab0ddd463c736",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/e4537a63-e945-4228-8f86-19751cc90f51/content": "4ef374ecad5c125e541fb661471a6865766dd733f52e32a891aac4f2aa1c37eb"
+  }
+}

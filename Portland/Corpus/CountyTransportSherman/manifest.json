@@ -1,0 +1,20 @@
+{
+  "book": "CountyTransportSherman",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT county_of_sherman_tsp_2015",
+      "last": "ODOT county_of_sherman_tsp_2015",
+      "sha256": "31a00b833d28866b0ded56e5c53e871ec7c7e2e3110541ca68798acb11d707ee"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/county/county_of_sherman_tsp_2015.pdf": "7dfb1590eb68bbc2fdaee74fa8b6e01ccf3a39ef8a3f1d9e71dbb3c2a41b978a"
+  }
+}

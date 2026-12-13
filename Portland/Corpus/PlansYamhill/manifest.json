@@ -1,0 +1,21 @@
+{
+  "book": "PlansYamhill",
+  "chunks": [
+    {
+      "count": 8,
+      "file": "000.jsonl",
+      "first": "UO 1794/15162",
+      "last": "UO 1794/9138",
+      "sha256": "8f54a8920b997737da5aee858127a4c752721cd41fe8595fd1f5d006af686ecc"
+    }
+  ],
+  "distinct": 8,
+  "kinds": {
+    "link": 7,
+    "planning_archive": 1
+  },
+  "records": 8,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/0471a26a-7809-4a00-83d2-631e3d99f810/content": "58b37574c4ddd3faa2f4504a28105cc85cc2c44631bb639363b45ec06f124668"
+  }
+}

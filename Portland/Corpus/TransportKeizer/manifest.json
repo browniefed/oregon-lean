@@ -1,0 +1,20 @@
+{
+  "book": "TransportKeizer",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_keizer_tsp_2014",
+      "last": "ODOT city_of_keizer_tsp_2014",
+      "sha256": "91dd037b6b4d55d92b5e730cedac517d58293b2d11fcae89ac3e86220e859005"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_keizer_tsp_2014.pdf": "5c58e18838f7f8579aa37d297c45a5aff384306333021b9d3e45ea3da3f6a806"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "book": "PlansJunctionCity",
+  "chunks": [
+    {
+      "count": 16,
+      "file": "000.jsonl",
+      "first": "UO 1794/1372",
+      "last": "UO 1794/9204",
+      "sha256": "7e70e314d15d337cb20862a482711b4a5bdd87d9176beaf9ce0189b38e799a35"
+    }
+  ],
+  "distinct": 16,
+  "kinds": {
+    "link": 11,
+    "planning_archive": 5
+  },
+  "records": 16,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/0a0bcdc4-fd46-450b-8728-7405820ffc3d/content": "b5d8a4c3a2b1467e5024ef54c30ac8cf9d8bd2448143f9a0597a33cde3e6b186",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/43d05b86-bdc5-4103-b53f-4be7375eb7e5/content": "c505fa3e3a288fca59c15f773e3aaf055aa9fdb944d1e0018e8c5c5def8bbac2",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/58e64cfc-7241-483f-9758-d10ab863a9ab/content": "2ecf0279e2a0581e539975a822397f0e0c0e17a224b76040210dfedf0bcb0131",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/d09928bb-9332-48b1-9dfb-9da2a119c705/content": "29fec1509ec45862bfebbc8f171e49cfad09f8d912f78784968b314a7977eddd",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/e963c0b9-f40b-4584-a7c9-55a7e4d8575d/content": "630b27e03940b59367db0cebf4e6ffe303f2b7c06dd5235d6189ab161fb9d425",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/ed527f06-9959-4bfb-beee-41125b3a5d98/content": "3d68dde8b3d1e0ab255bbeeb70a172fa6909764f3e7b31394f28b3fd76f07c13"
+  }
+}

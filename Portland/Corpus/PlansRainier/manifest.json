@@ -1,0 +1,23 @@
+{
+  "book": "PlansRainier",
+  "chunks": [
+    {
+      "count": 8,
+      "file": "000.jsonl",
+      "first": "UO 1794/14034",
+      "last": "UO 1794/6073",
+      "sha256": "0dc1176e2af68b66cfc46375128ba238d55068130407682b3412791a13d1b639"
+    }
+  ],
+  "distinct": 8,
+  "kinds": {
+    "link": 5,
+    "planning_archive": 3
+  },
+  "records": 8,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/30c1a29c-9a64-4012-a1c1-8f6a99b492fc/content": "48291b3876e32f99771ca535be9da2435d6ac0132f62b9c2379d4929cf978ddb",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/90eda9b8-5458-4c2c-a0a5-dfae7de1b2dd/content": "d06cd799dee6c7ec32f75c2f7d92de17d3157d960338ca8e0bd68c1f1d0925b8",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/9ef3cfdd-ca3f-4f99-bd2d-eb0a5c1e8b35/content": "adf7e8e96ef8a059cf6392b20b770ed2c47405112d24ae40671b6593ad9a21ff"
+  }
+}

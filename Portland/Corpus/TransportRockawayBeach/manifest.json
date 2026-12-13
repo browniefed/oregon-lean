@@ -1,0 +1,20 @@
+{
+  "book": "TransportRockawayBeach",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_rockaway_beach_tsp_2003",
+      "last": "ODOT city_of_rockaway_beach_tsp_2003",
+      "sha256": "511a8c69ff711c2b45514ddc0234c1ddfc7a3c833dc123dfe537070687ee85d8"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_rockaway_beach_tsp_2003.pdf": "0990c2eab9fb06acbd029a158c91d8580641b4d1f627f61a6d8fee1de7789583"
+  }
+}

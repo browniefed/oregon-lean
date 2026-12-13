@@ -1,0 +1,22 @@
+{
+  "book": "CountyPlansGilliam",
+  "chunks": [
+    {
+      "count": 8,
+      "file": "000.jsonl",
+      "first": "UO 1794/16495",
+      "last": "UO 1794/4080",
+      "sha256": "fff304b779a7a128d6dfe7f3dc8439a59e9608454b6fd9d2204b17df5c07e626"
+    }
+  ],
+  "distinct": 8,
+  "kinds": {
+    "link": 6,
+    "planning_archive": 2
+  },
+  "records": 8,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/48e620b1-8e46-4dea-85c7-d356dcdd9c4f/content": "16574b7a5a21e22ce55902c8b8fa125746067c958959d0c9eb7ad5719741950c",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/db888041-258c-4568-b4c4-1e5761610a5f/content": "c88fe96ec14fb48db7e573e5c62940b49b066f8809f7fc89c765cf8d610a3df4"
+  }
+}

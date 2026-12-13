@@ -1,0 +1,30 @@
+{
+  "book": "CityIndependence",
+  "chunks": [
+    {
+      "count": 1405,
+      "file": "000.jsonl",
+      "first": "1-1",
+      "last": "Doc PTIICOOR_CH8BU_ARTIXSEGODEJUDE",
+      "sha256": "1dcbeb1638a94b2f780815a22c4dc7d9a10e0daa333f9c2d9514c65d2d891dd9"
+    },
+    {
+      "count": 27,
+      "file": "001.jsonl",
+      "first": "Doc PTIICOOR_CH8BU_ARTIXSEGODEJUDE_SS8-269--8-299RE",
+      "last": "Doc SUHITA",
+      "sha256": "ba5c138645c358a3b37c12c562c10a813641da7513476f2322e63b3e9cc8adf8"
+    }
+  ],
+  "distinct": 1432,
+  "kinds": {
+    "heading": 121,
+    "history": 136,
+    "secondary": 1175
+  },
+  "records": 1432,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/2410099_html.parquet": "729bc9b7df3c440edf666e0455fff0e227fd59adb9164497c99eedc991be9ed7",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/metadata/2410099.json": "cf9e9efa52f81daa92bf563deac1ec2e1c523ce61b6552a94f44bc95303974f1"
+  }
+}

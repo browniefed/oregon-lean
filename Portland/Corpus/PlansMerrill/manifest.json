@@ -1,0 +1,20 @@
+{
+  "book": "PlansMerrill",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "UO 1794/4902",
+      "last": "UO 1794/4902",
+      "sha256": "961f17cf647ffddfd5439fc2fb3c5f539f22e67e39bd286b812efc44b6d8ab85"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "planning_archive": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/441869d8-c21d-45f6-ba12-e51c05bf22f1/content": "d3ec53a8638b6de08c4a843b61dc7b3545d656362b689cadadd5a9d9d483141e"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "book": "TransportHalsey",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_halsey_te_1990",
+      "last": "ODOT city_of_halsey_te_1990",
+      "sha256": "9dbcd9c865dfe7235c3aeb3af0cb5d17599496456af0606f03e98afd29bf446f"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_halsey_te_1990.pdf": "3311e455125e034a4e06b7fc6c621232e7491c682eb0020a3f336839a65d290b"
+  }
+}

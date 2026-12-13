@@ -1,0 +1,31 @@
+{
+  "book": "CountyPlansClackamas",
+  "chunks": [
+    {
+      "count": 56,
+      "file": "000.jsonl",
+      "first": "UO 1794/16430",
+      "last": "UO 1794/2088",
+      "sha256": "89081aac56ef73041a55d0c7c9f8e93105485355dc6e395766e0d761f4111b1d"
+    },
+    {
+      "count": 14,
+      "file": "001.jsonl",
+      "first": "UO 1794/21180",
+      "last": "UO 1794/2434",
+      "sha256": "4d4432ff6be3ac727ad57343bd61a2ea7e5a46932ddf75e1d89f686957b28027"
+    }
+  ],
+  "distinct": 70,
+  "kinds": {
+    "link": 68,
+    "planning_archive": 2
+  },
+  "records": 70,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/5486d0e7-b4fe-4035-9b56-2de85eb922ce/content": "1caa611e5666581c3d626bec524ab0bd4930619e19a73ed129dce9907669ec89",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/640626f6-cd1f-4b3f-8035-7041fc73949c/content": "e67edcaf494d735a8ce54705e8377e7500a6287c86bf03662d023ce27baa574c",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/de60f0c7-146b-4e8a-995d-28a06aced0e6/content": "1caa611e5666581c3d626bec524ab0bd4930619e19a73ed129dce9907669ec89",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/f65048b2-0622-423d-af8c-273bb20ab08c/content": "727b5adbc72224c7c906d48c82efb3c2caf7a49c442904f345263f37e9c08d37"
+  }
+}

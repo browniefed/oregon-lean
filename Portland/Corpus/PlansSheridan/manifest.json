@@ -1,0 +1,21 @@
+{
+  "book": "PlansSheridan",
+  "chunks": [
+    {
+      "count": 8,
+      "file": "000.jsonl",
+      "first": "UO 1794/14487",
+      "last": "UO 1794/4854",
+      "sha256": "085dc1afc240f2792bff7b8bb49f6c2c2772a903df4f46f9517250fb0083a178"
+    }
+  ],
+  "distinct": 8,
+  "kinds": {
+    "link": 7,
+    "planning_archive": 1
+  },
+  "records": 8,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/3907c404-b9b6-4a18-8cf6-94c6b80d3f22/content": "5a4370cf49d38a09b256d3c6c6d84d6ba95c1c7a3cc5c532b225e95089bd7da5"
+  }
+}

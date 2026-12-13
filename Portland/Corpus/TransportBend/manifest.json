@@ -1,0 +1,20 @@
+{
+  "book": "TransportBend",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_bend_tsp_2006",
+      "last": "ODOT city_of_bend_tsp_2006",
+      "sha256": "6f6ea9c44d82e5267575111a0c01e0acfb4d39d9b247c8e55bcf8fe220a16c76"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_bend_tsp_2006.pdf": "81f38733172c682251fcab6c47e980c4e92b4c2d9cae0e4475a55541b65bc5ca"
+  }
+}

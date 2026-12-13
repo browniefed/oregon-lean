@@ -1,0 +1,23 @@
+{
+  "book": "PlansBoardman",
+  "chunks": [
+    {
+      "count": 15,
+      "file": "000.jsonl",
+      "first": "UO 1794/13731",
+      "last": "UO 1794/8689",
+      "sha256": "5cc291557d5194f87eb89bbafb804786d4cabe29516caa6492024dd0d2ce9e3f"
+    }
+  ],
+  "distinct": 15,
+  "kinds": {
+    "link": 12,
+    "planning_archive": 3
+  },
+  "records": 15,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/00af45e1-e695-46cb-a097-ce5dac8e5689/content": "e99f6d24dd5ebfd24c535a59e1792f5e3b6ce3f717b4bb30dc629db54359f1d8",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/6799692c-1098-425b-a1d0-82d2a4c76681/content": "48148e7100bfb4a92cdd5ba569f89c76535bc252d394868a5b73ae4d449adcb2",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/8a409f23-37f9-4ee4-9cd9-d416de733ac2/content": "4107f19cbf466f368e1e67c3d456d7aa7e5cfb884c6041de48758ab67ec41c42"
+  }
+}

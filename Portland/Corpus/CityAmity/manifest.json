@@ -1,0 +1,22 @@
+{
+  "book": "CityAmity",
+  "chunks": [
+    {
+      "count": 902,
+      "file": "000.jsonl",
+      "first": "10.01",
+      "last": "Doc 79031573",
+      "sha256": "0be12750d9f2cd4b7507be45c7207721ad4038d0b201e0e2f619803ac81b3af3"
+    }
+  ],
+  "distinct": 902,
+  "kinds": {
+    "heading": 82,
+    "secondary": 820
+  },
+  "records": 902,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/2409700_html.parquet": "68cc0a842c56f10579f01a3bf586fd1cc48dc0cd473bce68f64730458078373b",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/metadata/2409700.json": "2e27565b1d822e561511dfa3dda8273f9aac7af5a21965ea0f9e8c853dd94f39"
+  }
+}

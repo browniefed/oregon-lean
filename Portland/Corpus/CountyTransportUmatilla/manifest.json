@@ -1,0 +1,30 @@
+{
+  "book": "CountyTransportUmatilla",
+  "chunks": [
+    {
+      "count": 2,
+      "file": "000.jsonl",
+      "first": "ODOT county_of_umatilla_blue_mountain_trail_plan_2022",
+      "last": "ODOT county_of_umatilla_comp_plan_2022",
+      "sha256": "5a9b74ddbd2af3972a58c4fb5b1049dd1b438dd2bae3c0b041620259c846b62d"
+    },
+    {
+      "count": 2,
+      "file": "001.jsonl",
+      "first": "ODOT county_of_umatilla_river_trail_plan_2022",
+      "last": "ODOT county_of_umatilla_tsp_2002",
+      "sha256": "ee9e7e9b4ed3d676ae688cc8d2500f9c535036629c0c54bf363ea341cf552df7"
+    }
+  ],
+  "distinct": 4,
+  "kinds": {
+    "transport_plan": 4
+  },
+  "records": 4,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/county/county_of_umatilla_blue_mountain_trail_plan_2022.pdf": "45d69b1e9f996ebe765850a9e15fa369fc446f7bdd5790f7da1184cfeabadc8b",
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/county/county_of_umatilla_comp_plan_2022.pdf": "64383678af429b1b8c7a8be66bc7c644f5dcceed145da0babe9aba28653d9031",
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/county/county_of_umatilla_river_trail_plan_2022.pdf": "0d72e0949cb8955bb398d221d1faf3de433ec417e770a48355446c3cdd444547",
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/county/county_of_umatilla_tsp_2002.pdf": "e8b9bf796f565533f2e7ca5f40c11b935798ddd6668cd9a0b7e0fa47396ec2a7"
+  }
+}

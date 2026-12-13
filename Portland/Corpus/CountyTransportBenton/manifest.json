@@ -1,0 +1,20 @@
+{
+  "book": "CountyTransportBenton",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT county_of_benton_tsp_2001",
+      "last": "ODOT county_of_benton_tsp_2001",
+      "sha256": "4ec89ed0cb462a82f7f3358477c9e60574f153a231ec2ea59507945571c7fd07"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/county/county_of_benton_tsp_2001.pdf": "881bcd045d687ae2c4ae19413a2f3fd4376b921ffbbbc2df51e58b469d750241"
+  }
+}

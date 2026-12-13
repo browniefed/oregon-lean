@@ -1,0 +1,21 @@
+{
+  "book": "CountyTransportGilliam",
+  "chunks": [
+    {
+      "count": 2,
+      "file": "000.jsonl",
+      "first": "ODOT county_of_gillam_tsp_2015",
+      "last": "ODOT county_of_gilliam_tsp_2015",
+      "sha256": "2fd92df75692e47faf9ba5623f67e29d294ca06496c404350b6cfb3b9b3902be"
+    }
+  ],
+  "distinct": 2,
+  "kinds": {
+    "transport_plan": 2
+  },
+  "records": 2,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/county/county_of_gillam_tsp_2015.pdf": "b532a96b4d49f62f2c3fbcdf84242b35783c424c49cdf3add4479980fc7cedc2",
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/county/county_of_gilliam_tsp_2015.pdf": "85d24d5b069b52ba1169a1f98a16270103e134cbab665027657910724b52ba48"
+  }
+}

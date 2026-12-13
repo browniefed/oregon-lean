@@ -1,0 +1,23 @@
+{
+  "book": "TransportPendleton",
+  "chunks": [
+    {
+      "count": 3,
+      "file": "000.jsonl",
+      "first": "ODOT City_of_Pendelton_BikeSystem_1981",
+      "last": "ODOT city_of_pendelton_tsp_full_2007",
+      "sha256": "fc720cb37d186cc030965aabb7c3048c7e2e78d8d40d3b64e0e5b074d7799be6"
+    }
+  ],
+  "distinct": 3,
+  "kinds": {
+    "transport_ocr": 1,
+    "transport_plan": 2
+  },
+  "records": 3,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/City_of_Pendelton_BikeSystem_1981.pdf": "417dec6b49e0146c7f0298af705d95f0d0a5125a0e71f1e2fef8fac10a61c37f",
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_pendelton_atp_2016.pdf": "2de5983ce28f72d9281e029bac956807f01301d5aa909dd7f1673d66cc56d36b",
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_pendelton_tsp_full_2007.pdf": "601532e157a7347eb5cb53b10914c30691d9f7a08d03e58cbddab0b158ab62a2"
+  }
+}

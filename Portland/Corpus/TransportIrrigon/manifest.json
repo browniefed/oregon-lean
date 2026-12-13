@@ -1,0 +1,20 @@
+{
+  "book": "TransportIrrigon",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_irrigon_tsp_2014",
+      "last": "ODOT city_of_irrigon_tsp_2014",
+      "sha256": "c7c9acb9bd1ce4bc923ed99a740989247dcfef62829b60fa4f497d6349f4a769"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_irrigon_tsp_2014.pdf": "bc8d1924754d4cc014a24b040b75f0581a37e5f278ac916c8d6da4e9760d78d8"
+  }
+}

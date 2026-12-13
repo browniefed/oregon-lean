@@ -1,0 +1,21 @@
+{
+  "book": "TransportVale",
+  "chunks": [
+    {
+      "count": 2,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_vale_bikeped_2011",
+      "last": "ODOT city_of_vale_tsp_2001",
+      "sha256": "4b2a65e0deadcbebf98b278ffefcc88b143cf66a4e40ef755ab45b5a1b55a716"
+    }
+  ],
+  "distinct": 2,
+  "kinds": {
+    "transport_plan": 2
+  },
+  "records": 2,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_vale_bikeped_2011.pdf": "223c7040ae0cb7490150a165822d8edad595f6267cdb8eb4027aa8d2775224a3",
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_vale_tsp_2001.pdf": "f18d1000a5d7789888f787a65ea908b68c9b88560d5982a2197eaaf34c9bf2b9"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "book": "CityLebanon",
+  "chunks": [
+    {
+      "count": 1554,
+      "file": "000.jsonl",
+      "first": "1.01.010",
+      "last": "Doc TIT9PUPEMOWE_CH9.40CITR",
+      "sha256": "fc971343de2bec6d348381e5b355c0a89e6ab52ac52ff0573f875bb006aceac2"
+    }
+  ],
+  "distinct": 1553,
+  "kinds": {
+    "heading": 174,
+    "history": 5,
+    "missing_body": 1119,
+    "secondary": 256
+  },
+  "records": 1554,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/2410815_html.parquet": "2a7af131a655459e77bcb6d36918078789fa3193d6ef6bd3e346001045858511",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/metadata/2410815.json": "ced3da12ed7a3a4ec18397426806628bf7646564a1d7d3eb19e81707b9a95d99"
+  }
+}

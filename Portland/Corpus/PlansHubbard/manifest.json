@@ -1,0 +1,23 @@
+{
+  "book": "PlansHubbard",
+  "chunks": [
+    {
+      "count": 14,
+      "file": "000.jsonl",
+      "first": "UO 1794/13889",
+      "last": "UO 1794/8838",
+      "sha256": "e39f7c9314523d3f206f2737b4dcb44ae1225650ed19a0ea44fb8c920c1e33e9"
+    }
+  ],
+  "distinct": 14,
+  "kinds": {
+    "link": 11,
+    "planning_archive": 3
+  },
+  "records": 14,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/523ce763-d3fd-4fac-9335-191b7be17e4e/content": "6487fbd8eade76fc8764037828f5dce72272ff787ccbbdef061c476ca917f190",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/bb923363-470c-40d1-b283-64c776850c84/content": "e46553ce2bd1c5a6dfdf44a1b71fe1549063d065003f728231535f68da069f60",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/d10d6f86-6568-4577-b632-bf89e9a8e9b0/content": "8f9719c9ffd026d50e1f226427d2309fa1f7987c6afab1a35d977d4462e8d854"
+  }
+}

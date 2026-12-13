@@ -1,0 +1,20 @@
+{
+  "book": "TransportSilverton",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_silverton_tsp_2008",
+      "last": "ODOT city_of_silverton_tsp_2008",
+      "sha256": "e3a83a701e41ce6bb1ac446e57f1a9e415b5d810264004383a4c52d1c85d6f53"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_silverton_tsp_2008.pdf": "5d88c8527931270fd948157c1c8057baa50209ad5790ca618db99b69fe16f3e4"
+  }
+}

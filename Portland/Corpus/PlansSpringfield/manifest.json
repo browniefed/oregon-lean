@@ -1,0 +1,34 @@
+{
+  "book": "PlansSpringfield",
+  "chunks": [
+    {
+      "count": 69,
+      "file": "000.jsonl",
+      "first": "UO 1794/14085",
+      "last": "UO 1794/5367",
+      "sha256": "f7982048f74e03ebbaf74661c038ce4a2a797c7cca4e174202a6c5969946e313"
+    },
+    {
+      "count": 3,
+      "file": "001.jsonl",
+      "first": "UO 1794/5719",
+      "last": "UO 1794/9306",
+      "sha256": "3ef3b05886fe15e74c669bfd8ad2eb6a8f0cd79b38673b2ebbf0eb780850fab3"
+    }
+  ],
+  "distinct": 72,
+  "kinds": {
+    "link": 66,
+    "planning_archive": 6
+  },
+  "records": 72,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/2ced887a-32be-410c-b3dd-fec75510a940/content": "2e43c43e3250aaf76958ad10b3177f0de01c681f8ccb7ab93b99035875b82f99",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/5a5da55a-ed7a-46d9-b68f-5f042e105a63/content": "57875483df927095a63e57ecc7aa16af78c78be7ba6f2c81505f2ca5cba9248f",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/7131f90d-ea87-420b-8762-10a8fa96ed09/content": "b37000e9f6c22b7f1f58097045f81796d23c5b0d03b76cf057bdf8a63a39a874",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/81499947-8cdf-4576-8cdc-5c89ada6eaed/content": "6fc57260f8ea44b6ef218678c31da992e6e3a2459896310d459fcd9bc4b9c900",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/83f4d9d4-3697-426b-b3f5-e7f188eea2af/content": "297340504c9b1eee29751f43021e40672ec0213c4dd475cb9a300a0accab4d12",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/8657a66f-c5a5-431d-a686-d5c5142a27bc/content": "4f469bfaa249c9b5ef79aa6bed6e02d5bf7dcb66f3c17cf9bf817ddc9dfb499a",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/9c97bfad-c5c0-436e-b340-4a2f110f4da8/content": "5f076b99627d9fe9728c103c8d9e2f6556b98a5cc5ad377a1e3736f9f5631203"
+  }
+}

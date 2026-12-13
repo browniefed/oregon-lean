@@ -1,0 +1,23 @@
+{
+  "book": "CitySutherlin",
+  "chunks": [
+    {
+      "count": 1011,
+      "file": "000.jsonl",
+      "first": "1.01.010",
+      "last": "Doc 49284035",
+      "sha256": "8d6d21079dcdc44c2853403ab2ba8cd6b28c8fa174a032b60ae43b266e53c29b"
+    }
+  ],
+  "distinct": 1011,
+  "kinds": {
+    "heading": 123,
+    "history": 4,
+    "secondary": 884
+  },
+  "records": 1011,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_2/2412018_html.parquet": "b47a506c5e9a024f395ef8c4e9d5930810fcd7c44bb0077988b9c45d601533ed",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_2/metadata/2412018.json": "f5ff9c4edc334bed545dd1eb9db155180e444625d9083d686d3167816e82ee24"
+  }
+}

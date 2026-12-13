@@ -1,0 +1,21 @@
+{
+  "book": "PlansDayville",
+  "chunks": [
+    {
+      "count": 5,
+      "file": "000.jsonl",
+      "first": "UO 1794/14294",
+      "last": "UO 1794/4205",
+      "sha256": "b070209761870cdc9adfab18fbef263207e095013445395b6eaaea0ea8178f77"
+    }
+  ],
+  "distinct": 5,
+  "kinds": {
+    "link": 4,
+    "planning_archive": 1
+  },
+  "records": 5,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/ab0f6a29-aee4-48d4-b44a-6c2a26059edb/content": "9e1ff12c10519f521fe913a8288926264723cc57ab07eaaa5c416af61b8c0b74"
+  }
+}

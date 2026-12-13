@@ -1,0 +1,20 @@
+{
+  "book": "TransportBarlow",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_barlow_te_1987",
+      "last": "ODOT city_of_barlow_te_1987",
+      "sha256": "6d8f6ef48632007063ec4ffdc1ad40029527eb5834d4adf9646de5db0586b2bc"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_barlow_te_1987.pdf": "5f0c7440dfd4c7101ebb2bddc682a58c4788dded206736b4651043ca6c697ae2"
+  }
+}

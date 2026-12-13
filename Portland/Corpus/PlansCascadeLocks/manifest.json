@@ -1,0 +1,18 @@
+{
+  "book": "PlansCascadeLocks",
+  "chunks": [
+    {
+      "count": 12,
+      "file": "000.jsonl",
+      "first": "UO 1794/13747",
+      "last": "UO 1794/20782",
+      "sha256": "90f2b51190353604c67822dcd4b500a41a192d3e26889c6469c1fdf4a935fb97"
+    }
+  ],
+  "distinct": 12,
+  "kinds": {
+    "link": 12
+  },
+  "records": 12,
+  "sources": {}
+}

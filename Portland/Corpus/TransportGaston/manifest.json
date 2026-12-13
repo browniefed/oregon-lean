@@ -1,0 +1,20 @@
+{
+  "book": "TransportGaston",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_gaston_tsp_2009",
+      "last": "ODOT city_of_gaston_tsp_2009",
+      "sha256": "5fe965a2e8b36975ece42b6c5724d3677ef448796a037cfd16cb1ed036dc4586"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_gaston_tsp_2009.pdf": "21880ea97c94aeaec51ab7b5abb14f35b31ef4f4504bcb072cf3d94ed4f19037"
+  }
+}

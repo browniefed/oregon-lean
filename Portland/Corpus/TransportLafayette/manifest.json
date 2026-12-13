@@ -1,0 +1,20 @@
+{
+  "book": "TransportLafayette",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_lafayette_tsp_2003",
+      "last": "ODOT city_of_lafayette_tsp_2003",
+      "sha256": "b29dbd99a4b100962624331e809afd850615a2061ad9c5662667ce5a305bf7f6"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_lafayette_tsp_2003.pdf": "f1734252d53b833698a4247448955373fa16ab8fb666b9fcb74d4c09b4a7e438"
+  }
+}

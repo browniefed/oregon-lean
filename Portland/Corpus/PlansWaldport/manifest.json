@@ -1,0 +1,24 @@
+{
+  "book": "PlansWaldport",
+  "chunks": [
+    {
+      "count": 14,
+      "file": "000.jsonl",
+      "first": "UO 1794/14551",
+      "last": "UO 1794/7799",
+      "sha256": "5909c4cd4050ed806ef028b0bdcb99549c100bcbb72808689810932fbc7475e5"
+    }
+  ],
+  "distinct": 14,
+  "kinds": {
+    "link": 10,
+    "planning_archive": 4
+  },
+  "records": 14,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/0e5da8ee-aa56-49e9-8d9e-3bdbf8af46e5/content": "6b2b932e6e8ea0c67dee067c971a62a9597f2ad56d4bf4efb9a2bf90efa15d41",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/1da96147-7cd0-417f-9dc7-80acd7cfcb97/content": "406fa8c1c8eec3ec82c129fb92c643b0e3c1455a142fe1fd73144a509c779c8e",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/a8ba12bd-590d-4f3c-8c2b-399410b19fc0/content": "917bb3b92f01183e76464222f0fddd51b24e052da547f4bc8f4734938e3262cd",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/ec829879-b0cc-4d48-b0c8-2fbdec0549a2/content": "68d4664a6e21378de93cb68af3e771ee4435e9ffde47a180d1255e590047095b"
+  }
+}

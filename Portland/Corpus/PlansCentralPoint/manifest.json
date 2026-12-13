@@ -1,0 +1,23 @@
+{
+  "book": "PlansCentralPoint",
+  "chunks": [
+    {
+      "count": 30,
+      "file": "000.jsonl",
+      "first": "UO 1794/13751",
+      "last": "UO 1794/9199",
+      "sha256": "f80b31a73bc75c4f2c017332c3c9a3af2aaf6f6469bc269b18953395eef9050a"
+    }
+  ],
+  "distinct": 30,
+  "kinds": {
+    "link": 27,
+    "planning_archive": 3
+  },
+  "records": 30,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/053418da-72f6-4681-8dbc-56f65fbdef48/content": "4c08438a3182ac876867a1fac85efe06bd541847bfcd32d03219315d753f2bac",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/58c9bf58-d7c0-4af5-a4e7-be5542796a89/content": "ebe81658180e88eb45da91c537da61d9578e012983e800fe8c749e903143df94",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/83cfbacc-895b-4f18-9458-4d0cfa887374/content": "11a65701641d731a282149d6fc6271c9d3c71cd7b7ecfffc6f65a87c90349d1d"
+  }
+}

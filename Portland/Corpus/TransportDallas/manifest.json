@@ -1,0 +1,20 @@
+{
+  "book": "TransportDallas",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_dallas_tsp_amend_2017",
+      "last": "ODOT city_of_dallas_tsp_amend_2017",
+      "sha256": "67e5b909befb5f0b751333668e16cfa052020e0c822a96d9249a91dd30518d4d"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_dallas_tsp_amend_2017.pdf": "eee54b66b5065fc5932fd9c334e51ba3d1741ebaa1c8dca86c2cd96594486c1e"
+  }
+}

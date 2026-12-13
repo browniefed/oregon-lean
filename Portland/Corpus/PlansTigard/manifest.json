@@ -1,0 +1,26 @@
+{
+  "book": "PlansTigard",
+  "chunks": [
+    {
+      "count": 52,
+      "file": "000.jsonl",
+      "first": "UO 1794/14128",
+      "last": "UO 1794/5850",
+      "sha256": "92aad7d44d9e424849072f0e4ac67ba9c8d7f743774a1064cf28be7fd8880401"
+    }
+  ],
+  "distinct": 52,
+  "kinds": {
+    "link": 48,
+    "planning_archive": 4
+  },
+  "records": 52,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/0f6fa43f-3ce9-451e-ab83-5617630eb84f/content": "9d774afea5d151e9b17d7569ee2f41f47099e9acfda337e3c666d8bd01fc027a",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/6c821bf5-3987-4b87-b47a-d47e08753ba3/content": "923ae8c6a08b2d110f6e19453b510446d66491fda9c5541192e5772e4efae92f",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/751cb57e-939d-45a5-b9b0-ba11601a577f/content": "a93c34a8904d68cbf5a7a69d78136a278202084be163911f44645aa0613d83d8",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/9bcba687-7472-445e-afb9-066fdd5c6243/content": "4057adf8b56242824dd0ce33b15c1363a24679c12f47429a8f335c665fbf01ef",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/fa569752-b46b-4954-8c5c-daa5cc9b5d8a/content": "b13812f1a9280d946703003248a4e3729055b0c4d10a260c2b64359f400bb9b5",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/fe6e174e-5f07-4498-b1fb-646c24eb8e47/content": "d2091bfb9103bbcf901b21a4a4360ef400b65d76780ce58518ab888bed229cd8"
+  }
+}

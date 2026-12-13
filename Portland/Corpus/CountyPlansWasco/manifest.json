@@ -1,0 +1,23 @@
+{
+  "book": "CountyPlansWasco",
+  "chunks": [
+    {
+      "count": 21,
+      "file": "000.jsonl",
+      "first": "UO 1794/16571",
+      "last": "UO 1794/4112",
+      "sha256": "d47f8fff859379caaa63c04e7abfb73e900dd71cbac3fcdaf093ca0b4f6b9282"
+    }
+  ],
+  "distinct": 21,
+  "kinds": {
+    "link": 18,
+    "planning_archive": 3
+  },
+  "records": 21,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/7b8b62bd-4fff-46d9-8094-339b1377fb26/content": "209c008aee4c2dbb8e99b96eed83d4a63abd02a04e82fa4d4a4ba81aa1c6dfea",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/cc901800-7bf4-474b-bb8b-8e52f9f3893b/content": "9ab23ec2f87d3027079e689870386e018ed5ecddfb55dba5356e6444a79b4ced",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/e617fafa-7c6a-4603-b88f-ec731747a980/content": "3782a5f1cedafb12bbf24523394b9d38180f2b63c54ede59a9e752813c00d97b"
+  }
+}

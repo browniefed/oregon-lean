@@ -1,0 +1,21 @@
+{
+  "book": "CityEstacada",
+  "chunks": [
+    {
+      "count": 988,
+      "file": "000.jsonl",
+      "first": "1.01.010",
+      "last": "Doc Title_9_PUBLIC_PEACE_AND_WELFARE",
+      "sha256": "adeff5e2a1df64c4d6cc080fe0a0a3c99daec743c932cf6087fd39dc04d4a331"
+    }
+  ],
+  "distinct": 988,
+  "kinds": {
+    "history": 16,
+    "secondary": 972
+  },
+  "records": 988,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_3/2410457_html.parquet": "8203587bc9ad33744ae9f9d9ad34763407fe8fa20ec45f1fe6cdd14045ca21d0"
+  }
+}

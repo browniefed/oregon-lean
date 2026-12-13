@@ -1,0 +1,29 @@
+{
+  "book": "PlansMedford",
+  "chunks": [
+    {
+      "count": 157,
+      "file": "000.jsonl",
+      "first": "UO 1794/13959",
+      "last": "UO 1794/2695",
+      "sha256": "1e4d3ca8897dbe402afdea6a46031e4569066befc539583b16b1ba0c085d8f2f"
+    },
+    {
+      "count": 1,
+      "file": "001.jsonl",
+      "first": "UO 1794/2836",
+      "last": "UO 1794/2836",
+      "sha256": "a07648d70e64c48e64344fe41bcc05d6ea9957a4095c82c54855166003051dd0"
+    }
+  ],
+  "distinct": 158,
+  "kinds": {
+    "link": 156,
+    "planning_archive": 2
+  },
+  "records": 158,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/6a9f942b-4d0a-43fb-bb66-94d68e24d894/content": "754dff096f35b1668066868fed1bcf22d9c9f9d1f9b99cf5ce8ced3f45c1a02a",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/9b34024f-3898-49fc-a691-0a1bada38901/content": "1553cce780f5dbba0270a72da756b0046bed03c286ca64d43e9ee0df621fc10c"
+  }
+}

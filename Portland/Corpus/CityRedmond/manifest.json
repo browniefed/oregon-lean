@@ -1,0 +1,31 @@
+{
+  "book": "CityRedmond",
+  "chunks": [
+    {
+      "count": 1066,
+      "file": "000.jsonl",
+      "first": "1.005",
+      "last": "8.1005",
+      "sha256": "d9c8ff661d10f6c58e4a0d07c5b18f19a533963cee99ffd1075e4b96295f73d5"
+    },
+    {
+      "count": 590,
+      "file": "001.jsonl",
+      "first": "8.1010",
+      "last": "Doc RECH_CHXMIPR_S39TALI",
+      "sha256": "8d06b8bc3e08d13533f336bf8cd12be7908168f0d60e0830bd364e50da205c6a"
+    }
+  ],
+  "distinct": 1656,
+  "kinds": {
+    "heading": 192,
+    "history": 195,
+    "missing_body": 21,
+    "secondary": 1248
+  },
+  "records": 1656,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/2411533_html.parquet": "91c4a398df0002e1ddff9c62a4bed1bcc12f462fe3c02e596da3ac79e8d58fb1",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/metadata/2411533.json": "97631063473ad404b9c5baf34f92a34a34a9b56b7d78cb813175a9a2826c4304"
+  }
+}

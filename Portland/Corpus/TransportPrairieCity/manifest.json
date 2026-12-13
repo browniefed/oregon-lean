@@ -1,0 +1,20 @@
+{
+  "book": "TransportPrairieCity",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_prairie_city_tsp_1997",
+      "last": "ODOT city_of_prairie_city_tsp_1997",
+      "sha256": "ea33ef926e29cae718b560493cc44d22871f51dff6fe5629df3a5455a1bd75b2"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_prairie_city_tsp_1997.pdf": "eb2530485f9d4532e7380acc10aa8c39d824c71122a3afda41bff7f17dca8866"
+  }
+}

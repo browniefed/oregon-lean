@@ -1,0 +1,30 @@
+{
+  "book": "CityKingCity",
+  "chunks": [
+    {
+      "count": 908,
+      "file": "000.jsonl",
+      "first": "1.01",
+      "last": "8.16.020",
+      "sha256": "e941327c4f6cca113d98405abd36db04b82b8ca2d9ce615af7f32aa5afafc2a4"
+    },
+    {
+      "count": 238,
+      "file": "001.jsonl",
+      "first": "8.16.030",
+      "last": "Doc SUHITA",
+      "sha256": "58353aa51a4a3dcc6f5efb6c010c1b648a93e2b1bf3526ed91d0dbc449297e5e"
+    }
+  ],
+  "distinct": 1144,
+  "kinds": {
+    "heading": 134,
+    "history": 15,
+    "secondary": 997
+  },
+  "records": 1146,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/2411545_html.parquet": "0ba7ad091dd27cc28e15a39c79f3a140e25606b6eab32513153b6395e8dbe7f4",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/metadata/2411545.json": "4b57c3276590bb083c4bb62988eea0f48c48c7e889a06a7a68a8b7e11be0d61e"
+  }
+}

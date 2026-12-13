@@ -1,0 +1,18 @@
+{
+  "book": "PlansNehalem",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "UO 1794/15363",
+      "last": "UO 1794/15363",
+      "sha256": "febcf751e69a6076573cc22e92205a3832f50f71e05c3e20bd68b1706024603b"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "link": 1
+  },
+  "records": 1,
+  "sources": {}
+}

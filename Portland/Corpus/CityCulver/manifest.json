@@ -1,0 +1,23 @@
+{
+  "book": "CityCulver",
+  "chunks": [
+    {
+      "count": 583,
+      "file": "000.jsonl",
+      "first": "1.08.010",
+      "last": "Doc html%2FCulver13%2FCulver1306.html%3A%3A1%3A%3ADELINQUENT_SEWER_CHARGES_HEARING_PROCEDURE",
+      "sha256": "4bfcfc06de60908283e84616c726c45f376b4f607daace76380430311d6d9919"
+    }
+  ],
+  "distinct": 583,
+  "kinds": {
+    "heading": 11,
+    "history": 1,
+    "secondary": 571
+  },
+  "records": 583,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/2410275_html.parquet": "2018af433b97a7cf1703b17c842d6e340a41bee33d7e3dbaf39adf70d8da7519",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/metadata/2410275.json": "0ab6e4a5a2e8f9fe54bd9fef64c14cb75a99ad97c88cba9eb3035ac3c1f100f0"
+  }
+}

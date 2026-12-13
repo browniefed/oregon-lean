@@ -1,0 +1,20 @@
+{
+  "book": "TransportSherwood",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_sherwood_tsp_2014",
+      "last": "ODOT city_of_sherwood_tsp_2014",
+      "sha256": "68cdc71c3a5b5a60403018a0d262f78d821d0f76feb366de49fe6e066746d48c"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_sherwood_tsp_2014.pdf": "d996701eaa91e9ec941b61f5a4db0685956379f7a04ee40cd1039bbb66cabeaa"
+  }
+}

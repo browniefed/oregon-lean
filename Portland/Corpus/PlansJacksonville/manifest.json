@@ -1,0 +1,23 @@
+{
+  "book": "PlansJacksonville",
+  "chunks": [
+    {
+      "count": 12,
+      "file": "000.jsonl",
+      "first": "UO 1794/14359",
+      "last": "UO 1794/9700",
+      "sha256": "4a1c68514add5eae4cc8231047f61d5ac6124e68fd1ef0b05c8ae13f20d92917"
+    }
+  ],
+  "distinct": 12,
+  "kinds": {
+    "link": 9,
+    "planning_archive": 3
+  },
+  "records": 12,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/5c51655c-abc2-46e9-bb31-f658002278e2/content": "2a9e30117aa1f1f95d588bba8f8e66fc375f5f5d78e8516b2da30e4f4cc4ef01",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/645766a0-8a2e-4dee-83a8-5aacb3d02c4e/content": "66688914e62a29d4c771e17578c6a6ee976687923bce6c3f7d4ccd45027f7555",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/73e7d6df-79f3-4092-817f-4533b51c796c/content": "2babefd55caa5f2c45c0e7528af90056524a7efd8ad66bd1eca2382cdccea3fe"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "book": "PlansMyrtlePoint",
+  "chunks": [
+    {
+      "count": 8,
+      "file": "000.jsonl",
+      "first": "UO 1794/14416",
+      "last": "UO 1794/21782",
+      "sha256": "d0868e4b6dcb59e2216bbb98b49ede71bfae2342339b984d86fecb9253fb7be3"
+    }
+  ],
+  "distinct": 8,
+  "kinds": {
+    "link": 8
+  },
+  "records": 8,
+  "sources": {}
+}

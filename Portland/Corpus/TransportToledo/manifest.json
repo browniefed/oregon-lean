@@ -1,0 +1,20 @@
+{
+  "book": "TransportToledo",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_toledo_tsp_2013",
+      "last": "ODOT city_of_toledo_tsp_2013",
+      "sha256": "8aaa06b5bb6807b20b0c896d03a91d3e51004ff78be5f1a28d1519ad91021c02"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_toledo_tsp_2013.pdf": "b959fae9e78b2c3373e306f22886d2b3e54716ba90aa8a5771e7b9663766a417"
+  }
+}

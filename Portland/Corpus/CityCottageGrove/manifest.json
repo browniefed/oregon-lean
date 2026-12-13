@@ -1,0 +1,30 @@
+{
+  "book": "CityCottageGrove",
+  "chunks": [
+    {
+      "count": 804,
+      "file": "000.jsonl",
+      "first": "1.01.010",
+      "last": "6.04.200",
+      "sha256": "2f7db17d30177e0be9f71afc1c1a19654ee0065501e0281d3ee9416e4ef50334"
+    },
+    {
+      "count": 504,
+      "file": "001.jsonl",
+      "first": "6.04.210",
+      "last": "Doc search_form.html%3A%3A0%3A%3ASearch_Code",
+      "sha256": "505a0c6dace28f5a6ed72ff9b15ddeaf498f2cbec0f328b73f3bf07c7fd228f2"
+    }
+  ],
+  "distinct": 1308,
+  "kinds": {
+    "heading": 13,
+    "history": 8,
+    "secondary": 1287
+  },
+  "records": 1308,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/2410241_html.parquet": "07149d63ab609a0adecc2b093b1bd47627437ed56a58f77948dc26e89f529a6b",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/metadata/2410241.json": "90188bacc493434eada43aa654cd126a455c0c359e20adc8563634363d18b6e3"
+  }
+}

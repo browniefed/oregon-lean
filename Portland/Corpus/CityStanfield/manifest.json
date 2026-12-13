@@ -1,0 +1,22 @@
+{
+  "book": "CityStanfield",
+  "chunks": [
+    {
+      "count": 652,
+      "file": "000.jsonl",
+      "first": "1.04.010",
+      "last": "Doc SUHITA",
+      "sha256": "28ef7beb57cf8a012408e24536fa98671b6d7e1d3942de3a5cd2cc9b4cb39ce5"
+    }
+  ],
+  "distinct": 652,
+  "kinds": {
+    "heading": 79,
+    "secondary": 573
+  },
+  "records": 652,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/2411967_html.parquet": "2dac0bf714b59e81b5cce5803ffcbf8486958fc4697c3d3bb41522470ae3ee14",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/metadata/2411967.json": "2499bbb6af3abf04673e8d19732cf4f2fc07925509c35772474a101771ed6d33"
+  }
+}

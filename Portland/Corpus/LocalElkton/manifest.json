@@ -1,0 +1,20 @@
+{
+  "book": "LocalElkton",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "Publication c3e0896b86eed6e7",
+      "last": "Publication c3e0896b86eed6e7",
+      "sha256": "90e3abd8c6edb8d013f38851a59947fc71bb2ed6404727146d61ba9defea970a"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "local_pdf": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://elkton-oregon.com/wp-content/uploads/2021/10/City-of-Elkton-Land-Development-and-Division-Ordinance.pdf": "c3e0896b86eed6e7bf773e236fb2291edad271ff797090f2705107295cbb7325"
+  }
+}

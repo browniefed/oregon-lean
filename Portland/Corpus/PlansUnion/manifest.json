@@ -1,0 +1,22 @@
+{
+  "book": "PlansUnion",
+  "chunks": [
+    {
+      "count": 8,
+      "file": "000.jsonl",
+      "first": "UO 1794/14791",
+      "last": "UO 1794/9353",
+      "sha256": "3b74c6e8531a2481dc40d3427fc33e79671341a66b6392ad1c8ff81878798c6e"
+    }
+  ],
+  "distinct": 8,
+  "kinds": {
+    "link": 6,
+    "planning_archive": 2
+  },
+  "records": 8,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/4f511f77-506d-4d88-911e-71581238907c/content": "34e055a73697dbe20a33a5bf8ff371ee331408d570cce94f0f0f075351662e3b",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/63351e4b-5e28-447e-8abf-b911144e43f6/content": "deb117ef7cd7f8dd50dbfc6fb044395026bbf11f7ca90f4c97df80720ac5f961"
+  }
+}

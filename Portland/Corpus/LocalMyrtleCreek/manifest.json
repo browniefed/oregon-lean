@@ -1,0 +1,20 @@
+{
+  "book": "LocalMyrtleCreek",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "Publication 24837c89565da89d",
+      "last": "Publication 24837c89565da89d",
+      "sha256": "d159f722a66ab22b710d05338a557a0d310b6f9e1ecb9132f0fc86c9ab07d439"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "local_ocr": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.cityofmyrtlecreek.com/Document_Center/Forms & Applications/Government/Planning Department/Comprehensive Plan 2015-2065.pdf?t=202304271239390": "24837c89565da89d6a02788ac824febc80a8e9fb8ae07f5333bea12ea4efc414"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "book": "TransportYoncalla",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_yoncalla_te_2001",
+      "last": "ODOT city_of_yoncalla_te_2001",
+      "sha256": "3f7db77b63c2480ce44616de3a2682dcaae58d3193943d2ba5c61e49afbf3ed6"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_yoncalla_te_2001.pdf": "94ec9b6d86f7a673943da8bafe2ad424ea490fdc9a02785687f4df5148fc5702"
+  }
+}

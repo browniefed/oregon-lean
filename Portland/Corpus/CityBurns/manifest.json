@@ -1,0 +1,30 @@
+{
+  "book": "CityBurns",
+  "chunks": [
+    {
+      "count": 1061,
+      "file": "000.jsonl",
+      "first": "1.01.010",
+      "last": "Doc 49502363",
+      "sha256": "5e92aaacd3c07ea0adeb16ca0842cd354360a5d6b66ab4f03241f2a5ce9c2a80"
+    },
+    {
+      "count": 14,
+      "file": "001.jsonl",
+      "first": "Doc 49502594",
+      "last": "Doc 49502607",
+      "sha256": "5eee971c7f77013b35db5f7250132e63c3141484da40aad753f8fcbb0ad5a49e"
+    }
+  ],
+  "distinct": 1075,
+  "kinds": {
+    "heading": 142,
+    "history": 5,
+    "secondary": 928
+  },
+  "records": 1075,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_2/2409949_html.parquet": "a78fa9008ea5b20eda0f7c0309c11fd7c7ffdbd923908393fb365d2fea2a123e",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_2/metadata/2409949.json": "655f26ee7857659b4ecb82b25c7bd9844d37e5c63c80013b8367f17444c2629f"
+  }
+}

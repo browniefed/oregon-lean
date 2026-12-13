@@ -1,0 +1,24 @@
+{
+  "book": "CityScio",
+  "chunks": [
+    {
+      "count": 748,
+      "file": "000.jsonl",
+      "first": "1-1",
+      "last": "Doc SUHITA",
+      "sha256": "82433fbebaefead8b6778092ba5494168ac8b607730411a637c0ecbc4ac6dc61"
+    }
+  ],
+  "distinct": 704,
+  "kinds": {
+    "heading": 81,
+    "history": 34,
+    "missing_body": 259,
+    "secondary": 374
+  },
+  "records": 748,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/2411840_html.parquet": "b638c6ff171dc17eedb1524c74cd8113ced30ecec85adb1276f27d07d2648aed",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/metadata/2411840.json": "87c75eba2673ea8bed50e4ebca4fa66432498b19359c36d3ff433869233da4ed"
+  }
+}

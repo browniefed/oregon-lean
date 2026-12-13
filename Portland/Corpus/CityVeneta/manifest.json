@@ -1,0 +1,23 @@
+{
+  "book": "CityVeneta",
+  "chunks": [
+    {
+      "count": 1007,
+      "file": "000.jsonl",
+      "first": "1.01.010",
+      "last": "Doc 50118152",
+      "sha256": "b99285cf76d27aea5f5355daab98a8e13ab142ec040e43bd0e2e231f3d222cd4"
+    }
+  ],
+  "distinct": 1007,
+  "kinds": {
+    "heading": 131,
+    "history": 4,
+    "secondary": 872
+  },
+  "records": 1007,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_2/2412148_html.parquet": "6ca9effacb31b6c641be2de8e70cb626c20af762afaa9900547b483a2e8c51a4",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_2/metadata/2412148.json": "c5ebc17072c200d941b51df3e53367e273aa5b48b2a3e75911d17ea6cbf3936b"
+  }
+}

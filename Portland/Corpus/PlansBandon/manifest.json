@@ -1,0 +1,25 @@
+{
+  "book": "PlansBandon",
+  "chunks": [
+    {
+      "count": 15,
+      "file": "000.jsonl",
+      "first": "UO 1794/1328",
+      "last": "UO 1794/9274",
+      "sha256": "7a44b6e1eff48be56827b0d05d4b6cee57777ad11c615b06cafac9cab78437a1"
+    }
+  ],
+  "distinct": 15,
+  "kinds": {
+    "link": 11,
+    "planning_archive": 4
+  },
+  "records": 15,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/005efc2b-0618-4fcc-a2e6-da221fdbb96a/content": "f1ce0b5e8e69ff3aed5cb32152c4d20cfac9c5482a1f1d241afe944f80f36e0b",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/16e885b9-b33f-4add-8919-729ee248b6f8/content": "268a7580ee46d25f22e0bac4b1aa8bd6822ab25b5499bf6ee70cc264f78bfbd9",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/66aab570-52ff-4d3c-b853-577d14732eff/content": "94f052ccb83f5a6a272094ab3f2fc8b3edda14eb6238e8f395713f42b6dc3d91",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/e735a00a-5d65-46fc-bc12-b368287aaf9d/content": "4f1c2c21b30973a69de3e0401ca81dcc44d26344af3c4729d3aa633265c5c63d",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/f313105b-7287-4ad3-96a6-1e58695579a7/content": "dc8c5fd1991c07453727ae8e4b45d56a0354b237e63eaa58bd54f034912513bc"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "book": "TransportJohnsonCity",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_johnson_city_te_1980",
+      "last": "ODOT city_of_johnson_city_te_1980",
+      "sha256": "d91f521f1d9b9f95e4eda2a98601f66f0286a056d6ad5ee854a3281193c8c3c1"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_johnson_city_te_1980.pdf": "10bf10de4db7019acfbc839ffa64ed3c7d6cdc7c13338fd3c050ac6a64a7b139"
+  }
+}

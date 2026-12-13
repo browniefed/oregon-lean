@@ -1,0 +1,18 @@
+{
+  "book": "PlansMillersburg",
+  "chunks": [
+    {
+      "count": 4,
+      "file": "000.jsonl",
+      "first": "UO 1794/15975",
+      "last": "UO 1794/16409",
+      "sha256": "ce9f93acf63e7bd971bfba218a1bdcf29490967f130ab6e1f9aee02412c04367"
+    }
+  ],
+  "distinct": 4,
+  "kinds": {
+    "link": 4
+  },
+  "records": 4,
+  "sources": {}
+}

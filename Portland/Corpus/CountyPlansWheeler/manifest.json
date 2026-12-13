@@ -1,0 +1,22 @@
+{
+  "book": "CountyPlansWheeler",
+  "chunks": [
+    {
+      "count": 5,
+      "file": "000.jsonl",
+      "first": "UO 1794/16591",
+      "last": "UO 1794/4142",
+      "sha256": "79083937933685b0ed2b7a6cadce28e60edc424eb9fb177f5895b90ada28c44c"
+    }
+  ],
+  "distinct": 5,
+  "kinds": {
+    "link": 3,
+    "planning_archive": 2
+  },
+  "records": 5,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/0b95949f-c92d-4404-9522-d6c81cfde08a/content": "3d130df4092cbc822308a749e6212c6a38024ffb67c42b2603cf28b83b6d34d7",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/4a59eae3-5b50-48ba-9a0a-b797910599e3/content": "820ea4a6ac313734e70ab4ffb40544d6a18319632d3c547f420c5bdde5b5441a"
+  }
+}

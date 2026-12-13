@@ -1,0 +1,22 @@
+{
+  "book": "PlansMountAngel",
+  "chunks": [
+    {
+      "count": 6,
+      "file": "000.jsonl",
+      "first": "UO 1794/15977",
+      "last": "UO 1794/9261",
+      "sha256": "03daa0fb77beb9e3c0d71e735c544e5d4036747cfb2e504f92e8cf9d1faeb2fe"
+    }
+  ],
+  "distinct": 6,
+  "kinds": {
+    "link": 4,
+    "planning_archive": 2
+  },
+  "records": 6,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/14b4b34e-ccb3-4fe4-bf0c-590b1ecf5c7d/content": "9e8b7118247cce045bdf417ff6fb6e1d157cd60f61a81c82a12fdbf25a9156fd",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/c6eb25b7-0df1-4dce-a014-47ef7378c2d0/content": "ce6eccadd8c31c0023853a052860c1524eee0fe3bdac9483e5b41ef10ccf0467"
+  }
+}

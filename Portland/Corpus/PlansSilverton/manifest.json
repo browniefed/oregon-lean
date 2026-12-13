@@ -1,0 +1,33 @@
+{
+  "book": "PlansSilverton",
+  "chunks": [
+    {
+      "count": 21,
+      "file": "000.jsonl",
+      "first": "UO 1794/14080",
+      "last": "UO 1794/9520",
+      "sha256": "9a2f7a1c81397d76a01011fd9557520c471b8e8e0e314a8cbb1dfd7868af910b"
+    },
+    {
+      "count": 1,
+      "file": "001.jsonl",
+      "first": "UO 1794/9521",
+      "last": "UO 1794/9521",
+      "sha256": "79c67995be2fd875186e02b575f2ddf920323af5540c75a9182594b8ea5a0d6f"
+    }
+  ],
+  "distinct": 22,
+  "kinds": {
+    "link": 17,
+    "planning_archive": 5
+  },
+  "records": 22,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/02df8c77-8b6e-493b-aece-cd6fef8ec042/content": "f0ce307694469b04466f406f97b828cb11fd0aec9a2eb3d3597333c0ef4aebcc",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/3a44b654-fc67-4d3e-a7e7-b5f72ace9d2d/content": "b89de01036d74c6f73c8c4db56a1aca821b49e5857529e1be2cf39f52a054714",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/3a725920-e785-42c6-9565-1abce21a85da/content": "945cc71964c80f1217e59290988e78cd376bda87188177d9cb6ac01bfc359ac9",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/9830e4ed-47ce-4533-93a4-2cb91e12aac0/content": "c2a8c85b183b768faea0598a87d3a3f9d87ab731e4bd692dce66b64d631f2d37",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/b5187f7a-297b-4750-bb5d-329997d2739d/content": "5fec8e75cc255ee028a3b5aad265f831a0314a051b2ff74cb438284e277f8c67",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/f414fdc6-a883-4fcc-a209-5617c900f1ad/content": "d7d51864a3d51e3e24b29eb17c97b8c895753b078f56bbe74b82e11a0cbb6ae8"
+  }
+}

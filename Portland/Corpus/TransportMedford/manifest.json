@@ -1,0 +1,20 @@
+{
+  "book": "TransportMedford",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_medford_tsp_2017",
+      "last": "ODOT city_of_medford_tsp_2017",
+      "sha256": "0a428fb76a4270fb75515db23e2ba0934d48078a884875f5ec0cf31a92054861"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_medford_tsp_2017.pdf": "78ac027acbcbba01d837cb9333eef246df2d930d51ab60316667349a621d2c33"
+  }
+}

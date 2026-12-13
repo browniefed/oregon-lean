@@ -1,0 +1,22 @@
+{
+  "book": "TransportChiloquin",
+  "chunks": [
+    {
+      "count": 2,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_chiloquin_bikeped_2019",
+      "last": "ODOT city_of_chiloquin_te_1980",
+      "sha256": "71f78627c5e3ba5ba356974ad8ee7fbfefffdbd327837a9c570533a5298b442e"
+    }
+  ],
+  "distinct": 2,
+  "kinds": {
+    "transport_ocr": 1,
+    "transport_plan": 1
+  },
+  "records": 2,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_chiloquin_bikeped_2019.pdf": "2e951aa805df8948a64cc84a5db915f5200c5e55d8689603f732aae5fd07498b",
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_chiloquin_te_1980.pdf": "9f4f60e009e927540a90deb00d35a568de4b9888ce759703c36a298637a82e6a"
+  }
+}

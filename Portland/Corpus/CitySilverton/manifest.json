@@ -1,0 +1,30 @@
+{
+  "book": "CitySilverton",
+  "chunks": [
+    {
+      "count": 1054,
+      "file": "000.jsonl",
+      "first": "1.01.005",
+      "last": "3.2.300",
+      "sha256": "d75ded9bbc5bf3f34f1065847373fcc8e84c9ce186ff670755ddb9f33247a7f7"
+    },
+    {
+      "count": 598,
+      "file": "001.jsonl",
+      "first": "3.2.400",
+      "last": "Doc 50806137",
+      "sha256": "25936e8763a15aa0c4cccac11908ac56ec3bd2c1a2448f95a53f9bc24bf236ea"
+    }
+  ],
+  "distinct": 1652,
+  "kinds": {
+    "heading": 174,
+    "history": 32,
+    "secondary": 1446
+  },
+  "records": 1652,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_2/2411902_html.parquet": "0931dd614542cdf4db6140bb47f1450fef4ba6a7a8fcce08ffd5fef24b6dc4f5",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_2/metadata/2411902.json": "06f7543ce8501b2f13a04ff7746f22a20879dd5efa12c086527be5776d424851"
+  }
+}

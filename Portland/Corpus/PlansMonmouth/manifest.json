@@ -1,0 +1,26 @@
+{
+  "book": "PlansMonmouth",
+  "chunks": [
+    {
+      "count": 37,
+      "file": "000.jsonl",
+      "first": "UO 1794/13967",
+      "last": "UO 1794/8840",
+      "sha256": "86c027a5bfd1a67ffb5072b36f3faecc6c0fd3b9d3d77427dc180672acdc9377"
+    }
+  ],
+  "distinct": 37,
+  "kinds": {
+    "link": 31,
+    "planning_archive": 6
+  },
+  "records": 37,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/04cef174-5431-4176-9a5a-b491499a7d9f/content": "f72930f60f56094261c97ea3720ac3729a0058c232ef89677d039fc856ba4528",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/0881d4ee-f52c-447f-afc3-535868a9add1/content": "6e062aebbcdfa5f58e09ec348766cc36ccf14e3c3f97b1321fb7a72bcf6fc06b",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/5849daba-d89d-476a-b94a-60e2fcf7beea/content": "3fe0a4a78f18b203919e76361ebb2641ca834b116a6b76511d4012a1ae885f1c",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/6a79d58a-3a8f-4d3b-8209-a84aaa4a3f9d/content": "6d30881fa45bcf7694786925d0892a8358e084eb0112a267675f6d8a81eeefed",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/b43ddcdf-611e-4ae7-9328-99f2ec5fdc34/content": "7d5d5e3f8cfaca16d253134a93062150cd28edb2be9f1314895d8e1cbaac5f61",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/f1f0a98c-7941-4144-9317-229c3ef07bd5/content": "7d5d5e3f8cfaca16d253134a93062150cd28edb2be9f1314895d8e1cbaac5f61"
+  }
+}

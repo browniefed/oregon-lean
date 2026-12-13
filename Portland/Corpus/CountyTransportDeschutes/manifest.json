@@ -1,0 +1,20 @@
+{
+  "book": "CountyTransportDeschutes",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT county_of_deschutes_tsp_2012",
+      "last": "ODOT county_of_deschutes_tsp_2012",
+      "sha256": "bfeff5701c85776bd043bf1929e0058c192dd3607cd543ed46ca7d706b303beb"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/county/county_of_deschutes_tsp_2012.pdf": "3df71b0ef8ddfa243c2f8aa34dfbc67c7e2c07945b2b7d2574023eb1a63ef1d9"
+  }
+}

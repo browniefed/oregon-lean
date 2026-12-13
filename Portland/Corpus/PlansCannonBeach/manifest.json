@@ -1,0 +1,23 @@
+{
+  "book": "PlansCannonBeach",
+  "chunks": [
+    {
+      "count": 34,
+      "file": "000.jsonl",
+      "first": "UO 1794/1355",
+      "last": "UO 1794/3567",
+      "sha256": "9cde972dfb7a17d1f4750b7d033626541f6ad2a90108197839fb1c45be0b4e2d"
+    }
+  ],
+  "distinct": 34,
+  "kinds": {
+    "link": 32,
+    "planning_archive": 2
+  },
+  "records": 34,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/2c35e2b6-0727-4be4-ad8a-db635086f185/content": "5278b6f4a85dce1c6ec38e9720591fcc5817d928310b2e261e7d8d12149f0311",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/837277dc-ae60-4f02-8c5d-6f576f52ccb1/content": "c3bc0a9efc7e78eb51cc5da7f5657adcd33a7356d5427ad239255d0cb8280c2f",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/d4cc8162-ffca-4ac6-b47a-4708b49b3276/content": "140969d7cb0e41ac0c8dd01192bbbf0c6cf9b3a6cf331ec381a68cc00606532d"
+  }
+}

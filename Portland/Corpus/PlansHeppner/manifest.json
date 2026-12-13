@@ -1,0 +1,21 @@
+{
+  "book": "PlansHeppner",
+  "chunks": [
+    {
+      "count": 3,
+      "file": "000.jsonl",
+      "first": "UO 1794/14334",
+      "last": "UO 1794/4231",
+      "sha256": "cbe2a843c63d5cab077926bff6c8f2921e26c817ffd0aed29e6ab537623d64bc"
+    }
+  ],
+  "distinct": 3,
+  "kinds": {
+    "link": 2,
+    "planning_archive": 1
+  },
+  "records": 3,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/8fa6b31a-b6cd-471c-b3ef-ff10c9a838a4/content": "d460a5b790f0a53f34452667e3be64c4ae00f07fae8051c7ebf1e67f09970b79"
+  }
+}

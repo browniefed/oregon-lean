@@ -1,0 +1,30 @@
+{
+  "book": "CityRoseburg",
+  "chunks": [
+    {
+      "count": 530,
+      "file": "000.jsonl",
+      "first": "1.02.010",
+      "last": "7.06.100",
+      "sha256": "e5a90e652061f472db5d03349adfaaa1eb5ce0b3eb53ae391046461d384f5cee"
+    },
+    {
+      "count": 388,
+      "file": "001.jsonl",
+      "first": "7.06.105",
+      "last": "Doc 43162344",
+      "sha256": "259aa70a352995bfb2d983ca22503d7b7fb0bcdf7208d720f50d123284f673a8"
+    }
+  ],
+  "distinct": 918,
+  "kinds": {
+    "heading": 97,
+    "history": 8,
+    "secondary": 813
+  },
+  "records": 918,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/2410997_html.parquet": "63fd72b41b8a8a2dad7700902dfdea1ad429f0e87b5f0e3d123be037ef9db7d2",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/metadata/2410997.json": "b806bac2f0b7f1dd4e8a138eee73081dbb9580beb7a40a1eb615b58fb183d549"
+  }
+}

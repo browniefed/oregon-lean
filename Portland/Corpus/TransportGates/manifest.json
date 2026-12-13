@@ -1,0 +1,20 @@
+{
+  "book": "TransportGates",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_gates_te_1977",
+      "last": "ODOT city_of_gates_te_1977",
+      "sha256": "7b6050236864eb6449ab333570a9a6112fb54bf9072e7a5b1a926c137c682bfd"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_gates_te_1977.pdf": "b4cf5344d1c0fa3526f49fe697ca973d82decd4d6a672ff411d62ec54d4c23d5"
+  }
+}

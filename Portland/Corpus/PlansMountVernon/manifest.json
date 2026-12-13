@@ -1,0 +1,20 @@
+{
+  "book": "PlansMountVernon",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "UO 1794/4302",
+      "last": "UO 1794/4302",
+      "sha256": "1d4abcbd1397398643648a6308d9fa181b860aeaa906392035ef75ff8ec0ff45"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "planning_archive": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/9046f656-d9b1-4634-8040-185214413bef/content": "a0d21e8834ddb44cdbb161a75f80a07affd3ebb8c87ec1aafe29a4e5ba803001"
+  }
+}

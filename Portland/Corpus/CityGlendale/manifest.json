@@ -1,0 +1,22 @@
+{
+  "book": "CityGlendale",
+  "chunks": [
+    {
+      "count": 535,
+      "file": "000.jsonl",
+      "first": "10.01",
+      "last": "Doc 0-0-0-936",
+      "sha256": "4d837654cdf686a78b84a6d37689e461eddb8e1542973f03bc5d2a25b42fb5e0"
+    }
+  ],
+  "distinct": 535,
+  "kinds": {
+    "heading": 39,
+    "secondary": 496
+  },
+  "records": 535,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/2410599_html.parquet": "94b61471f7d5700751fde9d85c6b90ee66bd9034a86d315d8349b46af207df98",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/metadata/2410599.json": "9d1146bf67a15ed0ad349d4f6e71b2f7f1abfca3afba453af521f16a7e20e14e"
+  }
+}

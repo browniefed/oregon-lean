@@ -1,0 +1,24 @@
+{
+  "book": "PlansNorthBend",
+  "chunks": [
+    {
+      "count": 12,
+      "file": "000.jsonl",
+      "first": "UO 1794/1378",
+      "last": "UO 1794/3651",
+      "sha256": "24c9b36b16e9b7e64ed1a05cd65409ad01855de3ad2f9335bd69ea46a379db8e"
+    }
+  ],
+  "distinct": 12,
+  "kinds": {
+    "link": 9,
+    "planning_archive": 3
+  },
+  "records": 12,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/a5e827c4-b1db-4ece-9552-91df98b4e705/content": "45886ecd557cfcabec905b12aca522feaaffd5aee77c5ff29d8b0bba387c76a7",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/bde51b62-ffe2-472b-9032-7d701d6cd951/content": "a9837bc954670061783e445e29f0f2e239a92ac43e06a0f24f8339c040a38a2c",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/d5b65a35-6dc0-4781-be12-7fdcd957cc38/content": "5dfad90adbbcaa41cde6e881d65b5768925ed1baa493873e895831cce676f92e",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/e47fbcab-9634-4d4c-874e-6aa83a892b63/content": "8d2c1e0d0485c7ba0cb5e32310bc876207cb7729e48f7140a164aa0444e7adf0"
+  }
+}

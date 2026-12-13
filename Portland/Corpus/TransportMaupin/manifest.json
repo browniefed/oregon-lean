@@ -1,0 +1,20 @@
+{
+  "book": "TransportMaupin",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_maupin_lsnp_1999",
+      "last": "ODOT city_of_maupin_lsnp_1999",
+      "sha256": "15de9cad0f7825dff946a4df5911868cbd875ba72fdcea2268284c641633e8c6"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_maupin_lsnp_1999.pdf": "ac97e5be5a9d9e3b84286f721f5783501fb3d1e38884b4b62d40b20e88ef6fde"
+  }
+}

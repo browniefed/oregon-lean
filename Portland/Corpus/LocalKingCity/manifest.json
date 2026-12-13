@@ -1,0 +1,20 @@
+{
+  "book": "LocalKingCity",
+  "chunks": [
+    {
+      "count": 2,
+      "file": "000.jsonl",
+      "first": "Index 6a0419a39b40a2a1",
+      "last": "Index 8208a866c7bd683f",
+      "sha256": "0e1bae16c244be229eb929ec1dc95fdcc27901ba6a43770ac6d374fc5b9bb70b"
+    }
+  ],
+  "distinct": 2,
+  "kinds": {
+    "link": 2
+  },
+  "records": 2,
+  "sources": {
+    "https://www.ci.king-city.or.us/how_do_i/download/document_center.php": "b96026b1c44ce767f560b6c599e8eb33eb01300acb363ab5eccb5f882a987fef"
+  }
+}

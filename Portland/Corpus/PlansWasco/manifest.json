@@ -1,0 +1,21 @@
+{
+  "book": "PlansWasco",
+  "chunks": [
+    {
+      "count": 5,
+      "file": "000.jsonl",
+      "first": "UO 1794/15146",
+      "last": "UO 1794/4692",
+      "sha256": "a31bdd2e93a91e60f6b8b32579f93a4d60894993356bf39f39b68faf02202baf"
+    }
+  ],
+  "distinct": 5,
+  "kinds": {
+    "link": 4,
+    "planning_archive": 1
+  },
+  "records": 5,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/7e0ebcef-6637-4c1f-a187-6b24372b5770/content": "b897b46e038034be5117752e6d14327da37f0f8e1aff4d8f80d85bf29987e026"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "book": "PlansRoseburg",
+  "chunks": [
+    {
+      "count": 53,
+      "file": "000.jsonl",
+      "first": "UO 1794/14038",
+      "last": "UO 1794/5837",
+      "sha256": "af3a3e0111521368f348e918a91d3f14c6ed6bf50f7c6fc50710f544fdca0a7b"
+    },
+    {
+      "count": 1,
+      "file": "001.jsonl",
+      "first": "UO 1794/9598",
+      "last": "UO 1794/9598",
+      "sha256": "bab7cc0b5f577d9f96a5b358abf6e3269bbb28f3a1835c0334ab88ca8e283c76"
+    }
+  ],
+  "distinct": 54,
+  "kinds": {
+    "link": 51,
+    "planning_archive": 3
+  },
+  "records": 54,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/2a97fb64-0b98-42b5-9756-c60a3af73f25/content": "bc28858b4a01504dfe612e6da445639937781bcfcdb06d428c02650148a065d3",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/4f937dff-94a1-48f1-b08e-ba3b67e5a30a/content": "3c51a981fae00dd5c143fd43f7cc52102a7f2f578dcdeab2eb4c327205a29f89",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/6367484d-cca4-41fb-932e-749833162e27/content": "2a76f839e27c36f687c9068a3a6a5758dda7ec4191f5a7b26c9a118e78938baa",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/937f81e7-5e7f-4380-afb8-35280d94b3cf/content": "b7ac556a2d5c7e8c5ca3e0896344e9db771557a4bf909f9fcd8920183fb27841"
+  }
+}

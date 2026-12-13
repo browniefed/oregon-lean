@@ -1,0 +1,21 @@
+{
+  "book": "PlansRiddle",
+  "chunks": [
+    {
+      "count": 2,
+      "file": "000.jsonl",
+      "first": "UO 1794/16068",
+      "last": "UO 1794/16069",
+      "sha256": "3162b8d74ba2e2bec2bf59206f3d361a7919c9895a191beff4c7fd0cc91b62ca"
+    }
+  ],
+  "distinct": 2,
+  "kinds": {
+    "planning_archive": 2
+  },
+  "records": 2,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/9047c2b5-bcf8-4aac-a4d1-8c02afed4645/content": "cc9c15ef8266f90231a7aa48ce1d53399d4cc90eeff70e241649eae1845032b5",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/ae7fbac8-1527-4bb6-a49b-ca636584f835/content": "c6ffd9d584fd7346d5b17cda13b8df7b13d3aab9899f4fa8f4d9b0391d9e6ce7"
+  }
+}

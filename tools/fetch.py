@@ -1,5 +1,6 @@
 """Bounded, cached downloads of publicly published legal documents."""
 
+import json
 import re
 import subprocess
 import sys
@@ -40,6 +41,13 @@ def get(pair):
             ],
             capture_output=True,
         )
+        if not proc.returncode and dest.suffix == ".json" and temp.stat().st_size <= 100:
+            try:
+                json.loads(temp.read_text())
+            except ValueError:
+                continue
+            temp.replace(dest)
+            return dest
         if not proc.returncode and temp.stat().st_size > 100:
             temp.replace(dest)
             return dest

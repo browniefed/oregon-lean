@@ -1,0 +1,30 @@
+{
+  "book": "CityDundee",
+  "chunks": [
+    {
+      "count": 978,
+      "file": "000.jsonl",
+      "first": "1.04.010",
+      "last": "Doc Section40",
+      "sha256": "4115c0b05eacb4c2737f89c0a5111fa30df0bd4066694e377f4df85c1b137419"
+    },
+    {
+      "count": 52,
+      "file": "001.jsonl",
+      "first": "Doc Section41",
+      "last": "Doc search_form.html%3A%3A0%3A%3ASearch_Code",
+      "sha256": "ed48ff1a48cbe2976137cfae4789d285469610b2bda69f722083f8f59ee2a1eb"
+    }
+  ],
+  "distinct": 1030,
+  "kinds": {
+    "heading": 15,
+    "history": 5,
+    "secondary": 1010
+  },
+  "records": 1030,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/2410370_html.parquet": "2ef0e39ba270a8829a3fad4709f74eb1e454615c11fa1210dc2c7932644691b7",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/metadata/2410370.json": "d5ab5e68cf948e152ea7b6ff16bd948439dcf13f29dc518399c39c3454f640f7"
+  }
+}

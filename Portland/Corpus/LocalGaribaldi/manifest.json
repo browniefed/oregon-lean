@@ -1,0 +1,40 @@
+{
+  "book": "LocalGaribaldi",
+  "chunks": [
+    {
+      "count": 20,
+      "file": "000.jsonl",
+      "first": "Publication 145029c13545dc04",
+      "last": "Publication f7634e7ea1c4a791",
+      "sha256": "309ce09d430c4850194d8ad97f80692cad5bf708cb813e15f39bf98383d8c68d"
+    }
+  ],
+  "distinct": 20,
+  "kinds": {
+    "local_ocr": 19,
+    "local_pdf": 1
+  },
+  "records": 20,
+  "sources": {
+    "https://garibaldi.gov/files/2025/01/RESOLUTION-2006-02.pdf": "292e0fb57179b02fe017cfe48d54ef185dda3d1072d5e74c238bbf0e24e28f9b",
+    "https://garibaldi.gov/files/2025/01/RESOLUTION-2007-01.pdf": "4599cd6f2550a4d273498988f7b67b6917554169974d5a2fd8c66602f7ec0c92",
+    "https://garibaldi.gov/files/2025/01/RESOLUTION-2007-02.pdf": "38df2bf3a1a1041df3dd7ddfe99662067d4674a20db68127af878da108447190",
+    "https://garibaldi.gov/files/2025/01/RESOLUTION-2007-03.pdf": "4501e334fa19adcf45e542a72aabbbec552a225a032094d62193d19e876c305d",
+    "https://garibaldi.gov/files/2025/01/RESOLUTION-2007-04.pdf": "d486fc77966def77aee8eb7f758b957324b5c8bdea161fc98c8dcddab62e3f54",
+    "https://garibaldi.gov/files/2025/01/RESOLUTION-2008-01.pdf": "c2ca8717504f1d42ad09b0dce733a430095a9a63d5c5b94a5575709e96d3a934",
+    "https://garibaldi.gov/files/2025/01/RESOLUTION-2008-02.pdf": "26d9ab7384d2a77de344290d7ae55279a47423d609bce8a480d7b7476567c11c",
+    "https://garibaldi.gov/files/2025/01/RESOLUTION-2008-03.pdf": "3783f19d7f12da3e0670cf7b1ad8a76e6c94f426f61e4512d4185f529b3b87b6",
+    "https://garibaldi.gov/files/2025/01/RESOLUTION-2009-01.pdf": "f7634e7ea1c4a7910f09b5d205a609405d38fb6a7c0a4e11becef7e2d8d31518",
+    "https://garibaldi.gov/files/2025/01/RESOLUTION-2009-02.pdf": "6c074fe63e4d48ce0fca09643be0b57fb208ebbb60179fb1bd499546cdee9d41",
+    "https://garibaldi.gov/files/2025/01/RESOLUTION-2009-03.pdf": "55efb0ddcf61362baa5a63f8fd84787b6fb10deb904ddafe46f4059eab36323b",
+    "https://garibaldi.gov/files/2025/01/RESOLUTION-2010-01.pdf": "414e56040018367f662d1eeb8dc5bfca34bd9b968c478a89882ca8c5578b1f77",
+    "https://garibaldi.gov/files/2025/01/RESOLUTION-2011-01.pdf": "bb9f5c453d574414d0b8db19c1bc44ab77b3ab7dbf5d9bfdcc230616fb0be34e",
+    "https://garibaldi.gov/files/2025/01/RESOLUTION-2011-02.pdf": "925df96ccd3419551f8baaa5c5d8a20ee585a35c0bdc4ac9aee39e536253f204",
+    "https://garibaldi.gov/files/2025/01/RESOLUTION-2011-03.pdf": "f3901ce8689fa0e337d915e2ae627a41b03ab45a144dd669b7ed23ac7142bae9",
+    "https://garibaldi.gov/files/2025/01/RESOLUTION-2016-02.pdf": "145029c13545dc04985fa3871d008fb99000fcf8b5af5ab4ac29f8400a6d9767",
+    "https://garibaldi.gov/files/2025/01/RESOLUTION-2018-01.pdf": "f35bce7d7222b701416b352fe2844c499f12ac257c17259d455938cc2a727bb2",
+    "https://garibaldi.gov/files/2025/01/RESOLUTION-2022-01.pdf": "4a93b6583709c814b2b57d2d96f7adfd91085e5f5257e807c3c034f5de0b08ff",
+    "https://garibaldi.gov/files/2025/02/2021-10.pdf": "e8ef50a30fe4cfcdab80efe622751af41a0dcfca0f71c1c95bfae43d2eca8a8f",
+    "https://garibaldi.gov/wp-content/uploads/2025/02/Ord162_2.pdf": "c4be275b055807e6eab076d31af19a606e8a8765bb97edc7f765ff4440fe8901"
+  }
+}

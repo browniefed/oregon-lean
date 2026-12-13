@@ -1,0 +1,33 @@
+{
+  "book": "CountyPlansJosephine",
+  "chunks": [
+    {
+      "count": 22,
+      "file": "000.jsonl",
+      "first": "UO 1794/16505",
+      "last": "UO 1794/4113",
+      "sha256": "20018cd5c6fbedede51f724a355a119791970116d24faba9ec42c60e979fdfb1"
+    },
+    {
+      "count": 4,
+      "file": "001.jsonl",
+      "first": "UO 1794/5906",
+      "last": "UO 1794/9210",
+      "sha256": "c31189b536f7d248392d8fdd1c3eae81b23c0d419b5fc5505dabd3a76ade7027"
+    }
+  ],
+  "distinct": 26,
+  "kinds": {
+    "link": 20,
+    "planning_archive": 6
+  },
+  "records": 26,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/0e444a4c-2b05-42ca-aa44-1ab4f3826e48/content": "c9ff20fd517f7f31b751763604f35fdf5a90f27ce082536d9a0e341abaec1fa9",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/500b884a-c243-4bee-b6ad-c36dece6a5c1/content": "408c8d3fec6f719220622b999e113f7e004e671675e4c7bd33c331ccc2da57b0",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/60ad9377-aabc-44b9-a52b-cbf43e0cfa6b/content": "fc6784e0e4b6dd7f0d00d9d1e0712c42b1cc2780254170997543069a29ea2e7f",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/73103a56-f349-4927-960b-271c29bf32b7/content": "47d257c9c80a64620e3357d859782a3d2bdb62e7004142afd48147b8977e0a7a",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/994ab548-f287-458b-b104-1885e6edfd37/content": "ca0887722b74bc0815e95d4a455e979b046a8a6127f02722224dee49bf27f5e5",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/e853006b-e955-4153-bd12-fff28b7bf79c/content": "d7c35ad68f26f788dbbb17d97ff985c1bad0958e8469aacf8244782eb5d8f289"
+  }
+}

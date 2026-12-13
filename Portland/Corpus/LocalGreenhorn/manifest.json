@@ -1,0 +1,20 @@
+{
+  "book": "LocalGreenhorn",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "Publication 3531447341d4e859",
+      "last": "Publication 3531447341d4e859",
+      "sha256": "d32754770b5d5a594c61290ce752343541ecffb30c8d9b15c391086fc4e3354f"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "local_ocr": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.orcities.org/application/files/1115/7420/7324/Greenhorn_05.pdf": "3531447341d4e85964e91fc7ee8b33a0913dd96a6462caab25640c9ffec7c81f"
+  }
+}

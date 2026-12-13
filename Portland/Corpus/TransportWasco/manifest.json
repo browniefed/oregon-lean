@@ -1,0 +1,20 @@
+{
+  "book": "TransportWasco",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_wasco_te_2003",
+      "last": "ODOT city_of_wasco_te_2003",
+      "sha256": "018fe1c42c5817cdd486ce832a5c6e91eab0458799afd3a9596e943c0d0ef159"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_ocr": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_wasco_te_2003.pdf": "82e9c69ec2e3cc5c99e815fbaa62c5e3601adb73a7324d9079257f690c9cac27"
+  }
+}

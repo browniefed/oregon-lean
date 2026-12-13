@@ -1,0 +1,20 @@
+{
+  "book": "TransportWeston",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT City_of_Weston_TSP_2015",
+      "last": "ODOT City_of_Weston_TSP_2015",
+      "sha256": "30209cf44ad2e3b5903e7856de6832a8956c8b582d40c8e63fea50c27442a4c1"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/City_of_Weston_TSP_2015.pdf": "6c3c9652db6c487350643b402074e22f93dc6b0f38ad7e0f7a5482bcb09b4061"
+  }
+}

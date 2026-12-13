@@ -1,0 +1,22 @@
+{
+  "book": "PlansHermiston",
+  "chunks": [
+    {
+      "count": 24,
+      "file": "000.jsonl",
+      "first": "UO 1794/13862",
+      "last": "UO 1794/3270",
+      "sha256": "24e679ac2f31a072bf6a42b39fae235feef5ac59ae04e78528a7212b5a6eb606"
+    }
+  ],
+  "distinct": 24,
+  "kinds": {
+    "link": 23,
+    "planning_archive": 1
+  },
+  "records": 24,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/08888ecf-00e5-40b0-94e9-d478ca8496d9/content": "8230af73658a721b13321f37ee152e252fc20c51543d05ad81385fc614ac94a4",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/7cce5b4e-6a80-4b15-9724-1133ae93ec99/content": "ce3e95879887fbc40fcd6f30119e1a8edde06ece8335bcde98c7c72ecb3cc48d"
+  }
+}

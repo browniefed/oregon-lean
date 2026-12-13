@@ -1,0 +1,18 @@
+{
+  "book": "PlansJohnDay",
+  "chunks": [
+    {
+      "count": 5,
+      "file": "000.jsonl",
+      "first": "UO 1794/16023",
+      "last": "UO 1794/16066",
+      "sha256": "f4363dd1202b524dcc4cd29be3821291a8274785eea63f04d6819a588c149a98"
+    }
+  ],
+  "distinct": 5,
+  "kinds": {
+    "link": 5
+  },
+  "records": 5,
+  "sources": {}
+}

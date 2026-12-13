@@ -1,0 +1,20 @@
+{
+  "book": "TransportHines",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_hines_tsp_2001",
+      "last": "ODOT city_of_hines_tsp_2001",
+      "sha256": "6580f0dd7c910d870c5cdc62fa0b52c40f76068434abfd4d89600e38dd40a774"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_hines_tsp_2001.pdf": "56bd897d72b4e9570fa9fec7afc933a55527beca43f8093cb205f31c241e669e"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "book": "CountyPlansHarney",
+  "chunks": [
+    {
+      "count": 13,
+      "file": "000.jsonl",
+      "first": "UO 1794/1578",
+      "last": "UO 1794/9617",
+      "sha256": "1528f6504279985a383201d01517a1d3e44b4a0281cdf6ffbed1a944a27b1845"
+    }
+  ],
+  "distinct": 13,
+  "kinds": {
+    "link": 10,
+    "planning_archive": 3
+  },
+  "records": 13,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/6d124220-4afe-4e36-8f1b-a5417df8a53f/content": "1eca509e96b31191a1e81aa18f3b77d3fe467f88c463b9c661b9600e7da56230",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/a0ce9b40-0dad-43c5-8e77-4f570921eba1/content": "95043fd17885bd13be6740981725d21b6e3aef58eb5090c4258aeb1a53d75a78",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/a15b648b-f424-4c8a-a7d6-03faf6817caa/content": "263b43a41e94c136c289590c2c16d93328e6b518ab82ee6a27117748d0f7fc2d",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/db3c9d0d-88e2-42b4-a9da-454917ca3cff/content": "abf9580a0a3bad2aed5830f6eb10be22aa0358da19c9de463f72250fcc9ffa40"
+  }
+}

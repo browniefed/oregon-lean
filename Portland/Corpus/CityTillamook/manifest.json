@@ -1,0 +1,30 @@
+{
+  "book": "CityTillamook",
+  "chunks": [
+    {
+      "count": 449,
+      "file": "000.jsonl",
+      "first": "10.01",
+      "last": "50.06",
+      "sha256": "3a099ddf333a2d5c99f664e8160219aab45e814fb974325a63c589a4c3722982"
+    },
+    {
+      "count": 487,
+      "file": "001.jsonl",
+      "first": "50.07",
+      "last": "Doc 82830682",
+      "sha256": "135d35617152faa2ab8808247af981b9227e689ec0fbb958181edec6a9e9f90f"
+    }
+  ],
+  "distinct": 936,
+  "kinds": {
+    "heading": 94,
+    "history": 1,
+    "secondary": 841
+  },
+  "records": 936,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/2412070_html.parquet": "5bdcda8e00ad46a466dc8a79c49e31a76d3af2549fe4740f769ed51d3ba52a7f",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/metadata/2412070.json": "5f713ddc3b6b5198cd0406921e2c2e610da3cd2bd47e31a5a660ead715c0ae61"
+  }
+}

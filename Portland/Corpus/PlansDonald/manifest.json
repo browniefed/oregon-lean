@@ -1,0 +1,24 @@
+{
+  "book": "PlansDonald",
+  "chunks": [
+    {
+      "count": 9,
+      "file": "000.jsonl",
+      "first": "UO 1794/16017",
+      "last": "UO 1794/21900",
+      "sha256": "4bb24bede0296ddf0579165eee21d4b94c1c6b1f2a8f9e3af4925f6b73645c80"
+    }
+  ],
+  "distinct": 9,
+  "kinds": {
+    "link": 5,
+    "planning_archive": 4
+  },
+  "records": 9,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/5b8316e2-104b-4e8f-b4c7-08a6e44782e8/content": "bd8d20b8820a18b1070cca11b5096343951c2a6f20a5367b03a1f4e66cbee932",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/647b0505-8592-450c-be0b-152c755fb9f8/content": "945a407794c6a20fd44644a2cfc383fa56bbdef52f16b256f804226c1d7483b4",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/8d4bc57a-8180-42c0-9673-f98ca1dc3725/content": "24e2136a3ad71378a66b9ade3af0917c7c7319e7d2a9301195f76fa738e4eb54",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/ffd12391-7ea8-48f2-a4d5-bc8ffad9ddd5/content": "7d9dbfe6f754d7918a34e918f938453cd44e4612dcf6d30ac205356ae826815f"
+  }
+}

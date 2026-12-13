@@ -1,0 +1,23 @@
+{
+  "book": "CountyPlansTillamook",
+  "chunks": [
+    {
+      "count": 25,
+      "file": "000.jsonl",
+      "first": "UO 1794/16554",
+      "last": "UO 1794/6081",
+      "sha256": "c5cfc0e75b51dfc6f56ef8b79d7fc5103698f2904439231eb5913e6eb16fe890"
+    }
+  ],
+  "distinct": 25,
+  "kinds": {
+    "link": 23,
+    "planning_archive": 2
+  },
+  "records": 25,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/277b09f4-e723-4537-9270-01a8ad8e9ac0/content": "e5bc0c5d36ed85dc0856197838eda411a9919b82ae9d46c999c9cf3a42f1b5a9",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/5c391ae0-27cb-4f6d-af80-92b378685c74/content": "f025b3eb45a05e90c3285dd22350ec82d01f6d8b7fb508e99c9bfc93fb08af22",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/c6ecb7f0-f175-4b5e-873c-675e40050020/content": "c8fcedbb7fa81ab348258d5399b1611613c19953146cdf6488f6a466d87548e1"
+  }
+}

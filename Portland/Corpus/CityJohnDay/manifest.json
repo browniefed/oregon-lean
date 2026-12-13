@@ -1,0 +1,24 @@
+{
+  "book": "CityJohnDay",
+  "chunks": [
+    {
+      "count": 535,
+      "file": "000.jsonl",
+      "first": "1-1-1",
+      "last": "Doc TIT9FIRE_CH2FI",
+      "sha256": "f3405103991454c2ef6576d4a789f22e7b512aedb7ef3292a585fa202b767833"
+    }
+  ],
+  "distinct": 535,
+  "kinds": {
+    "heading": 68,
+    "history": 1,
+    "missing_body": 9,
+    "secondary": 457
+  },
+  "records": 535,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/2410144_html.parquet": "2dec384d51c39525e97ff8751d361b54d2a16078818df4944bbcacaa506cd779",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/metadata/2410144.json": "00a4f9328d23bbd63f04712fd0c7c3407411caf375630946aee5f4b9f9430a61"
+  }
+}

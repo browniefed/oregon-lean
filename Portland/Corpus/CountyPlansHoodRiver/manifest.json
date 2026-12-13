@@ -1,0 +1,30 @@
+{
+  "book": "CountyPlansHoodRiver",
+  "chunks": [
+    {
+      "count": 17,
+      "file": "000.jsonl",
+      "first": "UO 1794/16496",
+      "last": "UO 1794/4078",
+      "sha256": "f76885b5b28935e4dac42870e42750de978e92b2c8e3a6969682edced5720ce8"
+    },
+    {
+      "count": 1,
+      "file": "001.jsonl",
+      "first": "UO 1794/6565",
+      "last": "UO 1794/6565",
+      "sha256": "fea009ff3e6ab8226a87c6310cde92977cf2648c4191935c229934a5fc3278ca"
+    }
+  ],
+  "distinct": 18,
+  "kinds": {
+    "link": 15,
+    "planning_archive": 3
+  },
+  "records": 18,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/63bb0be8-f11f-4ca6-a87e-84c02661df48/content": "76e54b359b376d6c2ae2c57441f73d8c3b91a79cb84488c5542039b28fceb805",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/a043b328-49ba-445b-877d-ffb8cd33871d/content": "fd748acf9b05b979896a20666399dd9b0f225e18ba4cace2950ae0e5acbcbb91",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/c871e42d-4ffd-4f80-bdb5-487a3e5c7ea2/content": "9ac32ec588bb628bb5ce67a37ecd18c598ab6b7a15a98eab1bbe42c033925f8b"
+  }
+}

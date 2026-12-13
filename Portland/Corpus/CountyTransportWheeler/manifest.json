@@ -1,0 +1,22 @@
+{
+  "book": "CountyTransportWheeler",
+  "chunks": [
+    {
+      "count": 2,
+      "file": "000.jsonl",
+      "first": "ODOT county_of_wheeler_te_2003",
+      "last": "ODOT county_of_wheeler_tsp_2001",
+      "sha256": "e6d88672ab6b46808ac74b28c79f4060b1b8687e9dd593fa2a1a8b010b67c7d0"
+    }
+  ],
+  "distinct": 2,
+  "kinds": {
+    "transport_ocr": 1,
+    "transport_plan": 1
+  },
+  "records": 2,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/county/county_of_wheeler_te_2003.pdf": "4a031cc0e3c170df77d728f30b9ed8ec7aea9a061dcf42160fc795f1676490c2",
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/county/county_of_wheeler_tsp_2001.pdf": "9fea4cf5aa30054619243656b57ac589e554c38d9ffbcea9f0b4c6f70504c589"
+  }
+}

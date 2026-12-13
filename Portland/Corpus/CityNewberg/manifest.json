@@ -1,0 +1,37 @@
+{
+  "book": "CityNewberg",
+  "chunks": [
+    {
+      "count": 666,
+      "file": "000.jsonl",
+      "first": "1.01.010",
+      "last": "15.425.020",
+      "sha256": "65309994846f81c828f47ad51bf30fe08ab3c019b8c5b5cb0e8613c71072a117"
+    },
+    {
+      "count": 860,
+      "file": "001.jsonl",
+      "first": "15.425.030",
+      "last": "Doc OTE1",
+      "sha256": "3ade671292df3674d5c38bb238d0848b8afb1fb29a5d8b9dd9947c6eeb58edb6"
+    },
+    {
+      "count": 14,
+      "file": "002.jsonl",
+      "first": "Doc OTE2",
+      "last": "Doc search_form.html%3A%3A0%3A%3ASearch_Code",
+      "sha256": "1d5909ec379286d64826e5f90bbaf6b30020a47b4171674b957ec6ed178de688"
+    }
+  ],
+  "distinct": 1540,
+  "kinds": {
+    "heading": 12,
+    "history": 4,
+    "secondary": 1524
+  },
+  "records": 1540,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/2411240_html.parquet": "0adb2ea1f03ffa13fc9240016f919a31c82481615fd9cab05fe6f10d623db6c1",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/metadata/2411240.json": "06188812bf9a11f6d89e67b523503097c1750038d7ff00a1096b7456f8d8e3a3"
+  }
+}

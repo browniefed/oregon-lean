@@ -1,0 +1,20 @@
+{
+  "book": "TransportManzanita",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_manzanita_tsp_2003",
+      "last": "ODOT city_of_manzanita_tsp_2003",
+      "sha256": "7773571239b3a716d80d9922583dc35d5ad6fd5bc2b909ef4753d1de06bbb603"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_manzanita_tsp_2003.pdf": "f6f5630b8f3ffa36b25be0d9892cdcf19e163dca5660fd34c9a158646e53f6e8"
+  }
+}

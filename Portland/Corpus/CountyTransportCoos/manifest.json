@@ -1,0 +1,20 @@
+{
+  "book": "CountyTransportCoos",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT county_of_coos_tsp_2015",
+      "last": "ODOT county_of_coos_tsp_2015",
+      "sha256": "44aa09e8c6732321a62566f7be1afc62ee588e540f8db16f308721acf763b61d"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/county/county_of_coos_tsp_2015.pdf": "27e11286cdb822828feba8acef10460bcdafe864163e4a710f9795405606db23"
+  }
+}

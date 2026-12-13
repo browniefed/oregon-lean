@@ -1,0 +1,20 @@
+{
+  "book": "LocalDetroit",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "Publication 92f6140367c426ae",
+      "last": "Publication 92f6140367c426ae",
+      "sha256": "c51f6c94c0c0b9ccea938508b7714a2433602d2bcc586c7f045fa7b74261cd25"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "local_ocr": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://detroitoregon.us/wp-content/uploads/2025/08/CHARTER-8-26-2024.pdf": "92f6140367c426aeba49beb6ba70012f6d4b938bae5b4e4a877dc0f0b5fb2df3"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "book": "LocalIdanha",
+  "chunks": [
+    {
+      "count": 2,
+      "file": "000.jsonl",
+      "first": "Publication 418b18a6daf9d8c9",
+      "last": "Publication e452ce20eb7d204b",
+      "sha256": "eb6607bee7f7758df9ac2f3007747c55aaa79968c2d97f268739792189e2072c"
+    }
+  ],
+  "distinct": 2,
+  "kinds": {
+    "local_pdf": 2
+  },
+  "records": 2,
+  "sources": {
+    "https://www.cityofidanha.us/_files/ugd/0f2e04_bcd4ff5c7acf41ecb223eb5bb23347c9.pdf": "418b18a6daf9d8c9e4bbf546c3f12998d4145a078d0cb72a794b41e796bbc0c7",
+    "https://www.cityofidanha.us/_files/ugd/d02600_0480bc9b66d84ac89a48a629e719f58f.pdf": "e452ce20eb7d204b1a8dd9a9a247ce4d1e22ea1d51b33339316a79e10feaa857"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "book": "CityMyrtleCreek",
+  "chunks": [
+    {
+      "count": 1052,
+      "file": "000.jsonl",
+      "first": "1.01.010",
+      "last": "Doc 50835301",
+      "sha256": "6d838a9305eb9e28dfb6f368637595966d6a765da6fe4a471f8c94a0c22a812b"
+    }
+  ],
+  "distinct": 1052,
+  "kinds": {
+    "heading": 118,
+    "history": 5,
+    "secondary": 929
+  },
+  "records": 1052,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_2/2411204_html.parquet": "7ff6ecd90ca1c8ff25958da5247dd4d879d5cc22502aba1715eba374a0c7217e",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_2/metadata/2411204.json": "871dfcf33d84b7492afd4baccfa42a7f2864d07fceb74ebb526f35a906da6a8f"
+  }
+}

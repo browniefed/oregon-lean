@@ -1,0 +1,21 @@
+{
+  "book": "CityDayton",
+  "chunks": [
+    {
+      "count": 1087,
+      "file": "000.jsonl",
+      "first": "1.00.00",
+      "last": "Doc PREFACE",
+      "sha256": "9078a2cdb3f430af1c5cec4ea4fa9c8b1a645aa856305c0db443a07b2674fd95"
+    }
+  ],
+  "distinct": 1087,
+  "kinds": {
+    "history": 7,
+    "secondary": 1080
+  },
+  "records": 1087,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_3/2410299_html.parquet": "b042e0f5fa727296064d1d4cf1724e3aa7d6cf7e2f8ced301ccfb29e13f6b695"
+  }
+}

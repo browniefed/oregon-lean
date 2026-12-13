@@ -1,0 +1,21 @@
+{
+  "book": "TransportBoardman",
+  "chunks": [
+    {
+      "count": 2,
+      "file": "000.jsonl",
+      "first": "ODOT City_of_Boardman_TSP_2025",
+      "last": "ODOT city_of_boardman_tsp_2001",
+      "sha256": "848ce916fbba11d0afdb0b659b610d073df3cf9951e3ca20c5e0401f728da8a6"
+    }
+  ],
+  "distinct": 2,
+  "kinds": {
+    "transport_plan": 2
+  },
+  "records": 2,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/City_of_Boardman_TSP_2025.pdf": "5b9e1a867bce94bc3a2f043ff439f78c8bad210a6085aeb15b676de38b4afcdb",
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_boardman_tsp_2001.pdf": "1326b18656dfd7e1947a088edadf807eab1599ccb40dc95142c469098ccca864"
+  }
+}

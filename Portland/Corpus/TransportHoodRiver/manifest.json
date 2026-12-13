@@ -1,0 +1,20 @@
+{
+  "book": "TransportHoodRiver",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_hood_river_tsp_amended_2021",
+      "last": "ODOT city_of_hood_river_tsp_amended_2021",
+      "sha256": "a8620eceaca6890aef060da95ca316e905a4fa196bb325ff13c937eff4d87bcd"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_hood_river_tsp_amended_2021.pdf": "8da6157d1992575d6a2934557ec22b4be9b24ccbef0337802abb56e344bd781c"
+  }
+}

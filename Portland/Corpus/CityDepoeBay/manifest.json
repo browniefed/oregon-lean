@@ -1,0 +1,22 @@
+{
+  "book": "CityDepoeBay",
+  "chunks": [
+    {
+      "count": 665,
+      "file": "000.jsonl",
+      "first": "10.01",
+      "last": "Doc 0-0-0-99",
+      "sha256": "6ae92ac77e0d58d7d76a8a13b9e3015d923d9662326b84705c1399eb4ad85593"
+    }
+  ],
+  "distinct": 665,
+  "kinds": {
+    "heading": 56,
+    "secondary": 609
+  },
+  "records": 665,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/2410325_html.parquet": "8170178d47fb6a6a6179679fe87d782da013f8f6830202f299c77460c017dc9a",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/metadata/2410325.json": "017861245d8b527309eeb17cabe58244b55a9f8a7bb47b786e74ed64eced60ac"
+  }
+}

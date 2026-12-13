@@ -1,0 +1,18 @@
+{
+  "book": "PlansLakeside",
+  "chunks": [
+    {
+      "count": 5,
+      "file": "000.jsonl",
+      "first": "UO 1794/15966",
+      "last": "UO 1794/21909",
+      "sha256": "e373f5db14b2fa51ecea8667fbb82a373e0a8e8145b0de6a15e936f355a5eafe"
+    }
+  ],
+  "distinct": 5,
+  "kinds": {
+    "link": 5
+  },
+  "records": 5,
+  "sources": {}
+}

@@ -1,0 +1,23 @@
+{
+  "book": "PlansGlendale",
+  "chunks": [
+    {
+      "count": 6,
+      "file": "000.jsonl",
+      "first": "UO 1794/15277",
+      "last": "UO 1794/9259",
+      "sha256": "78c326b4722eaef79d49f1e512f1405446d18c5304915c3cedf89125fba205e0"
+    }
+  ],
+  "distinct": 6,
+  "kinds": {
+    "link": 3,
+    "planning_archive": 3
+  },
+  "records": 6,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/60541027-a12d-465a-bc51-603a9af6bbd5/content": "732adc2c65a87b3c3f733ae2e35b835309fd163e69ad9a479c44553f50d50ce3",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/6a4e507e-c91d-4284-ae36-d957856984d0/content": "3d7147a78e3f52aaa63673405ccd9f987922041350e9eeb81e3f673be1acfb44",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/73f36439-e8fe-4e86-bc73-d2be34604b90/content": "140c9fe2015278c9c3e3f5a48e089a82524e9068abba92a1851d85b391b76842"
+  }
+}

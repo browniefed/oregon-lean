@@ -1,0 +1,20 @@
+{
+  "book": "TransportButteFalls",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_butte_falls_te_1982",
+      "last": "ODOT city_of_butte_falls_te_1982",
+      "sha256": "b058dd210ee469caefa9c5be0c9227055e1506556aa7da978e1d66dfd97a8c9f"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_ocr": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_butte_falls_te_1982.pdf": "4810d5646390c63803f82d0c85b840da037655a7ee12f5ad42c96e05b5d54815"
+  }
+}

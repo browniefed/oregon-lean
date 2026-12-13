@@ -1,0 +1,22 @@
+{
+  "book": "PlansAumsville",
+  "chunks": [
+    {
+      "count": 13,
+      "file": "000.jsonl",
+      "first": "UO 1794/13677",
+      "last": "UO 1794/9272",
+      "sha256": "94aa68d742495c01e77bbde1e77ae90b342da898227551890b6ba52b78d8c0bc"
+    }
+  ],
+  "distinct": 13,
+  "kinds": {
+    "link": 11,
+    "planning_archive": 2
+  },
+  "records": 13,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/1e174f9b-6644-4514-b0dc-1b039b62ab63/content": "e9716cb4e317fb73b0c3a4247ca6ff74b3fb5369e1936dfac04a007949f72122",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/ada37b56-6292-465e-875a-cebefa285472/content": "c695218546879df1bbb1e26525de4a03fdde49b8f1fcaaf4d5ac0cad216f0f45"
+  }
+}

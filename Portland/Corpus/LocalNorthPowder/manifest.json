@@ -1,0 +1,25 @@
+{
+  "book": "LocalNorthPowder",
+  "chunks": [
+    {
+      "count": 5,
+      "file": "000.jsonl",
+      "first": "Publication 1c66fcf500166d55",
+      "last": "Publication dd07ca94d62951ef",
+      "sha256": "4b98f79debfb2f9cac77fbc1692efa33ad5c536c2d2ee53db6d0200e60aca336"
+    }
+  ],
+  "distinct": 5,
+  "kinds": {
+    "local_ocr": 2,
+    "local_pdf": 3
+  },
+  "records": 5,
+  "sources": {
+    "https://northpowderoregon.org/wp-content/uploads/2018/04/City-of-North-Powder-Charter.pdf": "885b6e115a6dc88e293c1710894dda4f483d2c84d1db5878fa028d86bc53cad2",
+    "https://northpowderoregon.org/wp-content/uploads/2019/01/2018-02-Animal-Ordinance.pdf": "517688f7a744de09c9dcfb05dd2843a06695f8db47a9700fed2df608d31567a9",
+    "https://northpowderoregon.org/wp-content/uploads/2020/10/Ordinance-2020-01-RVs-.pdf": "dd07ca94d62951ef4ad93f3d5dfc5a012c0df4642acf8667d7f8cb3d3cf7fe8c",
+    "https://northpowderoregon.org/wp-content/uploads/2023/07/Proposed-Ordinance-2023-01.pdf": "9a22d7327622fe8721931fcf5ebc94b5ee79c0c9ef8c50bb3320c03a6d5509b1",
+    "https://northpowderoregon.org/wp-content/uploads/2023/08/Proposed-Ordinance-2023-02.pdf": "1c66fcf500166d556aaf3f8bbd23c6d16324428a434f5b617a1ce4cbaac3521a"
+  }
+}

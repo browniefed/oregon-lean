@@ -1,0 +1,18 @@
+{
+  "book": "PlansGoldHill",
+  "chunks": [
+    {
+      "count": 2,
+      "file": "000.jsonl",
+      "first": "UO 1794/21901",
+      "last": "UO 1794/21908",
+      "sha256": "7cce8ca98bbe8dc188380c4bd0a779e85ef686374127a34cb53c73f730fcc070"
+    }
+  ],
+  "distinct": 2,
+  "kinds": {
+    "link": 2
+  },
+  "records": 2,
+  "sources": {}
+}

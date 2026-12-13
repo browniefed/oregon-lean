@@ -1,0 +1,23 @@
+{
+  "book": "PlansDurham",
+  "chunks": [
+    {
+      "count": 14,
+      "file": "000.jsonl",
+      "first": "UO 1794/13799",
+      "last": "UO 1794/9355",
+      "sha256": "9c9e322e26d96755e9963c270e28d288a266d42aff693d6d9d05b070ac1169b5"
+    }
+  ],
+  "distinct": 14,
+  "kinds": {
+    "link": 11,
+    "planning_archive": 3
+  },
+  "records": 14,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/03a297bb-aeea-43f6-98d8-0c2e57da514b/content": "4a26f36f9ebabf58d0bc22f16ece815bac526e2ae904b365b34bac153848215e",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/38d2aadb-64be-4230-b141-2e9aacec3b56/content": "b1691f8616285f7386ead3637d11c74a081e2c7e5aa4509d58f977bb576c9124",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/84bc6f32-774a-44f5-acc4-dbb175ae0990/content": "43b9ace80b7e8bf6675a84691026d3690c2de6a883045030cd17c5dde4d3af9a"
+  }
+}

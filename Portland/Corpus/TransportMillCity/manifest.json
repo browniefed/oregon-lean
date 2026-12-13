@@ -1,0 +1,20 @@
+{
+  "book": "TransportMillCity",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_mill_city_te_1990",
+      "last": "ODOT city_of_mill_city_te_1990",
+      "sha256": "69892b7e6c681777c0d1b306ed122c60695d331a8d1e1aee68eb66792f18ea62"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_mill_city_te_1990.pdf": "b6192aece3b9840024bf7edeead68e76518ce313e6a77d2ee9662689d9af3875"
+  }
+}

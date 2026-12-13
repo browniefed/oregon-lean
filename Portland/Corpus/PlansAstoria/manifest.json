@@ -1,0 +1,22 @@
+{
+  "book": "PlansAstoria",
+  "chunks": [
+    {
+      "count": 31,
+      "file": "000.jsonl",
+      "first": "UO 1794/13676",
+      "last": "UO 1794/5528",
+      "sha256": "a090982f9935bd05edb02af8b1aa0a19614af32a65fec300c4a105551b28be90"
+    }
+  ],
+  "distinct": 31,
+  "kinds": {
+    "link": 29,
+    "planning_archive": 2
+  },
+  "records": 31,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/69e8a9de-51f2-4799-92d8-1c0e6fb4fe7c/content": "d9fb512278091a5e73882d1f3a3488e263bdeaf73ff36cb0408c3f0398af6153",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/74069210-b788-44c2-841e-d324c9359628/content": "cbdb273feff14790459892a2f010216a3dba857d6cf4043cb6bd995afaa825e6"
+  }
+}

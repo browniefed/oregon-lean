@@ -1,0 +1,23 @@
+{
+  "book": "CityHubbard",
+  "chunks": [
+    {
+      "count": 929,
+      "file": "000.jsonl",
+      "first": "1.01.010",
+      "last": "Doc 49374086",
+      "sha256": "391e932a929f6a9c1402208ed2c7f8dc63f97c8fa2860027fa8bcfda7807909d"
+    }
+  ],
+  "distinct": 929,
+  "kinds": {
+    "heading": 132,
+    "history": 4,
+    "secondary": 793
+  },
+  "records": 929,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_2/2410798_html.parquet": "3f65a92888f30087e9f6237fcfb5e3debb03d9bfbe4b44d5e68001236a5aa84f",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_2/metadata/2410798.json": "2e1756139efc50d7c12cd24f184bc5b2732e718947fcb1b5bf41c2ea4749d0ae"
+  }
+}

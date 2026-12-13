@@ -1,0 +1,23 @@
+{
+  "book": "CityBrownsville",
+  "chunks": [
+    {
+      "count": 919,
+      "file": "000.jsonl",
+      "first": "1.01.010",
+      "last": "Doc 48772874",
+      "sha256": "95a099811f4d01fbb7b4457c80b35d398369722ba47a8ab019bc31f64cfd0647"
+    }
+  ],
+  "distinct": 919,
+  "kinds": {
+    "heading": 118,
+    "history": 5,
+    "secondary": 796
+  },
+  "records": 919,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_2/2409923_html.parquet": "e05d80201ae0bd9b0d34e88fa615242537c1dc6aa4399e4abe53574e37af87c3",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_2/metadata/2409923.json": "e9c1cdf33744694d83dd40032ed1f455806c4ec6282ce77aa67092d1f9980631"
+  }
+}

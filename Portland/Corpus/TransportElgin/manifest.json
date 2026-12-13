@@ -1,0 +1,22 @@
+{
+  "book": "TransportElgin",
+  "chunks": [
+    {
+      "count": 2,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_elgin_bikepedplan_1996",
+      "last": "ODOT city_of_elgin_tsp_2003",
+      "sha256": "372078f0a459ad0a45ea183a619eb98e46f307ffafb7fbef14e99fba72ad531e"
+    }
+  ],
+  "distinct": 2,
+  "kinds": {
+    "transport_ocr": 1,
+    "transport_plan": 1
+  },
+  "records": 2,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_elgin_bikepedplan_1996.pdf": "3ab466166fed8f9b8e13700cc39dd227cf6e4e213e6df10a6d469eba010a27dc",
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_elgin_tsp_2003.pdf": "e6e05b9926b22e9331106eafc54917077f796a1427c68bbee07a7bc8da84ca0a"
+  }
+}

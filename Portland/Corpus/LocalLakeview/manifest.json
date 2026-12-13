@@ -1,0 +1,20 @@
+{
+  "book": "LocalLakeview",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "Publication 4a1ec03f2552e2a6",
+      "last": "Publication 4a1ec03f2552e2a6",
+      "sha256": "5c42575797576f27c3d58b50a0b8ce186e694c029d505058330bc271c548af52"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "local_ocr": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://townoflakeview.org/wp-content/uploads/2024/01/Adopted_Lakeview_Development_Code_12-29-2023.pdf": "4a1ec03f2552e2a684c1376b2b6e6a3c5cf8dcf8ee6c1f3b8e4395e6d9d37d88"
+  }
+}

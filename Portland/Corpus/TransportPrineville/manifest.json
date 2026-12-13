@@ -1,0 +1,21 @@
+{
+  "book": "TransportPrineville",
+  "chunks": [
+    {
+      "count": 2,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_Prinneville_tsp_2013",
+      "last": "ODOT city_of_prineville_tsp_2013",
+      "sha256": "f638bc332e1b9d137443a09ed5613d19f0596bd40e2a0a7c190bd1080827c9f2"
+    }
+  ],
+  "distinct": 2,
+  "kinds": {
+    "transport_plan": 2
+  },
+  "records": 2,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_Prinneville_tsp_2013.pdf": "1d7b78deab3040a6121ff59ae9cbf50f00f77bcfc1ad14c53952e7b11bac30d1",
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_prineville_tsp_2013.pdf": "1d7b78deab3040a6121ff59ae9cbf50f00f77bcfc1ad14c53952e7b11bac30d1"
+  }
+}

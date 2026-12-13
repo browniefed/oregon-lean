@@ -1,0 +1,20 @@
+{
+  "book": "TransportCottageGrove",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_cottage_grove_tsp_2015",
+      "last": "ODOT city_of_cottage_grove_tsp_2015",
+      "sha256": "5e766d995267585f9d5d02571f05fcb36b948fdb04bad2dbb5afbe6e79acac03"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_cottage_grove_tsp_2015.pdf": "ff5780f1dfcabcf4a09b40b4db9cf2b8f07a21d04c743dd806e8b8ba4eb9b9ba"
+  }
+}

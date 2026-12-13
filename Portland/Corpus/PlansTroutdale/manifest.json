@@ -1,0 +1,24 @@
+{
+  "book": "PlansTroutdale",
+  "chunks": [
+    {
+      "count": 14,
+      "file": "000.jsonl",
+      "first": "UO 1794/14136",
+      "last": "UO 1794/5846",
+      "sha256": "644afb7074163384689c86c63258644b1eeadb4d386aee32298f01eab835138a"
+    }
+  ],
+  "distinct": 14,
+  "kinds": {
+    "link": 11,
+    "planning_archive": 3
+  },
+  "records": 14,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/12977363-5d1d-42a0-806c-9d2b3d2dc7ab/content": "1c128cff4a0042d6c9020ba5e0725eb6818e037c54da01b7b0f70cdd25054c79",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/4fcbbaf5-ef33-4140-8c73-502c63e45d99/content": "c1866604565d319d60b7a77ed7190bfa090527069a1ec0b3c6ce8ba234679170",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/7e49f77c-0c8b-4d38-a91a-7e928fe6f728/content": "92789bb20f841932707583ac18627b15884af68bdd897dced886aa61f55c1442",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/a60bbb9a-0208-4483-bc05-81be0f9b77e0/content": "634e4884d36f82f5268b09465f38dee21a3f302d5a1bddbd952267f19dd656bc"
+  }
+}

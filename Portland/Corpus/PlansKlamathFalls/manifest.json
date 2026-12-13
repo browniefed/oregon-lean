@@ -1,0 +1,23 @@
+{
+  "book": "PlansKlamathFalls",
+  "chunks": [
+    {
+      "count": 64,
+      "file": "000.jsonl",
+      "first": "UO 1794/13899",
+      "last": "UO 1794/9344",
+      "sha256": "d73f848834617a5e5e25f42829071674202d5a5a510d65e965b6801cbf7b62cb"
+    }
+  ],
+  "distinct": 64,
+  "kinds": {
+    "link": 61,
+    "planning_archive": 3
+  },
+  "records": 64,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/0a97ebeb-da2a-412d-b530-da71c7ccc1f7/content": "b45e17b99b06b7d4af3fedffeb1dbc9451925af1a6decb6738f3105bbe88523d",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/62d10925-1072-4265-b274-1e9ae45a803c/content": "4a64b6e46e949d4caae61bbe4478d2a570cd4b4810188deb8c2786b62a2f6e85",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/b1d0d727-7f4e-48b5-9cb9-fce9fd3cad50/content": "42fa30ff725c40376189fa11dcde69f24e7d1bbe75e443839640d78c4bba312e"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "book": "PlansReedsport",
+  "chunks": [
+    {
+      "count": 12,
+      "file": "000.jsonl",
+      "first": "UO 1794/14037",
+      "last": "UO 1794/5688",
+      "sha256": "155b4cb96413c5e22a263a0fd771021fc2608f14f36cd2c3e70f944e8eed8e9a"
+    }
+  ],
+  "distinct": 12,
+  "kinds": {
+    "link": 10,
+    "planning_archive": 2
+  },
+  "records": 12,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/17e48011-8562-462a-a4a6-425e1d5289b5/content": "21f0ca784c882f08168d313cefa9b7a3303d8a3802981ffb8397f4446331ed37",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/7515cbdc-63a5-43e1-9d4a-fa1a032f0aae/content": "5610f241cc3f652673d22221453275f8bdd1ae9914ea2b7788cdb2e35813ea0f"
+  }
+}

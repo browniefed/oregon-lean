@@ -1,0 +1,20 @@
+{
+  "book": "CountyTransportMalheur",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT county_of_malheur_tsp_2000",
+      "last": "ODOT county_of_malheur_tsp_2000",
+      "sha256": "9fab8a939931f03239d896f9f759246b916915d53f20badc728909ad35e170ce"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/county/county_of_malheur_tsp_2000.pdf": "829f3f37dbafed967465773783bc2dda8a5942b1f5e25dda0881335d8150188c"
+  }
+}

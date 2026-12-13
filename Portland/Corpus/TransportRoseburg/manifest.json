@@ -1,0 +1,21 @@
+{
+  "book": "TransportRoseburg",
+  "chunks": [
+    {
+      "count": 2,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_roseburg_bike_ped_plan_2009",
+      "last": "ODOT city_of_roseburg_tsp_2020",
+      "sha256": "a11a647b31220772e431e69e1bd0b24d3695bb5a7e1d72657ff697d4966426f1"
+    }
+  ],
+  "distinct": 2,
+  "kinds": {
+    "transport_plan": 2
+  },
+  "records": 2,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_roseburg_bike_ped_plan_2009.pdf": "b21334d06e3d29b8305b562a83c2c4b6f8d72192e31e3b6ab1a0390cbc9c422e",
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_roseburg_tsp_2020.pdf": "ef729e3f02aa7a11a3e9996d16521a6b9af29eb0d4e0385415b5a39a9f457105"
+  }
+}

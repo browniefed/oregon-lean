@@ -65,6 +65,59 @@ def write_report():
             )
         )
         line()
+        cities = list(csv_rows("cities.csv"))
+        counties = list(csv_rows("counties.csv"))
+
+        def having(*fields):
+            return [r for r in cities if any(int(r[k]) for k in fields)]
+
+        line("## Coverage by place")
+        line()
+        line(
+            f"The [city inventory](cities.csv) covers {len(cities)} cities. The [county inventory](counties.csv) covers {len(counties)} counties. Each jurisdiction has a distinct Lean collection, which can be empty."
+        )
+        line()
+        line("| Measure | Cities |")
+        line("|---|---:|")
+        for label, keys in [
+            ("Municipal code text, including partial snapshots", ["code_text"]),
+            ("Local publications with extracted text", ["publication_text"]),
+            ("One or both of the above", ["code_text", "publication_text"]),
+            ("Historical planning text from the university archive", ["archive_text"]),
+            ("ODOT transportation planning text", ["transport_text"]),
+            (
+                "Any of the four text sources",
+                ["code_text", "publication_text", "archive_text", "transport_text"],
+            ),
+            ("At least one GIS classification", ["zone_labels"]),
+        ]:
+            line(f"| {label} | {len(having(*keys))} |")
+        line()
+        absent = [
+            r["city"]
+            for r in cities
+            if not any(
+                int(r[k])
+                for k in ["code_text", "publication_text", "archive_text", "transport_text"]
+            )
+        ]
+        if absent:
+            line(
+                "Cities without their own embedded document text include "
+                + ", ".join(absent)
+                + ". See the [county research leads](../Metro/Planning.lean)."
+            )
+            line()
+        line(
+            "The categories overlap. A single section qualifies for the first row. Plans, resolutions and a chapter of a code do not establish complete or current municipal law. Zone labels have no parcel geometry."
+        )
+        line()
+        line(
+            f"The city PDF index includes {sum(int(r['pdf_sections']) for r in cities):,} [candidate sections](city-headings.csv). The [zoning crosswalk](zoning.csv) contains {sum(1 for _ in csv_rows('zoning.csv')):,} distinct combinations of published attributes. Consult the [source guide](local.md) for methods and limitations."
+        )
+        line()
+        line("## Books")
+        line()
         line("| Jurisdiction | Book | Records | Distinct keys | Detected unmatched occurrences |")
         line("|---|---|---:|---:|---:|")
         for b in sorted(books, key=lambda b: (jurisdiction(b["book"]), b["book"])):
@@ -89,7 +142,9 @@ def write_report():
         line("| Report | Review rows |")
         line("|---|---:|")
         for name, label in [
-            ("municipal-gaps", "Municipal source gaps"),
+            ("municipal-gaps", "Original municipal source gaps"),
+            ("city-code-gaps", "Additional city code gaps"),
+            ("document-numbers", "Ambiguous numbers excluded from unmatched citations"),
             ("clackamas-fees", "Clackamas Health Centers authority sequence"),
             ("policy-gaps", "Portland policy retrieval or extraction issues"),
             ("portland-structure", "Portland list items and duplicate labels"),

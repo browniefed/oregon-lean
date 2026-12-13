@@ -1,0 +1,21 @@
+{
+  "book": "PlansMetolius",
+  "chunks": [
+    {
+      "count": 3,
+      "file": "000.jsonl",
+      "first": "UO 1794/14407",
+      "last": "UO 1794/4690",
+      "sha256": "f2a388cf1a4c60207def40d9bf4b24bd0b6d2804e10d4369ebb3bfa7fa843933"
+    }
+  ],
+  "distinct": 3,
+  "kinds": {
+    "link": 2,
+    "planning_archive": 1
+  },
+  "records": 3,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/8bb25638-bf3a-4c01-aee9-75813052f410/content": "908bc285a187b3c62854f2dbb50e4f8caf8a47c8033172474d966f76c6e3b174"
+  }
+}

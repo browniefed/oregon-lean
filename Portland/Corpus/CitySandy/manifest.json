@@ -1,0 +1,24 @@
+{
+  "book": "CitySandy",
+  "chunks": [
+    {
+      "count": 1515,
+      "file": "000.jsonl",
+      "first": "1.01.010",
+      "last": "Doc TIT9PUPEMOWE_CH9.12RE",
+      "sha256": "57fc82398a90103fe3b1fd67c3674bd7f1e2286705cd948362afc64ecdc72a5d"
+    }
+  ],
+  "distinct": 1515,
+  "kinds": {
+    "heading": 181,
+    "history": 37,
+    "missing_body": 970,
+    "secondary": 327
+  },
+  "records": 1515,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/2411809_html.parquet": "0a52742494db026ed5f18572c328f2d6e2a095f0a2a3cff4efefecc6a150e364",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/metadata/2411809.json": "8c6ab456b55a55afdf2d377a8a9a9fc77b55b23870ffc14b256ddb19ba1ea17a"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "book": "CountyPlansBenton",
+  "chunks": [
+    {
+      "count": 26,
+      "file": "000.jsonl",
+      "first": "UO 1794/16428",
+      "last": "UO 1794/5888",
+      "sha256": "60910d3803b6b82d5aee7b3a2809a6c8997cec944d909f34d2a7e03c6b836811"
+    },
+    {
+      "count": 1,
+      "file": "001.jsonl",
+      "first": "UO 1794/8542",
+      "last": "UO 1794/8542",
+      "sha256": "8fa2452225f11b38f9a88385b0c63b9559743f8d2d50d0751fee854d8e35e338"
+    }
+  ],
+  "distinct": 27,
+  "kinds": {
+    "link": 22,
+    "planning_archive": 5
+  },
+  "records": 27,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/05e07c10-8400-4e27-8c69-3e138dd99cc1/content": "4cbc4576cccdf16dd9fec233055877476fe08ab6c330c69ac35e78723ae198ee",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/6f35b32d-ffd8-4557-aa09-9b2e61ce3933/content": "664b640cc39f248a970adeb1fcd3854e042977c1266a97d443bf2f2c0ec87c0f",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/9a404d4c-2f42-4897-a3b2-a8a5ea428c13/content": "4ed7f9d1378e019fa08f55e0d0ef3570b3c35f6a38d5d500f6033d7685be31a8",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/e1ee36da-8eeb-40fc-a72e-2dfa113749c1/content": "536df25efa0f12cb4be9e16072b3c524b375fc486ec2b807f9cd69726d8b63fd",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/e66cc460-7c97-416d-89f7-da32c0cc97d6/content": "dad1c0d4c449dd0cf25c5b282fe157f99ecb73c4c12f3863cab064ba1c3b101b"
+  }
+}

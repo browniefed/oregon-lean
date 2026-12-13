@@ -1,0 +1,20 @@
+{
+  "book": "TransportHappyValley",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_happy_valley_tsp_2023",
+      "last": "ODOT city_of_happy_valley_tsp_2023",
+      "sha256": "7070669e85bc0184b09e0189e2a03c68eb7d5c111e8d819abd1743ea113a4a32"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_happy_valley_tsp_2023.pdf": "da7e1dbad9c0b02e36846b0f525b8b69fabd3b688d6a2a853411a52c49b25d58"
+  }
+}

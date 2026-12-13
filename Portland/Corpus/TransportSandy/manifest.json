@@ -1,0 +1,20 @@
+{
+  "book": "TransportSandy",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_sandy_tsp_2023",
+      "last": "ODOT city_of_sandy_tsp_2023",
+      "sha256": "f5e39b0439e791382571b73a5e270ed78e04fab00349738fa2084934b54de5b0"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_sandy_tsp_2023.pdf": "0b6c0afffa4c8fe16ffa0e503ec5f9578b188a770e87c51f72dbb2363ee983c7"
+  }
+}

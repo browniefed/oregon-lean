@@ -1,0 +1,23 @@
+{
+  "book": "PlansLaGrande",
+  "chunks": [
+    {
+      "count": 18,
+      "file": "000.jsonl",
+      "first": "UO 1794/13920",
+      "last": "UO 1794/5889",
+      "sha256": "eca11c5688e48417dc88c5d88d612d47ddb08900270b1b367ae96454bad798fe"
+    }
+  ],
+  "distinct": 18,
+  "kinds": {
+    "link": 15,
+    "planning_archive": 3
+  },
+  "records": 18,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/008b13e1-3420-4f56-8da2-f214e31d50d1/content": "45477cc2a7973623a6124bab985f49d873dbe031dd94403bba8ff97358edeacf",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/1fb267d6-dcc8-439f-bfdd-b89b12fd4a9b/content": "500c90c5436da3da6cf5d797c2416071da9eab8b6c06960038227ccfc5f0728e",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/6db4d275-0e2e-4293-880a-c5d37b478b27/content": "26adf77289155c87e81d9992327575b9493aea9a8741c6eff4abbb69b8f9e5fd"
+  }
+}

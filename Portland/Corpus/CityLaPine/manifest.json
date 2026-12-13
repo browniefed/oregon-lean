@@ -1,0 +1,30 @@
+{
+  "book": "CityLaPine",
+  "chunks": [
+    {
+      "count": 798,
+      "file": "000.jsonl",
+      "first": "1-1",
+      "last": "26-178",
+      "sha256": "62b53f47b96b5a494afd9f3e85663d51244ef24e9dbda5de551acf496e600894"
+    },
+    {
+      "count": 688,
+      "file": "001.jsonl",
+      "first": "26-19",
+      "last": "Doc SUHITA",
+      "sha256": "dca1c4e5622dbf6b1d4205bf1b648c47d0109e6981b5a09817d4260a9baf4c2a"
+    }
+  ],
+  "distinct": 1486,
+  "kinds": {
+    "heading": 191,
+    "history": 107,
+    "secondary": 1188
+  },
+  "records": 1486,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/2411579_html.parquet": "0492290a77c2fd2f26b5eb6d4e3a522a2b9bddb96b79aed7207e3d7fab5aa70e",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/metadata/2411579.json": "8e0eb36e1ae773f3dcc32e808345b70265df549a2da57c948923ae76dabe1c64"
+  }
+}

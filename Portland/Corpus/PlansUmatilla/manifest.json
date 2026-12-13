@@ -1,0 +1,21 @@
+{
+  "book": "PlansUmatilla",
+  "chunks": [
+    {
+      "count": 7,
+      "file": "000.jsonl",
+      "first": "UO 1794/15468",
+      "last": "UO 1794/4865",
+      "sha256": "55926c2848691c7e4ff37a6450382d36572556ac2223bbff93f56d185141955d"
+    }
+  ],
+  "distinct": 7,
+  "kinds": {
+    "link": 6,
+    "planning_archive": 1
+  },
+  "records": 7,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/2538bb8e-6348-4c7a-84db-69a1e99a4d3e/content": "26206e2e0847d00b3bbd41fc8e5734e3094ea1db40b7e4338cda5d047ed7ed9e"
+  }
+}

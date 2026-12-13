@@ -1,0 +1,25 @@
+{
+  "book": "LocalUnity",
+  "chunks": [
+    {
+      "count": 5,
+      "file": "000.jsonl",
+      "first": "Publication 3573496d8a08237c",
+      "last": "Publication 8c42f7b1efca2e44",
+      "sha256": "5be12b0e46131f193e432706fbe472f2b0f9511efafe1c80c91eb425c59fecbd"
+    }
+  ],
+  "distinct": 5,
+  "kinds": {
+    "local_ocr": 2,
+    "local_pdf": 3
+  },
+  "records": 5,
+  "sources": {
+    "https://www.bakercountyor.gov/commissioners/pdfs/2001-01_Coordination_Ordinance.pdf": "3573496d8a08237c67646b6a26e59ae4990d0226882e90647106957b72591a93",
+    "https://www.bakercountyor.gov/commissioners/pdfs/Resolution_No_2009-1020_Coordination.pdf": "4218a4a85b7f98db3921befe2130a9109260c035b55278568393293030f4ae7a",
+    "https://www.bakercountyor.gov/pages/pdfs/BOC_ORDINANCE_NO_2026-001.pdf": "5517ef184a1269eb820a11fcdd1144701430e15bd1f18150e36031ac32725e80",
+    "https://www.bakercountyor.gov/pages/pdfs/ordinances/Baker_County_Onsite_Septic_Inspection_Ordinance.pdf": "59afc8a2d20162ea5a319238b7bb9337b332e1c196118ccefae170c38601f5be",
+    "https://www.bakercountyor.gov/pages/pdfs/ordinances/TLT_Ordinance_5-21-25.pdf": "8c42f7b1efca2e44502c222519c9adae3b19a39925316e12b806544199697230"
+  }
+}

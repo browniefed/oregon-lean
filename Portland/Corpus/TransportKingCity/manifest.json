@@ -1,0 +1,20 @@
+{
+  "book": "TransportKingCity",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_king_city_tsp_2022",
+      "last": "ODOT city_of_king_city_tsp_2022",
+      "sha256": "0a275f38ff42cffebdc3e7db4b5c4de2c9f5d6b0e4b9c6233dc46661ffcd38c9"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_king_city_tsp_2022.pdf": "87af9313cb3efd8c6344e47093d0e0cb818bf89a404e5db10626bb7b7b8a5eab"
+  }
+}

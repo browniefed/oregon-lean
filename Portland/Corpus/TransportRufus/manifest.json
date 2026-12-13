@@ -1,0 +1,20 @@
+{
+  "book": "TransportRufus",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_rufus_te_1978",
+      "last": "ODOT city_of_rufus_te_1978",
+      "sha256": "b94791140695cedbb8d535146cb9e413df135507c52cc28b57771c46f39aa0ca"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_rufus_te_1978.pdf": "9778a0098565ddc5bf37787ea7c113d9c6bbafd8c97c642b76cf086dc1e96116"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "book": "CityDrain",
+  "chunks": [
+    {
+      "count": 713,
+      "file": "000.jsonl",
+      "first": "10.01",
+      "last": "Doc 0-0-0-839",
+      "sha256": "a419e9df46e74773e7f1f7a12edcce0452ecaaaf1be61ee06e88cec24774a790"
+    }
+  ],
+  "distinct": 713,
+  "kinds": {
+    "heading": 53,
+    "secondary": 660
+  },
+  "records": 713,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/2410354_html.parquet": "42f14193f602df75da14601e3f897ce32431903c82284c36cf1b715fc78f5ba3",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/metadata/2410354.json": "966949a55e25803152fbda0511ed0dea1f9b6f189b24cd4c8b9c40c6106c7d42"
+  }
+}

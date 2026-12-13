@@ -1,0 +1,26 @@
+{
+  "book": "CountyPlansColumbia",
+  "chunks": [
+    {
+      "count": 24,
+      "file": "000.jsonl",
+      "first": "UO 1794/1577",
+      "last": "UO 1794/8740",
+      "sha256": "8f3718d678b2c9533233af271cbc320dbae6b5b571dd31d6fdd03f8b0f9b905d"
+    }
+  ],
+  "distinct": 24,
+  "kinds": {
+    "link": 19,
+    "planning_archive": 5
+  },
+  "records": 24,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/158c8483-f55b-4821-a519-6ccf6d466b05/content": "b941136744bee2604f7669f5723932141343bc54b52fa7d2d74bbdb57b548985",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/5d996f40-e410-4f1d-899b-d14b25f273f2/content": "ae3c5460db8ab4c149cfdc6f5a1177dddf1ab3c0fbfb2859b946b8ea59ccc550",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/75605812-8f4a-4c16-9e0c-bec60d04ce77/content": "26a41bf72d5414381449b3bba33306d172d96ccaf2755302ef8da2d1b40410e9",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/7dcc5d83-a1a2-481e-a3f8-d410ae100cf4/content": "9d4025c2f6aafe9a01431550962c26d1a632931f4e5d68ee892d74d5acf99f5d",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/d82a2e23-bf61-4336-86a9-e868bd85b6ad/content": "8960b11482e4b44b73c009f24774160351cb04812198d8d0b041dbe42de10928",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/eeab3d05-06d8-412f-bd0e-9f84d24833cd/content": "fae8f2275b6d45e0d3f4a67c9c903b57f36a636f1d4229a69d752610edd19741"
+  }
+}

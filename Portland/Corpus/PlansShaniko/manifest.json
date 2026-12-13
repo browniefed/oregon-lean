@@ -1,0 +1,20 @@
+{
+  "book": "PlansShaniko",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "UO 1794/4687",
+      "last": "UO 1794/4687",
+      "sha256": "1f57987381bfe47406ad9adaa98fea834443769ce0e75b775a537e5a8690b49e"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "planning_archive": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/db9b50bf-0fe7-4194-af44-2f9e93b4d20b/content": "7f85fc24dca58bf60530e4eb72cf8a10f4f4a4aefb2013b9631d2d213bbbf72e"
+  }
+}

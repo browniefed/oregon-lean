@@ -1,0 +1,50 @@
+{
+  "book": "LocalMerrill",
+  "chunks": [
+    {
+      "count": 30,
+      "file": "000.jsonl",
+      "first": "Publication 0e226d212f15e3d7",
+      "last": "Publication ff3d2c9d50a55b8e",
+      "sha256": "70cb6c4ee17f4ae815357e54cfaa6f4438fa75ea01485d4296c440d8e6900b0f"
+    }
+  ],
+  "distinct": 30,
+  "kinds": {
+    "local_ocr": 2,
+    "local_pdf": 28
+  },
+  "records": 30,
+  "sources": {
+    "https://cityofmerrill.org/wp-content/uploads/CHAPTER-10-GENERAL-PROVISIONS-1.pdf": "bdc33e96fe083a5f2e524fc0eed1d70f1b613858f243438f522a5ff7187fd24c",
+    "https://cityofmerrill.org/wp-content/uploads/CHAPTER-110-GENERAL-LICENSING-PROVISIONS.pdf": "d210b1493eedc7d39b190e26fc3e3e86f2589b0f7c0c7e9d9d1e9d7376354583",
+    "https://cityofmerrill.org/wp-content/uploads/CHAPTER-130-GENERAL-PROVISIONS.pdf": "e58c4435158f73e403766c0165d9407df3c5291515fe4e54523d758232e63614",
+    "https://cityofmerrill.org/wp-content/uploads/CHAPTER-131-OFFENSES-AGAINST-PERSONS.pdf": "fe57215e1fbb5d8142777fbc6f24a735e184deee9659ffd628dbae6b05068c57",
+    "https://cityofmerrill.org/wp-content/uploads/CHAPTER-132-OFFENSES-AGAINST-PROPERTY.pdf": "c0a546634ccb2f2efc536d84fa7ee2526482d513a2ed018087d890bbeef59a27",
+    "https://cityofmerrill.org/wp-content/uploads/CHAPTER-133-OFFENSES-AGAINST-PUBLIC-PEACE-AND-SAFETY.pdf": "ac126a6c51265d047a7b75aceee73d5b4f630e0230dece7d40c8f59a809e90c7",
+    "https://cityofmerrill.org/wp-content/uploads/CHAPTER-134-OFFENSES-AGAINST-PUBLIC-MORALS-AND-DECENCY.pdf": "9d67eec1757be80f852a8ad16eb5ee16cdaa8727f1322e57b91f14a6c5e231f3",
+    "https://cityofmerrill.org/wp-content/uploads/CHAPTER-150-GENERAL-PROVISIONS.pdf": "99d67ef9a6d32f2e476f593b9b159382684ed1db3fbd0c7477205421b211e9fc",
+    "https://cityofmerrill.org/wp-content/uploads/CHAPTER-151-BUILDING-REGULATIONS-CONSTRUCTION.pdf": "e0098ded0144b8c9db5eb25d9861b7ec4df599be31c0f72bf61fec9ab32febc7",
+    "https://cityofmerrill.org/wp-content/uploads/CHAPTER-152-PUBLIC-IMPROVMENTS.pdf": "b097f5260b72abce4a5e6f3fe3e71376a2e801a9b37da778e83a172d60921623",
+    "https://cityofmerrill.org/wp-content/uploads/CHAPTER-153-MOBILE-HOMES.pdf": "1fa572c362f2399892bc9b0579b732105d77148e80ef194d135e3caceadceb82",
+    "https://cityofmerrill.org/wp-content/uploads/CHAPTER-154-SUBDIVSIONS-AND-PARTITIONS.pdf": "817711983ec27736eb66b673c363bc7640db3c864fa5a182d24b4035ac08517e",
+    "https://cityofmerrill.org/wp-content/uploads/CHAPTER-155-ZONING.pdf": "578f6a991adc812977d291ac3d8394816e49596e517fedb76405e68bffeeb819",
+    "https://cityofmerrill.org/wp-content/uploads/CHAPTER-30-CITY-COUNCIL-1.pdf": "18d62fadce5e003dfcccfa9138ccb81a72f3f70aef9f7e6e0849d6efcce54a93",
+    "https://cityofmerrill.org/wp-content/uploads/CHAPTER-31-INITIATIVES-AND-REFERENDUMS.pdf": "0e226d212f15e3d7a937e024840e18df29e83c466830093f9cb3755390c46efc",
+    "https://cityofmerrill.org/wp-content/uploads/CHAPTER-33-FINANCE.pdf": "eeb438d53a5e64b2536ff462bea24dcae8587e1af4b30d3c75d0f9b6912eea10",
+    "https://cityofmerrill.org/wp-content/uploads/CHAPTER-50-WATER-1.pdf": "b1f612bc830a62238be71758ce24fe1353aa5163569e56cd479d8020d09df921",
+    "https://cityofmerrill.org/wp-content/uploads/CHAPTER-51-SEWERS-2.pdf": "36d37b49eb99f7b59500af0087f73c24246978e29865b30eea1d9149ab32c727",
+    "https://cityofmerrill.org/wp-content/uploads/CHAPTER-52-GARBAGE.pdf": "28826ded83f54342c411ae94d7ab6500f99b845582f8c6756483f05588d94068",
+    "https://cityofmerrill.org/wp-content/uploads/CHAPTER-70-GENERAL-PROVISIONS.pdf": "5d0e08fe6dd2545f7143b9f8db95cbf59089feec228aac2f58d74450a890fc73",
+    "https://cityofmerrill.org/wp-content/uploads/CHAPTER-71-TRAFFIC-REGULATIONS-1.pdf": "83b997ea37c2adc66a741055147c28f38991bc5454bfa9ff87c2595ea9b1323a",
+    "https://cityofmerrill.org/wp-content/uploads/CHAPTER-72-PARKING-REGULATIONS.pdf": "ea91e8607135e43f8c0b2a177ea02e781e73ce714c3d0dee056f704fe51136b0",
+    "https://cityofmerrill.org/wp-content/uploads/CHAPTER-74-TRAFFIC-SCHEDULES.pdf": "e679aeb7332ca564b9a98744f030f7e1ab4af602a51ed5e9caee4c002691075a",
+    "https://cityofmerrill.org/wp-content/uploads/CHAPTER-75-PARKING-SCHEDULES.pdf": "5a7b74ea352ae19fa1f7a57e5d21675d484e81cb49b03480e679d3a9ce8ef0d1",
+    "https://cityofmerrill.org/wp-content/uploads/CHAPTER-80-USE-OF-PUBLIC-PROPERTY-FOR-CAMPING-LYING-AND-SLEEPING-1.pdf": "888477ac9f4922ab592c78f61502bd1b7012a759bc81c2b8dd31d7e82360dad4",
+    "https://cityofmerrill.org/wp-content/uploads/CHAPTER-90-HEALTH-AND-SANITATION-NUISANCES.pdf": "ff3d2c9d50a55b8ed8ea042b2bba13ddc59072e98b10cbfca5708d3b5ad2210b",
+    "https://cityofmerrill.org/wp-content/uploads/CHAPTER-91-STREET-AND-SIDEWALKS.pdf": "e50753c68d95f0bc7e7652c85624a2d5aaf394177e09b9cf6616815b84c9a188",
+    "https://cityofmerrill.org/wp-content/uploads/CHAPTER-92-MERRILL-CLEAN-AIR-ORDINANCE.pdf": "a5d4efce4624d4a9cc5d5e2e52d52b9342771b5c83afe6706bfc69bdb90dda1b",
+    "https://cityofmerrill.org/wp-content/uploads/CODE-TABLE-OF-CONTENTS.pdf": "8ccfde484869e486b8ff18ef44143723903ad3b394a0294858343cdb37670afc",
+    "https://cityofmerrill.org/wp-content/uploads/Chapter-92-Merrill-Clean-Air-Ordinance.pdf": "71f8495042378a631983a94da8e613f8445844cc1b632b78cae53018aa584dd2"
+  }
+}

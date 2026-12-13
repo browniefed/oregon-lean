@@ -1,0 +1,20 @@
+{
+  "book": "PlanningGoals",
+  "chunks": [
+    {
+      "count": 21,
+      "file": "000.jsonl",
+      "first": "Planning Goal 1",
+      "last": "Planning Goal Introduction",
+      "sha256": "bdb29fd37b5f574d5f2e31fea95e8b57b0798cdfb0c9a4cdcf0e3f81d747b30f"
+    }
+  ],
+  "distinct": 21,
+  "kinds": {
+    "goal_compilation": 21
+  },
+  "records": 21,
+  "sources": {
+    "https://www.oregon.gov/lcd/Publications/compilation_of_statewide_planning_goals_July2019.pdf": "6b0a4221001a146e55cfd8c5a0ead4286cc41af99989de02a5f393b2f1dcf0b6"
+  }
+}

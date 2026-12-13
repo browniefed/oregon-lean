@@ -1,0 +1,26 @@
+{
+  "book": "CountyPlansYamhill",
+  "chunks": [
+    {
+      "count": 70,
+      "file": "000.jsonl",
+      "first": "UO 1794/16592",
+      "last": "UO 1794/9304",
+      "sha256": "39e8bc56f8a2dc4630c749922518cc4d231717db633597d469e03f7e68815e2e"
+    }
+  ],
+  "distinct": 70,
+  "kinds": {
+    "link": 65,
+    "planning_archive": 5
+  },
+  "records": 70,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/081f3bd5-b464-4b2f-9756-5432d056769f/content": "04f383e35d427ecd2b0a855b0662d8dad220d1ae76dc11b467a73233769c2d3c",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/4b09fa67-994a-4086-909b-c0087c6eb77c/content": "7151882f14216110b21d9ca66fad155a090e44c62a22e3b71a6931c0150d251e",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/76e42e53-73ee-4533-895c-4cd4704ae225/content": "4275b1e1c4bc76cddc55e6803dc3a4c80719531c4c7b5bf2cd4c0a0651282b51",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/9e8b12d5-6598-4a97-9fd6-d64ef5f0591f/content": "b459a80d40d4bf20a02ed16985fc119b80a3227c850938cb9bb498b70caf1dfc",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/f5000d8f-f67c-40f0-87c9-07131445a571/content": "4c0c05f3ffe583a3d998f6c4936346aa51d96d61f37c41e4becdf0c1438c956c",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/fca3e44e-4ff3-42a3-870e-c7b870dc7672/content": "16389220e5a98f7e2dba547b157aec7cf5dba97f77f0d8e06c782fef6f8c5ab6"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "book": "CitySalem",
+  "chunks": [
+    {
+      "count": 2963,
+      "file": "000.jsonl",
+      "first": "1.010",
+      "last": "Doc TITXUNDECO_UDC_CHAPTERS_811--899RE",
+      "sha256": "8525b7b02b8c3ea2925d1af80b28200b36b5b38d1afe5bd49f4548e6150300fc"
+    }
+  ],
+  "distinct": 2962,
+  "kinds": {
+    "heading": 167,
+    "history": 299,
+    "missing_body": 2375,
+    "secondary": 122
+  },
+  "records": 2963,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/2411764_html.parquet": "a63e8fa8244349ac39abb0f40a1d7e8e97e05727d6be7202feb517f8705452f9",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/metadata/2411764.json": "1f17a9e086b769ad99f63c314555f79fc659bf61a67834c4e9204afd0aff6797"
+  }
+}

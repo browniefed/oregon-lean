@@ -1,0 +1,20 @@
+{
+  "book": "TransportBayCity",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_bay_city_tsp_2010",
+      "last": "ODOT city_of_bay_city_tsp_2010",
+      "sha256": "7d89eb948a5c8d4754f3690cdf4ab3b234e5874abb5aa7219af7d81515f90a3c"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_bay_city_tsp_2010.pdf": "38fdf167fea401fec883916fcc1485a18591158d5932b0f36f5b22c623c2fb01"
+  }
+}

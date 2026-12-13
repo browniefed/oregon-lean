@@ -1,0 +1,21 @@
+{
+  "book": "TransportFairview",
+  "chunks": [
+    {
+      "count": 2,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_fairview_te_2004",
+      "last": "ODOT city_of_fairview_tsp_2016",
+      "sha256": "5b2cac914bb7803ffe2f4ef0cbdb6efe373b1e14a29d246ee147ee84d66b6923"
+    }
+  ],
+  "distinct": 2,
+  "kinds": {
+    "transport_plan": 2
+  },
+  "records": 2,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_fairview_te_2004.pdf": "4c059c77b31c096d95dfc06d71d14d5fda58eccb4f2b6ab112371ada0e7b9dc9",
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_fairview_tsp_2016.pdf": "42ef87c09c13125d332ea54e6dcedcd15425dacab8dbccc1b483ae2e557b0f91"
+  }
+}

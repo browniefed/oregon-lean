@@ -1,0 +1,20 @@
+{
+  "book": "TransportAumsville",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_aumsville_tsp_2010",
+      "last": "ODOT city_of_aumsville_tsp_2010",
+      "sha256": "55c5451f3f4b4f17da0ee7f7bb9484ba6d2208774f0b29e9908ce93132cca19e"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_aumsville_tsp_2010.pdf": "84722823fe436985a27a96fe6158a77e19bb61d7c8f8e986ab80043e1b01908f"
+  }
+}

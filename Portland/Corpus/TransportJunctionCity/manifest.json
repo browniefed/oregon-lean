@@ -1,0 +1,20 @@
+{
+  "book": "TransportJunctionCity",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_junction_city_tsp_2016",
+      "last": "ODOT city_of_junction_city_tsp_2016",
+      "sha256": "43b586ddf84aa0aba2d9d700ebf4724230e9d656335e18274b41cdc70b182a95"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_junction_city_tsp_2016.pdf": "821300848d3866d46ab5dab25d29a74e0eaf2846a13bdbc541223d52a9d94a04"
+  }
+}

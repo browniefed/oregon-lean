@@ -1,0 +1,24 @@
+{
+  "book": "PlansMcMinnville",
+  "chunks": [
+    {
+      "count": 34,
+      "file": "000.jsonl",
+      "first": "UO 1794/13956",
+      "last": "UO 1794/5067",
+      "sha256": "d0d9243060b20b16c7fec71cfe0f605d989d01b8bed743130b8eaafbdfeb6960"
+    }
+  ],
+  "distinct": 34,
+  "kinds": {
+    "link": 31,
+    "planning_archive": 3
+  },
+  "records": 34,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/9f4914e8-d98b-4c06-ac10-de45aeb2c0ea/content": "7c65e5d6ab61f752f36c6f9e64670dfc988ca10a4b3eef9d641ad474dad31873",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/a1b88515-2362-4805-a04f-cfc2c9ec700e/content": "e9b928da8dd8e4c41790d01d01b5c52435dd115422fc35c1dcd79e2c54387c4b",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/ab3704e0-1353-4d9c-9502-bf88141afec2/content": "4be80601eeefaaac655cbba34bb19c2df23ec39ee1a89943fe7b06377e10503d",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/eb0734b2-a220-440b-81cd-ba696c98ef40/content": "d44b57dc053ef1dc3be8d1e0b6529eebf9cb9a788572577d24a0738c9e159d52"
+  }
+}

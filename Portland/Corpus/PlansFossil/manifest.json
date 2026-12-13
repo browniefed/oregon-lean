@@ -1,0 +1,21 @@
+{
+  "book": "PlansFossil",
+  "chunks": [
+    {
+      "count": 4,
+      "file": "000.jsonl",
+      "first": "UO 1794/13834",
+      "last": "UO 1794/4516",
+      "sha256": "9d57f3c052222bf3c69cdd23d51bc880e9d2ebe9bdaeb915527079f90141e008"
+    }
+  ],
+  "distinct": 4,
+  "kinds": {
+    "link": 3,
+    "planning_archive": 1
+  },
+  "records": 4,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/f14680ab-08f6-4baf-9360-f27fd860ec28/content": "092afd4057a688270ccc3b27eb994310d082d0b3c62240b0d3cbc72cc5446f0d"
+  }
+}

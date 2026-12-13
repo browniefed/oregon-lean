@@ -1,0 +1,20 @@
+{
+  "book": "TransportLakeside",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_lakeside_tsp_1995",
+      "last": "ODOT city_of_lakeside_tsp_1995",
+      "sha256": "f3523b95e1cdd58acada070b1889ea1abf68b297026db93a6e0281e5c886125d"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_lakeside_tsp_1995.pdf": "6f1aeb44551bd4278ab2bf7de594c0d6813f7175d3dd223bba2ba18ffc36483c"
+  }
+}

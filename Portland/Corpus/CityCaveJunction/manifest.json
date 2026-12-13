@@ -1,0 +1,23 @@
+{
+  "book": "CityCaveJunction",
+  "chunks": [
+    {
+      "count": 1026,
+      "file": "000.jsonl",
+      "first": "1.01.010",
+      "last": "Doc TIT9PUPEMOWE_CH9.28CU",
+      "sha256": "44dc2c2ad2763193b322679a3539c31e3956e68debb1dd60985ddf4614b63459"
+    }
+  ],
+  "distinct": 1026,
+  "kinds": {
+    "heading": 27,
+    "history": 12,
+    "secondary": 987
+  },
+  "records": 1026,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/2409414_html.parquet": "a062a8fd61a192329b33a4070f22458fcbc867560d94857c3b776ecdcc0598c9",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/metadata/2409414.json": "1d56a89dc2b525a8cccecb63e69967b3cddccfc2c8e3caff30c21d0014fc6a94"
+  }
+}

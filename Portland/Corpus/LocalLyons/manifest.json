@@ -1,0 +1,23 @@
+{
+  "book": "LocalLyons",
+  "chunks": [
+    {
+      "count": 3,
+      "file": "000.jsonl",
+      "first": "Publication 3d433bae2aa173a1",
+      "last": "Publication 93cf1e72e9048dba",
+      "sha256": "5e1b5ac1fb3f147921110b1bfb8792f63c4e96638ac8c23b2565878a011959f7"
+    }
+  ],
+  "distinct": 3,
+  "kinds": {
+    "local_ocr": 1,
+    "local_pdf": 2
+  },
+  "records": 3,
+  "sources": {
+    "https://www.cityoflyons.org/wp-content/uploads/2020/12/CHARTER-2020.pdf": "8920410aabdb78929b68883bfdb9aca1145ec2361f9e1558d1b6b049022f86d6",
+    "https://www.cityoflyons.org/wp-content/uploads/2023/12/2023-Public-Contracting-Rules.pdf": "3d433bae2aa173a1de1c859005af4e9003665af9a014ed761a29b27df395dfe9",
+    "https://www.cityoflyons.org/wp-content/uploads/2025/05/ORD-252-2025.c-Flood-Damage-Prevention-amendment.pdf": "93cf1e72e9048dba3334d4c565dbe60fed2b80568a7a2696d061c32427180396"
+  }
+}

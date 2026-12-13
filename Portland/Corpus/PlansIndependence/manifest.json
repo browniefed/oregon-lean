@@ -1,0 +1,26 @@
+{
+  "book": "PlansIndependence",
+  "chunks": [
+    {
+      "count": 14,
+      "file": "000.jsonl",
+      "first": "UO 1794/13894",
+      "last": "UO 1794/5603",
+      "sha256": "1bdedf0ae24b2bb59ac2c80e9fc2354172b7b31ac1df2e66a1d73abe25fba1d5"
+    }
+  ],
+  "distinct": 14,
+  "kinds": {
+    "link": 10,
+    "planning_archive": 4
+  },
+  "records": 14,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/3ffb9836-4318-43f8-b8f1-1bafdbdaa526/content": "0a1bdf7cdb20d4c3a68c56799652474ebee3f3fadf92bbfdc2ffd2a98048b347",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/cda89b4f-045c-4d74-b879-2b1bcca90764/content": "be9c6a38ccb8a6dbfb85d630842e01e567be0fb589f3d34d27cf8f66dc30dac3",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/cefda23f-dc61-4888-9295-22d7809aeea8/content": "1e6067038544c0b8a97a21f3c3ee3ab5ecd64b60592a3c191682954cd5c3c42c",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/d3a45bb4-8834-49ab-94f8-fc697757414f/content": "53d79b2d2f4c62205e9ae7ea8ccf2c801600bfc87d0c14b2364f556ddf6e42e1",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/e9df2bb2-204c-42a8-ba13-a1077269746e/content": "bd02720844587b163d441d385e9a4f82ad403b65908f1e14fae4dd36f152cb77",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/fea63acc-f73e-4f94-8c22-03079b89bd68/content": "e54b8143a210904c3297622b65f93d147054e102b4e323411835c951ff23584f"
+  }
+}

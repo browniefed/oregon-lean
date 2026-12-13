@@ -1,0 +1,20 @@
+{
+  "book": "TransportFallsCity",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_falls_city_tsp_2013",
+      "last": "ODOT city_of_falls_city_tsp_2013",
+      "sha256": "4533b872c94f13c49330945b1d894aa82cfc339698b2a2918e6b92365104c36a"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_ocr": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_falls_city_tsp_2013.pdf": "5d3990d0019d88fc85e69cadc5e3b5e4f8c7a32470ef6e34fd2b40f2d5262ea7"
+  }
+}

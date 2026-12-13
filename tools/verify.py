@@ -5,6 +5,7 @@ import json
 from collections import Counter, defaultdict
 from pathlib import Path
 
+from check_local import check_local
 from pdftext import digest
 
 from audit import OUT, ROOT, VENDOR, jurisdiction, located_rows, scope
@@ -23,6 +24,12 @@ def verify():
         assert sorted(p.name for p in path.parent.glob("*.jsonl")) == [
             c["file"] for c in book["chunks"]
         ]
+    check_local()
+    other = defaultdict(list)
+    for r in csv.DictReader((OUT / "document-numbers.csv").open()):
+        other[(r["file"], int(r["line"]))].append(
+            (r["book"], r["source"], int(r["record_offset"]), r["as_printed"])
+        )
     refs = defaultdict(list)
     faults = {r["id"]: r for r in csv.DictReader(VENDOR.open())}
     counted = Counter()
@@ -50,6 +57,12 @@ def verify():
             chapter_urls[row["citation"]] = row["source"]
         if row["kind"] not in ("heading", "missing_body", "link"):
             available.add((scope(book, row["citation"]), row["citation"]))
+        for name, citation, offset, printed in other.pop((str(p), num), []):
+            assert (
+                name == book
+                and row["citation"] == citation
+                and row["text"].startswith(printed, offset)
+            )
         for r in refs.pop((str(p), num), []):
             assert (
                 book == r["book"]
@@ -61,7 +74,7 @@ def verify():
             absent.add((scope(book, r["target"]), r["target"]))
             if r["source"] == "PCC 29.60.070" and r["target"] == "PCC 22.20.030":
                 appeals += 1
-    assert appeals == 2 and not refs
+    assert appeals == 2 and not refs and not other
     assert not absent.intersection(available), sorted(absent.intersection(available))[:10]
     assert len({j for j, c in available if c == "1.01.010"}) >= 2
     assert ("Hillsboro", "2.04.010") not in available

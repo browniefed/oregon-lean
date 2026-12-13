@@ -1,0 +1,20 @@
+{
+  "book": "PlansNorthPowder",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "UO 1794/15882",
+      "last": "UO 1794/15882",
+      "sha256": "74a6b95c701933622dc301d7ed6eaaf5cb5c74d878489c9898a98362da8a3fe4"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "planning_archive": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/421692ad-23fc-4593-9da0-a4111878388f/content": "238e1dd33917e4ba6545c1d659a268cf3f2145f435614024155a4a073007fcc5"
+  }
+}

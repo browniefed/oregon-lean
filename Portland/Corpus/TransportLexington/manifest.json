@@ -1,0 +1,20 @@
+{
+  "book": "TransportLexington",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_lexington_tsp_2003",
+      "last": "ODOT city_of_lexington_tsp_2003",
+      "sha256": "e8f8a65cb0c0fda14b47f9fcbdeeb33a7f14abc612d203457abef7d13ac3d5ac"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_ocr": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_lexington_tsp_2003.pdf": "db5d066eaf938cd28e06a22b11c8485f545c54260ce7ba7c0ce0bad5b42c7b73"
+  }
+}

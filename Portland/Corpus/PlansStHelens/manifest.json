@@ -1,0 +1,28 @@
+{
+  "book": "PlansStHelens",
+  "chunks": [
+    {
+      "count": 66,
+      "file": "000.jsonl",
+      "first": "UO 1794/14096",
+      "last": "UO 1794/7675",
+      "sha256": "174ba2293a79242cb8277b42ce364a79847dfbefbc2af3db5dd5c63caf5e1589"
+    }
+  ],
+  "distinct": 66,
+  "kinds": {
+    "link": 62,
+    "planning_archive": 4
+  },
+  "records": 66,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/0a17a0e9-e95b-4d71-9abe-34432f4ad143/content": "738946e1bbc9273116d6c55e01a258ad9c25eeb0b78326947235223d92590ddb",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/1a9f9d03-18d7-4532-be12-69efe611f6c0/content": "eeca0f540a301601565528c33b6a54455762c598559af98ef1abeea41be624c3",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/34a5478e-cb32-4ac7-a77e-7ca0533f1d50/content": "168f7fb702843bb717aa87894f4583e0829c9244a428e1da589b29cb24cea7a2",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/400e952b-8620-455a-901a-f2dd8bfafaae/content": "48f94827f1393d8292377b8b2e997572413775ae1ef7c2eba70feb7eeac10e81",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/41ddfb8f-3bff-4899-9c82-12781b1fba6b/content": "a82a7a5f211ae3dc253f9882870c7424fc301a8124f1457c970a4416b2052831",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/5d709743-b292-492b-9b7b-6daee2823c45/content": "4dd29c740eac6589cd42fc1c17d8deeb5fc7f2f63657e704de2c0d4569fe80d4",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/8eeb2623-e969-4549-b9e5-32344267d826/content": "1ae5c67d7b2efa12d75c25d36823818c892fc9141eb25bc8db30e9ad8fde5fef",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/ac8ffb88-4348-4908-af72-af5220ffb965/content": "a96797240c324a1e2bc3986e13e107029bbf001aecaee28643b196b02b759a52"
+  }
+}

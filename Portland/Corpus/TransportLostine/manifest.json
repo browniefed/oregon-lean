@@ -1,0 +1,20 @@
+{
+  "book": "TransportLostine",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_lostine_bikepedplan_1995",
+      "last": "ODOT city_of_lostine_bikepedplan_1995",
+      "sha256": "26b950bd15cd50143496b5549bc5a824a4c4ec585dd77f00a7ae1bf8eceb0165"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_ocr": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_lostine_bikepedplan_1995.pdf": "a6bed3ebc8b38b9f7fb8b086973b3fe16b3323373ef438d7c2a6b391a078b955"
+  }
+}

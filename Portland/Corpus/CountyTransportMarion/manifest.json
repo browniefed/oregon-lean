@@ -1,0 +1,20 @@
+{
+  "book": "CountyTransportMarion",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT county_of_marion_tsp_2013",
+      "last": "ODOT county_of_marion_tsp_2013",
+      "sha256": "803156efb60247f946c61e0d9fd5f3ca11748e008133af3ac18c017fd1f0c13f"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/county/county_of_marion_tsp_2013.pdf": "e5669509db6908d757bbb204051cc24511f76751276bf123a7fb87fc6a61f13b"
+  }
+}

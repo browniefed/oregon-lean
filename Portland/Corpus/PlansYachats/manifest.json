@@ -1,0 +1,24 @@
+{
+  "book": "PlansYachats",
+  "chunks": [
+    {
+      "count": 10,
+      "file": "000.jsonl",
+      "first": "UO 1794/15161",
+      "last": "UO 1794/9276",
+      "sha256": "a3e66d9face3783a01d679bb46f50200f271c7a79743c71dd92004c152ded6f0"
+    }
+  ],
+  "distinct": 10,
+  "kinds": {
+    "link": 6,
+    "planning_archive": 4
+  },
+  "records": 10,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/138f2e97-86ab-4eff-8232-f89af72a2456/content": "0867bb259471d19dc0fbfc1f85c1e20c4df9e8b98b716ded07716864f525c350",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/272a5ec4-d7ea-4329-9934-c9a760ba7dcc/content": "e11a9f45c198f71fc0f2bf30fd2c3ae887d49edf6fd6393437ec803ac90934bd",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/7ec59340-8ca6-46e0-9b61-cce42d42db56/content": "9f34c7b5e1e3a8c4ec7f7ccf4d53197882b70c9ff76db800022d2343cbfc0010",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/b18f9b61-5206-4fad-9132-90fb142cb722/content": "20b3d34ade6e1bef2c3c456ff4d1bc5651a125ced565286ca43e5289f14203e8"
+  }
+}

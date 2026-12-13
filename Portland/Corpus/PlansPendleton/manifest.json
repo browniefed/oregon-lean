@@ -1,0 +1,22 @@
+{
+  "book": "PlansPendleton",
+  "chunks": [
+    {
+      "count": 24,
+      "file": "000.jsonl",
+      "first": "UO 1794/14015",
+      "last": "UO 1794/9055",
+      "sha256": "86b783ee7c8b87c9d759edf7a8ae7ab847d41fe965dbc255ace35fce0969b00e"
+    }
+  ],
+  "distinct": 24,
+  "kinds": {
+    "link": 22,
+    "planning_archive": 2
+  },
+  "records": 24,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/b47d5157-cad6-4f00-9ede-c9aafe76f6fd/content": "62a79152dc0ba963df4c866aacc9773bca8647d932532e3ddc403cad9361dbf2",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/fc8440d1-410b-4f8e-9f13-d4fe98e9a59a/content": "b3c57d916b7da2104184233e75f530eb0e4d98d11f6e3f38fc1a2768b73983bf"
+  }
+}

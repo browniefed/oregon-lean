@@ -1,0 +1,20 @@
+{
+  "book": "TransportWoodburn",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_woodburn_tsp_2005",
+      "last": "ODOT city_of_woodburn_tsp_2005",
+      "sha256": "2ff6b8ba4624869eb010380154adc57a8ee7ea2350ef90e54ec1ca767b55178a"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_ocr": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_woodburn_tsp_2005.pdf": "fdfd71e6b8823bf23389c6f619a7b1ee0070db1428874c057edc02d6b5490d89"
+  }
+}

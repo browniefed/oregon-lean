@@ -1,0 +1,20 @@
+{
+  "book": "TransportCentralPoint",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_central_point_tsp_2012",
+      "last": "ODOT city_of_central_point_tsp_2012",
+      "sha256": "bcee6705972b5e1fd93060d6336ad820322e6c14cecf8922037da13212db0716"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_central_point_tsp_2012.pdf": "c4bc5181ac783f515045c741842924df7d8a444e0953ae612e0c1f890a0503d5"
+  }
+}

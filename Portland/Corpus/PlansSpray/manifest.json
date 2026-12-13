@@ -1,0 +1,20 @@
+{
+  "book": "PlansSpray",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "UO 1794/16074",
+      "last": "UO 1794/16074",
+      "sha256": "4b153364502fcb878b22d2f239a02f2eddad89f05740ce21d25f032a7f6fa4c6"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "planning_archive": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/bc0090d6-a2a3-4853-92f5-fa921a3574e8/content": "1d6e20fe6c2e25502f8acc5ded642b6763b21c4c7c045bb3b304136ce8ebf1e6"
+  }
+}

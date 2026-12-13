@@ -1,0 +1,24 @@
+{
+  "book": "CityGervais",
+  "chunks": [
+    {
+      "count": 758,
+      "file": "000.jsonl",
+      "first": "1.04.010",
+      "last": "Doc TIT9PUPEWE_CH9.16MI",
+      "sha256": "a0512095424a5f66991415962a4e1226e32893d49a57769cd600a3a115cd4a72"
+    }
+  ],
+  "distinct": 758,
+  "kinds": {
+    "heading": 66,
+    "history": 4,
+    "missing_body": 252,
+    "secondary": 436
+  },
+  "records": 758,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/2410585_html.parquet": "dd03f7e9651fa9a2150548e5a3d2d9018933cab4d32848d7a21680b269d890e3",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/metadata/2410585.json": "ee9b3519f68d67bbd4971b9ec534e752017237a32577ad6bcd41e2a1d79b0f4c"
+  }
+}

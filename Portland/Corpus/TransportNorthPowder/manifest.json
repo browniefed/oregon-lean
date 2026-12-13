@@ -1,0 +1,23 @@
+{
+  "book": "TransportNorthPowder",
+  "chunks": [
+    {
+      "count": 3,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_north-powder_2ndStReconstruction_2002",
+      "last": "ODOT city_of_north_powder_tsp_2003",
+      "sha256": "08277c11b36fd5ac11c23ca46e899d3a0acc94d676dbf30758d8ac6cdee25aa9"
+    }
+  ],
+  "distinct": 3,
+  "kinds": {
+    "transport_ocr": 2,
+    "transport_plan": 1
+  },
+  "records": 3,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_north-powder_2ndStReconstruction_2002.pdf": "c4fa5f8d69352af8d8220b1ace45882c55e04558fea08211f69f94cd89fc5aba",
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_north-powder_bikeped_1995.pdf": "8cb70ed97e07115198951c4aca6451436200e38a590eac026169333e43b763e9",
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_north_powder_tsp_2003.pdf": "79cc5a74df66fff17f715d3f5881f6c7fc362c57bb53f89f2ad7f4cd00d9efda"
+  }
+}

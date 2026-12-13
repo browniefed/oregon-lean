@@ -1,0 +1,21 @@
+{
+  "book": "TransportPilotRock",
+  "chunks": [
+    {
+      "count": 2,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_pilot_rock_bike_ped_plan_2005",
+      "last": "ODOT city_of_pilot_rock_tsp_2001",
+      "sha256": "d256c7b25fec9819a99200ad46074995ff87790592ccb09abe1cc94996061d8b"
+    }
+  ],
+  "distinct": 2,
+  "kinds": {
+    "transport_plan": 2
+  },
+  "records": 2,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_pilot_rock_bike_ped_plan_2005.pdf": "34e8e3dfc9306591aa50861c0f37af30c38181a4fc25fae5b1803556a8250bc9",
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_pilot_rock_tsp_2001.pdf": "8315d875245eef27faf8f45fdbee103b97d5ce65d24aa7ba9b912e3d86402343"
+  }
+}

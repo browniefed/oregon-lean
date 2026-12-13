@@ -1,0 +1,20 @@
+{
+  "book": "LocalMolalla",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "Publication d3766e24f30cd742",
+      "last": "Publication d3766e24f30cd742",
+      "sha256": "78f067a20c5138301305172a619dc9c60910b4af90949fbcb5ff0047e6dcc7fa"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "local_ocr": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.cityofmolalla.com/files/sharedassets/public/v/1/20260130-2014-molalla-comprehensive-plan_final.pdf": "d3766e24f30cd742455b15359bfff331ae37870313a90d1b154149fd0a725e00"
+  }
+}

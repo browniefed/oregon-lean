@@ -1,0 +1,20 @@
+{
+  "book": "TransportBandon",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_bandon_tsp_2000",
+      "last": "ODOT city_of_bandon_tsp_2000",
+      "sha256": "917b91134f8cbc5b8894830d98fcfbb728f7f7cddb8e1bb303867911fe9fd5f5"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_bandon_tsp_2000.pdf": "350ed3b460505bd9a1c6527af652bd99d26d71447e9b46ae943dfc1d356732a4"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "book": "CityRogueRiver",
+  "chunks": [
+    {
+      "count": 897,
+      "file": "000.jsonl",
+      "first": "1.01.010",
+      "last": "3.10.020",
+      "sha256": "fba53622b5334ccbf33781c0469c1b672ac23224831b1dfb2834c1bbc5264659"
+    },
+    {
+      "count": 402,
+      "file": "001.jsonl",
+      "first": "3.10.030",
+      "last": "Doc 49022507",
+      "sha256": "c3169bb372b2de601026210167370d0678abd098446b3f2b3aa7c3082f055cd5"
+    }
+  ],
+  "distinct": 1299,
+  "kinds": {
+    "heading": 150,
+    "history": 5,
+    "secondary": 1144
+  },
+  "records": 1299,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_2/2410984_html.parquet": "a671beb3cc53350d8517ce3232d2b4e4688c229b71c6bca515f0bfd780331ef8",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_2/metadata/2410984.json": "2443cc5e83a4a638dff7d1084656293b8cd53d803f6596997638e11bb2c1581c"
+  }
+}

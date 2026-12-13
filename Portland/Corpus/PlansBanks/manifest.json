@@ -1,0 +1,23 @@
+{
+  "book": "PlansBanks",
+  "chunks": [
+    {
+      "count": 4,
+      "file": "000.jsonl",
+      "first": "UO 1794/13686",
+      "last": "UO 1794/2623",
+      "sha256": "2117489f22fd6130b4526c10b568c6e2fa695ea3ffcfd46a4be2940ec6bc6372"
+    }
+  ],
+  "distinct": 4,
+  "kinds": {
+    "link": 3,
+    "planning_archive": 1
+  },
+  "records": 4,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/d9d015d6-1438-4dbb-b597-5b61c87c8999/content": "c8e22db2b8dcb70c90b14b4121adf566b29d5c64fb659773a1b74c8729ba8a78",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/da9b9433-9390-4f20-971e-094db10deaaf/content": "d5d9b7a31c6c25c7465a25666f32b8cbda36f57707c1904fd140a8263adf3f1b",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/e08eb4e6-7a65-4d02-b62f-8db2d9cb1d4c/content": "4924c028c767ead64f896093c50aaccbadf1686e408a725b0e75c3005c2963ac"
+  }
+}

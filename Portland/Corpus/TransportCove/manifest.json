@@ -1,0 +1,21 @@
+{
+  "book": "TransportCove",
+  "chunks": [
+    {
+      "count": 2,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_cove_bike_ped_draft_1995",
+      "last": "ODOT city_of_cove_tsp_1998",
+      "sha256": "14f6cad8fa2fed19fe0a02b716eb74ecdd51039726f3c7332c562ae239be96ac"
+    }
+  ],
+  "distinct": 2,
+  "kinds": {
+    "transport_plan": 2
+  },
+  "records": 2,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_cove_bike_ped_draft_1995.pdf": "351d0405b1a5e764e20d8d200d5600df9884a7b64f6a2f758b96afa967e512d4",
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_cove_tsp_1998.pdf": "7badfbc39aabf2b97d00f511b852ed3c378b808c7a6eddc3c8500c7ec1ee2998"
+  }
+}

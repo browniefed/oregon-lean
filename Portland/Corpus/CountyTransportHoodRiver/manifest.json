@@ -1,0 +1,23 @@
+{
+  "book": "CountyTransportHoodRiver",
+  "chunks": [
+    {
+      "count": 4,
+      "file": "000.jsonl",
+      "first": "ODOT county_of_hood_river_bike_plan_2010",
+      "last": "ODOT county_of_hood_river_tsp_amend_2003",
+      "sha256": "4936852fab9282a90422bf8318a804b30b18e37fde9c213b5d4484bcda34c418"
+    }
+  ],
+  "distinct": 4,
+  "kinds": {
+    "transport_plan": 4
+  },
+  "records": 4,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/county/county_of_hood_river_bike_plan_2010.pdf": "fd8f22e6302cb19665404a7569679469c0d1cba547fb1827a3eade35952601ca",
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/county/county_of_hood_river_i84_exit_62_iamp_2011.pdf": "67c234129e729f1d957311269e8471b3520544d098f0b4d5614724cf6959afad",
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/county/county_of_hood_river_i84_exit_63_and_64_iamp_2011.pdf": "55b690ab03a09f66686c12cf6aefa085104c25072d8c6749d7ea8c7695c36d88",
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/county/county_of_hood_river_tsp_amend_2003.pdf": "91d991258b4d7508a18ae0f9f947e5a520c7e4485214cd6e409316eaa2b0354b"
+  }
+}

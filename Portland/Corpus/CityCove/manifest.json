@@ -1,0 +1,23 @@
+{
+  "book": "CityCove",
+  "chunks": [
+    {
+      "count": 672,
+      "file": "000.jsonl",
+      "first": "10.01",
+      "last": "Doc 41580446",
+      "sha256": "2e84b26360e77ac6a511fe2f448f38805db3158321c93eee22f23a557d01e1a2"
+    }
+  ],
+  "distinct": 672,
+  "kinds": {
+    "heading": 64,
+    "history": 2,
+    "secondary": 606
+  },
+  "records": 672,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/2410249_html.parquet": "c4531e7c14ab743526fe9ce2047be10558fb0358b69e5082f6efdfd13ad28eb7",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/metadata/2410249.json": "ddf141502c0849043aa922a307dd2a305a188ad36580090a3a3b999fd218ca36"
+  }
+}

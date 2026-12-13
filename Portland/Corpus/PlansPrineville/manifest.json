@@ -1,0 +1,32 @@
+{
+  "book": "PlansPrineville",
+  "chunks": [
+    {
+      "count": 11,
+      "file": "000.jsonl",
+      "first": "UO 1794/14033",
+      "last": "UO 1794/5634",
+      "sha256": "bc223032bb97ba531d8d2b7744158787c64661d75de2aebed28e2c9fb34b665d"
+    },
+    {
+      "count": 1,
+      "file": "001.jsonl",
+      "first": "UO 1794/5800",
+      "last": "UO 1794/5800",
+      "sha256": "42f8598426af588dc94a5627f5dc0c3d0fefc279e7431875c19396bb984238de"
+    }
+  ],
+  "distinct": 12,
+  "kinds": {
+    "link": 7,
+    "planning_archive": 5
+  },
+  "records": 12,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/030bd0a1-aa2d-4d8f-b912-062e2b709f4c/content": "ed10bf927658e6dd7b047b277e8415c266996f0f01560fd9822d158b16a86600",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/408cfa22-8f1c-43ce-8140-6b15ec53021e/content": "07cffc7ef4f0b95ec939e9dbe137cb1fcab77e5e7c5de211638cf81560cb27a9",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/57767216-2a3c-4875-9b51-544c9e97fd0a/content": "61c70def5709ef7cb1384af18dd5a8a85bf9db0aefb452cd5a50ef66c0a595f2",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/a7b7077e-c31a-4beb-9ca5-2d4b68802b5a/content": "0724f6229c92479361e81eb811cec6b428b7427139b2ba1e15c1dcaa87163da8",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/b734a6cf-8a57-40cc-9c12-05710fea3855/content": "96cba685fe9c68a1b9d5dcf5d636a50f34c06e496379b3fa7d77bf4a5a264d0b"
+  }
+}

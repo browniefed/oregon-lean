@@ -1,0 +1,23 @@
+{
+  "book": "CityJacksonville",
+  "chunks": [
+    {
+      "count": 667,
+      "file": "000.jsonl",
+      "first": "1.01.010",
+      "last": "Doc SUHITA",
+      "sha256": "79131b53abb7845f33d2ea9696cf86267346327bb71efe11f6e3c7e7e50dafc1"
+    }
+  ],
+  "distinct": 664,
+  "kinds": {
+    "heading": 62,
+    "history": 5,
+    "secondary": 600
+  },
+  "records": 667,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/2410129_html.parquet": "cc08a19613f26897ed998d92cee6b75c722eacb57fff1790fbcf8590c9d6c8e2",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/metadata/2410129.json": "7264bc422cf38a8d692b1279ab52792fa08e0e85f365d5b80127051309aaefbf"
+  }
+}

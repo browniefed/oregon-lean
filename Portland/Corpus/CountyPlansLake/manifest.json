@@ -1,0 +1,22 @@
+{
+  "book": "CountyPlansLake",
+  "chunks": [
+    {
+      "count": 7,
+      "file": "000.jsonl",
+      "first": "UO 1794/16702",
+      "last": "UO 1794/8719",
+      "sha256": "f0cbed884296d85f990838f452f4c2847747aeb3fc4b739677affd2e6f27c351"
+    }
+  ],
+  "distinct": 7,
+  "kinds": {
+    "link": 5,
+    "planning_archive": 2
+  },
+  "records": 7,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/3f03b4ec-2616-4c53-b74a-87c8d8167ee9/content": "0254fa649c9fd51f15646d3711248a495409efa3b65eeaf498b9e58623b74e49",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/6b9bf20d-a7de-49a6-8946-f19b138528d2/content": "550744ce1f0b2c7fa4fc83d4b31877124813abe75a3f7dddcba2b186a3a6096d"
+  }
+}

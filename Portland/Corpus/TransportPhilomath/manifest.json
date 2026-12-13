@@ -1,0 +1,20 @@
+{
+  "book": "TransportPhilomath",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_philomath_tsp_2018",
+      "last": "ODOT city_of_philomath_tsp_2018",
+      "sha256": "8a7ea63d6690a34cd6c6050a7052ad5e4bdae20219b29d59825e23f045a39e90"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_philomath_tsp_2018.pdf": "468b912dea5b95d5daa8319b94613afa4c00e0d851f4f07786a782c774cb5b6b"
+  }
+}

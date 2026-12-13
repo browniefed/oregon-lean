@@ -1,0 +1,20 @@
+{
+  "book": "TransportGearhart",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_gearhart_te_1994",
+      "last": "ODOT city_of_gearhart_te_1994",
+      "sha256": "571b5ac9fd5fff7a58de1c7e601b312104e141a54221fd915d3868b56d3f3463"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_gearhart_te_1994.pdf": "224123c1cf2c3e871ff98352df79408309e2610935b56fde967d40d74562962e"
+  }
+}

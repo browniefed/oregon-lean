@@ -1,0 +1,20 @@
+{
+  "book": "LocalNyssa",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "Publication 6141dfc66ee0435d",
+      "last": "Publication 6141dfc66ee0435d",
+      "sha256": "a12d4f5d37bbabb79471428b5d50e9d7511b964771df38bd4a28bc98a4642e7f"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "local_ocr": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://nyssacity.org/wp-content/uploads/2022/12/city_charter.pdf": "6141dfc66ee0435d5bed5b6332f50d22c62053cbf40b48b3a3ee92ccdce3b226"
+  }
+}

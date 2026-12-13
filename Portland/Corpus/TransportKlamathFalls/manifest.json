@@ -1,0 +1,21 @@
+{
+  "book": "TransportKlamathFalls",
+  "chunks": [
+    {
+      "count": 2,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_klamath_falls_trail_plan_2016",
+      "last": "ODOT city_of_klamath_falls_tsp_2012",
+      "sha256": "8295067ee0b7f40fcdde8fd5baf52d89b863369f9a781a9bd103dae95599320a"
+    }
+  ],
+  "distinct": 2,
+  "kinds": {
+    "transport_plan": 2
+  },
+  "records": 2,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_klamath_falls_trail_plan_2016.pdf": "fb74a6760223aa78776f5e66622b979b6a2482a420415abb638a5ed47daa8efa",
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_klamath_falls_tsp_2012.pdf": "b6e0d66ec24a148809fb46e06a6a50ef814d41c051f7075494fa39df570c11b3"
+  }
+}

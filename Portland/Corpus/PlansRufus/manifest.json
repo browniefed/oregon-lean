@@ -1,0 +1,21 @@
+{
+  "book": "PlansRufus",
+  "chunks": [
+    {
+      "count": 7,
+      "file": "000.jsonl",
+      "first": "UO 1794/14466",
+      "last": "UO 1794/9298",
+      "sha256": "2877bf4533ba2d93e6d17e3c69e611cc086f47ced09cd5dd68122aa1ccc555d7"
+    }
+  ],
+  "distinct": 7,
+  "kinds": {
+    "link": 6,
+    "planning_archive": 1
+  },
+  "records": 7,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/7a36d399-3ac6-4c8d-aa09-67f4e331aa27/content": "6cad669807dab26984b32bded4264bc0e5402302bae97c63c5b83d189311827c"
+  }
+}

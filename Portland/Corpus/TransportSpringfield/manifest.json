@@ -1,0 +1,21 @@
+{
+  "book": "TransportSpringfield",
+  "chunks": [
+    {
+      "count": 2,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_springfield_tsp_2002",
+      "last": "ODOT city_of_springfield_tsp_2020",
+      "sha256": "a88e74dabc8587bbb7862cfa95e116ac7aa3bc09ad453d96cbf89bebe0053b3f"
+    }
+  ],
+  "distinct": 2,
+  "kinds": {
+    "transport_plan": 2
+  },
+  "records": 2,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_springfield_tsp_2002.pdf": "3ba4883982cb97377772bd27e832d38026a7a25733b76f54e691a62136562c57",
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_springfield_tsp_2020.pdf": "7a5a90e898d3951bb740f41424aa9c698583e900d38e2952a76a18a5d7bfb7cf"
+  }
+}

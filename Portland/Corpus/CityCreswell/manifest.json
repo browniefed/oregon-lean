@@ -1,0 +1,29 @@
+{
+  "book": "CityCreswell",
+  "chunks": [
+    {
+      "count": 749,
+      "file": "000.jsonl",
+      "first": "1.01.010",
+      "last": "5.35.020",
+      "sha256": "4ba49d7e32934d22442e75e06e0e881c603ae25168387c3fbe300d852405d0d9"
+    },
+    {
+      "count": 458,
+      "file": "001.jsonl",
+      "first": "5.35.030",
+      "last": "Doc search_form.html%3A%3A0%3A%3ASearch_Code",
+      "sha256": "f3442387d47df0a25fa28099b29438936d2b9a7afc04ff13645b7bc42e63c2f5"
+    }
+  ],
+  "distinct": 1207,
+  "kinds": {
+    "history": 6,
+    "secondary": 1201
+  },
+  "records": 1207,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/2410264_html.parquet": "330bbce06a052e6dd848fa234da3816c828ecb16b7639d8f939881f94a500fda",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/metadata/2410264.json": "ad447d03bdf849f8abe2f31a02ab6f1fcded60e74cfee3819f12290a09fd493d"
+  }
+}

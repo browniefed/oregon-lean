@@ -1,0 +1,22 @@
+{
+  "book": "PlansCondon",
+  "chunks": [
+    {
+      "count": 3,
+      "file": "000.jsonl",
+      "first": "UO 1794/16002",
+      "last": "UO 1794/21921",
+      "sha256": "f250654f270261ec52640f604c10b6625028aa282fe9c01201e047c05db40c5c"
+    }
+  ],
+  "distinct": 3,
+  "kinds": {
+    "link": 1,
+    "planning_archive": 2
+  },
+  "records": 3,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/0bc48fff-47be-409c-b079-b8abb6e20d42/content": "2cfc3909a8c54b0f76dd909bc45d5a0e9028aae99ead9ecc9d9ea1dd22ab2d96",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/49753593-ecb5-4752-9e49-57d6c47c0d77/content": "273021401efd728c539512813e9f2b8bf3af613d3028f92a46b0ef9fd2698145"
+  }
+}

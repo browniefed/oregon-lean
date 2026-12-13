@@ -1,0 +1,22 @@
+{
+  "book": "PlansEnterprise",
+  "chunks": [
+    {
+      "count": 7,
+      "file": "000.jsonl",
+      "first": "UO 1794/14626",
+      "last": "UO 1794/5619",
+      "sha256": "bd71a85d4de6cf1e136d4ecc470c9aa98391418069650e52827a493cc154fa87"
+    }
+  ],
+  "distinct": 7,
+  "kinds": {
+    "link": 5,
+    "planning_archive": 2
+  },
+  "records": 7,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/120c3673-f25d-463d-8e0e-537ba89f03e0/content": "f3a7dd8dc1f8ac4667b3e1864cdd432394a8e8d9772d9b045369d7bfd10a3aff",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/cec444c6-6250-4205-b0d1-56a2bbacdfa8/content": "2115b2cf72dd87b818357312dfa50a2d52157cc48998bba337fd20adcba52033"
+  }
+}

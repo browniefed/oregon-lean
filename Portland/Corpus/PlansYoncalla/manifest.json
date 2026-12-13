@@ -1,0 +1,21 @@
+{
+  "book": "PlansYoncalla",
+  "chunks": [
+    {
+      "count": 2,
+      "file": "000.jsonl",
+      "first": "UO 1794/17401",
+      "last": "UO 1794/17460",
+      "sha256": "37e44b7528b956406aa38168caa18d5e45608f5e3c69f77b00a57cc6200b3802"
+    }
+  ],
+  "distinct": 2,
+  "kinds": {
+    "planning_archive": 2
+  },
+  "records": 2,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/77d8263a-9c89-4dca-ae91-1b688592d52c/content": "b0b277512f051126909086ea3d713c239d976ffd5d4a5f0b7b393af2fc7eeb81",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/d37e336f-6236-4559-81ea-bfe1c9396a7d/content": "e7ffc167aff5e891d4ef07bcf05122d08a101995a4615f7c41ec6aecb3466a62"
+  }
+}

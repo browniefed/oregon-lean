@@ -1,0 +1,21 @@
+{
+  "book": "PlansImbler",
+  "chunks": [
+    {
+      "count": 3,
+      "file": "000.jsonl",
+      "first": "UO 1794/13892",
+      "last": "UO 1794/4252",
+      "sha256": "5a648f58cdce4a0050e792a7af807c892ced0eb3f434902c38e2bd3b4b2eb487"
+    }
+  ],
+  "distinct": 3,
+  "kinds": {
+    "link": 2,
+    "planning_archive": 1
+  },
+  "records": 3,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/199a1517-c184-4842-9f04-8446b030ecad/content": "281512fd819c1fc49508f637ff891e455a93addf9d702b0e59e07ffc3f14524e"
+  }
+}

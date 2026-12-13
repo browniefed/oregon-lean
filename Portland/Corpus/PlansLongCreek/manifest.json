@@ -1,0 +1,20 @@
+{
+  "book": "PlansLongCreek",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "UO 1794/9157",
+      "last": "UO 1794/9157",
+      "sha256": "a7884d33a4936f99d01785bc57403ffb485e324d35d13c2e507212cbf213de19"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "planning_archive": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/4ec8106e-5362-4eae-a6a0-b971ecff6fa7/content": "eda54a48942ac263ed05c04be95c83d8ad3ea3843c87d2ab65d3e4d8a8657814"
+  }
+}

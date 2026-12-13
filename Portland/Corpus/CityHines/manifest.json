@@ -1,0 +1,24 @@
+{
+  "book": "CityHines",
+  "chunks": [
+    {
+      "count": 814,
+      "file": "000.jsonl",
+      "first": "1.01.010",
+      "last": "Doc TIT9PUPEMOWE_CH9.64IDTHPO",
+      "sha256": "0ef033694b3b1971c3b3f241176c5da4a403f230f5c04befa66db3c91390fea6"
+    }
+  ],
+  "distinct": 813,
+  "kinds": {
+    "heading": 102,
+    "history": 2,
+    "missing_body": 329,
+    "secondary": 381
+  },
+  "records": 814,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/2410768_html.parquet": "a165a53e52386d49acb032e6cb6598204dcf48537815075d719aba3e8daed309",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/metadata/2410768.json": "6d871c5e47e24c770d7788dc3d485d90675e7c321574eee7ec9a41eed805a800"
+  }
+}

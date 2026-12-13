@@ -1,0 +1,23 @@
+{
+  "book": "CityBakerCity",
+  "chunks": [
+    {
+      "count": 737,
+      "file": "000.jsonl",
+      "first": "10.01",
+      "last": "Doc TITXVLAUS_CH155TRSYPL",
+      "sha256": "834dc3a2dfd62e6d9a91b78244580506be271b8c55a5560f1a4d872a98dffb97"
+    }
+  ],
+  "distinct": 737,
+  "kinds": {
+    "heading": 46,
+    "history": 8,
+    "secondary": 683
+  },
+  "records": 737,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/2409773_html.parquet": "c7386844bcf422244e7e3974e4ee4ede8fdc8687fa800d74544f9a553373e26e",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/metadata/2409773.json": "e37a385a1880328e9bca67c0c3599c1915fc54816f198999e591e06febfd482b"
+  }
+}

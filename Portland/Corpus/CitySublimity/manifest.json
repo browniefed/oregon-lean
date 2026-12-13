@@ -1,0 +1,22 @@
+{
+  "book": "CitySublimity",
+  "chunks": [
+    {
+      "count": 523,
+      "file": "000.jsonl",
+      "first": "10.01",
+      "last": "Doc 62758137",
+      "sha256": "aa17cda6fe95349f53f774501e169ab96fc796e324dd8cf1d8241d63775da945"
+    }
+  ],
+  "distinct": 523,
+  "kinds": {
+    "heading": 35,
+    "secondary": 488
+  },
+  "records": 523,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/2411991_html.parquet": "4bff5320f095b6b9ad8ce232e889bb9e043550ccc49fe3f436f37a06336886cb",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/metadata/2411991.json": "df83ea4dbd25ae6acb64db5803b43e4034b9503ce9e48d217a966e33a4fbcf6d"
+  }
+}

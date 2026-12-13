@@ -1,0 +1,21 @@
+{
+  "book": "PlansAdrian",
+  "chunks": [
+    {
+      "count": 2,
+      "file": "000.jsonl",
+      "first": "UO 1794/4175",
+      "last": "UO 1794/9385",
+      "sha256": "9ae07d34a16b6b063273e13394de608018c3aaa648bcb8c7bb857164da89ed68"
+    }
+  ],
+  "distinct": 2,
+  "kinds": {
+    "planning_archive": 2
+  },
+  "records": 2,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/bc6ee799-6863-4c3a-8449-ce70b4ebc61d/content": "40d99a78aca0f79d0617e5a6c700ca5fa75b48eb9b891445e152c951851d789a",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/f8519dbf-30b8-4216-a43b-52e7a1f068b2/content": "401948390f8907bf5ef78de4f3e1434bc1ce4b044da1d33160ac12f1adfe237c"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "book": "PlansMadras",
+  "chunks": [
+    {
+      "count": 38,
+      "file": "000.jsonl",
+      "first": "UO 1794/13932",
+      "last": "UO 1794/9105",
+      "sha256": "30f4157675abdc4b030dd00dddb811c5c720321ac545812c40df4963e2f9af48"
+    }
+  ],
+  "distinct": 38,
+  "kinds": {
+    "link": 34,
+    "planning_archive": 4
+  },
+  "records": 38,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/3379356d-3910-4165-91e0-91ef25faf2b2/content": "a72249bf14c96a7c1c61b1176915f486eeeafd0803728b467d73301ab701a542",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/cac0009c-0a09-4a49-8690-e3671802f68c/content": "2ed7473cd4fb7e7a28a270ea7535de71000056837a3a933c532522970fe2ddb9",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/defc9e93-9ff6-4501-97de-173d082bad1d/content": "4ddf40c91d766383386c627e25ee7428186cbe8f85f941eea69c4a4656b0334b",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/e43a79c5-6597-465b-b4d7-952fe7d04ec3/content": "27eb2bacf9a799e3fbf81c28011b108cb13ec1299efb799b49c99540d9a122e8",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/ee262264-6b1b-4005-8e52-343678891223/content": "1d9223ad01b3e55a39596736cfd357c4d2bfcd0f25337d305702ca713858fbda"
+  }
+}

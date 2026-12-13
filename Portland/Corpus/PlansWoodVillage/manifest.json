@@ -1,0 +1,23 @@
+{
+  "book": "PlansWoodVillage",
+  "chunks": [
+    {
+      "count": 10,
+      "file": "000.jsonl",
+      "first": "UO 1794/15159",
+      "last": "UO 1794/4507",
+      "sha256": "96332c68ad164268d38b7601ef7bf3598d03c33df1b22323aca6249cdbacc9b2"
+    }
+  ],
+  "distinct": 10,
+  "kinds": {
+    "link": 7,
+    "planning_archive": 3
+  },
+  "records": 10,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/48e374ae-7e33-4f8a-bc24-03b4e6344216/content": "55a0c83804d3f8b925a64ecff25df8f4c6e746547b784740c50f67b20dc46e9f",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/7336a141-f1c7-4ed2-bb8a-d86ec8a4f8f0/content": "4c9ee58232f5c108244532c33da4eb2f73f3e6d8de46a69a63c3235a00e58431",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/8052b55c-4790-4128-a288-0588c99f72ed/content": "24ae1d1df55d3fd9c5553598ae9b1c946574631a424f7367809d1b68753ddf76"
+  }
+}

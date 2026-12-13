@@ -1,0 +1,24 @@
+{
+  "book": "PlansLincolnCity",
+  "chunks": [
+    {
+      "count": 54,
+      "file": "000.jsonl",
+      "first": "UO 1794/14383",
+      "last": "UO 1794/9349",
+      "sha256": "6ff42944b1159b1242fb7c694c3af5e38796b55f89851e166b3af26fb3e2955b"
+    }
+  ],
+  "distinct": 54,
+  "kinds": {
+    "link": 50,
+    "planning_archive": 4
+  },
+  "records": 54,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/2a3a2242-3b6f-4755-aa53-c4ae6f1cd8a3/content": "8309ef7107971af2ad5a490aa030ec1792294bd40788f01f34f83a2d37796c18",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/a3b895a7-921a-4f02-a192-38a7a48a5f7f/content": "b9b251cb72921ab5ddf2cb01fd78a043da3b7c03e43b910ecb13b9401146df21",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/a489cfbf-98af-45e8-8f54-53af0a1aee5a/content": "80905812a21db4258540e78a9ea67736400fb4c797bb38c60708f05f34ec2db9",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/c07a46ab-d4fa-41a8-9bb7-7bbb420bdf0c/content": "24efc3e955a7675d86bfcda9087bad4aaf99cd516d13c3e9a783a22c438782d1"
+  }
+}

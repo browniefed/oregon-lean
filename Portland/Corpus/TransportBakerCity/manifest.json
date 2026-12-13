@@ -1,0 +1,20 @@
+{
+  "book": "TransportBakerCity",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_baker_city_tsp_2013",
+      "last": "ODOT city_of_baker_city_tsp_2013",
+      "sha256": "acc1b2e0d93edc626d95b9f8737dc53b1ef166ab9f2f759323ca5f340adba96e"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_baker_city_tsp_2013.pdf": "3c1467f0f236bad050ea8f903ab2cd1cca34b8357c5385952b063f5f5e67fb90"
+  }
+}

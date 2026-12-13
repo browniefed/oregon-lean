@@ -1,0 +1,21 @@
+{
+  "book": "PlansBurns",
+  "chunks": [
+    {
+      "count": 5,
+      "file": "000.jsonl",
+      "first": "UO 1794/14244",
+      "last": "UO 1794/4491",
+      "sha256": "c3cfd8e8af44a9cbcc9295ba42fd9594d0a7efee0778183ea017d76a8046d544"
+    }
+  ],
+  "distinct": 5,
+  "kinds": {
+    "link": 4,
+    "planning_archive": 1
+  },
+  "records": 5,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/5ef37b9e-7d99-4976-ba86-9a76c6a65aac/content": "d90e37ad0c1d8d8906a1d6eaf71a067abcd67a89e4c7b295a0f41b8447b75c9a"
+  }
+}

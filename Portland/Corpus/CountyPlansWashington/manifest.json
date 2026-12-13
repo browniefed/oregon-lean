@@ -1,0 +1,29 @@
+{
+  "book": "CountyPlansWashington",
+  "chunks": [
+    {
+      "count": 115,
+      "file": "000.jsonl",
+      "first": "UO 1794/16573",
+      "last": "UO 1794/2629",
+      "sha256": "398ca4ccc2095619acfd43a40f0b6f931bb017119fc472ad536501d6f82d18c0"
+    },
+    {
+      "count": 1,
+      "file": "001.jsonl",
+      "first": "UO 1794/8776",
+      "last": "UO 1794/8776",
+      "sha256": "443d6f66824ffd1f0187fe0d3211d771303460d7743820ebea34b4194c961242"
+    }
+  ],
+  "distinct": 116,
+  "kinds": {
+    "link": 114,
+    "planning_archive": 2
+  },
+  "records": 116,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/501e722e-78e0-4708-a071-3a17f774d360/content": "4bb087785364a63b404bab349ed4fae74264532016f7f32cd682daec078faaa4",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/877b0cce-9342-4970-8dca-850e88594cc2/content": "04758909f53658243ec61f8f7972276ce55249f8fa9817dacd571af00c1fd04a"
+  }
+}

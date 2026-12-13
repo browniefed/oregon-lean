@@ -1,0 +1,25 @@
+{
+  "book": "PlansSweetHome",
+  "chunks": [
+    {
+      "count": 5,
+      "file": "000.jsonl",
+      "first": "UO 1794/15449",
+      "last": "UO 1794/8120",
+      "sha256": "ee7cb9e8aa9cc04350c2786319e7ffcf774411e0cb6037a6859bf02f4d04dd5d"
+    }
+  ],
+  "distinct": 5,
+  "kinds": {
+    "link": 1,
+    "planning_archive": 4
+  },
+  "records": 5,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/48967143-82db-4e1b-8613-6aff09fd8eb3/content": "3127f81fb107921873b334c90e993437bf3cf540d9019722f20a65ba6702204b",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/99b029a0-ed42-410d-ab2f-d15ba3c28fba/content": "c67d25e6b6b60c1ef616f0da76c97cee919d27af36b2e5826e2bb002e7097ae5",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/de0b8473-70d0-4373-a038-ac82c59e33c5/content": "7d254de0d7ca45a0ce3dd719da3ecd661e279fc19df0999e05f9a733aa30f17d",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/e62d19c2-10d1-4a87-91e9-2eaeb38f84f1/content": "64a5a8029926a424f51fb9c5cee6db3e3732596044b71a1088120f7d84596a64",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/f50f9eec-483b-4fd1-819d-96d061387fc0/content": "5341bd0ee0078f781099b27ff8c720c50d5b41411b75f5dff8747acae3607b36"
+  }
+}

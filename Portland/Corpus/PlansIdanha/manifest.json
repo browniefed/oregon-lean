@@ -1,0 +1,22 @@
+{
+  "book": "PlansIdanha",
+  "chunks": [
+    {
+      "count": 3,
+      "file": "000.jsonl",
+      "first": "UO 1794/13891",
+      "last": "UO 1794/16094",
+      "sha256": "aad128082aa7e88b21ccf0f4d867f57c4dac7ec405b6365c78c469dcc7db714d"
+    }
+  ],
+  "distinct": 3,
+  "kinds": {
+    "planning_archive": 3
+  },
+  "records": 3,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/00b4f21a-71ee-4bfa-a59e-77582fd50647/content": "f9ae8b92d5c3ef1fb92eafe906f8d6ad35232963ec24f4a0ff52e98b32e5b2ed",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/3893de1d-99e4-431b-827c-3fcbd3bbbf5e/content": "68a055262329d9427ebc49c95512b00071c8306a29b3acb2e7a56fd7df0c6543",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/8b051778-7833-465c-b17b-5b8ffd715530/content": "a3be0755d7f45f4a5e1991454bde38fcfdc0c0020504c7820cde70d1eed968bf"
+  }
+}

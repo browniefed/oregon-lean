@@ -1,0 +1,21 @@
+{
+  "book": "TransportTigard",
+  "chunks": [
+    {
+      "count": 2,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_tigard_neighborhood_trails_plan_2009",
+      "last": "ODOT city_of_tigard_tsp_2022",
+      "sha256": "928c7d6f7ab40e591cbaba15e9582fef88d14bbc05e9efbd312c2d840d5c75d0"
+    }
+  ],
+  "distinct": 2,
+  "kinds": {
+    "transport_plan": 2
+  },
+  "records": 2,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_tigard_neighborhood_trails_plan_2009.pdf": "e89e100e8f6df076c17de2a17078555f963ac8c5f4e9791f904c87c5ab37e135",
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_tigard_tsp_2022.pdf": "c71c673ecc799085b7cbb1d597fdb911d3112cb5c04469a67272e8e7a7e19db6"
+  }
+}

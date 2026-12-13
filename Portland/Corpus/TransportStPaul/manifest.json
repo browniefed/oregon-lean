@@ -1,0 +1,20 @@
+{
+  "book": "TransportStPaul",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_st_paul_tsp_1999",
+      "last": "ODOT city_of_st_paul_tsp_1999",
+      "sha256": "8eff8e9793bad3e8c6c9a5ce283f1f5b289e08c462dd422d7a556623c36c54b6"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_st_paul_tsp_1999.pdf": "6b300f81283ab2272b88e4d658f59875215823eef49fffbeacb9ce0c5a5b65f6"
+  }
+}

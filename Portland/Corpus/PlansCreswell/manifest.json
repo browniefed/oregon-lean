@@ -1,0 +1,25 @@
+{
+  "book": "PlansCreswell",
+  "chunks": [
+    {
+      "count": 14,
+      "file": "000.jsonl",
+      "first": "UO 1794/14288",
+      "last": "UO 1794/9089",
+      "sha256": "9e4b52c486cedbaaf4913e2a4d5567b105f8efe01f349835e3be40c657fb8a30"
+    }
+  ],
+  "distinct": 14,
+  "kinds": {
+    "link": 9,
+    "planning_archive": 5
+  },
+  "records": 14,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/0dde8889-9ba9-4195-94d0-6527c15b26ef/content": "9203e18573bdb8b927f9174eda0ecc1b9f3ee72690714036270803781bee0b0b",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/3a0111bd-a05a-494b-b39c-17534e6f5c8c/content": "cb79328a1a5d4c3e0d8799911c9d0a1bb58279cfc933dc554389d31114b43c45",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/68dd7a2f-f424-4d30-af8c-7520b8ec81ed/content": "90c19ad2a91f84ad47574fec51043ae3e7bd396482cb44e1a6e7ba36cc985da9",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/afb386dc-a585-4297-a671-b97f3b7e03f1/content": "4e6a90ef545a26aff845b8135b59bca2ba6bb5d393b80882805642a35a8a98a9",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/e93fda46-92ce-4ed1-9bab-de379b0f9da1/content": "f8ba4561081d5a0d0e7d706f5b1abfbd07b6d01d927f0689a038eb9ce72b4a0c"
+  }
+}

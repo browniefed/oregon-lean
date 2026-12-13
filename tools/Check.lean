@@ -2,6 +2,9 @@ import Metro
 
 open Portland.Corpus
 
+example : Metro.Sections.CityEugene.«s1.005».id ≠
+    Metro.Sections.CityDallas.«s1.005».id := by decide
+
 def verifyBook (b : Book) : IO Unit := do
   let mut last := ""
   for c in b.chunks do
@@ -45,7 +48,20 @@ def verifyFeeTable : IO Unit := do
 def main (args : List String) : IO Unit := do
   verifyFeeTable
   let allBooks := Metro.localities.foldl (fun a c => a ++ c.books)
-    (((Oregon.collection).books.push octoberRules) ++ Oregon.courtDocuments.books)
+    (((Oregon.collection).books.push octoberRules) ++ Oregon.courtDocuments.books ++ Oregon.planningGuidance.books)
+  unless Metro.localities.size == 277 &&
+      (Metro.localities.toList.map (·.jurisdiction)).eraseDups.length == 277 do
+    throw (IO.userError "Expected separate collections for 241 cities and 36 counties")
+  unless allBooks.size == (allBooks.toList.map (·.name)).eraseDups.length do
+    throw (IO.userError "Duplicate book registration")
+  if args.contains "--all" then
+    let mut listed := 0
+    for item in ← System.FilePath.readDir "Portland/Corpus" do
+      if ← (item.path / "manifest.json").pathExists then
+        listed := listed + 1
+        unless allBooks.any (·.name == item.fileName) do
+          throw (IO.userError s!"Unregistered book {item.fileName}")
+    unless listed == allBooks.size do throw (IO.userError "Missing book manifest")
   for b in allBooks do
     if args.contains "--all" then verifyBook b
     IO.println s!"{b.name} {b.size}"
@@ -84,6 +100,10 @@ def main (args : List String) : IO Unit := do
       (.county "clackamas","1.01.090","Fees"),
       (.city "gresham","1.05.010","Definitions"),
       (.city "portland","PCC 33.110.010","Purpose"),
+      (.city "eugene","9.0500","Definitions"),
+      (.city "north-bend","18.04.030","definitions"),
+      (.county "grant","UO 1794/8738","Granite"),
+      (.oregon,"Planning Goal 10","Housing"),
       (.oregon,"UTCR 2026","UNIFORM TRIAL COURT RULES"),
       (.oregon,"SLR 2026 Clackamas","Fifth Judicial District"),
       (.oregon,"Or Laws 2025S1 c.1","CHAPTER 1")] do
@@ -97,6 +117,32 @@ def main (args : List String) : IO Unit := do
   let h ← IO.ofExcept (Metro.lookup (.city "hillsboro") "2.04.010")
   unless h.size == 1 && h.any (·.kind == "missing_body") do
     throw (IO.userError "revisit missing Hillsboro text")
+  for city in ["granite", "lonerock"] do
+    let #[lead] := Metro.planningLeads (.city city) | throw (IO.userError "Missing county lead")
+    let docs ← IO.ofExcept (Metro.lookup lead.publisher lead.key)
+    unless docs.any (·.text.contains lead.passage) &&
+        (← IO.ofExcept (Metro.lookup (.city city) lead.key)).isEmpty do
+      throw (IO.userError s!"Check county source for {city}")
+  let stayton ← IO.ofExcept (Metro.lookup (.city "stayton") "1.04.210")
+  unless stayton.any (fun e => e.kind == "section_candidate" && e.text.contains "DEFINITIONS") do
+    throw (IO.userError "Stayton section candidate")
+  let albany ← IO.ofExcept (Metro.findHeadings (.city "albany") "Ordinance 0001")
+  unless albany.any (·.kind == "link") do throw (IO.userError "Missing Albany index link")
+  let matchesFound ← IO.ofExcept (Metro.findHeadings (.city "eugene") " DEFINITIONS " 1)
+  unless matchesFound.size == 1 &&
+      (← IO.ofExcept (Metro.findHeadings (.city "eugene") " ")).isEmpty do
+    throw (IO.userError "Heading search or result bound")
+  for n in [1:20] do
+    let goal ← IO.ofExcept (Oregon.lookup s!"Planning Goal {n}")
+    unless goal.size == 1 && goal.any (·.kind == "goal_compilation") do
+      throw (IO.userError s!"Missing statewide goal {n}")
+  unless (← IO.ofExcept (Oregon.lookup "DLCD Small cities")).isEmpty &&
+      (← IO.ofExcept (Oregon.planningGuidance.lookup "DLCD Small cities")).size == 1 do
+    throw (IO.userError "Planning guidance scope")
+  unless (Oregon.Zoning.lookup (.city "portland") "CE").any (·.classCode == "MUR6") &&
+      (Oregon.Zoning.lookup (.city "dundee") "CBD").any (·.classCode == "CC") &&
+      (Oregon.Zoning.lookup (.city "dundee") "").isEmpty do
+    throw (IO.userError "Review local zoning classifications")
   let policies ← IO.ofExcept (policyDocuments.lookup "Policy HOU-3.05")
   unless policies.any (·.kind == "policy_page") && policies.any (fun e => e.kind == "pdf" || e.kind == "ocr") do
     throw (IO.userError "Check HOU-3.05 page and attachment")

@@ -1,0 +1,30 @@
+{
+  "book": "CityCoquille",
+  "chunks": [
+    {
+      "count": 888,
+      "file": "000.jsonl",
+      "first": "1.01.010",
+      "last": "Doc FR_OR1512",
+      "sha256": "f7eee573b7820145bdcaa89081eacf0ea255d94353129cab9c76ccb6a484c457"
+    },
+    {
+      "count": 137,
+      "file": "001.jsonl",
+      "first": "Doc FR_OR1515",
+      "last": "Doc TIT9PUPEWE_CH9.08OF",
+      "sha256": "b017d5a43f9a902bdbe14c08aec73d344f919e5102ee470ae6c5beecfe6050bf"
+    }
+  ],
+  "distinct": 1025,
+  "kinds": {
+    "heading": 91,
+    "history": 12,
+    "secondary": 922
+  },
+  "records": 1025,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/2410226_html.parquet": "557a3cd26e9574a6a818a2bd5acec669140f2e2e68142b9643103696b24c67ca",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/metadata/2410226.json": "5b2f4881bea8538db09cfd46cfe2f388bf8b97c6218374d25bcbcea8921f7eca"
+  }
+}

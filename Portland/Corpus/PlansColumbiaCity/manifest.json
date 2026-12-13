@@ -1,0 +1,22 @@
+{
+  "book": "PlansColumbiaCity",
+  "chunks": [
+    {
+      "count": 20,
+      "file": "000.jsonl",
+      "first": "UO 1794/1356",
+      "last": "UO 1794/21569",
+      "sha256": "779acd6ad6cc48b76e138c08757cdd12ed0d2ae2e3fef59ce1be7959be28572a"
+    }
+  ],
+  "distinct": 20,
+  "kinds": {
+    "link": 18,
+    "planning_archive": 2
+  },
+  "records": 20,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/6f3901ae-633b-46b8-9f73-dd9f8eb60639/content": "95d8e3182f82f0fbc3bee1f729d15b6dd75fd9079d09e38fbbe2d4a7552af797",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/ca50bb10-103e-43d3-8fdf-55485be06168/content": "698577025b69cb4686b787df8ac45104b67c1c4def52d54dd3f7d7517bfe9b36"
+  }
+}

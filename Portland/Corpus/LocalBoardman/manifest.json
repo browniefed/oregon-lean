@@ -1,0 +1,35 @@
+{
+  "book": "LocalBoardman",
+  "chunks": [
+    {
+      "count": 15,
+      "file": "000.jsonl",
+      "first": "Publication 05b09f88f2d21bcd",
+      "last": "Publication fe1df01bf3cb39d0",
+      "sha256": "007d1d641fb7d4de9335ee48f2bbcd9fb87db64f6c07fd41ab425479dca6b126"
+    }
+  ],
+  "distinct": 15,
+  "kinds": {
+    "local_ocr": 12,
+    "local_pdf": 3
+  },
+  "records": 15,
+  "sources": {
+    "https://www.cityofboardman.com/DocumentCenter/View/440/Ordinance-7-2026-BMC-Amendment-Title-8-Health-and-Safety-to-Add-Vegetative-Management": "76c9d428e0a95b352591e52111a9a05a41b6c9dd0273ced671da796524985773",
+    "https://www.cityofboardman.com/DocumentCenter/View/441/Ordinance-7-2026-Exhibit-A---Chapter-804-Nuisances-Redline": "52bb8d7e868491aded2043e07e24d123652e7d2fc5c26c5f81ab12a89acad31e",
+    "https://www.cityofboardman.com/DocumentCenter/View/442/Ordinance-7-2026-Exhibit-BMC-806-Vegetation-Management": "25029ccf36f36b8f96d3764980a3f6a111fee3ceca8867a3ac328039df5660bb",
+    "https://www.cityofboardman.com/DocumentCenter/View/443/Ordinance-12-2026-Amending-BMC-Chapters-116-and-120": "2f04ae3129000f67ac71c0dd7d0f008d61526bda894c6f211327746f754235f3",
+    "https://www.cityofboardman.com/DocumentCenter/View/445/Ordinance-13-2026-Amending-BMC-to-Allow-Goats-as-a-Tool-for-Vegetation-and-Reduce-Fire-Risk": "737d8e3896580c63317a8e1854f0fcdbdd6ba9f68d39c7ef35db6ae9988182cf",
+    "https://www.cityofboardman.com/DocumentCenter/View/893/Ordinance-14-2026-Amending-BMC-Title-8-Health-and-Safety": "3dd7210d6088d45fb42b547b022a3c138395cbfdcfe721450e24c98d7e975e58",
+    "https://www.cityofboardman.com/DocumentCenter/View/894/Ordinance-15-2026-Amending-BMC-Title-10-Vehicles-and-Traffic": "205dd266c52df083d9e3b3f7a8672b6b630065ff5e476049cb968ca8266c3921",
+    "https://www.cityofboardman.com/DocumentCenter/View/895/Ordinance-16-2026-Amending-BMC-adding-Abatement-Provisions-to-Title-1-General-Provisions": "06f8da14af377a70398f873d7681f1c4c20206d7584b85f42901a0a46d2249d1",
+    "https://www.cityofboardman.com/DocumentCenter/View/896/Ordinance-17-2026-Amending-BMC-Title-5-Business-Regulations": "e9dd6f5e2607ce13a9ded984cc2a2bcc98d6abacb89b835c6336370d5d10d7c8",
+    "https://www.cityofboardman.com/DocumentCenter/View/897/Ordinance-18-2026-Amending-BMC-Title-10-Vehicles-Traffic-Parking-and-Public-Safety": "45fd54430279cb7c8ab913100ddc1ed1b4bb822d1e913d36cc1e303ac8623548",
+    "https://www.cityofboardman.com/DocumentCenter/View/898/Ordinance-20-2026-Amending-BMC-Title-3-Revenue-and-Finance-Chapter-308-SDC": "76bf89a62909c903f215010bb17e5bbfa9fa6326282c58c725ea6fc9bae32552",
+    "https://www.cityofboardman.com/DocumentCenter/View/929/Ordinance-22-2026-Amending-BMC-Title-5-Business-Regulations": "1d6c6ecb442a7df02a936cd30275ebf0f63d8fcddd685943d65d2412e9afbcfc",
+    "https://www.cityofboardman.com/DocumentCenter/View/930/Ordinance-23-2026-Amending-BMC-Title-6-Animal-Control": "05b09f88f2d21bcd95a56076fa53d424fdcda5e0afa8df6fdf61e864c639373f",
+    "https://www.cityofboardman.com/DocumentCenter/View/931/Ordinance-24-2026-Amending-BMC-Title-10-Vehicles-Traffic-Parking-and-Public-Safety": "254196299d9a9e4bd46ecf4dfd2f424f569928aba92ec5d9f4ec614eb935e842",
+    "https://www.cityofboardman.com/DocumentCenter/View/976/Ordinance-25-2026-Repealing-Ord-9-2026-Establishing-Council-Rules": "fe1df01bf3cb39d011ab92eeff70a2c32846bb61eb68cf31075419bb11cebcd8"
+  }
+}

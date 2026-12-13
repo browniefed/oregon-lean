@@ -1,0 +1,22 @@
+{
+  "book": "CitySheridan",
+  "chunks": [
+    {
+      "count": 447,
+      "file": "000.jsonl",
+      "first": "1.08.010",
+      "last": "Doc TIT9PUPEMOWE_CH9.40MIOF",
+      "sha256": "c1b7e11eb79798208f2ab037c43c5a6d02f95e516b007c5f0f370431968cec4f"
+    }
+  ],
+  "distinct": 447,
+  "kinds": {
+    "heading": 43,
+    "secondary": 404
+  },
+  "records": 447,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/2411886_html.parquet": "a79e055fae779728c9ad6d6aa05d4a464b5d9fbb14e3ccdfe2722351f08dfe32",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/metadata/2411886.json": "4bde687de68fcea4229cb4ff8c0298efd8f375c1d03c381d96544fc4d48e5b4c"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "book": "TransportEcho",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_echo_tsp_2001",
+      "last": "ODOT city_of_echo_tsp_2001",
+      "sha256": "647257c5371d28cd6d6a46bcbcc65f5fad39002112e6b48905a131aea002e00a"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_echo_tsp_2001.pdf": "c24a3346074d670967468bbd9637b5b54a895fb6976666f12f718ca039512e61"
+  }
+}

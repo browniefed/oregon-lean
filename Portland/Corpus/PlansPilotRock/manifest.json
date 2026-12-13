@@ -1,0 +1,24 @@
+{
+  "book": "PlansPilotRock",
+  "chunks": [
+    {
+      "count": 11,
+      "file": "000.jsonl",
+      "first": "UO 1794/1407",
+      "last": "UO 1794/9354",
+      "sha256": "61f8d103662ae437fba0cc660d4f2d5fa1a5d763c1fa192d444584ff033107e5"
+    }
+  ],
+  "distinct": 11,
+  "kinds": {
+    "link": 7,
+    "planning_archive": 4
+  },
+  "records": 11,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/031ae2b7-679f-4967-8284-5ff2763a7a18/content": "3bca3c059f04e5f72d17dbbae64f036e8338d5b626410c023c79aa995ae52e5e",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/4efa97a0-8c1c-4e03-8439-ea78d5360c2a/content": "59082038bb156d148dc864e85118406579d4cbf7d168fa7ae51ed1e46fe713cd",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/6b30999b-9994-4858-8912-263777552113/content": "781b0a0bd5c068cb9611f4267d4b6f14bb938aa1de6ae089d8d64e0ef1afd5ac",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/d3d56c18-74b1-445a-a568-2ffe56e70967/content": "77c3ad79d2d9b290b1babca30eda986c03bd81202373d0af42be7e16d74eb1c8"
+  }
+}

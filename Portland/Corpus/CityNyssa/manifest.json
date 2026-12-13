@@ -1,0 +1,30 @@
+{
+  "book": "CityNyssa",
+  "chunks": [
+    {
+      "count": 869,
+      "file": "000.jsonl",
+      "first": "1-1-1",
+      "last": "Doc 0-0-0-6285",
+      "sha256": "6c164375448959efdbd3c0938af62567b7b418f0708d47a3dfeba01f02e13031"
+    },
+    {
+      "count": 31,
+      "file": "001.jsonl",
+      "first": "Doc 0-0-0-6435",
+      "last": "Doc 53627603",
+      "sha256": "07b890f0d0e865f0c3fe00ed516ec57151e376432dc364c1f6e20db7d5abb0a1"
+    }
+  ],
+  "distinct": 900,
+  "kinds": {
+    "heading": 16,
+    "missing_body": 7,
+    "secondary": 877
+  },
+  "records": 900,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/2411286_html.parquet": "a159be3f70d59f5a541c595ae92f58c02388e6af97911c348e4962d7f05f2758",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/metadata/2411286.json": "39b6575c22812f776ef078719c2345af0316872cd6189d8e82549c10ca62d168"
+  }
+}

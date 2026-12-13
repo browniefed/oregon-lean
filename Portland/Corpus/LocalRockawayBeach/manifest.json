@@ -1,0 +1,28 @@
+{
+  "book": "LocalRockawayBeach",
+  "chunks": [
+    {
+      "count": 8,
+      "file": "000.jsonl",
+      "first": "Publication 09d2ce69e3d8a6c2",
+      "last": "Publication fcb48b04f0e942c2",
+      "sha256": "e99140b87243cc77caa4299fcd970712ab5ce1d79261358c36e5c1b25310c3f8"
+    }
+  ],
+  "distinct": 8,
+  "kinds": {
+    "local_ocr": 4,
+    "local_pdf": 4
+  },
+  "records": 8,
+  "sources": {
+    "https://www.rockawaybeachoregon.gov/DocumentCenter/View/1227": "c984ab9722417856cb0ffc82413a8da2afefd03b54dca5eff71ab02ce5160741",
+    "https://www.rockawaybeachoregon.gov/DocumentCenter/View/1238": "58db2307861d90009c0fd10d061e8e49b498fade68cc9a91cdeafdd88b8c1735",
+    "https://www.rockawaybeachoregon.gov/DocumentCenter/View/1292": "65ce97ceca4bb8b2c9fec99b3f8621442684ff0bb1b3ae09f82cc9e85e13bb48",
+    "https://www.rockawaybeachoregon.gov/DocumentCenter/View/146/Zoning-Ordinance---as-Amended-October-2026-PDF": "a225babda4f8c2426503d5f043d8bd70f8ae92950ce7ee685e1cbc3948a2ef1c",
+    "https://www.rockawaybeachoregon.gov/DocumentCenter/View/151/Design-Standards-PDF": "f7922b92c2a35f9890a128f800358bca0d17434998afb06a1dbb071a9949ae12",
+    "https://www.rockawaybeachoregon.gov/DocumentCenter/View/152/Downtown-Transportation-Plan-PDF": "fcb48b04f0e942c2efec081e2081ef06db09ee05f77754fd57708e8a2dfa3c7f",
+    "https://www.rockawaybeachoregon.gov/DocumentCenter/View/153/Subdivision-Ordinance---Amended-June-2025-PDF": "a7ce6334e5b46e71897527e68b97100d60b9102f75ae660902559e7c5d6be1a8",
+    "https://www.rockawaybeachoregon.gov/DocumentCenter/View/336/Comprehensive-Plan---Amended-January-2026-PDF": "09d2ce69e3d8a6c216fca85f0f4221ebea010d23c88ddb89f7a482ec7d87b1d4"
+  }
+}

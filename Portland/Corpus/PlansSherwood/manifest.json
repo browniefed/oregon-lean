@@ -1,0 +1,25 @@
+{
+  "book": "PlansSherwood",
+  "chunks": [
+    {
+      "count": 15,
+      "file": "000.jsonl",
+      "first": "UO 1794/21048",
+      "last": "UO 1794/9071",
+      "sha256": "2b840cac07bb4287831d7daf5453ccd3c706c942b988824624b5bbb422abfbfa"
+    }
+  ],
+  "distinct": 15,
+  "kinds": {
+    "link": 11,
+    "planning_archive": 4
+  },
+  "records": 15,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/3f8a80c9-69d1-4796-8a3e-7aeb5fdff799/content": "8ad7edf44f3bf033ff9dce7f79a628b801708e37ad811562482ed9f222fe8d96",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/6a21850a-cf80-4a6c-9c24-e1e1a5e6b315/content": "a325f99f34d3de94c904b0c5bf036fe611d27828a973bc0cb7dcf261b301dcbc",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/74cfc833-844b-43ce-a148-c094a574f212/content": "f89b27e7d5e55676f0a1042ac6b83987714a8daf2c7b992d3b96b2d8f5535b1e",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/b0379cab-f12b-454f-897d-4119d4fcde8e/content": "4bc3a50958ba5522420fb346db1759ec97c0d5b6809956505aad8f4c54901f78",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/d278fbb2-d513-459f-82c2-352cce882da8/content": "2115cb108cd2810e2e8508e5bdab18f74fc385e2bca1ec2798a2af5b3446e5fa"
+  }
+}

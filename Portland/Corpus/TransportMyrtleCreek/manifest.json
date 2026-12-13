@@ -1,0 +1,20 @@
+{
+  "book": "TransportMyrtleCreek",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_myrtle_creek_tsp_2006",
+      "last": "ODOT city_of_myrtle_creek_tsp_2006",
+      "sha256": "bf1673652e0b00b82fd56042c3ceb4b29a5ff406bbee03e8def6d508222000d8"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_myrtle_creek_tsp_2006.pdf": "0da93963e91dd8d9ec49f4a0d5e6edff81737fff2cdd0b2d7b002d7234e5c379"
+  }
+}

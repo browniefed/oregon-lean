@@ -1,0 +1,22 @@
+{
+  "book": "PlansHalfway",
+  "chunks": [
+    {
+      "count": 7,
+      "file": "000.jsonl",
+      "first": "UO 1794/13850",
+      "last": "UO 1794/8944",
+      "sha256": "df50ceb5121b45011a0fec8d98e272c9a4019267881443fa1ae94f07091d2771"
+    }
+  ],
+  "distinct": 7,
+  "kinds": {
+    "link": 5,
+    "planning_archive": 2
+  },
+  "records": 7,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/6038ac81-92b0-4d5e-a47f-d412caefe26d/content": "cb654acb37e9e691662f8d5dc28b59ee46cf38f0b4f9626f5a1dcda9221fe206",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/7c4ebd8f-962d-4f25-a165-1b235b34faf7/content": "ed0744cf7af854191b3d9fa8d640e0ea8db88b798e1af3419f864b36a45be225"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "book": "PlansDundee",
+  "chunks": [
+    {
+      "count": 34,
+      "file": "000.jsonl",
+      "first": "UO 1794/13791",
+      "last": "UO 1794/5447",
+      "sha256": "36f22e2a07de0f97c2e74cf3d6f69c5f4b275b32dbf42c00c82710db07ab5128"
+    }
+  ],
+  "distinct": 34,
+  "kinds": {
+    "link": 31,
+    "planning_archive": 3
+  },
+  "records": 34,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/3716fe55-ccf5-48f7-a6d1-58886c864f1a/content": "491a7a264409098c03b58f542df5fc4b27d381da0fe3c117d91e49e0df42c80e",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/4b29812f-10ad-4d67-8797-01f6e56523d9/content": "c2dddc9bd2e5508dcf19c3bc81822628649b7e32bb60c65ab17891d57b832c30",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/f833c43d-6ca0-4fa5-a3b4-f462353b7165/content": "d3d9f65fc71de942d02250189a06dd21335d6a74127b820947d55a94e1ce3717"
+  }
+}

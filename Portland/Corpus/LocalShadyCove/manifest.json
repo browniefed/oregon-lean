@@ -1,0 +1,21 @@
+{
+  "book": "LocalShadyCove",
+  "chunks": [
+    {
+      "count": 2,
+      "file": "000.jsonl",
+      "first": "Publication 0bd3f8dde46169f3",
+      "last": "Publication 793a68645abaec52",
+      "sha256": "352207cefc70584ce44f83b7f19c6766b65b3d53d431faf20c25a0e62d10767c"
+    }
+  ],
+  "distinct": 2,
+  "kinds": {
+    "local_ocr": 2
+  },
+  "records": 2,
+  "sources": {
+    "https://shadycove.org/wp-content/uploads/2019/04/2019-City-Council-Rules-of-Government.pdf": "0bd3f8dde46169f39cf3c0b5102d5d20a2253561c57e5d7b1108e3144c60c168",
+    "https://shadycove.org/wp-content/uploads/2019/04/The-Charter-of-the-City-of-Shady-Cove-1.pdf": "793a68645abaec52b91ee4b46328435cd254caae7ef83326c59638856c14af99"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "book": "CityNorthPlains",
+  "chunks": [
+    {
+      "count": 969,
+      "file": "000.jsonl",
+      "first": "10.01",
+      "last": "Doc 0-0-0-995",
+      "sha256": "c54ae05f50a2be51c49ed68777e1c5a5b6663d94e9958dde60a9c0b9b7e02ba2"
+    }
+  ],
+  "distinct": 969,
+  "kinds": {
+    "heading": 88,
+    "history": 7,
+    "secondary": 874
+  },
+  "records": 969,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/2411276_html.parquet": "089160abaaf4c457540260ee3a8b1350969ffeda145bd02edfd3ccf017f8b905",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/metadata/2411276.json": "6006e0475b4315c0f2ee77764a3473852ace4bcfc45a041077f943fefaaed203"
+  }
+}

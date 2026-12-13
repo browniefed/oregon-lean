@@ -1,0 +1,20 @@
+{
+  "book": "TransportFlorence",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_florence_tsp_2012",
+      "last": "ODOT city_of_florence_tsp_2012",
+      "sha256": "5089f58f4e410e8be8a02e8c0d0084b2df37e4debe605bbc70381b257cd47289"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_florence_tsp_2012.pdf": "34a737efa22a102acf78ef4cdcf4191d2a2ba36317b9e627bf0b76e733f8ebfa"
+  }
+}

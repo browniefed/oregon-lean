@@ -1,0 +1,31 @@
+{
+  "book": "CountyPlansWallowa",
+  "chunks": [
+    {
+      "count": 4,
+      "file": "000.jsonl",
+      "first": "UO 1794/16747",
+      "last": "UO 1794/9380",
+      "sha256": "bcfb91f9439e3f528867a6575dd5425688375dee331fa9db693bb91fb43c0b0c"
+    },
+    {
+      "count": 1,
+      "file": "001.jsonl",
+      "first": "UO 1794/9381",
+      "last": "UO 1794/9381",
+      "sha256": "be67936524f86b8c2b3b19381187f8318fe314ec868f4151423f865f9c3fb065"
+    }
+  ],
+  "distinct": 5,
+  "kinds": {
+    "link": 1,
+    "planning_archive": 4
+  },
+  "records": 5,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/4147c52e-7576-4ac2-9b0f-16942f6f3f18/content": "7753aae0038ddc7a7e22bccc8b12a0c16791b2f83c3077615655eebc94ddb471",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/519db3e5-040b-4fe3-a732-60c1d46a694d/content": "f7ac192107bd592b537efc394fd826a619881b1e002ad0f943115b5608120ca2",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/8552440f-721c-406f-8815-0757b5d0720d/content": "5578579396233a311a36091027ad8eefd6e4634ba453748486a8c5c39fd831ac",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/a6984c51-743f-4690-ac88-7f54718f9e29/content": "6d9b5aa944c4518e0e68d09e65e425316461e7f976c82a828647165f862e43fc"
+  }
+}

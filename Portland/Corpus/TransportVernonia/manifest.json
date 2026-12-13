@@ -1,0 +1,20 @@
+{
+  "book": "TransportVernonia",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_vernonia_tsp_2011",
+      "last": "ODOT city_of_vernonia_tsp_2011",
+      "sha256": "302ad851e5aeef6d8fcdabc90272e6c3f6792eb32e417c6f0248d22e37394461"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_vernonia_tsp_2011.pdf": "4ad79c9fa0f4ac01fc9d70b72dc6cf8bde144e3b153a37b99aff59fae27ff846"
+  }
+}

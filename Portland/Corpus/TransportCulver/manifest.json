@@ -1,0 +1,20 @@
+{
+  "book": "TransportCulver",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_culver_te_2001",
+      "last": "ODOT city_of_culver_te_2001",
+      "sha256": "2ecb071d7c154e584b2ee712ea2412eab01993b1eb84cd445ecbc4a341eb9e69"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_culver_te_2001.pdf": "08b9bd695c9618199b3076f124f5e53cb327f10816b50a51073238865e26389e"
+  }
+}

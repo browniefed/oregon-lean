@@ -1,0 +1,23 @@
+{
+  "book": "TransportBurns",
+  "chunks": [
+    {
+      "count": 3,
+      "file": "000.jsonl",
+      "first": "ODOT City_of_Burns_CTIP_2001",
+      "last": "ODOT city_of_burns_tsp_2001",
+      "sha256": "dea358bd1c51a0aff04d04c123eaf2c4c59a30a2e2d78cea02b2c001b66fa75f"
+    }
+  ],
+  "distinct": 3,
+  "kinds": {
+    "transport_ocr": 2,
+    "transport_plan": 1
+  },
+  "records": 3,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/City_of_Burns_CTIP_2001.pdf": "43d08f962cd58138ef34156ec2b81d406e5dbc134cb453aa054cb7553d7efad4",
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_burns_ped_bike_plan_2008.pdf": "1b0eea6b1804c7811b5d2a202fdef06e2106a1acc39dc4c455efe0ba588ff1af",
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_burns_tsp_2001.pdf": "cfc74f9c9194206245830bc101411819fbf701b4fdddf0f0c3711cebe3173dbf"
+  }
+}

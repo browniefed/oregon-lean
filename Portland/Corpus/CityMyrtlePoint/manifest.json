@@ -1,0 +1,23 @@
+{
+  "book": "CityMyrtlePoint",
+  "chunks": [
+    {
+      "count": 576,
+      "file": "000.jsonl",
+      "first": "10.01",
+      "last": "Doc 0-0-0-998",
+      "sha256": "bd09c7427187fcffef1dddcabc3798d15b2e124539ca143207dedd93f2ce14c7"
+    }
+  ],
+  "distinct": 567,
+  "kinds": {
+    "heading": 51,
+    "missing_body": 9,
+    "secondary": 516
+  },
+  "records": 576,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/2411205_html.parquet": "04275b73d8b3ea181b7019d60c51a9938e080faf78d069ee9a58cb00f18f43c3",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/metadata/2411205.json": "2b77d9a909c084d5959bbdad7aade0a907533a10b58222d4c01606a7341f7eea"
+  }
+}

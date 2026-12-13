@@ -1,0 +1,22 @@
+{
+  "book": "TransportTillamook",
+  "chunks": [
+    {
+      "count": 2,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_tillamook_te_2003",
+      "last": "ODOT city_of_tillamook_tsp_2019",
+      "sha256": "df287b6d73d9f4299d9f0f53ffb99a4bb996bc1203e62e8b9a5177aa33dccf40"
+    }
+  ],
+  "distinct": 2,
+  "kinds": {
+    "transport_ocr": 1,
+    "transport_plan": 1
+  },
+  "records": 2,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_tillamook_te_2003.pdf": "b70d9c77c35583a6e48e13b59a9bba5f59ff162f2309a22858df8b82ec6be4b6",
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_tillamook_tsp_2019.pdf": "676253b798f82cc4aad9e92d2d4d7556f52a51762875ae12200a21ec37af46a3"
+  }
+}

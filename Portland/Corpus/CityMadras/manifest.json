@@ -1,0 +1,21 @@
+{
+  "book": "CityMadras",
+  "chunks": [
+    {
+      "count": 3,
+      "file": "000.jsonl",
+      "first": "10.05.030",
+      "last": "18.05.030",
+      "sha256": "cfb1ce857bd0a7156eb279fee184c61af8e80554240e4a7ddc981107316154bd"
+    }
+  ],
+  "distinct": 2,
+  "kinds": {
+    "secondary": 3
+  },
+  "records": 3,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_3/2410909_html.parquet": "1ad7b86c2705f4148025a97ecb0e99b81ae7be60b88cb15303e3c587afc7378a",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_3/metadata/2410909.json": "f1b917aad304e7c2018a8e708fa03ec3099868a7760166c5cff660a01ca36a5d"
+  }
+}

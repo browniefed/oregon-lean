@@ -1,0 +1,26 @@
+{
+  "book": "PlansGaston",
+  "chunks": [
+    {
+      "count": 7,
+      "file": "000.jsonl",
+      "first": "UO 1794/16004",
+      "last": "UO 1794/16039",
+      "sha256": "adb457ab5182b4dc04a40b3103d51d97a95534a2450ec74cf4c80455b4b844c5"
+    }
+  ],
+  "distinct": 7,
+  "kinds": {
+    "planning_archive": 7
+  },
+  "records": 7,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/435d3eca-44fd-4ce4-83eb-7d62cbf81e1d/content": "19a0221996c4cbd8fb11b1e2e5922c483d3be000057d42fc7eeaebf88662c794",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/452f2d90-4d90-40cb-bae3-eb90f4a2ee8c/content": "24f5455cfc0abb2e812a31fcd5288490bf0d8d40218570bc6069c686ca13591e",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/5a219d51-f645-40bc-933d-48cf04fa07a1/content": "9cdb60fe9143d81f7a44b54461874e45724a0029bd706bc94359a991363437e5",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/5fb1a3f1-1363-45ef-8d76-c920be18df0f/content": "ef95df33a791d99642aab2327d3d25dd9774b75d5818130e496d429d783717bd",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/bae5d558-8d19-4e67-9b58-7781c4bad79f/content": "f661f887942391410fa09e4232362de79b786dccc87085613dfe65bfafc38012",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/c0b92d74-098a-4516-ab36-6b7f6a0cb805/content": "54a001236f894388a613ab3a19352ba90ec6edfe192890a12f9f8b68f64f5ade",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/eb51336d-dfe7-423f-8b58-eb80d618bf08/content": "d7a130dd256737498b3bcb47cee18fc1f061107e39ff12a16679ebf0f5073e50"
+  }
+}

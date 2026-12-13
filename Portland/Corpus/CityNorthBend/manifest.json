@@ -1,0 +1,21 @@
+{
+  "book": "CityNorthBend",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "18.04.030",
+      "last": "18.04.030",
+      "sha256": "e7b31e006faa98b750662e5da44efa9b5ad9d1ed8e5d1f519f348e6940fcf01f"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "secondary": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_3/2411269_html.parquet": "a3b0dedfd0c61c7a6b8434f7511b7e83185a5b5d9e4bfd3c5354b9d5a380ad8b",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_3/metadata/2411269.json": "5b254dfede993c530997cc32a3a14642dcc05bf52debb0905949d8dc564f0493"
+  }
+}

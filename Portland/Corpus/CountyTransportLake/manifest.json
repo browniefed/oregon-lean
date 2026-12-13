@@ -1,0 +1,20 @@
+{
+  "book": "CountyTransportLake",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT county_of_lake_TSP_2016",
+      "last": "ODOT county_of_lake_TSP_2016",
+      "sha256": "beda731ff9f46506a73cd9736f01ee62cd33c0e4a70f297b4f4c7dcd6a608fc3"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/county/county_of_lake_TSP_2016.pdf": "7d06ccf39d895874c80d8e1c0e309166bd0b855c61eecdd4a1e43c4ba7f6e814"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "book": "CityMolalla",
+  "chunks": [
+    {
+      "count": 1186,
+      "file": "000.jsonl",
+      "first": "1.01.010",
+      "last": "Doc 43131809",
+      "sha256": "efade980f7967877c759b2fb693537c4aa63b3d1314fe8c847b1f85e32e46e26"
+    },
+    {
+      "count": 1,
+      "file": "001.jsonl",
+      "first": "Doc 43140142",
+      "last": "Doc 43140142",
+      "sha256": "e2305c1aeb91ed89083d0f3c407303aa92994c1bd016dbfdaa12d1ad4f3fcd1f"
+    }
+  ],
+  "distinct": 1187,
+  "kinds": {
+    "heading": 157,
+    "history": 11,
+    "secondary": 1019
+  },
+  "records": 1187,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/2411131_html.parquet": "d4bbd15328698b307343af2560ac29a949a8f1b31b65914d1bcd097e536b0c4b",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/metadata/2411131.json": "291ab713f858646b16e054dedca9b8e370cf25314157ec6c5b6a11535886cb54"
+  }
+}

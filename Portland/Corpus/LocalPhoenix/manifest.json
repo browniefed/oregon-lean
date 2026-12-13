@@ -1,0 +1,20 @@
+{
+  "book": "LocalPhoenix",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "Publication 68858dfcf6f0135f",
+      "last": "Publication 68858dfcf6f0135f",
+      "sha256": "3be19151cc342353971a83f11807c043693b7c09b78a3d3fabf5b307ed948548"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "local_ocr": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.phoenixoregon.gov/wp-content/uploads/2026/04/Phoenix-Land-Development-Code-Ord-1053-Eff-3-19-2026.pdf": "68858dfcf6f0135fe81ea7e8fb93668aee2f428ddb34aba6842e528e5d5c30b0"
+  }
+}

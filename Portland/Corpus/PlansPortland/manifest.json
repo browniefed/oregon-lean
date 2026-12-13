@@ -1,0 +1,68 @@
+{
+  "book": "PlansPortland",
+  "chunks": [
+    {
+      "count": 63,
+      "file": "000.jsonl",
+      "first": "UO 1794/14023",
+      "last": "UO 1794/5220",
+      "sha256": "933431f0810e6984e9298fec509de34102b54b67c455f767c9afe94cc1fe9a5b"
+    },
+    {
+      "count": 1,
+      "file": "001.jsonl",
+      "first": "UO 1794/5251",
+      "last": "UO 1794/5251",
+      "sha256": "283c895a02b9e8da0bf1b63a964a1587b4b01faf73c41212e6387cc005e73f39"
+    },
+    {
+      "count": 15,
+      "file": "002.jsonl",
+      "first": "UO 1794/5761",
+      "last": "UO 1794/8935",
+      "sha256": "37f62f28d32c69f178cf7843870f2ba340ac5a5b40163caa8b647f70652c0cb6"
+    },
+    {
+      "count": 9,
+      "file": "003.jsonl",
+      "first": "UO 1794/9047",
+      "last": "UO 1794/9786",
+      "sha256": "61082f9863a7cb4c49c2eb3dbbfee894a20d5d3c74b9aaa60f33cde579a24e82"
+    }
+  ],
+  "distinct": 88,
+  "kinds": {
+    "link": 68,
+    "planning_archive": 20
+  },
+  "records": 88,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/08f5078f-be84-4e61-8566-c672477590f9/content": "70d296af9330f0e0f8474323b06030b4434f0dd7a4a349ab64b5f9919e435417",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/0b412deb-1dcb-4786-9b05-60c3f71e3af4/content": "12b7fb383ca448ec7be705166a5390a4878711031399e59882a5fb54a50ca2e3",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/1a3989a3-7c33-4668-9dd3-9832a27ae805/content": "21433a46a5d2c8444785a24f5905502038792c6c880f7913b6fef75033012926",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/241c5cb9-9a5e-4926-9ca3-e41a787793ba/content": "255cb36a7b48be97f75bebd17d2e868b89455cecf1fe0a06b839bd5287561542",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/2ad08fc1-9810-4337-86fe-bec59b002195/content": "82de84aad724e32f4f0acd6813e78e9a86363bb7ac3ea847970dec47a9ebcc39",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/3a737755-8a4d-4f59-a714-627515507dc7/content": "a4914d0421af2d9c0467d69265b24a15c1ef82eeb258858864520ee699c80ddf",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/3b636bb0-e4d7-4be7-866a-127d6de9922f/content": "1c0e6d67c90e815c0228b206f17cbb902fc981704ed9cd990122042e947ab4f1",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/4540669d-837d-4c2f-9967-b0982878a58d/content": "0f539a17238387bdcc93e0fa85042c47411e7e6e4844e5f9e3cfa38554c32c70",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/4ee01f66-7dcc-4bc1-bf2d-306fbc2880d3/content": "858cd2f8781942b075f593ac6cc396d058d627757b21673032e9eddd91d1c200",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/50a51053-920e-46dc-a7da-48d7d4df6328/content": "9d83640905a5c72a26b5ed5d6b221449fe95a03196a58d15a0219be3b6c61701",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/526a24ba-9ea9-418b-8506-8be7b0973489/content": "6f61ac6fd678c2cea76560dfea568d5845fafc8c913d05f77ce8db638ffdde3c",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/5553fcb6-866b-4bee-a963-25097909967c/content": "7a59f125bfba6eaf704189209eac7eba9726cf71f39230accbdc67f20ba3b603",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/63ec359b-7e41-466a-b0ba-e08352eb7a5e/content": "c6c7174a4e52f8663218fdd424169ebf8380fb4602b9ce880667115f4d791d9a",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/7113ebc4-f921-4aa0-9e5c-51eb690b40e5/content": "33084922aa8d418182fe1e2d9436f49804e40e699547e0073416947430ac2714",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/83033e5f-a4f5-4b5f-a747-62932466af1a/content": "40ad3ff5a37aa98f94fce5d71ba267846ffdf30aab7f6bd160b80a48884f57cb",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/8349de49-abeb-4d25-8dac-50f8f9d1eb96/content": "a2fe0716ebf1702fd8c33aef8aff2d51d8a6913dafdec4d4c0f6447ba127d108",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/8a12d6c3-6aa0-4aca-b49a-91adefdf3b22/content": "5715a7765d08ce7dad1029301afbb4a3f214d5c06ee07674fbf3edbba5c6af99",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/9136631c-c4f1-4052-a45c-d555930b6ea6/content": "afa5c7f6680872c04c422e0725b92fe3d9d489899ede8f37daee94b0792c76cc",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/97a76d3d-cc25-4a33-bc1b-224cabfb1a28/content": "7414d8f4bb8138ebbc739f054516a35d41888369e5a9a391e8e8372f94b4883b",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/99e57185-a4c7-4c8e-bd47-a6bb01a01b00/content": "8f31d2ae0d442a2c475dea4c33250da1b13a9b8a2197c9d8b5acb3d7e2ee31b5",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/9d86e93e-a1de-4b50-82e8-2da2c093c530/content": "c9a52c90764d99eb51201fe57c8677dd2be9cc4411bbad1b54851e4eb5f6428a",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/ad316b70-6c0a-4b9b-b638-b993408eb704/content": "df263a24471bbfc959efd0e4b839782b839d211b1aca35e5423944941e0a4a5c",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/c99fd5ea-431e-431a-9a34-ccf6b9c1e2c2/content": "73d8c2eca04f6866ff183f33d4705e8373a320373bda908ca4aaa35b9833737c",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/e17ec41f-357e-498c-b888-98e9ed301f72/content": "e69f8ce170fb60fa07be60c8b842ed92ec5bf9cab327acb2657eb36d5a0029fd",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/e8d2e066-f1b8-471a-91bf-6fc305d7d872/content": "a5dcf24238cfb2cb334021367b3ba3fd637ee5bd2f6f18a105a5e0587e421c57",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/f8e0a3a6-82c9-411f-81ec-f38c38f372ce/content": "ee5c93065ddcdf1c6b2a245315be936e29c20f2efd26a311964a5cb7d5d1694e",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/f9347c0e-9e20-4624-a04c-84410d8f022b/content": "5b3060a82619f453ff9cfd4f9b7b1936d45e77f3995219fbeb31f262670c4cae"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "book": "PlansFallsCity",
+  "chunks": [
+    {
+      "count": 4,
+      "file": "000.jsonl",
+      "first": "UO 1794/13830",
+      "last": "UO 1794/6071",
+      "sha256": "e4d6029c4c0d7cdc5429c537a961ccd98e5d40a30afe26f28f6687fb2995583c"
+    }
+  ],
+  "distinct": 4,
+  "kinds": {
+    "link": 3,
+    "planning_archive": 1
+  },
+  "records": 4,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/026548a9-a0ff-425c-8506-11db9f14ec85/content": "e79aa1beb2b564d1a4f402940ddc0ad57fb8ca925b0e546cf6bec99447c18a53"
+  }
+}

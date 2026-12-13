@@ -1,0 +1,21 @@
+{
+  "book": "PlansCoquille",
+  "chunks": [
+    {
+      "count": 7,
+      "file": "000.jsonl",
+      "first": "UO 1794/13766",
+      "last": "UO 1794/4195",
+      "sha256": "9acbd9b02f3d6366eee8b0992beaca8d79f3d6e0dc0981e18c6fbb8b1b45d75a"
+    }
+  ],
+  "distinct": 7,
+  "kinds": {
+    "link": 6,
+    "planning_archive": 1
+  },
+  "records": 7,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/40cfda6e-024d-4b0d-8616-f855d2490d0e/content": "435d6c744a0cde1ae5360cacb47cce7ab20fd718c74894a1e6cb1ef50bb234b7"
+  }
+}

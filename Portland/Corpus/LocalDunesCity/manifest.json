@@ -1,0 +1,23 @@
+{
+  "book": "LocalDunesCity",
+  "chunks": [
+    {
+      "count": 3,
+      "file": "000.jsonl",
+      "first": "Publication 277d5cf083e997ae",
+      "last": "Publication cd040c34fd4e7b9f",
+      "sha256": "55dae005540197adca93434226acecc601bab950df743d841269cd287ff15db7"
+    }
+  ],
+  "distinct": 3,
+  "kinds": {
+    "local_ocr": 2,
+    "local_pdf": 1
+  },
+  "records": 3,
+  "sources": {
+    "https://www.dunescity.gov/_files/ugd/2f17cf_2ef885db7560445cb576ee839061f009.pdf": "49f9b2d684338b16f04ed97d51f40dba613ed5e9c7e05df16f3584206c5ed200",
+    "https://www.dunescity.gov/_files/ugd/2f17cf_9dcb984a060b49539c9aae58c51ccb0d.pdf": "277d5cf083e997aebde8b7628916f7e69eaf2165823378f5c745181a4acb9298",
+    "https://www.dunescity.gov/_files/ugd/88d154_9830d552ad304f09b15806c3cebc9189.pdf": "cd040c34fd4e7b9fb9a97c11840fafb8b699e40acfce4e5cd036b3191cd0191f"
+  }
+}

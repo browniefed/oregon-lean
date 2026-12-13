@@ -1,0 +1,28 @@
+{
+  "book": "CitySweetHome",
+  "chunks": [
+    {
+      "count": 989,
+      "file": "000.jsonl",
+      "first": "1.01.010",
+      "last": "6.08.030",
+      "sha256": "ae1477847d0dd0df5771ff08fd782df9edcf993672ed158781a1f02ff95162a3"
+    },
+    {
+      "count": 343,
+      "file": "001.jsonl",
+      "first": "6.08.040",
+      "last": "Doc TITLE_9_PUBLIC_PEACE%2C_MORALS_AND_WELFARE",
+      "sha256": "5f71152a1ef78fc5b52a0b848a57f22ce3ec78c1904daca6d6074adcb4945c34"
+    }
+  ],
+  "distinct": 1332,
+  "kinds": {
+    "history": 12,
+    "secondary": 1320
+  },
+  "records": 1332,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_3/2412022_html.parquet": "d029301f67cb265a4b0992d51a825c734352625b1590611d9043c84ce85b8ffc"
+  }
+}

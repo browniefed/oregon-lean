@@ -1,0 +1,21 @@
+{
+  "book": "TransportMillersburg",
+  "chunks": [
+    {
+      "count": 2,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_millersburg_te_1995",
+      "last": "ODOT city_of_millersburg_transportation_system_plan_2023",
+      "sha256": "c65e9ef0bf16fd08cd239489d9ddb86018583ad4e8b4a7957442613034ca613c"
+    }
+  ],
+  "distinct": 2,
+  "kinds": {
+    "transport_plan": 2
+  },
+  "records": 2,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_millersburg_te_1995.pdf": "27b6f6ed12efa41eae0768eeec5936bb8a30c08afacb4a8bc0b71ed225e8cfb4",
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_millersburg_transportation_system_plan_2023.pdf": "d11887e34ee1ac60f3ec97b966afca28113ed1abcfb3ef59c38d50d66fffc883"
+  }
+}

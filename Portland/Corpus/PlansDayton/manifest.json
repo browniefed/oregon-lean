@@ -1,0 +1,23 @@
+{
+  "book": "PlansDayton",
+  "chunks": [
+    {
+      "count": 14,
+      "file": "000.jsonl",
+      "first": "UO 1794/14293",
+      "last": "UO 1794/7145",
+      "sha256": "a6cc092fa230469f540402221f7e0957982ca0f877246e52daafe3f47d8c47d1"
+    }
+  ],
+  "distinct": 14,
+  "kinds": {
+    "link": 11,
+    "planning_archive": 3
+  },
+  "records": 14,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/592564c2-5d08-435b-97c2-60fd8dc37da2/content": "448f09fe4f01313b3cf6af400d9bf2b3641953de717ab8cb53f5abd417506b99",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/87d3ad5d-bbbd-4098-9d5a-0078dc932b81/content": "a4d88ef83ee4b176b9008bd19827f1a8270bc142d33dfd8563549bdf6fe72af5",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/ef8c831a-cb70-4b9d-bb11-e624ac64c01a/content": "8e0635a90ba246f791c5b7a45b09aa9cf3cc2614c9eb0266eac488e7d3fff7f5"
+  }
+}

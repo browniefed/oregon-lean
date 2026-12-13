@@ -1,0 +1,21 @@
+{
+  "book": "PlansLowell",
+  "chunks": [
+    {
+      "count": 2,
+      "file": "000.jsonl",
+      "first": "UO 1794/15967",
+      "last": "UO 1794/7572",
+      "sha256": "cf46c8a2f0b8456b9b01688d6575e26b7fb042757a2de3563987ee076e6f7c91"
+    }
+  ],
+  "distinct": 2,
+  "kinds": {
+    "link": 1,
+    "planning_archive": 1
+  },
+  "records": 2,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/22e55d5b-c989-438f-a96c-c2cee423f2ba/content": "97a236d16567653926f18b44a0ecadc488df39f3a0b109e850b86f496ff1d8eb"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "book": "CountyTransportGrant",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT county_of_grant_tsp_1997",
+      "last": "ODOT county_of_grant_tsp_1997",
+      "sha256": "70a3f0ed132475145d585ec0cb4ca3c66ee60e915d6f3b40664e5b967c9d8509"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/county/county_of_grant_tsp_1997.pdf": "222dbfd0a281171cb955870ac554e871b32f28b4101eb0c7f06da8edec826270"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "book": "PlansStanfield",
+  "chunks": [
+    {
+      "count": 4,
+      "file": "000.jsonl",
+      "first": "UO 1794/14101",
+      "last": "UO 1794/4862",
+      "sha256": "6ad57389187014c3dc1daf11e4f86f881484418035c8ab65717014c04d8a5119"
+    }
+  ],
+  "distinct": 4,
+  "kinds": {
+    "link": 3,
+    "planning_archive": 1
+  },
+  "records": 4,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/d9628e15-e21d-4786-9469-e0ddb96934f6/content": "586f7b089743a5d2a582f5fdb28a6c0ecae87ff4f501e8106f1faabfdca329e0"
+  }
+}

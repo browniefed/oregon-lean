@@ -1,0 +1,33 @@
+{
+  "book": "PlansHillsboro",
+  "chunks": [
+    {
+      "count": 96,
+      "file": "000.jsonl",
+      "first": "UO 1794/1360",
+      "last": "UO 1794/4102",
+      "sha256": "ceab4675a53ff13fdff687ebe504c14e894d84a9098e9504fb682ba3b46174b8"
+    },
+    {
+      "count": 2,
+      "file": "001.jsonl",
+      "first": "UO 1794/4139",
+      "last": "UO 1794/5740",
+      "sha256": "b3fe32a4b90ccfdbd8e99e2a1b443784a09f796f3e581e00e992cc4739238c73"
+    }
+  ],
+  "distinct": 98,
+  "kinds": {
+    "link": 93,
+    "planning_archive": 5
+  },
+  "records": 98,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/0d66c933-3cef-4fc6-a23f-eef13fdef8a0/content": "02644a32aad253e1a458a5bd5a21f52f3d7ceb14d352d35186e9e4e522df4fc6",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/26070a2c-a542-4905-b8e0-25e96338ea2d/content": "6aa32d3bd3138b0905cfd7eae38334ea94d93934506868d6d7589070c65d2868",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/8d3ba6c1-4bf1-48c8-b82d-a3d6b945c9ff/content": "5aa63b17e3b3895d112d20f422cec15f4154c5b47302fb25f2ffdc7f54ae9bbf",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/ade1d09a-2118-40d2-bee6-4147bea3cb89/content": "66c08d7db69edd9bf2b51ec59fd6203f9d714c9943e33e80c6ca7950484d21f6",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/e9e40ff7-d725-423e-9682-e183a6bb2df0/content": "477d9bc9b48986dd1d3eeb35beb0d9986691a00cd37cc88f5cc3a608b266f3bd",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/fc66f859-846b-4153-a2ae-71e3eb5d1293/content": "fd8c4abc2f165e7d405f1f4387e8f6494576853ae3d110805ad88ae6f9b0fb06"
+  }
+}

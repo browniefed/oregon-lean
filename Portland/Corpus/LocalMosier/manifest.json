@@ -1,0 +1,21 @@
+{
+  "book": "LocalMosier",
+  "chunks": [
+    {
+      "count": 2,
+      "file": "000.jsonl",
+      "first": "Publication 07418b882b71536a",
+      "last": "Publication afbc55cf8471df89",
+      "sha256": "2a6a21d670a8e2e7753abd77bef6ec8fe345e297652535995d8bfb7a9b235759"
+    }
+  ],
+  "distinct": 2,
+  "kinds": {
+    "local_pdf": 2
+  },
+  "records": 2,
+  "sources": {
+    "https://cityofmosier.gov/wp-content/uploads/2026/10/5.10-TLT.pdf": "afbc55cf8471df893c69da79a1d0c8e514b6291def74f05a93a0847bc1bba876",
+    "https://cityofmosier.gov/wp-content/uploads/2026/10/City-of-Mosier-MMC-5.20-STRs.pdf": "07418b882b71536ae50444037498066ebd709dd20f15e0f07b29d34ba412608f"
+  }
+}

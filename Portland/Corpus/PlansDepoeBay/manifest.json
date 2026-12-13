@@ -1,0 +1,23 @@
+{
+  "book": "PlansDepoeBay",
+  "chunks": [
+    {
+      "count": 6,
+      "file": "000.jsonl",
+      "first": "UO 1794/14296",
+      "last": "UO 1794/9457",
+      "sha256": "3790a9bd3ecbc11a8e3f3cf395da964bf1051872ef871f19e62b8a2615a84f28"
+    }
+  ],
+  "distinct": 6,
+  "kinds": {
+    "link": 3,
+    "planning_archive": 3
+  },
+  "records": 6,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/00cc4522-1e36-43c7-9097-5e7a39d8f456/content": "509ef7198d04eb4224b0868531c4f76ad65dbf0637961036b4a6e9b32a6554f6",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/50654acf-a5d1-4045-81c9-f743f01cb991/content": "a6f77ca172c84c16dd0254dad0e07cbdef8af54480cb307a5789b73bad3073ce",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/be4b4095-3a5d-4bc4-a4f9-3f185da77899/content": "185cfd5d47c24a96c38a5929a508d587cf29137dd7607209f8b639ad47c12427"
+  }
+}

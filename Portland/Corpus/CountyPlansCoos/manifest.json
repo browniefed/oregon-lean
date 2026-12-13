@@ -1,0 +1,29 @@
+{
+  "book": "CountyPlansCoos",
+  "chunks": [
+    {
+      "count": 52,
+      "file": "000.jsonl",
+      "first": "UO 1794/16447",
+      "last": "UO 1794/3214",
+      "sha256": "7560286d6fde5c3a4e3ec975f073ad602f6fca02060d83c6f0be67a349634023"
+    },
+    {
+      "count": 1,
+      "file": "001.jsonl",
+      "first": "UO 1794/4009",
+      "last": "UO 1794/4009",
+      "sha256": "0af6f77ddf593e0799a517d3552fe7372772242d01ee49cbaa88f02e9cf3cc05"
+    }
+  ],
+  "distinct": 53,
+  "kinds": {
+    "link": 51,
+    "planning_archive": 2
+  },
+  "records": 53,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/05ec156f-9cd5-4e33-a7a0-3b1c01677812/content": "2aa19706b819105e3aa362a7defe6b95c45bc8c9b571bcd987243ae6eb5af727",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/4062f966-ddd7-4e94-99af-c9c234f06d5f/content": "d4fab0492c23624484bb7f5b07a31c3649356d20be76a3bff5338d95f05e348b"
+  }
+}

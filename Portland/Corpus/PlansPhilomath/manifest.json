@@ -1,0 +1,23 @@
+{
+  "book": "PlansPhilomath",
+  "chunks": [
+    {
+      "count": 14,
+      "file": "000.jsonl",
+      "first": "UO 1794/14019",
+      "last": "UO 1794/4374",
+      "sha256": "128c531d0ce5682233f8c906252fdf7b8a62147612d9793a04bc4895fa849613"
+    }
+  ],
+  "distinct": 14,
+  "kinds": {
+    "link": 11,
+    "planning_archive": 3
+  },
+  "records": 14,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/1ae97087-04c2-4b79-9b3a-2eb88ac5f425/content": "1b89c7c1c62c278261150573050ac51e6cf65cfc8bcaf548f445e7444ccc27ee",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/d3400bd1-b371-49e5-954e-7878888a8bf6/content": "b333d01f907824cee1def145a1c58bf5f683c1af1bc4e0ed61905a6ffb63386a",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/f2c514b8-968c-44c9-9058-0e030aabfb47/content": "4e1740a1483bcc6775f6614d163c861c15a36292d68ab9389319a36cbbdfdd16"
+  }
+}

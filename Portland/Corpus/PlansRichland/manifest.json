@@ -1,0 +1,21 @@
+{
+  "book": "PlansRichland",
+  "chunks": [
+    {
+      "count": 2,
+      "file": "000.jsonl",
+      "first": "UO 1794/15694",
+      "last": "UO 1794/4417",
+      "sha256": "55e3277d4909087896bac50931e18e30f853ea93856fef3eec6f3962bc45baa0"
+    }
+  ],
+  "distinct": 2,
+  "kinds": {
+    "link": 1,
+    "planning_archive": 1
+  },
+  "records": 2,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/d9a3009a-8522-44eb-aaaf-d43c592715ca/content": "531b6eb1ddc153969c81328554622d48a2fa22e68f29f2117064deb2f4213881"
+  }
+}

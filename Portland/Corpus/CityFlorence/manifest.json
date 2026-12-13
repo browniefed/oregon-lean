@@ -1,0 +1,29 @@
+{
+  "book": "CityFlorence",
+  "chunks": [
+    {
+      "count": 679,
+      "file": "000.jsonl",
+      "first": "1-1-1",
+      "last": "3-7-16",
+      "sha256": "c2a10f26b020f5db5386c2307cf5610856544f75ccfad92297ebe61f90981bfe"
+    },
+    {
+      "count": 786,
+      "file": "001.jsonl",
+      "first": "3-7-17",
+      "last": "Doc D99",
+      "sha256": "a386e0c95d72f614b7befd652ab36a6b88550417e4b4bd61c6373665adccff2f"
+    }
+  ],
+  "distinct": 1455,
+  "kinds": {
+    "history": 3,
+    "secondary": 1462
+  },
+  "records": 1465,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_2/2410511_html.parquet": "f8319705a194e28762a5972e9f38820aad04881498b75afc983484fef5cd7c63",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_2/metadata/2410511.json": "ae5661d1509102ad6113488d17fa597c5175270a944df1009e56de8829e1db5a"
+  }
+}

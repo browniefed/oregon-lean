@@ -1,0 +1,23 @@
+{
+  "book": "CountyPlansBaker",
+  "chunks": [
+    {
+      "count": 12,
+      "file": "000.jsonl",
+      "first": "UO 1794/16427",
+      "last": "UO 1794/9356",
+      "sha256": "42f24f8215665cdf328c1be88400c9f82f39ab76d977aaedd858d30418671f51"
+    }
+  ],
+  "distinct": 12,
+  "kinds": {
+    "link": 9,
+    "planning_archive": 3
+  },
+  "records": 12,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/e13936d5-a406-45c1-a816-55f2e3482ef0/content": "96c116a09ea7f150a7a6cbb9bd4a85049280f52c267b7178a26fecfa6fc6453d",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/f62bd834-7b0b-48ec-977f-3716b49547ea/content": "39d5693329421badb2d9acc8fa97307d0661facb6c6404f1e950b3970c3e5db6",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/fe561568-54f2-479c-bddf-cf2be7fb0bfe/content": "da2f768bd240557a09ad6aa3e4a723c85674af0a4d8a7f0be71312dd95f5c409"
+  }
+}

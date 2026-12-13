@@ -1,0 +1,24 @@
+{
+  "book": "CityMillersburg",
+  "chunks": [
+    {
+      "count": 876,
+      "file": "000.jsonl",
+      "first": "1.01.010",
+      "last": "Doc TIT9HESA_CH9.20NOCO",
+      "sha256": "3dd2a02662aafd21594e64a2a70cef1db24225298993c5f55bd83db1ce78c552"
+    }
+  ],
+  "distinct": 876,
+  "kinds": {
+    "heading": 97,
+    "history": 6,
+    "missing_body": 1,
+    "secondary": 772
+  },
+  "records": 876,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/2411111_html.parquet": "32d5b7e7aded1267592372418a9726a67bf1437f47fe96bdacc779a426063480",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/metadata/2411111.json": "5d2c624d90ccaa86a938cfb1ece6d9dca9ab59c7c1f0c12f465b3768e6e043a5"
+  }
+}

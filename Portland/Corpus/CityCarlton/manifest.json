@@ -1,0 +1,24 @@
+{
+  "book": "CityCarlton",
+  "chunks": [
+    {
+      "count": 1299,
+      "file": "000.jsonl",
+      "first": "1.04.010",
+      "last": "Doc TIT9PUPEMOWE_CH9.08OFAGMI",
+      "sha256": "3ab8f12274fdf5dc4e1a270dab006c91eb660542d3dfafef07a3f448457a7dfa"
+    }
+  ],
+  "distinct": 1298,
+  "kinds": {
+    "heading": 134,
+    "history": 12,
+    "missing_body": 585,
+    "secondary": 568
+  },
+  "records": 1299,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/2409986_html.parquet": "1e81f1572e11aaad6cabb9958c28bcf3132c2520f75ad95aea1188234f19fe83",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/metadata/2409986.json": "186f6f8c7204e5c2fd547d5844d2a4b557d1353eb5d7aa145a0adc4a7acc4b6c"
+  }
+}

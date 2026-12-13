@@ -1,0 +1,20 @@
+{
+  "book": "CountyTransportColumbia",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT county_of_columbia_tsp_2017",
+      "last": "ODOT county_of_columbia_tsp_2017",
+      "sha256": "297d9488b0897a93fe4ada031b9b1e001dd92437e98b79248c401a97c262380f"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/county/county_of_columbia_tsp_2017.pdf": "4538025cd923e56cd3614ed49c63fa5cec0c3382b1f357b6db29f76888aab60e"
+  }
+}

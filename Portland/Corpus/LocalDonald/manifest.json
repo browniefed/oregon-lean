@@ -1,0 +1,25 @@
+{
+  "book": "LocalDonald",
+  "chunks": [
+    {
+      "count": 5,
+      "file": "000.jsonl",
+      "first": "Publication 0dbf7fc82db431ee",
+      "last": "Publication d779be8af43522a5",
+      "sha256": "589be48688d523a8097bbd061139182c6fa09fdfa6e1024f09e0ad7f1cae3d63"
+    }
+  ],
+  "distinct": 5,
+  "kinds": {
+    "local_ocr": 3,
+    "local_pdf": 2
+  },
+  "records": 5,
+  "sources": {
+    "https://9691ef72-b877-4bd6-bf1c-6e0f079bdf40.filesusr.com/ugd/cdd7a4_68bfdc0c3ba945eeb7e8f96235d40119.pdf": "5fac0f737b1776256cba57a1c819d408db48eee4448efbfc70238941a860a49b",
+    "https://www.donaldoregon.gov/_files/ugd/cdd7a4_3ca4107850c047c8875402d79049d32e.pdf": "497503c10101ffb646ef05caa6ede277526c9e4bc0c95e99cde96f08d8ed58d1",
+    "https://www.donaldoregon.gov/_files/ugd/cdd7a4_5a30f2dae78a4f3c94cc79a7c3bb7a65.pdf": "3dc0da873ccbc379cec05fe9fa45b8fece308b1809d37ad221b1121bc6422fab",
+    "https://www.donaldoregon.gov/_files/ugd/cdd7a4_67b7d228395649e99073ac7d8a329aaa.pdf": "0dbf7fc82db431ee1d7ee6034eecd3fff51e7fb7ed496d6e3b58d22d6f501b65",
+    "https://www.donaldoregon.gov/_files/ugd/cdd7a4_fec35aaa8af8464786c4110866dc4ff6.pdf": "d779be8af43522a5954db10ed85130debba7db45302bbaf3d78884078272d5c0"
+  }
+}

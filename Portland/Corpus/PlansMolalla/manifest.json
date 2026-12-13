@@ -1,0 +1,23 @@
+{
+  "book": "PlansMolalla",
+  "chunks": [
+    {
+      "count": 11,
+      "file": "000.jsonl",
+      "first": "UO 1794/16297",
+      "last": "UO 1794/7637",
+      "sha256": "96526439cce17878d062ee92383fa715baee34ed43471368d1a98a63da687964"
+    }
+  ],
+  "distinct": 11,
+  "kinds": {
+    "link": 8,
+    "planning_archive": 3
+  },
+  "records": 11,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/31e1c577-41e8-46ff-915f-3ae2e096ebbf/content": "d7aa9660f4c45c32314e2d412199bffcf304128b0c11208e9480ee8ac26d4633",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/5952f19f-4867-43d6-92f7-03ae03210df4/content": "1df9eaebbb9d2956532c935de468231480d77f7c2bf854f3977a637dc6cf5357",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/e1ce08cc-b268-4c42-b648-243e6d760c61/content": "de94873ffa366ca70670eb5bed0e50fd9cfb36b78fc1405d5259d83cfeadbf7b"
+  }
+}

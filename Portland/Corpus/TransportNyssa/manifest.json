@@ -1,0 +1,22 @@
+{
+  "book": "TransportNyssa",
+  "chunks": [
+    {
+      "count": 3,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_nyssa_bikeped_2011",
+      "last": "ODOT city_of_nyssa_tsp_1998",
+      "sha256": "2a07bd456f3cd8999929e959cb597c27abc5ba9340bdefa5f416b8bcc1294956"
+    }
+  ],
+  "distinct": 3,
+  "kinds": {
+    "transport_plan": 3
+  },
+  "records": 3,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_nyssa_bikeped_2011.pdf": "62537b9fee24219f623dc8bc610eb9d2408ff89a2ecf431e995e816aa0f826e3",
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_nyssa_circulation_and_access_study_2004.pdf": "9433dd94181b4c1c52980130f8c1cd95a0f9b6aaab6e8af3f7177552fd88b26e",
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_nyssa_tsp_1998.pdf": "ff8fe713e62a0a63244c82ab1f26a0ab028052898da53907c8dd81e765106a99"
+  }
+}

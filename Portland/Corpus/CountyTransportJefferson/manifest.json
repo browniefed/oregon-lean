@@ -1,0 +1,20 @@
+{
+  "book": "CountyTransportJefferson",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT county_of_jefferson_tsp_2007",
+      "last": "ODOT county_of_jefferson_tsp_2007",
+      "sha256": "ab8673092029532a1ae9e231f99c53fd09f4793aad73b6fba0a9c742aad49447"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_ocr": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/county/county_of_jefferson_tsp_2007.pdf": "83f9f135910efb77c7e8e75e296879a2da06ed1b939b43012ff1a65bf00c614a"
+  }
+}

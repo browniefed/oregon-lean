@@ -1,0 +1,21 @@
+{
+  "book": "TransportOntario",
+  "chunks": [
+    {
+      "count": 2,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_ontario_atp_2021",
+      "last": "ODOT city_of_ontario_tsp_2006",
+      "sha256": "5216b441d99a6804a31907c546672be38d6a56bf1ca425407194bf310f021561"
+    }
+  ],
+  "distinct": 2,
+  "kinds": {
+    "transport_plan": 2
+  },
+  "records": 2,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_ontario_atp_2021.pdf": "1a6ae35f32b50fb1a0640d9d1d4f4194237a8c15ac64e5ef55e09a05f8d2963c",
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_ontario_tsp_2006.pdf": "3fe90cdafa976aa53cfde0dbffcc1de8fe23ab873c5fdcc4bb41095105aa48ff"
+  }
+}

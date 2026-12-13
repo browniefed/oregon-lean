@@ -1,0 +1,20 @@
+{
+  "book": "TransportAshland",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_ashland_tsp_2012",
+      "last": "ODOT city_of_ashland_tsp_2012",
+      "sha256": "9efbc717dfaac6489756a38b8d9e1c60b84dd5d3232687fd0daaa3fcee611a47"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_ashland_tsp_2012.pdf": "d496dd8c7bd7ed31724bb800b5d9a666259f203b284e290e465efeaacbb01fa5"
+  }
+}

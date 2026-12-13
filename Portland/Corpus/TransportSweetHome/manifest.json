@@ -1,0 +1,20 @@
+{
+  "book": "TransportSweetHome",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_sweet_home_tsp_2005",
+      "last": "ODOT city_of_sweet_home_tsp_2005",
+      "sha256": "e2371bbda841d93d37a253fb2f56b5b36177c73ddf068b1b9b69743ac1ea6de6"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_sweet_home_tsp_2005.pdf": "07fcddcbbd4a72c60e76de3b0808f2318a667048715212c6a02d4eb9927d750e"
+  }
+}

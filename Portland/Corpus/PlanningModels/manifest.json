@@ -1,0 +1,38 @@
+{
+  "book": "PlanningModels",
+  "chunks": [
+    {
+      "count": 10,
+      "file": "000.jsonl",
+      "first": "DLCD Accessory dwellings",
+      "last": "DLCD Small cities",
+      "sha256": "3b4b0e3d3259ac5728ef92a7ba5160384e17e172cdfb717268cf9156e21ab895"
+    },
+    {
+      "count": 2,
+      "file": "001.jsonl",
+      "first": "DLCD Transportation demand",
+      "last": "DLCD Tsunami land use",
+      "sha256": "6dad362ca3f9cb7a64f49dffe8d033596c6059c514de840bdc66fc650f99bb75"
+    }
+  ],
+  "distinct": 12,
+  "kinds": {
+    "planning_guidance": 12
+  },
+  "records": 12,
+  "sources": {
+    "https://www.oregon.gov/lcd/Housing/Documents/2025_LargeCities_HousingModelCode.pdf": "8d713deaa264023b2b5267b99da97743d5161bc178f1b631dbfb22fcbd0b70ed",
+    "https://www.oregon.gov/lcd/Housing/Documents/2025_MediumCities_HousingModelCode.pdf": "37291e9c0e59507435e49806b95f27210aea427522c31a2f168d7a1370a546ac",
+    "https://www.oregon.gov/lcd/Housing/Documents/2025_SmallCities_HousingModelCode.pdf": "4bde0c45ab3252336731e53e1d7fc3f193b9097640422e1466f89e9adb9ecbc0",
+    "https://www.oregon.gov/lcd/Housing/Documents/HousingModelCodes_Implementation_Guidance.pdf": "17050a01ff94518fd97b9bb660532b3b66aeb28c9b7951d0165e4465da7b820e",
+    "https://www.oregon.gov/lcd/Housing/Documents/HousingModelCodes_Summary.pdf": "801d0d84d30321c998c1154df0c7a51ffd38ad95544a29ea0f504ebceded3207",
+    "https://www.oregon.gov/lcd/Housing/Documents/Prefabricated_and_Modular_Housing_Model_Code_and_Audit_Workbook%20.pdf": "e2b372fd477b523f5bede9adbb77a50c875500f729633b0aab345ee7bcd9f72c",
+    "https://www.oregon.gov/lcd/NH/Documents/DLCD_Final_FEMA_Approved_OregonModelFloodHazardOrdinance_10232020.pdf": "5d6e96291590d9a5397dc23f37a0d8545cd209a6dece20f417cc8875f0ad424b",
+    "https://www.oregon.gov/lcd/Publications/ADU_Guidance_updatedSept2019.pdf": "5b2e07e5a59e07fae3183f4d7eb9cd96d87f490bf391bef898b0eebd0122c903",
+    "https://www.oregon.gov/lcd/Publications/Landslide_Hazards_Land_Use_Guide_2019.pdf": "cee7868d08fce3d6c4d8e133fa0c15e24a2e9663887b9b726f443068fee80002",
+    "https://www.oregon.gov/lcd/Publications/Model_Coastal_Erosion_OverlayZone_2012.pdf": "f1aedfda5e4ccb0d5926809aec5aaeb94e6b951f265ddb461a14949b624d40c4",
+    "https://www.oregon.gov/lcd/Publications/TDMPlans_for_Development_2013.pdf": "9ecd0db59f5d587407376ad6624f667ebbbdc4d8fe182de2233adbc4c3713c74",
+    "https://www.oregon.gov/lcd/Publications/TsunamiLandUseGuide_2015.pdf": "f816d3b8230de47f2add8420720a672603ac427138d91c538a175cffd2dc64eb"
+  }
+}

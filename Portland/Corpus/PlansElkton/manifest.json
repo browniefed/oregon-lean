@@ -1,0 +1,20 @@
+{
+  "book": "PlansElkton",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "UO 1794/16037",
+      "last": "UO 1794/16037",
+      "sha256": "ea2775e1f1dfc66f236ceb707a9825d653ca19710b8d56768233541548f5d709"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "planning_archive": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/d6dfb7c7-9fc7-4798-9ae8-e9b52b2659c6/content": "e1d83f97a54f4ba24b739dc6eaca35cde90f32f89b2fffe2446f60ed68c4a79e"
+  }
+}

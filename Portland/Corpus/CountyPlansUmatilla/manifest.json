@@ -1,0 +1,41 @@
+{
+  "book": "CountyPlansUmatilla",
+  "chunks": [
+    {
+      "count": 51,
+      "file": "000.jsonl",
+      "first": "UO 1794/16559",
+      "last": "UO 1794/4510",
+      "sha256": "3412025403705bf5a3bc96ab3b7891d30358c990ab0b8e636c991bf1ddfbc2db"
+    },
+    {
+      "count": 3,
+      "file": "001.jsonl",
+      "first": "UO 1794/8541",
+      "last": "UO 1794/8756",
+      "sha256": "7a9cfaee37d9a53b2232a2633bdfe075ead58dcfcd0529c1938a9192e82c6de9"
+    },
+    {
+      "count": 1,
+      "file": "002.jsonl",
+      "first": "UO 1794/9826",
+      "last": "UO 1794/9826",
+      "sha256": "d3e15cc40c55463592b03ae86ce98c7e86349a0a9581caa02bf2d2d45efd5b84"
+    }
+  ],
+  "distinct": 55,
+  "kinds": {
+    "link": 48,
+    "planning_archive": 7
+  },
+  "records": 55,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/2ffa59f2-d1a9-4918-88d9-3f4d1ff113d5/content": "fde82265941accf1be921ec41ccb0ae1772f0ef60e18aafac036bafac06e6a5a",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/60a5c886-cb76-41ea-9d11-cc5b69e49451/content": "b64006548256dcec539c14036394ed90fa870a4b83a818a690a7d539547a41a7",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/62781508-dc09-472b-ab5e-4d76f817a06c/content": "97fd9c451aca74ed860c072e645fbc6b9513280c035d92f69e0b7bffe88adc67",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/88ddb007-76f0-4456-a1f9-53de0c0cc3ed/content": "e540b4c03020ded73e52c47f6def13a140129f79abf9952b0d1861c7204dfd57",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/c5107cfb-03f6-4fea-b737-62e7edd9736e/content": "ce1918bbad75acbd6989d082eef0e1cbfa453879bf48fa8c238fe9cb277d70b2",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/dbde4822-2bad-4e4e-8c1d-6e2399e31452/content": "d108903cba4ccc378bc196d1a8a686e42cbe2b729eedd7798e23fae8c0eeb8f5",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/f0040f3b-0f72-4684-a9b6-ff3df61e40b9/content": "309f652b846397afa7554edac6bd9e0e271d25872de3f2168fe2ec7eb9299554"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "book": "PlansLaPine",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "UO 1794/20938",
+      "last": "UO 1794/20938",
+      "sha256": "645d494d07bb9cbda351ee2a6f620d0408a1fd12e8be847b29a94e55724f81d0"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "link": 1
+  },
+  "records": 1,
+  "sources": {}
+}

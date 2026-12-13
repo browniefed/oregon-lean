@@ -1,0 +1,24 @@
+{
+  "book": "CityNewport",
+  "chunks": [
+    {
+      "count": 1266,
+      "file": "000.jsonl",
+      "first": "1.04.010",
+      "last": "Doc TITXSI_CH10.15AGBESIRE",
+      "sha256": "02ce4e7fa0d254208cd00466951a67d68d743e22d44158ba5e27626508a3bd52"
+    }
+  ],
+  "distinct": 1266,
+  "kinds": {
+    "heading": 89,
+    "history": 7,
+    "missing_body": 531,
+    "secondary": 639
+  },
+  "records": 1266,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/2411248_html.parquet": "5308eff9413fdf50d9c751515ae6226f1ed8351198aac17112125637c1c06a10",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/metadata/2411248.json": "b316e330afbb18ed21c2a98ac18e89d5978008aebb8866d8aa2054774633616a"
+  }
+}

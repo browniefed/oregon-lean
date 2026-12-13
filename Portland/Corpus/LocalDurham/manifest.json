@@ -1,0 +1,43 @@
+{
+  "book": "LocalDurham",
+  "chunks": [
+    {
+      "count": 22,
+      "file": "000.jsonl",
+      "first": "Index 74e7f49784323d6f",
+      "last": "Publication fccc8c44ef5fd455",
+      "sha256": "eb064e18887322623b57790e2a31026214493a3cdcfb4a196f39e0539fca5336"
+    }
+  ],
+  "distinct": 22,
+  "kinds": {
+    "link": 1,
+    "local_ocr": 2,
+    "local_pdf": 19
+  },
+  "records": 22,
+  "sources": {
+    "https://durham-oregon.us/ordinances-and-resolutions/": "35b3f85ce98c6d0a9710f43ef5e75b1f1130a8b04935265b3f7fcdb7217bc8aa",
+    "https://durham-oregon.us/wp-content/uploads/2018/09/259-16-FEMA-adoption.pdf": "60e5c779ae209364874ebf7bbe7ba2d45159de9516abad649219691c2b6c622f",
+    "https://durham-oregon.us/wp-content/uploads/2019/11/262-19-Telecommunications-ROW-License.pdf": "b350b660733505a00d9353b485844d466e4c8c5c9d2611c4b0eff23ca924a2f4",
+    "https://durham-oregon.us/wp-content/uploads/2021/10/1.-Codified-Ordinances-edit-10.27.21.pdf": "ce83dc4076ddf464cce2b25d17f9b870a6809d32ec4e5c071a53da97e602b3a4",
+    "https://durham-oregon.us/wp-content/uploads/2025/11/272-25-DDC-Tree-Code-Minor-Mod-Update.pdf": "d07a2c7f92c56e71300a6ae7cf91b6d096236096c6fd59139d33b738d1d7430a",
+    "https://durham-oregon.us/wp-content/uploads/2025/11/Development-Code-Revised-11.13.2025.pdf": "fccc8c44ef5fd4559ad9adfb6d17f702fc2162a288d38eb72dfff3373ba1576e",
+    "https://durham-oregon.us/wp-content/uploads/2025/12/260-18-ROW-Exhibit-A.pdf": "fb5905829578d28457c6c2fbe4750114b733bf0e27686f95efd2a1d915a43614",
+    "https://durham-oregon.us/wp-content/uploads/2026/02/Municipal-Tree-Code-Ordinance-Clean-02242026.pdf": "3fb130962669a5f0c264bba6f40779b4618d7bccbd598825c6236274243adad8",
+    "https://durham-oregon.us/wp-content/uploads/2026/02/Municipal-Tree-Code-Ordinance-Redline-02242026.pdf": "95bb580be0c952a311d28deea19d525dedd71cb3921638971cd20fd67282b889",
+    "https://durham-oregon.us/wp-content/uploads/2026/02/Res691-26-Resolution-Accepting-a-Trail-Easement-2026-01-27-Web.pdf": "167f107df12e1f6f83e80e064e7bfc6fd9b2f065dda1c4305b1f845bb0664096",
+    "https://durham-oregon.us/wp-content/uploads/2026/03/Ordinance-273-26-Municipal-Tree-Code.pdf": "71d8ba2512a2bbfe0dc03489e41f3a966fa52b42d789d91d711daaa748725ecf",
+    "https://durham-oregon.us/wp-content/uploads/2026/04/Res696-26-Resolution-Accepting-DLCD-Planning-Grant-2026-04-28.pdf": "40a58f6246d053fd669a91481b4ea68b761e70ca8642c00f369b35c94fdb7e7c",
+    "https://durham-oregon.us/wp-content/uploads/2026/05/Ord-274-26-Business-License-Ordinance.pdf": "bc5edc9afd96ef9a8355c94614c22fd36f3bbc319037913f64940eb5da49565f",
+    "https://durham-oregon.us/wp-content/uploads/2026/05/Ord-275-26-Building-Ordinance.pdf": "5e7c3dfa0eb51775db6d701a2ceae2c36e4da53a438f93f9b9bc4e9664a34760",
+    "https://durham-oregon.us/wp-content/uploads/2026/05/Res-697-26-Building-Code-Standards.pdf": "de3a509e28c6686af3e3bf57ef6c003e2a56428465cfdb851dd4c4cde73f8940",
+    "https://durham-oregon.us/wp-content/uploads/2026/05/Res-699-26-Accepting-Metro-Local-Share-IGA.pdf": "7e877d5a0abd0ab80b2e05b25288ef6d2b9d4a6696d042a7eb915c41fb61f49a",
+    "https://durham-oregon.us/wp-content/uploads/2026/05/Res-700-26-Master-Fees.pdf": "8e3ac31c0d09c0055066968daad64e5eab9af414d9225cdcb608ef4bf5bad862",
+    "https://durham-oregon.us/wp-content/uploads/2026/05/Res698-26-Metro-Encampment-Cleanup-IGA.pdf": "959ead7b53ef5976c1cb2938c0379f755b8ce674e3bd2b189400de18768749b3",
+    "https://durham-oregon.us/wp-content/uploads/2026/07/Res693-26-Public-Tree-Removal.pdf": "2516bcf03d753f69545f57800584d1a13bb49d7e8f899e688f2373f2e792f81c",
+    "https://durham-oregon.us/wp-content/uploads/2026/07/Res706-26-WA-CO-CDBG-IGA.pdf": "12c7cd6d0d2327a8052c834da345592b8a82522b8acf6f72e709442c83da563f",
+    "https://durham-oregon.us/wp-content/uploads/2026/07/Res707-26-MWVCOG-IGA.pdf": "f1575e2282113285a46397d334cf3bb24a3df04670f513aaa9c4922d32db424d",
+    "https://durham-oregon.us/wp-content/uploads/2026/10/276-26-Solid-Waste-Ordinance-with-Exhibit-A.pdf": "08eea6fb72d038e8d452185c9a4da4b7ff83bbf83de3266ed6c8dd48f4c3a7b4"
+  }
+}

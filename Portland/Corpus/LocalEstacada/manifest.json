@@ -1,0 +1,24 @@
+{
+  "book": "LocalEstacada",
+  "chunks": [
+    {
+      "count": 4,
+      "file": "000.jsonl",
+      "first": "Publication 4912e4091882f712",
+      "last": "Publication a640fa0bdc69ef3f",
+      "sha256": "1210ba6f879df927a4e1b71142b5cc1110d5f4fb98560d9304d683166da6c58d"
+    }
+  ],
+  "distinct": 4,
+  "kinds": {
+    "local_ocr": 2,
+    "local_pdf": 2
+  },
+  "records": 4,
+  "sources": {
+    "https://www.cityofestacada.org/wp-content/uploads/2024-Comp-Plan.pdf": "a640fa0bdc69ef3ff6ee2404a3d28c6b907ccc466ab79f5e86c5c49a67b7e24b",
+    "https://www.cityofestacada.org/wp-content/uploads/2829.pdf": "a581257cd42c8ef80bff1b7baf37efbaae30c64177f4035eed18a8681f9acde0",
+    "https://www.cityofestacada.org/wp-content/uploads/5673.pdf": "9fcd8f2a20d9a798af9c7e09927c103e1cd2f3e624527cd74cc75139b724a51a",
+    "https://www.cityofestacada.org/wp-content/uploads/CityCharter.pdf": "4912e4091882f712be2c65fe48e0d8577c13f9b8c8fc2aeffb13ad38fef5de25"
+  }
+}

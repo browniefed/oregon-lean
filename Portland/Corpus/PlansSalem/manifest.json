@@ -1,0 +1,41 @@
+{
+  "book": "PlansSalem",
+  "chunks": [
+    {
+      "count": 181,
+      "file": "000.jsonl",
+      "first": "UO 1794/14044",
+      "last": "UO 1794/9303",
+      "sha256": "0b14f116b35bd3285d740b917aef11c0c52536b5f86cfa29345bfc5f7146feee"
+    }
+  ],
+  "distinct": 181,
+  "kinds": {
+    "link": 170,
+    "planning_archive": 11
+  },
+  "records": 181,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/1356bb22-ba06-47c0-b302-3b42cd79e24e/content": "1d5f484a0f42cf8dfb8ed4f62f565c7da35473bb830c3dded0220fe44f07427a",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/139e0869-aee0-48c4-a62b-5570e8c70598/content": "e6b13676c264352709454eb17aed6b34862d64fdcdfed267af982c4fec0d6b76",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/19338681-4812-47dc-9556-7afd790b521a/content": "04bf77a5e249e47790761cb2d075d36d54b05860f5be3eb77bd91a213c5afc85",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/241e3a84-5f47-45ab-b850-dba8526ad06d/content": "226c93cf503eb113469dbf9f25389d3d765a4e51759c8322103061bc4a778835",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/3955d705-bb12-4c5a-bce7-2ee83a5aff00/content": "c9d3ae4cb5002c854e71da73046e3fe808b99e15afdea1ec6e8b516ae3bd941e",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/4bb36e9c-4bb1-4bc7-943c-89e08f0b7e40/content": "4a80c80b63f9d2ee57fe2973859fc2c2e6929948b6f250e0549ebcdabf7b8bcd",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/55039e02-3e67-40c2-8783-1af1542257fa/content": "69ea616d006ad55403a883dab55034a03f8de1614c24025916c9600b5a903b26",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/81c1a70e-56ea-48db-8652-d985788d9715/content": "1d619c85c890660e36a471e5dcb55ef60f5e98568856b305233c9d82f4ab627f",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/9394730a-58cd-40ee-bc0f-5a1215128014/content": "25cc89329b00bd04c65ff5ec96ae709cd109b35401e083d8e99bc2671a25a5fb",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/a08a3a89-80ac-4e7b-b1ae-bce53822027e/content": "3a4083a00e74b6035a6337c0a91438b16fc73109e34ea98f3be37403b50734bf",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/b29aed20-e456-4120-a0eb-aee84d1a70f8/content": "5b4ec4443dc70278e835d1f59411cebf0a3c8994e5bb345e5ea7f4f72f72e024",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/c100615d-596e-41cf-bf3d-40c3977e128a/content": "0942ace4f7664669bf27fad88527e10b618e1ec801e42e9a80478cc82585f45a",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/ca5321b0-161e-41dd-9bc0-f9efc062992d/content": "2c6e74354aa912e824dc87b4012823c403aed173fe9be116a95882ec878802a2",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/cbba64ed-50f3-48d6-b165-66871518a241/content": "1fc5c38d6735907121de7ba26fc4001bc86c6c86d0f4fada3264aa7bffd6bb23",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/d48f6fa9-ed78-408d-9999-08ff57f1a000/content": "72e26fc4b96bda6e3111e8c3e8cdf96d073ae39d010680e853bd68872a3e5483",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/e2295b71-4f4e-4b72-b1fb-c78c5539a0f4/content": "421572cb04ada5e0cc6de8fc17689a8649548c1a5d62ef7736976df3ea56aa34",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/e6592a5f-afe8-4b6a-978e-926895d2b704/content": "0d879d1c64047d7fe01923c156e684efb03da20db4a874bc180bf6f31637b56f",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/eedb6105-60ff-4209-9530-879c8a611b35/content": "c42210ac8e08c69c497e137a6cde20bb7d00d062979475d1d2f10e202dc1f784",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/f3a9a9a0-676f-40f5-84f7-111034e61007/content": "a353b2a9d99d930b0ee7b7ddab3fb7e151d8f1648d29f1808e5a9847fc92aa8f",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/fd507027-2d7f-498b-84b2-b3835e64c45e/content": "1b9e1a771fcbf39ab38c8c3bb7e148fdcdc2f22bc406bdd359ed6a2a8afb7f08",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/ff335799-1d6a-4d1c-b836-5f8328f3fe85/content": "02bc7ade9a8918010f38da45d05ae73697a20fdda61df1ca313536f63f409949"
+  }
+}

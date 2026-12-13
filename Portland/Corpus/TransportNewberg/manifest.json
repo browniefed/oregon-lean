@@ -1,0 +1,21 @@
+{
+  "book": "TransportNewberg",
+  "chunks": [
+    {
+      "count": 2,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_newberg_bike_ped_2007",
+      "last": "ODOT city_of_newberg_tsp_2016",
+      "sha256": "bef1aa5cda526a624d658e6cb2b067730df176f996521f1d1d18e762f5fd3b2b"
+    }
+  ],
+  "distinct": 2,
+  "kinds": {
+    "transport_plan": 2
+  },
+  "records": 2,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_newberg_bike_ped_2007.pdf": "d363e7749dcdd90450db2cb56acb175adeb6eb75149360c6d9fbccfcbdecd526",
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_newberg_tsp_2016.pdf": "94ab0b172f7dbaa4ddf6fc21f60110f88be03abb12bf942279c5d319debbe43a"
+  }
+}

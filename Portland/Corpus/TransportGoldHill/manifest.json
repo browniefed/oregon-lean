@@ -1,0 +1,20 @@
+{
+  "book": "TransportGoldHill",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_gold_hill_te_1984",
+      "last": "ODOT city_of_gold_hill_te_1984",
+      "sha256": "8291235ae1a6aa11fbc7158b5e9be9858a5a326215d7a228869a2132d2b73451"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_gold_hill_te_1984.pdf": "97428e9a4396b07832eda1829f50f43142e8ed486bc90786b0e8067ef89e6dd8"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "book": "PlansBrookings",
+  "chunks": [
+    {
+      "count": 90,
+      "file": "000.jsonl",
+      "first": "UO 1794/13733",
+      "last": "UO 1794/5904",
+      "sha256": "3e48057d3aea50eb2d66a5ae7f2bf5346803a1286a1e176e0634580db7765f6f"
+    }
+  ],
+  "distinct": 90,
+  "kinds": {
+    "link": 86,
+    "planning_archive": 4
+  },
+  "records": 90,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/15f18ff0-168a-4b8b-907c-346f88545c8a/content": "caeffa19eb4f6a62db3d03c7248d612fbdd3e4b51cc8df99887651c79a8ff035",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/3b6d8a61-0935-435a-90f9-e5d6ba9ee3c5/content": "928c345d67379441daa2ebf3909ae6dc090cb5de9d4bdbf5c001cfe630c685da",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/3e1a4d05-b00d-4f4c-9cc7-a42b9c1393a7/content": "77adb1930fc9cdbb072e56f5d73489fdc14813f7053e4ceccf0148238bb6cbb1",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/8ab7497a-ecdd-4543-b993-f0cfb9a195e5/content": "5b07db363055b0331fb29856d5470b31c4f1d17a81c73b999f75095a8eabd968",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/df5c7055-7de1-4528-b22f-94ffb7e8d9ed/content": "368ab3ae48e713712bbd8336c9439931946152818da8ed6982ecc3d2d76a1ae0"
+  }
+}

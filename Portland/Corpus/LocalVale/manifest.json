@@ -1,0 +1,32 @@
+{
+  "book": "LocalVale",
+  "chunks": [
+    {
+      "count": 12,
+      "file": "000.jsonl",
+      "first": "Publication 10f0d82e83905e89",
+      "last": "Publication f18823d2e31a5407",
+      "sha256": "1960f65e2fdd766d8a9ff8b4e5c42aa21934c04d0723ab53bbc4875e0316f762"
+    }
+  ],
+  "distinct": 12,
+  "kinds": {
+    "local_ocr": 10,
+    "local_pdf": 2
+  },
+  "records": 12,
+  "sources": {
+    "https://www.cityofvale.com/wp-content/uploads/2015/10/City-Charter-for-the-City-of-Vale.pdf": "a767cbea1f0f15d960f48efab9df86e0d580e5066651da2ba5e59ebb2712cf90",
+    "https://www.cityofvale.com/wp-content/uploads/2015/10/ValeCityCode-01-administrative.pdf": "3a06beb40465faaced1f1750072728826f24f470aac3913bbd35ec55dcdece5c",
+    "https://www.cityofvale.com/wp-content/uploads/2015/10/ValeCityCode-02-publicways-property.pdf": "5787054e8ebf4ca11f1491c4e1efb755bcc23115d5b75b33e9b059e40a9a29d7",
+    "https://www.cityofvale.com/wp-content/uploads/2015/10/ValeCityCode-03-building-fire-regulations.pdf": "c30270f8b13cff069113c7f9fb2a72eccd76adbc2d7a0327bb69738e9f492fe0",
+    "https://www.cityofvale.com/wp-content/uploads/2015/10/ValeCityCode-04-health-sanitation.pdf": "34756502c7584682aa3d60345e9260cc968e4d2b5a7fb5051651c710f7365218",
+    "https://www.cityofvale.com/wp-content/uploads/2015/10/ValeCityCode-05-business-regulations.pdf": "4e2d6fdaac57495c4b14c2ee10a9210f71b803dbe2c60d92d1cb7bf79d041edd",
+    "https://www.cityofvale.com/wp-content/uploads/2015/10/ValeCityCode-06-police-regulations.pdf": "6421a8bdf8e36e3217088a2990d0c87809c7f8712666df644d1955ecedd6b4b4",
+    "https://www.cityofvale.com/wp-content/uploads/2015/10/ValeCityCode-07-traffic.pdf": "9d98aa8b299cc720949da4ef5ef261c06e7b7e29e15099991de115add7d4c6e0",
+    "https://www.cityofvale.com/wp-content/uploads/2015/10/ValeCityCode-08-zoning.pdf": "ac3a44a249870d6e7f5f395ac9ffa8c91bf8cbf86fa572eb680db449e90895d1",
+    "https://www.cityofvale.com/wp-content/uploads/2015/10/ValeCityCode-09-subdivision.pdf": "cc778d9d36cd52fac5a6e4ab79dfa4f8d17fe336065ddd92b5bd301b5d6540f9",
+    "https://www.cityofvale.com/wp-content/uploads/2015/10/ValeCityCode-complete.pdf": "f18823d2e31a5407a9abd13c4427a4f148ee84c3f3e78f6228bd088d56335455",
+    "https://www.cityofvale.com/wp-content/uploads/2024/01/2022-Vale-Utility-Rate-Schedule.pdf": "10f0d82e83905e89d54cc505fbcf172ad3a9e1ed46fb8902a48e0ec670ed03e3"
+  }
+}

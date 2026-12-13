@@ -1,0 +1,26 @@
+{
+  "book": "PlansMilwaukie",
+  "chunks": [
+    {
+      "count": 36,
+      "file": "000.jsonl",
+      "first": "UO 1794/13965",
+      "last": "UO 1794/5663",
+      "sha256": "8b97aa4221a9abbbb2ea02a33e76803233f2c0dcf55a35637282c97a06e68dda"
+    }
+  ],
+  "distinct": 36,
+  "kinds": {
+    "link": 33,
+    "planning_archive": 3
+  },
+  "records": 36,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/04785430-d97c-4aeb-a154-a832407eb729/content": "84011fedf303e1c91abe54fa8465be56004137164f2b60b790465212f5bc5136",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/0c0a48d6-8c61-453a-ade7-cde74dd8e6be/content": "3aab77c0b2f2ec9ca17102716f8ef771822054819250a2906d76bca5603ba8a2",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/19e8ea70-5aa4-4f4e-a311-f629f5724d04/content": "ef5a8e4551bc58f06d271cd3cb6dfae22fe79b8709767aae5e18755b467c6da9",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/73e9a618-add7-4508-a416-5a07abfeb4b4/content": "67cf5feefab85e044c277127abffd680721d79cf9e1f0e623e570097a685e0e8",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/88e7e0ab-5047-4acd-bdd4-49644ddbe91d/content": "33f6e37d93db39b34c62f12b154e4d39f5f449777500fcf015b4b3fe0d6e0600",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/ed131615-1fd5-4706-9ade-8e1840a223b7/content": "5f934508c43319a7c1cba6ca4255e55fa837b507eb58f2a010ca3fe5e3a8e508"
+  }
+}

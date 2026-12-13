@@ -1,0 +1,24 @@
+{
+  "book": "PlansPhoenix",
+  "chunks": [
+    {
+      "count": 15,
+      "file": "000.jsonl",
+      "first": "UO 1794/14020",
+      "last": "UO 1794/9075",
+      "sha256": "7b9c77bc2571506cec829f1b968d808e1ec4f653cc366175563d40f9783f49df"
+    }
+  ],
+  "distinct": 15,
+  "kinds": {
+    "link": 11,
+    "planning_archive": 4
+  },
+  "records": 15,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/28dadd3a-948e-4f31-9126-632bdaeea40a/content": "a0f0aa6dde36eca710023ba321ab35ed7a33fe7da3ad0cc535324166dfbf0353",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/59d2dd4a-1a33-4fcf-99ea-bb27a5943138/content": "b72261128423cc0dd4b8edb2ca3b0cf85485cff0cf7ece46dec55fb9fa9bdf3c",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/b1d095af-1bae-4375-917d-6fd9bb3e5ec4/content": "10c2ade6600b57af7ed1205e2b149d7f515b8b27ba1b3e05b3b54c78165859ac",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/f22d3f0c-4900-48eb-b414-8803b9fcd5d8/content": "617a824ebc004000a09474e2ddca211c90e883e0fc1e282b5954bacb04211373"
+  }
+}

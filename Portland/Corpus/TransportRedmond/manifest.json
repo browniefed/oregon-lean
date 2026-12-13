@@ -1,0 +1,20 @@
+{
+  "book": "TransportRedmond",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_redmond_tsp_2008",
+      "last": "ODOT city_of_redmond_tsp_2008",
+      "sha256": "b0fda79838ca2096be62bd856acfad5d929533528d6b71f15c01ae52f0a3dfe8"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_redmond_tsp_2008.pdf": "1847ca00b7f06718cc02ece42bebd017ed5ab1424ea272bb66785cb6320e0d33"
+  }
+}

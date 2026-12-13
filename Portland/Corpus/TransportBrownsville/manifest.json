@@ -1,0 +1,20 @@
+{
+  "book": "TransportBrownsville",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_brownsville_te_1980",
+      "last": "ODOT city_of_brownsville_te_1980",
+      "sha256": "91aeccd4000b47f31db98721886a36fe39eebd9fc0fb5c6671824b920502091d"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_brownsville_te_1980.pdf": "5a26e620a277112e146b241002846056ca525e2eccd01a1876265ce0e9f1a62c"
+  }
+}

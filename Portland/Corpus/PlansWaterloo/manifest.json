@@ -1,0 +1,21 @@
+{
+  "book": "PlansWaterloo",
+  "chunks": [
+    {
+      "count": 3,
+      "file": "000.jsonl",
+      "first": "UO 1794/14556",
+      "last": "UO 1794/9103",
+      "sha256": "ffe93d6e3a6ae384467357a3f1c1ac1b4d5904a690ff5a6342b726854ddaaecb"
+    }
+  ],
+  "distinct": 3,
+  "kinds": {
+    "link": 2,
+    "planning_archive": 1
+  },
+  "records": 3,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/f8363dde-e347-48ee-8403-5b225c96bfa4/content": "4394b1df7c4f5bd5ac4411fe331a66919e6995788ff8a090366eef159358d122"
+  }
+}

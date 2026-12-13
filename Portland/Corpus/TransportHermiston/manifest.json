@@ -1,0 +1,21 @@
+{
+  "book": "TransportHermiston",
+  "chunks": [
+    {
+      "count": 2,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_hermiston_US_395_refinement_plan_2003",
+      "last": "ODOT city_of_hermiston_tsp_1996_amend_2000_2003",
+      "sha256": "bc14c59722057b3df63b7cb0bb441fd0e7b804141e647dd7aca36b8f7452b5d7"
+    }
+  ],
+  "distinct": 2,
+  "kinds": {
+    "transport_plan": 2
+  },
+  "records": 2,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_hermiston_US_395_refinement_plan_2003.pdf": "c81732c3d6c7ff83aa5881d43fff879cb15842c2cb6a2d3bf7a18af445e0f256",
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_hermiston_tsp_1996_amend_2000_2003.pdf": "3795160e59aaa673974fc13873be86b66b180559de444367da5597d14fabb12e"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "book": "PlansPortOrford",
+  "chunks": [
+    {
+      "count": 7,
+      "file": "000.jsonl",
+      "first": "UO 1794/14451",
+      "last": "UO 1794/9283",
+      "sha256": "8aa14d9298e2a60449b25e07e9f035a164703eaad6a0b024ed08a38d3e01fe01"
+    }
+  ],
+  "distinct": 7,
+  "kinds": {
+    "link": 5,
+    "planning_archive": 2
+  },
+  "records": 7,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/574edf19-8f11-4ee4-88db-d864be189e6b/content": "54c47bd222f4683480c42c43edd2847127d2029194af7aff43a9671ddb4e8ee7",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/716b61f5-7fe9-4f05-8573-7a3dbd6f4a5a/content": "84abbbd77346595fd055efc7b688e335f6b7af6fde0e9da608f78fc0027b3763",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/74f76bd1-7df7-443d-8dfc-e2c039d33dc8/content": "d617d390bd6131b43d30e0f0e6dfba71e601fed47a31f314ec717e71152d244e"
+  }
+}

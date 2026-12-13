@@ -1,0 +1,22 @@
+{
+  "book": "CityFallsCity",
+  "chunks": [
+    {
+      "count": 563,
+      "file": "000.jsonl",
+      "first": "10.01",
+      "last": "Doc 0-0-0-98",
+      "sha256": "47b6fa7adde282024f5d0ea53b3e611228d41b1bc7d0d07ed29e111771ae77ba"
+    }
+  ],
+  "distinct": 563,
+  "kinds": {
+    "heading": 68,
+    "secondary": 495
+  },
+  "records": 563,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/2410482_html.parquet": "284a373f48c5b0a7f6fd2f7192c0e1527f0c233543e0dad8f49941bcf319cd02",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/metadata/2410482.json": "4065fcdfbbe3ae8eeceeaaa29f11b88b69ebf9489586fc5df830d6ed48a70597"
+  }
+}

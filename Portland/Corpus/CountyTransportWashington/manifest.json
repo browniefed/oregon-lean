@@ -1,0 +1,21 @@
+{
+  "book": "CountyTransportWashington",
+  "chunks": [
+    {
+      "count": 2,
+      "file": "000.jsonl",
+      "first": "ODOT county_of_washington_bike_ped_plan_2010",
+      "last": "ODOT county_of_washington_tsp_2019",
+      "sha256": "cd74fc8709fd3676d7e2f42f8952816ad9c69ff56d801c1343255ddc3699ee9d"
+    }
+  ],
+  "distinct": 2,
+  "kinds": {
+    "transport_plan": 2
+  },
+  "records": 2,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/county/county_of_washington_bike_ped_plan_2010.pdf": "4f7386676d5cc2bca050fe18821c208ab079ba1d49c9e0515aff8cbca3526a07",
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/county/county_of_washington_tsp_2019.pdf": "6ee276515b7534b84ac47d33ddf95c6cebc7a468e140e73ce02147506c7c2b17"
+  }
+}

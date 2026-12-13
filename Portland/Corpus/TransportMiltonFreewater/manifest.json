@@ -1,0 +1,20 @@
+{
+  "book": "TransportMiltonFreewater",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_milton_freewater_tsp_2005",
+      "last": "ODOT city_of_milton_freewater_tsp_2005",
+      "sha256": "b9f3a8e5edb0fc6fb6fa8f726de7cfe6789c460f4a72f9011364d857a9093d40"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_milton_freewater_tsp_2005.pdf": "580a9ade0bcb79a5c52ee13b3d6f80ae05bd3f63725230d1bfabea5613234b35"
+  }
+}

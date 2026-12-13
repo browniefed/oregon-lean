@@ -1,0 +1,22 @@
+{
+  "book": "PlansJefferson",
+  "chunks": [
+    {
+      "count": 9,
+      "file": "000.jsonl",
+      "first": "UO 1794/15308",
+      "last": "UO 1794/9052",
+      "sha256": "932d4fc7b513e2abc7f5c7ef7a22036fe8903ef663f5eb526648ab4e4972d4f1"
+    }
+  ],
+  "distinct": 9,
+  "kinds": {
+    "link": 7,
+    "planning_archive": 2
+  },
+  "records": 9,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/7dcf5b8c-9aff-4116-b999-e36f94ad168f/content": "58aedcae592790d7080ef5f8b4b2726bc529acca95335de415377892fd1f170d",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/94868fe9-953e-4142-b7b0-489095bd3f78/content": "027ef709f25023377b3c8144906bd67a4c219249c46d659cca648c261971d68c"
+  }
+}

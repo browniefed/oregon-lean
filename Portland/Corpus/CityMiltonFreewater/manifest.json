@@ -1,0 +1,24 @@
+{
+  "book": "CityMiltonFreewater",
+  "chunks": [
+    {
+      "count": 912,
+      "file": "000.jsonl",
+      "first": "1-1-1",
+      "last": "Doc 36680501",
+      "sha256": "fea1479c22451ec98e739e5811a3762ebd5abb7451c678d4f84a6e98c6297542"
+    }
+  ],
+  "distinct": 912,
+  "kinds": {
+    "heading": 20,
+    "history": 11,
+    "missing_body": 7,
+    "secondary": 874
+  },
+  "records": 912,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/2411115_html.parquet": "a477d1565ab7a4468320cd77238d59861cbc879f3a4c1b9ed335ff154c83c0a5",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/metadata/2411115.json": "35ef2c81945a2add5a605e247d94c0279e411f32885677ab9189090cbfda6ebb"
+  }
+}

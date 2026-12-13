@@ -1,0 +1,18 @@
+{
+  "book": "PlansScio",
+  "chunks": [
+    {
+      "count": 15,
+      "file": "000.jsonl",
+      "first": "UO 1794/15983",
+      "last": "UO 1794/21904",
+      "sha256": "8a37ce70346a168d5594f3278de3b9fd94444fc743d23c9602ead0e541eee060"
+    }
+  ],
+  "distinct": 15,
+  "kinds": {
+    "link": 15
+  },
+  "records": 15,
+  "sources": {}
+}

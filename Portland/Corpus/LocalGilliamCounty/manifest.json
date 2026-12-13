@@ -1,0 +1,20 @@
+{
+  "book": "LocalGilliamCounty",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "Publication 2a73a6b0408d3168",
+      "last": "Publication 2a73a6b0408d3168",
+      "sha256": "5e85598923449add493cda9d52582b101ea01b1c932e220e2dc55f92241113d7"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "local_pdf": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://cms3.revize.com/revize/gilliamnew/7.26.2022-GILLIAM%20COUNTY%20ZONING%20AND%20LAND%20DEVELOPMENT%20ORDINANCE.pdf": "2a73a6b0408d316870f2b5f1d0f14f7d681812879acd2dabaf66dd72bfe3d880"
+  }
+}

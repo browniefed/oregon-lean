@@ -1,0 +1,20 @@
+{
+  "book": "TransportAntelope",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_antelope_te_1978",
+      "last": "ODOT city_of_antelope_te_1978",
+      "sha256": "75451877f9c0cbcd3c9f684982efff5c105c4146d4212ac68598e4f8b519269d"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_ocr": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_antelope_te_1978.pdf": "046340e256a8cdff26ed5e6810ee38260ed8e251e2b2d2f44041db98092f359a"
+  }
+}

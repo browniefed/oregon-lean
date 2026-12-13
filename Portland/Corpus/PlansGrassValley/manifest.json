@@ -1,0 +1,21 @@
+{
+  "book": "PlansGrassValley",
+  "chunks": [
+    {
+      "count": 4,
+      "file": "000.jsonl",
+      "first": "UO 1794/14323",
+      "last": "UO 1794/4695",
+      "sha256": "98ae2177cfea281c6f178cad218f8a496f0d82a7a7d8890984150040f336208c"
+    }
+  ],
+  "distinct": 4,
+  "kinds": {
+    "link": 3,
+    "planning_archive": 1
+  },
+  "records": 4,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/2b30e28e-57ec-4707-8a9e-a182f866fa7a/content": "2fa21cfc36031f6d65630ccbff069d4c3579bd2faac8454447598b09489bbf5d"
+  }
+}

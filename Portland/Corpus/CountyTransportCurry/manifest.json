@@ -1,0 +1,20 @@
+{
+  "book": "CountyTransportCurry",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT county_of_curry_tsp_2005",
+      "last": "ODOT county_of_curry_tsp_2005",
+      "sha256": "0533cc5618e4dca1c7f2555357923a79a897972035f94b07d2ff08f9b8712852"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/county/county_of_curry_tsp_2005.pdf": "bb8db24dd2d88205f9e15f86fa75d82192e329bf08af268d1dd8607f2b103d9e"
+  }
+}

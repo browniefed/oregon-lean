@@ -1,0 +1,23 @@
+{
+  "book": "CountyPlansMultnomah",
+  "chunks": [
+    {
+      "count": 50,
+      "file": "000.jsonl",
+      "first": "UO 1794/16540",
+      "last": "UO 1794/8717",
+      "sha256": "96a92a95f39923f772697818ad82f9248343c681d25095eb4726895fdde475e3"
+    }
+  ],
+  "distinct": 50,
+  "kinds": {
+    "link": 47,
+    "planning_archive": 3
+  },
+  "records": 50,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/852cc864-b5ea-46f7-9e41-31a1bad8c1c4/content": "dccc5a4892cbc0dbd11e081d619863bb376244dca9beb0555df58d50d9039fb8",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/c134a7d8-6576-4628-8c60-a3331b9980e4/content": "7bb90c2ec46eefba88582a31d44c595b9f57f040d8724558e31ad9d6274c7849",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/f5ecf605-97c9-4b91-bfd0-0949de00252c/content": "373752dd06ab80822148a152993e3ac706ea401c7c06a5dc723ad23ba5cd8611"
+  }
+}

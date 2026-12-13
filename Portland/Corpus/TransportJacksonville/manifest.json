@@ -1,0 +1,20 @@
+{
+  "book": "TransportJacksonville",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_jacksonville_tsp_2009",
+      "last": "ODOT city_of_jacksonville_tsp_2009",
+      "sha256": "939f502a0a83b9163b4123b377927ea6628d3f3499508bcd0c475cca6889e6f1"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_jacksonville_tsp_2009.pdf": "dac77ff840dbbf2b201a9345c98e2e3e02681ed4cc4cce7ae57f2973bde9b543"
+  }
+}

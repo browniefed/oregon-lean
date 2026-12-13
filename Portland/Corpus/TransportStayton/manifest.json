@@ -1,0 +1,20 @@
+{
+  "book": "TransportStayton",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_stayton_tsp_2004",
+      "last": "ODOT city_of_stayton_tsp_2004",
+      "sha256": "a7b65b770254c48c8d58d7f922bf920a436b2f64454a921be929b97caaf00c0a"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_stayton_tsp_2004.pdf": "542c80da83a03e7e0cf4590e340a9782bfd18eaa1a9d9316f265749c17c343cf"
+  }
+}

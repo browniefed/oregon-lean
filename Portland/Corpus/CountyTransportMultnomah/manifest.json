@@ -1,0 +1,21 @@
+{
+  "book": "CountyTransportMultnomah",
+  "chunks": [
+    {
+      "count": 2,
+      "file": "000.jsonl",
+      "first": "ODOT county_of_multnomah_sauvie_island_multnomah_channel_rural_area_tsp_2015",
+      "last": "ODOT county_of_multnomah_tsp_2016",
+      "sha256": "166b60066e4294c4762ee904c77510c37a808990e1c04462dda84f547156a274"
+    }
+  ],
+  "distinct": 2,
+  "kinds": {
+    "transport_plan": 2
+  },
+  "records": 2,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/county/county_of_multnomah_sauvie_island_multnomah_channel_rural_area_tsp_2015.pdf": "bbc2b790ec1e3e00be46b6ac78a0f5f3eece92e2d0a0672aa566b72188129677",
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/county/county_of_multnomah_tsp_2016.pdf": "ed13adca3cb387c70235e5575368df4e6fd61b219ba25161b8b00e4f316dc32b"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "book": "LocalIslandCity",
+  "chunks": [
+    {
+      "count": 3,
+      "file": "000.jsonl",
+      "first": "Publication 0a5c998435843e2b",
+      "last": "Publication bc9120a9330965b0",
+      "sha256": "741e104bfc67c5a89eafb80d442f916129858a0a0c4b2ddaa7f8d5c858ce0db8"
+    }
+  ],
+  "distinct": 3,
+  "kinds": {
+    "local_ocr": 1,
+    "local_pdf": 2
+  },
+  "records": 3,
+  "sources": {
+    "https://storage.googleapis.com/juniper-media-library/499/2026/03/City-Charter.pdf": "bc9120a9330965b0665c84f1ac1b30c604f5dd88ed0d7181fae88676e4d07eca",
+    "https://storage.googleapis.com/juniper-media-library/499/2026/03/Island-City-Development-Code-Update-2019-FINAL-No-Review.pdf": "9fc7c7d1a30ef85aebe2cbdedba315147ef0dff7440f5e1c4c9a2e9523ad7773",
+    "https://storage.googleapis.com/juniper-media-library/499/2026/03/Island-City-Zoning-2019_1.pdf": "0a5c998435843e2b0ff4abb2593a1ae67ae8c4295f1c9523082b6f9ee91dc6c3"
+  }
+}

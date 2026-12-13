@@ -1,0 +1,20 @@
+{
+  "book": "TransportTangent",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_tangent_tsp_2010",
+      "last": "ODOT city_of_tangent_tsp_2010",
+      "sha256": "a2008a0b6d7cbeee349978a6ff0d0f7b4b009b7457a8fbcb4ed263c316577bf4"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_tangent_tsp_2010.pdf": "426258338a8f157b2eab254fbd1c634a3410482f8b2040d5a8e55810691d9155"
+  }
+}

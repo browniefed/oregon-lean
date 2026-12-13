@@ -1,0 +1,23 @@
+{
+  "book": "PlansSublimity",
+  "chunks": [
+    {
+      "count": 5,
+      "file": "000.jsonl",
+      "first": "UO 1794/15448",
+      "last": "UO 1794/9206",
+      "sha256": "0cb1a018cddb27753667dd626b3dcf076b4348a61f99621752f62ef602aaf265"
+    }
+  ],
+  "distinct": 5,
+  "kinds": {
+    "link": 2,
+    "planning_archive": 3
+  },
+  "records": 5,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/4a70d6ba-e995-47d7-807b-aab9f0b94837/content": "25258650fb4e1e7e3cbd9a24c54c1ef62c3477ea4c359b97cfe3c7f378d056a1",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/4bfc6ad4-e140-4a89-8139-3ea8eda29672/content": "7353744b1bbede122ed32fa8ebd214c283f40cacf42d4803762b3ec2558f43be",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/6b9ab76c-712d-4972-b6ba-7ef5ab9126b4/content": "184902891c2653183e2c50ac8d6e3a6fb8bf1555809d76e1c56f1bfa31ec470a"
+  }
+}

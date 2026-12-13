@@ -1,0 +1,20 @@
+{
+  "book": "TransportMonroe",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_monroe_te_1986",
+      "last": "ODOT city_of_monroe_te_1986",
+      "sha256": "f609250333eae34aeeb9b952398f960fa105201e32879415fd28d1bf3fc52881"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_monroe_te_1986.pdf": "16dff4e3638b2c73c67e15ba233400a4d608692de4c412688d5445d7ed438592"
+  }
+}

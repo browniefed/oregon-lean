@@ -1,0 +1,30 @@
+{
+  "book": "CityEaglePoint",
+  "chunks": [
+    {
+      "count": 1100,
+      "file": "000.jsonl",
+      "first": "1.01.010",
+      "last": "8.12.010",
+      "sha256": "7df4a5c0c99e9373ba81ab16e8ea1e82eb31d8d46087dfd8e8b10a8f7f619a8d"
+    },
+    {
+      "count": 391,
+      "file": "001.jsonl",
+      "first": "8.12.020",
+      "last": "Doc 50232314",
+      "sha256": "38db6214c37700c99cb2cc19a1a16afb5900eed30daf0761ca85f9df9a318ced"
+    }
+  ],
+  "distinct": 1491,
+  "kinds": {
+    "heading": 175,
+    "history": 3,
+    "secondary": 1313
+  },
+  "records": 1491,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_2/2410382_html.parquet": "709b7c4f008f34c2885aef3ce73470d05065213f261a401216f6140e61d6f36b",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_2/metadata/2410382.json": "a7148acdda69c89f1b760bba9baa0bacfd16701ef2bce4b35cb1927d7a87b958"
+  }
+}

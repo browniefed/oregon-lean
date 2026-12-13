@@ -1,0 +1,20 @@
+{
+  "book": "TransportDufur",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_dufur_te_2003",
+      "last": "ODOT city_of_dufur_te_2003",
+      "sha256": "c6941a5827199a0fde069d2418db469b291889303f93b8bef6cebbb608d79ce9"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_dufur_te_2003.pdf": "3fb4b4ab37d0590b444630047055c48432b1bbf519d8c6323c83703396f36ce3"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "book": "PlansLafayette",
+  "chunks": [
+    {
+      "count": 12,
+      "file": "000.jsonl",
+      "first": "UO 1794/13923",
+      "last": "UO 1794/9080",
+      "sha256": "d3043ba900bc4f827a2a422d053a17de2fdea715317b80ec927c22997410379e"
+    }
+  ],
+  "distinct": 12,
+  "kinds": {
+    "link": 9,
+    "planning_archive": 3
+  },
+  "records": 12,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/0df8c954-e72d-41b2-8f07-abbae543a1f3/content": "fee364edcb94f9e68758f2890771b5ecfea5467b805b2db193728e592f95d741",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/9925be4b-d872-4792-8dd0-e30918096cb9/content": "3ce930d87ed82d82c7e3476fbdacb6768e6a9bc2ecf60ac8880a89791066e28c",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/eb7b7def-9410-436f-ad11-c059a596ba81/content": "645bc2fcdfd46737177a882de9903b47493e6519f4e50624b81e90863ebc1da4"
+  }
+}

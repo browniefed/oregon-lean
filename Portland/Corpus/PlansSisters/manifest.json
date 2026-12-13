@@ -1,0 +1,24 @@
+{
+  "book": "PlansSisters",
+  "chunks": [
+    {
+      "count": 43,
+      "file": "000.jsonl",
+      "first": "UO 1794/14084",
+      "last": "UO 1794/5329",
+      "sha256": "aa61f9428e26cba82d1d331da95d1bf0ae3fa1136e9ccedbc4acf4e293d45017"
+    }
+  ],
+  "distinct": 43,
+  "kinds": {
+    "link": 39,
+    "planning_archive": 4
+  },
+  "records": 43,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/17dbb80c-7b6a-45f9-9aee-24ca04d0fc40/content": "0e85bd6a6c9999142d71e44d3331ea0c9cd339cda006def2783553fdec00e575",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/71be545c-cda9-4f73-a01d-5be0ffd9f704/content": "5fc9b40c0bee75cacd81631212eda1947db200e2915ad8b88c0d05f630087f36",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/9393c813-8e35-4837-9137-6108b8b66d88/content": "77555a19487fc1f703c10f608bd151378e864b62196a9b23c264c1837e7b110b",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/ef9da3ac-fea3-4b5d-9951-3d052490e45d/content": "4449720e0b613c46f6de930db123506963d122fcec14218c8a8b38b6edf807bb"
+  }
+}

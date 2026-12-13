@@ -1,0 +1,31 @@
+{
+  "book": "CityPrineville",
+  "chunks": [
+    {
+      "count": 809,
+      "file": "000.jsonl",
+      "first": "10.01",
+      "last": "91.27",
+      "sha256": "be4414e21065562206ce51e09c32fba903a0968b8c096130a12dc653ecc7f298"
+    },
+    {
+      "count": 359,
+      "file": "001.jsonl",
+      "first": "91.28",
+      "last": "Doc 48140799",
+      "sha256": "8fe0273b84c7b39e813d3258c02d3c55ac746f879fe9355674dc0ef83c291cb3"
+    }
+  ],
+  "distinct": 1168,
+  "kinds": {
+    "heading": 159,
+    "history": 1,
+    "missing_body": 12,
+    "secondary": 996
+  },
+  "records": 1168,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_2/2411494_html.parquet": "f4f2990df8c7e76b98d29cd2088f6003fe04c561f977a047025cdf7ff72daade",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_2/metadata/2411494.json": "91ab7b1aa843140bb949935a2b76d3404e2ad7d7b7ec7d3d35ac8b16d64a5be2"
+  }
+}

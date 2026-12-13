@@ -1,0 +1,35 @@
+{
+  "book": "CityEugene",
+  "chunks": [
+    {
+      "count": 787,
+      "file": "000.jsonl",
+      "first": "1.005",
+      "last": "6.481",
+      "sha256": "5d531e8a7c3b38d53c23bb8d6f9186c08c3d166d5548ec5d908be0aaa61a251a"
+    },
+    {
+      "count": 461,
+      "file": "001.jsonl",
+      "first": "6.501",
+      "last": "9.4780",
+      "sha256": "dbabecb49f06cdad26d94e43b57cfe54e1cda6f86c2f454c7d589a3dbb4acf54"
+    },
+    {
+      "count": 404,
+      "file": "002.jsonl",
+      "first": "9.4782",
+      "last": "9.9710",
+      "sha256": "c759de29167d11785f378f50a1391e8f334ad5713e1571c9c82794f08c60409e"
+    }
+  ],
+  "distinct": 1652,
+  "kinds": {
+    "missing_body": 68,
+    "secondary": 1584
+  },
+  "records": 1652,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_3/2410460_html.parquet": "2b1c598db1cb606f5b286bdf16a9d7669503f12386350a877f029d3b6113284e"
+  }
+}

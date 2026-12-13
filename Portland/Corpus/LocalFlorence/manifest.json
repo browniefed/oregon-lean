@@ -1,0 +1,29 @@
+{
+  "book": "LocalFlorence",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "Publication 0cf97c78543bc12a",
+      "last": "Publication 0cf97c78543bc12a",
+      "sha256": "741e0aff79eaaf8310ded9a9aed39df2a162167ea0a5172fc1cf974f2a12cf2b"
+    },
+    {
+      "count": 1,
+      "file": "001.jsonl",
+      "first": "Publication eb32c72533078251",
+      "last": "Publication eb32c72533078251",
+      "sha256": "760640384192688cad1af90c6c77ac46b6606e5739b541f29d5f6bdb62137dff"
+    }
+  ],
+  "distinct": 2,
+  "kinds": {
+    "local_ocr": 1,
+    "local_pdf": 1
+  },
+  "records": 2,
+  "sources": {
+    "https://www.ci.florence.or.us/DocumentCenter/View/353/Florence-City-Code---Complete-PDF": "0cf97c78543bc12a4cd3a6d43a6f8fddd2e8aac95016ff626f2afbcb108c9694",
+    "https://www.ci.florence.or.us/DocumentCenter/View/354": "eb32c725330782517734dff78b13be73698e9f014c22707d237419b912466dd3"
+  }
+}

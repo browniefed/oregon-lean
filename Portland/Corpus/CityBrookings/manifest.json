@@ -1,0 +1,30 @@
+{
+  "book": "CityBrookings",
+  "chunks": [
+    {
+      "count": 1327,
+      "file": "000.jsonl",
+      "first": "1.01.010",
+      "last": "Doc 50487871",
+      "sha256": "0197a881ae987e66723ce595d1d58a46a525199ec106e29e4369d7bc63a1bd9c"
+    },
+    {
+      "count": 56,
+      "file": "001.jsonl",
+      "first": "Doc 50487872",
+      "last": "Doc 50493014",
+      "sha256": "ebaeda4c0af3657e09e6eece305129cc159cd190a6232b2906783ec9a72b2e0c"
+    }
+  ],
+  "distinct": 1383,
+  "kinds": {
+    "heading": 148,
+    "history": 5,
+    "secondary": 1230
+  },
+  "records": 1383,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_2/2409916_html.parquet": "99af585c5daa88fb32c817b7b5f3a6ab8e7e4af9a1013f7f6a3bc2db3483370b",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_2/metadata/2409916.json": "2b62e9e405518a7032c7a9fd173321c5469cd399ae15dd1737330b82b9e5ae9b"
+  }
+}

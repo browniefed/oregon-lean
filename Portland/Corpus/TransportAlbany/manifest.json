@@ -1,0 +1,21 @@
+{
+  "book": "TransportAlbany",
+  "chunks": [
+    {
+      "count": 2,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_albany_transit_plan_2011",
+      "last": "ODOT city_of_albany_tsp_2010_amended_2011_2013_2015",
+      "sha256": "4a2ab89ad408abe300b5949cf45e66e0cbb698a36a8f07d5b2337c108b4de7be"
+    }
+  ],
+  "distinct": 2,
+  "kinds": {
+    "transport_plan": 2
+  },
+  "records": 2,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_albany_transit_plan_2011.pdf": "b04396f6875aa29fdfcfed5703a76074d8d2cc62a15e1b671821d84cd0c9fc9f",
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_albany_tsp_2010_amended_2011_2013_2015.pdf": "115089dd4dbace8e99cd6696548c6b6c166a555ee7dbc9637c1040cb0e8bbefa"
+  }
+}

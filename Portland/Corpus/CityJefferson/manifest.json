@@ -1,0 +1,23 @@
+{
+  "book": "CityJefferson",
+  "chunks": [
+    {
+      "count": 1125,
+      "file": "000.jsonl",
+      "first": "1.01.010",
+      "last": "Doc 50031760",
+      "sha256": "0bb47e9ab01e7c19e3597b6fb32512367e92dab7db98d7cfb7554b7009614af3"
+    }
+  ],
+  "distinct": 1125,
+  "kinds": {
+    "heading": 135,
+    "history": 11,
+    "secondary": 979
+  },
+  "records": 1125,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/2410137_html.parquet": "8716190c50b93c5b48d5c53b1912b4b447e962c276c303885af995b134f436f2",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/metadata/2410137.json": "320f5b51234f34300fa7726a0baa3a0841dc0ca4fd1541ef36b9e0ec8056d8fb"
+  }
+}

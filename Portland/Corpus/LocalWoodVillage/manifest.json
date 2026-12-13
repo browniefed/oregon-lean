@@ -1,0 +1,20 @@
+{
+  "book": "LocalWoodVillage",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "Publication 446a900b34020638",
+      "last": "Publication 446a900b34020638",
+      "sha256": "f4b2e010a556cfe6bfb72590b48a10bdf51c07afcc7e1b63aef2815dbae3254e"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "local_ocr": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.woodvillageor.gov/wp-content/uploads/COMPREHENSIVE-PLAN-2017-Final.pdf": "446a900b3402063801742668c97829a2bd93fc232633bd0831b8a006a6279472"
+  }
+}

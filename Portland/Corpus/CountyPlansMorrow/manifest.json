@@ -1,0 +1,23 @@
+{
+  "book": "CountyPlansMorrow",
+  "chunks": [
+    {
+      "count": 53,
+      "file": "000.jsonl",
+      "first": "UO 1794/16536",
+      "last": "UO 1794/8744",
+      "sha256": "5a51d3b3df6f33fce775f51b640965fddd992d69ae7ab1fbdd38244336878bd3"
+    }
+  ],
+  "distinct": 53,
+  "kinds": {
+    "link": 50,
+    "planning_archive": 3
+  },
+  "records": 53,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/46a9e87a-fdb0-4de7-b30e-d2d3f64dffca/content": "0b0adc772828b3bc81ebe743544291d0ae73a4955bb92e1465701404c67fb4a6",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/9444255a-c7f1-41af-8066-eeaad6f2bb31/content": "49907546827126ad01c43e99e7596162a804895236a5cd64a9cf2b5d01579ae9",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/bded77ea-bfd5-49c8-98af-ee32dd897ee6/content": "169b1833f88acf83dbe63e1237f41b1526a28d05e6e2667d99ef1a7f76632f90"
+  }
+}

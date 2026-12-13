@@ -1,0 +1,27 @@
+{
+  "book": "LocalGaston",
+  "chunks": [
+    {
+      "count": 8,
+      "file": "000.jsonl",
+      "first": "Publication 5304dec40153db2c",
+      "last": "Publication f79ce36a986d0c7b",
+      "sha256": "406850628c33de90c9a31c33e07986c4c1a14fa3f4ac78f0c4fe61baf28dd5dd"
+    }
+  ],
+  "distinct": 8,
+  "kinds": {
+    "local_ocr": 8
+  },
+  "records": 8,
+  "sources": {
+    "https://www.cityofgaston.com/vertical/sites/%7BA0E7BB59-BA39-470A-B0F2-FDC9E9A25A45%7D/uploads/152.306_Signs.pdf": "aa4d30ba0399334f4b5f7749feb84b968305e0014e4da6a632f2c3c7a26a604b",
+    "https://www.cityofgaston.com/vertical/sites/%7BA0E7BB59-BA39-470A-B0F2-FDC9E9A25A45%7D/uploads/Article_III_Development_Requirements.pdf": "f79ce36a986d0c7b8a8e3d114fd086de51fc2d9d33591ceaa042ee4db1e6baed",
+    "https://www.cityofgaston.com/vertical/sites/%7BA0E7BB59-BA39-470A-B0F2-FDC9E9A25A45%7D/uploads/Article_II_Zones_and_Zoning_Regulations.pdf": "ae8791826b53895d36267a4f7997efa73ddae904737b1df512d4f0e647a79074",
+    "https://www.cityofgaston.com/vertical/sites/%7BA0E7BB59-BA39-470A-B0F2-FDC9E9A25A45%7D/uploads/Comprehensive_Plan_2002.pdf": "7f01038cc5d01efd0a453c97a4466e1ddaa748b86fd683a7b962ea8db53d05c6",
+    "https://www.cityofgaston.com/vertical/sites/%7BA0E7BB59-BA39-470A-B0F2-FDC9E9A25A45%7D/uploads/DevelopmentCodeIndex.pdf": "ea708df851209f0a0ec036d16c50cbe3927a707874c64e58d7e0c72a5e620e3d",
+    "https://www.cityofgaston.com/vertical/sites/%7BA0E7BB59-BA39-470A-B0F2-FDC9E9A25A45%7D/uploads/Ordinance_2012-01_Livestock_Household_Animals.pdf": "5304dec40153db2cb98fbdd29376fc8fb75b9339ade001836d816baa75ada8e5",
+    "https://www.cityofgaston.com/vertical/sites/%7BA0E7BB59-BA39-470A-B0F2-FDC9E9A25A45%7D/uploads/Ordinance_No_2016-001_Marijuana.pdf": "5e7235558ba29dfac497980e85736528a04e8f6f095dfd1f71a0d207bbda21a8",
+    "https://www.cityofgaston.com/vertical/sites/%7BA0E7BB59-BA39-470A-B0F2-FDC9E9A25A45%7D/uploads/Ordinance_No_2018-001_Nuisances.pdf": "e5cf2d253839b8208441314b5a9630b441234b941541074f0b536df56819a12b"
+  }
+}

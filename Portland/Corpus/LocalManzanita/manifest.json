@@ -1,0 +1,37 @@
+{
+  "book": "LocalManzanita",
+  "chunks": [
+    {
+      "count": 17,
+      "file": "000.jsonl",
+      "first": "Publication 21f1b91764ab3264",
+      "last": "Publication e124625d17d44330",
+      "sha256": "3d8f85bf0256db18c92123e559970b287278525e92cd9f46704a2c33fc5f8ec1"
+    }
+  ],
+  "distinct": 17,
+  "kinds": {
+    "local_ocr": 3,
+    "local_pdf": 14
+  },
+  "records": 17,
+  "sources": {
+    "https://ci.manzanita.or.us/wp-content/uploads/2020/03/Ordinance-09-01-park-rules-amended-030514.pdf": "e124625d17d44330bfc73abe1fc51cf6b777f19b9bc4b26f2c143c3e4f2137cc",
+    "https://ci.manzanita.or.us/wp-content/uploads/2020/03/Ordinance-12-01-planned-development-Classic-Cott-010412.pdf": "a59fb15eea1be806f466871113021d25e0cfbe121e43e04b0c1e148b8cfa710b",
+    "https://ci.manzanita.or.us/wp-content/uploads/2020/03/Ordinance-17-01-Smoking-Prohibited-on-City-owned-properties.pdf": "7e47f6f5359919f37249477e3ea1d01a730e1f7674dbbf666fde38bac3a1e92a",
+    "https://ci.manzanita.or.us/wp-content/uploads/2020/03/Ordinance-94-11-Camping-Vehicles-amended-060717.pdf": "2c03ae5d23b75e1a4382ed6bd0beacb0a4fbe812a11bb612cac4da876b9ac124",
+    "https://ci.manzanita.or.us/wp-content/uploads/2020/03/Ordinance09-03-Golf-Carts.pdf": "39806356a2d1080004f6c976f52035df0208911a73b47211780fa1dca6f888d9",
+    "https://ci.manzanita.or.us/wp-content/uploads/2020/03/ord02-01public-rights-of-way.pdf": "7cd2ae280e593432024b3b7e073668d882551d2e5cc855cd330dc572d9f98b29",
+    "https://ci.manzanita.or.us/wp-content/uploads/2020/03/ord08-01-skateboards.pdf": "4483bcceb4edab685467b203a3b426d152d9bf0816464fe98de4c9f621b9b660",
+    "https://ci.manzanita.or.us/wp-content/uploads/2020/03/ord79-6general-nuisances.pdf": "a2c6046dd2b609ae51c71f504913d90f64bfef301a469cf1638a7756ec4d37ff",
+    "https://ci.manzanita.or.us/wp-content/uploads/2020/03/ord90-8operation-of-water-system.pdf": "70cdac6f5d99de601ab4902a406c46c21d010d610a135a9784af0c04fab34aac",
+    "https://ci.manzanita.or.us/wp-content/uploads/2020/03/ord94-2driveways.pdf": "bfbac920a0d2327b519a6f3e9cfcfa8c9c9947a30eb5bd9288f92bfd624891e6",
+    "https://ci.manzanita.or.us/wp-content/uploads/2020/03/ord94-7initiative-referendum.pdf": "6f1f178a87d70c3fc058e5dce3fb652d51ba5a48a900bf91209ffea4f885df3b",
+    "https://ci.manzanita.or.us/wp-content/uploads/2020/03/ord98-02private-financing-of-public-improvements.pdf": "4bce09f665122bdb9e8a8d1a1e56bf80e8e1967f0703e45cd3126d2b43a8d3e5",
+    "https://ci.manzanita.or.us/wp-content/uploads/2021/04/11-Ordinance-20-03-Recology-Franchise.pdf": "21f1b91764ab3264b8d90f0b80bb9ca5426a58fb0adeeefd7ab48484ea86b087",
+    "https://ci.manzanita.or.us/wp-content/uploads/2021/04/Ordinace-16-03-Transient-Lodging-Taxes.pdf": "80fc58ee4dc7e3723f19a42c32f36bd08926e352bbb53e0eea65f00c7a271cd3",
+    "https://ci.manzanita.or.us/wp-content/uploads/2025/09/Ordinance-10-03.pdf": "c2b5313692cbf659788bad703a6e60fe4c5a10a3432b17275a2f6fca44dde9ef",
+    "https://ci.manzanita.or.us/wp-content/uploads/2025/11/Ordinance-Signed-21-06.pdf": "aad75843d3a96080cd03dbd723f74e7e76c2ede004c977aa4112426b06669f68",
+    "https://ci.manzanita.or.us/wp-content/uploads/2026/03/ORD-26-01.pdf": "939a47ffb3a41a045257b06353f01d456a8a07b8823b56cc6061acb8d5d51d00"
+  }
+}

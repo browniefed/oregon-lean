@@ -1,0 +1,20 @@
+{
+  "book": "TransportCornelius",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_cornelius_tsp_2018",
+      "last": "ODOT city_of_cornelius_tsp_2018",
+      "sha256": "a25b56ea2d3953dcf1a86e64c0c8e379f1abacbb2db951317aaaa9df7c1fd271"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_cornelius_tsp_2018.pdf": "5530d2ace9452b695d2ce6065393a26b590f2dc3f83b6e53faaefbbbaa5564b8"
+  }
+}

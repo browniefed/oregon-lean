@@ -1,0 +1,23 @@
+{
+  "book": "PlansOakridge",
+  "chunks": [
+    {
+      "count": 5,
+      "file": "000.jsonl",
+      "first": "UO 1794/21788",
+      "last": "UO 1794/4310",
+      "sha256": "c044d4b98c13229ea0db7d081df078c6a120c6ae08030c5d57e6b259d6de731f"
+    }
+  ],
+  "distinct": 5,
+  "kinds": {
+    "link": 3,
+    "planning_archive": 2
+  },
+  "records": 5,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/2d62a12b-ddcd-47fd-8784-b3ef7ad01a5f/content": "5e216e34637e04b06d091de5c057603330993f456f50a590551567da6c71b9c1",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/3b8d0190-e768-40ca-89f3-836642c52c9e/content": "bc5202d79fb8eb70920dcda4762d2e58c492f86d60fa46c90ac60aecfb0591fa",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/e11571f4-9a25-40fd-ab69-3af8124ffa34/content": "992740ff2c08364891ccffac4f16381bcc94b8a3327fd390960c5a0d8df70946"
+  }
+}

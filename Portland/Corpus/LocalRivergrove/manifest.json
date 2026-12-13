@@ -1,0 +1,28 @@
+{
+  "book": "LocalRivergrove",
+  "chunks": [
+    {
+      "count": 8,
+      "file": "000.jsonl",
+      "first": "Publication 017bc5d35c694735",
+      "last": "Publication 9560ca4d9ab28cfd",
+      "sha256": "a128efcf8c17cb378398ff0ed3f3a2eed5591f9dc7c6f622c04cddd439d11474"
+    }
+  ],
+  "distinct": 8,
+  "kinds": {
+    "local_ocr": 5,
+    "local_pdf": 3
+  },
+  "records": 8,
+  "sources": {
+    "https://www.cityofrivergrove.org/wp-content/uploads/CityofRivergroveCharter.pdf": "9560ca4d9ab28cfd67fafd265826d67f69ac44f9d1ecb6ff26edd79a2d6039ad",
+    "https://www.cityofrivergrove.org/wp-content/uploads/FINALSignedOrdinance89-2018TreeCutting.pdf": "0d03333971939c557baa1173b586fb8925906219ed5bf61aaa78a6749a0c253d",
+    "https://www.cityofrivergrove.org/wp-content/uploads/Ordinance-57-93-Siting-of-Manufactured-Homes.pdf": "017bc5d35c694735062781681bbc40e21db34030f4880e8975c6442bdc2f9a1d",
+    "https://www.cityofrivergrove.org/wp-content/uploads/Ordinance-70-2001w-Cover-and-AddendumB.pdf": "3344f7efb7ca15507027165be3a8a76d993c6874128e9d89b9ea286949dbd65e",
+    "https://www.cityofrivergrove.org/wp-content/uploads/OrdinanceNo.88-2017Docks.pdf": "3ef5cf50f69cba9aff1080b9068cf9db4dce9547948c0c9ace0ef731a6089057",
+    "https://www.cityofrivergrove.org/wp-content/uploads/RLDOComposite-with-cover.pdf": "2c1b7959a000ea69f73a7d2552f8f16f30f8b89176a1483a20d5f0ab8d574e36",
+    "https://www.cityofrivergrove.org/wp-content/uploads/ordinance-81-2011-rivergrove-sign-ordinance-12_march_2012.pdf": "1ae8f86169b3559d8ebb06734082dc13a43073f279d83f0b973b8396b9569595",
+    "https://www.cityofrivergrove.org/wp-content/uploads/rivergrove_comprehensive_plan_amendment-6-13-11with2010census.pdf": "3f1d6b9359510575ab5b07f23b17227591fb6afae56b1a99d89ea7e4a0a3d7a5"
+  }
+}

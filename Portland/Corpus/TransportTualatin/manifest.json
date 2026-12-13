@@ -1,0 +1,20 @@
+{
+  "book": "TransportTualatin",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_tualatin_tsp_2025",
+      "last": "ODOT city_of_tualatin_tsp_2025",
+      "sha256": "5d8bb854f65e7c71aa777a2c99ddde3ac04963ce3dc723502c36b1b4e3ae6a6c"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_tualatin_tsp_2025.pdf": "f7cff86dd5adbadd12f0aee4766ed73b15251deb25695430f0c4e980457a8556"
+  }
+}

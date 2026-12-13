@@ -1,0 +1,20 @@
+{
+  "book": "TransportScio",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_scio_tsp_1993",
+      "last": "ODOT city_of_scio_tsp_1993",
+      "sha256": "d2a97af5ff94359d348eb263e10741e13b89807f7c9a5e653450911bbb20708a"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_scio_tsp_1993.pdf": "a97fee31f79967e28714478e77cd281a55d43e10a2fc70dfc064d1c7e08894cf"
+  }
+}

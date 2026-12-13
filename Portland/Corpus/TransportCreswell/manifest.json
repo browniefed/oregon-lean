@@ -1,0 +1,20 @@
+{
+  "book": "TransportCreswell",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_creswell_tsp_1998",
+      "last": "ODOT city_of_creswell_tsp_1998",
+      "sha256": "b9f1bfdf33e23a966f3ba0275ab1a7afe21aaf467ef769805174aec8cbacf088"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_creswell_tsp_1998.pdf": "27e905d677b83ab65f9139351947f090870e3512085b8cb9220100a27f683d04"
+  }
+}

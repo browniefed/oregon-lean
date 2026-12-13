@@ -1,0 +1,21 @@
+{
+  "book": "CityAstoria",
+  "chunks": [
+    {
+      "count": 1013,
+      "file": "000.jsonl",
+      "first": "1.000",
+      "last": "Doc Water_Service_Regulations",
+      "sha256": "fbe14ebe1b58446a37e52cb5181491f4759465eaa9a785d5f516cf21dc5eadf3"
+    }
+  ],
+  "distinct": 1009,
+  "kinds": {
+    "history": 36,
+    "secondary": 977
+  },
+  "records": 1013,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_3/2409744_html.parquet": "62c7a430fc2b540da0a2b54435cded3ec9633815166e1e9518546baafb9614a6"
+  }
+}

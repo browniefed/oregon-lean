@@ -1,0 +1,21 @@
+{
+  "book": "PlansSeneca",
+  "chunks": [
+    {
+      "count": 2,
+      "file": "000.jsonl",
+      "first": "UO 1794/4521",
+      "last": "UO 1794/9345",
+      "sha256": "070a56f60cb5f7bf423e3560bd10977dd1f8b5b4cce195b292d2632f97f0fcf9"
+    }
+  ],
+  "distinct": 2,
+  "kinds": {
+    "planning_archive": 2
+  },
+  "records": 2,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/f4b30e96-ee84-450e-a4ae-5ed0e762fbac/content": "510fb379f59ea128dc3180cfb884645d12fa8edb4c940b2629efe4a3fa1abda3",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/ff7f0d9f-cbc3-4beb-b1b1-9adf7ed523a3/content": "735337ea506f0fc8df240e560b0ff8907e61ff70c0bba6445fa467e69f45726b"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "book": "PlansMillCity",
+  "chunks": [
+    {
+      "count": 17,
+      "file": "000.jsonl",
+      "first": "UO 1794/15968",
+      "last": "UO 1794/21926",
+      "sha256": "00c61b95fe7714ace8b2e104f009ac7693ace7b6a0ef40decb3eb7b92b317345"
+    }
+  ],
+  "distinct": 17,
+  "kinds": {
+    "link": 17
+  },
+  "records": 17,
+  "sources": {}
+}

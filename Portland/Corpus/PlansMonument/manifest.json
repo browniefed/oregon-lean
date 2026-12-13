@@ -1,0 +1,22 @@
+{
+  "book": "PlansMonument",
+  "chunks": [
+    {
+      "count": 3,
+      "file": "000.jsonl",
+      "first": "UO 1794/15012",
+      "last": "UO 1794/9260",
+      "sha256": "251e8a208ee3e8e007342a813b853cee8d5e3c149df21e66d59fc45f27337cfb"
+    }
+  ],
+  "distinct": 3,
+  "kinds": {
+    "link": 1,
+    "planning_archive": 2
+  },
+  "records": 3,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/a1f84914-a210-4c33-8db3-1a19851b4ec8/content": "bf7fef32b6c6dd3a015789a2113cc28b536b189f10ee8d646abff379be5186e8",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/f40d0299-6dd3-4aca-9cfb-0d9dde28a597/content": "f4f7bbb53875f5d8403d6b336a8136aa73fa4dfbd4db635a24c31f3cc4a96006"
+  }
+}

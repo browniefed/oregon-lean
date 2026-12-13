@@ -1,0 +1,23 @@
+{
+  "book": "CityPendleton",
+  "chunks": [
+    {
+      "count": 681,
+      "file": "000.jsonl",
+      "first": "10.01",
+      "last": "Doc 82913847",
+      "sha256": "fde7f97f7b9aa8cb159b0880faeea13b04fde9b0deb4cc5331a75b376b3b2d01"
+    }
+  ],
+  "distinct": 681,
+  "kinds": {
+    "heading": 39,
+    "history": 6,
+    "secondary": 636
+  },
+  "records": 681,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/2411399_html.parquet": "8c89541fffb2f4424000c491df2a9385610344b1cc391d91a9251e98df7c98cf",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/metadata/2411399.json": "6d8cd56276849769f0f57c591dbbe97e295f55ffa9fbd285340ab765c87e0aff"
+  }
+}

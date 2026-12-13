@@ -1,0 +1,24 @@
+{
+  "book": "PlansSeaside",
+  "chunks": [
+    {
+      "count": 8,
+      "file": "000.jsonl",
+      "first": "UO 1794/14486",
+      "last": "UO 1794/5069",
+      "sha256": "2ff1d2f211b41cdd1d5b3601287d188d42ba4bda04973bbbade9f4c4d2c4f027"
+    }
+  ],
+  "distinct": 8,
+  "kinds": {
+    "link": 5,
+    "planning_archive": 3
+  },
+  "records": 8,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/673d5b93-2a1f-4a28-9c55-b3d40009f75b/content": "61af329775995046c0117960da79b3e9361219e9cfb081c59a80e6947f1e71a3",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/a40fa681-4769-459f-afab-ab2682dad1e2/content": "e066a49a2254e8b5791125e19cd3216f698c59d63b75b16badf49313fabd9769",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/f7525dfb-10b2-4085-984f-ed99c2144d75/content": "033bb1027cddf40fb11fc480a4b922954491b76e79fdd479837db7d7419ac7c1",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/fd2682af-7eed-4652-9822-afa50a8c8a6a/content": "e345926dfede2141ade4ea8e598856bdf3bf2596b27dfc6a966fdb7dce14ba8c"
+  }
+}

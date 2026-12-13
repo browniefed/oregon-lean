@@ -1,0 +1,28 @@
+{
+  "book": "LocalWestfir",
+  "chunks": [
+    {
+      "count": 8,
+      "file": "000.jsonl",
+      "first": "Publication 3bba23294af6c927",
+      "last": "Publication ee0e0c9ab7632485",
+      "sha256": "24814dcf6a8a65a1d74f0e249dfa6fe6cacc6630cf05a6368a40baf325b14fd4"
+    }
+  ],
+  "distinct": 8,
+  "kinds": {
+    "local_ocr": 7,
+    "local_pdf": 1
+  },
+  "records": 8,
+  "sources": {
+    "https://www.ci.westfir.or.us/wp-content/uploads/2015/07/Ordinance-120-Animals.pdf": "9cd4f274289735c64908a92fbb937abbbc1114aa284d533157cc77d476a48272",
+    "https://www.ci.westfir.or.us/wp-content/uploads/2015/07/Ordinance-138-Nuisances.pdf": "8223121c52aabe474f3f34c788928a0e34dcc60564b88a53627d34f9391b125b",
+    "https://www.ci.westfir.or.us/wp-content/uploads/2015/07/Ordinance-139-Amends-138.pdf": "ee0e0c9ab763248561555580067d28126cd4a291a625b8b0ca189c1ff944dc6a",
+    "https://www.ci.westfir.or.us/wp-content/uploads/2021/03/Ordinance-20.pdf": "93eabcfa41d7adacbcdb937939a794ff9dc734cfe1b3ece28fde6b7ca7e92a12",
+    "https://www.ci.westfir.or.us/wp-content/uploads/2022/01/Ordinance-141-Camping-Parking-Littering.pdf": "81cf4a467faea0e8b6da4e2bdbebc3e127c459f984a01acc8ee636c25f0b3c67",
+    "https://www.ci.westfir.or.us/wp-content/uploads/2022/01/Ordinance-142-Outdoor-Burning-repeals-137.pdf": "e6a1de5dae9285f5a404e61109d2398f267d17c5333e111e5e30fc62533d269f",
+    "https://www.ci.westfir.or.us/wp-content/uploads/2022/04/Ordinance-143-Noise.pdf": "69de9ee2e1dd1cb2b753b5bfc79d107253b4b81e033c6a301c29e8e94bea2d9b",
+    "https://www.ci.westfir.or.us/wp-content/uploads/2023/02/Ordinance-136-Business-License-Repeals-126.pdf": "3bba23294af6c927af1649c0211e8c5c8697c5ffec867dbcc273deaeac4f3827"
+  }
+}

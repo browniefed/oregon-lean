@@ -1,0 +1,20 @@
+{
+  "book": "TransportPowers",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_powers_te_1994",
+      "last": "ODOT city_of_powers_te_1994",
+      "sha256": "83a53a0043ed6a08984ec9f5e9a3cc2f42ae8a2ecb3af69cbcf8efb0db629ade"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_powers_te_1994.pdf": "b3468eb2d167db91c819a89ed4d53e45fc8ccc41bfdd0fecc6d232561b407309"
+  }
+}

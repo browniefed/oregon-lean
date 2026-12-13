@@ -1,0 +1,22 @@
+{
+  "book": "PlansBrownsville",
+  "chunks": [
+    {
+      "count": 4,
+      "file": "000.jsonl",
+      "first": "UO 1794/15533",
+      "last": "UO 1794/9348",
+      "sha256": "a4e0c4267a70901bd7d35f5a15d18bf41d82d6b9ea2c7af6e900cce2c4dfd3f2"
+    }
+  ],
+  "distinct": 4,
+  "kinds": {
+    "link": 2,
+    "planning_archive": 2
+  },
+  "records": 4,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/1e3acb95-868a-4a18-9acc-f7cfe7ab2936/content": "69a58474c0d83368ae134f02e48f8b3c357c97754a86ebf3fb556d16eed15c87",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/26c23b8f-7410-4ef8-9cf8-cd4d36482a7b/content": "9bbab3393e356745101ac3582718f6d2611110742d2c841c173656eb496b2896"
+  }
+}

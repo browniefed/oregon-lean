@@ -1,0 +1,21 @@
+{
+  "book": "TransportIdanha",
+  "chunks": [
+    {
+      "count": 2,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_idanha_te_2000",
+      "last": "ODOT city_of_idanha_trans_study_2005",
+      "sha256": "028b4ec20bb040eae1ee31e8f6c004c8a7c83564ad992a088dd811d16852aa6b"
+    }
+  ],
+  "distinct": 2,
+  "kinds": {
+    "transport_plan": 2
+  },
+  "records": 2,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_idanha_te_2000.pdf": "44f574b2a17a4d6d58d650b9f5efddd9d0d374f9a27f682f60a9013902626524",
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_idanha_trans_study_2005.pdf": "dad9bb1bc1fae6aa987c394d53313573c59e3f677e514c5d62a46a3f07b18b8d"
+  }
+}

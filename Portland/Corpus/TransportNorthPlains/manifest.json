@@ -1,0 +1,20 @@
+{
+  "book": "TransportNorthPlains",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_north_plains_tsp_2019",
+      "last": "ODOT city_of_north_plains_tsp_2019",
+      "sha256": "721f04c89b7d80dbab864f662e84f3bd9fa5ca9e08ad4f6148b2fd4d1d091a53"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_north_plains_tsp_2019.pdf": "d5be936d855489b71a4269730d346be7c51d72b01f9fe236f80daac119a9e143"
+  }
+}

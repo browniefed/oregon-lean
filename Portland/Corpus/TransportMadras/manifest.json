@@ -1,0 +1,20 @@
+{
+  "book": "TransportMadras",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_madras_tsp_2019",
+      "last": "ODOT city_of_madras_tsp_2019",
+      "sha256": "ec638ca59d02c8a7eb288e6290c46dbb4d5def9edd4be18db7ed7ad6e3842480"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_madras_tsp_2019.pdf": "67edccfb51a607148a39e2452f43e0fa35a1c355d681b63b155e0389bca6be86"
+  }
+}

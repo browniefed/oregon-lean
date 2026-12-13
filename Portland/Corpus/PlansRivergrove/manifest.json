@@ -1,0 +1,23 @@
+{
+  "book": "PlansRivergrove",
+  "chunks": [
+    {
+      "count": 4,
+      "file": "000.jsonl",
+      "first": "UO 1794/16059",
+      "last": "UO 1794/21912",
+      "sha256": "7a32ee33731ca515253932d83ebb436b722a1f2a15467f297fc1ee3a2f119ae3"
+    }
+  ],
+  "distinct": 4,
+  "kinds": {
+    "link": 1,
+    "planning_archive": 3
+  },
+  "records": 4,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/61c31be5-1f6b-4021-b053-17e21f4ca409/content": "23c92f1552a89ad6ba42b3ea0e6ac76e0a526f6f3be3e85d88c69b0d4cf22372",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/956f6bff-b47e-413d-b31b-5e05c10ea953/content": "457645b2d53117f0104c03aad56be41d1b459a9fbf5a88e333df6241748fbe76",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/c8af488c-261f-4eee-9eab-222ed74e801a/content": "355f3f9afd556e623a7990ffbc485aa367469d23f0d7f574d554b61288639a6b"
+  }
+}

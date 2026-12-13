@@ -1,0 +1,22 @@
+{
+  "book": "CityJoseph",
+  "chunks": [
+    {
+      "count": 754,
+      "file": "000.jsonl",
+      "first": "10.01",
+      "last": "Doc 0-0-0-996",
+      "sha256": "514f96a0042fc63cc136afa4f3399b27d86b32ae2b5dda1496237721c617f445"
+    }
+  ],
+  "distinct": 754,
+  "kinds": {
+    "heading": 73,
+    "secondary": 681
+  },
+  "records": 754,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/2410150_html.parquet": "5d25a0f0c384e053ecc05df0472bc8ac17983cafbd2ecdcfb9c756090f201f2c",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/metadata/2410150.json": "1bfbb14b57489f8e4d237d7870a8c096c753624712487b90999dfbb369e9df9c"
+  }
+}

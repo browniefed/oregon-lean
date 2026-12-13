@@ -1,0 +1,24 @@
+{
+  "book": "CityOntario",
+  "chunks": [
+    {
+      "count": 1398,
+      "file": "000.jsonl",
+      "first": "1-1-1",
+      "last": "Doc TIT9TRRE_CH8IMVE",
+      "sha256": "9a3bc5b845040405d54a8ca1dc1f3df51c006364ae1accbb5312ca167b775c45"
+    }
+  ],
+  "distinct": 1398,
+  "kinds": {
+    "heading": 105,
+    "history": 7,
+    "missing_body": 980,
+    "secondary": 306
+  },
+  "records": 1398,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/2411324_html.parquet": "ecc5f81965f5d5fe1ed635b4e6208924a1fe2c50cc88d3f3fe4d9665618a544d",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/metadata/2411324.json": "d5c036cc6c0e5cc0a37f152379f62a55557b78aa508b02325197d52bdf277734"
+  }
+}

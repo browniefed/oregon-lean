@@ -1,0 +1,20 @@
+{
+  "book": "CountyTransportHarney",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT county_of_harney_tsp_2001",
+      "last": "ODOT county_of_harney_tsp_2001",
+      "sha256": "c4e4b0e5a4b0b7f2797c79051e541a12f761dce528beee720d6883ad96271d5a"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/county/county_of_harney_tsp_2001.pdf": "b71cde5d1eded9019a69b1be2f7f5b0c2f24c0fb0e1184de0ab74ebf4e85035d"
+  }
+}

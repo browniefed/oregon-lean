@@ -1,0 +1,20 @@
+{
+  "book": "TransportYachats",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_yachats_te_1990",
+      "last": "ODOT city_of_yachats_te_1990",
+      "sha256": "0f9c01a953b7a3ea99bf68a1547e9f0957ec901a32c4c0b7a770f5c022302d5e"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_yachats_te_1990.pdf": "f1f7e0e0b6b36cab96ca39dcad3e97512cf44cfa20f7bac3114055c2ca083116"
+  }
+}

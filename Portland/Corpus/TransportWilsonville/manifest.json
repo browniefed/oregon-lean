@@ -1,0 +1,20 @@
+{
+  "book": "TransportWilsonville",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_wilsonville_tsp_amended_2016",
+      "last": "ODOT city_of_wilsonville_tsp_amended_2016",
+      "sha256": "715266417e56300b024d318ae966816982eabd62a760e42129e420fc06fa89f5"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_wilsonville_tsp_amended_2016.pdf": "19a0ccaaf72cf3595a0ad086cd9f842b7d254627b76fa93e789aea22d3ae3a77"
+  }
+}

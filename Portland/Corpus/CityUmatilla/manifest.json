@@ -1,0 +1,23 @@
+{
+  "book": "CityUmatilla",
+  "chunks": [
+    {
+      "count": 932,
+      "file": "000.jsonl",
+      "first": "1-1-1",
+      "last": "Doc SUHITA",
+      "sha256": "2bee0eeb910a144d07d48ec6c1228a0445e9998023a52c6be4e41762a6f52208"
+    }
+  ],
+  "distinct": 932,
+  "kinds": {
+    "heading": 117,
+    "history": 4,
+    "missing_body": 425,
+    "secondary": 386
+  },
+  "records": 932,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_3/2412127_html.parquet": "ef98cb59960599311a5db45402f95b93a8adbe6da16bd57dc7ef5aa209b743d9"
+  }
+}

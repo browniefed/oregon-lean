@@ -1,0 +1,20 @@
+{
+  "book": "TransportUnity",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_unity_tsp_2001",
+      "last": "ODOT city_of_unity_tsp_2001",
+      "sha256": "05c4d1a8f247c92b92eb627da89262642dc38525c67bd6eb367b1985760de276"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_unity_tsp_2001.pdf": "4693f2c33b3b5f47c05ddf306d3a549efcbbf165cfaffecad5afc3c9f94b30dc"
+  }
+}

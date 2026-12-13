@@ -1,0 +1,21 @@
+{
+  "book": "LocalArlington",
+  "chunks": [
+    {
+      "count": 2,
+      "file": "000.jsonl",
+      "first": "Publication 315ba9c09918db0a",
+      "last": "Publication ec954b1dd2c1ddb4",
+      "sha256": "416972acef5eb55cc1332407223fef23e98e0da629cf977916d5c93d6778e745"
+    }
+  ],
+  "distinct": 2,
+  "kinds": {
+    "local_pdf": 2
+  },
+  "records": 2,
+  "sources": {
+    "https://cityofarlingtonoregon.com/wp-content/uploads/2025/09/9-11-25-City-of-Arlington-recinds-Res-No.-748.pdf": "315ba9c09918db0ab19c41a78e68db15254d2f31e6d6921ab9c55363fd42089e",
+    "https://cityofarlingtonoregon.com/wp-content/uploads/2026/07/8-12-25-Arlington-Charter-Final-Version-2009.pdf": "ec954b1dd2c1ddb4b60691457653e2cb9cce5762f45d330aaa1d88ddb3fa6530"
+  }
+}

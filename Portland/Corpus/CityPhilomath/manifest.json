@@ -1,0 +1,23 @@
+{
+  "book": "CityPhilomath",
+  "chunks": [
+    {
+      "count": 928,
+      "file": "000.jsonl",
+      "first": "1.01.010",
+      "last": "Doc 46909983",
+      "sha256": "6c7ee344b017811ef87e3fe6bfc81f4eb3115a1ea768baac30cf30b1f7e632ec"
+    }
+  ],
+  "distinct": 928,
+  "kinds": {
+    "heading": 123,
+    "history": 5,
+    "secondary": 800
+  },
+  "records": 928,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_2/2411413_html.parquet": "3abb0accfca1fa2e252e74fdefc438a1a8622dd1464a5fdba589766361ef7d4b",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_2/metadata/2411413.json": "b5bffea1cd85855bb35fd0a3d4f58089ec0652af115ce0a8b2c152338db6e361"
+  }
+}

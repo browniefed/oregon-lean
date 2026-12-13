@@ -1,0 +1,23 @@
+{
+  "book": "CityHalsey",
+  "chunks": [
+    {
+      "count": 842,
+      "file": "000.jsonl",
+      "first": "1.01.010",
+      "last": "Doc 50092479",
+      "sha256": "0435e455393599378bf96cf0511def1bd1c4876e17ccd5ff7f1dffd1894f5712"
+    }
+  ],
+  "distinct": 842,
+  "kinds": {
+    "heading": 131,
+    "history": 2,
+    "secondary": 709
+  },
+  "records": 842,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_2/2410690_html.parquet": "f2d04028d23067ad72998b6033116b7a506cd756b30254226bc95c97511275c7",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_2/metadata/2410690.json": "0abc563e8aa168ad36f6d6e720fa2c46da2bb01e323c35010216985dc9c16caf"
+  }
+}

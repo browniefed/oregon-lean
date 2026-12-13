@@ -1,0 +1,18 @@
+{
+  "book": "PlansJoseph",
+  "chunks": [
+    {
+      "count": 5,
+      "file": "000.jsonl",
+      "first": "UO 1794/15989",
+      "last": "UO 1794/17395",
+      "sha256": "cc10ce60fa7ff78c30981146fda68fd7be78967afae74f0890a061409fd86298"
+    }
+  ],
+  "distinct": 5,
+  "kinds": {
+    "link": 5
+  },
+  "records": 5,
+  "sources": {}
+}

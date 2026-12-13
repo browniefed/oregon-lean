@@ -1,0 +1,21 @@
+{
+  "book": "TransportJoseph",
+  "chunks": [
+    {
+      "count": 2,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_joseph_bike_ped_plan_2009",
+      "last": "ODOT city_of_joseph_tsp_2001",
+      "sha256": "27b30cd4f52d78d00a7649b1b557b32f7794804b1e9004b32603743680ad85bd"
+    }
+  ],
+  "distinct": 2,
+  "kinds": {
+    "transport_plan": 2
+  },
+  "records": 2,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_joseph_bike_ped_plan_2009.pdf": "a3b7b0bcc3f011e4d2af9022e53e43fdbf5256332dbdb2df4d28725d1819a7fa",
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_joseph_tsp_2001.pdf": "2c871bdebd9cb39b501a5b4accf8170077954a8fca9bb1ff9d6a71865da2a674"
+  }
+}

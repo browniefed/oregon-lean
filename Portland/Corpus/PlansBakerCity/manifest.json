@@ -1,0 +1,23 @@
+{
+  "book": "PlansBakerCity",
+  "chunks": [
+    {
+      "count": 10,
+      "file": "000.jsonl",
+      "first": "UO 1794/13684",
+      "last": "UO 1794/9273",
+      "sha256": "2c86e0bd9b24e1dc91dd1ba06b7cd609be04f4318a879ef3f2ca49829ad11174"
+    }
+  ],
+  "distinct": 10,
+  "kinds": {
+    "link": 7,
+    "planning_archive": 3
+  },
+  "records": 10,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/60d849d0-0578-427c-8e5d-14b5f119d6f0/content": "689f30d589205c1911ca37deb67dc5d7c2b216ea0c59e246d02a674e4c733abd",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/d20dd79c-628e-4924-b794-8f2170b17158/content": "ac5de08b51073d05ca225e57711a4c41c688ae29fca0aafbb114253135c02485",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/fca93381-57c7-4d20-b912-896ad3622665/content": "8dc508c5a6fc94fb36ddf3a5fccae7bfadba65bf34bc7fa7fb2fd27050bd8d3e"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "book": "CityHermiston",
+  "chunks": [
+    {
+      "count": 1040,
+      "file": "000.jsonl",
+      "first": "10.01",
+      "last": "Doc 50112584",
+      "sha256": "2acc336e07270e6684343fc69f0405fec99b985d993d64aa6812e421de3859dc"
+    },
+    {
+      "count": 252,
+      "file": "001.jsonl",
+      "first": "Doc 50112585",
+      "last": "Doc 51073993",
+      "sha256": "bcd597823c074a5b76119a1e7f47c5cfcd08386129bea0d75efed939c5af1e47"
+    }
+  ],
+  "distinct": 1292,
+  "kinds": {
+    "heading": 181,
+    "history": 56,
+    "secondary": 1055
+  },
+  "records": 1292,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_2/2410748_html.parquet": "c6494cb88fe6ab7d45fe5f94f40c2634f48c928f876e39105f080a859e741a5a",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_2/metadata/2410748.json": "e3bf86b8a3940aa397f115bcd5e3828d72ca27fa30c47b236b7b644dbda1cc40"
+  }
+}

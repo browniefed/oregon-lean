@@ -1,0 +1,20 @@
+{
+  "book": "TransportPortOrford",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_port_orford_tsp_2002",
+      "last": "ODOT city_of_port_orford_tsp_2002",
+      "sha256": "01d295ac4b38b898572369475b679b73648d03326ec196673b266d48efc7a018"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_port_orford_tsp_2002.pdf": "00dc8354e96a8832a4451bca4212ffd3ef87d5f2371f89943e9efe276d35e01f"
+  }
+}

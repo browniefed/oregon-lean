@@ -1,0 +1,32 @@
+{
+  "book": "PlansEugene",
+  "chunks": [
+    {
+      "count": 59,
+      "file": "000.jsonl",
+      "first": "UO 1794/13825",
+      "last": "UO 1794/5627",
+      "sha256": "483da22f47e1b583b265857cefea3108cf39f91fc8ebdd538201b560cd202aa3"
+    },
+    {
+      "count": 1,
+      "file": "001.jsonl",
+      "first": "UO 1794/9637",
+      "last": "UO 1794/9637",
+      "sha256": "df0218f2dc452d01455c177a4699d7e9c68f71696efd05ec35c4317e80a9b124"
+    }
+  ],
+  "distinct": 60,
+  "kinds": {
+    "link": 56,
+    "planning_archive": 4
+  },
+  "records": 60,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/a191a866-64ee-4c36-b972-2f8b10ab4fbd/content": "e7a6035ff29b0c782dbc6f2e3e4c87583bd17b2278c48d23d4b2f211b393a9a4",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/a64992a9-5560-472c-ad8e-19e0ccb528db/content": "d2ca796ed2c8c9a19742d040ca38d0f686f52c717d60f6c33375e66f2da0d40d",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/b5d0d3fa-c13e-464a-bfaa-35fe5bd22ee2/content": "196109e5305779f647a8bb27e943974eecfb860f8cceef731a1c225cf94259a2",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/f050fd10-9382-47b0-9786-4bed889bd144/content": "f649bb7efafc1ef87520b4164f7438412a1b3065a73bbd90996eae9eb42bbc82",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/f41f2b89-6de9-4803-9d1d-a4a1f5f2a07c/content": "28866f17885f5c331c818ca441962e667caca7ff9b4d49562d833c2d64ed43b2"
+  }
+}

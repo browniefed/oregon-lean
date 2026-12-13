@@ -1,0 +1,20 @@
+{
+  "book": "TransportMoro",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_moro_te_1978",
+      "last": "ODOT city_of_moro_te_1978",
+      "sha256": "78730a86a757d234cf53b30b37cf60ee1e83d602c9f85083eafd501d42aadb5c"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_moro_te_1978.pdf": "edc44238f597862d134c04400c49ec226cba10ca41e1f6e3befb8171d5c0a143"
+  }
+}

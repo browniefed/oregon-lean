@@ -1,0 +1,22 @@
+{
+  "book": "PlansDunesCity",
+  "chunks": [
+    {
+      "count": 11,
+      "file": "000.jsonl",
+      "first": "UO 1794/13796",
+      "last": "UO 1794/9200",
+      "sha256": "fa9b1eb6e4454f6a713ac709b09f10a976c07c2b95776fc6d6fdfef7d25bc172"
+    }
+  ],
+  "distinct": 11,
+  "kinds": {
+    "link": 9,
+    "planning_archive": 2
+  },
+  "records": 11,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/41e85204-68fe-4ea0-982e-93a1305c6abc/content": "95225a0370efb99162925ec94b60d37c5db2fe03391ff652e9d3dfb9c81327d6",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/bd258cda-9abe-4a3f-b5ca-99de8a851b6f/content": "3a87ffa940a1b6d216791fdc45707c7ecebac217f3f37a76b1b92b9cc4e669bc"
+  }
+}

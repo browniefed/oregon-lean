@@ -1,0 +1,20 @@
+{
+  "book": "TransportScappoose",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_scappoose_tsp_1997",
+      "last": "ODOT city_of_scappoose_tsp_1997",
+      "sha256": "5cdbafba762c8dc2f8face29158446d55af463aaf62420a8a08e3637dadac89b"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_scappoose_tsp_1997.pdf": "42acf1b8d5fbd9ce1520a5b552d39c73381fad4a5d4d9dde07909cbc82727c3e"
+  }
+}

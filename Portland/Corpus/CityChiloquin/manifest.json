@@ -1,0 +1,23 @@
+{
+  "book": "CityChiloquin",
+  "chunks": [
+    {
+      "count": 458,
+      "file": "000.jsonl",
+      "first": "1.04.010",
+      "last": "Doc TIT9PUPEMOWE_CH9.40PUNU",
+      "sha256": "c360553e2ade329d682a76f142193cf17c14118b2bced3adad7ee2bc011c2473"
+    }
+  ],
+  "distinct": 458,
+  "kinds": {
+    "heading": 2,
+    "history": 1,
+    "secondary": 455
+  },
+  "records": 458,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/2409451_html.parquet": "9a4087597932f2f9bb2948992340aa7763c930cdf1b1674fdd71c630388a7b52",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/metadata/2409451.json": "67f5df3051e17d75de27f4d1d2ccabd593dbafedd3dc7aa47b3d1ff7bfe71c7f"
+  }
+}

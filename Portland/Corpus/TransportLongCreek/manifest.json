@@ -1,0 +1,20 @@
+{
+  "book": "TransportLongCreek",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_long_creek_tsp_1997",
+      "last": "ODOT city_of_long_creek_tsp_1997",
+      "sha256": "64bffc090baa9ac52543339778466b17faaad2f42ebb3e50c34bbf1f70f0f539"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_long_creek_tsp_1997.pdf": "6d670f155d7262f55fe309db0b6c73832a5ae229fd06ebcef68fbb0e9381019e"
+  }
+}

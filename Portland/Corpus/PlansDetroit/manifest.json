@@ -1,0 +1,23 @@
+{
+  "book": "PlansDetroit",
+  "chunks": [
+    {
+      "count": 4,
+      "file": "000.jsonl",
+      "first": "UO 1794/16003",
+      "last": "UO 1794/21226",
+      "sha256": "4b57596175fc505c9b9f66e6022857901f02c4fc3f19252724a7bc8c818a7daf"
+    }
+  ],
+  "distinct": 4,
+  "kinds": {
+    "link": 1,
+    "planning_archive": 3
+  },
+  "records": 4,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/16592eb5-c82d-4ac8-8a20-e68a564fe9a5/content": "d5aa136b3d36dbc5feeb8adbc6bcb02a62eb2eb4f0aa6f810648149018d73367",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/75968ac8-2ed4-4785-9a98-14f44bc458be/content": "8cb023025f6a77f7136e393bceb9c9ec5aabd683c28c6ffec8bfc88ca3c92835",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/acd378ee-d32b-4d7a-a84e-5337dbeab120/content": "f8653722eccc37fa2421153c965207e1417209753a782d34740f5400c8701029"
+  }
+}

@@ -18,6 +18,168 @@
       "other_edition_only": 0,
       "zoning_chapter_only": 0
     },
+    "CityAmity": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 28,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityAstoria": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 41,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityAurora": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 134,
+      "no_match": 97,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityBakerCity": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 56,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityBanks": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 9,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityBoardman": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 51,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityBrookings": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 28,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityBrownsville": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 153,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityBurns": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 69,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityCanby": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 1,
+      "no_match": 450,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityCannonBeach": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 429,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityCanyonville": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 189,
+      "no_match": 81,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityCarlton": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 472,
+      "no_match": 51,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityCascadeLocks": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 4,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityCaveJunction": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 31,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityCentralPoint": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 426,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityChiloquin": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 12,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityClatskanie": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 2,
+      "no_match": 470,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
     "CityCode": {
       "administrative_history": 0,
       "archive_no_match": 0,
@@ -26,6 +188,834 @@
       "no_match": 51,
       "other_edition_only": 0,
       "zoning_chapter_only": 10
+    },
+    "CityCoosBay": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 112,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityCoquille": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 136,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityCorvallis": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 1385,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityCottageGrove": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 532,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityCove": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 25,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityCreswell": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 13,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityCulver": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 42,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityDallas": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 36,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityDayton": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 121,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityDepoeBay": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 6,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityDrain": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 141,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityDundee": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 25,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityEaglePoint": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 207,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityEnterprise": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 28,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityEstacada": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 480,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityEugene": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 38,
+      "no_match": 72,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityFallsCity": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 180,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityFlorence": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 42,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityGaribaldi": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 30,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityGervais": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 32,
+      "no_match": 88,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityGlendale": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 3,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityHalfway": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 15,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityHalsey": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 94,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityHarrisburg": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 140,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityHeppner": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 40,
+      "no_match": 30,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityHermiston": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 8,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityHines": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 48,
+      "no_match": 24,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityHubbard": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 14,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityIndependence": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 1836,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityJacksonville": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 725,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityJefferson": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 236,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityJohnDay": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 1,
+      "no_match": 124,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityJoseph": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 19,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityJunctionCity": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 88,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityKeizer": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 366,
+      "no_match": 24,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityKingCity": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 119,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityKlamathFalls": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 154,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityLaGrande": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 808,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityLaPine": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 134,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityLakeside": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 98,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityLebanon": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 500,
+      "no_match": 253,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityLincolnCity": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 509,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityLowell": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 8,
+      "no_match": 5,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityLyons": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 180,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityMadras": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 8,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityMedford": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 39,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityMillCity": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 263,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityMillersburg": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 159,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityMiltonFreewater": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 7,
+      "no_match": 25,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityMolalla": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 186,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityMonmouth": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 1087,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityMonroe": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 78,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityMyrtleCreek": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 329,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityMyrtlePoint": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 9,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityNewberg": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 1145,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityNewport": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 106,
+      "no_match": 12,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityNorthPlains": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 1515,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityNyssa": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 5,
+      "no_match": 369,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityOntario": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 201,
+      "no_match": 75,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityPendleton": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 68,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityPhilomath": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 170,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityPhoenix": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 43,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityPilotRock": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 148,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityPortOrford": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 88,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityPrineville": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 30,
+      "no_match": 100,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityRainier": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 135,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityRedmond": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 2,
+      "no_match": 19,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityRockawayBeach": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 3,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityRogueRiver": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 14,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityRoseburg": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 559,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CitySalem": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 1,
+      "no_match": 6,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CitySandy": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 271,
+      "no_match": 30,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityScio": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 46,
+      "no_match": 12,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityShadyCove": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 25,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CitySheridan": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 164,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CitySiletz": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 81,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CitySilverton": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 44,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CitySpringfield": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 11,
+      "no_match": 471,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityStanfield": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 69,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CitySublimity": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 9,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CitySutherlin": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 178,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CitySweetHome": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 53,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityTheDalles": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 68,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityTillamook": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 208,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityToledo": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 227,
+      "no_match": 24,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityUmatilla": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 76,
+      "no_match": 2,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityUnion": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 8,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityVeneta": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 76,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityWaldport": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 18,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityWarrenton": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 56,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityYachats": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 133,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CityYamhill": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 78,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
     },
     "Clackamas": {
       "administrative_history": 0,
@@ -42,6 +1032,492 @@
       "chapter_only": 0,
       "missing_body": 0,
       "no_match": 520,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CountyPlansBaker": {
+      "administrative_history": 0,
+      "archive_no_match": 19,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CountyPlansBenton": {
+      "administrative_history": 0,
+      "archive_no_match": 16,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CountyPlansClatsop": {
+      "administrative_history": 0,
+      "archive_no_match": 1586,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CountyPlansColumbia": {
+      "administrative_history": 0,
+      "archive_no_match": 23,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CountyPlansCoos": {
+      "administrative_history": 0,
+      "archive_no_match": 1563,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CountyPlansCrook": {
+      "administrative_history": 0,
+      "archive_no_match": 75,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CountyPlansCurry": {
+      "administrative_history": 0,
+      "archive_no_match": 725,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CountyPlansDeschutes": {
+      "administrative_history": 0,
+      "archive_no_match": 1097,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CountyPlansDouglas": {
+      "administrative_history": 0,
+      "archive_no_match": 432,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CountyPlansGilliam": {
+      "administrative_history": 0,
+      "archive_no_match": 37,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CountyPlansGrant": {
+      "administrative_history": 0,
+      "archive_no_match": 250,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CountyPlansHarney": {
+      "administrative_history": 0,
+      "archive_no_match": 205,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CountyPlansHoodRiver": {
+      "administrative_history": 0,
+      "archive_no_match": 795,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CountyPlansJackson": {
+      "administrative_history": 0,
+      "archive_no_match": 474,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CountyPlansJefferson": {
+      "administrative_history": 0,
+      "archive_no_match": 1,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CountyPlansJosephine": {
+      "administrative_history": 0,
+      "archive_no_match": 677,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CountyPlansKlamath": {
+      "administrative_history": 0,
+      "archive_no_match": 270,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CountyPlansLake": {
+      "administrative_history": 0,
+      "archive_no_match": 288,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CountyPlansLane": {
+      "administrative_history": 0,
+      "archive_no_match": 11,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CountyPlansLincoln": {
+      "administrative_history": 0,
+      "archive_no_match": 58,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CountyPlansLinn": {
+      "administrative_history": 0,
+      "archive_no_match": 20,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CountyPlansMalheur": {
+      "administrative_history": 0,
+      "archive_no_match": 99,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CountyPlansMarion": {
+      "administrative_history": 0,
+      "archive_no_match": 1424,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CountyPlansMorrow": {
+      "administrative_history": 0,
+      "archive_no_match": 89,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CountyPlansMultnomah": {
+      "administrative_history": 0,
+      "archive_no_match": 54,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CountyPlansPolk": {
+      "administrative_history": 0,
+      "archive_no_match": 663,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CountyPlansSherman": {
+      "administrative_history": 0,
+      "archive_no_match": 15,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CountyPlansTillamook": {
+      "administrative_history": 0,
+      "archive_no_match": 628,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CountyPlansUmatilla": {
+      "administrative_history": 0,
+      "archive_no_match": 901,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CountyPlansUnion": {
+      "administrative_history": 0,
+      "archive_no_match": 45,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CountyPlansWallowa": {
+      "administrative_history": 0,
+      "archive_no_match": 184,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CountyPlansWasco": {
+      "administrative_history": 0,
+      "archive_no_match": 433,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CountyPlansWashington": {
+      "administrative_history": 0,
+      "archive_no_match": 14,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CountyPlansWheeler": {
+      "administrative_history": 0,
+      "archive_no_match": 13,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CountyPlansYamhill": {
+      "administrative_history": 0,
+      "archive_no_match": 190,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CountyTransportBaker": {
+      "administrative_history": 0,
+      "archive_no_match": 6,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CountyTransportBenton": {
+      "administrative_history": 0,
+      "archive_no_match": 8,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CountyTransportDeschutes": {
+      "administrative_history": 0,
+      "archive_no_match": 18,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CountyTransportDouglas": {
+      "administrative_history": 0,
+      "archive_no_match": 7,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CountyTransportGilliam": {
+      "administrative_history": 0,
+      "archive_no_match": 8,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CountyTransportGrant": {
+      "administrative_history": 0,
+      "archive_no_match": 1,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CountyTransportHoodRiver": {
+      "administrative_history": 0,
+      "archive_no_match": 6,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CountyTransportJosephine": {
+      "administrative_history": 0,
+      "archive_no_match": 16,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CountyTransportLane": {
+      "administrative_history": 0,
+      "archive_no_match": 2,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CountyTransportLincoln": {
+      "administrative_history": 0,
+      "archive_no_match": 24,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CountyTransportLinn": {
+      "administrative_history": 0,
+      "archive_no_match": 1,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CountyTransportMalheur": {
+      "administrative_history": 0,
+      "archive_no_match": 1,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CountyTransportMarion": {
+      "administrative_history": 0,
+      "archive_no_match": 5,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CountyTransportPolk": {
+      "administrative_history": 0,
+      "archive_no_match": 25,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CountyTransportUmatilla": {
+      "administrative_history": 0,
+      "archive_no_match": 27,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CountyTransportUnion": {
+      "administrative_history": 0,
+      "archive_no_match": 2,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CountyTransportWallowa": {
+      "administrative_history": 0,
+      "archive_no_match": 13,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CountyTransportWashington": {
+      "administrative_history": 0,
+      "archive_no_match": 1,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "CountyTransportWheeler": {
+      "administrative_history": 0,
+      "archive_no_match": 5,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
       "other_edition_only": 0,
       "zoning_chapter_only": 0
     },
@@ -135,6 +1611,510 @@
       "other_edition_only": 0,
       "zoning_chapter_only": 0
     },
+    "LocalAdams": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 126,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "LocalAlbany": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 1425,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "LocalAthena": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 34,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "LocalBoardman": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 24,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "LocalButteFalls": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 12,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "LocalColumbiaCity": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 144,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "LocalDonald": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 637,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "LocalDunesCity": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 260,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "LocalDurham": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 164,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "LocalEcho": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 93,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "LocalElkton": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 138,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "LocalEstacada": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 10,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "LocalFallsCity": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 136,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "LocalFlorence": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 22,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "LocalFossil": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 17,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "LocalGaston": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 38,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "LocalGates": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 1224,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "LocalGilliamCounty": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 188,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "LocalGoldBeach": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 98,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "LocalGoldHill": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 272,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "LocalHaines": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 1,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "LocalHalfway": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 70,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "LocalHalsey": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 2,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "LocalIdanha": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 371,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "LocalIndependence": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 303,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "LocalIslandCity": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 12,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "LocalJordanValley": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 7,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "LocalLafayette": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 721,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "LocalLakeview": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 229,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "LocalLostine": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 250,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "LocalLyons": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 25,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "LocalManzanita": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 47,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "LocalMerrill": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 565,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "LocalMilwaukie": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 39,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "LocalMolalla": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 1,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "LocalMosier": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 14,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "LocalMyrtleCreek": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 1,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "LocalNorthPlains": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 196,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "LocalNorthPowder": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 32,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "LocalPhoenix": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 405,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "LocalPrineville": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 4,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "LocalRainier": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 6,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "LocalRivergrove": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 185,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "LocalRockawayBeach": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 492,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "LocalSeneca": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 24,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "LocalShadyCove": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 1,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "LocalSpringfield": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 77,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "LocalStanfield": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 194,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "LocalStayton": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 1297,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "LocalSumpter": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 18,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "LocalTheDalles": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 5,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "LocalTurner": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 97,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "LocalVale": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 528,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "LocalWallowa": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 297,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "LocalWestfir": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 4,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "LocalWinston": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 1152,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
     "Milwaukie": {
       "administrative_history": 0,
       "archive_no_match": 0,
@@ -159,6 +2139,1527 @@
       "chapter_only": 0,
       "missing_body": 0,
       "no_match": 275,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansAdairVillage": {
+      "administrative_history": 0,
+      "archive_no_match": 615,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansAdams": {
+      "administrative_history": 0,
+      "archive_no_match": 8,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansAlbany": {
+      "administrative_history": 0,
+      "archive_no_match": 201,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansAmity": {
+      "administrative_history": 0,
+      "archive_no_match": 1,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansArlington": {
+      "administrative_history": 0,
+      "archive_no_match": 13,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansAshland": {
+      "administrative_history": 0,
+      "archive_no_match": 324,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansAstoria": {
+      "administrative_history": 0,
+      "archive_no_match": 281,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansAthena": {
+      "administrative_history": 0,
+      "archive_no_match": 9,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansAurora": {
+      "administrative_history": 0,
+      "archive_no_match": 106,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansBakerCity": {
+      "administrative_history": 0,
+      "archive_no_match": 150,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansBandon": {
+      "administrative_history": 0,
+      "archive_no_match": 123,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansBanks": {
+      "administrative_history": 0,
+      "archive_no_match": 341,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansBarlow": {
+      "administrative_history": 0,
+      "archive_no_match": 4,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansBayCity": {
+      "administrative_history": 0,
+      "archive_no_match": 528,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansBeaverton": {
+      "administrative_history": 0,
+      "archive_no_match": 689,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansBend": {
+      "administrative_history": 0,
+      "archive_no_match": 276,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansBoardman": {
+      "administrative_history": 0,
+      "archive_no_match": 192,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansBrookings": {
+      "administrative_history": 0,
+      "archive_no_match": 255,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansBrownsville": {
+      "administrative_history": 0,
+      "archive_no_match": 9,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansCanby": {
+      "administrative_history": 0,
+      "archive_no_match": 4,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansCannonBeach": {
+      "administrative_history": 0,
+      "archive_no_match": 193,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansCanyonville": {
+      "administrative_history": 0,
+      "archive_no_match": 131,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansCarlton": {
+      "administrative_history": 0,
+      "archive_no_match": 261,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansCaveJunction": {
+      "administrative_history": 0,
+      "archive_no_match": 1,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansCentralPoint": {
+      "administrative_history": 0,
+      "archive_no_match": 10,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansClatskanie": {
+      "administrative_history": 0,
+      "archive_no_match": 4,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansCoburg": {
+      "administrative_history": 0,
+      "archive_no_match": 2,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansColumbiaCity": {
+      "administrative_history": 0,
+      "archive_no_match": 94,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansCondon": {
+      "administrative_history": 0,
+      "archive_no_match": 3,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansCornelius": {
+      "administrative_history": 0,
+      "archive_no_match": 446,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansCorvallis": {
+      "administrative_history": 0,
+      "archive_no_match": 2583,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansCottageGrove": {
+      "administrative_history": 0,
+      "archive_no_match": 485,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansCove": {
+      "administrative_history": 0,
+      "archive_no_match": 4,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansCreswell": {
+      "administrative_history": 0,
+      "archive_no_match": 158,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansDallas": {
+      "administrative_history": 0,
+      "archive_no_match": 71,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansDayton": {
+      "administrative_history": 0,
+      "archive_no_match": 31,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansDayville": {
+      "administrative_history": 0,
+      "archive_no_match": 2,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansDepoeBay": {
+      "administrative_history": 0,
+      "archive_no_match": 249,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansDetroit": {
+      "administrative_history": 0,
+      "archive_no_match": 34,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansDonald": {
+      "administrative_history": 0,
+      "archive_no_match": 47,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansDundee": {
+      "administrative_history": 0,
+      "archive_no_match": 435,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansDunesCity": {
+      "administrative_history": 0,
+      "archive_no_match": 198,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansDurham": {
+      "administrative_history": 0,
+      "archive_no_match": 3,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansEaglePoint": {
+      "administrative_history": 0,
+      "archive_no_match": 88,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansEcho": {
+      "administrative_history": 0,
+      "archive_no_match": 47,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansElgin": {
+      "administrative_history": 0,
+      "archive_no_match": 8,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansEnterprise": {
+      "administrative_history": 0,
+      "archive_no_match": 31,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansEstacada": {
+      "administrative_history": 0,
+      "archive_no_match": 5,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansFairview": {
+      "administrative_history": 0,
+      "archive_no_match": 29,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansFallsCity": {
+      "administrative_history": 0,
+      "archive_no_match": 151,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansFlorence": {
+      "administrative_history": 0,
+      "archive_no_match": 31,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansGaribaldi": {
+      "administrative_history": 0,
+      "archive_no_match": 92,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansGaston": {
+      "administrative_history": 0,
+      "archive_no_match": 54,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansGates": {
+      "administrative_history": 0,
+      "archive_no_match": 11,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansGearhart": {
+      "administrative_history": 0,
+      "archive_no_match": 13,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansGladstone": {
+      "administrative_history": 0,
+      "archive_no_match": 32,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansGlendale": {
+      "administrative_history": 0,
+      "archive_no_match": 235,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansGrantsPass": {
+      "administrative_history": 0,
+      "archive_no_match": 473,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansGresham": {
+      "administrative_history": 0,
+      "archive_no_match": 141,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansHaines": {
+      "administrative_history": 0,
+      "archive_no_match": 15,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansHalfway": {
+      "administrative_history": 0,
+      "archive_no_match": 11,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansHappyValley": {
+      "administrative_history": 0,
+      "archive_no_match": 152,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansHarrisburg": {
+      "administrative_history": 0,
+      "archive_no_match": 601,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansHillsboro": {
+      "administrative_history": 0,
+      "archive_no_match": 4,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansHines": {
+      "administrative_history": 0,
+      "archive_no_match": 16,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansHoodRiver": {
+      "administrative_history": 0,
+      "archive_no_match": 38,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansHubbard": {
+      "administrative_history": 0,
+      "archive_no_match": 274,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansHuntington": {
+      "administrative_history": 0,
+      "archive_no_match": 9,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansIdanha": {
+      "administrative_history": 0,
+      "archive_no_match": 21,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansIndependence": {
+      "administrative_history": 0,
+      "archive_no_match": 159,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansIone": {
+      "administrative_history": 0,
+      "archive_no_match": 7,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansIrrigon": {
+      "administrative_history": 0,
+      "archive_no_match": 3,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansJacksonville": {
+      "administrative_history": 0,
+      "archive_no_match": 77,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansJefferson": {
+      "administrative_history": 0,
+      "archive_no_match": 244,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansJordanValley": {
+      "administrative_history": 0,
+      "archive_no_match": 19,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansJunctionCity": {
+      "administrative_history": 0,
+      "archive_no_match": 2,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansKeizer": {
+      "administrative_history": 0,
+      "archive_no_match": 316,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansKlamathFalls": {
+      "administrative_history": 0,
+      "archive_no_match": 52,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansLaGrande": {
+      "administrative_history": 0,
+      "archive_no_match": 1005,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansLafayette": {
+      "administrative_history": 0,
+      "archive_no_match": 348,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansLakeOswego": {
+      "administrative_history": 0,
+      "archive_no_match": 17,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansLebanon": {
+      "administrative_history": 0,
+      "archive_no_match": 335,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansLexington": {
+      "administrative_history": 0,
+      "archive_no_match": 5,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansLincolnCity": {
+      "administrative_history": 0,
+      "archive_no_match": 1,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansLostine": {
+      "administrative_history": 0,
+      "archive_no_match": 1,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansLowell": {
+      "administrative_history": 0,
+      "archive_no_match": 86,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansMadras": {
+      "administrative_history": 0,
+      "archive_no_match": 30,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansManzanita": {
+      "administrative_history": 0,
+      "archive_no_match": 363,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansMcMinnville": {
+      "administrative_history": 0,
+      "archive_no_match": 47,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansMedford": {
+      "administrative_history": 0,
+      "archive_no_match": 2,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansMiltonFreewater": {
+      "administrative_history": 0,
+      "archive_no_match": 5,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansMilwaukie": {
+      "administrative_history": 0,
+      "archive_no_match": 31,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansMolalla": {
+      "administrative_history": 0,
+      "archive_no_match": 8,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansMonmouth": {
+      "administrative_history": 0,
+      "archive_no_match": 150,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansMonument": {
+      "administrative_history": 0,
+      "archive_no_match": 2,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansMosier": {
+      "administrative_history": 0,
+      "archive_no_match": 3,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansMountAngel": {
+      "administrative_history": 0,
+      "archive_no_match": 1,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansMountVernon": {
+      "administrative_history": 0,
+      "archive_no_match": 1,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansMyrtleCreek": {
+      "administrative_history": 0,
+      "archive_no_match": 601,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansNewberg": {
+      "administrative_history": 0,
+      "archive_no_match": 9,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansNorthBend": {
+      "administrative_history": 0,
+      "archive_no_match": 71,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansNorthPlains": {
+      "administrative_history": 0,
+      "archive_no_match": 77,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansNyssa": {
+      "administrative_history": 0,
+      "archive_no_match": 10,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansOakland": {
+      "administrative_history": 0,
+      "archive_no_match": 11,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansOakridge": {
+      "administrative_history": 0,
+      "archive_no_match": 38,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansOntario": {
+      "administrative_history": 0,
+      "archive_no_match": 2,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansOregonCity": {
+      "administrative_history": 0,
+      "archive_no_match": 65,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansPhilomath": {
+      "administrative_history": 0,
+      "archive_no_match": 144,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansPhoenix": {
+      "administrative_history": 0,
+      "archive_no_match": 258,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansPilotRock": {
+      "administrative_history": 0,
+      "archive_no_match": 45,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansPortOrford": {
+      "administrative_history": 0,
+      "archive_no_match": 7,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansPortland": {
+      "administrative_history": 0,
+      "archive_no_match": 792,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansPrairieCity": {
+      "administrative_history": 0,
+      "archive_no_match": 1,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansPrineville": {
+      "administrative_history": 0,
+      "archive_no_match": 71,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansRainier": {
+      "administrative_history": 0,
+      "archive_no_match": 34,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansRedmond": {
+      "administrative_history": 0,
+      "archive_no_match": 206,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansReedsport": {
+      "administrative_history": 0,
+      "archive_no_match": 209,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansRichland": {
+      "administrative_history": 0,
+      "archive_no_match": 2,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansRiddle": {
+      "administrative_history": 0,
+      "archive_no_match": 11,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansRivergrove": {
+      "administrative_history": 0,
+      "archive_no_match": 3,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansRockawayBeach": {
+      "administrative_history": 0,
+      "archive_no_match": 357,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansRoseburg": {
+      "administrative_history": 0,
+      "archive_no_match": 697,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansSandy": {
+      "administrative_history": 0,
+      "archive_no_match": 75,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansScappoose": {
+      "administrative_history": 0,
+      "archive_no_match": 136,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansScottsMills": {
+      "administrative_history": 0,
+      "archive_no_match": 8,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansSeaside": {
+      "administrative_history": 0,
+      "archive_no_match": 967,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansSeneca": {
+      "administrative_history": 0,
+      "archive_no_match": 1,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansSheridan": {
+      "administrative_history": 0,
+      "archive_no_match": 24,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansSherwood": {
+      "administrative_history": 0,
+      "archive_no_match": 254,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansSilverton": {
+      "administrative_history": 0,
+      "archive_no_match": 265,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansSisters": {
+      "administrative_history": 0,
+      "archive_no_match": 228,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansSodaville": {
+      "administrative_history": 0,
+      "archive_no_match": 92,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansSpringfield": {
+      "administrative_history": 0,
+      "archive_no_match": 971,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansStHelens": {
+      "administrative_history": 0,
+      "archive_no_match": 502,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansStPaul": {
+      "administrative_history": 0,
+      "archive_no_match": 17,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansStanfield": {
+      "administrative_history": 0,
+      "archive_no_match": 2,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansStayton": {
+      "administrative_history": 0,
+      "archive_no_match": 2,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansSublimity": {
+      "administrative_history": 0,
+      "archive_no_match": 185,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansSumpter": {
+      "administrative_history": 0,
+      "archive_no_match": 3,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansSutherlin": {
+      "administrative_history": 0,
+      "archive_no_match": 191,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansSweetHome": {
+      "administrative_history": 0,
+      "archive_no_match": 50,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansTalent": {
+      "administrative_history": 0,
+      "archive_no_match": 1,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansTangent": {
+      "administrative_history": 0,
+      "archive_no_match": 579,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansTheDalles": {
+      "administrative_history": 0,
+      "archive_no_match": 1191,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansTigard": {
+      "administrative_history": 0,
+      "archive_no_match": 301,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansTillamook": {
+      "administrative_history": 0,
+      "archive_no_match": 15,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansToledo": {
+      "administrative_history": 0,
+      "archive_no_match": 24,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansTualatin": {
+      "administrative_history": 0,
+      "archive_no_match": 7,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansTurner": {
+      "administrative_history": 0,
+      "archive_no_match": 2,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansUkiah": {
+      "administrative_history": 0,
+      "archive_no_match": 20,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansUnion": {
+      "administrative_history": 0,
+      "archive_no_match": 16,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansUnity": {
+      "administrative_history": 0,
+      "archive_no_match": 2,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansVale": {
+      "administrative_history": 0,
+      "archive_no_match": 100,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansVeneta": {
+      "administrative_history": 0,
+      "archive_no_match": 123,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansVernonia": {
+      "administrative_history": 0,
+      "archive_no_match": 13,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansWaldport": {
+      "administrative_history": 0,
+      "archive_no_match": 5,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansWarrenton": {
+      "administrative_history": 0,
+      "archive_no_match": 17,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansWaterloo": {
+      "administrative_history": 0,
+      "archive_no_match": 45,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansWestLinn": {
+      "administrative_history": 0,
+      "archive_no_match": 9,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansWeston": {
+      "administrative_history": 0,
+      "archive_no_match": 7,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansWheeler": {
+      "administrative_history": 0,
+      "archive_no_match": 7,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansWillamina": {
+      "administrative_history": 0,
+      "archive_no_match": 5,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansWilsonville": {
+      "administrative_history": 0,
+      "archive_no_match": 138,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansWinston": {
+      "administrative_history": 0,
+      "archive_no_match": 163,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansWoodVillage": {
+      "administrative_history": 0,
+      "archive_no_match": 150,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansWoodburn": {
+      "administrative_history": 0,
+      "archive_no_match": 2496,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansYachats": {
+      "administrative_history": 0,
+      "archive_no_match": 29,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansYamhill": {
+      "administrative_history": 0,
+      "archive_no_match": 7,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "PlansYoncalla": {
+      "administrative_history": 0,
+      "archive_no_match": 15,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
       "other_edition_only": 0,
       "zoning_chapter_only": 0
     },
@@ -204,6 +3705,1113 @@
       "chapter_only": 0,
       "missing_body": 0,
       "no_match": 190,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportAlbany": {
+      "administrative_history": 0,
+      "archive_no_match": 15,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportArlington": {
+      "administrative_history": 0,
+      "archive_no_match": 9,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportAshland": {
+      "administrative_history": 0,
+      "archive_no_match": 2,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportAstoria": {
+      "administrative_history": 0,
+      "archive_no_match": 61,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportAumsville": {
+      "administrative_history": 0,
+      "archive_no_match": 1,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportAurora": {
+      "administrative_history": 0,
+      "archive_no_match": 19,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportBakerCity": {
+      "administrative_history": 0,
+      "archive_no_match": 1,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportBandon": {
+      "administrative_history": 0,
+      "archive_no_match": 45,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportBanks": {
+      "administrative_history": 0,
+      "archive_no_match": 16,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportBayCity": {
+      "administrative_history": 0,
+      "archive_no_match": 15,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportBend": {
+      "administrative_history": 0,
+      "archive_no_match": 9,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportBrookings": {
+      "administrative_history": 0,
+      "archive_no_match": 1,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportBurns": {
+      "administrative_history": 0,
+      "archive_no_match": 1,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportCanby": {
+      "administrative_history": 0,
+      "archive_no_match": 2,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportCanyonCity": {
+      "administrative_history": 0,
+      "archive_no_match": 5,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportCarlton": {
+      "administrative_history": 0,
+      "archive_no_match": 19,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportCascadeLocks": {
+      "administrative_history": 0,
+      "archive_no_match": 12,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportChiloquin": {
+      "administrative_history": 0,
+      "archive_no_match": 1,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportClatskanie": {
+      "administrative_history": 0,
+      "archive_no_match": 1,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportCoburg": {
+      "administrative_history": 0,
+      "archive_no_match": 1,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportColumbiaCity": {
+      "administrative_history": 0,
+      "archive_no_match": 1,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportCondon": {
+      "administrative_history": 0,
+      "archive_no_match": 16,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportCornelius": {
+      "administrative_history": 0,
+      "archive_no_match": 1,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportCorvallis": {
+      "administrative_history": 0,
+      "archive_no_match": 61,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportCove": {
+      "administrative_history": 0,
+      "archive_no_match": 4,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportDallas": {
+      "administrative_history": 0,
+      "archive_no_match": 18,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportDayville": {
+      "administrative_history": 0,
+      "archive_no_match": 2,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportDonald": {
+      "administrative_history": 0,
+      "archive_no_match": 1,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportDundee": {
+      "administrative_history": 0,
+      "archive_no_match": 12,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportDunesCity": {
+      "administrative_history": 0,
+      "archive_no_match": 186,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportEaglePoint": {
+      "administrative_history": 0,
+      "archive_no_match": 26,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportEcho": {
+      "administrative_history": 0,
+      "archive_no_match": 1,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportEnterprise": {
+      "administrative_history": 0,
+      "archive_no_match": 1,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportFairview": {
+      "administrative_history": 0,
+      "archive_no_match": 2,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportFlorence": {
+      "administrative_history": 0,
+      "archive_no_match": 1,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportForestGrove": {
+      "administrative_history": 0,
+      "archive_no_match": 1,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportGaribaldi": {
+      "administrative_history": 0,
+      "archive_no_match": 1,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportGreenhorn": {
+      "administrative_history": 0,
+      "archive_no_match": 1,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportGresham": {
+      "administrative_history": 0,
+      "archive_no_match": 10,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportHaines": {
+      "administrative_history": 0,
+      "archive_no_match": 5,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportHalfway": {
+      "administrative_history": 0,
+      "archive_no_match": 3,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportHappyValley": {
+      "administrative_history": 0,
+      "archive_no_match": 1,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportHermiston": {
+      "administrative_history": 0,
+      "archive_no_match": 2,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportHillsboro": {
+      "administrative_history": 0,
+      "archive_no_match": 3,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportHines": {
+      "administrative_history": 0,
+      "archive_no_match": 5,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportHoodRiver": {
+      "administrative_history": 0,
+      "archive_no_match": 2,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportHubbard": {
+      "administrative_history": 0,
+      "archive_no_match": 14,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportIdanha": {
+      "administrative_history": 0,
+      "archive_no_match": 12,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportIndependence": {
+      "administrative_history": 0,
+      "archive_no_match": 42,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportIone": {
+      "administrative_history": 0,
+      "archive_no_match": 7,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportIslandCity": {
+      "administrative_history": 0,
+      "archive_no_match": 47,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportJacksonville": {
+      "administrative_history": 0,
+      "archive_no_match": 6,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportJefferson": {
+      "administrative_history": 0,
+      "archive_no_match": 3,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportJohnDay": {
+      "administrative_history": 0,
+      "archive_no_match": 5,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportJohnsonCity": {
+      "administrative_history": 0,
+      "archive_no_match": 2,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportJordanValley": {
+      "administrative_history": 0,
+      "archive_no_match": 1,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportJoseph": {
+      "administrative_history": 0,
+      "archive_no_match": 124,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportKingCity": {
+      "administrative_history": 0,
+      "archive_no_match": 1,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportKlamathFalls": {
+      "administrative_history": 0,
+      "archive_no_match": 30,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportLaGrande": {
+      "administrative_history": 0,
+      "archive_no_match": 37,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportLafayette": {
+      "administrative_history": 0,
+      "archive_no_match": 12,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportLakeview": {
+      "administrative_history": 0,
+      "archive_no_match": 8,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportLebanon": {
+      "administrative_history": 0,
+      "archive_no_match": 9,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportLincolnCity": {
+      "administrative_history": 0,
+      "archive_no_match": 19,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportLongCreek": {
+      "administrative_history": 0,
+      "archive_no_match": 2,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportLowell": {
+      "administrative_history": 0,
+      "archive_no_match": 86,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportManzanita": {
+      "administrative_history": 0,
+      "archive_no_match": 12,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportMaupin": {
+      "administrative_history": 0,
+      "archive_no_match": 2,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportMcMinnville": {
+      "administrative_history": 0,
+      "archive_no_match": 1,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportMillersburg": {
+      "administrative_history": 0,
+      "archive_no_match": 2,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportMilwaukie": {
+      "administrative_history": 0,
+      "archive_no_match": 1,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportMonument": {
+      "administrative_history": 0,
+      "archive_no_match": 2,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportMosier": {
+      "administrative_history": 0,
+      "archive_no_match": 12,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportMountAngel": {
+      "administrative_history": 0,
+      "archive_no_match": 1,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportMountVernon": {
+      "administrative_history": 0,
+      "archive_no_match": 1,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportMyrtleCreek": {
+      "administrative_history": 0,
+      "archive_no_match": 91,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportMyrtlePoint": {
+      "administrative_history": 0,
+      "archive_no_match": 26,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportNehalem": {
+      "administrative_history": 0,
+      "archive_no_match": 14,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportNewberg": {
+      "administrative_history": 0,
+      "archive_no_match": 20,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportNewport": {
+      "administrative_history": 0,
+      "archive_no_match": 66,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportNorthPowder": {
+      "administrative_history": 0,
+      "archive_no_match": 8,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportNyssa": {
+      "administrative_history": 0,
+      "archive_no_match": 10,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportOakridge": {
+      "administrative_history": 0,
+      "archive_no_match": 55,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportOntario": {
+      "administrative_history": 0,
+      "archive_no_match": 1,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportOregonCity": {
+      "administrative_history": 0,
+      "archive_no_match": 48,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportPendleton": {
+      "administrative_history": 0,
+      "archive_no_match": 38,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportPilotRock": {
+      "administrative_history": 0,
+      "archive_no_match": 4,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportPrairieCity": {
+      "administrative_history": 0,
+      "archive_no_match": 1,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportRainier": {
+      "administrative_history": 0,
+      "archive_no_match": 7,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportRichland": {
+      "administrative_history": 0,
+      "archive_no_match": 3,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportRockawayBeach": {
+      "administrative_history": 0,
+      "archive_no_match": 13,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportRogueRiver": {
+      "administrative_history": 0,
+      "archive_no_match": 233,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportRoseburg": {
+      "administrative_history": 0,
+      "archive_no_match": 11,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportSandy": {
+      "administrative_history": 0,
+      "archive_no_match": 1,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportScappoose": {
+      "administrative_history": 0,
+      "archive_no_match": 3,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportSeaside": {
+      "administrative_history": 0,
+      "archive_no_match": 6,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportSeneca": {
+      "administrative_history": 0,
+      "archive_no_match": 1,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportShadyCove": {
+      "administrative_history": 0,
+      "archive_no_match": 1,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportSheridan": {
+      "administrative_history": 0,
+      "archive_no_match": 24,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportSherwood": {
+      "administrative_history": 0,
+      "archive_no_match": 1,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportSisters": {
+      "administrative_history": 0,
+      "archive_no_match": 2,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportSpringfield": {
+      "administrative_history": 0,
+      "archive_no_match": 3,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportStHelens": {
+      "administrative_history": 0,
+      "archive_no_match": 9,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportStPaul": {
+      "administrative_history": 0,
+      "archive_no_match": 1,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportStanfield": {
+      "administrative_history": 0,
+      "archive_no_match": 2,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportSumpter": {
+      "administrative_history": 0,
+      "archive_no_match": 3,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportSutherlin": {
+      "administrative_history": 0,
+      "archive_no_match": 1,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportSweetHome": {
+      "administrative_history": 0,
+      "archive_no_match": 5,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportTigard": {
+      "administrative_history": 0,
+      "archive_no_match": 1,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportTillamook": {
+      "administrative_history": 0,
+      "archive_no_match": 1,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportToledo": {
+      "administrative_history": 0,
+      "archive_no_match": 1,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportTurner": {
+      "administrative_history": 0,
+      "archive_no_match": 2,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportUkiah": {
+      "administrative_history": 0,
+      "archive_no_match": 1,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportUmatilla": {
+      "administrative_history": 0,
+      "archive_no_match": 9,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportUnion": {
+      "administrative_history": 0,
+      "archive_no_match": 2,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportUnity": {
+      "administrative_history": 0,
+      "archive_no_match": 2,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportVale": {
+      "administrative_history": 0,
+      "archive_no_match": 5,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportVeneta": {
+      "administrative_history": 0,
+      "archive_no_match": 7,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportVernonia": {
+      "administrative_history": 0,
+      "archive_no_match": 3,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportWarrenton": {
+      "administrative_history": 0,
+      "archive_no_match": 16,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportWeston": {
+      "administrative_history": 0,
+      "archive_no_match": 3,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportWheeler": {
+      "administrative_history": 0,
+      "archive_no_match": 7,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
+      "other_edition_only": 0,
+      "zoning_chapter_only": 0
+    },
+    "TransportWoodburn": {
+      "administrative_history": 0,
+      "archive_no_match": 41,
+      "chapter_only": 0,
+      "missing_body": 0,
+      "no_match": 0,
       "other_edition_only": 0,
       "zoning_chapter_only": 0
     },
@@ -253,7 +4861,7 @@
       "zoning_chapter_only": 74
     }
   },
-  "snapshot": 30915,
+  "snapshot": 110873,
   "upstream": 1708,
-  "total": 32623
+  "total": 112581
 }

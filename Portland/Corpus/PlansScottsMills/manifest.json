@@ -1,0 +1,23 @@
+{
+  "book": "PlansScottsMills",
+  "chunks": [
+    {
+      "count": 4,
+      "file": "000.jsonl",
+      "first": "UO 1794/15999",
+      "last": "UO 1794/16014",
+      "sha256": "a5877422a5b154348ee5150e944058be1894cd07f40a3d1aae9addaa40ad3514"
+    }
+  ],
+  "distinct": 4,
+  "kinds": {
+    "planning_archive": 4
+  },
+  "records": 4,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/2dcc405c-5368-48a5-8c1a-f6e28e91f599/content": "ce3e57fb8c84b4d3278c87edf5de084aeb13c894f8c2c017e08122a6bf066e68",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/95a6e749-6d8f-4556-a2d6-c55673a1905b/content": "923bc9e073db501aa77e5284c29e76acd3b5e67c5309d16bee35a7628a7acdfe",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/d31fc6d0-c29c-4c8a-8b75-5f6fb2ba1a17/content": "f7f4136410f9e5cee3d79296d998605306f06f80f62fe4bc22091c6d61a0f959",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/eb9645f7-f1d4-494a-be30-338ba37893c5/content": "54d0a41cc7a326b6bad88ced2090bcf8889f156e8ac5f3c113836fa1432a94db"
+  }
+}

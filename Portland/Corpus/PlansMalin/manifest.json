@@ -1,0 +1,21 @@
+{
+  "book": "PlansMalin",
+  "chunks": [
+    {
+      "count": 7,
+      "file": "000.jsonl",
+      "first": "UO 1794/13950",
+      "last": "UO 1794/4693",
+      "sha256": "bcd89b252727a78c1685b019c6ab95bb892fb8627554365dda841b4884623f04"
+    }
+  ],
+  "distinct": 7,
+  "kinds": {
+    "link": 6,
+    "planning_archive": 1
+  },
+  "records": 7,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/7e2b8fdd-4894-488d-bb5c-32205b6d413f/content": "05fca3c2204693b23d842be8a1dfedfa5302d2989d8bc33959783e8dc6a8c659"
+  }
+}

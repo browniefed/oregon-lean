@@ -1,0 +1,18 @@
+{
+  "book": "PlansGervais",
+  "chunks": [
+    {
+      "count": 5,
+      "file": "000.jsonl",
+      "first": "UO 1794/15987",
+      "last": "UO 1794/21922",
+      "sha256": "19a3d329074be7f4e0bf15b8266a5081b71e8ae5b074b72a5bd5dbc67827d4cd"
+    }
+  ],
+  "distinct": 5,
+  "kinds": {
+    "link": 5
+  },
+  "records": 5,
+  "sources": {}
+}

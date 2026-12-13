@@ -1,0 +1,20 @@
+{
+  "book": "TransportGervais",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_gervais_te_2001",
+      "last": "ODOT city_of_gervais_te_2001",
+      "sha256": "4dca29eeccbbe0b09f32cb804294038a1191fb03dca17f7fc2d513c87d228a52"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_gervais_te_2001.pdf": "a03d26828446ab89b8bc71563d878c3be6b887c7b5f004f68b304a67097a2bb7"
+  }
+}

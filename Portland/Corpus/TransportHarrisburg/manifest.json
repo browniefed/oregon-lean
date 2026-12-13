@@ -1,0 +1,20 @@
+{
+  "book": "TransportHarrisburg",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_harrisburg_tsp_1999_amend_2004_2005",
+      "last": "ODOT city_of_harrisburg_tsp_1999_amend_2004_2005",
+      "sha256": "0b8cf7ace53d46192fe14b020caa91434bc72e7eee2bf513a0bfe297d8cf05f2"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_harrisburg_tsp_1999_amend_2004_2005.pdf": "c5a621e9e58d545f8b18bb4921b77fe83dc2748be541e025f111cb1fa377e7c8"
+  }
+}

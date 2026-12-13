@@ -1,0 +1,63 @@
+{
+  "book": "LocalStanfield",
+  "chunks": [
+    {
+      "count": 145,
+      "file": "000.jsonl",
+      "first": "1.2.300",
+      "last": "Publication 1fc47fdd32d03970",
+      "sha256": "147730d298898bee7495255579f8fbe40321a91999431bc552b98acbdd789038"
+    },
+    {
+      "count": 30,
+      "file": "001.jsonl",
+      "first": "Publication 2c2f9e612382b452",
+      "last": "Publication facc42697f3bfa74",
+      "sha256": "ac37facde23f52bbb62e5d6e9bfe437ca906d2a4bb8af7d18fe4dc3c7ccda47e"
+    }
+  ],
+  "distinct": 131,
+  "kinds": {
+    "local_ocr": 1,
+    "local_pdf": 34,
+    "section_candidate": 140
+  },
+  "records": 175,
+  "sources": {
+    "https://storage.googleapis.com/juniper-media-library/439/2025/10/1.1.pdf": "8bafe8f3e1fc0d9135b0028ff47ffcbef997b6dad20f12985c77e06db90bd03d",
+    "https://storage.googleapis.com/juniper-media-library/439/2025/10/1.2.pdf": "92228106d4e4e46be7a2f46edc44e5852c11e936d4d201daf8d1e58008392d72",
+    "https://storage.googleapis.com/juniper-media-library/439/2025/10/1.3.pdf": "d6fba9d6c74f1ae1d62a05d31b7566449c63755b7d09d527995b1380e0045794",
+    "https://storage.googleapis.com/juniper-media-library/439/2025/10/2.1-Residential-R-District.pdf": "a58c9c16ef9a7fea2198adcc7802fcb11b8c69c2d373332211dabac494d25181",
+    "https://storage.googleapis.com/juniper-media-library/439/2025/10/2.2-Commercial-C-District.pdf": "a06a7f59a80c5f9ffb46d7c66fe93a88769fbd08e2a7c78ac302de9a5ad35dbb",
+    "https://storage.googleapis.com/juniper-media-library/439/2025/10/2.3-General-Industrial-GI-District.pdf": "5e8e6a422011c807c3e463289e11310722dc2c1e34fde5d13ded1672d8d59415",
+    "https://storage.googleapis.com/juniper-media-library/439/2025/10/2.4-Light-Industrial-LI-District.pdf": "f13ff43ff5008d3c968b014a82978c882fc819de46b74af6478eb981362cb260",
+    "https://storage.googleapis.com/juniper-media-library/439/2025/10/2.5-Master-Planned-Development-PD.pdf": "ea38f22a15a92cade60218d9fd6c9a758ee75aadca36eca294777118788d70b1",
+    "https://storage.googleapis.com/juniper-media-library/439/2025/10/2.6-Open-Space-District-OS.pdf": "be82bbc1d50d0671ec04287e0da2a6172bc83d1441245bd83c36b06d0b1cc134",
+    "https://storage.googleapis.com/juniper-media-library/439/2025/10/2.7-Floodplain-Overlay-District-FP.pdf": "dbc79aad24b855a75588b4cced77e2b48811fad481d035b29a7ae26a75641a97",
+    "https://storage.googleapis.com/juniper-media-library/439/2025/10/3.1-Access-and-Circulation.pdf": "5f4602176a1e9966b59550707dd37c2ee87e6aca60c40ccea7f1ef557a9ec516",
+    "https://storage.googleapis.com/juniper-media-library/439/2025/10/3.2-Landscaping-Street-Trees-Fences-and-Walls.pdf": "e62776e735d647d96863beef22cb6c82c8375030f548a29dbaa650acd7a049c8",
+    "https://storage.googleapis.com/juniper-media-library/439/2025/10/3.3-Vehicle-Parking-Bicycle-Parking-and-Loading-Standards.pdf": "e169667aa6a6645238f63846ff6fd0bfb374010b074dfa4576d281c9a625dfa1",
+    "https://storage.googleapis.com/juniper-media-library/439/2025/10/3.4-Public-Facilities-Standards.pdf": "0ad51606c13525bf618baaf2f270a928a06668a737159b3777481aa8031cddb6",
+    "https://storage.googleapis.com/juniper-media-library/439/2025/10/3.5-Surface-Water-Management.pdf": "ac5b8f3cfcc732efc751d1862630547d95fb1613d4395fdc483493af415eec9a",
+    "https://storage.googleapis.com/juniper-media-library/439/2025/10/3.6-Other-Standards.pdf": "e9953b90c17970a45eadce30bcef8b7f3a82c597f0bce8e296b0bee8d0bb4ce8",
+    "https://storage.googleapis.com/juniper-media-library/439/2025/10/3.7-Flood-Plain-Design-Standards.pdf": "2c2f9e612382b452474b1150bfddeb3f5319e614a3aa0b7f7ba7dfe65a2bb8f7",
+    "https://storage.googleapis.com/juniper-media-library/439/2025/10/4.10-Traffic-Impact-Study.pdf": "9b3b32608a43d0cb1347528914882887996aeb417e71f28de7d19f5db7e2a2c9",
+    "https://storage.googleapis.com/juniper-media-library/439/2025/10/4.2-Development-Review-and-Site-Design-Review.pdf": "952a8e3771fbfb0eea3644015cdf7d8f649057a1116635cf927e4f2230f8c736",
+    "https://storage.googleapis.com/juniper-media-library/439/2025/10/4.3-Land-Divisions-and-Lot-Line-Adjustments.pdf": "02ba18f57d7783241b6e74970d6bbe60fe7859bfab5a7e2c40f82329a74492eb",
+    "https://storage.googleapis.com/juniper-media-library/439/2025/10/4.4-Conditional-Use-Permits.pdf": "697640929f69f0fdab3df625caec560cd327f355828c9cc17b0eb562f87cac7e",
+    "https://storage.googleapis.com/juniper-media-library/439/2025/10/4.5-Master-Planned-Developments.pdf": "c8c1034b5a63b86c277651670fbc9be0f4b76c4fc9f4a29bbddde9b29dbb7879",
+    "https://storage.googleapis.com/juniper-media-library/439/2025/10/4.6-Modifications-to-Approved-Plans-and-Conditions-of-Approval.pdf": "3b52eadd331d157548eb0cbcb85b00098a4c1f1fcbadb855cd9b6d80107c9b48",
+    "https://storage.googleapis.com/juniper-media-library/439/2025/10/4.8-Code-Interpretations.pdf": "022de6455367ba723b94013d175c066a817ca47f03ff2cf5ac72327a59806316",
+    "https://storage.googleapis.com/juniper-media-library/439/2025/10/4.9-Miscellaneous-Permits.pdf": "b323008276726582fd5cf07c2f0af0ee301b05abaa4a0b00b57a9ec8edd4796f",
+    "https://storage.googleapis.com/juniper-media-library/439/2025/10/5.1-Variances.pdf": "abd6134a18682e2ae3610cd4fcf78069970bccc828a19a829e2684f5a218e0da",
+    "https://storage.googleapis.com/juniper-media-library/439/2025/10/5.2-Non-Conforming-Uses-and-Developments.pdf": "facc42697f3bfa7492130552ca78fa7a0414859ab5eb7f8f6315e4507966a82d",
+    "https://storage.googleapis.com/juniper-media-library/439/2025/10/Chapter-2-Land-Use-Districts.pdf": "6a85876588248986162c95d1a19508a2384b28685a9bf4689acbc116b3372b2f",
+    "https://storage.googleapis.com/juniper-media-library/439/2025/10/Development-Code-Effective-09012023.pdf": "d62b73e86ca4514d88289fa15783cd7be2475d7cc4552df8d8edac77c972a07c",
+    "https://storage.googleapis.com/juniper-media-library/439/2025/10/Public-Works-Standards-2018.pdf": "1591d54ccd9076bd873af2d6193f002beffafb80f9148a8fa355b902ec61385a",
+    "https://storage.googleapis.com/juniper-media-library/439/2025/10/Stanfield-Chapter-1-EFFECTIVE-09012023.pdf": "68aedf753aa8125ebb9cb95a5c777a69237a155f1dfc9a1e8d5f538692642b2c",
+    "https://storage.googleapis.com/juniper-media-library/439/2025/10/Stanfield-Chapter-3-EFFECTIVE-09012023.pdf": "c4013512fd14d825db3b25283bd3b0faa572e02374460336de1842657e1370b9",
+    "https://storage.googleapis.com/juniper-media-library/439/2025/10/Stanfield-Chapter-4-EFFECTIVE-09012023.pdf": "1fc47fdd32d03970be668e8c37b698d0ac8e33142ffe0670646680e982b9c716",
+    "https://storage.googleapis.com/juniper-media-library/439/2025/10/Stanfield-Chapter-5-EFFECTIVE-09012023.pdf": "aa492c80df2e7c45ad32146027e64e88c18df1aa97480d7f79de00573f210a93",
+    "https://storage.googleapis.com/juniper-media-library/439/2025/10/Stanfield-Charter.pdf": "ddb8a20dd27b7d1b4bcbc50c244a10058d66d51987883690923aae3519191a59"
+  }
+}

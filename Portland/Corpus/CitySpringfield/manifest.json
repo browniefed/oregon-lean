@@ -1,0 +1,38 @@
+{
+  "book": "CitySpringfield",
+  "chunks": [
+    {
+      "count": 675,
+      "file": "000.jsonl",
+      "first": "1.000",
+      "last": "4.7.405",
+      "sha256": "658d067d9407eeb3c6664193b7adc6ea79e6896d5f54e879bed919c539069afe"
+    },
+    {
+      "count": 1100,
+      "file": "001.jsonl",
+      "first": "4.700",
+      "last": "Doc 44993293",
+      "sha256": "b79dbd462edc97bb4b56cc25016289f52d96c36575fcc43502e99bc065cf4819"
+    },
+    {
+      "count": 30,
+      "file": "002.jsonl",
+      "first": "Doc 44998547",
+      "last": "Doc 45259284",
+      "sha256": "d545aa5073b0a42ce4d45a35337398c44beb1295d3735acb0528fb37e77fd840"
+    }
+  ],
+  "distinct": 1805,
+  "kinds": {
+    "heading": 245,
+    "history": 15,
+    "missing_body": 1,
+    "secondary": 1544
+  },
+  "records": 1805,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/2411961_html.parquet": "ec22d0fe8c426ab0ed6784f94dad298357491e2507bda20c4b468030a26bf45d",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/metadata/2411961.json": "d772c6fd294cbe548a1f00938a053318bfe4318fd75e3ec7aeb9a099b49312ad"
+  }
+}

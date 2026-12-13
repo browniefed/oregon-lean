@@ -1,0 +1,23 @@
+{
+  "book": "PlansAlbany",
+  "chunks": [
+    {
+      "count": 17,
+      "file": "000.jsonl",
+      "first": "UO 1794/1303",
+      "last": "UO 1794/2862",
+      "sha256": "bfeed09d81244534466b3acd7f4618d783b962563bc2061cfcbece06deaf3107"
+    }
+  ],
+  "distinct": 17,
+  "kinds": {
+    "link": 14,
+    "planning_archive": 3
+  },
+  "records": 17,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/477eb2b6-4543-4c6b-8639-e47b017fc944/content": "f2be14b87c3d283dc3ecf6210a6a6778296ea63b69b367a3d7d0116f2ab210f8",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/67700320-47c7-4535-8d1e-ea539cb908f1/content": "d98b1a5dc7070955944f296923649c36f7f294d5800f36e571205a3e9e169642",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/9b7e754d-e8b3-4411-9f66-2d41427a51c8/content": "14fa4f69593be8cde4e35baa60cd242a70b8a064b718a14906bfd1914e0aa9d2"
+  }
+}

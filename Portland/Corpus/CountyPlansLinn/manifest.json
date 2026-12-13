@@ -1,0 +1,31 @@
+{
+  "book": "CountyPlansLinn",
+  "chunks": [
+    {
+      "count": 37,
+      "file": "000.jsonl",
+      "first": "UO 1794/16524",
+      "last": "UO 1794/5908",
+      "sha256": "0caec954a12b4dd8b2beb66ff0e62a6c8ec73f00b41a28a7d6287214f665b074"
+    },
+    {
+      "count": 2,
+      "file": "001.jsonl",
+      "first": "UO 1794/6088",
+      "last": "UO 1794/6857",
+      "sha256": "b5fb853e85634570b130aabf66e3988f97c079b1463e1b1863816edbe90a13ff"
+    }
+  ],
+  "distinct": 39,
+  "kinds": {
+    "link": 35,
+    "planning_archive": 4
+  },
+  "records": 39,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/0ffffeb3-417f-4f65-8cc0-c63d4db96e35/content": "c2ef781068b03fc5353f324016b9dfbf5405c01e0d35b713e1b4bee219f78e3a",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/5416847b-45b1-4d77-9ba0-022aa1eb1c31/content": "0c60598e77360737c4c34e19839395404a6e76f982520b1f0ab9e399c48674f3",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/9a59f4e1-012a-46d7-b33b-96615c463a4f/content": "74bd10d5f77c23e571644da27bad0a40c9dfce26b46e8e4cb6466ae2b5097d61",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/dc4a7144-59b7-4e91-b696-cb5f95791dfc/content": "be41edf66de36027cd0823d713026f2be75b216f5d7ec3c83b6494f8744d58f9"
+  }
+}

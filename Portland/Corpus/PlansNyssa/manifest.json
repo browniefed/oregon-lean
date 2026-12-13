@@ -1,0 +1,22 @@
+{
+  "book": "PlansNyssa",
+  "chunks": [
+    {
+      "count": 8,
+      "file": "000.jsonl",
+      "first": "UO 1794/14009",
+      "last": "UO 1794/5799",
+      "sha256": "81a76e2a937a8f79d79c2001a799b6c6acd36ac2fcf34987f44ab58ad31a2e25"
+    }
+  ],
+  "distinct": 8,
+  "kinds": {
+    "link": 6,
+    "planning_archive": 2
+  },
+  "records": 8,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/2ed50bad-d072-4d37-8f0b-f511b4ff5c73/content": "6729e523992ccbfd3bf5cedcf14e825795aa1b60b60063b4204f776daf4dfb61",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/ad370c3b-b93b-4909-9a24-cf44d1b02707/content": "89dacd4a8a0d266cc82bd8bbabc2de1770b241126a4b410cc31d256f437f7315"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "book": "PlansUnity",
+  "chunks": [
+    {
+      "count": 2,
+      "file": "000.jsonl",
+      "first": "UO 1794/4449",
+      "last": "UO 1794/9102",
+      "sha256": "0a40a8aabdf6e9fd5248ad077d8df698143a4e95c4220d52617825faafac6bf9"
+    }
+  ],
+  "distinct": 2,
+  "kinds": {
+    "planning_archive": 2
+  },
+  "records": 2,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/37e04a69-d8bf-4f98-b525-b7b5d3721942/content": "82a40983821d723ef0d3b88299d64f91db3277f18156187f8749b1f42beadd88",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/90ce7f2d-188c-401f-ba84-174d0262d032/content": "1c9afd7a22346919c56360d88a84f3ad8f39b86469b6012208b063b671d14a65"
+  }
+}

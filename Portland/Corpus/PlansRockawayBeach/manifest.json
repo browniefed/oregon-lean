@@ -1,0 +1,23 @@
+{
+  "book": "PlansRockawayBeach",
+  "chunks": [
+    {
+      "count": 7,
+      "file": "000.jsonl",
+      "first": "UO 1794/15061",
+      "last": "UO 1794/9211",
+      "sha256": "3e955f9d89521e53d6a1ea2529ac5b76df21367f094b00d2457c7e48bf776642"
+    }
+  ],
+  "distinct": 7,
+  "kinds": {
+    "link": 5,
+    "planning_archive": 2
+  },
+  "records": 7,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/18d26fb8-6bbf-4860-95b6-1d7ea29696f7/content": "81176a505ad3bb0be5ddabd84a078b2b8726e332d04ad33a4b95f0995f8fa38c",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/9953f09c-dfec-4d53-8ed5-4e93e84ebab5/content": "64aa32f36a6944d2abe05452b5c23d16358a2bfd10c8cd6889ceb111efc251e7",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/a838f8cb-0617-436b-9355-03520671fd2f/content": "290a72f275801bfced4cf72110a0635d584136eef497691284597fe8b0d69288"
+  }
+}

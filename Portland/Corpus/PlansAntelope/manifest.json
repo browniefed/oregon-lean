@@ -1,0 +1,20 @@
+{
+  "book": "PlansAntelope",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "UO 1794/9270",
+      "last": "UO 1794/9270",
+      "sha256": "e690581edf1e2651e9c65d5567b866a58f2df406f0cb92a5814ce037dd3022be"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "planning_archive": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/15c03fa9-112e-439a-ba22-25f60ae1d2c1/content": "9dd1a1f9729ad640560568ba34a4b8757c400b98f7a11a1dec342d7c53985186"
+  }
+}

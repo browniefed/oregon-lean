@@ -1,0 +1,30 @@
+{
+  "book": "CityKlamathFalls",
+  "chunks": [
+    {
+      "count": 1189,
+      "file": "000.jsonl",
+      "first": "1.005",
+      "last": "8.294",
+      "sha256": "eb93d0178508698812f3d5aac8c7b9ef7d9b8eb7927037f5341cc33fb4b81918"
+    },
+    {
+      "count": 285,
+      "file": "001.jsonl",
+      "first": "8.296",
+      "last": "Doc 46262665",
+      "sha256": "48cf161896f194d03b9bdea3caba59df7bbebc0306bde3d881f1c74c5a76d554"
+    }
+  ],
+  "distinct": 1474,
+  "kinds": {
+    "heading": 180,
+    "history": 1,
+    "secondary": 1293
+  },
+  "records": 1474,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/2411554_html.parquet": "fa8cdf1fa06a7208f62d60dd0a157c1d547a80ed6596f31b7dc881aa2b2ada8f",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/metadata/2411554.json": "182102ec06f012f857fe3e4fa7ad19460ba50b7d3a5f80fb313f0fd90a5b9fba"
+  }
+}

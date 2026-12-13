@@ -1,0 +1,20 @@
+{
+  "book": "TransportWaldport",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_waldport_tsp_2012",
+      "last": "ODOT city_of_waldport_tsp_2012",
+      "sha256": "d98e126ebefdc1785c3d5b0bb0303f7d633a82d631b515cb30e3ee13784c87a4"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_waldport_tsp_2012.pdf": "929a35da3c8c0e668f3298bdaa88a1e11fbf0613d1a7f4f1581934818beaf8a4"
+  }
+}

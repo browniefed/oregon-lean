@@ -1,0 +1,23 @@
+{
+  "book": "CityRainier",
+  "chunks": [
+    {
+      "count": 1381,
+      "file": "000.jsonl",
+      "first": "1.01.010",
+      "last": "Doc 49098336",
+      "sha256": "af99533c068c7f63e73dadb5401a3bef39335d94eb1866201649ba8ff6620d3a"
+    }
+  ],
+  "distinct": 1381,
+  "kinds": {
+    "heading": 187,
+    "history": 4,
+    "secondary": 1190
+  },
+  "records": 1381,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_2/2411511_html.parquet": "77d3427a747f6df0d39ddd6859e38212db4a18b70ef15c30aa3d10ed2cb0be01",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_2/metadata/2411511.json": "0a15ab0c1bc251d8330f7d09ba1d72d4e1cf502679fb1efeeaba8f46a5df5984"
+  }
+}

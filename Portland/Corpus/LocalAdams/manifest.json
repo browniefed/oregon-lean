@@ -1,0 +1,31 @@
+{
+  "book": "LocalAdams",
+  "chunks": [
+    {
+      "count": 142,
+      "file": "000.jsonl",
+      "first": "1.2.100",
+      "last": "Publication fd710b6de60c0797",
+      "sha256": "ee3583a3e9e7a18eff9be1a098dff5e5af4d902617066ad1fc33fcb44fe33022"
+    }
+  ],
+  "distinct": 142,
+  "kinds": {
+    "link": 3,
+    "local_ocr": 7,
+    "local_pdf": 1,
+    "section_candidate": 131
+  },
+  "records": 142,
+  "sources": {
+    "https://www.cityofadamsoregon.com/ordinances--resolutions.html": "c7c110a241f719a865cf07c80fc1fe46850e09e9ca5673c0d58a286078d74044",
+    "https://www.cityofadamsoregon.com/uploads/3/1/2/3/3123389/development_code.pdf": "46ffc17b3e09acc9edb235d42a37908fd6df051f90538556bc61eb6c65a77d6a",
+    "https://www.cityofadamsoregon.com/uploads/3/1/2/3/3123389/ord._271_street_standards_12.9.24..pdf": "dd7bda43b717c3a2313a25b2c092bcaf1b77727f3c208b204e0efa88abc49fe4",
+    "https://www.cityofadamsoregon.com/uploads/3/1/2/3/3123389/ordinance__273_storage_containers-signed.pdf": "99f493d38772fff8c85219795e289cad81f561a45fc0a93fe34cc54db0e227d5",
+    "https://www.cityofadamsoregon.com/uploads/3/1/2/3/3123389/res._2023-01_transfer-signed.pdf": "bf96de5621c5cf38fe7c56e9d7d28613b2dccfdb1b45a3cff0d60b36d1297cd1",
+    "https://www.cityofadamsoregon.com/uploads/3/1/2/3/3123389/res._22-06_transfers_4.11.22-signed.pdf": "6c8c94b666fc76a0e9d3e91684ebbbcb2315703bdd7e3dccd1b1c67684d1e299",
+    "https://www.cityofadamsoregon.com/uploads/3/1/2/3/3123389/res._23-02_failed.pdf": "fd710b6de60c079784d2e72e69ef77aaa5a5a06a4b11aadb8f1744518c040423",
+    "https://www.cityofadamsoregon.com/uploads/3/1/2/3/3123389/res._23-03_transfer-signed.pdf": "a9e75f74d6d9e418c44b47e3c1054438c8f7e8a7dc6f8b5942dc417b66f392f2",
+    "https://www.cityofadamsoregon.com/uploads/3/1/2/3/3123389/resolution_19-04.pdf": "d4e24bafd8247575437e27f0b4a0a9e0ee34eb99fd7dee0196cb8b09bd5a4f23"
+  }
+}

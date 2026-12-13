@@ -1,0 +1,23 @@
+{
+  "book": "CountyPlansPolk",
+  "chunks": [
+    {
+      "count": 42,
+      "file": "000.jsonl",
+      "first": "UO 1794/16549",
+      "last": "UO 1794/9382",
+      "sha256": "5477a35382c21aca9e087dc6c6a05de23331b5aa4dc3e470c151a164157fce1d"
+    }
+  ],
+  "distinct": 42,
+  "kinds": {
+    "link": 39,
+    "planning_archive": 3
+  },
+  "records": 42,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/14319e38-d366-4cf8-96c6-121f40176b42/content": "ecef2735cfd86f167b2cf71a8dd194e968301a6a45066cc927b860253012bfcf",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/2237f749-f9cb-4285-baea-a68cf0aa6349/content": "0923d46dbe2dbc473e56a7c1788efeb55891f7f2f8b5cf4aa9be09c127761e1c",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/e2f12694-c31d-4607-bbd9-d7a09519aa8f/content": "b2dcb03b27084e78456ad13150a9324ec9e4a96473f4b3c1a0de177d7cb178a5"
+  }
+}

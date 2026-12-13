@@ -1,0 +1,23 @@
+{
+  "book": "CountyPlansGrant",
+  "chunks": [
+    {
+      "count": 5,
+      "file": "000.jsonl",
+      "first": "UO 1794/16962",
+      "last": "UO 1794/8743",
+      "sha256": "c32cd6b6f21d659e171376d09dccb26a4dea4081c8a78e1fc37c5c159d85a067"
+    }
+  ],
+  "distinct": 5,
+  "kinds": {
+    "link": 2,
+    "planning_archive": 3
+  },
+  "records": 5,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/1db4cc52-42de-4fd7-a89b-4ec42188c320/content": "a91bdc9d62908366245efce947b25246cad69483be5b09869df592a709a27b43",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/4a682de7-a704-4bd7-be86-848ba8fbfc41/content": "f5acb70064c13b215862ebf9b29f708561cabd90333d89ce0012efcc79c30147",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/db6315f1-3808-4c08-a4d5-10b2c8124cbe/content": "789352c926a41caee1452cae4a145be6fa45fc9a5c7ca162b9672ddd1cb887a3"
+  }
+}

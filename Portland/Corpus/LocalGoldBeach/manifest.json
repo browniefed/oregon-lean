@@ -1,0 +1,23 @@
+{
+  "book": "LocalGoldBeach",
+  "chunks": [
+    {
+      "count": 3,
+      "file": "000.jsonl",
+      "first": "Publication 0f5956d02382c5d0",
+      "last": "Publication a87460af830cd6ae",
+      "sha256": "896dd9a416c91cf8a4121cd7e51aadf54318dee9b9a6f130f4a6d4c2be88d3ea"
+    }
+  ],
+  "distinct": 3,
+  "kinds": {
+    "local_ocr": 2,
+    "local_pdf": 1
+  },
+  "records": 3,
+  "sources": {
+    "https://www.goldbeachoregon.gov/vertical/sites/%7B95824C9A-6BB0-47B3-83E2-3D2AE3179E09%7D/uploads/Bee_Ordinance.pdf": "a87460af830cd6ae9ca39a756445140d5dd1a289f7846a6f21a147f177ebeaba",
+    "https://www.goldbeachoregon.gov/vertical/sites/%7B95824C9A-6BB0-47B3-83E2-3D2AE3179E09%7D/uploads/CityCharter2014.pdf": "62faa755a10d05874643b633ac613a9e8f64662462f249f247bc03c6e7f25e58",
+    "https://www.goldbeachoregon.gov/vertical/sites/%7B95824C9A-6BB0-47B3-83E2-3D2AE3179E09%7D/uploads/JULY_2022_CODIFIED_CITY_CODES.pdf": "0f5956d02382c5d012851893e9adf680dcc56b957e24e90e45d398f748ba9f85"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "book": "CountyPlansLincoln",
+  "chunks": [
+    {
+      "count": 12,
+      "file": "000.jsonl",
+      "first": "UO 1794/16708",
+      "last": "UO 1794/9454",
+      "sha256": "430aecb89622ae779822b0d719db7da33e44c2f95f1d86af005f760d275bcb77"
+    }
+  ],
+  "distinct": 12,
+  "kinds": {
+    "link": 8,
+    "planning_archive": 4
+  },
+  "records": 12,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/19cfa053-2fb2-4c47-83ce-e04c7cfa5db6/content": "6c5ef8483c40ced3bfda5dded3c73a600893ecb9db9405632b99bbddf71d2e42",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/1f1d0688-924f-41c2-b961-fadd6ea34e57/content": "260aa58e5bac7c8ef2fb878f06e6fe5d8a7de26019afb649dc256f0a84373248",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/611c6594-1fdb-49a6-9afa-e3a617e3bb8e/content": "df9661926162da4ea07f226287fcc4cd2728351f9703b0319aef01e57fd179c3",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/b694c054-6270-4505-8f99-6b59c1302ba3/content": "3dd8de0e4ac9055d76999e5557c051d68875e9bee6f80ed30a0092b8a6d9cf80"
+  }
+}

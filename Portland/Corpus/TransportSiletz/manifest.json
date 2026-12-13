@@ -1,0 +1,20 @@
+{
+  "book": "TransportSiletz",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_siletz_te_1987",
+      "last": "ODOT city_of_siletz_te_1987",
+      "sha256": "919152f19cdb1bec20d2a9c2d384757ac1b69230f40e7f29fceaeea708b00bdc"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_siletz_te_1987.pdf": "bfd91e6c7ccbec0f0e72398feaa0392afe80329d57e98b1e9c4346e9563ddc4f"
+  }
+}

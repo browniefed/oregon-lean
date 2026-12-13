@@ -1,0 +1,21 @@
+{
+  "book": "PlansEaglePoint",
+  "chunks": [
+    {
+      "count": 20,
+      "file": "000.jsonl",
+      "first": "UO 1794/13800",
+      "last": "UO 1794/4872",
+      "sha256": "510ed613a9cb6d5c8f32be41cfe731372d5fe62ebb804c2d975becaf2f272a46"
+    }
+  ],
+  "distinct": 20,
+  "kinds": {
+    "link": 19,
+    "planning_archive": 1
+  },
+  "records": 20,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/13f039f0-6f93-481b-a472-73a21a6f311f/content": "4613ee20fe854177bc44ff32689d77edea56461318f98959c1e77382a63ece2f"
+  }
+}

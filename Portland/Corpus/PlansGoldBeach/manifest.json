@@ -1,0 +1,22 @@
+{
+  "book": "PlansGoldBeach",
+  "chunks": [
+    {
+      "count": 5,
+      "file": "000.jsonl",
+      "first": "UO 1794/14643",
+      "last": "UO 1794/9341",
+      "sha256": "5cba36460f09906dd934222ad3422ffe519607360b8645c01f0834ce0888541d"
+    }
+  ],
+  "distinct": 5,
+  "kinds": {
+    "link": 3,
+    "planning_archive": 2
+  },
+  "records": 5,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/4cb744fb-6471-49f6-a725-e1cf07ae8d81/content": "9e203940e239d18b62b998afa78d4a1e4bfd701ad606eb923ffa810460eebda1",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/beca4a6a-0c66-4e40-b234-800c138ff551/content": "9abb9881d7e0112890b68ee5fcc8b5f7f07495e073cf47b6ed71de601a08c700"
+  }
+}

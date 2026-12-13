@@ -1,0 +1,21 @@
+{
+  "book": "TransportSalem",
+  "chunks": [
+    {
+      "count": 2,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_salem_bikeped_2011",
+      "last": "ODOT city_of_salem_tsp_2018",
+      "sha256": "3dfe0052fd5d885a97db71ac0d1637ef3599f52d1259d7966e0ac2550b3bf583"
+    }
+  ],
+  "distinct": 2,
+  "kinds": {
+    "transport_plan": 2
+  },
+  "records": 2,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_salem_bikeped_2011.pdf": "62025bf82499b2e66e0df0df937f3d0d165583ccc3b2ebede17bfe2878530442",
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_salem_tsp_2018.pdf": "ec6afb7be8cb91befc20943165bf7c29cd5f3d7981c2afd888f6dc5bea902f00"
+  }
+}

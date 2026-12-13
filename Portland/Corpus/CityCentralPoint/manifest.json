@@ -1,0 +1,30 @@
+{
+  "book": "CityCentralPoint",
+  "chunks": [
+    {
+      "count": 949,
+      "file": "000.jsonl",
+      "first": "1.01.010",
+      "last": "3.24.060",
+      "sha256": "929576cc80a101c3d81f56360b2430e85153ca25831eb4455d5e735d943ededf"
+    },
+    {
+      "count": 841,
+      "file": "001.jsonl",
+      "first": "3.24.070",
+      "last": "Doc 51340941",
+      "sha256": "4eac305811add74ff32a6d7eb628be70249e5319355b81671956ab42d961f389"
+    }
+  ],
+  "distinct": 1790,
+  "kinds": {
+    "heading": 175,
+    "history": 1,
+    "secondary": 1614
+  },
+  "records": 1790,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_2/2409428_html.parquet": "ec7d92c450fb858aa9f96026012737276cc0d57faa818757e8db45b54a0278fb",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_2/metadata/2409428.json": "f639f72cc7c92c6a42e6edfe49a2fbd1a77d0bf418f324a9dddf4f048f777b1c"
+  }
+}

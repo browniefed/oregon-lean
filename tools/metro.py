@@ -62,8 +62,8 @@ def body(fragment):
     return blocks(el)
 
 
-def city(name):
-    gnis, folder, meta, scheme = CITIES[name]
+def city(name, config=None, place=None):
+    gnis, folder, meta, scheme = config or CITIES[name]
     rel = f"{folder}/{gnis}_html.parquet"
     p = BASE / rel
     SOURCES[DATA + rel] = digest(p)
@@ -76,15 +76,15 @@ def city(name):
         key = f"{meta}metadata/{gnis}.json"
         SOURCES[DATA + key] = digest(BASE / key)
         m = json.loads((BASE / key).read_text())
-        assert (
-            m["state_code"] == "OR" and name.lower() in m["place_name"].replace(" ", "").lower()
+        assert m["state_code"] == "OR" and re.sub("[^a-z]", "", (place or name).lower()) in re.sub(
+            "[^a-z]", "", m["place_name"].lower()
         ), name
         modified = (
             datetime.fromtimestamp(int(m["last_updated"]) / 1000, timezone.utc).date().isoformat()
         )
     for doc, title, markup in rows:
         # The Hillsboro partition ends with a separate collection of miscellaneous city web pages.
-        if re.match(r"^\d+-https-", doc):
+        if re.match(r"^\d+-https?-", doc):
             continue
         heading = clean(body(title))
         text = body(markup)
@@ -106,8 +106,24 @@ def city(name):
         m = re.match(
             r"^(?:§+\s*|TMC\s+|Sec\.\s*)?(\d+[A-Za-z]?(?:[.-]\d+[A-Za-z]?){1,3})(?!\w)", heading
         )
+        if config:
+            m = re.match(
+                r"^(?:§+\s*|(?:Sec\.|Section)\s+)?(\d+[A-Za-z]?(?:[.-]\d+[A-Za-z]?){1,5})(?!\w|[.-]\d)",
+                heading,
+                re.I,
+            )
+            if place in ("Nehalem", "North Bend", "Madras", "Halfway"):
+                source = re.match(r"Source: (https://\S+)", text)
+                if not source or "amazonaws.com" in source[1]:
+                    gaps.writerow([name, doc, "", "unverified attachment", url])
+                    continue
+                url = source[1]
+                if place in ("North Bend", "Madras"):
+                    m = re.search(r"/(\d+\.\d+\.\d+)(?:\?|$)", url)
         key = m[1] if m else "Doc " + quote(doc, safe="._-")
         kind = "secondary" if text else "heading"
+        if config and heading and clean(text).rstrip(".") == heading.rstrip("."):
+            kind = "missing_body" if m else "heading"
         if not text and m:
             kind = "missing_body"
         if re.search(r"\b(?:Reserved|Repealed)\b", heading, re.I) and len(text) < 250:

@@ -1,0 +1,22 @@
+{
+  "book": "CityCascadeLocks",
+  "chunks": [
+    {
+      "count": 532,
+      "file": "000.jsonl",
+      "first": "10.01",
+      "last": "Doc 65549406",
+      "sha256": "28687e50081701ac854a452bc2484b9b939241469d29da0706af693ad5d3bf7c"
+    }
+  ],
+  "distinct": 532,
+  "kinds": {
+    "heading": 46,
+    "secondary": 486
+  },
+  "records": 532,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/2409403_html.parquet": "d2a34e63a71b284b2da467944b46557110e9ee2272defc967a223927bbcb13a6",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/metadata/2409403.json": "c3e2cdc21c1f525cd13d162b10308433ec72017e8d2c5a3a4d959d91355cd05c"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "book": "CityClatskanie",
+  "chunks": [
+    {
+      "count": 725,
+      "file": "000.jsonl",
+      "first": "1-1-1",
+      "last": "Doc 51900620",
+      "sha256": "454cdf3999055262675c8138f39412fd138c02fe0830b5c9a9d22424fb4f9ee9"
+    }
+  ],
+  "distinct": 725,
+  "kinds": {
+    "heading": 17,
+    "missing_body": 2,
+    "secondary": 706
+  },
+  "records": 725,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/2409472_html.parquet": "f04c31d71b07f6d8aa807c3f3f3775306dff8ce8ea5aebe9e52f3f00b5be64fc",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/metadata/2409472.json": "1e4549b577a6da3b8caae98fae5369710608d21f2dcd308ff67b3c1f27832c5e"
+  }
+}

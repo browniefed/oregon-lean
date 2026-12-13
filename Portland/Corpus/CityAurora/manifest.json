@@ -1,0 +1,24 @@
+{
+  "book": "CityAurora",
+  "chunks": [
+    {
+      "count": 1058,
+      "file": "000.jsonl",
+      "first": "1.04.010",
+      "last": "Doc TIT9PUPEMOWE_CH9.24CU",
+      "sha256": "c83c5b19deded9bcc113b87c6592246efc2498011c2cef5a5ff5b1ae5fbca2b7"
+    }
+  ],
+  "distinct": 1058,
+  "kinds": {
+    "heading": 120,
+    "history": 8,
+    "missing_body": 455,
+    "secondary": 475
+  },
+  "records": 1058,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/2409758_html.parquet": "c3938bd2c737419bd89a7f7d3891a3bf38d27704af80aa8b50c8f4d1d8b7e77d",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/metadata/2409758.json": "b0228bc340395cc8ac6ae5ceb9b3fddb66859d42467fffef62868e23d7ad0526"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "book": "PlansWestLinn",
+  "chunks": [
+    {
+      "count": 40,
+      "file": "000.jsonl",
+      "first": "UO 1794/14159",
+      "last": "UO 1794/3974",
+      "sha256": "4883b4571909c1fd0800fd68715c16c28293f0ca8b725f1a5c15957a82a1c8a3"
+    },
+    {
+      "count": 1,
+      "file": "001.jsonl",
+      "first": "UO 1794/7875",
+      "last": "UO 1794/7875",
+      "sha256": "7401973fb1d9caa33e0e3abb2a88e90d4e72ffaf9ff5e25fe4c5cb47177e1d54"
+    }
+  ],
+  "distinct": 41,
+  "kinds": {
+    "link": 37,
+    "planning_archive": 4
+  },
+  "records": 41,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/6aa09ebf-4f48-4af6-b62c-0803411d6c2b/content": "a2cc483ad1182be3c528a7c5b46ea6ae9ff173880e3066dc58b8014c42cd3b95",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/84b027aa-a5f3-43e7-8f81-eebf6716c17a/content": "dc4729b071364d23d3eb780855e56a40ac2cf6810012169af858015647a11314",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/a8b877e4-8762-43ee-82c5-df90261515df/content": "ce1c92d15f4a8cf7acb6883d1c291cd0a3d50c85370a13e4ce726305a9e0ad9a",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/b60795e3-e115-4171-8657-c0b6bf458b91/content": "0fef10566c26992d1dc46ef308dc1f0041be9aba7283eaa38387e59f8b93feac",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/fe70bf94-a5fe-4868-8034-6d2f7ffaa7b8/content": "b554d71d36ffcad63985438005405b40ef2605842261776385b7d5d189a509a1"
+  }
+}

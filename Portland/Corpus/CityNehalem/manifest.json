@@ -1,0 +1,21 @@
+{
+  "book": "CityNehalem",
+  "chunks": [
+    {
+      "count": 2,
+      "file": "000.jsonl",
+      "first": "Doc 7f517cd9ac37d1fe",
+      "last": "Doc f4f44d32b4723dd1",
+      "sha256": "29a6bb2b7e15c0a62a2471094c305f2ef113919be298216981717668b5bca9e9"
+    }
+  ],
+  "distinct": 2,
+  "kinds": {
+    "secondary": 2
+  },
+  "records": 2,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_3/2411222_html.parquet": "5b7fdf8d0e31854f2bf57dd92dc48e55ecc15a5c01adf08522b0e4a8c416e06e",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_3/metadata/2411222.json": "ca3f01ff96bb1070a287f8790b84cabdf82681e1f5d3dbcb65e45512e1804772"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "book": "PlansIrrigon",
+  "chunks": [
+    {
+      "count": 8,
+      "file": "000.jsonl",
+      "first": "UO 1794/14667",
+      "last": "UO 1794/4256",
+      "sha256": "b3658a97b3ab40abf1f8591a8715591ba6806a5aeead74db8e6e0e7044016862"
+    }
+  ],
+  "distinct": 8,
+  "kinds": {
+    "link": 7,
+    "planning_archive": 1
+  },
+  "records": 8,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/3730005d-4b6b-4fd6-a3a4-b05f17536b4e/content": "36fc2f15fd6e2689c9e178b938e3be8c6bec804db6603bd133844cf934bee343"
+  }
+}

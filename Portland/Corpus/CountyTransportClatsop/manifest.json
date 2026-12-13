@@ -1,0 +1,20 @@
+{
+  "book": "CountyTransportClatsop",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT county_of_clatsop_tsp_2015",
+      "last": "ODOT county_of_clatsop_tsp_2015",
+      "sha256": "cd0b649e2815873ef456819250e6770c649188251a55fdd598393f62d40def05"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/county/county_of_clatsop_tsp_2015.pdf": "2585d608bcc2cf13e7033039179a23a138e1f03c663806bb2ee43339f9657b42"
+  }
+}

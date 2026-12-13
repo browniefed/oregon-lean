@@ -1,0 +1,20 @@
+{
+  "book": "TransportLaPine",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_lapine_tsp_2013",
+      "last": "ODOT city_of_lapine_tsp_2013",
+      "sha256": "4fd462792dcafa810d65dea85c561888ec0817f0755a34701b2a042c7a408fb3"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_lapine_tsp_2013.pdf": "5655aaae72a9b5bb7bdd943b83f93ec5da263fd1af4ed40f6ea1891767797adf"
+  }
+}

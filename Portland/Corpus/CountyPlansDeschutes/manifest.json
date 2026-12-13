@@ -1,0 +1,43 @@
+{
+  "book": "CountyPlansDeschutes",
+  "chunks": [
+    {
+      "count": 95,
+      "file": "000.jsonl",
+      "first": "UO 1794/16464",
+      "last": "UO 1794/5263",
+      "sha256": "54d88f3b14e9d28ecd22f6aa5c72cb382c451709c0db3736522e1d327098833e"
+    },
+    {
+      "count": 2,
+      "file": "001.jsonl",
+      "first": "UO 1794/5915",
+      "last": "UO 1794/6079",
+      "sha256": "3f9a647e7dea5ba7450c7336797b20c6eabfd33c0c856b17c3ebd67e5d09f60c"
+    },
+    {
+      "count": 2,
+      "file": "002.jsonl",
+      "first": "UO 1794/6080",
+      "last": "UO 1794/8761",
+      "sha256": "632e8413c3c21836dc7030a028f18c5f24cd52e549bc44bbf4e358d21fc4c77b"
+    }
+  ],
+  "distinct": 99,
+  "kinds": {
+    "link": 92,
+    "planning_archive": 7
+  },
+  "records": 99,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/1944b1d7-8ecd-460b-9dee-442e63f4608d/content": "504a346c07cfa0de89bbd7db65803bbe21ca509f7b00d6ca27c0692876cefc08",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/2cc6eb3d-8e25-4e8f-9afa-4f665c3a3165/content": "daadbd35dee250a7d2a6f62ebc016a5dd7a2342fd3a12450074e93d7ed995e56",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/51b4bbe9-2ce8-4e15-bc1b-26c46e1222dc/content": "79a054e1fec15471e1d0a97a91d35f4d8a551e872771ad9b9caca6f3067faa9f",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/5eaf5d8c-2d47-474c-922e-30051522b744/content": "b69ef15ef245db6f39b793d3db727c22bdfb6bfbc5aa0ec0dc01bf72765a2dae",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/74c176c6-8327-4ae0-9aa0-dee66bd92047/content": "bbf99c3952f834e655767ef0727c438cae8776fd0c651c645411839716231c41",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/9f646af0-46cc-48c3-83aa-70d89d644327/content": "d0f90d613835732c65a019e4f0498343353ad061c452d3f130f82ff90f90dd05",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/9fbecb5b-3d85-4eeb-abf2-b4b0d2d3b2a0/content": "3124b55666f220278d658ac53c0a52a479ef9d6188e21b8bd90b039583c9c2e2",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/bcf74783-496e-4066-982f-585915c2aa3b/content": "ecde7650140382daae3a78c57dc40335793623a80238b4252c704522f8f244a8",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/dfde47b4-bf69-476a-9dd5-0ea836b7c3a2/content": "019cb5c0ae717fa9ad54422aab2b8b6fc3bc57487bd5bc2e3f2dcf8fc982ed8a"
+  }
+}

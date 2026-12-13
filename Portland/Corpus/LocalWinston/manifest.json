@@ -1,0 +1,51 @@
+{
+  "book": "LocalWinston",
+  "chunks": [
+    {
+      "count": 31,
+      "file": "000.jsonl",
+      "first": "Publication 039436b3a66766ca",
+      "last": "Publication f94ee5171fc14157",
+      "sha256": "f2fef2b676e4d0a100bccec470bf71374f71dfbb4d5ec7c13296d3063c0d6534"
+    }
+  ],
+  "distinct": 31,
+  "kinds": {
+    "local_ocr": 1,
+    "local_pdf": 30
+  },
+  "records": 31,
+  "sources": {
+    "https://winstoncity.org/wp-content/uploads/2025/08/23-712-camping-ordinance-final.pdf": "9f384758e0207dc1cb7d9f2cd62d98ba025f6cb63c367c5d22377d25f56f76c9",
+    "https://winstoncity.org/wp-content/uploads/2025/08/23-715-plan-amendment-zone-change-1-1.pdf": "c6bdb5d31ff6317ec25ed9316a16d183862874eac83dfe224f549dcb1efbd99b",
+    "https://winstoncity.org/wp-content/uploads/2025/08/table-of-special-ordinance.pdf": "7e63e91759430e2eed01189d8117b81732740916ce397a8d97278376c12ba9bf",
+    "https://winstoncity.org/wp-content/uploads/2025/08/title-i-general-provision.pdf": "1b9788ecf291b1d9442708d1b2877cb83e25e1640c4205cccc88640865e79006",
+    "https://winstoncity.org/wp-content/uploads/2025/08/title-iii-administration.pdf": "824a3d6b26acc908a8d01376d84ed72adf8d3c26451d1febc1eaa6e2688f6f52",
+    "https://winstoncity.org/wp-content/uploads/2025/08/title-v-public-works.pdf": "08cd666e2741f47769c2ff3fc577629023711fadf63b71d37bbe043dd4313ae5",
+    "https://winstoncity.org/wp-content/uploads/2025/08/title-vii-general-regulations.pdf": "904a5aeae8e72bec640903d55c42e70f41135a50bb6e5fb48a4dad945f788745",
+    "https://winstoncity.org/wp-content/uploads/2025/08/title-vii-traffic-code.pdf": "04881fd92fef0dbb84033c1661ff0436fd542ea3617d22bb53d5f7b6e66eea95",
+    "https://winstoncity.org/wp-content/uploads/2025/08/title-xi-business-administartion.pdf": "0651a915f21179510dbe52bd1cd9228a362f8b4e0257809c2a43b4b47b5fc7cf",
+    "https://winstoncity.org/wp-content/uploads/2025/08/title-xiii-general-offenses.pdf": "39e0ef5d7d353cef263b36c76352cb2822c436405c6ac9f6e421ba8aabe167a0",
+    "https://winstoncity.org/wp-content/uploads/2025/08/title-xv-land-use.pdf": "f94ee5171fc141570c613f8d1a037c0a36c0ade1e4a091a656af97dcc18dbaaa",
+    "https://winstoncity.org/wp-content/uploads/2026/05/26-722-Pacificorp-Franchise-Agreement_001.pdf": "f6f4ae5985a548feaf8a29278eb997404b434631e4bb1ffd5be66b94bd609fd6",
+    "https://winstoncity.org/wp-content/uploads/2026/06/22-705-Annexation-Woodland_001.pdf": "a726d64f9adcd640771f1d33b70e8e696eebd7a8f33fffa349973013aba489de",
+    "https://winstoncity.org/wp-content/uploads/2026/06/22-706-Psilocybin-Ban_001.pdf": "461e744e39e11c14b4c61ce1a424ba3a2836a29f2eb03d42baa9d7d6be211195",
+    "https://winstoncity.org/wp-content/uploads/2026/06/22-707-Illicit-Discharge_001.pdf": "9f5cf8316318446281fd7ed9f08199b145c66f6c061653c8a1ea3e86ab96d272",
+    "https://winstoncity.org/wp-content/uploads/2026/06/22-708-CenturyLink-Franchise-Agreement_001.pdf": "45d09fe885b5cef68ba3103563478ab28e58921340e4e7e02f4089fde0ada9f2",
+    "https://winstoncity.org/wp-content/uploads/2026/06/22-709-Douglas-Fastnet-Franchise-Agreement_001.pdf": "f3b0d8c1d6df09c841f3c1ed0b90e24ed3a0ce922c874a83357e9976953e7da1",
+    "https://winstoncity.org/wp-content/uploads/2026/06/22-710-Bly-Annexation_001.pdf": "8e70cc01cbe11933df6ff566cdff04ed37436a49215ba9750c616f9e8575623f",
+    "https://winstoncity.org/wp-content/uploads/2026/06/22-711-Adopt-WMC-S3-Supplement_001.pdf": "b5088f6dbdb1b469e2df746def41b0cf911c4e3516dfcc5eb4558ff7d10c5333",
+    "https://winstoncity.org/wp-content/uploads/2026/06/23-714-Public-Safety-Fee-Increase.pdf": "5c1939d657de5611c77b64b89a4834abc88ca07ab26a2b3ffcaef06b0b0187f0",
+    "https://winstoncity.org/wp-content/uploads/2026/06/24-717-Amending-TRT-Percentage-to-GF.pdf": "68f66b1bd6beb73c1c89b8dbb9f54e153730e048290b2ad383568e4486d2140d",
+    "https://winstoncity.org/wp-content/uploads/2026/06/24-718-Parking-Requirements_001.pdf": "83cad33d169d25dc4894f1e8214713253c3e12f95767cf12357fdd9f6e61e1a0",
+    "https://winstoncity.org/wp-content/uploads/2026/06/25-719-Police-K9-Exclusion_001.pdf": "b700f10c984def78b8a3158258c0f48f7c40f9a29c4d4d60d967e988ed5404f6",
+    "https://winstoncity.org/wp-content/uploads/2026/06/25-720-STEP-System-Moratorium_001.pdf": "95f0023db0f4168667ea85173936d73938d7dc8e1c13d73fc97047d454f002f3",
+    "https://winstoncity.org/wp-content/uploads/2026/06/25-721-Planning-Commission-Restructure_001.pdf": "1ab79bfafbd313d91c77be832a2c198abca7a11539071a913327862d821f19fb",
+    "https://winstoncity.org/wp-content/uploads/2026/06/25-723-ord-plan-amendment-zone-change.pdf": "0b90d3f5b4d730bdc43d1a181d05519372d2de3c563a4a5c706163fb266b0684",
+    "https://winstoncity.org/wp-content/uploads/2026/06/25-724-Legislative-Amendments.pdf": "870cecfc1c5a886273c6ac4ec54b16d4f645b095ea98cbed91cde69d86c99367",
+    "https://winstoncity.org/wp-content/uploads/2026/07/26-723-MJ-Shop-Moratorium.pdf": "4ef3f8967551a1b4045b20bb4399dc1103df198abf330ec031e66d74ba88a3ce",
+    "https://winstoncity.org/wp-content/uploads/2026/08/26-725-WDWD-Franchise-Agreement.pdf": "ca98d7d9904d89c0063923cd6a8bfec52a629afdd8bb4d21589f80b28cede408",
+    "https://winstoncity.org/wp-content/uploads/2026/11/26-726-Burn-Regulations-Final.pdf": "46fca9e889ba6b152a881af0957b118d0ab38186ec6c38520c88b7aa776732a7",
+    "https://winstoncity.org/wp-content/uploads/2026/11/26-727-Plan-Amendment_Zone-Change-Adoption.pdf": "039436b3a66766ca8c06244c6a5dacce4afe6c8f6f298750fb267e77bfa62731"
+  }
+}

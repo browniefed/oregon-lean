@@ -1,0 +1,20 @@
+{
+  "book": "TransportWillamina",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_willamina_tsp_1998",
+      "last": "ODOT city_of_willamina_tsp_1998",
+      "sha256": "2644b2260c423a76bc246f30b1fbff53aa76198b0ce704c3ddbbe4b377d492c3"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_willamina_tsp_1998.pdf": "4bf6ebd1afbca3ddf1cd92df92e3336603d0f5b0bc947547ac8944ff78942189"
+  }
+}

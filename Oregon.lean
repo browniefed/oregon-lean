@@ -1,3 +1,7 @@
+import Oregon.MiddleHousing
+import Oregon.Zoning
+import Portland.Corpus.PlanningModels
+import Portland.Corpus.PlanningGoals
 import Oregon.Supplement
 import Portland.Corpus.SessionArchive
 import Portland.Corpus.CourtRules
@@ -23,12 +27,15 @@ inductive RuleEdition where
 
 def collection (edition : RuleEdition := .january2026) : Collection :=
   ⟨.oregon, #[constitution, admissionActs, civilProcedure, statutes, sessionLaws,
-    sessionArchive, executiveOrders, courtRules, match edition with
+    sessionArchive, planningGoals, executiveOrders, courtRules, match edition with
       | .january2026 => administrativeRules
       | .october2026 => octoberRules]⟩
 
 def lookup (citation : String) (edition : RuleEdition := .january2026) :=
   (collection edition).lookup citation
+
+/-- Model ordinances and agency guidance, queried separately from enacted texts. -/
+def planningGuidance : Collection := ⟨.oregon, #[planningModels]⟩
 
 /-- Additional Judicial Department documents. Includes prior rules, proposals and forms. -/
 def courtDocuments : Collection := ⟨.oregon, #[courtArchive]⟩

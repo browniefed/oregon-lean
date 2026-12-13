@@ -1,0 +1,21 @@
+{
+  "book": "TransportOakridge",
+  "chunks": [
+    {
+      "count": 2,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_oakridge_tsp_2000",
+      "last": "ODOT city_of_oakridge_tsp_2020",
+      "sha256": "a0b4f77aac0496d22f6eabdfd1965664779072b955affb2cb8fc4880745a1370"
+    }
+  ],
+  "distinct": 2,
+  "kinds": {
+    "transport_plan": 2
+  },
+  "records": 2,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_oakridge_tsp_2000.pdf": "f6b0e499a400cbeb3805397004d2f4e149cae3cdde7ccf9ca0212b5bc7a7f83c",
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_oakridge_tsp_2020.pdf": "04756c6c53109bbd8a21d57068b3e54c1a25180eeda7ac5ab5a7ae4c50941f23"
+  }
+}

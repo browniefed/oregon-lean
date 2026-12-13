@@ -1,0 +1,20 @@
+{
+  "book": "LocalDayton",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "Publication 776853a7f7515759",
+      "last": "Publication 776853a7f7515759",
+      "sha256": "23b400beba9d230f957c8a72c2af0ff9877ff03f8b60d133871f164868cee847"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "local_ocr": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.daytonoregon.gov/upload/page/0311/docs/City Charter.pdf": "776853a7f751575945185c3dbafc18403fedc6d25630dcfe8292318169849890"
+  }
+}

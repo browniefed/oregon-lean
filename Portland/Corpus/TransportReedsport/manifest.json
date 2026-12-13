@@ -1,0 +1,21 @@
+{
+  "book": "TransportReedsport",
+  "chunks": [
+    {
+      "count": 2,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_reedsport_dean_dunes_trail_plan_2018",
+      "last": "ODOT city_of_reedsport_tsp_2006",
+      "sha256": "128066beb6cfce065ff41380326f7fb2e1621c566210969cf48e5fb3cbce6280"
+    }
+  ],
+  "distinct": 2,
+  "kinds": {
+    "transport_plan": 2
+  },
+  "records": 2,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_reedsport_dean_dunes_trail_plan_2018.pdf": "28f446e22ad0b3816b4fcdd7ac1df580a5e60e85cbf492467d55952d8e4e3e08",
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_reedsport_tsp_2006.pdf": "dc9cc4eff112d955ce1ac23ab5a577c2237741c625d4234dc6dbd646053b6062"
+  }
+}

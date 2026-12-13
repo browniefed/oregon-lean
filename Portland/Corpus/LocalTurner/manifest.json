@@ -1,0 +1,32 @@
+{
+  "book": "LocalTurner",
+  "chunks": [
+    {
+      "count": 12,
+      "file": "000.jsonl",
+      "first": "Publication 0cc592332a441605",
+      "last": "Publication f8d031b9ec1bb127",
+      "sha256": "1d92143d4dbbb747acd771c315aab77fe720b8f4b3b90d8e4fc837cf11b3921b"
+    }
+  ],
+  "distinct": 12,
+  "kinds": {
+    "local_ocr": 1,
+    "local_pdf": 11
+  },
+  "records": 12,
+  "sources": {
+    "https://turneroregon.gov/vertical/sites/%7B85E5A386-9024-4192-A152-0B30E6890600%7D/uploads/Section_9.3_Population__Economy_Section_9.900_Comprehensive_Plan_Maps_Updated.pdf": "34b05d625a55da93f0ee77f8395c947f938e8dde14ec63d1c618c8d797574eab",
+    "https://turneroregon.gov/vertical/sites/%7B85E5A386-9024-4192-A152-0B30E6890600%7D/uploads/Section_9.4_Housing_TCP_Sec_9.400_Ord_9.2022.pdf": "82755c846568b115abd7163b276d8039e618766d1ec3b8386119668e91d4acba",
+    "https://turneroregon.gov/vertical/sites/%7B85E5A386-9024-4192-A152-0B30E6890600%7D/uploads/Section_9.5_Land_Use_TCP_Sec_9.500_Ord_9.2022.pdf": "989ff7de32664b412d4c2ebb3d0e748e73a7d48a54f5efc9a12f5711d58a5ded",
+    "https://turneroregon.gov/vertical/sites/%7B85E5A386-9024-4192-A152-0B30E6890600%7D/uploads/Section_9.900_Comprehensive_Plan_Maps_Updated.pdf": "dbfe77279a4ebf3f4872dfd2e34ef10822081baf8850980ee9cfbadb4f4c5b59",
+    "https://turneroregon.gov/vertical/sites/%7B85E5A386-9024-4192-A152-0B30E6890600%7D/uploads/Turner_Revised_Code-Table_of_Contents(1).pdf": "0cc592332a4416050f8131fd6b396dac784a2767eccae984a2c13333e967e4c4",
+    "https://turneroregon.gov/vertical/sites/%7B85E5A386-9024-4192-A152-0B30E6890600%7D/uploads/Turner_Revised_Code_Title_1(1).pdf": "bd463a5022201ab4ee5ef982fcd1454d44070355ba0e454404e0217233f86aac",
+    "https://turneroregon.gov/vertical/sites/%7B85E5A386-9024-4192-A152-0B30E6890600%7D/uploads/Turner_Revised_Code_Title_3(1).pdf": "2c129953f8996b5df559930ff96e1115c4b51b127588295295261579b8a7862e",
+    "https://turneroregon.gov/vertical/sites/%7B85E5A386-9024-4192-A152-0B30E6890600%7D/uploads/Turner_Revised_Code_Title_4(1).pdf": "e701edf842200f3bf70cf48c119c458082e87903528a3161257e49aa5d61418e",
+    "https://turneroregon.gov/vertical/sites/%7B85E5A386-9024-4192-A152-0B30E6890600%7D/uploads/Turner_Revised_Code_Title_6(1).pdf": "69db690fc3a190b966cc6ee0b86ce320c35221ca0893866ec7e93d7ff0dc3a44",
+    "https://turneroregon.gov/vertical/sites/%7B85E5A386-9024-4192-A152-0B30E6890600%7D/uploads/Turner_Revised_Code_Title_7(1).pdf": "d34424d9b91784cf7522c7646910a11370b924def9d847ae2c20d1ef5fb6ba62",
+    "https://turneroregon.gov/vertical/sites/%7B85E5A386-9024-4192-A152-0B30E6890600%7D/uploads/Turner_Revised_Code_Title_8(1).pdf": "f8d031b9ec1bb12785e9166a0184598a03831b5648e3923efc46745b99e354c2",
+    "https://turneroregon.gov/vertical/sites/%7B85E5A386-9024-4192-A152-0B30E6890600%7D/uploads/Turner_Revised_Code_Title_9(1).pdf": "5f1ea141864cc903ed0cd1be798575e21e1e9afb1bb3bdb5f09c8045f90af73b"
+  }
+}

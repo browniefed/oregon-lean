@@ -1,0 +1,20 @@
+{
+  "book": "TransportMonument",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_monument_tsp_1997",
+      "last": "ODOT city_of_monument_tsp_1997",
+      "sha256": "11f47308f8a1b3b559b872b9de79c6b71e6fba058d74e3f4f411ce1619e7e24c"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_monument_tsp_1997.pdf": "70ef9d1a9575666533b6288d56c2a5c3099c9a1280cba5063298d8e1c1d0e68d"
+  }
+}

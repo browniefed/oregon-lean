@@ -1,0 +1,20 @@
+{
+  "book": "CountyTransportKlamath",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT county_of_klamath_tsp_2010",
+      "last": "ODOT county_of_klamath_tsp_2010",
+      "sha256": "4e891c89d1dc44dde85971c36551ae0019754186e74182db9c260be10ada4987"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/county/county_of_klamath_tsp_2010.pdf": "8674e9ae2a2ce014ba8f9d30dfa7aebfb37d7be6214779f6dd1023a5bd76a49c"
+  }
+}

@@ -58,6 +58,22 @@ python tools/policies.py
 python tools/metro.py
 python tools/sections.py
 python tools/structure.py
+python tools/city_sources.py
+python tools/codes.py
+python tools/zones.py
+python tools/models.py
+python tools/discover.py
+python tools/publications.py --fetch
+python tools/publications.py --scans
+python tools/scans.py ../cities/scans
+python tools/publications.py
+python tools/scholarsbank.py
+python tools/planning.py --fallback
+python tools/transport.py --fetch
+python tools/plan_scans.py
+python tools/planning.py
+python tools/transport.py
+python tools/catalog.py
 python tools/local_structure.py
 python tools/compare.py
 python tools/audit.py
@@ -76,11 +92,38 @@ inventory keys use the snapshot's list positions when no selected 2026
 compilation name applies. Executive order keys are parsed from filenames.
 Preserve duplicate entries and use source URLs to disambiguate.
 
+## Local sources
+
+The city survey uses a Census GNIS crosswalk, Blue Book profiles, PSU links
+and the pinned secondary archive. The profile, publication, GIS and archive
+APIs change over time. Preserve the download cache for exact regeneration.
+Run from a clean output tree when removing a previously generated book.
+See [the guide](../audit/local.md) for the roles and limitations of the sources.
+
+The public web survey starts with [city-links.json](city-links.json) and the
+directories. The default selection bounds large ordinance and resolution
+lists. A cached file can be included even if it is outside today's selection.
+Preserve the previous [source register](../audit/city-sources.csv) to retrace
+those URLs. A status of `unavailable` is a retrieval result, not a legal status.
+UO collection takes time. Requests are cached and slow down on a rate limit.
+The default archive pass selects codes and plans and includes notices for
+cities otherwise lacking a code or other archive title. The optional
+`--notices` flag on the Scholars' Bank downloader also requests other
+unrestricted notices. The PDF fallback and local scan pass use the macOS
+OCR executable built above. Transport OCR prioritizes scans with little text.
+
+Run the catalog generator after the document readers. It writes the two
+jurisdiction tables and [Lean catalog](../Metro/Catalog.lean), which are inputs
+to the structure generator and the citation scanner. The scanner preserves
+every detected unmatched occurrence and emits a separate table of ambiguous
+numbers. The offline verifier checks both sets of recorded character offsets,
+book membership, the crosswalk and derived PDF excerpts.
+
 ## Adding a jurisdiction
 
 Use a publisher-specific reader that exports records through
 [generate.py](generate.py). Give each city or county its own book and a
-distinct typed scope in [Metro.lean](../Metro.lean). Existing GNIS identifiers
+distinct typed scope through [catalog.py](catalog.py). Existing GNIS identifiers
 select the intended Oregon partitions in [metro.py](metro.py). Preserve
 the source ID, date if available and all gaps. Register any new citation
 grammar in [audit.py](audit.py). Add lookup tests for collisions with existing

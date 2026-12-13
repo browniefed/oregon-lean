@@ -1,0 +1,23 @@
+{
+  "book": "CityHarrisburg",
+  "chunks": [
+    {
+      "count": 977,
+      "file": "000.jsonl",
+      "first": "1.05.010",
+      "last": "Doc 49616293",
+      "sha256": "76d7e468711ab706f5443671505fbc1940059116470e096e9b9f69ae9a31b429"
+    }
+  ],
+  "distinct": 977,
+  "kinds": {
+    "heading": 110,
+    "history": 5,
+    "secondary": 862
+  },
+  "records": 977,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_2/2410707_html.parquet": "fa7106ec9cadf621d63f1c056b9b16774916bb3da3d8f82f3cb3c03f0b4d6dcb",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_2/metadata/2410707.json": "81c2d6ebda2630736b5e29ad838e04296236571ccfd840f8d002e0d64d6e8ee9"
+  }
+}

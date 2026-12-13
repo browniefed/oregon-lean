@@ -1,0 +1,20 @@
+{
+  "book": "TransportAdrian",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_adrian_tsp_2001",
+      "last": "ODOT city_of_adrian_tsp_2001",
+      "sha256": "50f12cfbf6a7bc2f2296afa984592d86cbcb0723b6e1a1b54742d113a18748f1"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_adrian_tsp_2001.pdf": "95ba1dd2e587b0b5af65ef54d9f4d24947b5fffdec8645cb7b210986a468c0e2"
+  }
+}

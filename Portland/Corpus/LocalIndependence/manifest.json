@@ -1,0 +1,53 @@
+{
+  "book": "LocalIndependence",
+  "chunks": [
+    {
+      "count": 33,
+      "file": "000.jsonl",
+      "first": "Publication 067ba9cae6f5543a",
+      "last": "Publication f4258eb34598bf71",
+      "sha256": "ab2d1e5c3fa8482ee10e48326d474df900557044bd41b41ecdc4481225408b47"
+    }
+  ],
+  "distinct": 33,
+  "kinds": {
+    "local_ocr": 5,
+    "local_pdf": 28
+  },
+  "records": 33,
+  "sources": {
+    "https://www.ci.independence.or.us/wp-content/uploads/2023/01/6.independence_retail_business_development_action_plan.pdf": "b1c5f3f9de130a967621f780b53e09ed2c35ee033dbc8131d7d3879ba98649c0",
+    "https://www.ci.independence.or.us/wp-content/uploads/2023/01/SUBCHAPTER_012.ZoneChangesPlanAmendments.Feb2019.pdf": "37f6fbeab67466e98c03e4dff9b5accea914a045edfb6977bb824be730060613",
+    "https://www.ci.independence.or.us/wp-content/uploads/2023/01/SUBCHAPTER_038.IndustZones.Density.Jan2021.pdf": "c432f7280607fcd1b133fdfc4ba4d8aec8a1125eaa2a6ea15cbd10b56b176740",
+    "https://www.ci.independence.or.us/wp-content/uploads/2023/01/SUBCHAPTER_040.LIZone.Jan2021.pdf": "251a766ddb5b686a24bccab22733c980eaab99c53a49ec1e5798d573580c2151",
+    "https://www.ci.independence.or.us/wp-content/uploads/2023/01/SUBCHAPTER_045.IndustZones.MarijuanaStds.Jan2021.pdf": "e9cc5d3fc1cc953ed5d97e420d2170dc68fa70e6321d01823b3e4482bd2141bf",
+    "https://www.ci.independence.or.us/wp-content/uploads/2023/01/SUBCHAPTER_048.ResidentialSFAirparkOverlayZone.Feb2019.pdf": "e8049c3346f0b4e5fb97298926aa2b99fe8fff3affaabd9e419c88f46688ee43",
+    "https://www.ci.independence.or.us/wp-content/uploads/2023/01/SUBCHAPTER_052.WillametteGreenwayDistrict.pdf": "2cc1841729e749f577c9da5f43b3b44c21d031e82108be2fe6ab431c6c051202",
+    "https://www.ci.independence.or.us/wp-content/uploads/2023/01/SUBCHAPTER_061.ManufacturedDwellingSitingDevelopment.Feb2019.pdf": "2972f2d80bc37f50591ced4b5a4455d3d5efe69df5d15ea30a2fc99d89bdc279",
+    "https://www.ci.independence.or.us/wp-content/uploads/2023/01/SUBCHAPTER_062.-MF_Dwelling_Subdivsions.pdf": "cf22eddf92ae44b01d8ad1ef9597486d2ebf51c79b2e12783f2f640447077de4",
+    "https://www.ci.independence.or.us/wp-content/uploads/2023/01/SUBCHAPTER_072.HomeOccupations.Feb2019.pdf": "2b0d90054452c5788e7852bbc0fbba5fa7e14c9e9977854c7159d6e7e3c24be3",
+    "https://www.ci.independence.or.us/wp-content/uploads/2023/01/SUBCHAPTER_077.AIRPORT_ZONE_HEIGHT_LIMITS.pdf": "7b3c73ebe738443d2129cd7a137bc62c7845420730c6345c36beffbbe335b848",
+    "https://www.ci.independence.or.us/wp-content/uploads/2023/01/SUBCHAPTER_078.AIRPORT_SAFETYCOMPATIBILITY_OVERLAY_ZONE.pdf": "c76d1c9f7a9e519beb46c13aba1b668fad3cdd9970b3bd9762b54bad0187c08b",
+    "https://www.ci.independence.or.us/wp-content/uploads/2023/01/SUBCHAPTER_081.WIRELESS_COMMUNICATION_FACILITIES.pdf": "74dbf78b477f61eb3d889cc7d1b3c3c22fecac511f6efad522c2abdc16bd9b87",
+    "https://www.ci.independence.or.us/wp-content/uploads/2023/01/SUBCHAPTER_082.SMALL_WIND_SOLAR_ENERGY_SYSTEMS.AMENDED2010.pdf": "067ba9cae6f5543a1c20c96c52076c7654e167414ef6fff970118f553698fe36",
+    "https://www.ci.independence.or.us/wp-content/uploads/2023/01/appendix2.designstandardsguidelines.dntnoverlaydistr.pdf": "c0162c8bb7e942536f8f0cf228e8ddfd7dac2390f80fa32b77d51aff807a6f2f",
+    "https://www.ci.independence.or.us/wp-content/uploads/2023/06/sub_51.pdf": "21e6eaa69dfa189d11f69152808b769b8a15833e9675ef1fab456c63dc580838",
+    "https://www.ci.independence.or.us/wp-content/uploads/2024/07/sub_60_2024_07_16.pdf": "26f46db7c7235d491d27aa3a3b47692cc383501c087f308bfe8ece55e4a1594f",
+    "https://www.ci.independence.or.us/wp-content/uploads/2024/07/sub_70_2024_07_16.pdf": "9356c2980fbf9e89e65915d4964c92a1c2ba1c27104cd3a836a2a85e4597fcad",
+    "https://www.ci.independence.or.us/wp-content/uploads/2024/07/sub_80_2024_07_16.pdf": "f4258eb34598bf712e7be5df357f0141fa5bd170b61ac36710881870e31616cf",
+    "https://www.ci.independence.or.us/wp-content/uploads/2024/11/Res.23-1590.AmendsFeeSchedule.10-10-2023.pdf": "76d46ac92729ef8a0761f36f9b029f79e9316b023f9006b4a95e174ab8d6f048",
+    "https://www.ci.independence.or.us/wp-content/uploads/2025/02/sub_68_2024_08_27.pdf": "507352bac91cac9e7908a7477e7c4a814b3d70c0e320a78d1e42deb2ad270c5e",
+    "https://www.ci.independence.or.us/wp-content/uploads/2025/04/Sub_14_2025_03_11.pdf": "d5e28c9a4db8af539acef6dbe3c4aa35864af455913b2bf2aacc6c6b3691c420",
+    "https://www.ci.independence.or.us/wp-content/uploads/2025/04/Sub_33_2025_03_11.pdf": "7f06de012f7ecc81db34e056ded201487c45e18375fd09a97b48c50d2fcb562a",
+    "https://www.ci.independence.or.us/wp-content/uploads/2025/10/Sub_10_2025_10_01.pdf": "618956a2026ac5155c86b568cb10b66c7db727900e6d01f5fea872c263af41c1",
+    "https://www.ci.independence.or.us/wp-content/uploads/2026/09/Development-Code-Rev.JULY2026.pdf": "1b03bea4e7afa389098eb9fa4b558d601fdae8d8625bdd4dafc681ae39660836",
+    "https://www.ci.independence.or.us/wp-content/uploads/2026/09/Sub_13_2026_07_14.pdf": "dd4e46c07655d38de80663d29f4ee2680f6d162eb069c876ccc0ced10586d741",
+    "https://www.ci.independence.or.us/wp-content/uploads/2026/09/Sub_17_2026_07_14.pdf": "73932c2c45c36733f8842ec8be7be194c34cc43b404af923ad572081afceeab9",
+    "https://www.ci.independence.or.us/wp-content/uploads/2026/09/Sub_19_2026_07_14.pdf": "eb554e4231d5efe820928386df3b0851293eebca4d7703b5e94b845f6b5af9bc",
+    "https://www.ci.independence.or.us/wp-content/uploads/2026/09/Sub_21_2026_07_14.pdf": "84a6f4d5e797eb6485de1effa845b8b1b98913270ba7e1f388652ac6a30c6141",
+    "https://www.ci.independence.or.us/wp-content/uploads/2026/09/Sub_22_2026_07_14.pdf": "b207313484043013f81d726cca7079d5d5578b06d231a5a12946d16cab032103",
+    "https://www.ci.independence.or.us/wp-content/uploads/2026/09/Sub_59_2026_07_14.pdf": "1cf1382b391e0a4437c0f6fb24acebed01c78f3be056416fa5fae9f9ca556103",
+    "https://www.ci.independence.or.us/wp-content/uploads/2026/09/Sub_75_2026_07_14.pdf": "779fc7f7ae8dc011a5984609fba347ccc437320fd90004df4079adddc473f60d",
+    "https://www.ci.independence.or.us/wp-content/uploads/2026/09/Sub_90_2026_07_14.pdf": "eacb1e59bb1ea8af8dc16e781b43927507b217b897e23c0ecf3ccb827d24ff2b"
+  }
+}

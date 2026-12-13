@@ -1,0 +1,20 @@
+{
+  "book": "TransportCorvallis",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_corvallis_tsp_1996",
+      "last": "ODOT city_of_corvallis_tsp_1996",
+      "sha256": "7dc255078db4ef03eceb8b0b161efd024ebcfd36b9eb8eeb2ed5e8944265cfaa"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_ocr": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_corvallis_tsp_1996.pdf": "ce6b894cd4bdcdb014fb225ad31174050f3906acf85f83a806a057b68f267898"
+  }
+}

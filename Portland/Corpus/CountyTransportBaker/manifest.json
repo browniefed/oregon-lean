@@ -1,0 +1,23 @@
+{
+  "book": "CountyTransportBaker",
+  "chunks": [
+    {
+      "count": 3,
+      "file": "000.jsonl",
+      "first": "ODOT county_of_baker_granitesprings_tsp_1995",
+      "last": "ODOT county_of_baker_tsp_2005",
+      "sha256": "134e8ef34a06c0d58660e8d13732e6730f03a83485db251238d7cd8680106d57"
+    }
+  ],
+  "distinct": 3,
+  "kinds": {
+    "transport_ocr": 2,
+    "transport_plan": 1
+  },
+  "records": 3,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/county/county_of_baker_granitesprings_tsp_1995.pdf": "7dff2edc46d95c364025068905f0a5e866089699ac29994f5c4e3b11d96d3600",
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/county/county_of_baker_special_TSP_1994.pdf": "b7b08bf3269b0fb7f01c8ae9ebb83c0b08fc5df8456f75d5fafa1f75e83f243c",
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/county/county_of_baker_tsp_2005.pdf": "0fafb90ad8b392a698845725d14c9e514e962ede9ee0574266950ab6008a95dd"
+  }
+}

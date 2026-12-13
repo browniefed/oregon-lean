@@ -1,0 +1,24 @@
+{
+  "book": "PlansOakland",
+  "chunks": [
+    {
+      "count": 5,
+      "file": "000.jsonl",
+      "first": "UO 1794/15978",
+      "last": "UO 1794/16159",
+      "sha256": "3f5f662e43c635d4022eb68271fc75a0e7a0f5fcc0ec8fcc459e851cf5e5453e"
+    }
+  ],
+  "distinct": 5,
+  "kinds": {
+    "planning_archive": 5
+  },
+  "records": 5,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/0b26af7e-ff22-4c93-a26e-b22086e1a6c9/content": "cf499991365c97499a037f52535b9dc7a8ba3e2bb9b086b6476203a08f5c6796",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/2ca9c810-ebb7-40bf-8ce4-7ec8f8f77cb1/content": "cc217c54855ffb2b64f3cfa189ad00fdf2d85470e6bfaceb6278b1ea94474b15",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/87e6be78-792e-46fe-95ec-83fabf22a753/content": "945101a47141910cd2f39046aba775959d250088ec5e427099ca82dd6a431f24",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/c091d882-be42-4d60-a77b-d6a93539969d/content": "3bca697686b969ae7a6c635d4e275b0ab358f19acd0025c89b89342604061c55",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/e4680d89-79a1-4db3-90c4-323a20463002/content": "9680f85aa704b7323a3ea2628d344b3d24ad59d419c0ec5efd9ef3b7285aedc1"
+  }
+}

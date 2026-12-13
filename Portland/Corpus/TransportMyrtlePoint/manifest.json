@@ -1,0 +1,21 @@
+{
+  "book": "TransportMyrtlePoint",
+  "chunks": [
+    {
+      "count": 2,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_myrtle_point_bike_ped_plan_1995",
+      "last": "ODOT city_of_myrtle_point_te_1997",
+      "sha256": "8d43a6bb270d93dae461d1c2a20c86925045069f88932bd96fc8305d9af82a53"
+    }
+  ],
+  "distinct": 2,
+  "kinds": {
+    "transport_plan": 2
+  },
+  "records": 2,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_myrtle_point_bike_ped_plan_1995.pdf": "e6804d7fef8020d3d8bd1ea9215e878d153e550786d087b0857c315a7eb5cd64",
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_myrtle_point_te_1997.pdf": "a3d33a304fc652051129dc76fee0c6459b7a4beab1ffeba181b1bda8bb4bce71"
+  }
+}

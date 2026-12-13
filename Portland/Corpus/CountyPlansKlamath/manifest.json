@@ -1,0 +1,27 @@
+{
+  "book": "CountyPlansKlamath",
+  "chunks": [
+    {
+      "count": 64,
+      "file": "000.jsonl",
+      "first": "UO 1794/16506",
+      "last": "UO 1794/6096",
+      "sha256": "8a5c78f5ef3d6b48ceab44cb2f85dce423428718ad11511031940bd9b227dba3"
+    }
+  ],
+  "distinct": 64,
+  "kinds": {
+    "link": 58,
+    "planning_archive": 6
+  },
+  "records": 64,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/15816517-dfc4-4f48-ae59-7bb2db83d6fc/content": "db570227d0742727269d80890717e9cdbf5da9dd1cb6bb6b4af8a6a92fadf2f2",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/25a1abba-c38d-486d-b6e4-5870f95b980f/content": "ab3daacb52d62d2be8c8ed29fb1d8b669e8430751d2eab02bf989e90289521d2",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/426ce465-67d5-40a6-a266-1946b76cd465/content": "42c38d5ef0e1815d558d45aa3cc97d2504153934ca2c97b386aa57250a26b371",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/4e02b25c-0682-45b7-ba42-8500c222b086/content": "484e0262a08836f07a262182ba1740192cd9d336e160b179f1c51d1e1e290c8b",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/726504e1-13b8-41f7-b155-7a1775f87637/content": "88157ecf0acf833a675f3da7189941676f58f821301ee6b8dc550695c4ff55d7",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/7c51cd15-c735-4977-accd-ec280c1e9c09/content": "6258315962b3f28f973f36659aca9f4a2e8c6034cad08ff5967f6623d7a1183e",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/cb2b234f-d90e-4085-b8ca-454940327f9a/content": "06bc1da2e7fe0ab4dac3a946f629a67c4dc76076971a5ed191945902e4c57800"
+  }
+}

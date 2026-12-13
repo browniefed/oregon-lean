@@ -1,0 +1,21 @@
+{
+  "book": "PlansStPaul",
+  "chunks": [
+    {
+      "count": 2,
+      "file": "000.jsonl",
+      "first": "UO 1794/14777",
+      "last": "UO 1794/14778",
+      "sha256": "9fcca96bba16292bc3e66b81edc1d8b8e8e967eb3b993c1e1ca8bc6f524748f0"
+    }
+  ],
+  "distinct": 2,
+  "kinds": {
+    "planning_archive": 2
+  },
+  "records": 2,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/932bf8c5-cebf-426b-8b67-6b4a89e3fe13/content": "714cf942dbc630a05b2d098d58e3bde8231fc4049231087fdb07f34418ab71b2",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/dccc373d-50b0-4ae0-bc94-e5298723eef7/content": "72255ca9a9f7c750883563df2edcf2a4a366c080d83425a170eeb7e915a34ab7"
+  }
+}

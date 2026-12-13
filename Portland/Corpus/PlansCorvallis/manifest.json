@@ -1,0 +1,35 @@
+{
+  "book": "PlansCorvallis",
+  "chunks": [
+    {
+      "count": 2,
+      "file": "000.jsonl",
+      "first": "UO 1794/1289",
+      "last": "UO 1794/1290",
+      "sha256": "0cd58951088b37fb5154f5b67b494115790fe11f66443305b222c692b0e33dfa"
+    },
+    {
+      "count": 27,
+      "file": "001.jsonl",
+      "first": "UO 1794/13769",
+      "last": "UO 1794/9455",
+      "sha256": "d002864eb3ed3ec028df1d915ff57797f213a44379c9166c009bd18d18c48762"
+    }
+  ],
+  "distinct": 29,
+  "kinds": {
+    "link": 24,
+    "planning_archive": 5
+  },
+  "records": 29,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/175d072c-cbda-413a-816d-efe883469a82/content": "e1ea2b6490d511325cb1b38e596d21caa825130fb392630e057429f26236500c",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/2c7e841f-bd6f-4111-ade3-a98af4075430/content": "c62b9b6e017887f31a1abfd3b9e719ec4403c26b84c1284dd422a5ce1d3aa1a7",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/70771c55-dfbb-4c61-a29b-e2ea22a491ca/content": "128154099ee4a953b14ae0275fbf2f3090dcc4d94a9e7e4af521478c3d579f94",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/b1c20e7a-ee07-4aa1-8701-8ae08c36e15d/content": "f286550fc587101b5df2645bb80fe6db893dcfdfc39cb3e9393b887537ab0d4e",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/c970cc88-433e-4cd3-a916-560fb2b54e1b/content": "7d069f9a6b0fdc24f58bd4b47e0818009149e2a5835feee6cb3c388bb65cac70",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/d8464d4e-19b9-4f02-9e06-c63791da4292/content": "7fcdc7c3655efb540626c783ca71292158d3d82df4de898420ecca90df67c559",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/dc2c29bb-b9ca-4c7b-838e-eaa3cebce798/content": "cd8dd02ff4722cb05802550b8e57f286b87542a0357782b75eddd8188970609e",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/f3f11e5a-270b-46ac-b2c6-eec51e881021/content": "5d71dd48bfb3033ec9022a53e44ad2c5be162ecb77bd394a88548cd026c4cb11"
+  }
+}

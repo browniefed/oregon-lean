@@ -1,0 +1,24 @@
+{
+  "book": "PlansDallas",
+  "chunks": [
+    {
+      "count": 24,
+      "file": "000.jsonl",
+      "first": "UO 1794/13787",
+      "last": "UO 1794/8813",
+      "sha256": "8670c7e5747b34f65f4bd49f652a4c09d250cd5f2c9ad4494d71ff8fc8aa1613"
+    }
+  ],
+  "distinct": 24,
+  "kinds": {
+    "link": 20,
+    "planning_archive": 4
+  },
+  "records": 24,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/555abcec-72d6-49bc-8836-861c5f64aef4/content": "b86218aae9d3027ebf744cb5400785f05ee275589fd2ee53ab62362d5f28922a",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/7f52d528-81de-4ef0-b297-53954acb00da/content": "ba46c35d8f72f070a757f3836d0d5ff6c714ff6d34ea1ced86d994f49c6d1d27",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/de634289-7c2f-4813-9bea-dc27b540b31f/content": "40d10bae006607a683329db6f918070bc3c61021237c49c86016011eebc373e8",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/e8daf802-8b4d-49b0-9c59-843528977b1b/content": "f41e3efbbd3352da707db4c7efc3b08977a9af2ec608796d787f5e0b38a188bb"
+  }
+}

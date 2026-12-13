@@ -1,0 +1,21 @@
+{
+  "book": "TransportAstoria",
+  "chunks": [
+    {
+      "count": 2,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_astoria_east_gateway_tsp_2005",
+      "last": "ODOT city_of_astoria_tsp_2013_adopted",
+      "sha256": "56bff2cd42340dcf72cbf452770d8444a0b1aa7468ee86d74075b78881f3f2dd"
+    }
+  ],
+  "distinct": 2,
+  "kinds": {
+    "transport_plan": 2
+  },
+  "records": 2,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_astoria_east_gateway_tsp_2005.pdf": "09e06db34ff54653670811bd77c48c203e908d7858b6aafe3c35630ae876312e",
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_astoria_tsp_2013_adopted.pdf": "bbdf7e2f084578b0c0ca35e7562e2cad6bf0a1782137aa0318ddf38dd722789b"
+  }
+}

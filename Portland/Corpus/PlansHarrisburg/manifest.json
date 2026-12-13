@@ -1,0 +1,23 @@
+{
+  "book": "PlansHarrisburg",
+  "chunks": [
+    {
+      "count": 12,
+      "file": "000.jsonl",
+      "first": "UO 1794/13860",
+      "last": "UO 1794/5648",
+      "sha256": "f5e7ff41c4f69135bc338b4ff954e576d3b1696fcccf9c7bf90ca78717fc0e28"
+    }
+  ],
+  "distinct": 12,
+  "kinds": {
+    "link": 10,
+    "planning_archive": 2
+  },
+  "records": 12,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/5b6b8015-9268-4fd4-816d-c4b7faf62355/content": "98fa8cb1c54d6bfa96580f357c51548fa2d0704a04cc1cd34dd2f8e75eb96fe1",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/6faab56f-abc1-4c55-9d10-ed781d7c773f/content": "bab1366ca6a5956e7c491d046382c1c696034b0ace3de85582b5df34bc458a2e",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/f7445d1a-8620-4a7f-8208-c0ed33f0848c/content": "e9829b8c59404c4720944442f0e2f88c58331789f7388f5a1cc972195a8eaec8"
+  }
+}

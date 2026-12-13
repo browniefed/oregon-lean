@@ -1,0 +1,20 @@
+{
+  "book": "PlansBarlow",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "UO 1794/9159",
+      "last": "UO 1794/9159",
+      "sha256": "ed269f2ba9422bc0526d83c17e24416a3259d6060780d65eff6acc4262ed6714"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "planning_archive": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/cef2323f-a00f-460c-8b9d-3b73c6781fd5/content": "c625dc69e321c86c25e0bf74a5559066b0f6657bcee7a34060330881cafa2df9"
+  }
+}

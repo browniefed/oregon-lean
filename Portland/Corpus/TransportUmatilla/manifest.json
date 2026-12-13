@@ -1,0 +1,22 @@
+{
+  "book": "TransportUmatilla",
+  "chunks": [
+    {
+      "count": 3,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_umatilla_bike_ped_plan_2003",
+      "last": "ODOT city_of_umatilla_tsp_2023",
+      "sha256": "b152cc4d1f5b7ebcc1d8761f83dd5f08e7880ea2b0d1cfe191a57cad24e10aa0"
+    }
+  ],
+  "distinct": 3,
+  "kinds": {
+    "transport_plan": 3
+  },
+  "records": 3,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_umatilla_bike_ped_plan_2003.pdf": "66f5d16cbdf54aa0bd8ccffcc2e26ce6c8f168339937af73b24abd0a107023e0",
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_umatilla_transportation_master_plan_2023.pdf": "59fbd571f62064921495b5a69827cfcb65de2c8ea54dfa029e4d3d45b7a0d003",
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_umatilla_tsp_2023.pdf": "afe90793614269e4deb5c170e30b845f536d209dcf7244a5ebd1208713455140"
+  }
+}

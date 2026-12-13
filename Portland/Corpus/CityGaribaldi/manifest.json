@@ -1,0 +1,23 @@
+{
+  "book": "CityGaribaldi",
+  "chunks": [
+    {
+      "count": 1146,
+      "file": "000.jsonl",
+      "first": "1.01.010",
+      "last": "Doc 46899105",
+      "sha256": "5dfea2b7386685d92c13cd777a3b59f7c0623cf790f2b6dc38e7c15e99392d37"
+    }
+  ],
+  "distinct": 1146,
+  "kinds": {
+    "heading": 184,
+    "history": 5,
+    "secondary": 957
+  },
+  "records": 1146,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_2/2410571_html.parquet": "a95e4966bc7dca326b725081a8a9e833c02339c31780c7d3e53209a5e41ec523",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_2/metadata/2410571.json": "449b01eab9ba9f2b753fa534224481a3aa6e327b266ab907119c1d71244f84fc"
+  }
+}

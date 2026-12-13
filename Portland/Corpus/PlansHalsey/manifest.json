@@ -1,0 +1,18 @@
+{
+  "book": "PlansHalsey",
+  "chunks": [
+    {
+      "count": 3,
+      "file": "000.jsonl",
+      "first": "UO 1794/17474",
+      "last": "UO 1794/21903",
+      "sha256": "04759d11011de4037c92a42d146fc348febab6ae637aa6e476c1e79d4f1722f2"
+    }
+  ],
+  "distinct": 3,
+  "kinds": {
+    "link": 3
+  },
+  "records": 3,
+  "sources": {}
+}

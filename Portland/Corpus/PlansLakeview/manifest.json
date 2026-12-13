@@ -1,0 +1,21 @@
+{
+  "book": "PlansLakeview",
+  "chunks": [
+    {
+      "count": 3,
+      "file": "000.jsonl",
+      "first": "UO 1794/13931",
+      "last": "UO 1794/4885",
+      "sha256": "1c386c84f569834ccaa2b4f1a7bcda27a3dfa8c88dde111eed6585746cf20ff8"
+    }
+  ],
+  "distinct": 3,
+  "kinds": {
+    "link": 2,
+    "planning_archive": 1
+  },
+  "records": 3,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/4dc9bd8f-b0b3-43c0-831a-28df274e65eb/content": "f6f11a2415d2b4ef4aa0f28555fd3fd19a4d7625c5f9a0245a10d2e3b7b8e31b"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "book": "PlansHaines",
+  "chunks": [
+    {
+      "count": 2,
+      "file": "000.jsonl",
+      "first": "UO 1794/4225",
+      "last": "UO 1794/9091",
+      "sha256": "b5f25f2ab60c57889ee12bfdf5d6cc33842d6741009a7c8343821c10fdb357a2"
+    }
+  ],
+  "distinct": 2,
+  "kinds": {
+    "planning_archive": 2
+  },
+  "records": 2,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/82345204-b690-4b74-94a3-7473a27b3f7a/content": "c5833bf4efce05d28a8ca357464df5b25d824a7bd0bce359edc613836fac1bfc",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/97f1b332-57b3-4373-8d9a-304c29dc21d4/content": "a422ad182dfcc9a26c449dc18a6cd16c4b46c4923c1714b42b4696dd05d28dd9"
+  }
+}

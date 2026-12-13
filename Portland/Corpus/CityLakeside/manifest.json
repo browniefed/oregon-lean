@@ -1,0 +1,31 @@
+{
+  "book": "CityLakeside",
+  "chunks": [
+    {
+      "count": 686,
+      "file": "000.jsonl",
+      "first": "1.1",
+      "last": "53.037",
+      "sha256": "cb2dd972e6f326fde855b4bd90b99744b9a7db64efa14239d9328d7aee2f5471"
+    },
+    {
+      "count": 320,
+      "file": "001.jsonl",
+      "first": "53.038",
+      "last": "Doc 0-0-0-27931",
+      "sha256": "be69361b4515da3b8966d8133401b80f0531fcf11796d296782476b44705455c"
+    }
+  ],
+  "distinct": 1006,
+  "kinds": {
+    "heading": 91,
+    "history": 2,
+    "missing_body": 16,
+    "secondary": 897
+  },
+  "records": 1006,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/2411611_html.parquet": "136f462e33d1cb73a41144d4f36c0422efa0b85069e4807b55ea4c2c1ac16598",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/metadata/2411611.json": "7c1be68dd95e9c4a04b8f53b037b17ae5f94a24ba4a0e3d73210f70622740ff7"
+  }
+}

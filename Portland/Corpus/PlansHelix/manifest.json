@@ -1,0 +1,21 @@
+{
+  "book": "PlansHelix",
+  "chunks": [
+    {
+      "count": 2,
+      "file": "000.jsonl",
+      "first": "UO 1794/15296",
+      "last": "UO 1794/4233",
+      "sha256": "36199b2af953be107778e599c086b721c3ab275ea0f9b2f3c82a422e7f176701"
+    }
+  ],
+  "distinct": 2,
+  "kinds": {
+    "link": 1,
+    "planning_archive": 1
+  },
+  "records": 2,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/a4a3fbd2-8270-49dc-a083-6fc542aeaa6e/content": "7bbce4d5ea349b5e7af81182274cc2d4be361f8439d73a17136aded34657e3ef"
+  }
+}

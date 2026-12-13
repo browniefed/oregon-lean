@@ -1,0 +1,30 @@
+{
+  "book": "CityCannonBeach",
+  "chunks": [
+    {
+      "count": 1196,
+      "file": "000.jsonl",
+      "first": "1.01.010",
+      "last": "Doc 43509428",
+      "sha256": "8ef1d73f4006581d6321ec78b724c0a208c65610693bf44d2cd9245ef7f6815f"
+    },
+    {
+      "count": 136,
+      "file": "001.jsonl",
+      "first": "Doc 43509587",
+      "last": "Doc 51152331",
+      "sha256": "c86d6fe959dfb8ad07fc9cb939c186d7ee324716420f13e76193ca183f8d2e4b"
+    }
+  ],
+  "distinct": 1332,
+  "kinds": {
+    "heading": 168,
+    "history": 7,
+    "secondary": 1157
+  },
+  "records": 1332,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/2409975_html.parquet": "7f53cd522bf04d574d2ce3f99cd9bb4eb55b5567d38aa369b2ae5c1317e1f297",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/metadata/2409975.json": "527837f8343465ec3ae4e8c3a1e8fa58511a04da851f851e949505acacec69a9"
+  }
+}

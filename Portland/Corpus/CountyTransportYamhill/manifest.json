@@ -1,0 +1,22 @@
+{
+  "book": "CountyTransportYamhill",
+  "chunks": [
+    {
+      "count": 2,
+      "file": "000.jsonl",
+      "first": "ODOT county_of_yamhill_ord_011-95",
+      "last": "ODOT county_of_yamhill_tsp_2015",
+      "sha256": "f94c011f5d3fc533839b292b06ce10659416a0d2ed0f7b1a69813ce1a4433461"
+    }
+  ],
+  "distinct": 2,
+  "kinds": {
+    "transport_ocr": 1,
+    "transport_plan": 1
+  },
+  "records": 2,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/county/county_of_yamhill_ord_011-95.pdf": "c41a51a17d5a13c2fa0051b137bf0bb8dd75f76b3a1d4253ae0cfe4a27ce7561",
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/county/county_of_yamhill_tsp_2015.pdf": "e52be1ecbf4dfb54d32bc823cee368af3a6b1fccecdfc887089c2625697f9e6e"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "book": "PlansTillamook",
+  "chunks": [
+    {
+      "count": 9,
+      "file": "000.jsonl",
+      "first": "UO 1794/14538",
+      "last": "UO 1794/5421",
+      "sha256": "feaf36c7418fa90b44586c1b94ec22797f1ee267af2ba61dc3720889bab74d33"
+    }
+  ],
+  "distinct": 9,
+  "kinds": {
+    "link": 6,
+    "planning_archive": 3
+  },
+  "records": 9,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/2560476d-5404-41d9-9ece-633f9025abc9/content": "d9a6558073e44302a2fb321fba14469e6ce0496de76a9dec578b9c50efdd4585",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/c4042410-7554-48fe-8a52-1fa460116700/content": "e1df5140c817cf42d46872ed6e6b8a8f213a59db3a85818c2c4c16b169ce6656",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/e5c593c1-f440-4c95-ad32-a367a096f635/content": "995fc3002706a2dc6c433e286423d197746a74cfc02e60d5ec7a80fbbf3b3a2d"
+  }
+}

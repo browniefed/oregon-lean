@@ -1,0 +1,21 @@
+{
+  "book": "PlansAmity",
+  "chunks": [
+    {
+      "count": 7,
+      "file": "000.jsonl",
+      "first": "UO 1794/13674",
+      "last": "UO 1794/8939",
+      "sha256": "5e36ac35d3dd58e7edca4144006b303f1c285893faf83a6d6b735ba125bd7cbc"
+    }
+  ],
+  "distinct": 7,
+  "kinds": {
+    "link": 6,
+    "planning_archive": 1
+  },
+  "records": 7,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/5ec9a0f8-1845-4582-bda1-1e8b30af4809/content": "26a07edaf0d00559b7f69f208b8a5e0379683ff247086d80d9ea15d7a77fcc93"
+  }
+}

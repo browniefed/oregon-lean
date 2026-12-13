@@ -1,0 +1,23 @@
+{
+  "book": "PlansCarlton",
+  "chunks": [
+    {
+      "count": 20,
+      "file": "000.jsonl",
+      "first": "UO 1794/13745",
+      "last": "UO 1794/9083",
+      "sha256": "50ee3ea5741eb8cbc07c47ef98cc6b05dd2960c3ebe32cfb013ce40e7c849ec4"
+    }
+  ],
+  "distinct": 20,
+  "kinds": {
+    "link": 17,
+    "planning_archive": 3
+  },
+  "records": 20,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/42c878e2-82c6-4b4f-b32b-23bd0e88cbb3/content": "9b373f35fb4ff26b3b5b02530390c03bf1d13b00bf752e692687e353e208eeb0",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/c8e570ea-1f11-489e-b14d-211aaeb6a27e/content": "befb12e45efdcf34c312a70f108e8b26b6134e941df3a55bca1e81c7cbb87ff5",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/fa0d9ac3-89ef-4de6-a470-f49fff1524c3/content": "f60f7d893af85673cd3c6e34b94570a26febfea0fc0f4abc35d0912cf592f239"
+  }
+}

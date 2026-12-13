@@ -1,0 +1,20 @@
+{
+  "book": "LocalFallsCity",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "Publication c536cd6446dfdf20",
+      "last": "Publication c536cd6446dfdf20",
+      "sha256": "e06d88502d48c40d3111e35f8986098d50a726fcc8491f7a906468a5552656ab"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "local_pdf": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://12b21bdc-acbd-f231-56d0-4449d83daafa.filesusr.com/ugd/e20ccb_8a2289f63adc4dce83f12d734ec75d2e.pdf": "c536cd6446dfdf20c8b0a3e3e4a06f6aa7c5d0f58e45b2f6746b094c098473af"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "book": "PlansMonroe",
+  "chunks": [
+    {
+      "count": 4,
+      "file": "000.jsonl",
+      "first": "UO 1794/15997",
+      "last": "UO 1794/16414",
+      "sha256": "4c4bd9527fa57c92f533ba805beaae7f657fdb42b961704d7073f66ca5e68cfc"
+    }
+  ],
+  "distinct": 4,
+  "kinds": {
+    "link": 4
+  },
+  "records": 4,
+  "sources": {}
+}

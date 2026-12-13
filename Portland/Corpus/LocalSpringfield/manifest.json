@@ -1,0 +1,21 @@
+{
+  "book": "LocalSpringfield",
+  "chunks": [
+    {
+      "count": 2,
+      "file": "000.jsonl",
+      "first": "Publication aa5dfd8f1f7bc575",
+      "last": "Publication ac72d368bf55eef8",
+      "sha256": "5d6b14500775eeda1829e649b6546941664a7c73c409ff5570b8aecc144df0eb"
+    }
+  ],
+  "distinct": 2,
+  "kinds": {
+    "local_pdf": 2
+  },
+  "records": 2,
+  "sources": {
+    "https://springfield-or.gov/wp-content/uploads/2026/06/FY27-Master-Fees-and-Charges_Planning_User-Friendly-Version.pdf": "ac72d368bf55eef8ba356ba363b1e0b64e513cd83c832a60cc67763ba4e4205d",
+    "https://springfield-or.gov/wp-content/uploads/2026/08/Revised_FY27-Master-Fees-and-Charges_Adopted.pdf": "aa5dfd8f1f7bc5753c0faee851abf663b3eff66b2d473b814f5313de5e19d41c"
+  }
+}

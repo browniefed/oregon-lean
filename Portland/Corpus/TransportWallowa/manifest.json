@@ -1,0 +1,22 @@
+{
+  "book": "TransportWallowa",
+  "chunks": [
+    {
+      "count": 2,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_wallowa_bikepedplan_1995",
+      "last": "ODOT city_of_wallowa_tsp_2001",
+      "sha256": "a4e6a34e9d266b1faf1a50171dbf807b8c87ebeb199d581eec01753eed773972"
+    }
+  ],
+  "distinct": 2,
+  "kinds": {
+    "transport_ocr": 1,
+    "transport_plan": 1
+  },
+  "records": 2,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_wallowa_bikepedplan_1995.pdf": "5b86b6556559eb0d73347bf4d1831ab977b08b7666b9880d56cbe9b189a7b5be",
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_wallowa_tsp_2001.pdf": "7b023ff21e8e57b250cfad3f2b2289b76f05b19a33e58f29bc74e61982cd98b7"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "book": "CountyTransportJackson",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT county_of_jackson_tsp_2016",
+      "last": "ODOT county_of_jackson_tsp_2016",
+      "sha256": "ce3fc189693a96066c7d75a1e4dd0f79999dfec66545473ffaada5fb50ce7e0f"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/county/county_of_jackson_tsp_2016.pdf": "07182e99279356f542a20c03f7fd0601066ce31fec0e5012cfd4624701163ccf"
+  }
+}

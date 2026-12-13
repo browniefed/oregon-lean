@@ -1,0 +1,20 @@
+{
+  "book": "CountyTransportDouglas",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT county_of_douglas_tsp_2004",
+      "last": "ODOT county_of_douglas_tsp_2004",
+      "sha256": "af3737a16599ce075c885ec89fc781e49dbedeba40aaf9d12ff847568ee94648"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/county/county_of_douglas_tsp_2004.pdf": "d4b71693199b8151e17c62f1a0a2f917f961c46b57dc763b8144b7556eb0738a"
+  }
+}

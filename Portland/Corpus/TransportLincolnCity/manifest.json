@@ -1,0 +1,21 @@
+{
+  "book": "TransportLincolnCity",
+  "chunks": [
+    {
+      "count": 2,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_lincoln_city_bike_ped_plan_2012",
+      "last": "ODOT city_of_lincoln_city_tsp_2015",
+      "sha256": "0b43185da048a33b4a5918d94bdfd3749259eb976c834c548bb9c8e4cd5ac622"
+    }
+  ],
+  "distinct": 2,
+  "kinds": {
+    "transport_plan": 2
+  },
+  "records": 2,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_lincoln_city_bike_ped_plan_2012.pdf": "e3eb3d4161a0e746722d3e3f164510a4ff1e458984040acf7bd03047615684a2",
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_lincoln_city_tsp_2015.pdf": "3a1c9cd07f19cbab5cd5ee6c246d61bc7d8699b7fe4d1c7081e9ac870b6cb813"
+  }
+}

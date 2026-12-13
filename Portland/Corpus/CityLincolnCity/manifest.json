@@ -1,0 +1,30 @@
+{
+  "book": "CityLincolnCity",
+  "chunks": [
+    {
+      "count": 929,
+      "file": "000.jsonl",
+      "first": "1.0",
+      "last": "17.84.030",
+      "sha256": "e86e059ec1dbdb573ecf36aa18f2d5a7b0c34284e7ae492996c3c171ac9f33ca"
+    },
+    {
+      "count": 830,
+      "file": "001.jsonl",
+      "first": "17.84.040",
+      "last": "Doc 48694395",
+      "sha256": "100abcff65db9fe3aaa4e5bf6f5fc73c7044f5f7ec2e43aea39a85a1683a9fd7"
+    }
+  ],
+  "distinct": 1759,
+  "kinds": {
+    "heading": 165,
+    "history": 23,
+    "secondary": 1571
+  },
+  "records": 1759,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_2/2410836_html.parquet": "74ecb304457dfdceac62d89a01e454fe1f7459d7e111163c3bf5f5e4fc7f68b5",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_2/metadata/2410836.json": "97ca851c2d0e9904eddec9e1c1a2823909beca20a189684b98ce29907b56365f"
+  }
+}

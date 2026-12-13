@@ -1,0 +1,20 @@
+{
+  "book": "TransportGresham",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_gresham_tsp_2013",
+      "last": "ODOT city_of_gresham_tsp_2013",
+      "sha256": "cf8007a0608ba31e61f01d2c1a254f0ddddcfc0292196aab9b3b44ef5a31a065"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_gresham_tsp_2013.pdf": "ee8e03f1aad2d0ef08f9959cca4c9f2d267b9fe97119232193371d06679a8b44"
+  }
+}

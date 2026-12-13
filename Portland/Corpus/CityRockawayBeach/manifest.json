@@ -1,0 +1,23 @@
+{
+  "book": "CityRockawayBeach",
+  "chunks": [
+    {
+      "count": 608,
+      "file": "000.jsonl",
+      "first": "0-0-0-2200",
+      "last": "Doc 0-0-0-971",
+      "sha256": "8cd2e24bf26867b569df86ac082e9b4005e5071688435a0ffd60bc44ddf7cfed"
+    }
+  ],
+  "distinct": 608,
+  "kinds": {
+    "heading": 43,
+    "history": 1,
+    "secondary": 564
+  },
+  "records": 608,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/2410977_html.parquet": "2ec3983305ffb9f0870abe3cb0ed750acbbd76032e93be63ef20efe4ddeee6f4",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/metadata/2410977.json": "fb03243105e3a3f630b7e8d6bbb1dbcd8221f96ce9efeb57d0052412b6885259"
+  }
+}

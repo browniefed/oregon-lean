@@ -1,0 +1,20 @@
+{
+  "book": "TransportMilwaukie",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_milwaukie_tsp_2013",
+      "last": "ODOT city_of_milwaukie_tsp_2013",
+      "sha256": "5230ec93f23c8d32a89d76d53330b52bd16f9cd01546ed1aedb41b4cc162c30c"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_milwaukie_tsp_2013.pdf": "b6155f12abf1712c3bd90e0b20227ac83825c2f4b51e4b40bbbb5071992fc4e5"
+  }
+}

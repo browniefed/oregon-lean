@@ -1,0 +1,22 @@
+{
+  "book": "PlansBayCity",
+  "chunks": [
+    {
+      "count": 5,
+      "file": "000.jsonl",
+      "first": "UO 1794/1337",
+      "last": "UO 1794/1992",
+      "sha256": "51dbdc59494d2b051c436a67f87dd968b2130223bed7d8e8757d829c21406f80"
+    }
+  ],
+  "distinct": 5,
+  "kinds": {
+    "link": 3,
+    "planning_archive": 2
+  },
+  "records": 5,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/b0c8e5e4-8643-46da-984d-e11ff6598390/content": "2b609d0bfdd0b0889e87159977d1c7487f51bf5fa0e570f277ce9624b5166593",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/cabd3541-0fb0-4156-bca0-5ceba8b10518/content": "ab7efde337f6d4f9a9b956f96ce27a7d039feab25094c8b4db80cfb02df1ed00"
+  }
+}

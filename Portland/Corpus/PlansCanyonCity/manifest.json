@@ -1,0 +1,18 @@
+{
+  "book": "PlansCanyonCity",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "UO 1794/21919",
+      "last": "UO 1794/21919",
+      "sha256": "b055c7f54cec75d47e0efdb2e3aeb575c8dbaac2360946b72d67f27fe708948a"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "link": 1
+  },
+  "records": 1,
+  "sources": {}
+}

@@ -1,0 +1,18 @@
+{
+  "book": "PlansShadyCove",
+  "chunks": [
+    {
+      "count": 7,
+      "file": "000.jsonl",
+      "first": "UO 1794/16052",
+      "last": "UO 1794/21928",
+      "sha256": "d102dde4a12fd420fbe998b789cb97384e056c831e66a2bd3be13ac87c873f0d"
+    }
+  ],
+  "distinct": 7,
+  "kinds": {
+    "link": 7
+  },
+  "records": 7,
+  "sources": {}
+}

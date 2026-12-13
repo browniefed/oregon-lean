@@ -1,0 +1,20 @@
+{
+  "book": "LocalSheridan",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "Publication 9bfa73f155ba233a",
+      "last": "Publication 9bfa73f155ba233a",
+      "sha256": "0092d2b5aed0366d67bd7fd36754609a9e8eb2b2afb34f8fb2541e1fd66e7eb3"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "local_ocr": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.cityofsheridanor.com/vertical/sites/%7BEB0DD61B-914B-47DE-BD5C-E59130F53846%7D/uploads/Declaration_of_State_of_Emergency.pdf": "9bfa73f155ba233aa5db3e261d0efd36634340b033b65bced3a1808784b45865"
+  }
+}

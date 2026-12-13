@@ -1,0 +1,22 @@
+{
+  "book": "CityUnion",
+  "chunks": [
+    {
+      "count": 873,
+      "file": "000.jsonl",
+      "first": "10.01",
+      "last": "Doc 0-0-0-995",
+      "sha256": "21a7b24401986ceadd46ec91b147090938bddcaa1d9779e204368e7691474680"
+    }
+  ],
+  "distinct": 873,
+  "kinds": {
+    "heading": 73,
+    "secondary": 800
+  },
+  "records": 873,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/2412129_html.parquet": "35d9ddee981262bf445dc0e8431ed74dc20b55047f556fcb89efb627ac90beec",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/metadata/2412129.json": "11c601246a8a1f1022beda4f16afbb56ba43c73d2e5cfd33af4189cbbfb78753"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "book": "TransportShadyCove",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_shady_cove_lsnp_2007",
+      "last": "ODOT city_of_shady_cove_lsnp_2007",
+      "sha256": "fc136f4654e81aa7fe27f9fdaa1722033268f1f1d9a57461aca0979f371903a4"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_shady_cove_lsnp_2007.pdf": "d9e4793421c9e29716f1fbe6740d24b99e015f701290469993ee048030163b68"
+  }
+}

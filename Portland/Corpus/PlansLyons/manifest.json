@@ -1,0 +1,18 @@
+{
+  "book": "PlansLyons",
+  "chunks": [
+    {
+      "count": 2,
+      "file": "000.jsonl",
+      "first": "UO 1794/15993",
+      "last": "UO 1794/16044",
+      "sha256": "c98a2316b89547c356fe3fbf61195fbb822aaa25a3767c3796b37a46d62cd0b3"
+    }
+  ],
+  "distinct": 2,
+  "kinds": {
+    "link": 2
+  },
+  "records": 2,
+  "sources": {}
+}

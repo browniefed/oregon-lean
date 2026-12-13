@@ -1,0 +1,23 @@
+{
+  "book": "PlansMiltonFreewater",
+  "chunks": [
+    {
+      "count": 13,
+      "file": "000.jsonl",
+      "first": "UO 1794/17454",
+      "last": "UO 1794/9054",
+      "sha256": "e637bbba168f22da5d650ffd91f05d2c67e84d61f93588d3c5682ff8f036bd61"
+    }
+  ],
+  "distinct": 13,
+  "kinds": {
+    "link": 10,
+    "planning_archive": 3
+  },
+  "records": 13,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/5146a6ca-39f0-450b-bc2d-d1d46931971e/content": "e81248b9bd7937a2e1efc7fd0cd408ccecaeee113bba519d7e3e23796401d579",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/aea136ec-7276-45cc-becf-f0d9184ffe1a/content": "3c16b2663666de2e6f40db018a8e38532b465b75867041f8c41b6c64dfa14bd1",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/ddb9c1ff-5cd0-454b-bd20-cfa9a8412ea9/content": "1676ddb924960cd45b6738f775c89235c4857cdacfea3b98557aef2678bc54f7"
+  }
+}

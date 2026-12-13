@@ -1,0 +1,20 @@
+{
+  "book": "TransportYamhill",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_yamhill_te_2000",
+      "last": "ODOT city_of_yamhill_te_2000",
+      "sha256": "eb20172b3cfeeebc4168bedab0cc67b029588b6d9e5a06e5a467d0870ec0a11e"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_yamhill_te_2000.pdf": "54a2b32a04623377b8066c0e14d642af2cbf1f1cebe6997cffb7ddb4e098e260"
+  }
+}

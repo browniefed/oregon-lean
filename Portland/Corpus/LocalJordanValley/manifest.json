@@ -1,0 +1,24 @@
+{
+  "book": "LocalJordanValley",
+  "chunks": [
+    {
+      "count": 5,
+      "file": "000.jsonl",
+      "first": "Publication 8f4a6ae5174d3a07",
+      "last": "Publication d9d18f7b4e99c993",
+      "sha256": "d6284572adcfd58f35cc4681c9386aa2c740c43f638ac9289657f6e7bccca573"
+    }
+  ],
+  "distinct": 5,
+  "kinds": {
+    "local_pdf": 5
+  },
+  "records": 5,
+  "sources": {
+    "https://www.cityofjordanvalley.com/sitebuildercontent/sitebuilderfiles/amendmenttocomprehensiveplan.pdf": "a740c85b190cd0d7174c2c95c4117748840ff1a441819109e7c24165ccebeb1d",
+    "https://www.cityofjordanvalley.com/sitebuildercontent/sitebuilderfiles/citizeninvolvement.pdf": "8f4a6ae5174d3a07436293a126fa790eedcb428392dd6d3788e3488d4429f5b5",
+    "https://www.cityofjordanvalley.com/sitebuildercontent/sitebuilderfiles/comprehensiveplan.PDF": "d9d18f7b4e99c993a324cb348f0457205d42543c5975d8b965e1cc94e35ec49c",
+    "https://www.cityofjordanvalley.com/sitebuildercontent/sitebuilderfiles/offenseord66.pdf": "94fb7592fa266da21614b723a6d2e663c0a86d675ac7ab6aa77d7dcebd2bd269",
+    "https://www.cityofjordanvalley.com/sitebuildercontent/sitebuilderfiles/resolution332.pdf": "ac37491eead5bf5f387b6ad3e2b285e3d567934be06a2b273741b085f858196c"
+  }
+}

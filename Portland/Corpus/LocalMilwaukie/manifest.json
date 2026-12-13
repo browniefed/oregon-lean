@@ -1,0 +1,23 @@
+{
+  "book": "LocalMilwaukie",
+  "chunks": [
+    {
+      "count": 4,
+      "file": "000.jsonl",
+      "first": "Publication 14b3b2c2c11fde54",
+      "last": "Publication e858da3899e0909b",
+      "sha256": "35c817d2a36d81508dbae79d7d307d9afa65abe191638340533a466dd10c95cf"
+    }
+  ],
+  "distinct": 4,
+  "kinds": {
+    "local_ocr": 4
+  },
+  "records": 4,
+  "sources": {
+    "https://www.milwaukieoregon.gov/Documents/Departments/Planning/Comprehensive Plan/1970 Comp Plan.pdf?t=202609041807160": "14b3b2c2c11fde54dca88033a139ba1b611837fe533cec4f6de89e77b65af155",
+    "https://www.milwaukieoregon.gov/Documents/Departments/Planning/Comprehensive Plan/1989 Comp Plan_reduced.pdf?t=202609041803320": "3188f627127a28e4417b8b1c9d2e2aefe818c604c83373c1061abae41c44b603",
+    "https://www.milwaukieoregon.gov/Documents/Departments/Planning/Comprehensive Plan/Comp Plan_Ord2169_eff April42019.pdf?t=202609041805040": "24281611f7d7e7214cc43c368b079ce29d2dc7ca3b04cc2e92346c27debe2983",
+    "https://www.milwaukieoregon.gov/Documents/Departments/Planning/Documents/adopted_comprehensive_plan_document_aug_2020.pdf?t=202609041812090": "e858da3899e0909b7cdc50054cd1b574ef66caf6d4f9d7ba148ee2fa065324db"
+  }
+}

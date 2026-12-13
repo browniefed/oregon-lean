@@ -1,0 +1,23 @@
+{
+  "book": "PlansSodaville",
+  "chunks": [
+    {
+      "count": 6,
+      "file": "000.jsonl",
+      "first": "UO 1794/16015",
+      "last": "UO 1794/21907",
+      "sha256": "1ef45b0ec07aef4179fe12579e4670ae0a7d1d84bb30da73cb4b75f91ffea7c9"
+    }
+  ],
+  "distinct": 6,
+  "kinds": {
+    "link": 3,
+    "planning_archive": 3
+  },
+  "records": 6,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/55d59e2f-f405-44b4-8491-1b37f1f15be5/content": "1a0fde9bed2cc1fe063e8f1a32cd22164fde209d466496349d25d670586416b9",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/7255a3f2-01b3-468d-997d-61c5714a5453/content": "3e1e1ae222b12665d0f5f97bab407f9f6aa9d24b514a00f62280a7e521d61823",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/bd887b67-1e53-4638-9caa-1b7683cdde74/content": "6c961b18683840688eb18935048665c397ad80c6cb38913c88e284cc402fdfce"
+  }
+}

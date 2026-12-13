@@ -1,0 +1,21 @@
+{
+  "book": "LocalLostine",
+  "chunks": [
+    {
+      "count": 2,
+      "file": "000.jsonl",
+      "first": "Publication 7816f0017bb542e2",
+      "last": "Publication 801e008e5cffd6f5",
+      "sha256": "a36173a8b78cd908e0870e111b1223f125a4048a21d5a633ad79b6e9eba03334"
+    }
+  ],
+  "distinct": 2,
+  "kinds": {
+    "local_pdf": 2
+  },
+  "records": 2,
+  "sources": {
+    "https://www.cityoflostine.com/_files/ugd/bb3ca2_74098b73cf1a47c1a25a4ca99ffa9941.pdf": "801e008e5cffd6f5508ebf9def8f93873e912b7c126fa62d1a65cb962315d4ff",
+    "https://www.cityoflostine.com/_files/ugd/bb3ca2_a947eaffeff64d7bbb0c234a5669ce78.pdf": "7816f0017bb542e29f0073c448a0e275bffe6ed3bb6ddce90ec604e3a4a8858c"
+  }
+}

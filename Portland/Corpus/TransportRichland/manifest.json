@@ -1,0 +1,20 @@
+{
+  "book": "TransportRichland",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_richland_tsp_2001",
+      "last": "ODOT city_of_richland_tsp_2001",
+      "sha256": "8893ed4515ee9f9c035397ea8d0c3b37f439eb248425777b88ac131443aa904d"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_richland_tsp_2001.pdf": "130aa4fd5f4e348010f189b52b485610fd61d97da1039392ec45d55bafadfbad"
+  }
+}

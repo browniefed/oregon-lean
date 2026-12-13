@@ -1,0 +1,30 @@
+{
+  "book": "CityJunctionCity",
+  "chunks": [
+    {
+      "count": 1060,
+      "file": "000.jsonl",
+      "first": "1.01.010",
+      "last": "8.15.030",
+      "sha256": "53a5e55c9b9f235f77e6264c162d3202d10547c774572f6d84e8b55d932aa1ce"
+    },
+    {
+      "count": 271,
+      "file": "001.jsonl",
+      "first": "8.15.040",
+      "last": "Doc Zoning",
+      "sha256": "1f2054a177d440f8beb81f1fadda8e35d38eb6052d1dd152f698adc69471779b"
+    }
+  ],
+  "distinct": 1331,
+  "kinds": {
+    "heading": 11,
+    "history": 5,
+    "secondary": 1315
+  },
+  "records": 1331,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/2410157_html.parquet": "667f15deda04dcb0fcae94fe1ce8680c48c695c930028881afdf9274ae1a1cb2",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/metadata/2410157.json": "2f286ed2041f211f991fafee9bf8db7a0e70ab750a78ff76dc41d0679f960c0c"
+  }
+}

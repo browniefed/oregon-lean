@@ -1,0 +1,21 @@
+{
+  "book": "PlansGladstone",
+  "chunks": [
+    {
+      "count": 15,
+      "file": "000.jsonl",
+      "first": "UO 1794/13835",
+      "last": "UO 1794/4216",
+      "sha256": "f1a9804d21fb20b7b173b9396fb6a98e4646522c2a7a53b95badbae907def04b"
+    }
+  ],
+  "distinct": 15,
+  "kinds": {
+    "link": 14,
+    "planning_archive": 1
+  },
+  "records": 15,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/a8539188-1347-4165-8f1e-37ff19da111c/content": "07b995ec5383ae46096bb8453018c0c6956e6bf195ce5543a2ec310776961115"
+  }
+}

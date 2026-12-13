@@ -1,0 +1,40 @@
+{
+  "book": "LocalRainier",
+  "chunks": [
+    {
+      "count": 20,
+      "file": "000.jsonl",
+      "first": "Publication 1511f590e4b803d2",
+      "last": "Publication fc9d0e07c0e7f214",
+      "sha256": "151f10e77f195270928d4e4ab51e975f35a9906d017509dd33fd7c0f3e2dc46c"
+    }
+  ],
+  "distinct": 20,
+  "kinds": {
+    "local_ocr": 4,
+    "local_pdf": 16
+  },
+  "records": 20,
+  "sources": {
+    "https://cityofrainier.com/content/media/documents/ordinances/ORD_No_1057_Marina_ORD.pdf": "6cd53608acf34223edbe8e5e0ba6e58536f16a433d7dc1aceeed0bdd5ccfbe9a",
+    "https://cityofrainier.com/content/media/documents/ordinances/ORD_No_1058_Transient_Merchants.pdf": "bf099295f74e3ab7a70bdd37c75e6c08c918d2f1e6d9b9ea455e3683e3255668",
+    "https://cityofrainier.com/content/media/documents/ordinances/ORD_No_1059_RV_Park_Rules_and_Regulations.pdf": "2c0f53ccf33b0d0c3aae3c05d8ac7d5a348a9d6b3ff711cecb0f3ddfe0979846",
+    "https://cityofrainier.com/content/media/documents/ordinances/ORD_No_1060_Backyard_Chicken.pdf": "f80bcdb35d93e6ea709765479928a6abc0a1dee905f0650bef6de138c2c4ee9f",
+    "https://cityofrainier.com/content/media/documents/ordinances/ORD_No_1061_Foss_Rezone.pdf": "50220c57f7ac554555e4a9ba8612887e1fc254e6909482abb968ba384ed097a1",
+    "https://cityofrainier.com/content/media/documents/ordinances/ORD_No_1062_Adult_Entertainment_Final.pdf": "f2a5b74939151268f97f2f22332f1394c3f1314f9a8952ca09364aeda5b67b0d",
+    "https://cityofrainier.com/content/media/documents/ordinances/ORD_No_1063_Medical_Marijuana_Facility_Moratorium.pdf": "40834ad26021ac588f124f7dcc9c5f1cccddcf490d33d0192f0b2ede16ae3f7a",
+    "https://cityofrainier.com/content/media/documents/ordinances/ORD_No_1064_Painter_Street_Vacation.pdf": "5bbd21588b0eef1ea7fa8d2910baff8895076a89c7e0256c1e8fa52f65202b9b",
+    "https://cityofrainier.com/content/media/documents/ordinances/ORD_No_1065_Marijuana_Tax.pdf": "5398072b5b120d1ecfc1edcb07c784a2a81e8ed53ad1096b6d9654bfbf334279",
+    "https://cityofrainier.com/content/media/documents/ordinances/ORD_No_1066_Medical_Marijuana_Facility_Moratorium.pdf": "1511f590e4b803d2a7b150b90f9678fade97a0a40aec7cbb80304f1d1c754771",
+    "https://cityofrainier.com/content/media/documents/ordinances/ORD_No_1067_Marijuanna_Business_License_Regulations.pdf": "933d9b0b4725d3a4bf98c9e702e8263186729858cea00003c53859378d49b467",
+    "https://cityofrainier.com/content/media/documents/ordinances/ORD_No_1068_Marijuana_Facility_Ordinance.pdf": "a6d210d533bf6637b633e67eea28b7bb85e5acf2b9f40f3b06f780b402fc0f68",
+    "https://cityofrainier.com/content/media/documents/ordinances/ORD_No_1080_Vacation_Rental_Dwelling.pdf": "b251d0b2fa8d924a6b8f09c449b3827ff5185ca9b8bc843c1b6e00bcb72152eb",
+    "https://cityofrainier.com/content/media/documents/ordinances/ORD_No_1086_Municipal_Code_Enforcement_Procedures.pdf": "ad9601a822c2c3d49a93f7f0b90ca14f6ccc2311373decad66989923f04965d8",
+    "https://cityofrainier.com/content/media/documents/ordinances/ORD_No_1087_Recreational_Vehicles.pdf": "c372917ec9a5d858c6e67c41e38de31d74df652000e6b1f597b0916936e8f79f",
+    "https://cityofrainier.com/content/media/documents/ordinances/ORD_No_1089_Prohibiting_Camping_on_Certain_Public_Properties.pdf": "fc9d0e07c0e7f214a9a4b9f387abe11b5117d2cd3eb1cea8299b2d66b1c831f9",
+    "https://cityofrainier.com/content/media/documents/ordinances/ORD_No_1095_Accessory_Dwelling_Units.pdf": "632abab62099fdd3bbbbd913112314225cb1e981553d03c0922a605eaa4c43c3",
+    "https://cityofrainier.com/content/media/documents/ordinances/ORD_No_1102_Prohibiting_Outdoor_Burning.pdf": "4aec46099fb170cce1e41da191ac09be656cd24d676ca68b4c84d67f520ef9b1",
+    "https://cityofrainier.com/content/media/documents/ordinances/Parks_Ordinance.pdf": "4003f676523a9b5a671861fc48676ba600b0e78a1c7b8cdb3ff82af40809a5ab",
+    "https://cityofrainier.com/content/media/documents/ordinances/proposed/Marijuana-Facilities-Rules-Proposed_Ordinance.pdf": "d5e8a16477b90c1650fc488c4a3793af781f1266ac36e509a053ef1baf3071d4"
+  }
+}

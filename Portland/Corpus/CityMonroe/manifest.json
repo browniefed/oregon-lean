@@ -1,0 +1,22 @@
+{
+  "book": "CityMonroe",
+  "chunks": [
+    {
+      "count": 448,
+      "file": "000.jsonl",
+      "first": "10.01",
+      "last": "Doc 0-0-0-99",
+      "sha256": "aa0431ffd77bc3a105dac373463a82f9ca33b1b64800f64b44394a8b521a2c10"
+    }
+  ],
+  "distinct": 448,
+  "kinds": {
+    "heading": 39,
+    "secondary": 409
+  },
+  "records": 448,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/2411135_html.parquet": "82fdc78a457bd1dddd3d518be446c76ae69f7e2855f4211b0cf7f07ddeff9299",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/metadata/2411135.json": "94b0949e51a9bcb1c00e529665c30f986e5f5acb70c66b0f4bc9ef7913f0aa22"
+  }
+}

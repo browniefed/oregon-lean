@@ -1,0 +1,20 @@
+{
+  "book": "PlansLostine",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "UO 1794/4294",
+      "last": "UO 1794/4294",
+      "sha256": "8c8b8a3945aea9692b4f1372460dc8926bed4da8a7f36f66b8a04abc70ca9a9b"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "planning_archive": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/5f84df31-eb1b-48cd-8e8b-0e005bf0cf64/content": "726dcb82149d92c4ae9b3277717554cf66c2635014ece17e4f7690e9baf32b51"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "book": "TransportCoburg",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_coburg_tsp_2013",
+      "last": "ODOT city_of_coburg_tsp_2013",
+      "sha256": "aa1759e23a25ad320afeef1a016a24e5caca16df706cbb2947ca39a85bf77708"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_coburg_tsp_2013.pdf": "0277af4ac2b31bc19dcda8b0fef194b7d9f7789cd2b3bdff22f10653b4441577"
+  }
+}

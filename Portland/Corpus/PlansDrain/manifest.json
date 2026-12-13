@@ -1,0 +1,18 @@
+{
+  "book": "PlansDrain",
+  "chunks": [
+    {
+      "count": 2,
+      "file": "000.jsonl",
+      "first": "UO 1794/15985",
+      "last": "UO 1794/16036",
+      "sha256": "23c21b4005a29d1eac29f19375f8b2a4e219566d445a18e26f94b57d5f2c472b"
+    }
+  ],
+  "distinct": 2,
+  "kinds": {
+    "link": 2
+  },
+  "records": 2,
+  "sources": {}
+}

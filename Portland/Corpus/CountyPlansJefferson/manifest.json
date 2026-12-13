@@ -1,0 +1,23 @@
+{
+  "book": "CountyPlansJefferson",
+  "chunks": [
+    {
+      "count": 36,
+      "file": "000.jsonl",
+      "first": "UO 1794/16502",
+      "last": "UO 1794/4721",
+      "sha256": "d926706b6aa15e37ba6a9e1686eef256bb4cc8daa73612d716aad2b0b71babad"
+    }
+  ],
+  "distinct": 36,
+  "kinds": {
+    "link": 33,
+    "planning_archive": 3
+  },
+  "records": 36,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/04150675-e9cc-4c4b-9bf3-4bae0f02de46/content": "feef7d303b89ea2c96d90e63d12180c667bc085f22d4090e6ebca0838776b056",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/29f07916-ec50-442e-9dc7-ad1851542abe/content": "f35c74e4fc29e1863386a4dd67578907ecef7073e7632945b72d3ed76a29da6d",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/af3c6b7d-4ac1-403c-9f2c-5ec9334f89ff/content": "5406a9a95d4f457e9e9a0677504a66e73bcdbfdf64ee40347dccaf4bf72ef473"
+  }
+}

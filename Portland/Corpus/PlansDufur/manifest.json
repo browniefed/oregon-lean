@@ -1,0 +1,20 @@
+{
+  "book": "PlansDufur",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "UO 1794/4900",
+      "last": "UO 1794/4900",
+      "sha256": "afac418f668a448515bfb9e2f87653737396858df8f708681bbcd77533e905e2"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "planning_archive": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/e6f72bc3-6759-4da6-bb10-1a4acddb51bd/content": "66cca813bcb0041986b76f6ed13e1e7de91c13053abb3b1afff921456863f76c"
+  }
+}

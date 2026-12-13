@@ -1,0 +1,28 @@
+{
+  "book": "TransportWestLinn",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_west_linn_tsp_2008",
+      "last": "ODOT city_of_west_linn_tsp_2008",
+      "sha256": "e021be37a2f4f79c5b4f03573bcf2016a766b0804ab06f16e90cbf6c1a723716"
+    },
+    {
+      "count": 1,
+      "file": "001.jsonl",
+      "first": "ODOT city_of_west_linn_tsp_2016",
+      "last": "ODOT city_of_west_linn_tsp_2016",
+      "sha256": "b093cb0b39bc07e42d8290d87cfbc39ef2adb8e540028e093cdaa1716cca3601"
+    }
+  ],
+  "distinct": 2,
+  "kinds": {
+    "transport_plan": 2
+  },
+  "records": 2,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_west_linn_tsp_2008.pdf": "b6a0c16f7446af511b60e48137c2efaaab5064d89660c6054e836b8696dafbbb",
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_west_linn_tsp_2016.pdf": "3d83c9958596c8c762ea6b3ee62c8c9be8589d62b5fed2af51e638b2548eb1bc"
+  }
+}

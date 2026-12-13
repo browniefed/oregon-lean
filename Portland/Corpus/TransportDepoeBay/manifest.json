@@ -1,0 +1,20 @@
+{
+  "book": "TransportDepoeBay",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_depoe_bay_tsp_2017",
+      "last": "ODOT city_of_depoe_bay_tsp_2017",
+      "sha256": "a6f9ed4b3a56f5892b431540cee21aa6ded5ff6408a92e20f869a4ecafad80d4"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_depoe_bay_tsp_2017.pdf": "e51c854a2ac49ce0d362820834e823a274b853cb6011628ca59fa77b9b6e49eb"
+  }
+}

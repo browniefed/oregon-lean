@@ -1,0 +1,20 @@
+{
+  "book": "TransportSeneca",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_seneca_tsp_1997",
+      "last": "ODOT city_of_seneca_tsp_1997",
+      "sha256": "a9492e2ac5cce000adc903db63e1bb5c9c58ffc9d6c408ec492f00ff7693db47"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_seneca_tsp_1997.pdf": "0cfa0ddb71fedc419d9af49d8b0915bbc3bc54ab73487953fccde50230b345ea"
+  }
+}

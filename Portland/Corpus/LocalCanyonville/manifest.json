@@ -1,0 +1,20 @@
+{
+  "book": "LocalCanyonville",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "Publication 42158de259d809f9",
+      "last": "Publication 42158de259d809f9",
+      "sha256": "061b602369487e1578f8432192704f9ff01c98347398d942c2d0ebff769768bc"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "local_ocr": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.cityofcanyonville.com/_files/ugd/36eee1_35a7f8cf8a2c440bb30ecfc0aadadf30.pdf": "42158de259d809f9a891d540af3648e95825f9afa44f9442f636b565033232f9"
+  }
+}

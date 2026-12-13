@@ -1,0 +1,22 @@
+{
+  "book": "PlansAthena",
+  "chunks": [
+    {
+      "count": 3,
+      "file": "000.jsonl",
+      "first": "UO 1794/15179",
+      "last": "UO 1794/9090",
+      "sha256": "41ea165a608e647e04cd4703043dac458395f8b1b8373b60cf9fe2f079b5dffd"
+    }
+  ],
+  "distinct": 3,
+  "kinds": {
+    "link": 1,
+    "planning_archive": 2
+  },
+  "records": 3,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/4bc0236e-2c96-4197-abe2-56d5616583c7/content": "90dc4f0690d10df27c764e871f40f10e9ddbe93dd3bb146ddb2a1c69e19d5376",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/d11404e9-d8c3-4241-b5d7-96e8c0a76e3c/content": "b23709aa27cdbce719809795deacbec09610419f093ae4e55ed1b2b70cf6fa4f"
+  }
+}

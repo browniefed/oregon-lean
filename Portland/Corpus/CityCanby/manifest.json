@@ -1,0 +1,31 @@
+{
+  "book": "CityCanby",
+  "chunks": [
+    {
+      "count": 886,
+      "file": "000.jsonl",
+      "first": "1.01.010",
+      "last": "16.80.030",
+      "sha256": "224cf171bdad9f2c41ee02c5b846753322dec3e1efebddc2a746a97ed5466573"
+    },
+    {
+      "count": 742,
+      "file": "001.jsonl",
+      "first": "16.82.010",
+      "last": "Doc 75153679",
+      "sha256": "1da5404f5f1c624d0a831f99e56b3a29a5cffcc948108fc57eb5b2825550dba1"
+    }
+  ],
+  "distinct": 1627,
+  "kinds": {
+    "heading": 29,
+    "history": 8,
+    "missing_body": 1,
+    "secondary": 1590
+  },
+  "records": 1628,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/2409974_html.parquet": "1f1ea9a91887f3ad8740add3d8ed8a79003b9c414272c6238cbcaac321544df1",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/metadata/2409974.json": "39817bb8e94c569df17fdac513198009da2974e8865a14f582eb525c486162e2"
+  }
+}

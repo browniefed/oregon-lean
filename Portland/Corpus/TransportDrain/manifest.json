@@ -1,0 +1,20 @@
+{
+  "book": "TransportDrain",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_drain_te_1997",
+      "last": "ODOT city_of_drain_te_1997",
+      "sha256": "5c81aceaf2a21a1959d81d6ba21f2e7ed613882b00a66ab5a771ffd3a1b95fd1"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_drain_te_1997.pdf": "276a9e0263de9bc70fba9a9f3fe0ddc06fed187666cf80c57b43ce8307810cf7"
+  }
+}

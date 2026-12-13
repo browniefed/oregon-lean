@@ -1,0 +1,21 @@
+{
+  "book": "PlansWarrenton",
+  "chunks": [
+    {
+      "count": 26,
+      "file": "000.jsonl",
+      "first": "UO 1794/14153",
+      "last": "UO 1794/4858",
+      "sha256": "d52bebda3b0f16b58116ae41f4250e273a1f9b553c7c4fedc400a4a26eb89947"
+    }
+  ],
+  "distinct": 26,
+  "kinds": {
+    "link": 25,
+    "planning_archive": 1
+  },
+  "records": 26,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/adbf303e-43d5-4374-a3b3-087099eaa9e8/content": "59aa9d8c438b9d6df7d26b713d11d7aa0f8e3cc4d69fe4555d2a417aee3db7de"
+  }
+}

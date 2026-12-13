@@ -1,0 +1,33 @@
+{
+  "book": "PlansCottageGrove",
+  "chunks": [
+    {
+      "count": 85,
+      "file": "000.jsonl",
+      "first": "UO 1794/13773",
+      "last": "UO 1794/5440",
+      "sha256": "1183ec4af9079ae3c6513189d1bb6ee7ee1fead6275d6312cb206577459dd494"
+    },
+    {
+      "count": 2,
+      "file": "001.jsonl",
+      "first": "UO 1794/8851",
+      "last": "UO 1794/8863",
+      "sha256": "7f2077064364f786de0dfc04bb86a3a7df5f483a820653879193d4bbc39ab92c"
+    }
+  ],
+  "distinct": 87,
+  "kinds": {
+    "link": 81,
+    "planning_archive": 6
+  },
+  "records": 87,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/5204a1f5-614d-46c3-b931-1e5f2953cbf7/content": "c3f832b5d0b9e06201d5d449ea012fb79371e7142e8aa930b1074d02a256c1e0",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/7a3f014a-bc6c-4c4e-8bdc-2c8a8de4532c/content": "6552b429b59379b70661a11b4a56929cda7cbf8cc8d0954692f7974b0864048a",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/a8613d38-3179-41b8-8c2c-7a9fb24003ee/content": "9e13f84d1db4529274c8c267376caf14cd7de46af3ac381528845663c347a7d1",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/bb2c0a36-f9a7-44f2-8347-e20272867118/content": "36c842cf16cc5eda976b6c806713858fde9d87f8db83f9b79929aa78c20a9f44",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/da6f4ec2-5ac2-42d4-99e9-c2ff6b0dab6b/content": "02287c89d9b9bd975998d29f334db5eff967a763534f0433a49fad42ab4d79d9",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/fe80c78b-82ad-4f62-b6b2-9503bfe5cea9/content": "f7ae7b0ae59b05c6d359c01922cd69dc3420d54375ef249e7dd7f16bcd8222ae"
+  }
+}

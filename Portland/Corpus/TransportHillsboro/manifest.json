@@ -1,0 +1,21 @@
+{
+  "book": "TransportHillsboro",
+  "chunks": [
+    {
+      "count": 2,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_hillsboro_tsp_2012",
+      "last": "ODOT city_of_hillsboro_tsp_2022",
+      "sha256": "52a68b8fae566b0ad1970f97ebf5c0db01dd8b2c1e273849c69a40230342f13b"
+    }
+  ],
+  "distinct": 2,
+  "kinds": {
+    "transport_plan": 2
+  },
+  "records": 2,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_hillsboro_tsp_2012.pdf": "c95a1cc459972356031ee72ae9e7cc6c4e8c98e2a9b6b1faa9f8728677503983",
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_hillsboro_tsp_2022.pdf": "5f41fbcc8067662e1400f5e0a81714c82bda56578f9d081726a4aaa1b14f7f8c"
+  }
+}

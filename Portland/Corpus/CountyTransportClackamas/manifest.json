@@ -1,0 +1,20 @@
+{
+  "book": "CountyTransportClackamas",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT county_of_clackamas_tsp_2013_part1_part2_part3",
+      "last": "ODOT county_of_clackamas_tsp_2013_part1_part2_part3",
+      "sha256": "b53f48007e656af97b31c60aaee67006ea0afdf874da5d231115335360fe8d73"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/county/county_of_clackamas_tsp_2013_part1_part2_part3.pdf": "339dd3081f6ef05a51fc288d2b09b241d32266d90e070c2c873431f6abf75e13"
+  }
+}

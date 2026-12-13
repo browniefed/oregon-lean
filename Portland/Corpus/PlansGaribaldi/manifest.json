@@ -1,0 +1,25 @@
+{
+  "book": "PlansGaribaldi",
+  "chunks": [
+    {
+      "count": 6,
+      "file": "000.jsonl",
+      "first": "UO 1794/20845",
+      "last": "UO 1794/5328",
+      "sha256": "e32ec7aa7a270e21916efef1a71b6e5c032fc990c65fd5cbf03bd3c417263274"
+    }
+  ],
+  "distinct": 6,
+  "kinds": {
+    "link": 2,
+    "planning_archive": 4
+  },
+  "records": 6,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/19702b6c-3fcf-419e-9fcc-e1a8c0f3d774/content": "a5423bf9b1e3f432a2397871486161cb264c79156984e7c89d3c64a396778e58",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/377ead19-ee2f-4ca6-aa96-1abbdc0818db/content": "c6b37ce5e3a3d21e35dfdf243bb6db857ed5206dec67f9cad7f7f973e51d9801",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/3f741292-a566-4777-8f23-8d5089b4aa0e/content": "0818f274419369aaffd2f30d23862b2f17194663b4cfa33d01abd3b66aa73c8e",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/45855c4e-98a3-458f-a709-85b0de49f6b9/content": "3ec43ffe81c7f62f4e2127d1be4644643539956e320214c30c9cade7f0f22cfe",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/e84e500f-b663-4cf2-a811-2b77b47cc26d/content": "2248b329f866cf6455629d80b1303684f9c3a91f41ec839b3d0aad414f8fa027"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "book": "CityLowell",
+  "chunks": [
+    {
+      "count": 801,
+      "file": "000.jsonl",
+      "first": "1.001",
+      "last": "Doc SUHITA",
+      "sha256": "c98c057c4646b6cde21845e18f063be5582cac542cd0b7ae009c6dc4b10af7b2"
+    }
+  ],
+  "distinct": 800,
+  "kinds": {
+    "heading": 36,
+    "history": 60,
+    "missing_body": 573,
+    "secondary": 132
+  },
+  "records": 801,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/2410889_html.parquet": "aa5f073e579ee445d0eff0d93bcf25d8102f7953554feefc60cb687d0b01a622",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/metadata/2410889.json": "e5d7a15faca55f8c12c30d2ef3b917ad2c184b1954aff1bc98504c9db1760a05"
+  }
+}

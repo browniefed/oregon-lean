@@ -1,0 +1,20 @@
+{
+  "book": "TransportSutherlin",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_sutherlin_tsp_2020",
+      "last": "ODOT city_of_sutherlin_tsp_2020",
+      "sha256": "d38784bf5698a7698ea80b0137e3a9876b4fa4dfaa064917ca654b77899f058e"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_sutherlin_tsp_2020.pdf": "8ea7c4558683b8d84c18f45c38f7801cbd3117b8c450d24a278d56856356c02c"
+  }
+}

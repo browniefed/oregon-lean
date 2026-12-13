@@ -1,0 +1,23 @@
+{
+  "book": "CitySisters",
+  "chunks": [
+    {
+      "count": 18,
+      "file": "000.jsonl",
+      "first": "Doc 1",
+      "last": "Doc OT",
+      "sha256": "afb01d983b262c09d030bd503b27a3f62843795f7caac5bae7272ab4427927f8"
+    }
+  ],
+  "distinct": 18,
+  "kinds": {
+    "heading": 5,
+    "history": 2,
+    "secondary": 11
+  },
+  "records": 18,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/2411907_html.parquet": "874b73e56ff57c6c9082d4291dbacc039af50d3e41fe47730b0c535613ea3fc9",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/metadata/2411907.json": "ef59d7a332da3d41a521398e515fa68f1442f6d33c3596fbd767c1b05a859ce0"
+  }
+}

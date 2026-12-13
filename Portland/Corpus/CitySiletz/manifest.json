@@ -1,0 +1,23 @@
+{
+  "book": "CitySiletz",
+  "chunks": [
+    {
+      "count": 536,
+      "file": "000.jsonl",
+      "first": "08.08.050",
+      "last": "Doc TIT8HESA_CH8.12PUDRWACRCO",
+      "sha256": "123c15566fbf66cce134bc94eddd183aea72154ccd3b46e6a8d26879ed5b0905"
+    }
+  ],
+  "distinct": 534,
+  "kinds": {
+    "heading": 42,
+    "history": 1,
+    "secondary": 493
+  },
+  "records": 536,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/2411900_html.parquet": "510766299285ef00b57269112ab45483e371e4ff687efa3a9984ec75fb540710",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/metadata/2411900.json": "6a60070722e58a44b2fde6402d535d1611fc951423aa3e1dd38e8411ec1b1580"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "book": "PlansSumpter",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "UO 1794/4845",
+      "last": "UO 1794/4845",
+      "sha256": "2b2cdc4080905c482a37187e71b09a2fdc9cd950c2d8b2bcd316208a5f31c0f3"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "planning_archive": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/a9d11801-3cf1-420f-ad53-a677cb263f02/content": "5a694ff7dd8e00de24a484424e9274a56f345decd3b87aece23629021661c52a"
+  }
+}

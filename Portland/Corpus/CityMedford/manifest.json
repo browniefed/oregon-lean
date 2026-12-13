@@ -1,0 +1,35 @@
+{
+  "book": "CityMedford",
+  "chunks": [
+    {
+      "count": 596,
+      "file": "000.jsonl",
+      "first": "1.005",
+      "last": "11.703",
+      "sha256": "86832c9ef4574fd7f18961c03cc167cbc10477cccb34cc5336fcf42f6f0cbb89"
+    },
+    {
+      "count": 1067,
+      "file": "001.jsonl",
+      "first": "11.704",
+      "last": "8.763",
+      "sha256": "1593751fae944b6e5cfc3609a23332120540cd146bedcc58a4760bea1d10c772"
+    },
+    {
+      "count": 160,
+      "file": "002.jsonl",
+      "first": "8.764",
+      "last": "Doc Code_Table3.1",
+      "sha256": "581cc5001da5b817a0d764ade83ff21420adacd09f492748c9cf1a88cae4b45b"
+    }
+  ],
+  "distinct": 1818,
+  "kinds": {
+    "secondary": 1823
+  },
+  "records": 1823,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_3/2411069_html.parquet": "347a7babd567b19666cd80a63114a50931c509452892634e4bcba67ab0c9d6e5",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_3/metadata/2411069.json": "11f7239a66542b63f269922191060c373d21616af069afc11d0e037628ca7dc4"
+  }
+}

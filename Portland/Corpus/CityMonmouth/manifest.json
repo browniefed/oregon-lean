@@ -1,0 +1,30 @@
+{
+  "book": "CityMonmouth",
+  "chunks": [
+    {
+      "count": 1065,
+      "file": "000.jsonl",
+      "first": "1.01",
+      "last": "5.50.180",
+      "sha256": "c1cc9015369ff8642a9438ca0953dd1c3b1cc848829c9ebcd4c15daf6fdcb707"
+    },
+    {
+      "count": 381,
+      "file": "001.jsonl",
+      "first": "5.50.190",
+      "last": "Doc 51620963",
+      "sha256": "a1731b6fbb2ebc90c9fc240a9898627ea0ade48675cb84c1abc6613a267cb7d0"
+    }
+  ],
+  "distinct": 1446,
+  "kinds": {
+    "heading": 157,
+    "history": 5,
+    "secondary": 1284
+  },
+  "records": 1446,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_2/2411134_html.parquet": "70a7d83d65ae808db89470b4aed58712434d3f5b4ef793a8b030c67e14159891",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_2/metadata/2411134.json": "4c126470d3c5fe9f8061d52eec4cc509d7f26606dc13464cbf8db131ba42f56e"
+  }
+}

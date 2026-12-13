@@ -1,0 +1,23 @@
+{
+  "book": "CountyPlansCrook",
+  "chunks": [
+    {
+      "count": 47,
+      "file": "000.jsonl",
+      "first": "UO 1794/16453",
+      "last": "UO 1794/6086",
+      "sha256": "3f337b2a8dc0251dda206c007e78f00da85f57cc9efc2e225bd1cf5b6ad5c5e5"
+    }
+  ],
+  "distinct": 47,
+  "kinds": {
+    "link": 44,
+    "planning_archive": 3
+  },
+  "records": 47,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/3c7e881e-7280-41a7-a5f9-0ef555d9852c/content": "388181c522890e4afeb317a71816fe91046304c605e8e9f868b73236193b996d",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/56863946-9604-44f3-ba51-a6ab7ca2953b/content": "d82d0c46330dedbcbb94d9e1619e56d7ab6e3b816b42cb0d420a3daacba27980",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/a590a9e1-a216-470e-a0b4-4bfb67987f53/content": "d37b647b116c586cd627723ceda05f0b1781e8484a6ba2a5b641e2c6e1351e45"
+  }
+}

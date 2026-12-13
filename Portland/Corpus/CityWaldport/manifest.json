@@ -1,0 +1,22 @@
+{
+  "book": "CityWaldport",
+  "chunks": [
+    {
+      "count": 671,
+      "file": "000.jsonl",
+      "first": "1.01.010",
+      "last": "Doc TITLE_9_PUBLIC_PEACE_AND_WELFARE",
+      "sha256": "9294a0d13d5cb659619c8b81990914ea94b3555889101e88930ff93c9cac0364"
+    }
+  ],
+  "distinct": 671,
+  "kinds": {
+    "heading": 2,
+    "history": 4,
+    "secondary": 665
+  },
+  "records": 671,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_3/2412167_html.parquet": "48b653abf7b613b86fecf44bdb54ea90b8f88f967bb811ae81179b6cc65dc166"
+  }
+}

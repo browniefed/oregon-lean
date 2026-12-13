@@ -1,0 +1,21 @@
+{
+  "book": "CityHalfway",
+  "chunks": [
+    {
+      "count": 5,
+      "file": "000.jsonl",
+      "first": "Doc 077de8426962622f",
+      "last": "Doc 6d3d87c4df615fcb",
+      "sha256": "b94f88a51b5fca3b71bb7effaf41ef8d5e6cee5d6f9bf47e70d73fd6cf3ab1c1"
+    }
+  ],
+  "distinct": 5,
+  "kinds": {
+    "secondary": 5
+  },
+  "records": 5,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_3/2410686_html.parquet": "9b7c1bb921aacff4e8016b2c23d1e6f9d74b4d63f0fd9486d008d85f0d928a40",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_3/metadata/2410686.json": "e389c91ce7d810d7141f05dd758ce6ecc730fc5dc4564cdfe47424a7ac99bf82"
+  }
+}

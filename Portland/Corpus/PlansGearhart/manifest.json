@@ -1,0 +1,23 @@
+{
+  "book": "PlansGearhart",
+  "chunks": [
+    {
+      "count": 5,
+      "file": "000.jsonl",
+      "first": "UO 1794/15573",
+      "last": "UO 1794/21623",
+      "sha256": "c7556205d1b2b7a374fdfaea50fa52e949c9ee43d7c748c232a2cbfeb8f97a75"
+    }
+  ],
+  "distinct": 5,
+  "kinds": {
+    "link": 2,
+    "planning_archive": 3
+  },
+  "records": 5,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/2ae0ccc6-e076-457b-8946-d3d443e6729f/content": "d00f81ff04d87532e26582f5211f16df1937ec7b5e96c606b6bca3bf3a27923b",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/2f16166e-c1fb-429c-b8b2-7c29219e5a8f/content": "64324769720eab6808f17842af9c652e109aab20ffce8f11abd3e1b9e628e337",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/9b52879b-2c61-414f-849a-330936a4b2f1/content": "d004e9c447c6b9b199f25d2a9abc2a1fa80c2dd9a03ca461dbb9997e75846ffe"
+  }
+}

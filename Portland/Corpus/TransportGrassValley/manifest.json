@@ -1,0 +1,20 @@
+{
+  "book": "TransportGrassValley",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_grass_valley_te_1978",
+      "last": "ODOT city_of_grass_valley_te_1978",
+      "sha256": "1299847f4335da9b6ac487498ff20c6eb11e7a158c4123cba591b2383450eb2f"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_grass_valley_te_1978.pdf": "759d521390de10f1dd13f946f863115400d2de7138e96ff27efe44fcf0d59cdb"
+  }
+}

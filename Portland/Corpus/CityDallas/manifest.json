@@ -1,0 +1,22 @@
+{
+  "book": "CityDallas",
+  "chunks": [
+    {
+      "count": 1084,
+      "file": "000.jsonl",
+      "first": "1.005",
+      "last": "Doc ZONING_ORDINANCE",
+      "sha256": "950f34a5cc8457fd7528a22602b565bf58c3860bc7bb533224e51b879a3228a5"
+    }
+  ],
+  "distinct": 1083,
+  "kinds": {
+    "heading": 1,
+    "history": 28,
+    "secondary": 1055
+  },
+  "records": 1084,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_3/2410287_html.parquet": "21edf28ec2b258cfeb0e99d214576e94905f207cf28b80358373f21d865602ca"
+  }
+}

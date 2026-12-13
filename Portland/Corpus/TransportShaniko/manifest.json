@@ -1,0 +1,20 @@
+{
+  "book": "TransportShaniko",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_shaniko_te_1978",
+      "last": "ODOT city_of_shaniko_te_1978",
+      "sha256": "063ecb5ad117018872f522b506c892a49c311ee34e6bc7fd6588e7aeb726ae5d"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_ocr": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_shaniko_te_1978.pdf": "174e7661dd71f7b6276bf44f8f574ac4148e040a4e18a455923fc569d4b50245"
+  }
+}

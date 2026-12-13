@@ -1,0 +1,20 @@
+{
+  "book": "TransportClatskanie",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_clatskanie_tsp_2008",
+      "last": "ODOT city_of_clatskanie_tsp_2008",
+      "sha256": "d3c668d0e5f07cbc732493b4cc286690865733e50ad199f13c7f77cad9258695"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_clatskanie_tsp_2008.pdf": "24a85a16371dec905ec65461d7cf6a34c6025bcedbff1120a56e33ba24414aa0"
+  }
+}

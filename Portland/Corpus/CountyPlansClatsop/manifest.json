@@ -1,0 +1,23 @@
+{
+  "book": "CountyPlansClatsop",
+  "chunks": [
+    {
+      "count": 44,
+      "file": "000.jsonl",
+      "first": "UO 1794/16443",
+      "last": "UO 1794/6025",
+      "sha256": "e85b696be88adb91e41b667302bbefd40fbb91c7431e6e6cb68cb8520a4b0616"
+    }
+  ],
+  "distinct": 44,
+  "kinds": {
+    "link": 41,
+    "planning_archive": 3
+  },
+  "records": 44,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/6f256640-f642-4f9f-9d1f-6b1848bc1a05/content": "372af70f65c4726905f00510f421280dc60b14cb402102b9181270201b6beab5",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/b290e954-27ca-443b-9169-47d342c1e44e/content": "c80027d0a5c532936d9549903a51bb4f4e4e731347fbd162d01d7b7c0eb4b114",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/e3aef65a-7478-49d4-93c1-243b753d8669/content": "e0aa48926d8a90634676f9fb79f0e290f4d869ef79acdc7f8b06751954f03236"
+  }
+}

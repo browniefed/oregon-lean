@@ -1,0 +1,23 @@
+{
+  "book": "CityYachats",
+  "chunks": [
+    {
+      "count": 670,
+      "file": "000.jsonl",
+      "first": "1.01.010",
+      "last": "Doc 50149765",
+      "sha256": "aa1e6b2fd6cab5ef7e622e63ff3f2c5c5ed3f8cc95da451f3db80e698082e307"
+    }
+  ],
+  "distinct": 670,
+  "kinds": {
+    "heading": 82,
+    "history": 1,
+    "secondary": 587
+  },
+  "records": 670,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/2412313_html.parquet": "a2aa84be59029658f5e6e0ef59b6dcff1c8aa6d1cb023bc87f1ab8f389557b4e",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/metadata/2412313.json": "befb21c430ddd0fa19a385c7d1ac52fe9ad31c48454a1af33128245eb5b5a903"
+  }
+}

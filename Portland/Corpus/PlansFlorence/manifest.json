@@ -1,0 +1,35 @@
+{
+  "book": "PlansFlorence",
+  "chunks": [
+    {
+      "count": 34,
+      "file": "000.jsonl",
+      "first": "UO 1794/13831",
+      "last": "UO 1794/7143",
+      "sha256": "08030d48b8070c4e079bdc1261e2babe329aeea548e2a624a480a24862f1585e"
+    },
+    {
+      "count": 1,
+      "file": "001.jsonl",
+      "first": "UO 1794/9101",
+      "last": "UO 1794/9101",
+      "sha256": "e8b08291b41688a32ce64d9848bac408c8f9cc97201c361049f259509dfd8767"
+    }
+  ],
+  "distinct": 35,
+  "kinds": {
+    "link": 29,
+    "planning_archive": 6
+  },
+  "records": 35,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/15c21f10-c51d-4d76-89ed-c2f9de22fc19/content": "5a88d0abd70434e472b5d20e5b123758e7586479141dbedc040daafa5e5c7dcd",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/350588ff-4765-4cd0-b572-aad28122f86c/content": "4689758e6e7cde0512397f4be5c892e4874bd6e35ec490687349236911d15eed",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/4d38a60c-9f0d-41c2-91ac-fc9294f0c5db/content": "c3da8631e35e3287682ab8f0085ad45715f67bbd0fc535232c7c0b85da4a3dd7",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/57ca4ba9-eedb-4047-86b4-fc14571fb7da/content": "2900d89ab91de1994671b25982631977760349dc2374e4ffd8049dfa203f30cc",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/72609c87-45db-4aaf-9c1e-5b4ab3f6e160/content": "6488f55c7bcfba16eb531c85483f521469558d05655a8ba5123131599a540003",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/afc3dd82-390d-4842-93b9-307bea8f84f5/content": "6607da7f061c3e6a0e1f107353e6aa3b880a62f502e5fbd55cea37b105734e0c",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/df99c952-51c1-47d7-b72f-d8685614ff18/content": "a4a2f31710848769a10bca5e9247279daf46ae2ccaf9ac579ccb85d6fa56065d",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/f0719d4d-8b29-494e-b4f8-129db22e1d78/content": "f67ccf58b4364f31eaf544424cd220290d2aa5156f04c648b571c5304bcada52"
+  }
+}

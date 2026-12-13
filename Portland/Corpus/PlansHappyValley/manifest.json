@@ -1,0 +1,23 @@
+{
+  "book": "PlansHappyValley",
+  "chunks": [
+    {
+      "count": 103,
+      "file": "000.jsonl",
+      "first": "UO 1794/13851",
+      "last": "UO 1794/2885",
+      "sha256": "c4e49e80889f2145d055d9b0885c31a3f82eb4ef1f3f12bee261d9e648cb099e"
+    }
+  ],
+  "distinct": 103,
+  "kinds": {
+    "link": 101,
+    "planning_archive": 2
+  },
+  "records": 103,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/475a01e4-1a72-4d2d-a6a8-60189f50093e/content": "70670993e938b9867b48de20d384e781056d0366f4c26c3a3c536afbd9c9b754",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/7f33d4d5-3fed-40b2-9db2-5fa070251644/content": "9e668338cb0be65ab624a0996d9959547211da9023a5b04faab0aa4eab6646bb",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/a2dda2f6-c8d0-47a6-a666-909d1a0ce87e/content": "8c55cafba56f9f912fd16b5c0b82807b59904b397af6656554644aab1c493a1d"
+  }
+}

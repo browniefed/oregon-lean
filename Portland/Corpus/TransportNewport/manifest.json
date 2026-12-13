@@ -1,0 +1,21 @@
+{
+  "book": "TransportNewport",
+  "chunks": [
+    {
+      "count": 2,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_newport_bike_ped_plan_2008",
+      "last": "ODOT city_of_newport_tsp_2022",
+      "sha256": "1758e7bf0fca33117efa793de36c98aa34495828dabe9ccf29bfb0c89f4dc848"
+    }
+  ],
+  "distinct": 2,
+  "kinds": {
+    "transport_plan": 2
+  },
+  "records": 2,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_newport_bike_ped_plan_2008.pdf": "80301e29063bb87430f3bcd44b2f76d3513540f1e78389a9968da769d5ece0c7",
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_newport_tsp_2022.pdf": "14466d442845fb4b31cd9ab684cdb2e3efd710bfaafb6ede88da9f3c4677a0bd"
+  }
+}

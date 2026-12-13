@@ -1,0 +1,20 @@
+{
+  "book": "TransportMaywoodPark",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_maywood_park_te_1986",
+      "last": "ODOT city_of_maywood_park_te_1986",
+      "sha256": "68fa3813a94c447bb6bf74d2022fc1e636b79bc426b0811aba6218b411abab2e"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_maywood_park_te_1986.pdf": "f8b140df9532eb015d3c56a9a5cedb4af4d59772c381fc95363013c59642ae7b"
+  }
+}

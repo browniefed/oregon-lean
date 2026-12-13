@@ -1,0 +1,21 @@
+{
+  "book": "TransportOregonCity",
+  "chunks": [
+    {
+      "count": 2,
+      "file": "000.jsonl",
+      "first": "ODOT city_of_oregon_city_tsp_2013_vol1",
+      "last": "ODOT city_of_oregon_city_tsp_2013_vol2",
+      "sha256": "16a4569e672da2a2696a67480858b5776ea5ad7c8975281e98778cbac25b8b10"
+    }
+  ],
+  "distinct": 2,
+  "kinds": {
+    "transport_plan": 2
+  },
+  "records": 2,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_oregon_city_tsp_2013_vol1.pdf": "af024af0ed7f8d5f7499fc481573fec5b708bef479c6002d24c5ecc19a847178",
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_oregon_city_tsp_2013_vol2.pdf": "aa54623d2e2936f0b4d3c1969754437b0a842f346176287e1c733a3d4bd8c913"
+  }
+}

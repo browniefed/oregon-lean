@@ -1,0 +1,40 @@
+{
+  "book": "CountyPlansMarion",
+  "chunks": [
+    {
+      "count": 53,
+      "file": "000.jsonl",
+      "first": "UO 1794/16531",
+      "last": "UO 1794/6083",
+      "sha256": "4e0f1ee9e5b7f68aa01faf024f4bb65367b005bf47d39e9cd6504624ae208b05"
+    },
+    {
+      "count": 2,
+      "file": "001.jsonl",
+      "first": "UO 1794/6084",
+      "last": "UO 1794/8123",
+      "sha256": "651568498d9c7c2194ee8a49fdba00f0e27d6169ebe090d98d3bfe52c24aab2a"
+    },
+    {
+      "count": 1,
+      "file": "002.jsonl",
+      "first": "UO 1794/9389",
+      "last": "UO 1794/9389",
+      "sha256": "19a131fb5e29efdf67adc960b4c8b2370948abbb55ed66004da8852e2ca3588f"
+    }
+  ],
+  "distinct": 56,
+  "kinds": {
+    "link": 50,
+    "planning_archive": 6
+  },
+  "records": 56,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/227b0586-eb4b-4bcd-a7ae-6b418a11c563/content": "22b088edb60e8a1e892f2f5551e4acae6894dc9e5417d80536a337954f83094b",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/73bf9280-2156-4e55-841d-ca3fa45ea110/content": "cc160158c72940133257981186d1cf5e4df59f21e91d92436c6f7ff9a71e3dc7",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/9686b643-b906-44ef-ab90-5d0cf5910b22/content": "bc0a7b4eabcab41a6f94783815aa7c9d0d519118c88e5e7013808b61b4a5ce3e",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/9e0652eb-2fb9-42a3-a311-1bcf9dca72bf/content": "86eea85e0c178f734773550ad37fa9e2f30c9ec9a61446d98f95758fbdbf1ba0",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/b2e7c941-2a12-412c-bc41-4ebe3d856d56/content": "1587ef08be877bf0789a9b7e4962bc25cd2b6da7df22b9e5420e723234d4a5dd",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/d673ae9b-bfce-4ad3-bceb-f5166f396cb9/content": "c1142f43063b4572e9813c304fac87583821e3766973d64edb45ba1b7ff62566"
+  }
+}

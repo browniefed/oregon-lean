@@ -1,0 +1,23 @@
+{
+  "book": "CountyPlansMalheur",
+  "chunks": [
+    {
+      "count": 19,
+      "file": "000.jsonl",
+      "first": "UO 1794/16529",
+      "last": "UO 1794/9377",
+      "sha256": "e89d7456f1110c3a26a37ed0d07d9687ebd6d180cf65f317388e30ef6bf87c43"
+    }
+  ],
+  "distinct": 19,
+  "kinds": {
+    "link": 16,
+    "planning_archive": 3
+  },
+  "records": 19,
+  "sources": {
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/068fa41b-bbe4-49aa-bfd7-0f6973563d6f/content": "76c2142a712cbbfabdef7bafea5c336314981744268fcbe9af1c0c2050a657be",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/9fc15eb2-4de7-4a36-a7a3-b77ded1769d1/content": "6812667df554f77c3dfc20c2186c830e72e0b8efaf009a47c19daf0adf5e0cc6",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/c1e796d1-5281-4e0c-9cdc-22e0ffd8f1a0/content": "5c78a02864f62f7ec016af50095d951f07c68f2e50a48aed309e67602789ae82"
+  }
+}

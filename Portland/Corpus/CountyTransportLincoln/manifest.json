@@ -1,0 +1,20 @@
+{
+  "book": "CountyTransportLincoln",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "ODOT county_of_lincoln_tsp_2008",
+      "last": "ODOT county_of_lincoln_tsp_2008",
+      "sha256": "c881f38d3a63e2474a28adf5e937f6f57df06fc046e6cba30444c4fadb11a123"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "transport_plan": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.oregon.gov/odot/Planning/TPOD/tsp/county/county_of_lincoln_tsp_2008.pdf": "bd60294b50066c91ab38cc70f886c8ad3f65e3924d10086d14cbbdc740d015f7"
+  }
+}
