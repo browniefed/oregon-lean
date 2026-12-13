@@ -1,23 +1,77 @@
 # Oregon city expansion, December 13, 2026
 
-The [80-city inventory](expansion.csv) covers the five acquisition groups from
-the [original leads](../tools/expansion-cities.csv). Each was missing a dedicated
-code book in the [core inventory](cities.csv). The 80 now have source text and
-a dedicated book in [standard city lookup](city-code-coverage.csv), heading search and the offline JSON API. The [other 29](expansion-remaining.csv) remain outside
-this batch. This work leaves the original release counts and the separate
-review of incomplete code books unchanged.
+The [100-city inventory](expansion.csv) adds dedicated books for 100 of the
+109 cities without one in the [core inventory](cities.csv). These books are
+available in [standard city lookup](city-code-coverage.csv), heading search
+and the offline JSON API. The original release and the separate review of
+incomplete core books retain their original counts.
+
+## Handoff for the last 29 cities
+
+The [city-by-city handoff](expansion-handoff.csv) includes a lead, an Oregon
+Blue Book profile and a specific next step for each city. The first nine rows
+are [cities still missing a book](expansion-remaining.csv). A city may already
+have planning or transportation documents in the core collection.
+
+The [PDF manifest](expansion-files.csv) has direct download links, page counts
+and SHA-256 hashes for 59 originals. Match its document IDs to the
+[source ledger](expansion-sources.csv). The 28 published and 23 archived
+files contributed text. Four more need confirmation of adoption and four
+are background documents. Both groups have blank document IDs. Original
+PDFs stay outside Git. The repository stores the text used by Lean.
+
+- Six cities gained partial collections. Huntington, Moro, Mount Angel,
+  St. Paul, Unity and Willamina have published code, charter or ordinance text.
+- Fourteen gained historical collections only. For example, Imbler's archived
+  packet begins with a county enactment. The city book includes the later
+  city ordinance 2-2005. [Selected instruments](../tools/expansion-instruments.csv)
+  pin the start, exclusive end and SHA-256 of the chosen text in each packet.
+  Only those spans contribute to the new archive indexes and citation review.
+  The full packets remain available through `Metro.Expansion.document`.
+- For the nine others, get the city clerk's current ordinance register, code or
+  charter and any separate land use code. Ask for the adoption record, including
+  later amendments and incorporated exhibits. Record the source URL or custodian,
+  received date, publication date and original file hash. Check for duplicates
+  against the [source ledger](expansion-sources.csv) before importing.
+
+[Mount Angel](https://ecode360.com/MT4974) has 523 numbered code entries and
+46 charter sections. Use `Charter 1` through `Charter 46` to distinguish charter
+numbers from code sections. The [five separately posted ordinances](https://ecode360.com/MT4974/laws)
+remain separate from the compiled text. For example, look up `Ordinance 783`
+alongside the sidewalk café provisions. Some PDF packets repeat the text in
+meeting materials. The selected initial pages are identified by `firstPage`,
+`pages` and `filePages` in the source JSONL. Hashes identify the entire PDF.
+Whole ordinance and section entries can overlap. Counts measure records.
+
+Of 216 unmatched Mount Angel citations, 213 explicitly refer to the 1993
+code and have a [cross-reference lead](mount-angel-crosswalk.csv). The
+[publisher's prior code table](https://ecode360.com/43325391) supplies the
+[304 mappings](../tools/mount-angel-1993.csv), including ranges and repeals.
+Each lead retains the original document and character offset. All occurrences
+remain in the unmatched report so a reviewer can check the applicable edition.
+The three without a mapping are `1-13`, `92.06` and `33.33`. Check the
+[ordinance dispositions](mount-angel-ordinances.csv) against the
+[publisher's table](https://ecode360.com/43328360) and subsequent amendments.
+The two tables are review aids and do not supply the underlying enactments.
+
+The posted copies of [Prairie City 2026-01](https://prairiecityor.gov/ordinances/),
+[Rufus 2026-01](https://cityofrufus.gov/public-docs) and
+[Moro 246 and 258](https://cityofmoro.net/local-government) have blank passage
+fields. They are excluded pending confirmation. A blank field alone does not
+establish whether an ordinance passed. The handoff also flags unclear numbers
+in historical scans. Confirm the originals before citing them.
 
 ## What is available
 
 - **7 compilations** cover Donald, Gold Beach, Lafayette, Reedsport, Stayton,
   Vale and Woodburn. A compilation may be dated or omit separately published
   ordinances. Woodburn's source is an ordinance compilation.
-- **69 partial collections** include municipal code sections, ordinances and
+- **75 partial collections** include municipal code sections, ordinances and
   development codes. Coverage varies from a single ordinance to multiple titles.
   Albany and St. Helens cover parts of Title 1. Metolius has chapter excerpts.
   Elgin has a charter and an archived amendment.
-- **3 historical collections** use the University of Oregon's archived adoption
-  packets for [Grass Valley](https://scholarsbank.uoregon.edu/items/ac293f8f-5c8e-48a2-b79e-748eb0501ea6),
+- **17 historical collections** use University of Oregon archives. These include
+  [Grass Valley](https://scholarsbank.uoregon.edu/items/ac293f8f-5c8e-48a2-b79e-748eb0501ea6),
   [Malin](https://scholarsbank.uoregon.edu/items/41b672e4-fa19-46f8-8064-6ef59998bfbd)
   and [Ukiah](https://scholarsbank.uoregon.edu/items/74e1d0a8-122a-4713-b352-8276731824f6).
   The selected packets contain ordinance text. They can also include cover
@@ -25,12 +79,14 @@ review of incomplete code books unchanged.
 - **1 charter-only collection** contains the [Greenhorn charter](https://www.orcities.org/application/files/1115/7420/7324/Greenhorn_05.pdf).
   A municipal code or ordinance register is still needed.
 
-The [source ledger](expansion-sources.csv) lists 2,842 captured records from
-45 cities, including second-pass OCR of existing scans, and 560 selected
-records from the core across 49 cities. Fourteen cities have both. Records vary in size from one web section to an entire book.
+The [source ledger](expansion-sources.csv) lists 3,439 captured records from
+51 cities, including second-pass OCR of existing scans, and 583 selected
+records from the core across 66 cities. Seventeen cities have both.
+Records vary in size from one web section to an entire book.
 The group column preserves how the search started, in order from saved books
 through publisher sites, city directories, existing partial publications and
-other local leads. The actual source URLs in the ledger supersede the initial
+other local leads. Group 6 covers the 20 additions from the last 29.
+The source URLs in the ledger supersede the initial
 leads. For example, Coburg's original link went to municipal court. The
 [city zoning code](https://www.coburgoregon.gov/media/8161) is the source used here.
 
@@ -62,15 +118,15 @@ import Metro
   (fun e => (e.source, e.text.length))
 ```
 
-Use the [80 sample lookups](../tools/expansion-examples.csv) with the ordinary
-`Metro.lookup` and JSON `lookup` actions. The 80 supplemental books provide
-29,483 entries. Each retains its city, source and record kind. A missing number
+Use the [100 sample lookups](../tools/expansion-examples.csv) with the ordinary
+`Metro.lookup` and JSON `lookup` actions. The 100 supplemental books provide
+32,472 entries. Each retains its city, source and record kind. A missing number
 returns an empty array. Repeated numbers stay separate.
 
 - `web_section` identifies a publisher section body. Other entries are
   `municipal_text_candidate`, `municipal_ocr_candidate`, `charter_candidate`
   or `historical_candidate`. A text layer can also contain OCR errors.
-- `Metro.Expansion.lookup` searches the broader [41,858 candidate ranges](expansion-sections.csv).
+- `Metro.Expansion.lookup` searches the broader [45,650 candidate ranges](expansion-sections.csv).
   It includes fragments that did not meet the [standard lookup filters](../tools/city_books.py).
   Those filters retain publisher bodies and use length, heading and wording
   checks for other candidates. A match still needs review against the original.
@@ -124,7 +180,7 @@ python -m unittest discover -s tools -p 'test_expansion.py'
 Run `python tools/expansion.py` to regenerate the indexes and reports from the
 versioned source files, [core selections](../tools/expansion-reuse.csv) and
 publisher contents. The optional [capture importer](../tools/import_expansion.py)
-uses the maintainer's local browser and OCR cache. It is unnecessary for
+uses the maintainer's local browser and OCR cache for groups 1–5. It is unnecessary for
 offline builds. The Lean check reads every selected record, checks every range
 against its source and runs a sample lookup in each city. See the
 [licensing notes](../LICENSING.md) before redistributing source publications.

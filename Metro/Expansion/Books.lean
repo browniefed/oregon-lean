@@ -35,6 +35,8 @@ def books : Array (String × Book) := #[
   ("columbia-city", (⟨"CitySupplement/columbia-city", #[⟨"1", "9.9", 1066, include_str "Books/columbia-city.jsonl"⟩]⟩ : Book)),
   -- 67b31a1ad26a9e06efe1ac27b4e6e0e59ed7f6bf7030ccb823a4bb0547f4bb86
   ("condon", (⟨"CitySupplement/condon", #[⟨"1", "95.99", 504, include_str "Books/condon.jsonl"⟩]⟩ : Book)),
+  -- 5ba621e730c28b32468159b400a7fd754f83687f1a3be49c45dcb0cf4a206090
+  ("dayville", (⟨"CitySupplement/dayville", #[⟨"Ordinance 09-01", "Ordinance 09-01", 1, include_str "Books/dayville.jsonl"⟩]⟩ : Book)),
   -- 22947675230fc6c6a1442774f7c77e4d76f7c3c5f126ee30accb2c377c379442
   ("detroit", (⟨"CitySupplement/detroit", #[⟨"1", "9.2", 653, include_str "Books/detroit.jsonl"⟩]⟩ : Book)),
   -- e6fdcd61ef6a1db1b5ba5d9ec03bd828fab7f9e12f7dbf105a20b025f5cc655a
@@ -71,10 +73,16 @@ def books : Array (String × Book) := #[
   ("greenhorn", (⟨"CitySupplement/greenhorn", #[⟨"10", "9", 20, include_str "Books/greenhorn.jsonl"⟩]⟩ : Book)),
   -- 186646f21bd3169a3cde298a269d4e8e8c2fa34558e3af465ab45242cfa564b2
   ("haines", (⟨"CitySupplement/haines", #[⟨"1", "8", 61, include_str "Books/haines.jsonl"⟩]⟩ : Book)),
+  -- 82abc940c16dce1384a02fbe3c3dfac4bba1c632e4b7c460da9e7ce52a59b14c
+  ("helix", (⟨"CitySupplement/helix", #[⟨"1", "Ordinance 2010-1", 9, include_str "Books/helix.jsonl"⟩]⟩ : Book)),
   -- 101ff655016f75cc41570074c5a5a3c79244c9975fa330c37e91c3207a52c114
   ("hood-river", (⟨"CitySupplement/hood-river", #[⟨"1", "5.10.140", 258, include_str "Books/hood-river.jsonl"⟩]⟩ : Book)),
+  -- 268a64ad9526c7c2d934cf0904700f231fc7cceba9567688c7c9bc3e32088853
+  ("huntington", (⟨"CitySupplement/huntington", #[⟨"1", "94.99", 684, include_str "Books/huntington.jsonl"⟩]⟩ : Book)),
   -- 490fbf63b2f37ae70a5aad6bb21d6e7e9cf372da2e9814d2e4e0e5c08c1ef3b7
   ("idanha", (⟨"CitySupplement/idanha", #[⟨"1.010", "9.050", 161, include_str "Books/idanha.jsonl"⟩]⟩ : Book)),
+  -- 4e094376244fe846bb069e517276d019f2ea2381b4e6fde271a539581a07d8f1
+  ("imbler", (⟨"CitySupplement/imbler", #[⟨"Ordinance 2-2005", "Ordinance 2-2005", 1, include_str "Books/imbler.jsonl"⟩]⟩ : Book)),
   -- ef4ea0ea62b2ecf383571fbaba9124125be8e5735378647e4cbeca962ac20544
   ("ione", (⟨"CitySupplement/ione", #[⟨"1.10", "9.70", 137, include_str "Books/ione.jsonl"⟩]⟩ : Book)),
   -- c8820090b5180fd8cf8dea8a0fd9c347103b04f572770fb8e78e39647e4fdd03
@@ -85,6 +93,10 @@ def books : Array (String × Book) := #[
   ("lafayette", (⟨"CitySupplement/lafayette", #[⟨"1.010", "9.005", 555, include_str "Books/lafayette.jsonl"⟩]⟩ : Book)),
   -- 7a30236c38ed5c3db9ba2b49a7937e61f1bc16d2cc6f4b7edb6afe23bb4f2f3d
   ("lakeview", (⟨"CitySupplement/lakeview", #[⟨"1.010", "734-051", 142, include_str "Books/lakeview.jsonl"⟩]⟩ : Book)),
+  -- 39f44281b7079ee112372716ccf3aecb9a33881265a42b1011b8cc99d2bc8bef
+  ("lexington", (⟨"CitySupplement/lexington", #[⟨"1.1", "Ordinance 79-3", 248, include_str "Books/lexington.jsonl"⟩]⟩ : Book)),
+  -- d4ddf6a6631072cd9c4106e8dba1bd1e555172738b61676038f11e49eb82845a
+  ("long-creek", (⟨"CitySupplement/long-creek", #[⟨"Ordinance (zoning adoption)", "Ordinance (zoning adoption)", 1, include_str "Books/long-creek.jsonl"⟩]⟩ : Book)),
   -- 23cfc5303d7ada35fd6de62790d489703d6e5e218c00f4ac924eed81da0b1084
   ("lostine", (⟨"CitySupplement/lostine", #[⟨"1", "9.993", 135, include_str "Books/lostine.jsonl"⟩]⟩ : Book)),
   -- 816b4907bad05fa3c9575944d6e5c076f5d9e194891771b3a69b300ff39f841e
@@ -103,8 +115,14 @@ def books : Array (String × Book) := #[
   ("metolius", (⟨"CitySupplement/metolius", #[⟨"10.01", "92.02", 47, include_str "Books/metolius.jsonl"⟩]⟩ : Book)),
   -- 4162d315722655737d7859f20b9d27e1376ee4d55224ea21a8c185e4523c9362
   ("mitchell", (⟨"CitySupplement/mitchell", #[⟨"1.1", "7.10", 129, include_str "Books/mitchell.jsonl"⟩]⟩ : Book)),
+  -- fc3b8535f9a43cff9d6c20bc88cc902f035dafb255158fead74ba6ce379e0251
+  ("monument", (⟨"CitySupplement/monument", #[⟨"Ordinance (map amendment)", "Ordinance (map amendment)", 1, include_str "Books/monument.jsonl"⟩]⟩ : Book)),
+  -- 7981fa622ceb81c2c40fc5a8e642bcb62ff33337b5fd238b72426b3af929bdc1
+  ("moro", (⟨"CitySupplement/moro", #[⟨"1", "Ordinance 284", 207, include_str "Books/moro.jsonl"⟩]⟩ : Book)),
   -- 76223cc16a1d50ad31dbfa100c7b9d16a21a53e74cf31ea925825a33668d5154
   ("mosier", (⟨"CitySupplement/mosier", #[⟨"1.10", "5.20.010", 3, include_str "Books/mosier.jsonl"⟩]⟩ : Book)),
+  -- c95d4e25d0ce049487da70c0aeb57bc41d0bb5def567c273cb3e8359e3dad5c2
+  ("mount-angel", (⟨"CitySupplement/mount-angel", #[⟨"1", "Ordinance 788", 628, include_str "Books/mount-angel.jsonl"⟩]⟩ : Book)),
   -- 001ba1573c2321e6d89bfe22267bb5a4b956b8dfc9e683a8081853139d79a5d6
   ("mount-vernon", (⟨"CitySupplement/mount-vernon", #[⟨"1", "9.8", 212, include_str "Books/mount-vernon.jsonl"⟩]⟩ : Book)),
   -- 8af17a61785f52c3cd25de43175e0b93c839ed9db43c45ad0223c556e00056e6
@@ -115,10 +133,20 @@ def books : Array (String × Book) := #[
   ("oakridge", (⟨"CitySupplement/oakridge", #[⟨"1.01", "96.04", 870, include_str "Books/oakridge.jsonl"⟩]⟩ : Book)),
   -- d41e1514e0fe9657ad86c210410a0f82602229d548b4cc675b4a617f78ab1f0d
   ("paisley", (⟨"CitySupplement/paisley", #[⟨"1", "9", 64, include_str "Books/paisley.jsonl"⟩]⟩ : Book)),
+  -- 833db68bb11e8a120d6c87ab209f79a3c5f4adc1d2f267ea03bf4e1dd4b9c3c8
+  ("prairie-city", (⟨"CitySupplement/prairie-city", #[⟨"Ordinance 2008-923", "Ordinance 2008-923", 1, include_str "Books/prairie-city.jsonl"⟩]⟩ : Book)),
+  -- a0778aa3157b1df3e84bd9fcc73f10e977b0b34937c709cd0e7d1a2a2b7b696c
+  ("prescott", (⟨"CitySupplement/prescott", #[⟨"Ordinance 15", "Ordinance 15", 1, include_str "Books/prescott.jsonl"⟩]⟩ : Book)),
   -- 31d65097ffd2819f5e55630197dcef395c844d7604b344beecb78171e12635bf
   ("reedsport", (⟨"CitySupplement/reedsport", #[⟨"1", "9.50.050", 926, include_str "Books/reedsport.jsonl"⟩]⟩ : Book)),
+  -- f4937b2d95c2c621a46c0b0262a3da3c12cb442803b3a23110f6d5fae0704212
+  ("richland", (⟨"CitySupplement/richland", #[⟨"Ordinance 204", "Ordinance 205", 2, include_str "Books/richland.jsonl"⟩]⟩ : Book)),
+  -- e7c0366f68623b18a899487c2232e75b9e9170444271ad5fd7ef3c45ba2bb38c
+  ("riddle", (⟨"CitySupplement/riddle", #[⟨"Ordinance 432", "Ordinance 433", 2, include_str "Books/riddle.jsonl"⟩]⟩ : Book)),
   -- 1f64915aa5bc6953d7141cb7b886fded5f9be179d6d71f26024e7dde1da75296
   ("rivergrove", (⟨"CitySupplement/rivergrove", #[⟨"1", "9.030", 134, include_str "Books/rivergrove.jsonl"⟩]⟩ : Book)),
+  -- 059928ba1ae2c62b5c6e9b31cfd26691e938261ff55fafba653bc56fb6ecbea2
+  ("rufus", (⟨"CitySupplement/rufus", #[⟨"Ordinance 2010-1", "Ordinance 2010-1", 1, include_str "Books/rufus.jsonl"⟩]⟩ : Book)),
   -- b4ba3c418369e50ddd830b8d48a4d5892d78549e0d689defb05da859cbcc4580
   ("scappoose", (⟨"CitySupplement/scappoose", #[⟨"0.31", "9.24.040", 2130, include_str "Books/scappoose.jsonl"⟩]⟩ : Book)),
   -- c42111fa92f80002f230423bc48b0ce2b2b5edb748b0830fd8eca4a8453ed078
@@ -129,8 +157,14 @@ def books : Array (String × Book) := #[
   ("seneca", (⟨"CitySupplement/seneca", #[⟨"1", "9", 84, include_str "Books/seneca.jsonl"⟩]⟩ : Book)),
   -- 23e12160956a1c7e79fc5c7c67cfcddfcf0d6a81c3b5d05f4df4ceb1c2fb0b9d
   ("shaniko", (⟨"CitySupplement/shaniko", #[⟨"1.2", "9.3", 48, include_str "Books/shaniko.jsonl"⟩]⟩ : Book)),
+  -- 19970e1312553aeb2599446e395f470963074b14c8c36a9c3551ce43b347f51f
+  ("sodaville", (⟨"CitySupplement/sodaville", #[⟨"1.101", "Ordinance 12-02 Exhibit A", 77, include_str "Books/sodaville.jsonl"⟩]⟩ : Book)),
+  -- 9be9724092fcee1bd33a2f595e37b365ddceaa8b6586ee130b53c45706b2712c
+  ("spray", (⟨"CitySupplement/spray", #[⟨"Ordinance 23", "Ordinance 23", 1, include_str "Books/spray.jsonl"⟩]⟩ : Book)),
   -- cee901bb6ff79749425d3a90ec21d3ea9551b3f85b51c48e96026cb75b6ac059
   ("st-helens", (⟨"CitySupplement/st-helens", #[⟨"1.01.010", "227.160", 462, include_str "Books/st-helens.jsonl"⟩]⟩ : Book)),
+  -- ec8cb756ace92467fd1a52f74e35c2f0d6bf6e03d416aa0db294f914bb882022
+  ("st-paul", (⟨"CitySupplement/st-paul", #[⟨"1.1-6", "Ordinance 2008-198", 320, include_str "Books/st-paul.jsonl"⟩]⟩ : Book)),
   -- 19f0e764b2608b9322942f8e2adf5f087a90b8d64401f26978506cfb11ad8558
   ("stayton", (⟨"CitySupplement/stayton", #[⟨"1.01.010", "9.40.060", 1358, include_str "Books/stayton.jsonl"⟩]⟩ : Book)),
   -- c60d38c35745a88d8d2458a389547537ebe0312d04438cc6fe11b3c2ab01b74f
@@ -143,6 +177,8 @@ def books : Array (String × Book) := #[
   ("turner", (⟨"CitySupplement/turner", #[⟨"1.01.00", "9.500-9", 364, include_str "Books/turner.jsonl"⟩]⟩ : Book)),
   -- 1982394647d2339bdb75d9d9ef218e23aa070ec027bcebf4c7c98875f0c4c6a1
   ("ukiah", (⟨"CitySupplement/ukiah", #[⟨"1.1", "Ordinance 45", 104, include_str "Books/ukiah.jsonl"⟩]⟩ : Book)),
+  -- 4227eed55dc65673e6f5020fc0b4cc30773763dcc029456cec14f35dc636cd0b
+  ("unity", (⟨"CitySupplement/unity", #[⟨"1", "Ordinance 2022-01", 54, include_str "Books/unity.jsonl"⟩]⟩ : Book)),
   -- dad5bc1ef7181a70427ba04a7593486f245377649a56e250dd66ede265645157
   ("vale", (⟨"CitySupplement/vale", #[⟨"1.1.1", "9.8.7", 650, include_str "Books/vale.jsonl"⟩]⟩ : Book)),
   -- 8ed9429c5981afac7b442581815f32f581dc3217500b33e6e7a19ba8b0ced11f
@@ -151,12 +187,16 @@ def books : Array (String × Book) := #[
   ("wallowa", (⟨"CitySupplement/wallowa", #[⟨"1", "92.000", 1261, include_str "Books/wallowa.jsonl"⟩]⟩ : Book)),
   -- 04b40aa61a094c0645bcffe27aea31d444beaa20d804f53c1daae938a0ace897
   ("wasco", (⟨"CitySupplement/wasco", #[⟨"1", "9.1", 43, include_str "Books/wasco.jsonl"⟩]⟩ : Book)),
+  -- 65bfeafbdb2ff272aedd77b2e2bc73ec20483e939f6655de11d6498ec85b9dc7
+  ("waterloo", (⟨"CitySupplement/waterloo", #[⟨"1.010", "Ordinance 2007-1", 41, include_str "Books/waterloo.jsonl"⟩]⟩ : Book)),
   -- a3658408be55d1af9da5ce7684c5e4326be5b6a602ece8cff0a6aca1dedd6a9a
   ("westfir", (⟨"CitySupplement/westfir", #[⟨"1", "9", 47, include_str "Books/westfir.jsonl"⟩]⟩ : Book)),
   -- f4528e1a67950c7e24774eaa753135d8ae2ae141fbe0272b28109d624966522d
   ("weston", (⟨"CitySupplement/weston", #[⟨"3", "6", 3, include_str "Books/weston.jsonl"⟩]⟩ : Book)),
   -- 1cac6ab046146c76895a8a678088114f6e57bbfb6c86eedd8541a435bf325471
   ("wheeler", (⟨"CitySupplement/wheeler", #[⟨"1", "92.67", 672, include_str "Books/wheeler.jsonl"⟩]⟩ : Book)),
+  -- 2bb74733b695f4ee41891a43b1ef1494c57d7d732ed3808266fe08f789ac8753
+  ("willamina", (⟨"CitySupplement/willamina", #[⟨"1-10", "Ordinance 638", 709, include_str "Books/willamina.jsonl"⟩]⟩ : Book)),
   -- 1f9fde5b1708f928ca74c06058c95e621be5b3fb849399768c0bd4f3cdacd29b
   ("winston", (⟨"CitySupplement/winston", #[⟨"1", "94.13", 782, include_str "Books/winston.jsonl"⟩]⟩ : Book)),
   -- bb87d6c4f0f9bf2960a0f34257c94abebb79076b7c6103adefd6aa9646eb58fb

@@ -77,7 +77,12 @@ def scope(book, citation):
         return "OctoberRules" if book == "OctoberRules" else "AdministrativeRules"
     if book == "GreshamSections":
         return "Gresham"
-    if book.startswith("CitySupplement/") and not citation.startswith(("ORS ", "ORCP ", "PCC ", "Charter ")):
+    # A numbered local charter clause (e.g. Mount Angel's Charter 1) belongs
+    # to that city. Keep Portland's hyphenated Charter 2-101 format separate.
+    if book.startswith("CitySupplement/") and (
+        re.fullmatch(r"Charter \d+", citation)
+        or not citation.startswith(("ORS ", "ORCP ", "PCC ", "Charter "))
+    ):
         return "city/" + book.split("/", 1)[1]
     if book in METRO and not citation.startswith(("OAR ", "ORS ", "ORCP ", "PCC ", "Charter ")):
         return LOCAL_CODE.get(book, book)

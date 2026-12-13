@@ -3,7 +3,7 @@ import Metro
 open Metro.Expansion Portland.Corpus
 
 def main : IO Unit := do
-  unless cities.size == 80 do throw (IO.userError "Unexpected expansion cohort size")
+  unless cities.size == 100 do throw (IO.userError "Unexpected expansion cohort size")
   let mut provisions := 0
   let mut checked := 0
   let mut ranges := 0

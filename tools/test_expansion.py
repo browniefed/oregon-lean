@@ -1,19 +1,98 @@
+import hashlib
 import json
 import sqlite3
 import unittest
 from contextlib import closing
 
-from expansion import AUDIT, DATA, ROOT, TOOLS, anchors, csvrows, references
+from audit import scope
+from expansion import AUDIT, DATA, ROOT, TOOLS, anchors, csvrows, references, select_instruments
 from law import DB, query
 
 
 class ExpansionTest(unittest.TestCase):
+    def test_handoff_partitions_the_original_29(self):
+        inventory = {r["city"]: r for r in csvrows(AUDIT / "city-code-coverage.csv")}
+        rows = csvrows(AUDIT / "expansion-handoff.csv")
+        remaining = {r["city"] for r in csvrows(AUDIT / "expansion-remaining.csv")}
+        new = {r["city"] for r in csvrows(AUDIT / "expansion.csv") if r["group"] == "6"}
+        self.assertEqual(len(rows), 29)
+        self.assertEqual({r["city"] for r in rows}, remaining | new)
+        for r in rows:
+            self.assertEqual(inventory[r["city"]]["scope"], r["scope"])
+            self.assertTrue(r["next_step"] and r["state_profile"].startswith("https://sos.oregon.gov/"))
+        self.assertEqual(sum(r["scope"] == "historical_only" for r in rows), 14)
+
+    def test_followup_pdf_manifest(self):
+        cities = {r["city"] for r in csvrows(AUDIT / "expansion-handoff.csv")}
+        sources = {(r["city"], r["document"]): r for r in csvrows(AUDIT / "expansion-sources.csv")
+                   if r["city"] in cities and r["kind"] != "web_section"}
+        files = csvrows(AUDIT / "expansion-files.csv")
+        self.assertEqual(len({r["file"] for r in files}), len(files))
+        for item in files:
+            self.assertRegex(item["sha256"], "^[0-9a-f]{64}$")
+            self.assertGreater(int(item["pages"]), 0)
+            if item["status"] in {"context", "confirm-adoption"}:
+                self.assertFalse(item["document"])
+                continue
+            source = sources.pop((item["city"], item["document"]))
+            if item["status"] == "archived":
+                self.assertEqual(source["kind"], "planning_archive")
+            else:
+                self.assertEqual(item["status"], "published")
+                self.assertEqual(item["sha256"], source["file_sha256"])
+                self.assertEqual(item["download"], source["source"])
+                self.assertGreaterEqual(int(item["pages"]), int(source["pages"]))
+        self.assertFalse(sources)
+
+    def test_only_selected_archival_text_contributes_references(self):
+        prefix = "County ordinance. See § 1.12.030.\n"
+        body = "City ordinance adopted. See § 2.34.050."
+        doc = dict(text=prefix + body + "\nStaff report § 3.45.060", kind="planning_archive",
+                   citation="archive", source="https://example.org")
+        part = dict(document="archive", number="Ordinance 10", sections="0", start=len(prefix),
+                    stop=len(prefix + body), sha256=hashlib.sha256(body.encode()).hexdigest())
+        select_instruments(doc, [part])
+        self.assertEqual(list(anchors(doc)), [("Ordinance 10", len(prefix), len(prefix + body))])
+        self.assertEqual(list(references(doc)), [("2.34.050", doc["text"].index("§ 2"), body)])
+        with self.assertRaises(ValueError):
+            select_instruments(doc, [part, part])
+        with self.assertRaises(ValueError):
+            select_instruments(dict(doc, text=doc["text"].replace("City", "Town")), [part])
+
+    def test_mount_angel_numbered_sections_and_separate_ordinances(self):
+        self.assertEqual(scope("CitySupplement/mount-angel", "Charter 1"), "city/mount-angel")
+        self.assertEqual(scope("CitySupplement/mount-angel", "Charter 2-101"), "shared")
+        with (DATA / "Sources/mount-angel.jsonl").open() as f:
+            docs = list(map(json.loads, f))
+        sections = {r["number"]: r for r in docs if r["kind"] == "web_section"}
+        self.assertEqual(len(sections), 569)
+        self.assertEqual({n for n in sections if n.startswith("Charter ")},
+                         {f"Charter {i}" for i in range(1, 47)})
+        for number, record in sections.items():
+            label, heading, body = record["text"].split("\n", 2)
+            self.assertEqual(label.replace("§\u00a0", "").replace("SECTION ", "Charter "), number)
+            self.assertTrue(heading and body.strip())
+        self.assertEqual({r["instrument"] for r in docs if "instrument" in r},
+                         {f"Ordinance {n}" for n in (783, 785, 786, 787, 788)})
+
+    def test_mount_angel_legacy_leads_preserve_unmatched_occurrences(self):
+        with (DATA / "Sources/mount-angel.jsonl").open() as f:
+            texts = {r["citation"]: r["text"] for r in map(json.loads, f)}
+        raw = {(r["document"], r["offset"], r["target"])
+               for r in csvrows(AUDIT / "expansion-unmatched.csv") if r["city"] == "Mount Angel"}
+        leads = csvrows(AUDIT / "mount-angel-crosswalk.csv")
+        self.assertEqual((len(raw), len(leads)), (216, 213))
+        for r in leads:
+            raw.remove((r["document"], r["offset"], r["prior"]))
+            self.assertTrue(texts[r["document"]][:int(r["offset"])].endswith("1993 Code, "))
+        self.assertEqual({n for _, _, n in raw}, {"1-13", "92.06", "33.33"})
+
     def test_standard_lookup_for_each_city(self):
         coverage = {r["slug"]: r for r in csvrows(AUDIT / "city-code-coverage.csv")}
         original = {r["slug"] for r in csvrows(AUDIT / "cities.csv") if not r["code_book"]}
         expected = {r["slug"] for r in coverage.values() if r["supplement_sha256"]}
         missing = {r["slug"] for r in csvrows(AUDIT / "expansion-remaining.csv")}
-        self.assertEqual((len(coverage), len(expected), len(missing)), (241, 80, 29))
+        self.assertEqual((len(coverage), len(expected), len(missing)), (241, 100, 9))
         self.assertEqual(expected | missing, original)
         examples = csvrows(TOOLS / "expansion-examples.csv")
         self.assertEqual({e["slug"] for e in examples}, expected)

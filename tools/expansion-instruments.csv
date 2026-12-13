@@ -1,0 +1,30 @@
+city,document,number,heading,start,stop,sections,sha256
+Dayville,UO 1794/14880,Ordinance 09-01,Dayville annexation,5771,7615,0,a84104e70db2cafd70529070f25df4762692618fef52e54b1fb173da5625c3aa
+Helix,UO 1794/15296,Ordinance 2010-1,Helix flood damage prevention,6478,34443,1,26ac96d321054138f45c2f9fd52a70547185b22d1047bc917b97676ab17a2eb3
+Imbler,UO 1794/13893,Ordinance 2-2005,Imbler urban growth area administration,11777,17177,1,e8e811caf73194ebabe666a3ad4a68854d984212f0f19b169202c212f2d72d1e
+Lexington,UO 1794/14382,Ordinance 07-1,Lexington flood damage prevention,3626,41882,1,9975a84a960828c9a57e5693ab464fc78238b7f92a7fb052466d8a80e96811bc
+Lexington,UO 1794/9346,Ordinance 79-1,Lexington zoning,405125,460339,1,bd1ba7b7bec736b7c30c5e879c5b1474256e44fcafc3a6440a00e1a16e702cc4
+Lexington,UO 1794/9346,Ordinance 79-2,Lexington subdivision,461776,539320,1,a488b73c5683b636b8f64d254b9fff64580b2f3d2335169fb599e92a5f2d9a4a
+Lexington,UO 1794/9346,Ordinance 79-3,Lexington mobile home parks,539683,557230,1,c0396a3006d30fbf66092993198e4310a5ae97e3a6a52f65addac3d3b7f1b143
+Lexington,UO 1794/9346,Ordinance 74-1,Lexington water system,557253,591827,1,52f36d0a67d24b2ebb4954ef932ae3b736792dbcf32c6b47d9579a1a7234b87e
+Long Creek,UO 1794/9157,Ordinance (zoning adoption),Long Creek adoption of the 1984 zoning regulations,78223,79829,0,06dc06d316d3ee2a3f7659a76951cfc55d2ffa327a12b64f74b7ae96e866c608
+Monument,UO 1794/15012,Ordinance (map amendment),Monument map amendment (conflicting numbers in scan),5803,7920,0,c88ecfccbf8e809491ced0f98ef489cb53430f6de325d399a41dc2cfc79ec736
+Moro,UO 1794/14412,Ordinance 255,Moro land use plan and zoning map adoption,6033,7666,0,506a495388e46ba08a4d8fbfa88824cc35aae929c37fc3c498535098e2044b24
+Prairie City,UO 1794/17471,Ordinance 2008-923,Prairie City plan and zoning map adoption,9304,11398,0,d854aaaa1795bd3cd04dd02097564a24ac18f7033a0180ab57280c10ac0140cd
+Prescott,UO 1794/15689,Ordinance 15,Prescott flood damage prevention,6536,45366,0,e37ecc72ff82b206b896106e315d6e394133715d208dc5aba84734025dfac55d
+Richland,UO 1794/15694,Ordinance 204,Richland annexation,10552,15838,0,a39e0c656db50aa590aeaae8b157161de3c701cc279f8855821bbb84b91844e7
+Richland,UO 1794/15694,Ordinance 205,Richland land use and zoning map changes,16342,19284,0,5cd1a599c1e3c9bc753770be3ba0c46f032d0dd732b0e264379d2f5c160e3c92
+Riddle,UO 1794/16068,Ordinance 432,Riddle industrial zoning,40581,44186,0,b947a4a1298cebd20f0d1663e609c3684cf04ba37b40d5906df3c0e88af3127f
+Riddle,UO 1794/16069,Ordinance 433,Riddle zoning map amendment,72981,74158,0,18e742d3cf23218ca2bb9c1f401bfa89bccedc79c7bda44867daed303258c9e9
+Rufus,UO 1794/15401,Ordinance 2010-1,Rufus zoning map change,6612,8784,0,77accf47aa18287bbc4f925e600c11036fa9f10b8b501313c5682b367f25bd0e
+Sodaville,UO 1794/16015,Ordinance 08-03,Sodaville zoning change,5763,11674,0,cb998abfeef2a9815ddcd4545afabe941fb3b21794d9e4edf28564c0ead000f1
+Sodaville,UO 1794/16054,Ordinance 10-01,Sodaville flood plain maps,4622,6869,0,3f6a9dd5d02f2cb05d173cb5058e850885ba64b44e1a67428e622147afb0857c
+Sodaville,UO 1794/16054,Ordinance 10-02,Sodaville flood plain management,6871,10419,0,b336221833510e67397a43d85f4baaefcd037d750737f2b5cfd713aa9df92195
+Sodaville,UO 1794/16073,Ordinance 12-02,Sodaville zoning and development adoption,6304,7763,0,3d50430215bd5e43470a642977a2b603f7830811de99d22e7ffcc6d8b2a63910
+Sodaville,UO 1794/16073,Ordinance 12-02 Exhibit A,Sodaville zoning and development ordinance,13166,123096,1,c5c97c425c64f79757d8238bac9bb418d8af3f67306a2cda83dcb9e87dd83f55
+Spray,UO 1794/16074,Ordinance 23,Spray annexation,6352,9177,0,5e5e0577f4e1aac3a612ffe5c588fa7d3f047952b62c8e13aa3f051950118b1c
+St. Paul,UO 1794/14777,Ordinance 2008-197,St. Paul text amendment,6102,7778,0,6dbde3a8fef3f1819c487f4d43d817e02de9edf468a283222c8b6ba49cde5f76
+St. Paul,UO 1794/14778,Ordinance 2008-198,St. Paul plan amendment,5918,7556,0,062acde8186b38df6193edd3bd6cf2c864b2a8b0dc775806c1f316a62d7e9cb0
+Waterloo,UO 1794/14556,Ordinance 2007-1,Waterloo zoning and subdivision amendments,5169,11895,0,0d5e599ddf75ccc661898edcfa70ec8243f035fd0380c3c2d1e995f2b871fd69
+Waterloo,UO 1794/9103,Ordinance (zoning),Waterloo zoning,39914,65033,1,bb1210bbdcaf239f9c3545038aebbc69172fe93264cd619b55a8951cacb9d939
+Willamina,UO 1794/15481,Ordinance 638,Willamina flood plain amendments,6834,8982,0,c7fea84de06b4731b50fee3261af25875dec79c4313ef0134b1bd301d7a3f2b6

@@ -18,6 +18,10 @@ SKIP = re.compile(r"\b(?:table of contents|comprehensive[_ ]plan|agenda|meeting 
 def provision(d, span):
     text = d["text"][span["start"]:span["stop"]].strip()
     heading = d["heading"]
+    if "instruments" in d:
+        part = next(p for p in d["instruments"] if
+                    int(p["start"]) <= span["start"] < span["stop"] <= int(p["stop"]))
+        heading = part["heading"] + " (archived)"
     if d["citation"] == "UO 1794/9085":
         # The archive title describes the packet, not the enacted text within it.
         if span["start"] < d["text"].index("Ordinance No. 18\nCity of Ukiah. Oregon\nSECTION 1."):

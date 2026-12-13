@@ -19,12 +19,14 @@ checks for selected questions about housing, zoning and other topics.
 | [Municipal PDFs](audit/publication-sections.csv) | 10,064 candidate section ranges from 52 cities. Check the original pages for boundaries, tables and OCR errors. |
 | [LOCUS supplement](supplements/locus/README.md) | 42,106 records for 29 cities and three counties. This separately licensed collection overlaps the core. |
 
-**After v0.6.0** the [80-city expansion](audit/expansion.md) added 29,483
+**After v0.6.0** the [100-city expansion](audit/expansion.md) added 32,472
 entries to standard Lean lookup and offline search. The [combined city inventory](audit/city-code-coverage.csv)
-lists a book for 212 of Oregon’s 241 cities. The additional 80 include
-seven compilations, 69 partial collections, three historical collections and
-one charter. See the [city inventory](audit/expansion.csv), [29 remaining cities](audit/expansion-remaining.csv)
-and [unmatched citations](audit/expansion-unmatched.csv).
+lists a book for 232 of Oregon’s 241 cities. The supplement includes seven
+compilations, 75 partial collections, 17 historical collections and one charter.
+The [handoff for the last 29 cities](audit/expansion-handoff.csv) starts with the
+[nine still missing](audit/expansion-remaining.csv) and identifies where to look
+next for each city. Review [unmatched](audit/expansion-unmatched.csv) and
+[ambiguous citations](audit/expansion-ambiguous.csv) separately.
 
 **A successful build verifies the encoded claims under their stated assumptions.**
 It cannot establish that the source collection is complete or that a particular
@@ -102,7 +104,7 @@ Use [the catalogue](Metro/Catalog.lean) for registered slugs. Read the record's 
 before using its text. A `missing_body` entry can return a heading or filing
 pointer alone. `section_candidate` entries are derived from PDF headings.
 
-For the [80 additional city books](audit/expansion.md), use
+For the [100 additional city books](audit/expansion.md), use
 `Metro.lookup (.city "ashland") "1.04.010"`. The broader candidate index at
 `Metro.Expansion.lookup` also returns source document IDs and offsets.
 Check the record kind, edition and section boundaries before relying on the text.
@@ -244,8 +246,8 @@ unresolved questions with the evidence needed to answer them. The
 [seven-workstream report](audit/progress.md) tracks what each tool already covers.
 
 - [ ] **1. Complete and check the source text.** Use the [jurisdiction queue](audit/jurisdiction-review.csv)
-  to review the [80 supplemental collections](audit/expansion.md#verification-queue),
-  obtain codes for the [other 29 cities](audit/expansion-remaining.csv) and
+  to review the [100 supplemental collections](audit/expansion.md#verification-queue),
+  obtain codes for the [other nine cities](audit/expansion-remaining.csv) and
   address Deschutes, Douglas, Harney and Polk counties. Use the [Playwright city survey](tools/README.md#review-city-sites-with-playwright)
   to review sites that request human verification. Compare the [10,685 missing-body records](supplements/locus/review/README.md)
   with official editions, starting with the [edition alerts](supplements/locus/review/edition-alerts.csv).
@@ -306,7 +308,7 @@ lake env lean --run tools/CheckExpansion.lean
 lake env lean --run supplements/locus/Check.lean
 ```
 
-The combined Lean check reads 882 books with 446,812 records.
+The combined Lean check reads 902 books with 449,801 records.
 For v0.6.0, expect 802 core books with 417,329 records, 10,679 distinct
 municipal review keys covering 10,685 missing entries, and 42,106 LOCUS
 records. To check the complete vendored Oregon modules as well, run

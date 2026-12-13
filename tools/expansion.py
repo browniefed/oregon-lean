@@ -1,4 +1,4 @@
-"""Build or verify the 80-city supplement from versioned sources, offline."""
+"""Build or verify the Oregon city supplement from versioned sources, offline."""
 import argparse
 import csv
 import hashlib
@@ -67,6 +67,16 @@ def stored(city, selection):
 
 def anchors(d):
     t = d["text"]
+    if "instrument" in d:
+        yield d["instrument"], 0, len(t)
+    if "instruments" in d:
+        for part in d["instruments"]:
+            a, b = int(part["start"]), int(part["stop"])
+            yield part["number"], a, b
+            if part["sections"] == "1":
+                for n, left, right in anchors(dict(text=t[a:b], kind=d["kind"], citation="", source="")):
+                    yield n, a + left, a + right
+        return
     if d["kind"] == "web_section":
         yield d["number"], 0, len(t)
         return
@@ -110,6 +120,12 @@ def anchors(d):
 
 def references(d):
     t = d["text"]
+    if "instruments" in d:
+        for part in d["instruments"]:
+            a, b = int(part["start"]), int(part["stop"])
+            for n, start, context in references({"text": t[a:b]}):
+                yield n, a + start, context
+        return
     for m in REFERENCE.finditer(t):
         if EXTERNAL.search(t[max(0, m.start()-40):m.start()]):
             continue
@@ -122,6 +138,32 @@ def references(d):
         yield number, m.start(), " ".join(t[max(0, m.start()-70):m.end()+70].split())
 
 
+def select_instruments(doc, parts):
+    """Bound both indexing and reference review to checked slices of an archive."""
+    previous = 0
+    for part in parts:
+        a, b = int(part["start"]), int(part["stop"])
+        if (not previous <= a < b <= len(doc["text"]) or part["sections"] not in {"0", "1"}
+                or doc["kind"] != "planning_archive" or doc["citation"] != part["document"]
+                or hashlib.sha256(doc["text"][a:b].encode()).hexdigest() != part["sha256"]):
+            raise ValueError(("Invalid archived instrument", part))
+        previous = b
+    doc["instruments"] = parts
+
+
+def prior_code_leads(docs, review):
+    """Keep legacy numbers separate from the current section namespace."""
+    table = csvrows(TOOLS / "mount-angel-1993.csv")
+    lookup = {r["prior"]: r["disposition"] for r in table}
+    if len(lookup) != len(table) or len(table) != 304:
+        raise ValueError("Check Mount Angel's 1993 cross-reference table")
+    texts = {d["citation"]: d["text"] for d in docs}
+    for city, key, url, prior, offset, reason, _, _ in review:
+        before = texts[key][max(0, offset - 40):offset]
+        if reason == "unmatched" and prior in lookup and before.endswith("1993 Code, "):
+            yield [city, key, url, offset, prior, lookup[prior], "https://ecode360.com/43325391"]
+
+
 def build():
     from city_books import add_book, catalog
     books = {}
@@ -129,7 +171,9 @@ def build():
     target = csvrows(TOOLS / "expansion-cities.csv")
     names = {r["city"] for r in target}
     missing = {k for k, v in cities.items() if not v["code_book"]}
-    if len(target) != 80 or len(names) != 80 or not names <= missing or len(missing) != 109:
+    followup = {r["city"] for r in target if r["group"] == "6"}
+    if (len(target) != len(names) or len(names - followup) != 80 or len(followup) != 20
+            or not names <= missing or len(missing) != 109):
         raise ValueError("Check the original gap inventory and acquisition cohort")
     reuse = defaultdict(set)
     for row in csvrows(TOOLS / "expansion-reuse.csv"):
@@ -140,7 +184,14 @@ def build():
         if row["city"] not in names or key in reuse[row["city"]]:
             raise ValueError(row)
         reuse[row["city"]].add(key)
+    instruments = defaultdict(list)
+    for part in csvrows(TOOLS / "expansion-instruments.csv"):
+        if part["city"] not in followup:
+            raise ValueError(part)
+        instruments[part["city"], part["document"]].append(part)
+        reuse[part["city"]].add((part["document"], "planning_archive"))
     files, summary, sources, review, lean, citations = {}, [], [], [], [], []
+    crosswalk = []
     used = set()
     observed = set()
     expected = csvrows(TOOLS / "expansion-contents.csv")
@@ -163,6 +214,9 @@ def build():
                         raise ValueError(path)
                     fresh.append(d)
         saved = list(stored(city, reuse[name]))
+        for d in saved:
+            if (name, d["citation"]) in instruments:
+                select_instruments(d, instruments[name, d["citation"]])
         docs = fresh + saved
         if not docs or len(set(d["citation"] for d in docs)) != len(docs):
             raise ValueError(f"Missing or ambiguous documents for {name}")
@@ -176,7 +230,11 @@ def build():
             if "pages" in d and len(t.split("\n\f\n")) != d["pages"]:
                 raise ValueError((name, key, "page count"))
             if kind == "web_section":
-                if urlsplit(d["source"]).hostname != slug.replace("-", "") + ".municipal.codes":
+                if name == "Mount Angel":
+                    if not re.fullmatch(r"https://ecode360.com/[0-9]+", d["source"]) or (
+                            name, d["number"]) in observed:
+                        raise ValueError(("Invalid Mount Angel section", key))
+                elif urlsplit(d["source"]).hostname != slug.replace("-", "") + ".municipal.codes":
                     raise ValueError(f"Wrong city publisher for {name} {key}")
                 observed.add((name, d["number"]))
             for number, start, stop in anchors(d):
@@ -194,6 +252,8 @@ def build():
                 if matches != 1:
                     review.append([name, d["citation"], d["source"], number, start,
                                    "ambiguous" if matches else "unmatched", matches, context])
+        if name == "Mount Angel":
+            crosswalk.extend(prior_code_leads(docs, review[before:]))
         segments.sort(key=lambda r: (r["number"], r["document"], r["start"]))
         add_book(files, books, slug, docs, segments)
         idx = DATA / "Index" / (slug+".jsonl")
@@ -234,6 +294,8 @@ structure City where
 
 def cities : Array City := #[
 ''' + ",\n".join(lean) + "\n]\nend Metro.Expansion\n"
+    files[AUDIT / "mount-angel-crosswalk.csv"] = csvtext(
+        "city document source offset prior disposition table_url", crosswalk)
     files[AUDIT / "expansion.csv"] = csvtext(
         "city slug group scope captured reused candidates characters review_count example source", summary)
     files[AUDIT / "expansion-sources.csv"] = csvtext(
@@ -264,4 +326,4 @@ if __name__ == "__main__":
         elif not path.exists() or path.read_bytes() != contents.encode():
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(contents)
-    print("Verified 80 city inventories with 29 outside this cohort" if args.check else "Built 80 city inventories")
+    print("Verified city supplement" if args.check else "Built city supplement")

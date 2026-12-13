@@ -14,6 +14,7 @@ Canyon City,canyon-city,5,partial,27,0,292,299605,27,Expansion 0063855ebfb13cd1,
 Coburg,coburg,3,partial,1,1,79,615778,11,Expansion 97db25b421ad995b,https://www.coburgoregon.gov/media/8161
 Columbia City,columbia-city,4,partial,0,59,1789,1502743,286,Publication 010966f8bfc30228,https://columbia-city.org/wp-content/uploads/citycharterandordinances/6-1-business-licenses.pdf
 Condon,condon,5,partial,9,0,736,841306,478,Expansion 0c1a87d20e3b5f55,https://cityofcondon.com/wp-content/uploads/2026/04/Condon11.pdf
+Dayville,dayville,6,historical_only,0,1,1,27139,0,UO 1794/14880,https://scholarsbank.uoregon.edu/items/34122013-d77e-40ff-b605-8bafa17cb6cc
 Detroit,detroit,4,partial,222,2,945,1173266,246,Expansion 01326a0c51eaabd4,https://detroitoregon.us/wp-content/uploads/2025/08/ORDINANCE-NO.-91.pdf
 Donald,donald,1,compilation,0,1,356,435968,95,Publication 5fac0f737b177625,https://9691ef72-b877-4bd6-bf1c-6e0f079bdf40.filesusr.com/ugd/cdd7a4_68bfdc0c3ba945eeb7e8f96235d40119.pdf
 Dufur,dufur,5,partial,1,0,78,130723,2,Expansion 9c472ed5d28fa9da,https://cityofdufur.org/uploads/ordinance-327-zoning-ordinance_-2003.pdf
@@ -32,13 +33,18 @@ Grants Pass,grants-pass,3,partial,11,0,1513,1412533,478,Expansion 27ccc08926d7fb
 Grass Valley,grass-valley,5,historical_only,0,1,26,20791,1,UO 1794/14645,https://scholarsbank.uoregon.edu/items/ac293f8f-5c8e-48a2-b79e-748eb0501ea6
 Greenhorn,greenhorn,4,charter_only,1,0,23,10479,0,Expansion 27edd496e50ac360,https://www.orcities.org/application/files/1115/7420/7324/Greenhorn_05.pdf
 Haines,haines,4,partial,2,0,65,48465,0,Expansion 0feef981d9c8ac66,https://www.cityofhainesor.org/uploads/1/0/7/3/10737093/haines_dog_ordinance_and_fine_schedule.pdf
+Helix,helix,6,historical_only,0,1,10,34742,1,UO 1794/15296,https://scholarsbank.uoregon.edu/items/aa46443c-f268-40f6-a767-e637e112b1d5
 Hood River,hood-river,2,partial,248,1,261,331819,41,Expansion 009f5fdfa1e0c6ba,https://hoodriver.municipal.codes/HRMC/2.28
+Huntington,huntington,6,partial,9,0,846,641431,61,Expansion 14d074d5c514d37b,https://www.cityofhuntingtonor.gov/media/41
 Idanha,idanha,4,partial,0,2,224,257151,27,Publication 418b18a6daf9d8c9,https://www.cityofidanha.us/_files/ugd/0f2e04_bcd4ff5c7acf41ecb223eb5bb23347c9.pdf
+Imbler,imbler,6,historical_only,0,1,1,17177,0,UO 1794/13893,https://scholarsbank.uoregon.edu/items/65de1bf7-6609-405c-bf00-4471f57c1736
 Ione,ione,4,partial,0,1,156,125538,7,Publication feaf741b0023a0c2,https://cityofioneoregon.gov/wp-content/uploads/2021/11/City-of-Ione-Zoning-Ordinance-.pdf
 Island City,island-city,4,partial,0,2,211,230020,9,Publication 9fc7c7d1a30ef85a,https://storage.googleapis.com/juniper-media-library/499/2026/03/Island-City-Development-Code-Update-2019-FINAL-No-Review.pdf
 Jordan Valley,jordan-valley,4,partial,1,0,107,58816,1,Expansion ad4efaca95f99978,https://www.cityofjordanvalley.com/sitebuildercontent/sitebuilderfiles/offenseord66.pdf
 Lafayette,lafayette,1,compilation,0,1,709,669884,166,Publication d0675abd6375635d,https://lafayetteoregon.gov/vertical/sites/%7B43AAC4DA-ABAD-4F35-91B6-4D693AE69205%7D/uploads/Lafayette_Municipal_Code_-__Updated_2025.pdf
 Lakeview,lakeview,4,partial,0,1,209,483062,125,Publication 4a1ec03f2552e2a6,https://townoflakeview.org/wp-content/uploads/2024/01/Adopted_Lakeview_Development_Code_12-29-2023.pdf
+Lexington,lexington,6,historical_only,0,2,287,672402,19,UO 1794/14382,https://scholarsbank.uoregon.edu/items/f08f53c4-e081-4c48-bcd7-8c598d3b1072
+Long Creek,long-creek,6,historical_only,0,1,1,79867,0,UO 1794/9157,https://scholarsbank.uoregon.edu/items/9ae879ff-cda0-4050-a949-3d0ee104318c
 Lostine,lostine,4,partial,0,2,246,117042,15,Publication 7816f0017bb542e2,https://www.cityoflostine.com/_files/ugd/bb3ca2_a947eaffeff64d7bbb0c234a5669ce78.pdf
 Malin,malin,5,historical_only,0,1,4,11064,0,UO 1794/14981,https://scholarsbank.uoregon.edu/items/41b672e4-fa19-46f8-8064-6ef59998bfbd
 Manzanita,manzanita,4,partial,0,17,215,361365,27,Publication 21f1b91764ab3264,https://ci.manzanita.or.us/wp-content/uploads/2021/04/11-Ordinance-20-03-Recology-Franchise.pdf
@@ -48,33 +54,47 @@ McMinnville,mcminnville,3,partial,2,1,1189,1357272,409,Expansion 26c608ee74475ba
 Merrill,merrill,4,partial,0,29,498,393043,138,Publication 0e226d212f15e3d7,https://cityofmerrill.org/wp-content/uploads/CHAPTER-31-INITIATIVES-AND-REFERENDUMS.pdf
 Metolius,metolius,2,partial,17,0,51,45832,68,Expansion 1850a03fd05e60d0,https://codelibrary.amlegal.com/codes/metoliusor/latest/metolius_or/0-0-0-1800
 Mitchell,mitchell,5,partial,6,0,183,169250,29,Expansion 304b01a3cd9ed6f9,https://assets.smartxeo.com/47/93559-ordinance-150-flood-hazard-management-repeals-ordinance-110-fema-flood-ordinance.pdf
+Monument,monument,6,historical_only,0,1,1,14687,0,UO 1794/15012,https://scholarsbank.uoregon.edu/items/eba11361-987c-4a9f-a75b-51d8991aa991
+Moro,moro,6,partial,9,1,239,393120,34,Expansion 01e47690855601b9,https://img1.wsimg.com/blobby/go/56508e58-528f-42dd-929b-f8e2b5b2755c/downloads/94f55770-f378-4c8d-a410-52fbcfd57600/ORD%20281-%20Adopting%202024%20Oregon%20Model%20Flood%20Haza.pdf?ver=1795635662515
 Mosier,mosier,4,partial,0,2,4,50324,16,Publication 07418b882b71536a,https://cityofmosier.gov/wp-content/uploads/2026/10/City-of-Mosier-MMC-5.20-STRs.pdf
+Mount Angel,mount-angel,6,partial,574,0,633,700996,216,Expansion 00b8e4bdd2a5c40e,https://ecode360.com/43337885
 Mount Vernon,mount-vernon,5,partial,18,0,262,504116,40,Expansion 011e7522334f49bd,https://www.cityofmtvernonor.com/Measure%2037%20Ordinance%2012-14-04-01.pdf
 North Powder,north-powder,4,partial,0,5,100,95834,24,Publication 1c66fcf500166d55,https://northpowderoregon.org/wp-content/uploads/2023/08/Proposed-Ordinance-2023-02.pdf
 Oakland,oakland,3,partial,18,0,568,708126,259,Expansion 100cbbd58a29fc7f,https://oaklandoregon.org/Files/Ordinance/Ord456_HistoricCommission.pdf
 Oakridge,oakridge,5,partial,11,0,1238,1285004,200,Expansion 142f1baac96ca9d0,https://www.ci.oakridge.or.us/media/11801
 Paisley,paisley,5,partial,2,0,70,63310,0,Expansion 22a3bb04e61b073a,https://img1.wsimg.com/blobby/go/6fbeaa70-f903-4e1e-87ac-b6881d578913/Charter.pdf
+Prairie City,prairie-city,6,historical_only,0,1,1,239822,0,UO 1794/17471,https://scholarsbank.uoregon.edu/items/a43621c0-0d25-42f6-b92e-6c84a7c54b52
+Prescott,prescott,6,historical_only,0,1,1,45798,0,UO 1794/15689,https://scholarsbank.uoregon.edu/items/a9520be5-d095-456e-a5dd-a4a8ddac70e2
 Reedsport,reedsport,5,compilation,1,0,1061,1639940,417,Expansion 57c417a478beecb0,https://www.cityofreedsport.org/media/12081
+Richland,richland,6,historical_only,0,1,2,72533,0,UO 1794/15694,https://scholarsbank.uoregon.edu/items/e14668d8-19f2-4e7b-8e51-264243e69610
+Riddle,riddle,6,historical_only,0,2,2,118948,0,UO 1794/16068,https://scholarsbank.uoregon.edu/items/97159948-acb0-4a70-862e-b13e2a0178e3
 Rivergrove,rivergrove,4,partial,0,7,175,245402,19,Publication 017bc5d35c694735,https://www.cityofrivergrove.org/wp-content/uploads/Ordinance-57-93-Siting-of-Manufactured-Homes.pdf
+Rufus,rufus,6,historical_only,0,1,1,19124,0,UO 1794/15401,https://scholarsbank.uoregon.edu/items/3af70113-c770-4037-9644-9457c697f8be
 Scappoose,scappoose,3,partial,208,0,2961,5823249,1984,Expansion 03a6a26f14aa8186,https://www.scappoose.gov/DocumentCenter/View/2683/Ord-874-An-Ordinance-Amending-the-Transportation-Police-and-Fire-Services-Inventory-Section-of-the-Scappoose-Comprehensive-Plan
 Scotts Mills,scotts-mills,5,partial,6,0,169,319766,142,Expansion 18d846c0f0352a9c,https://www.scottsmills.org/wp-content/uploads/2021/05/2007-Chapter-1.pdf
 Seaside,seaside,3,partial,4,1,532,506588,74,Expansion 1a191e14b0da4649,https://www.cityofseaside.us/DocumentCenter/View/150/Chapter-91----Cemetery-PDF
 Seneca,seneca,4,partial,1,11,205,363810,16,Expansion 6bf67809b83fc1d7,https://www.senecaoregon.com/_files/ugd/82d600_20f35393af8443eaacaa9ac4ee470ef5.pdf
 Shaniko,shaniko,5,partial,11,0,51,33675,0,Expansion 0604b0399d991e6e,https://images.squarespace-cdn.com/content/v1/66397d84745f776d82c07d39/1724287298782-K7QD4FKH9CAN8L2LVOTW/1724287244738-25635e5c-6ad4-4960-8191-f8195d04c52a_9.jpg
+Sodaville,sodaville,6,historical_only,0,3,124,157139,15,UO 1794/16015,https://scholarsbank.uoregon.edu/items/f230bad3-8975-4abc-95e5-83cee2390ebd
+Spray,spray,6,historical_only,0,1,1,13091,0,UO 1794/16074,https://scholarsbank.uoregon.edu/items/b67ce304-1ac4-4a79-85f0-3fa83106100a
 St. Helens,st-helens,2,partial,3,1,882,921598,966,Expansion 20e863807ec7a761,https://ecode360.com/51097992
+St. Paul,st-paul,6,partial,1,2,411,431293,71,Expansion c9a09b703c14e35e,https://www.cityofstpaul.us/s/2003-11-Development-Code-189p.pdf
 Stayton,stayton,1,compilation,0,1,2094,1835683,630,Publication 1ffa9dd0231b3cc2,https://www.staytonoregon.gov/upload/page/0233/docs/Stayton Municipal Code - Effective 08-19-2026.pdf
 Sumpter,sumpter,4,partial,1,1,54,77295,37,Expansion 9e4bd890011b26c4,https://cityofsumpteror.com/documents/363/Zoning_Ordinance_-_1984-3.pdf
 Talent,talent,2,partial,287,0,287,247400,99,Expansion 008f5232e3623cdc,https://talent.municipal.codes/TMC/3.35
 Tangent,tangent,5,partial,1,1,585,853761,483,Expansion 9c46bd2bedcde75d,https://342aa958-6514-4cd2-a1e5-3e5c925f0f0b.usrfiles.com/ugd/53a3ab_859d48ea478745f99f24616060b5c7c8.pdf?dn=Full_Development_Code_11.19.21.pdf
 Turner,turner,4,partial,0,12,588,412189,41,Publication 0cc592332a441605,https://turneroregon.gov/vertical/sites/%7B85E5A386-9024-4192-A152-0B30E6890600%7D/uploads/Turner_Revised_Code-Table_of_Contents(1).pdf
 Ukiah,ukiah,5,historical_only,0,2,117,588452,22,UO 1794/15467,https://scholarsbank.uoregon.edu/items/74e1d0a8-122a-4713-b352-8276731824f6
+Unity,unity,6,partial,2,0,60,45701,3,Expansion 550eee39856a317f,https://www.bakercountyor.gov/planning/unity/ordinances/Ordinance_No_16.pdf
 Vale,vale,1,compilation,0,1,1787,826522,201,Publication f18823d2e31a5407,https://www.cityofvale.com/wp-content/uploads/2015/10/ValeCityCode-complete.pdf
 Vernonia,vernonia,5,partial,20,0,411,661849,116,Expansion 0c5ec48c2f807b4d,https://www.vernonia-or.gov/municipal-code/city-charter/
 Wallowa,wallowa,4,partial,0,179,1478,1459440,76,Publication 00d28b43141f9001,https://cityofwallowa.weebly.com/uploads/3/1/8/2/31824813/ordinance_28-1906.pdf
 Wasco,wasco,4,partial,0,1,54,168456,70,Publication 431db9d6fedecbee,https://wascooregon.com/wp-content/uploads/2023/11/zoning-ordinance-1130-98b-with-amendments.pdf
+Waterloo,waterloo,6,historical_only,0,2,45,76928,8,UO 1794/14556,https://scholarsbank.uoregon.edu/items/d1c12e4b-87db-44af-b982-135300ab406f
 Westfir,westfir,4,partial,0,8,55,57070,8,Publication 3bba23294af6c927,https://www.ci.westfir.or.us/wp-content/uploads/2023/02/Ordinance-136-Business-License-Repeals-126.pdf
 Weston,weston,5,partial,1,0,3,4843,0,Expansion cb5c5685a0b3b19c,https://www.cityofwestonoregon.com/sites/default/files/fileattachments/ordinance/2451/xerox-scan_07132021165946.pdf
 Wheeler,wheeler,5,partial,40,0,843,1016035,147,Expansion 065ebe489f025db3,https://www.cityofwheeleror.gov/media/13541
+Willamina,willamina,6,partial,2,1,1125,932296,296,Expansion 1d58e158c2772a1a,https://storage.googleapis.com/proudcity/willaminaor/uploads/2023/09/Combined-Willamina-Development-Code-2023.pdf
 Winston,winston,4,partial,0,29,1104,1222220,192,Publication 039436b3a66766ca,https://winstoncity.org/wp-content/uploads/2026/11/26-727-Plan-Amendment_Zone-Change-Adoption.pdf
 Wood Village,wood-village,2,partial,244,0,244,269612,65,Expansion 00d95bd93a4fc333,https://woodvillage.municipal.codes/WVMC/3.12
 Woodburn,woodburn,3,compilation,2,0,2031,2054840,310,Expansion 150a2214037beede,https://www.woodburn-or.gov/DocumentCenter/View/1523/charterfinal_2016

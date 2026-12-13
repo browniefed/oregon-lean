@@ -331,7 +331,7 @@ collection scope. A zero core missing-body count does not imply full coverage.
 Supplemental `lookup` results with text include `provenance` with the source
 document, extraction kind and zero-based character offsets (end exclusive).
 A section can occur in multiple documents. Keep the book, source and document
-identifier with each result. See [the 80-city review](audit/expansion.md) for
+identifier with each result. See [the 100-city review](audit/expansion.md) for
 candidate extraction limits and [lookup examples](tools/expansion-examples.csv).
 
 `publicationSection` searches PDF heading candidates in a single place.

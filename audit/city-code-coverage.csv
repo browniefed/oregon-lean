@@ -47,7 +47,7 @@ Creswell,creswell,CityCreswell,1201,core,
 Culver,culver,CityCulver,571,core,
 Dallas,dallas,CityDallas,1055,core,
 Dayton,dayton,CityDayton,1080,core,
-Dayville,dayville,,0,missing,
+Dayville,dayville,CitySupplement/dayville,1,historical_only,5ba621e730c28b32468159b400a7fd754f83687f1a3be49c45dcb0cf4a206090
 Depoe Bay,depoe-bay,CityDepoeBay,609,core,
 Detroit,detroit,CitySupplement/detroit,653,partial,22947675230fc6c6a1442774f7c77e4d76f7c3c5f126ee30accb2c377c379442
 Donald,donald,CitySupplement/donald,254,compilation,e6fdcd61ef6a1db1b5ba5d9ec03bd828fab7f9e12f7dbf105a20b025f5cc655a
@@ -87,16 +87,16 @@ Halfway,halfway,CityHalfway,5,core,
 Halsey,halsey,CityHalsey,709,core,
 Happy Valley,happy-valley,HappyValley,808,core,
 Harrisburg,harrisburg,CityHarrisburg,862,core,
-Helix,helix,,0,missing,
+Helix,helix,CitySupplement/helix,9,historical_only,82abc940c16dce1384a02fbe3c3dfac4bba1c632e4b7c460da9e7ce52a59b14c
 Heppner,heppner,CityHeppner,569,core,
 Hermiston,hermiston,CityHermiston,1055,core,
 Hillsboro,hillsboro,Hillsboro,375,core,
 Hines,hines,CityHines,381,core,
 Hood River,hood-river,CitySupplement/hood-river,258,partial,101ff655016f75cc41570074c5a5a3c79244c9975fa330c37e91c3207a52c114
 Hubbard,hubbard,CityHubbard,793,core,
-Huntington,huntington,,0,missing,
+Huntington,huntington,CitySupplement/huntington,684,partial,268a64ad9526c7c2d934cf0904700f231fc7cceba9567688c7c9bc3e32088853
 Idanha,idanha,CitySupplement/idanha,161,partial,490fbf63b2f37ae70a5aad6bb21d6e7e9cf372da2e9814d2e4e0e5c08c1ef3b7
-Imbler,imbler,,0,missing,
+Imbler,imbler,CitySupplement/imbler,1,historical_only,4e094376244fe846bb069e517276d019f2ea2381b4e6fde271a539581a07d8f1
 Independence,independence,CityIndependence,1175,core,
 Ione,ione,CitySupplement/ione,137,partial,ef4ea0ea62b2ecf383571fbaba9124125be8e5735378647e4cbeca962ac20544
 Irrigon,irrigon,CityIrrigon,9,core,
@@ -118,10 +118,10 @@ Lake Oswego,lake-oswego,LakeOswego,1104,core,
 Lakeside,lakeside,CityLakeside,897,core,
 Lakeview,lakeview,CitySupplement/lakeview,142,partial,7a30236c38ed5c3db9ba2b49a7937e61f1bc16d2cc6f4b7edb6afe23bb4f2f3d
 Lebanon,lebanon,CityLebanon,256,core,
-Lexington,lexington,,0,missing,
+Lexington,lexington,CitySupplement/lexington,248,historical_only,39f44281b7079ee112372716ccf3aecb9a33881265a42b1011b8cc99d2bc8bef
 Lincoln City,lincoln-city,CityLincolnCity,1571,core,
 Lonerock,lonerock,,0,missing,
-Long Creek,long-creek,,0,missing,
+Long Creek,long-creek,CitySupplement/long-creek,1,historical_only,d4ddf6a6631072cd9c4106e8dba1bd1e555172738b61676038f11e49eb82845a
 Lostine,lostine,CitySupplement/lostine,135,partial,23cfc5303d7ada35fd6de62790d489703d6e5e218c00f4ac924eed81da0b1084
 Lowell,lowell,CityLowell,132,core,
 Lyons,lyons,CityLyons,494,core,
@@ -142,10 +142,10 @@ Mitchell,mitchell,CitySupplement/mitchell,129,partial,4162d315722655737d7859f20b
 Molalla,molalla,CityMolalla,1019,core,
 Monmouth,monmouth,CityMonmouth,1284,core,
 Monroe,monroe,CityMonroe,409,core,
-Monument,monument,,0,missing,
-Moro,moro,,0,missing,
+Monument,monument,CitySupplement/monument,1,historical_only,fc3b8535f9a43cff9d6c20bc88cc902f035dafb255158fead74ba6ce379e0251
+Moro,moro,CitySupplement/moro,207,partial,7981fa622ceb81c2c40fc5a8e642bcb62ff33337b5fd238b72426b3af929bdc1
 Mosier,mosier,CitySupplement/mosier,3,partial,76223cc16a1d50ad31dbfa100c7b9d16a21a53e74cf31ea925825a33668d5154
-Mount Angel,mount-angel,,0,missing,
+Mount Angel,mount-angel,CitySupplement/mount-angel,628,partial,c95d4e25d0ce049487da70c0aeb57bc41d0bb5def567c273cb3e8359e3dad5c2
 Mount Vernon,mount-vernon,CitySupplement/mount-vernon,212,partial,001ba1573c2321e6d89bfe22267bb5a4b956b8dfc9e683a8081853139d79a5d6
 Myrtle Creek,myrtle-creek,CityMyrtleCreek,929,core,
 Myrtle Point,myrtle-point,CityMyrtlePoint,516,core,
@@ -168,19 +168,19 @@ Pilot Rock,pilot-rock,CityPilotRock,833,core,
 Port Orford,port-orford,CityPortOrford,732,core,
 Portland,portland,CityCode,3109,core,
 Powers,powers,,0,missing,
-Prairie City,prairie-city,,0,missing,
-Prescott,prescott,,0,missing,
+Prairie City,prairie-city,CitySupplement/prairie-city,1,historical_only,833db68bb11e8a120d6c87ab209f79a3c5f4adc1d2f267ea03bf4e1dd4b9c3c8
+Prescott,prescott,CitySupplement/prescott,1,historical_only,a0778aa3157b1df3e84bd9fcc73f10e977b0b34937c709cd0e7d1a2a2b7b696c
 Prineville,prineville,CityPrineville,996,core,
 Rainier,rainier,CityRainier,1190,core,
 Redmond,redmond,CityRedmond,1248,core,
 Reedsport,reedsport,CitySupplement/reedsport,926,compilation,31d65097ffd2819f5e55630197dcef395c844d7604b344beecb78171e12635bf
-Richland,richland,,0,missing,
-Riddle,riddle,,0,missing,
+Richland,richland,CitySupplement/richland,2,historical_only,f4937b2d95c2c621a46c0b0262a3da3c12cb442803b3a23110f6d5fae0704212
+Riddle,riddle,CitySupplement/riddle,2,historical_only,e7c0366f68623b18a899487c2232e75b9e9170444271ad5fd7ef3c45ba2bb38c
 Rivergrove,rivergrove,CitySupplement/rivergrove,134,partial,1f64915aa5bc6953d7141cb7b886fded5f9be179d6d71f26024e7dde1da75296
 Rockaway Beach,rockaway-beach,CityRockawayBeach,564,core,
 Rogue River,rogue-river,CityRogueRiver,1144,core,
 Roseburg,roseburg,CityRoseburg,813,core,
-Rufus,rufus,,0,missing,
+Rufus,rufus,CitySupplement/rufus,1,historical_only,059928ba1ae2c62b5c6e9b31cfd26691e938261ff55fafba653bc56fb6ecbea2
 Salem,salem,CitySalem,122,core,
 Sandy,sandy,CitySandy,327,core,
 Scappoose,scappoose,CitySupplement/scappoose,2130,partial,b4ba3c418369e50ddd830b8d48a4d5892d78549e0d689defb05da859cbcc4580
@@ -195,11 +195,11 @@ Sherwood,sherwood,Sherwood,559,core,
 Siletz,siletz,CitySiletz,493,core,
 Silverton,silverton,CitySilverton,1446,core,
 Sisters,sisters,CitySisters,11,core,
-Sodaville,sodaville,,0,missing,
-Spray,spray,,0,missing,
+Sodaville,sodaville,CitySupplement/sodaville,77,historical_only,19970e1312553aeb2599446e395f470963074b14c8c36a9c3551ce43b347f51f
+Spray,spray,CitySupplement/spray,1,historical_only,9be9724092fcee1bd33a2f595e37b365ddceaa8b6586ee130b53c45706b2712c
 Springfield,springfield,CitySpringfield,1544,core,
 St. Helens,st-helens,CitySupplement/st-helens,462,partial,cee901bb6ff79749425d3a90ec21d3ea9551b3f85b51c48e96026cb75b6ac059
-St. Paul,st-paul,,0,missing,
+St. Paul,st-paul,CitySupplement/st-paul,320,partial,ec8cb756ace92467fd1a52f74e35c2f0d6bf6e03d416aa0db294f914bb882022
 Stanfield,stanfield,CityStanfield,573,core,
 Stayton,stayton,CitySupplement/stayton,1358,compilation,19f0e764b2608b9322942f8e2adf5f087a90b8d64401f26978506cfb11ad8558
 Sublimity,sublimity,CitySublimity,488,core,
@@ -219,7 +219,7 @@ Turner,turner,CitySupplement/turner,364,partial,37c44a97b2ab69f2a77052c1f47cc0fb
 Ukiah,ukiah,CitySupplement/ukiah,104,historical_only,1982394647d2339bdb75d9d9ef218e23aa070ec027bcebf4c7c98875f0c4c6a1
 Umatilla,umatilla,CityUmatilla,386,core,
 Union,union,CityUnion,800,core,
-Unity,unity,,0,missing,
+Unity,unity,CitySupplement/unity,54,partial,4227eed55dc65673e6f5020fc0b4cc30773763dcc029456cec14f35dc636cd0b
 Vale,vale,CitySupplement/vale,650,compilation,dad5bc1ef7181a70427ba04a7593486f245377649a56e250dd66ede265645157
 Veneta,veneta,CityVeneta,872,core,
 Vernonia,vernonia,CitySupplement/vernonia,353,partial,8ed9429c5981afac7b442581815f32f581dc3217500b33e6e7a19ba8b0ced11f
@@ -227,12 +227,12 @@ Waldport,waldport,CityWaldport,665,core,
 Wallowa,wallowa,CitySupplement/wallowa,1261,partial,ebf3c5f4b3c1fc5a2cfb3bf8a9ae23df846b73f89eb4d79cf55f2fd2d53d04cc
 Warrenton,warrenton,CityWarrenton,1037,core,
 Wasco,wasco,CitySupplement/wasco,43,partial,04b40aa61a094c0645bcffe27aea31d444beaa20d804f53c1daae938a0ace897
-Waterloo,waterloo,,0,missing,
+Waterloo,waterloo,CitySupplement/waterloo,41,historical_only,65bfeafbdb2ff272aedd77b2e2bc73ec20483e939f6655de11d6498ec85b9dc7
 West Linn,west-linn,WestLinn,1507,core,
 Westfir,westfir,CitySupplement/westfir,47,partial,a3658408be55d1af9da5ce7684c5e4326be5b6a602ece8cff0a6aca1dedd6a9a
 Weston,weston,CitySupplement/weston,3,partial,f4528e1a67950c7e24774eaa753135d8ae2ae141fbe0272b28109d624966522d
 Wheeler,wheeler,CitySupplement/wheeler,672,partial,1cac6ab046146c76895a8a678088114f6e57bbfb6c86eedd8541a435bf325471
-Willamina,willamina,,0,missing,
+Willamina,willamina,CitySupplement/willamina,709,partial,2bb74733b695f4ee41891a43b1ef1494c57d7d732ed3808266fe08f789ac8753
 Wilsonville,wilsonville,Wilsonville,889,core,
 Winston,winston,CitySupplement/winston,782,partial,1f9fde5b1708f928ca74c06058c95e621be5b3fb849399768c0bd4f3cdacd29b
 Wood Village,wood-village,CitySupplement/wood-village,244,partial,bb87d6c4f0f9bf2960a0f34257c94abebb79076b7c6103adefd6aa9646eb58fb

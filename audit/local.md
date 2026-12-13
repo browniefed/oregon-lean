@@ -3,7 +3,7 @@
 [Cities](cities.csv) and [counties](counties.csv) give the Lean slug and book names for each place. Empty book fields mean the corresponding collection has no imported publication. The [coverage report](coverage.md) counts jurisdictions with at least some text. No row certifies a complete code.
 
 For the latest [combined city inventory](city-code-coverage.csv), see the
-[80-city supplement](expansion.md). The original city and county spreadsheets
+[100-city supplement](expansion.md). The original city and county spreadsheets
 above remain the core release inventory.
 
 ## Finding a source
