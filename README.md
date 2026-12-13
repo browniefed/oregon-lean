@@ -2,32 +2,33 @@
 
 # Oregon Lean
 
-Lean 4 library and offline source snapshot for Oregon and its local governments. Snapshot through December 13, 2026. Start with the
-[coverage inventory](audit/coverage.md), [staff review memo](audit/README.md),
-[Clackamas fee references](audit/clackamas-fees.csv) or [core unmatched citations](audit/unmatched.csv) or [LOCUS unmatched citations](supplements/locus/unmatched.csv).
+Oregon Lean is a Lean 4 library and a searchable offline collection of Oregon
+statutes, rules, local codes and related publications. It includes executable
+checks for selected questions about housing, zoning and other topics.
 
-See the [city inventory](audit/cities.csv), [county inventory](audit/counties.csv)
-and [local source guide](audit/local.md). All 241 cities and 36 counties have
-a registered lookup scope. Coverage ranges from complete documents to
-isolated sections, links or an empty collection.
+[Download v0.6.0](https://github.com/browniefed/oregon-lean/releases/tag/v0.6.0) ·
+[Use the JSON API](API.md#quick-start) · [Import in Lean](#use-from-another-project) ·
+[Run the checks](#verify-or-rebuild) · [Remaining verification work](#remaining-verification-work)
 
-[Version 0.6.0](CHANGELOG.md) ships 417,329 core records plus 42,106 [LOCUS records](supplements/locus/README.md)
-for 29 cities and three counties. Editions overlap. See the
-[seven workstreams and remaining gaps](audit/progress.md), [JSON API](API.md)
-and [review queue](audit/findings.csv). The [snapshot manifest](audit/snapshot.json)
-gives release counts and checksums for the main evidence tables.
+## Coverage as of December 13, 2026
 
-The [local inventory](audit/jurisdictions.csv) lists all 277 jurisdictions.
-For new integrations, see the [municipal PDF and county parcel queries](API.md#local-coverage-and-municipal-pdfs),
-[authority checks](API.md#authority-and-constraints) and
-[statute timelines](API.md#statute-timelines-and-citation-review).
-Rebuild the local search index when upgrading to 0.6.0.
+| Collection | What v0.6.0 includes |
+| --- | --- |
+| [Core snapshot](audit/coverage.md) | 417,329 records in 802 books. Records include links, headings, historical notes and multiple editions. |
+| [Local jurisdictions](audit/jurisdictions.csv) | All 241 cities and 36 counties have lookup scopes. Dedicated code text is available for 132 cities and 32 counties, sometimes only in part. |
+| [Municipal PDFs](audit/publication-sections.csv) | 10,064 candidate section ranges from 52 cities. Check the original pages for boundaries, tables and OCR errors. |
+| [LOCUS supplement](supplements/locus/README.md) | 42,106 records for 29 cities and three counties. This separately licensed collection overlaps the core. |
 
-Start with the [municipal edition alerts](supplements/locus/review/edition-alerts.csv)
-or compare [missing section bodies](supplements/locus/review/README.md)
-through the [Lean and JSON interfaces](API.md#municipal-review).
-A [Lebanon check](API.md#lebanon-interpretation-decisions) covers selected
-notice and appeal criteria for formal code interpretations.
+**A successful build verifies the encoded claims under their stated assumptions.**
+It cannot establish that the source collection is complete or that a particular
+version governs a case. The [snapshot manifest](audit/snapshot.json) identifies
+the release, index schema and checksums for the main review files.
+
+For a first review, read the [staff memo](audit/README.md) on seven specific
+citations. For a particular place, start with the [local source guide](audit/local.md)
+and the [city](audit/cities.csv) or [county](audit/counties.csv) inventory.
+Examples include [Clackamas fee references](audit/clackamas-fees.csv) and
+[Lebanon interpretation decisions](API.md#lebanon-interpretation-decisions).
 
 ## Licensing
 
@@ -143,7 +144,10 @@ The [municipal sources](audit/city-sources.csv), [historical planning index](aud
 and [transportation plans](audit/transportation.csv) supply document keys.
 The [zoning table](audit/zoning.csv) identifies each publisher's labels.
 Use the [source guide](audit/local.md) to interpret missing text, duplicate
-keys, OCR quality, historical materials and plan status.
+keys, OCR quality, historical materials and plan status. The API supports
+[municipal evidence comparisons](API.md#municipal-review), [PDF section
+lookups](API.md#local-coverage-and-municipal-pdfs) and [county parcel
+queries](API.md#oregon-county-parcels).
 
 ## Additional authorities
 
@@ -212,19 +216,111 @@ session laws, case law, agency filings, local enactments, incorporated
 standards or policy attachments. Printed maps, scanned pages, tables,
 deletions, footnotes and boundaries can be lost during extraction or OCR.
 
+## Remaining verification work
+
+Verify one **jurisdiction, provision and date** at a time. Record the source
+URL, edition, page or section, relevant dates, reviewer and conclusion. Keep
+unresolved questions with the evidence needed to answer them. The
+[seven-workstream report](audit/progress.md) tracks what each tool already covers.
+
+- [ ] **1. Complete and check the source text.** Use the [jurisdiction queue](audit/jurisdiction-review.csv)
+  to obtain dedicated code text for 109 cities and for Deschutes, Douglas,
+  Harney and Polk counties. Compare the [10,685 missing-body records](supplements/locus/review/README.md)
+  with official editions, starting with the [edition alerts](supplements/locus/review/edition-alerts.csv).
+  Retrieve [Irrigon Title 3](audit/irrigon-titles.csv) and compare Title 10
+  against the PDF. Check scanned pages, tables, attachments and incorporated
+  standards before accepting extracted text.
+- [ ] **2. Verify parcel zoning.** Check the legal lot, governing jurisdiction
+  and map edition for the relevant date. Resolve [ambiguous designations](audit/portland-map-review.csv),
+  split lots, overlays, plan districts and exceptions. Compare the result
+  with the local authority's map and decision. Use [`parcelCounties`](API.md#oregon-county-parcels)
+  to check live coverage. Obtain local records where the service has gaps.
+- [ ] **3. Verify legal authority and the Lean model.** Trace each modeled
+  condition, exception and assumption to its controlling text. Check delegation,
+  preemption, cross-references and later court treatment. For unmodeled provisions,
+  encode the rule and prove the intended property. Test boundary cases, conflicts
+  and unknown facts with the [authority checks](API.md#authority-and-constraints).
+- [ ] **4. Establish which version applied.** Start with the [26 flagged chapters](audit/commencement-gaps.csv).
+  Follow the [statute timeline](API.md#statute-timelines-and-citation-review) and [numbering history](audit/ors-numbering.csv)
+  through amendments, repeals and referenda. Check section-specific effective
+  and operative dates, transition clauses and local enactments. Preserve the
+  original and amended text separately.
+- [ ] **5. Resolve citation findings.** Triage the [prioritized findings](audit/findings.csv)
+  against the [core unmatched export](audit/unmatched.csv) and [separate LOCUS export](supplements/locus/unmatched.csv).
+  Compare [numbering and edition leads](audit/citation-leads.csv) and
+  [local PDF matches](audit/publication-leads.csv) with the original passage.
+  Classify each as a valid reference, extraction gap, possible drafting defect
+  or unresolved question. Confirm the responsible office before reporting a defect.
+- [ ] **6. Validate downstream results.** Pin the release and rebuild the
+  search index. Compare Lean and [JSON](API.md) results for the same examples
+  in the consuming project. Include duplicate numbers, missing text, different
+  jurisdictions and dates on both sides of a change. Add a regression test
+  for each correction and check [redistribution terms](LICENSING.md).
+- [ ] **7. Recheck each release.** Review [publisher changes](.github/workflows/monitor.yml),
+  failed downloads and the [weekly staged updates](.github/workflows/refresh.yml).
+  Check sources outside the automated refresh separately. Regenerate the audit
+  and explain added or removed findings, starting with the [234 additions in v0.6.0](audit/new-unmatched-v0.6.0.csv).
+  Run the [checks below](#verify-or-rebuild) and verify the release archive against its published SHA-256.
+
+**When to mark a result verified.** Another reviewer should be able to locate
+the same authoritative text, reproduce the applicable version and explain why
+the rule and its exceptions give the recorded result. State the scope and date
+of that conclusion. Reopen it when the source, map, facts or model change.
+
 ## Verify or rebuild
+
+Run these commands from the repository root with [Elan](https://lean-lang.org/install/manual/)
+and the [pinned Lean toolchain](lean-toolchain). The default build checks
+the library and examples. The next three commands decode the core and LOCUS
+records and check the municipal review index.
 
 ```sh
 lake build
 lake env lean --run tools/Check.lean --all
-lake build States.OR States.OR.Rules States.OR.Faults
+lake env lean --run tools/CheckReview.lean
+lake env lean --run supplements/locus/Check.lean
 ```
 
-The first command builds the default libraries and examples. The second
-decodes all packaged records and exercises the review examples. The third
-checks the complete vendored Oregon modules and can take much longer.
-See the [rebuild guide](tools/README.md) for reproducing the audit, source
-collection and portable archive.
+For v0.6.0, expect 802 core books with 417,329 records, 10,679 distinct
+municipal review keys covering 10,685 missing entries, and 42,106 LOCUS
+records. To check the complete vendored Oregon modules as well, run
+`lake build States.OR States.OR.Rules States.OR.Faults`.
+
+Use Python 3.12 to match the [release workflow](.github/workflows/verify.yml).
+The following checks validate the audit against the packaged sources, rebuild
+the local SQLite index and run the offline API tests. Rebuild the index after
+upgrading to schema 2 or changing the snapshot.
+
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r tools/requirements.txt
+python tools/verify.py
+python tools/index_law.py
+python -m unittest discover -s tools -p 'test_*.py'
+```
+
+The v0.6.0 verifier checks 177,796 core review rows. Each row is an occurrence
+or an upstream finding. Several rows can concern the same provision.
+
+For an independent rebuild, follow the [rebuild guide](tools/README.md)
+in a clean checkout. Compare the regenerated tables with the committed
+edition before accepting any differences.
+
+### Trace one unresolved citation
+
+After building the index, run this query from the repository root.
+
+```sh
+python tools/law.py '{"action":"citationReview","book":"CityCode","target":"PCC 22.20.030"}'
+```
+
+In v0.6.0 the query returns two occurrences, both from PCC 29.60.070.
+The [review memo](audit/README.md#1-appeals-from-orders-to-vacate) identifies
+the passages and a possible alternative to investigate. The check establishes
+that the snapshot lacks a matching section. Confirm the intended reference
+against the signed enactment and subsequent amendments before suggesting a
+correction.
 
 ## Oregon deposit deadlines
 
