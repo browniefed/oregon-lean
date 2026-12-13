@@ -1,0 +1,20 @@
+{
+  "book": "CityJohnDay",
+  "chunks": [
+    {
+      "count": 392,
+      "file": "000.jsonl",
+      "first": "1-1-1",
+      "last": "LOCUS doc_5a71e5536daf736023be035a 9",
+      "sha256": "e2276354e39f247f59909f1b448f11681b227b922ea43456b752eea2da6200d1"
+    }
+  ],
+  "distinct": 392,
+  "kinds": {
+    "secondary": 392
+  },
+  "records": 392,
+  "sources": {
+    "https://huggingface.co/datasets/LocalLaws/LOCUS-v1/resolve/33d79c3a49412f701b7d9a18ce1a476cb68becd8/sections/part-00004.parquet": "5c27fbaa29862ba43f1b973fe6c2632cc0942050adab51d8c5695ae5a4d9aa53"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "book": "CityCoosBay",
+  "chunks": [
+    {
+      "count": 956,
+      "file": "000.jsonl",
+      "first": "1.01.010",
+      "last": "5.25.020",
+      "sha256": "9c4b6c7a77b4f84120690139bd8c64721c45659edf716f49dcae9ecfb16b77c0"
+    },
+    {
+      "count": 239,
+      "file": "001.jsonl",
+      "first": "5.25.030",
+      "last": "LOCUS doc_d752866f5b9059765c26ac66 983",
+      "sha256": "41871ad6b102f71f3c026ad4ca10c5e422055676ebcca6735513e95024142131"
+    }
+  ],
+  "distinct": 1195,
+  "kinds": {
+    "secondary": 1195
+  },
+  "records": 1195,
+  "sources": {
+    "https://huggingface.co/datasets/LocalLaws/LOCUS-v1/resolve/33d79c3a49412f701b7d9a18ce1a476cb68becd8/sections/part-00004.parquet": "5c27fbaa29862ba43f1b973fe6c2632cc0942050adab51d8c5695ae5a4d9aa53"
+  }
+}

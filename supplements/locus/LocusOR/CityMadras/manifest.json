@@ -1,0 +1,27 @@
+{
+  "book": "CityMadras",
+  "chunks": [
+    {
+      "count": 790,
+      "file": "000.jsonl",
+      "first": "1.01.010",
+      "last": "8.15.100",
+      "sha256": "84d9afcdf28838b1f570944a55d34e180ed985dea033d83ee66b773020ee1d4f"
+    },
+    {
+      "count": 66,
+      "file": "001.jsonl",
+      "first": "8.15.110",
+      "last": "LOCUS doc_c6bbe4ce6002aa477ee90605 919",
+      "sha256": "3f37aae0472d93726b946547b4012ac2235d94229da5617bfe32b2a36d8af1e2"
+    }
+  ],
+  "distinct": 853,
+  "kinds": {
+    "secondary": 856
+  },
+  "records": 856,
+  "sources": {
+    "https://huggingface.co/datasets/LocalLaws/LOCUS-v1/resolve/33d79c3a49412f701b7d9a18ce1a476cb68becd8/sections/part-00004.parquet": "5c27fbaa29862ba43f1b973fe6c2632cc0942050adab51d8c5695ae5a4d9aa53"
+  }
+}

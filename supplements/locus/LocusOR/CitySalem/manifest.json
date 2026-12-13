@@ -1,0 +1,41 @@
+{
+  "book": "CitySalem",
+  "chunks": [
+    {
+      "count": 929,
+      "file": "000.jsonl",
+      "first": "1.010",
+      "last": "4.170",
+      "sha256": "4042b8fb531a570247ab3920a417ee863e9ba947873b1f7d1ace73c7afb81003"
+    },
+    {
+      "count": 766,
+      "file": "001.jsonl",
+      "first": "4.175",
+      "last": "70A.050",
+      "sha256": "53bab6ea7875426f04e2b555cfdf4f6dbdbc01d2f86d3c74543fa24371a35941"
+    },
+    {
+      "count": 944,
+      "file": "002.jsonl",
+      "first": "70A.060",
+      "last": "LOCUS doc_259f6e29c0ebecf7112c0c18 2937",
+      "sha256": "b1e5389d3d64109963f2f02ae0aa57d985243e884fee72df39ed8f395cbbc11c"
+    },
+    {
+      "count": 254,
+      "file": "003.jsonl",
+      "first": "LOCUS doc_259f6e29c0ebecf7112c0c18 2966",
+      "last": "LOCUS doc_259f6e29c0ebecf7112c0c18 99",
+      "sha256": "7eb680c0cbf2e24ac745c93d2fba96433d6b2a96c8125874825cfd67079bb5f5"
+    }
+  ],
+  "distinct": 2887,
+  "kinds": {
+    "secondary": 2893
+  },
+  "records": 2893,
+  "sources": {
+    "https://huggingface.co/datasets/LocalLaws/LOCUS-v1/resolve/33d79c3a49412f701b7d9a18ce1a476cb68becd8/sections/part-00004.parquet": "5c27fbaa29862ba43f1b973fe6c2632cc0942050adab51d8c5695ae5a4d9aa53"
+  }
+}

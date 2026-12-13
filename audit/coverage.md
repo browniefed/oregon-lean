@@ -1,6 +1,8 @@
 # Snapshot inventory
 
-This build contains **417,137 records in 800 books**. A record may be a heading, link, historical entry, different edition, probable PDF section or complete document. Do not add these counts to estimate the number of laws.
+The core collection contains **417,137 records in 800 books**. A record may be a heading, link, historical entry, different edition, probable PDF section or complete document. Do not add these counts to estimate the number of laws.
+
+The bundled [LOCUS collection](../supplements/locus/README.md) adds **42,106 records in 32 books** under CC BY-NC 4.0. Its [separate audit](../supplements/locus/unmatched.csv) contains 8,144 unmatched occurrences. Editions overlap. The counts below describe the core collection.
 
 The Legislature lists 12,448 chapters in 40 sessions from 1999 through 2026. The snapshot includes 12,448 of those chapter texts. See the [session counts](sessions.csv), [individual chapters](session-chapters.csv) and [extraction issues](session-issues.csv).
 

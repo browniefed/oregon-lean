@@ -1,0 +1,27 @@
+{
+  "book": "CityWarrenton",
+  "chunks": [
+    {
+      "count": 814,
+      "file": "000.jsonl",
+      "first": "1.01.010",
+      "last": "3.28.140",
+      "sha256": "6b2de52ff541839b7081f5e72f392cb4ae981f74aafb09b5cb8dc83fc3703f32"
+    },
+    {
+      "count": 319,
+      "file": "001.jsonl",
+      "first": "3.28.150",
+      "last": "LOCUS doc_29dd354d88d3903713ba1e6d 965",
+      "sha256": "b7fdb12ee8a37a820d268a9585fe7ee92bcf988b5b9bc1411033c9c74a1376c5"
+    }
+  ],
+  "distinct": 1081,
+  "kinds": {
+    "secondary": 1133
+  },
+  "records": 1133,
+  "sources": {
+    "https://huggingface.co/datasets/LocalLaws/LOCUS-v1/resolve/33d79c3a49412f701b7d9a18ce1a476cb68becd8/sections/part-00004.parquet": "5c27fbaa29862ba43f1b973fe6c2632cc0942050adab51d8c5695ae5a4d9aa53"
+  }
+}

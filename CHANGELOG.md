@@ -1,5 +1,15 @@
 # Oregon Lean releases
 
+## 0.4.0 · December 13, 2026
+
+* Licensed original project software under [MIT](LICENSE). Added [source and data notices](LICENSING.md).
+* Included all 42,106 Oregon records from [LOCUS v1.1](supplements/locus/README.md)
+  in the default Lean build and full ZIP. The separately importable library and
+  standalone download preserve the CC BY-NC 4.0 terms for these data.
+* Added offline [JSON lookup](API.md#locus-lookup) with attribution and edition
+  metadata, [4,142 distinct candidate matches](supplements/locus/body-candidates.csv)
+  and a separate [8,144-row citation audit](supplements/locus/unmatched.csv).
+
 ## 0.3.0 · December 13, 2026
 
 * Recovered 261 historical amendment texts and indexed 42,259 candidate sections
@@ -12,7 +22,7 @@
 * Added Lean checks for selected site standards, local rent control, external
   dependencies and numeric conflicts. Extended the [JSON API](API.md).
 * Added read-only weekly staging for selected official publications and a
-  [separate optional importer](tools/LOCUS.md) for noncommercial research.
+  [separate optional importer](tools/locus.py) for noncommercial research.
 
 ## 0.2.0 · December 13, 2026
 

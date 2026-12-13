@@ -4,18 +4,25 @@
 
 Lean 4 library and offline source snapshot for Oregon and its local governments. Snapshot through December 13, 2026. Start with the
 [coverage inventory](audit/coverage.md), [staff review memo](audit/README.md),
-[Clackamas fee references](audit/clackamas-fees.csv) or [all detected unmatched citations](audit/unmatched.csv).
+[Clackamas fee references](audit/clackamas-fees.csv) or [core unmatched citations](audit/unmatched.csv) or [LOCUS unmatched citations](supplements/locus/unmatched.csv).
 
 See the [city inventory](audit/cities.csv), [county inventory](audit/counties.csv)
 and [local source guide](audit/local.md). All 241 cities and 36 counties have
 a registered lookup scope. Coverage ranges from complete documents to
 isolated sections, links or an empty collection.
 
-[Version 0.3.0](CHANGELOG.md) adds historical section lookup, chapter dates,
-definition tracing and selected parcel and authority checks. See the
-[seven workstreams and remaining gaps](audit/progress.md) and the
-[JSON API](API.md). The [review queue](audit/findings.csv) flags citations
-near definitions, exceptions, fees and historical numbering leads.
+[Version 0.4.0](CHANGELOG.md) ships 417,137 core records plus 42,106 [LOCUS records](supplements/locus/README.md)
+for 29 cities and three counties. Editions overlap. See the
+[seven workstreams and remaining gaps](audit/progress.md), [JSON API](API.md)
+and [review queue](audit/findings.csv).
+
+## Licensing
+
+Original software is available under the [MIT License](LICENSE).
+The bundled LOCUS data uses [CC BY-NC 4.0](supplements/locus/LICENSE-CC-BY-NC-4.0.txt)
+and requires attribution and noncommercial use. Other source materials retain
+their own terms. Read the [licensing and attribution guide](LICENSING.md)
+before redistributing data or binaries that embed it.
 
 ## What the library checks
 
@@ -70,6 +77,15 @@ A municipal lookup does not decide whether a county ordinance also applies.
 Use [the catalogue](Metro/Catalog.lean) for registered slugs. Read the record's `kind`
 before using its text. A `missing_body` entry can return a heading or filing
 pointer alone. `section_candidate` entries are derived from PDF headings.
+
+The default build includes the separately named LOCUS library. Use its
+[collection manifest](supplements/locus/collection.json) to check available places.
+The core lookups keep their existing source scope.
+
+```lean
+import LocusOR
+#eval (LocusOR.lookup (.city "salem") "1.010").map (·.map (·.heading))
+```
 
 For lighter imports use `import Oregon.Deposits`, `import Portland.Corpus.CityCode`
 or `import States.OR.Rules.Code.T90.N0`. Use `import Oregon` for statewide

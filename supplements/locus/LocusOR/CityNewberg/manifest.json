@@ -1,0 +1,27 @@
+{
+  "book": "CityNewberg",
+  "chunks": [
+    {
+      "count": 873,
+      "file": "000.jsonl",
+      "first": "1.01.010",
+      "last": "3.15.030",
+      "sha256": "4b2acbbe281b962f35995fdd865e362f1db55ebd5f93090a385b71a1b44ea136"
+    },
+    {
+      "count": 589,
+      "file": "001.jsonl",
+      "first": "3.15.040",
+      "last": "LOCUS doc_04a79c72aea799d64f0b32ad 996",
+      "sha256": "28772677fed5e7c0ffedcb84a377918dce7ca88d1a329490bdc320500d7696ad"
+    }
+  ],
+  "distinct": 1461,
+  "kinds": {
+    "secondary": 1462
+  },
+  "records": 1462,
+  "sources": {
+    "https://huggingface.co/datasets/LocalLaws/LOCUS-v1/resolve/33d79c3a49412f701b7d9a18ce1a476cb68becd8/sections/part-00004.parquet": "5c27fbaa29862ba43f1b973fe6c2632cc0942050adab51d8c5695ae5a4d9aa53"
+  }
+}

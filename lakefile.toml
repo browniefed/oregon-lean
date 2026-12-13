@@ -1,6 +1,6 @@
 name = "portland"
-version = "0.3.0"
-defaultTargets = ["Oregon", "Portland", "Metro", "Examples"]
+version = "0.4.0"
+defaultTargets = ["Oregon", "Portland", "Metro", "Examples", "LocusOR"]
 
 [[lean_lib]]
 name = "Portland"
@@ -23,3 +23,7 @@ name = "Oregon"
 
 [[lean_lib]]
 name = "Metro"
+
+[[lean_lib]]
+name = "LocusOR"
+srcDir = "supplements/locus"

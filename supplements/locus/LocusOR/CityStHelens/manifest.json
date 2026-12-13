@@ -1,0 +1,34 @@
+{
+  "book": "CityStHelens",
+  "chunks": [
+    {
+      "count": 804,
+      "file": "000.jsonl",
+      "first": "1.01.010",
+      "last": "17.48.050",
+      "sha256": "f0b952ab14181edf7aab17d2c6fe0acc6e669fd087376d73a3e73ad5aa4ce700"
+    },
+    {
+      "count": 816,
+      "file": "001.jsonl",
+      "first": "17.52.010",
+      "last": "LOCUS doc_041ca7d539bd986a74838656 42",
+      "sha256": "84c36e822cafd73716aed9a489d502c1c7a70a46afcedd4db96f112518be3158"
+    },
+    {
+      "count": 16,
+      "file": "002.jsonl",
+      "first": "LOCUS doc_041ca7d539bd986a74838656 43",
+      "last": "LOCUS doc_041ca7d539bd986a74838656 963",
+      "sha256": "c55abeefc6e8858efc48f5803728cd53dd1496008c8a538d9c45f411ab17d09e"
+    }
+  ],
+  "distinct": 1636,
+  "kinds": {
+    "secondary": 1636
+  },
+  "records": 1636,
+  "sources": {
+    "https://huggingface.co/datasets/LocalLaws/LOCUS-v1/resolve/33d79c3a49412f701b7d9a18ce1a476cb68becd8/sections/part-00004.parquet": "5c27fbaa29862ba43f1b973fe6c2632cc0942050adab51d8c5695ae5a4d9aa53"
+  }
+}

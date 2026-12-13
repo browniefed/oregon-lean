@@ -1,0 +1,34 @@
+{
+  "book": "CityMedford",
+  "chunks": [
+    {
+      "count": 519,
+      "file": "000.jsonl",
+      "first": "1.005",
+      "last": "2.447",
+      "sha256": "5cbde048617f83642f60aa884a7a8e6cd26df921e5a83007127cb7bd8f5ff817"
+    },
+    {
+      "count": 848,
+      "file": "001.jsonl",
+      "first": "2.448",
+      "last": "LOCUS doc_ab190c89b03b426beb5211b0 1502",
+      "sha256": "45b571e31c8e88eab2e8a0f8d06d904bc47afaba13b4b23e2cd1ed21528cc58c"
+    },
+    {
+      "count": 26,
+      "file": "002.jsonl",
+      "first": "LOCUS doc_ab190c89b03b426beb5211b0 1506",
+      "last": "LOCUS doc_ab190c89b03b426beb5211b0 977",
+      "sha256": "c3297ab706fcd22186954437846f8b22c1d92ba9b73ddb49239abf036189eab8"
+    }
+  ],
+  "distinct": 1393,
+  "kinds": {
+    "secondary": 1393
+  },
+  "records": 1393,
+  "sources": {
+    "https://huggingface.co/datasets/LocalLaws/LOCUS-v1/resolve/33d79c3a49412f701b7d9a18ce1a476cb68becd8/sections/part-00004.parquet": "5c27fbaa29862ba43f1b973fe6c2632cc0942050adab51d8c5695ae5a4d9aa53"
+  }
+}

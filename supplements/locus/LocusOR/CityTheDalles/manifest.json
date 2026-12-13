@@ -1,0 +1,27 @@
+{
+  "book": "CityTheDalles",
+  "chunks": [
+    {
+      "count": 882,
+      "file": "000.jsonl",
+      "first": "1-1",
+      "last": "4.12.060",
+      "sha256": "2f1c9afecd040b1e01bf96ef68e3dc1d49b1ae9970b67f5811b363d6b36fd26e"
+    },
+    {
+      "count": 565,
+      "file": "001.jsonl",
+      "first": "4.12.070",
+      "last": "LOCUS doc_6861f9270fed9a98d5eaeafd 991",
+      "sha256": "17fcb997333c019d937c059477d67b83e74811dbe24a40f8e190c4d288c166f8"
+    }
+  ],
+  "distinct": 1357,
+  "kinds": {
+    "secondary": 1447
+  },
+  "records": 1447,
+  "sources": {
+    "https://huggingface.co/datasets/LocalLaws/LOCUS-v1/resolve/33d79c3a49412f701b7d9a18ce1a476cb68becd8/sections/part-00004.parquet": "5c27fbaa29862ba43f1b973fe6c2632cc0942050adab51d8c5695ae5a4d9aa53"
+  }
+}

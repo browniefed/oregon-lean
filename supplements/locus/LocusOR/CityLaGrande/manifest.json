@@ -1,0 +1,27 @@
+{
+  "book": "CityLaGrande",
+  "chunks": [
+    {
+      "count": 937,
+      "file": "000.jsonl",
+      "first": "1-1",
+      "last": "LOCUS doc_d13d8ac48ca803832e8fca67 1186",
+      "sha256": "1b0c5ba701a0fd5037a52431ffbb400d25323379a05396e0bdde4a034b2e3f18"
+    },
+    {
+      "count": 136,
+      "file": "001.jsonl",
+      "first": "LOCUS doc_d13d8ac48ca803832e8fca67 1209",
+      "last": "LOCUS doc_d13d8ac48ca803832e8fca67 987",
+      "sha256": "7368b90ce8790754b52261d3ae6387a70f7359a629223899192fcc59c8acec52"
+    }
+  ],
+  "distinct": 1073,
+  "kinds": {
+    "secondary": 1073
+  },
+  "records": 1073,
+  "sources": {
+    "https://huggingface.co/datasets/LocalLaws/LOCUS-v1/resolve/33d79c3a49412f701b7d9a18ce1a476cb68becd8/sections/part-00004.parquet": "5c27fbaa29862ba43f1b973fe6c2632cc0942050adab51d8c5695ae5a4d9aa53"
+  }
+}

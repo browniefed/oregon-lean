@@ -1,0 +1,20 @@
+{
+  "book": "CityJoseph",
+  "chunks": [
+    {
+      "count": 643,
+      "file": "000.jsonl",
+      "first": "10.01",
+      "last": "LOCUS doc_e602874eec0ee8bd1aaa0cac 9",
+      "sha256": "514feee5c81f22a0015ad9d7c88b29d9d63f7d00858502debfe225e0a8383f25"
+    }
+  ],
+  "distinct": 643,
+  "kinds": {
+    "secondary": 643
+  },
+  "records": 643,
+  "sources": {
+    "https://huggingface.co/datasets/LocalLaws/LOCUS-v1/resolve/33d79c3a49412f701b7d9a18ce1a476cb68becd8/sections/part-00004.parquet": "5c27fbaa29862ba43f1b973fe6c2632cc0942050adab51d8c5695ae5a4d9aa53"
+  }
+}

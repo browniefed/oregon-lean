@@ -36,6 +36,10 @@ def policy_gaps():
 def write_report():
     policy_gaps()
     books = [json.loads(p.read_text()) for p in sorted(ROOT.glob("*/manifest.json"))]
+    supplement = OUT.parent / "supplements/locus"
+    locus = json.loads((supplement / "collection.json").read_text())
+    with (supplement / "unmatched.csv").open() as f:
+        locus_unmatched = sum(1 for _ in csv.DictReader(f))
     unresolved = json.loads((OUT / "unmatched-summary.json").read_text())
     sessions = list(csv_rows("sessions.csv"))
     with (OUT / "coverage.md").open("w") as out:
@@ -46,9 +50,13 @@ def write_report():
         line("# Snapshot inventory")
         line()
         line(
-            "This build contains **{:,} records in {} books**. A record may be a heading, link, historical entry, different edition, probable PDF section or complete document. Do not add these counts to estimate the number of laws.".format(
+            "The core collection contains **{:,} records in {} books**. A record may be a heading, link, historical entry, different edition, probable PDF section or complete document. Do not add these counts to estimate the number of laws.".format(
                 sum(b["records"] for b in books), len(books)
             )
+        )
+        line()
+        line(
+            f"The bundled [LOCUS collection](../supplements/locus/README.md) adds **{locus['records']:,} records in {len(locus['books'])} books** under CC BY-NC 4.0. Its [separate audit](../supplements/locus/unmatched.csv) contains {locus_unmatched:,} unmatched occurrences. Editions overlap. The counts below describe the core collection."
         )
         line()
         line(

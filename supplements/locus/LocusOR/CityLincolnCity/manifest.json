@@ -1,0 +1,28 @@
+{
+  "book": "CityLincolnCity",
+  "chunks": [
+    {
+      "count": 937,
+      "file": "000.jsonl",
+      "first": "1.0",
+      "last": "17.80.050",
+      "sha256": "5ec88609726728ebd9a7638fbc53cdd05533a6a143864a0f34d911d6c05d8348"
+    },
+    {
+      "count": 663,
+      "file": "001.jsonl",
+      "first": "17.80.060",
+      "last": "LOCUS doc_283a67239492b0d81a6b517b 957",
+      "sha256": "494d0b987aa467f34c0809b23f8fde86422569e838471c3325fecd25d6264edd"
+    }
+  ],
+  "distinct": 1480,
+  "kinds": {
+    "history": 2,
+    "secondary": 1598
+  },
+  "records": 1600,
+  "sources": {
+    "https://huggingface.co/datasets/LocalLaws/LOCUS-v1/resolve/33d79c3a49412f701b7d9a18ce1a476cb68becd8/sections/part-00004.parquet": "5c27fbaa29862ba43f1b973fe6c2632cc0942050adab51d8c5695ae5a4d9aa53"
+  }
+}

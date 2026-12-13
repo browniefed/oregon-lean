@@ -1,0 +1,27 @@
+{
+  "book": "CityHoodRiver",
+  "chunks": [
+    {
+      "count": 973,
+      "file": "000.jsonl",
+      "first": "1.01.010",
+      "last": "5.16.050",
+      "sha256": "a959d7b4ef9aefdf9ee2dd14575fa5a3b11263825f8e2be53fda7b5024d82312"
+    },
+    {
+      "count": 279,
+      "file": "001.jsonl",
+      "first": "5.16.060",
+      "last": "LOCUS doc_2ac962e3e5fdfd6b0eb53824 834",
+      "sha256": "2274d4fdad654fe7d7f268e0f4abeddd9c3a9b79d856ae2f11618791a9711809"
+    }
+  ],
+  "distinct": 1249,
+  "kinds": {
+    "secondary": 1252
+  },
+  "records": 1252,
+  "sources": {
+    "https://huggingface.co/datasets/LocalLaws/LOCUS-v1/resolve/33d79c3a49412f701b7d9a18ce1a476cb68becd8/sections/part-00004.parquet": "5c27fbaa29862ba43f1b973fe6c2632cc0942050adab51d8c5695ae5a4d9aa53"
+  }
+}

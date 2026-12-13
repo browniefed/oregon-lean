@@ -7,6 +7,7 @@ root. Ordinary Lean builds require no Python, OCR or publisher access.
 ```sh
 lake build
 lake env lean --run tools/Check.lean --all
+lake env lean --run supplements/locus/Check.lean
 lake build States.OR States.OR.Rules States.OR.Faults
 python3 -m venv .venv
 source .venv/bin/activate
@@ -82,6 +83,7 @@ python tools/report.py
 python tools/verify.py
 lake build
 lake env lean --run tools/Check.lean --all
+lake env lean --run supplements/locus/Check.lean
 ```
 
 The Oregon Legislature's public index provides each year's chapter links.
@@ -178,6 +180,7 @@ python tools/report.py
 python tools/verify.py
 lake build
 lake env lean --run tools/Check.lean --all
+lake env lean --run supplements/locus/Check.lean
 python tools/index_law.py
 python -m unittest discover -s tools -p 'test_*.py'
 python tools/package.py
@@ -221,5 +224,10 @@ python tools/refresh.py --compare .sources/previous.csv
 cmp dist/refresh/release-delta.csv audit/new-unmatched-v0.3.0.csv
 ```
 
-The optional [noncommercial supplement](LOCUS.md) uses a separate download
-cache and build. Its texts and candidate lists stay outside the main archive.
+The [LOCUS edition](../supplements/locus/README.md) ships in the main source
+archive and builds with the other Lean libraries. Its material is covered by
+[separate data terms](../LICENSING.md). The checked-in extract requires no
+network access. To regenerate from the pinned upstream Parquet files, run
+`python tools/locus.py --fetch` then `python tools/locus.py` after updating
+the core gap tables and before generating the coverage report. Use
+`python tools/locus.py --archive` for the standalone download.

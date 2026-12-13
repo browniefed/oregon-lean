@@ -1,0 +1,5 @@
+name = "oregonLocus"
+defaultTargets = ["LocusOR"]
+
+[[lean_lib]]
+name = "LocusOR"

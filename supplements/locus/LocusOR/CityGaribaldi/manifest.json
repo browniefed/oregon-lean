@@ -1,0 +1,21 @@
+{
+  "book": "CityGaribaldi",
+  "chunks": [
+    {
+      "count": 1023,
+      "file": "000.jsonl",
+      "first": "1.01.010",
+      "last": "LOCUS doc_32e2ccbe824fe08e6356d9d9 968",
+      "sha256": "fa95e1264dfd90a5a8d0a7bd9d6645a2866355c381db8772bdc22e41f2b2b741"
+    }
+  ],
+  "distinct": 956,
+  "kinds": {
+    "history": 1,
+    "secondary": 1022
+  },
+  "records": 1023,
+  "sources": {
+    "https://huggingface.co/datasets/LocalLaws/LOCUS-v1/resolve/33d79c3a49412f701b7d9a18ce1a476cb68becd8/sections/part-00004.parquet": "5c27fbaa29862ba43f1b973fe6c2632cc0942050adab51d8c5695ae5a4d9aa53"
+  }
+}

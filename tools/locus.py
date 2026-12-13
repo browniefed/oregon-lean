@@ -1,4 +1,4 @@
-"""Optional, isolated CC BY-NC 4.0 Oregon extracts from LOCUS v1.1."""
+"""Generate the bundled CC BY-NC 4.0 Oregon extracts from LOCUS v1.1."""
 
 import csv
 import json
@@ -8,11 +8,11 @@ import sys
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from zipfile import ZIP_DEFLATED, ZipFile
 
 import duckdb
 import generate
 import requests
+from bundle import bundle
 from generate import CONTROL, clean, record
 from pdftext import digest
 
@@ -54,7 +54,7 @@ def fetch():
     (CACHE / "index.json").write_bytes(res.content)
 
 
-OUT = Path("dist/oregon-locus")
+OUT = Path("supplements/locus")
 PATTERN = re.compile(
     r"^(?:(?:Sec(?:tion)?\.|Section|§+)\s*)?(\d+[A-Za-z]?(?:[.\-]\d+[A-Za-z]?){1,5})(?![\w-]|\.\d)",
     re.I,
@@ -72,7 +72,10 @@ def table(name):
 
 def publish():
     sources = {}
-    for info in json.loads((CACHE / "index.json").read_text())["siblings"]:
+    meta = json.loads((CACHE / "index.json").read_text())
+    if meta["sha"] != PIN or meta["cardData"]["license"] != "cc-by-nc-4.0":
+        raise ValueError("Unexpected LOCUS edition or license")
+    for info in meta["siblings"]:
         name = info["rfilename"]
         if not name.startswith("sections/"):
             continue
@@ -106,6 +109,8 @@ def publish():
         where state='OR' order by jurisdiction_type,jurisdiction_name,document_id,section_index""",
         [paths],
     ).fetchall()
+    if len(data) != 42106:
+        raise ValueError("Incomplete pinned LOCUS Oregon partition")
     with (OUT / "sections.csv").open("w") as f, (OUT / "body-candidates.csv").open("w") as g:
         w = csv.writer(f, lineterminator="\n")
         matches = csv.writer(g, lineterminator="\n")
@@ -218,23 +223,32 @@ def publish():
                             row["source"],
                         ]
                     )
-    (OUT / "README.md").write_text(Path("tools/LOCUS.md").read_text())
-    shutil.copyfile("tools/CheckLocus.lean", OUT / "Check.lean")
+    info = dict(
+        name=meta["cardData"]["pretty_name"],
+        source=f"{REPO}/tree/{PIN}",
+        attribution="Denis Peskoff, Joe Barrow, Christopher Vu and Diag Davenport (2026), Freeing the Law with LOCUS",
+        license="CC-BY-NC-4.0",
+        licenseUrl="https://creativecommons.org/licenses/by-nc/4.0/",
+        modifications="Oregon subset, normalized formatting, omitted model annotations, parsed citations and added lookup and audit tables.",
+        records=len(data),
+        books={kind + "/" + slug: book for book, (kind, slug, _) in sorted(editions.items())},
+        files={
+            name: digest(OUT / name)
+            for name in ("sections.csv", "body-candidates.csv", "unmatched.csv")
+        },
+    )
+    (OUT / "collection.json").write_text(json.dumps(info, indent=2) + "\n")
     print(len(data), "records", len(folders), "places")
 
 
 def archive():
-    version = re.search(r'(?m)^version = "([0-9.]+)"', Path("lakefile.toml").read_text())[1]
-    filename = OUT.parent / f"oregon-locus-noncommercial-{version}.zip"
-    with ZipFile(filename, "w", compression=ZIP_DEFLATED) as z:
-        for p in sorted(OUT.rglob("*")):
-            if p.is_file() and ".lake" not in p.parts and not p.name.startswith("."):
-                z.write(p, p.relative_to(OUT.parent))
-    with ZipFile(filename) as z:
-        if z.testzip() is not None:
-            raise ValueError("Damaged supplement")
-    filename.with_suffix(".zip.sha256").write_text(digest(filename) + "  " + filename.name + "\n")
-    print(filename)
+    files = {
+        p.relative_to(OUT).as_posix(): p
+        for p in OUT.rglob("*")
+        if p.is_file() and ".lake" not in p.parts and not p.name.startswith(".")
+    }
+    files["LICENSE-MIT.txt"] = Path("LICENSE")
+    bundle("oregon-locus-noncommercial", "oregon-locus", files)
 
 
 if __name__ == "__main__":

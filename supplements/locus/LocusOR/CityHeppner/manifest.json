@@ -1,0 +1,20 @@
+{
+  "book": "CityHeppner",
+  "chunks": [
+    {
+      "count": 339,
+      "file": "000.jsonl",
+      "first": "1-10-1",
+      "last": "LOCUS doc_a86c281ab0f90d8dae361268 92",
+      "sha256": "45816a53c927cea69f2bd6e9b9f704465f7710fbc44fcc33eee8b5796895af4d"
+    }
+  ],
+  "distinct": 339,
+  "kinds": {
+    "secondary": 339
+  },
+  "records": 339,
+  "sources": {
+    "https://huggingface.co/datasets/LocalLaws/LOCUS-v1/resolve/33d79c3a49412f701b7d9a18ce1a476cb68becd8/sections/part-00004.parquet": "5c27fbaa29862ba43f1b973fe6c2632cc0942050adab51d8c5695ae5a4d9aa53"
+  }
+}

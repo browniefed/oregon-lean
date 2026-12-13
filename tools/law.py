@@ -151,6 +151,35 @@ def table(name):
         yield from csv.DictReader(f)
 
 
+def locus(q):
+    root = ROOT / "supplements/locus"
+    info = json.loads((root / "collection.json").read_text())
+    book = info["books"].get(q["place"])
+    if not book:
+        raise ValueError("Unknown LOCUS jurisdiction")
+    citation = q["citation"]
+    if not isinstance(citation, str) or not citation.strip():
+        raise ValueError("Expected a LOCUS citation")
+    folder = root / "LocusOR" / book
+    manifest = json.loads((folder / "manifest.json").read_text())
+    items = []
+    for part in manifest["chunks"]:
+        if part["first"] <= citation <= part["last"]:
+            with (folder / part["file"]).open() as f:
+                for line in f:
+                    row = json.loads(line)
+                    if row["citation"] == citation:
+                        items.append(dict(row, place=q["place"], book=book))
+    return dict(
+        items=items,
+        collection={
+            k: info[k]
+            for k in ("name", "source", "license", "licenseUrl", "attribution", "modifications")
+        },
+        warning="Secondary LOCUS edition. Check the original publication and effective date.",
+    )
+
+
 def historical(q):
     matches = []
     for row in table("historical-sections"):
@@ -258,6 +287,8 @@ THEOREMS = {
 def query(q):
     if not isinstance(q, dict):
         raise ValueError("Expected a JSON object")
+    if q["action"] == "locus":
+        return locus(q)
     if q["action"] == "term":
         return located_term(q)
     if q["action"] == "historicalSection":

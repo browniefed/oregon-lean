@@ -1,0 +1,20 @@
+{
+  "book": "CountyLake",
+  "chunks": [
+    {
+      "count": 588,
+      "file": "000.jsonl",
+      "first": "1.15.010",
+      "last": "LOCUS doc_e709aec689c4d44dd3c01aff 99",
+      "sha256": "710d31fb337228696eb192438cbf5032ed17ea1990f2f99709ba4f195e2ede21"
+    }
+  ],
+  "distinct": 588,
+  "kinds": {
+    "secondary": 588
+  },
+  "records": 588,
+  "sources": {
+    "https://huggingface.co/datasets/LocalLaws/LOCUS-v1/resolve/33d79c3a49412f701b7d9a18ce1a476cb68becd8/sections/part-00004.parquet": "5c27fbaa29862ba43f1b973fe6c2632cc0942050adab51d8c5695ae5a4d9aa53"
+  }
+}

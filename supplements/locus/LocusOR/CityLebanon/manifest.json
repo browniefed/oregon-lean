@@ -1,0 +1,27 @@
+{
+  "book": "CityLebanon",
+  "chunks": [
+    {
+      "count": 779,
+      "file": "000.jsonl",
+      "first": "1.01.010",
+      "last": "2.04.320",
+      "sha256": "4ff8bc1b29707b07b3cda27b176c61cec0772c9a789451359e4bc08b243db2c1"
+    },
+    {
+      "count": 639,
+      "file": "001.jsonl",
+      "first": "2.04.340",
+      "last": "LOCUS doc_49757fd88a344375a3cf1e85 97",
+      "sha256": "f92fa066570a3cdd4b25603781487d7d4eecd03e6950b3c439195b828eb690b6"
+    }
+  ],
+  "distinct": 1417,
+  "kinds": {
+    "secondary": 1418
+  },
+  "records": 1418,
+  "sources": {
+    "https://huggingface.co/datasets/LocalLaws/LOCUS-v1/resolve/33d79c3a49412f701b7d9a18ce1a476cb68becd8/sections/part-00004.parquet": "5c27fbaa29862ba43f1b973fe6c2632cc0942050adab51d8c5695ae5a4d9aa53"
+  }
+}

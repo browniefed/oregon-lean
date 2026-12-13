@@ -1,0 +1,34 @@
+{
+  "book": "CityEugene",
+  "chunks": [
+    {
+      "count": 770,
+      "file": "000.jsonl",
+      "first": "1.005",
+      "last": "6.552",
+      "sha256": "b73232bc2da592a8ff3532d150ab9361bfe4295ad4b18836dc786168e48306c5"
+    },
+    {
+      "count": 475,
+      "file": "001.jsonl",
+      "first": "6.556",
+      "last": "9.6105",
+      "sha256": "7d4d6c3e06db5aa500ad6e265e70c6fd68248acaa8a4764c4353c01f3e9a6492"
+    },
+    {
+      "count": 442,
+      "file": "002.jsonl",
+      "first": "9.6110",
+      "last": "LOCUS doc_94111484d4a402b41a6e1934 966",
+      "sha256": "8f267d10884eaa904d78d6e18962dcd00cc4b302f1641b0ae459edc3b0c68a7e"
+    }
+  ],
+  "distinct": 1687,
+  "kinds": {
+    "secondary": 1687
+  },
+  "records": 1687,
+  "sources": {
+    "https://huggingface.co/datasets/LocalLaws/LOCUS-v1/resolve/33d79c3a49412f701b7d9a18ce1a476cb68becd8/sections/part-00004.parquet": "5c27fbaa29862ba43f1b973fe6c2632cc0942050adab51d8c5695ae5a4d9aa53"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "book": "CityBurns",
+  "chunks": [
+    {
+      "count": 898,
+      "file": "000.jsonl",
+      "first": "1.01.010",
+      "last": "LOCUS doc_5389322defec9983ac240dfa 432",
+      "sha256": "6a6220259c0cbb20cf6acab07b3f1c1d0f6c4a19cc8bb85efca8b6b1573ea2b9"
+    },
+    {
+      "count": 15,
+      "file": "001.jsonl",
+      "first": "LOCUS doc_5389322defec9983ac240dfa 481",
+      "last": "LOCUS doc_5389322defec9983ac240dfa 983",
+      "sha256": "b229004f4a90b456b225766fca05937cddc3d0dd835a72bce3b9e19c0f39b641"
+    }
+  ],
+  "distinct": 911,
+  "kinds": {
+    "secondary": 913
+  },
+  "records": 913,
+  "sources": {
+    "https://huggingface.co/datasets/LocalLaws/LOCUS-v1/resolve/33d79c3a49412f701b7d9a18ce1a476cb68becd8/sections/part-00004.parquet": "5c27fbaa29862ba43f1b973fe6c2632cc0942050adab51d8c5695ae5a4d9aa53"
+  }
+}

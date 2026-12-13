@@ -1,0 +1,64 @@
+{
+  "book": "CityPortland",
+  "chunks": [
+    {
+      "count": 842,
+      "file": "000.jsonl",
+      "first": "1.01.010",
+      "last": "17.13.170",
+      "sha256": "74a943c5e2bbbff263458271d74226f578f0df412e60baf738fa990db0e62490"
+    },
+    {
+      "count": 1017,
+      "file": "001.jsonl",
+      "first": "17.14.010",
+      "last": "27.03.030",
+      "sha256": "9e58d670996b4d700c84c9fb2339fb579c250899db90559567b0feac89f21275"
+    },
+    {
+      "count": 1127,
+      "file": "002.jsonl",
+      "first": "27.03.031",
+      "last": "33.508.240",
+      "sha256": "630a6f95339b2b29653ec8f6420838bb8b3ea349fd604c97529387fcf2e7e950"
+    },
+    {
+      "count": 1161,
+      "file": "003.jsonl",
+      "first": "33.508.260",
+      "last": "LOCUS doc_9d505a0470f836dfc8e103f6 1027",
+      "sha256": "dbbb4a8f1fd602eb92da835fc9da4c765f49f4ee144f16555c0e0154d90c8093"
+    },
+    {
+      "count": 831,
+      "file": "004.jsonl",
+      "first": "LOCUS doc_9d505a0470f836dfc8e103f6 1029",
+      "last": "LOCUS doc_9d505a0470f836dfc8e103f6 4247",
+      "sha256": "05a86bdb4bc6de7175593abd21b4d629b660e4e439f6fc82ae6e137666482715"
+    },
+    {
+      "count": 983,
+      "file": "005.jsonl",
+      "first": "LOCUS doc_9d505a0470f836dfc8e103f6 4248",
+      "last": "LOCUS doc_9d505a0470f836dfc8e103f6 6938",
+      "sha256": "813c637b8767d00636979669a2df2c0e08124b46cba8e9358d4941de11b533de"
+    },
+    {
+      "count": 428,
+      "file": "006.jsonl",
+      "first": "LOCUS doc_9d505a0470f836dfc8e103f6 6948",
+      "last": "LOCUS doc_9d505a0470f836dfc8e103f6 999",
+      "sha256": "bfa0fce6bd26ee3e9b498c576d3bb6698ede95b7196c50c7ff353b2e95990edf"
+    }
+  ],
+  "distinct": 6389,
+  "kinds": {
+    "heading": 1,
+    "history": 2,
+    "secondary": 6386
+  },
+  "records": 6389,
+  "sources": {
+    "https://huggingface.co/datasets/LocalLaws/LOCUS-v1/resolve/33d79c3a49412f701b7d9a18ce1a476cb68becd8/sections/part-00004.parquet": "5c27fbaa29862ba43f1b973fe6c2632cc0942050adab51d8c5695ae5a4d9aa53"
+  }
+}

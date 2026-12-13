@@ -1,0 +1,27 @@
+{
+  "book": "CityHermiston",
+  "chunks": [
+    {
+      "count": 713,
+      "file": "000.jsonl",
+      "first": "10.01",
+      "last": "LOCUS doc_e7f39eee09b2f7843fdad88e 265",
+      "sha256": "2f5120187a6c3bfc39daa2b6f5ea17947ec942082a32f5c0649929eef2bf94c9"
+    },
+    {
+      "count": 33,
+      "file": "001.jsonl",
+      "first": "LOCUS doc_e7f39eee09b2f7843fdad88e 266",
+      "last": "LOCUS doc_e7f39eee09b2f7843fdad88e 9",
+      "sha256": "4531f6cd05e279836df320e1217eb1bd19e458ca83ca1ede01f2398323046138"
+    }
+  ],
+  "distinct": 746,
+  "kinds": {
+    "secondary": 746
+  },
+  "records": 746,
+  "sources": {
+    "https://huggingface.co/datasets/LocalLaws/LOCUS-v1/resolve/33d79c3a49412f701b7d9a18ce1a476cb68becd8/sections/part-00004.parquet": "5c27fbaa29862ba43f1b973fe6c2632cc0942050adab51d8c5695ae5a4d9aa53"
+  }
+}

@@ -1,10 +1,10 @@
-# Seven workstreams in Oregon Lean 0.3.0
+# Seven workstreams in Oregon Lean 0.4.0
 
 Each workstream has working code or data. A successful build checks the encoded definitions and the integrity of the records. Completeness, currency and legal interpretation require separate review.
 
 | Area | Verified in this edition | Remaining work |
 |---|---|---|
-| 1. Legal coverage | [800 books](coverage.md) cover state publications and selected local, regional, judicial, agency, building, district and federal materials. [32 counties](counties.csv) and [131 cities](cities.csv) have some dedicated code text. | Obtain current codes for Deschutes, Douglas, Harney and Polk counties and 110 cities. Check 10,645 missing city bodies and 40 county entries. Verify completeness and editions everywhere, including incorporated standards and later judicial treatment. |
+| 1. Legal coverage | [800 core books](coverage.md) cover state publications and selected local, regional, judicial, agency, building, district and federal materials. [32 counties](counties.csv) and [131 cities](cities.csv) have some dedicated code text. | Obtain current codes for Deschutes, Douglas, Harney and Polk counties and 110 cities. Check 10,645 missing city bodies and 40 county entries. Verify completeness and editions everywhere, including incorporated standards and later judicial treatment. |
 | 2. Parcel zoning | [Map queries](../API.md#live-map-evidence) return evidence. Selected Portland base-zone checks cover use, density, coverage, height, setbacks, vehicle charging and land division. | Verify jurisdiction, measurements, overlays, exceptions and effective map versions. Add local standards and parcel geometry beyond Portland. |
 | 3. Authority and conflicts | [Lean rules](../Oregon/Authority.lean) check supplied dependencies, a state rent-control restriction and mutually exclusive windows. The [resolver](../Oregon/Review.lean) also checks supplied priority and federal housing facts. | Establish applicability, controlling authority, delegation and interpretation for each rule and fact pattern. |
 | 4. Historical law | [Session acts](session-chapters.csv), [date evidence](commencements.csv), [amendments](amendments.csv), [rule comparisons](rule-changes.csv) and [local historical sections](historical-sections.csv) are searchable or indexed. | Resolve [35 date reviews](commencement-gaps.csv). Consolidate section histories, operative clauses, referenda, transition rights and local repeals. |
@@ -12,8 +12,8 @@ Each workstream has working code or data. A successful build checks the encoded 
 | 6. Downstream use | The [JSON interface](../API.md) and Lean library support lookup, cross-references, selected proofs and versioned snapshots. | Extend rule coverage and backwards-compatibility testing. Only specific properties have proofs. |
 | 7. Publication updates | [Daily monitoring](../.github/workflows/monitor.yml), [weekly candidate builds](../.github/workflows/refresh.yml) and [tag checks](../.github/workflows/verify.yml) are configured. | Expand staged regeneration beyond Portland HTML and ORS chapters 90 and 197A. Review changed sources, extraction failures and legal effects before publishing. |
 
-## What changed since 0.2.0
+## Coverage changes in 0.3.0 and 0.4.0
 
 The [planning archive](planning-documents.csv) now supplies text for 261 previous links, including 169 in the four counties above. This preserves the total record count. The [6,752 new unmatched occurrences](new-unmatched-v0.3.0.csv) all come from historical documents. They have no automatic effect on current-code findings.
 
-The optional [LOCUS importer](../tools/LOCUS.md) builds a separate noncommercial Lean package from 42,106 Oregon records for 29 cities and three counties. In this edition 4,142 distinct missing numbers in Salem, Lebanon and Ontario have a matching heading and potential body. Check editions and obtain unrestricted original sources before using these as replacements. The main archive and all its counts exclude that supplement.
+The bundled [LOCUS collection](../supplements/locus/README.md) adds 42,106 records for 29 cities and three counties under CC BY-NC 4.0. Its [candidate table](../supplements/locus/body-candidates.csv) identifies 4,142 distinct missing numbers in Salem, Lebanon and Ontario with a matching heading and potential body. Confirm each edition before replacing missing text. The [8,144 unmatched occurrences](../supplements/locus/unmatched.csv) remain separate from core findings.

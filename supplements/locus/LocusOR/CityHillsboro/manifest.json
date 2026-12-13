@@ -1,0 +1,27 @@
+{
+  "book": "CityHillsboro",
+  "chunks": [
+    {
+      "count": 806,
+      "file": "000.jsonl",
+      "first": "12.01.100",
+      "last": "LOCUS doc_4fe6cbc67961d42de7042379 1300",
+      "sha256": "af740e1c928b90d4be7e44ba1b06411244a09496b80bde690b88ec9fe76432ec"
+    },
+    {
+      "count": 427,
+      "file": "001.jsonl",
+      "first": "LOCUS doc_4fe6cbc67961d42de7042379 1302",
+      "last": "LOCUS doc_4fe6cbc67961d42de7042379 998",
+      "sha256": "9f72207cfd230c08ebfdb25071a796895b29988ebeba893ad0c694631b7341a2"
+    }
+  ],
+  "distinct": 1229,
+  "kinds": {
+    "secondary": 1233
+  },
+  "records": 1233,
+  "sources": {
+    "https://huggingface.co/datasets/LocalLaws/LOCUS-v1/resolve/33d79c3a49412f701b7d9a18ce1a476cb68becd8/sections/part-00004.parquet": "5c27fbaa29862ba43f1b973fe6c2632cc0942050adab51d8c5695ae5a4d9aa53"
+  }
+}

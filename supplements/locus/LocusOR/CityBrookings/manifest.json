@@ -1,0 +1,27 @@
+{
+  "book": "CityBrookings",
+  "chunks": [
+    {
+      "count": 1100,
+      "file": "000.jsonl",
+      "first": "1.01.010",
+      "last": "9.10.270",
+      "sha256": "a40e10a52b1100c826288affe937a7751f48ce6d5c20fca6062d268490c1536c"
+    },
+    {
+      "count": 62,
+      "file": "001.jsonl",
+      "first": "9.10.280",
+      "last": "LOCUS doc_110356948e116ae47a1054c8 9",
+      "sha256": "3706566283054e8d15cb8ee46990c858ccc5d0fa8fa75ad66fcb8e4e816b932f"
+    }
+  ],
+  "distinct": 1161,
+  "kinds": {
+    "secondary": 1162
+  },
+  "records": 1162,
+  "sources": {
+    "https://huggingface.co/datasets/LocalLaws/LOCUS-v1/resolve/33d79c3a49412f701b7d9a18ce1a476cb68becd8/sections/part-00004.parquet": "5c27fbaa29862ba43f1b973fe6c2632cc0942050adab51d8c5695ae5a4d9aa53"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "book": "CityCorvallis",
+  "chunks": [
+    {
+      "count": 1157,
+      "file": "000.jsonl",
+      "first": "1.01.030",
+      "last": "9.01.170.040",
+      "sha256": "fcb6a7c0d7deebdc0c4b2074f9533d8c1c1a411eee2cbde46c485a93921ae5fe"
+    },
+    {
+      "count": 235,
+      "file": "001.jsonl",
+      "first": "9.01.170.050",
+      "last": "LOCUS doc_2731bbd3cdef1c418eed82bf 99",
+      "sha256": "f04db9b0c81a7e494210849ee9c20686e752dc787d571a3963ee9aa3d72c71ab"
+    }
+  ],
+  "distinct": 1373,
+  "kinds": {
+    "secondary": 1392
+  },
+  "records": 1392,
+  "sources": {
+    "https://huggingface.co/datasets/LocalLaws/LOCUS-v1/resolve/33d79c3a49412f701b7d9a18ce1a476cb68becd8/sections/part-00004.parquet": "5c27fbaa29862ba43f1b973fe6c2632cc0942050adab51d8c5695ae5a4d9aa53"
+  }
+}

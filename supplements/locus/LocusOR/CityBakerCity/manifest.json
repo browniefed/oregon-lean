@@ -1,0 +1,20 @@
+{
+  "book": "CityBakerCity",
+  "chunks": [
+    {
+      "count": 345,
+      "file": "000.jsonl",
+      "first": "10.10",
+      "last": "LOCUS doc_3a17b4e67f768665cb853d8b 99",
+      "sha256": "8072162ddef1b54f2950c87bb3b4f18fbe4efcc4d7ebd27fc08c087fcda99758"
+    }
+  ],
+  "distinct": 345,
+  "kinds": {
+    "secondary": 345
+  },
+  "records": 345,
+  "sources": {
+    "https://huggingface.co/datasets/LocalLaws/LOCUS-v1/resolve/33d79c3a49412f701b7d9a18ce1a476cb68becd8/sections/part-00004.parquet": "5c27fbaa29862ba43f1b973fe6c2632cc0942050adab51d8c5695ae5a4d9aa53"
+  }
+}

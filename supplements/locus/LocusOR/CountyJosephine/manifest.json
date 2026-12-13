@@ -1,0 +1,27 @@
+{
+  "book": "CountyJosephine",
+  "chunks": [
+    {
+      "count": 726,
+      "file": "000.jsonl",
+      "first": "1.01.010",
+      "last": "6.05.040",
+      "sha256": "ac8742ca39b131c3d58b7c566691e8c987df9dd29f12cc342b9df08c07eb53e3"
+    },
+    {
+      "count": 149,
+      "file": "001.jsonl",
+      "first": "6.05.050",
+      "last": "LOCUS doc_347cfef0c5565fd3ca37f786 974",
+      "sha256": "722682770b038729f250c4e3509aa3cdad7c5b42c5cf2c8cd211bceae99f1824"
+    }
+  ],
+  "distinct": 872,
+  "kinds": {
+    "secondary": 875
+  },
+  "records": 875,
+  "sources": {
+    "https://huggingface.co/datasets/LocalLaws/LOCUS-v1/resolve/33d79c3a49412f701b7d9a18ce1a476cb68becd8/sections/part-00004.parquet": "5c27fbaa29862ba43f1b973fe6c2632cc0942050adab51d8c5695ae5a4d9aa53"
+  }
+}

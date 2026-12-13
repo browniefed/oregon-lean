@@ -68,6 +68,20 @@ for hit in hits["items"]:
   describe a different section or an earlier act. No automatic consolidation,
   retroactivity or precedential authority is assumed.
 
+## LOCUS lookup
+
+```jsonl
+{"action":"locus","place":"city/salem","citation":"1.010"}
+```
+
+This offline action works without SQLite or a Lean build. Use the exact number
+and a place from the [LOCUS manifest](supplements/locus/collection.json).
+The response keeps every matching record in `items` and provides attribution,
+license, source revision and changes in `collection`. Retain those fields
+when sharing results under [CC BY-NC 4.0](supplements/locus/README.md).
+Unknown places produce an error. Missing numbers return an empty list.
+Core searches and citations stay independent of this secondary edition.
+
 ## Live map evidence
 
 ```jsonl

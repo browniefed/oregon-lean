@@ -1,0 +1,27 @@
+{
+  "book": "CityLaPine",
+  "chunks": [
+    {
+      "count": 1094,
+      "file": "000.jsonl",
+      "first": "1-1",
+      "last": "LOCUS doc_6a4705b018e06eaaf32e60f2 1186",
+      "sha256": "209144d695173007e7ae989ba9cdf5ee17c445ef84d8cd5882dc5325581f2cf5"
+    },
+    {
+      "count": 205,
+      "file": "001.jsonl",
+      "first": "LOCUS doc_6a4705b018e06eaaf32e60f2 1187",
+      "last": "LOCUS doc_6a4705b018e06eaaf32e60f2 979",
+      "sha256": "f5634587f2d198ec619020fae2dec71e1e4da955f4b7c6e3d19f42e49c622bc8"
+    }
+  ],
+  "distinct": 1289,
+  "kinds": {
+    "secondary": 1299
+  },
+  "records": 1299,
+  "sources": {
+    "https://huggingface.co/datasets/LocalLaws/LOCUS-v1/resolve/33d79c3a49412f701b7d9a18ce1a476cb68becd8/sections/part-00004.parquet": "5c27fbaa29862ba43f1b973fe6c2632cc0942050adab51d8c5695ae5a4d9aa53"
+  }
+}

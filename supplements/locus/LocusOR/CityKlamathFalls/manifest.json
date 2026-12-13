@@ -1,0 +1,27 @@
+{
+  "book": "CityKlamathFalls",
+  "chunks": [
+    {
+      "count": 1099,
+      "file": "000.jsonl",
+      "first": "1.005",
+      "last": "7.465",
+      "sha256": "194f822e51f42511d39f6180ad57426ecb777b560ff8bb5c3f7f4817598e3f1a"
+    },
+    {
+      "count": 258,
+      "file": "001.jsonl",
+      "first": "7.467",
+      "last": "LOCUS doc_fd4d1c1da256d2c66101bc4b 630",
+      "sha256": "d58c30c8802c4775c7c733dab9d7aa1443fd1361d0d75515d959a598d71f6fb4"
+    }
+  ],
+  "distinct": 1271,
+  "kinds": {
+    "secondary": 1357
+  },
+  "records": 1357,
+  "sources": {
+    "https://huggingface.co/datasets/LocalLaws/LOCUS-v1/resolve/33d79c3a49412f701b7d9a18ce1a476cb68becd8/sections/part-00004.parquet": "5c27fbaa29862ba43f1b973fe6c2632cc0942050adab51d8c5695ae5a4d9aa53"
+  }
+}

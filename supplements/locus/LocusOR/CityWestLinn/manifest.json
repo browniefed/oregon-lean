@@ -1,0 +1,27 @@
+{
+  "book": "CityWestLinn",
+  "chunks": [
+    {
+      "count": 1059,
+      "file": "000.jsonl",
+      "first": "01.010",
+      "last": "7.957",
+      "sha256": "d51d2ae0e0567cac4b0a854fe6d7f590a983a05f4efc8550738b51be905e6170"
+    },
+    {
+      "count": 405,
+      "file": "001.jsonl",
+      "first": "7.958",
+      "last": "LOCUS doc_b036d509ec01dc7241927f46 987",
+      "sha256": "7b2ca27fbf5d145be5aa2d228736d46694ce2089e13feda5cf7d7e9c237de399"
+    }
+  ],
+  "distinct": 1457,
+  "kinds": {
+    "secondary": 1464
+  },
+  "records": 1464,
+  "sources": {
+    "https://huggingface.co/datasets/LocalLaws/LOCUS-v1/resolve/33d79c3a49412f701b7d9a18ce1a476cb68becd8/sections/part-00004.parquet": "5c27fbaa29862ba43f1b973fe6c2632cc0942050adab51d8c5695ae5a4d9aa53"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "book": "CityRoseburg",
+  "chunks": [
+    {
+      "count": 676,
+      "file": "000.jsonl",
+      "first": "1.02.010",
+      "last": "9.13.010",
+      "sha256": "ea2789292760bf591f93c9be169172b904954a4c563ec39ec9a9ba422ae81e54"
+    },
+    {
+      "count": 184,
+      "file": "001.jsonl",
+      "first": "9.13.020",
+      "last": "LOCUS doc_8679f244f5ba99b92cc9a56d 924",
+      "sha256": "c4416ad0284815276f4a5d57eb96df339ee3285d50244c36fcd34642c6e1a5a4"
+    }
+  ],
+  "distinct": 826,
+  "kinds": {
+    "secondary": 860
+  },
+  "records": 860,
+  "sources": {
+    "https://huggingface.co/datasets/LocalLaws/LOCUS-v1/resolve/33d79c3a49412f701b7d9a18ce1a476cb68becd8/sections/part-00004.parquet": "5c27fbaa29862ba43f1b973fe6c2632cc0942050adab51d8c5695ae5a4d9aa53"
+  }
+}

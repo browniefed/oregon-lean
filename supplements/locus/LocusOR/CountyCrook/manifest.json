@@ -1,0 +1,28 @@
+{
+  "book": "CountyCrook",
+  "chunks": [
+    {
+      "count": 774,
+      "file": "000.jsonl",
+      "first": "1.04.010",
+      "last": "3.16.010",
+      "sha256": "ca672ebc9e0ecc719f6ffc6371a020366d0f23c77f995d915211cd4a89b4e221"
+    },
+    {
+      "count": 269,
+      "file": "001.jsonl",
+      "first": "3.16.020",
+      "last": "LOCUS doc_b566a7c08d5b17cf45c4baf6 873",
+      "sha256": "15083597a1c1602d313e8a408df27c3bed81acd3cc4ad490a2556c1d15c503ad"
+    }
+  ],
+  "distinct": 1042,
+  "kinds": {
+    "history": 1,
+    "secondary": 1042
+  },
+  "records": 1043,
+  "sources": {
+    "https://huggingface.co/datasets/LocalLaws/LOCUS-v1/resolve/33d79c3a49412f701b7d9a18ce1a476cb68becd8/sections/part-00004.parquet": "5c27fbaa29862ba43f1b973fe6c2632cc0942050adab51d8c5695ae5a4d9aa53"
+  }
+}

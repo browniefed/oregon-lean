@@ -1,0 +1,27 @@
+{
+  "book": "CityOntario",
+  "chunks": [
+    {
+      "count": 872,
+      "file": "000.jsonl",
+      "first": "1-1-1",
+      "last": "8-4-12",
+      "sha256": "2de9afd1ef58d18f1b2d9cd755b1855497b8744539bca879e5842370b7be02e8"
+    },
+    {
+      "count": 126,
+      "file": "001.jsonl",
+      "first": "8-4-13",
+      "last": "LOCUS doc_d7c357ce86d14fb29c28c487 974",
+      "sha256": "49cada34e0304605891fe30bfb258ae8985fbb884be7d36f6725cc1c3a0bdfae"
+    }
+  ],
+  "distinct": 996,
+  "kinds": {
+    "secondary": 998
+  },
+  "records": 998,
+  "sources": {
+    "https://huggingface.co/datasets/LocalLaws/LOCUS-v1/resolve/33d79c3a49412f701b7d9a18ce1a476cb68becd8/sections/part-00004.parquet": "5c27fbaa29862ba43f1b973fe6c2632cc0942050adab51d8c5695ae5a4d9aa53"
+  }
+}
