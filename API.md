@@ -18,8 +18,13 @@ lake build
 python tools/law.py '{"action":"lookup","place":"city/portland","citation":"PCC 29.60.070"}'
 ```
 
+Use `{"action":"snapshot"}` without a database to check the release version,
+index schema, coverage counts and review CSV hashes. File paths are relative
+to the repository root. This manifest covers the core collection. The
+supplemental collection carries its own attribution and inventory.
+
 The builder verifies the chunk hashes, then atomically replaces a local index
-of about 1 GB in the ignored download cache. Rebuild after a checkout or
+in the ignored download cache. Rebuild after a checkout or
 refresh. Restart long-lived Python clients when the dataset changes.
 Only the executable checks require Lake. No network access is needed for
 queries except explicit live map requests.
@@ -304,3 +309,98 @@ The [Lean check](Metro/Lebanon.lean) models the mailing area for the initial dec
 * Set `applicant` for the applicant and `writtenNoticeRequest` for a written request for notification of formal interpretations. Check authorized representation and other bases for entitlement separately in `otherNoticeEntitlement`. Set it to false only when ruled out.
 * `subjectOwner` means owner of record. `nearbyRollOwner` requires ownership on the most recent assessment roll of a property within the prescribed 250-foot area. Establish that fact independently, including boundary questions. An address alone does not identify a person with standing.
 * `mailNearbyOwnersAndAddresses` addresses only the nearby mailing requirement. Other recipients, notice contents, affidavits, appeal steps and deadlines require separate review. A negative result for nearby mail does not eliminate those requirements.
+
+## Local coverage and municipal PDFs
+
+```jsonl
+{"action":"jurisdiction","place":"city/irrigon"}
+{"action":"jurisdiction","place":"county/benton"}
+{"action":"lookup","place":"city/irrigon","book":"CityIrrigon","citation":"Title 10"}
+{"action":"publicationSection","place":"city/irrigon","number":"10-2A-1"}
+{"action":"publicationSection","place":"city/adams","number":"1.2.100"}
+```
+
+`jurisdiction` returns the [inventory row](audit/jurisdictions.csv) and the
+local map labels for a registered city or county. Counts in the inventory
+are CSV strings. Empty fields indicate no indexed source in that category.
+`publicationSection` searches PDF heading candidates in a single place.
+Filter by `document` to narrow results. The returned text includes offsets,
+the extraction method, source kind and publisher link. Verify page breaks,
+tables, OCR and later amendments. In Lean use
+`Metro.Publications.lookup (.city "irrigon") "10-2A-1"`.
+The [title review](audit/irrigon-titles.csv) records missing material and PDF warnings.
+
+## Oregon county parcels
+
+```jsonl
+{"action":"parcelCounties","live":true}
+{"action":"oregonParcel","longitude":-123.262,"latitude":44.564,"live":true}
+```
+
+`parcelCounties` requests the distinct county names currently visible in
+the [OWRD public tax-lot service](https://gis.wrd.state.or.us/server/rest/services/tax/Tax_Lots_Public_View_WGS84/FeatureServer/2).
+`oregonParcel` sends a WGS84 point to that service. Only a unique lot with
+an identifier and polygon proceeds to the Oregon and Metro zoning services.
+The query requests county, tax-lot identifiers and map dates only. It returns
+geometry for review. Retain the participating counties' attribution and
+check their data terms before reuse. A map date describes the GIS record.
+It cannot establish a law's effective date. The response preserves
+`no_lot_reported`, `ambiguous`, `incomplete_lot` and `unavailable` separately.
+`jurisdictionLeads` provides possible lookup scopes. Intersections may include
+adjacent zones. This action makes no automatic Portland or permit decision.
+
+## Authority and constraints
+
+```jsonl
+{"action":"authorityReview","day":"2026-01-01","versions":[{"rule":{"citation":"Example A","authority":"example city","effect":"allow","firstDay":"2025-01-01","endExclusive":null,"applies":true,"exceptionApplies":false,"displacedBy":null,"precedenceChecked":true},"enacted":true,"grandfathered":false,"reliesOn":["Example B"]}],"evidence":[{"subject":"Example A","link":{"relation":"delegation","citation":"Example B","satisfied":true}}]}
+{"action":"constraintSet","base":[{"citation":"A","earliest":3,"latest":7},{"citation":"B","earliest":6,"latest":10}],"exception":[{"citation":"C","earliest":8,"latest":9}]}
+```
+
+[Assessment](Oregon/Assessment.lean) uses the same versions and day as
+`asOf`. Supply all rules for one fact pattern. Each declared dependency
+needs evidence scoped to its subject. Allowed relations are `delegation`,
+`incorporation`, `interpretation`, `definition` and `transition`.
+External evidence is a caller assertion. Dependencies on other supplied
+versions require an active version. `displacedBy` requires a unique active
+controller in the input. Missing evidence, overlapping versions, cycles and
+disputed facts appear in `issues` and block favorable results. A conflict
+between active rules remains visible. Review the relationship itself
+independently.
+
+`constraintSet` requires at least one inclusive nonnegative integer window
+in `base`. Supply an empty `exception` array for an ordinary conjunction.
+All conditions must describe the same quantity in the same unit and have
+the same origin. The result distinguishes `incompatible_base`,
+`unreachable_exception` and `feasible`. Lean proves the reported witness
+test is equivalent to existence of a common value. The example has a feasible
+base and an unreachable exception.
+
+## Statute timelines and citation review
+
+Rebuild the local index with `python tools/index_law.py` after upgrading to
+0.6.0. Schema 2 includes audit evidence. It retains the previous lookup actions.
+
+```jsonl
+{"action":"timeline","citation":"ORS 90.600","day":"2025-08-31"}
+{"action":"timeline","citation":"ORS 21.210"}
+{"action":"citationReview","book":"AdministrativeRules","target":"OAR 105-010-0000","limit":10}
+```
+
+`timeline` joins explicit amendment and repeal observations to printed chapter
+dates and other date clauses. Supplying `day` labels observations before or
+after a chapter date. Undated and flagged changes stay unknown. The action
+does not reconstruct the exact text in force. `notes` contains ORS history
+observations. `numbering` follows printed former-number and renumbering
+links, stopping at branches, repeated nodes or possible number reuse.
+
+`citationReview` pages through core unmatched occurrences, grouped by
+target and optionally filtered by source book. Always supply `book` for
+local numbers. The response includes related diagnostic findings and
+available numbering or OAR edition leads. For a local source book, each
+`publicationLeads` entry identifies a [municipal PDF range](audit/publication-leads.csv)
+by place, document and number. `exact_number` preserves the printed target.
+`possible_parent` drops one trailing capital letter on a hyphenated number.
+Check the subsection and the edition separately. `unmatchedRow` and `amendmentRow`
+are one-based data records in their respective CSV files, excluding the
+header. Embedded line breaks do not start a new record. Keep LOCUS leads in
+the [separate supplemental review](supplements/locus/review/README.md).

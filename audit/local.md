@@ -64,3 +64,24 @@ material but no dedicated code text in this edition.
 For point and Portland parcel evidence see [live queries](../API.md#live-map-evidence).
 They run separately from the static classification table. Intersection
 results are dated observations and can change between service requests.
+
+## Irrigon and published sections
+
+[Irrigon's code directory](https://ci.irrigon.or.us/city-code/) links Title 1
+through Title 10. The [title inventory](irrigon-titles.csv) identifies the
+unavailable business licensing title and PDF extraction warnings in the
+development code. Check the linked originals and any later ordinances. The
+[charter](https://ci.irrigon.or.us/irrigon-charter/),
+[ordinances](https://ci.irrigon.or.us/ordinances/) and
+[resolutions](https://ci.irrigon.or.us/resolutions/) have their own
+publication keys in `LocalIrrigon`. The city directory labels and page
+counts are evidence of what was collected. They do not establish which
+version applies today.
+
+The [publication section table](publication-sections.csv) includes the
+older repeated-heading candidates, numbered headings followed by likely
+body text, and Irrigon title headings. A section can include neighboring
+material when headings are missing. Verify the cited range against the PDF,
+especially for OCR and tables. The [directory check](local-directories.csv)
+and its [links](local-directory-links.csv) retain the original December 13
+source search. Links require review before inclusion.

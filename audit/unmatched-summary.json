@@ -572,6 +572,17 @@
       "reporter_no_match": 0,
       "zoning_chapter_only": 0
     },
+    "CityIrrigon": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "federal_no_match": 0,
+      "missing_body": 0,
+      "no_match": 141,
+      "other_edition_only": 0,
+      "reporter_no_match": 0,
+      "zoning_chapter_only": 0
+    },
     "CityJacksonville": {
       "administrative_history": 0,
       "archive_no_match": 0,
@@ -2680,6 +2691,17 @@
       "federal_no_match": 0,
       "missing_body": 0,
       "no_match": 26,
+      "other_edition_only": 0,
+      "reporter_no_match": 0,
+      "zoning_chapter_only": 0
+    },
+    "LocalIrrigon": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "federal_no_match": 0,
+      "missing_body": 0,
+      "no_match": 93,
       "other_edition_only": 0,
       "reporter_no_match": 0,
       "zoning_chapter_only": 0
@@ -6667,7 +6689,7 @@
       "zoning_chapter_only": 74
     }
   },
-  "snapshot": 175854,
+  "snapshot": 176088,
   "upstream": 1708,
-  "total": 177562
+  "total": 177796
 }

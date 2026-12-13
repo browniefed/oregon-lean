@@ -241,3 +241,27 @@ language following a date. Approval, operation, repeal and emergency
 wording are distinct signals. [Historical ranges](historical-sections.csv)
 use archive catalogue dates and offsets in extracted text. Check the original
 pages for deletions, tables of contents, OCR errors and later amendments.
+
+## Working through the 0.6.0 review files
+
+Use the [seven-workstream summary](progress.md) to locate source gaps and
+the [snapshot manifest](snapshot.json) to verify the edition. Use the
+[full unmatched file](unmatched.csv) as the baseline. The [Irrigon
+additions](new-unmatched-v0.6.0.csv) are a release-to-release comparison
+with 0.5.0. They have the same columns. No prior occurrence was removed.
+
+[Additional clues](citation-leads.csv) join observations to numbering paths,
+diagnostic findings or an edition containing the OAR number. [Municipal
+publication candidates](publication-leads.csv) match a printed heading in
+the same jurisdiction. Some candidates are references in their own source
+document or a table of contents. Check whether the context actually refers
+to that provision. Each `unmatchedRow` is a one-based record in the full
+unmatched CSV, excluding the header. Load the files with a CSV reader to
+preserve embedded newlines. Row numbers are edition-specific.
+
+[ORS changes](ors-timeline.csv) use the same one-based convention for
+`amendmentRow` in [amendments](amendments.csv). Dates describe the chapter
+as printed. A blank date requires review. Consult the original chapter for
+effective and operative dates of individual sections. The [numbering
+index](ors-numbering.csv) stops when the evidence branches, cycles or
+suggests reuse. It never silently substitutes a new number.

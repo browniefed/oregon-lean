@@ -19,7 +19,47 @@ DATE = re.compile(
 EVENTS = ["approval", "effective_date", "takes_effect", "operational_clause", "repeal_clause"]
 
 
+# Some measures print a declaration of effect instead of the usual date footer.
+# Require an affirmative vote and the actual in-force date, never the date of
+# the election or the date of the Governor's proclamation alone.
+CALENDAR = r"(" + "|".join(MONTHS) + r")\s+(\d{1,2}),\s*(\d{4})\b"
+DECLARATION = re.compile(
+    r"full\s+force\s+and\s+effect\s+(?:as\s+provided\s+in\s+.{1,108}?Constitution\s+\(i\.e\.,\s+)?on\s+"
+    + CALENDAR,
+    re.S | re.I,
+)
+SECTION_DATE = re.compile(
+    r"Effective date for Sections?\s+[\d,\s]+(?:and\s+\d+(?:\s+to\s+\d+)?\s+)?" + CALENDAR, re.I
+)
+
+
+def special_dates(text):
+    for pattern, event in [
+        (DECLARATION, "effective_date"),
+        (SECTION_DATE, "section_effective_date"),
+    ]:
+        for m in pattern.finditer(text):
+            if len(text) - m.start() > 1800:
+                continue
+            if pattern is DECLARATION:
+                before = " ".join(
+                    text[max(0, m.start() - 520) : m.start()].replace("-\n", "").lower().split()
+                )
+                if (
+                    "proclamation of the governor" not in before
+                    or "affirmative majority" not in before
+                ):
+                    continue
+            try:
+                date = dt.date(int(m[3]), MONTHS.index(m[1].title()) + 1, int(m[2]))
+            except ValueError:
+                continue
+            context = " ".join(text[max(0, m.start() - 160) : m.end() + 120].split())
+            yield event, date.isoformat(), m.start(), m[0], context
+
+
 def extract(s):
+    yield from special_dates(s)
     for m in DATE.finditer(s):
         try:
             d = dt.date(int(m[4]), MONTHS.index(m[2].title()) + 1, int(m[3]))
@@ -71,7 +111,9 @@ def main():
                             dates[row["citation"]].add(date)
                             tail = t[offset + len(match) :]
                             if re.search(
-                                r"referendum|do not take effect|rejected by the voters", tail, re.I
+                                r"referendum|do not take effect|rejected by the voters|\bHowever,|enjoining|overturn(?:ed)? the veto",
+                                tail,
+                                re.I,
                             ):
                                 notes[row["citation"]] = "review_following_note"
                         w.writerow(

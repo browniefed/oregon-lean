@@ -43,6 +43,38 @@ def edges(book, row):
             )
 
 
+def evidence(db, track):
+    """Versioned audit lookups. Preserve original row order and every occurrence."""
+    db.execute("CREATE TABLE evidence(topic TEXT, key TEXT, book TEXT, data TEXT)")
+    for topic, key in [
+        ("ors-timeline", "citation"),
+        ("ors-numbering", "citation"),
+        ("commencements", "chapter"),
+        ("commencement-gaps", "chapter"),
+        ("findings", "target"),
+        ("amendments", "source"),
+        ("unmatched", "target"),
+    ]:
+        path = OUT / (topic + ".csv")
+        track(path)
+        with path.open() as f:
+            for i, row in enumerate(csv.DictReader(f), 1):
+                if topic == "unmatched":
+                    row["unmatchedRow"] = i
+                if topic == "amendments":
+                    row["amendmentRow"] = i
+                db.execute(
+                    "INSERT INTO evidence VALUES(?,?,?,?)",
+                    (
+                        topic,
+                        row[key],
+                        row.get("book", ""),
+                        json.dumps(row, ensure_ascii=False, separators=(",", ":")),
+                    ),
+                )
+    db.execute("CREATE INDEX evidence_lookup ON evidence(topic,key)")
+
+
 def build(db):
     db.executescript(
         """
@@ -61,6 +93,7 @@ def build(db):
         stat = p.stat()
         db.execute("INSERT INTO inputs VALUES(?,?,?)", (str(p), stat.st_size, stat.st_mtime_ns))
 
+    evidence(db, track)
     mapping = places()
     track(OUT / "cities.csv")
     track(OUT / "counties.csv")
@@ -114,7 +147,7 @@ def build(db):
       CREATE INDEX filtered ON entries(book);
       CREATE INDEX outgoing ON refs(origin);
       CREATE INDEX incoming ON refs(target,scope);
-      PRAGMA user_version=1;
+      PRAGMA user_version=2;
     """
     )
     db.commit()

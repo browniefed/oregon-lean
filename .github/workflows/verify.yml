@@ -37,9 +37,12 @@ jobs:
           python tools/municipal_review.py
           python tools/reporter_leads.py
           python tools/diagnostics.py
+          python tools/local_evidence.py
+          python tools/lineage.py
+          python tools/map_codes.py
           python tools/report.py
           python tools/verify.py
-          git diff --exit-code --stat -- audit Metro/Historical.jsonl supplements/locus/review
+          git diff --exit-code --stat -- audit Metro/Historical.jsonl Metro/Publications.jsonl supplements/locus/review
       - name: Exercise the public API
         run: |
           python tools/index_law.py

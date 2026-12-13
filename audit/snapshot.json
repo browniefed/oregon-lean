@@ -1,0 +1,76 @@
+{
+  "version": "0.6.0",
+  "indexSchema": 2,
+  "coreBooks": 802,
+  "coreRecords": 417329,
+  "jurisdictions": 277,
+  "dedicatedCodeText": 164,
+  "reviewFiles": {
+    "jurisdictions": {
+      "path": "audit/jurisdictions.csv",
+      "records": 277,
+      "sha256": "cb61bd207318c5ba8b3de44fee22ba49ec0678f235a094f528e1076ff34d07f0"
+    },
+    "jurisdiction-review": {
+      "path": "audit/jurisdiction-review.csv",
+      "records": 150,
+      "sha256": "7c60ae9fb33891b2558d8cc3da6f0432e3dfcc99ce24e660fbf2699fd1429c35"
+    },
+    "publication-sections": {
+      "path": "audit/publication-sections.csv",
+      "records": 10064,
+      "sha256": "7546348317904f39a64574f229fab1cfe86c7aaf22191a427b08dfb95defdd0b"
+    },
+    "publication-leads": {
+      "path": "audit/publication-leads.csv",
+      "records": 9405,
+      "sha256": "9a86164515de6ba2660a35f8edbfd4bd79454faae55bce231fd02d3e6cde29a6"
+    },
+    "irrigon-titles": {
+      "path": "audit/irrigon-titles.csv",
+      "records": 10,
+      "sha256": "e4c531c104713311e4b8b2cfc55631ec4c3bca451b86bbe958ef63bc69543aa3"
+    },
+    "portland-map-review": {
+      "path": "audit/portland-map-review.csv",
+      "records": 7,
+      "sha256": "5b4cff3e255995f29f96a2fa30535e9681d8b0cb3c525629c72e8817877c1a63"
+    },
+    "ors-timeline": {
+      "path": "audit/ors-timeline.csv",
+      "records": 52366,
+      "sha256": "ab0c5948902f3c38dcc4b44146733b41bb9bfc91cb02ebc2a939a42e2c233b73"
+    },
+    "ors-numbering": {
+      "path": "audit/ors-numbering.csv",
+      "records": 8594,
+      "sha256": "ee3be391641447cd24a36800a7750fc34d50d048bc98735ae19ebbef281497ed"
+    },
+    "commencement-gaps": {
+      "path": "audit/commencement-gaps.csv",
+      "records": 26,
+      "sha256": "f8f977ad918dcbb27592a1d0db5533a4cd9cc497377bc63f99ce9868b85cf115"
+    },
+    "unmatched": {
+      "path": "audit/unmatched.csv",
+      "records": 177796,
+      "sha256": "c5b1e3904096d70f56c0c50dca8f7ff4c5de20e008e760e789d26976d143b648"
+    },
+    "findings": {
+      "path": "audit/findings.csv",
+      "records": 9731,
+      "sha256": "24709038d2fdc27da62b98acee563f02e8b4502c532d11771f5595cdee710eee"
+    },
+    "citation-leads": {
+      "path": "audit/citation-leads.csv",
+      "records": 3149,
+      "sha256": "6be028ad0e856d694467fd7fa87335776d9ba4ff07f8ffc3328f752245f130fc"
+    },
+    "definition-links": {
+      "path": "audit/definition-links.csv",
+      "records": 3846,
+      "sha256": "33de12d0455b0e6e6492e6191672ef0f64d7ca2b71f6e59cc86724abc15d374e"
+    }
+  },
+  "warning": "Counts describe this edition. Verify current law and source terms independently."
+}

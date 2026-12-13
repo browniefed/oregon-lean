@@ -1,3 +1,4 @@
+import Oregon.Assessment
 import Metro.Lebanon
 import Oregon.Rent
 import Oregon.Authority
@@ -33,6 +34,9 @@ def decideInput (j : Json) : Except String Json := do
     let links : Array Authority.Link ← param j "links"
     return Json.mkObj [("result", toJson (Authority.dependent (← param j "day") version links)),
       ("citations",toJson ((links.map (·.citation)).push version.rule.citation))]
+  | "authorityReview" => return (Assessment.review (← param j "day")
+      (← param j "versions") (← param j "evidence"))
+  | "constraintSet" => Assessment.windows (← param j "base") (← param j "exception")
   | "asOf" =>
     let versions : Array Authority.Version ← param j "versions"
     let day : Nat ← param j "day"

@@ -11,7 +11,60 @@ from pdftext import digest
 from audit import OUT, ROOT, VENDOR, jurisdiction, located_rows, scope
 
 
+def check_joins():
+    """Cross-check one-based rows after additions anywhere in the source tables."""
+    by_row = defaultdict(list)
+    scopes = {
+        r[k]: r["place"]
+        for r in table("jurisdictions")
+        for k in ("codeBook", "publicationBook", "archiveBook")
+        if r[k]
+    }
+    places = {
+        (r["place"], r["number"], r["document"], r["start"], r["stop"], r["url"])
+        for r in table("publication-sections")
+    }
+    for name in ("citation-leads", "publication-leads"):
+        for r in table(name):
+            by_row[int(r["unmatchedRow"])].append((r["book"], r["source"], r["target"]))
+            if name == "publication-leads":
+                assert (
+                    r["place"],
+                    r["number"],
+                    r["document"],
+                    r["start"],
+                    r["stop"],
+                    r["url"],
+                ) in places
+                if r["book"] in scopes:
+                    assert scopes[r["book"]] == r["place"]
+                assert r["number"] == (
+                    r["target"] if r["match"] == "exact_number" else r["target"][:-1]
+                )
+    for i, r in enumerate(table("unmatched"), 1):
+        for identity in by_row.pop(i, []):
+            assert identity == (r["book"], r["source"], r["target"])
+    assert not by_row
+    timeline = {int(r["amendmentRow"]): r for r in table("ors-timeline")}
+    flags = {r["chapter"]: r["issue"] for r in table("commencement-gaps")}
+    dates = {
+        (r["chapter"], r["date"]) for r in table("commencements") if r["event"] == "effective_date"
+    }
+    for i, change in enumerate(table("amendments"), 1):
+        if change["event"] == "timing_clause" or not change["source"].startswith("Or Laws "):
+            continue
+        obs = timeline.pop(i)
+        assert obs["citation"] == change["target"] and obs["chapter"] == change["source"]
+        assert all(obs[key] == change[key] for key in ("event", "url", "offset"))
+        if obs["chapter"] in flags:
+            assert obs["dateReview"] == flags[obs["chapter"]] and not obs["chapterDate"]
+        else:
+            assert (obs["chapter"], obs["chapterDate"]) in dates
+    assert not timeline
+
+
 def verify():
+    check_joins()
     tables = {p.parent.name for p in ROOT.glob("*/manifest.json")}
     session_sources = {}
     for name in tables:
@@ -65,6 +118,7 @@ def verify():
         ("defined-terms", "citation", "offset", "term"),
         ("definition-links", "citation", "offset", "term"),
         ("historical-sections", "document", "start", "number"),
+        ("publication-sections", "document", "start", "number"),
     ]:
         for r in table(report):
             traces[(r["file"], int(r["line"]))].append(

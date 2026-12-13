@@ -314,5 +314,59 @@ def point(longitude, latitude):
     )
 
 
+# Oregon Water Resources Department public view. Participating counties only.
+OWRD = "https://gis.wrd.state.or.us/server/rest/services/tax/Tax_Lots_Public_View_WGS84/FeatureServer/2"
+LOT_FIELDS = ("county_name", "maptaxlot", "taxlot", "effective_date", "last_update_date")
+
+
+def public_counties():
+    rows = query(
+        OWRD,
+        where="1=1",
+        outFields="county_name",
+        returnDistinctValues="true",
+        returnGeometry="false",
+    )
+    return sorted(
+        {r["attributes"]["county_name"] for r in rows if r["attributes"].get("county_name")}
+    )
+
+
+def oregon_parcel(longitude, latitude):
+    """Query a public county polygon, then regional and statewide zones. Never resolve by centroid."""
+    geometry = point_geometry(longitude, latitude)
+    result = dict(
+        source=OWRD,
+        observedAt=datetime.now(timezone.utc).isoformat(),
+        warning="Participating counties only. Intersections may include neighboring designations. Verify legal lot, authority and map date.",
+    )
+    try:
+        lots = query(
+            OWRD,
+            geometry=geometry,
+            geometryType="esriGeometryPoint",
+            inSR=4326,
+            spatialRel="esriSpatialRelIntersects",
+            outFields=",".join(LOT_FIELDS),
+            returnGeometry="true",
+            outSR=4326,
+        )
+        candidates = [{k: row["attributes"].get(k) for k in LOT_FIELDS} for row in lots]
+        if len(lots) != 1:
+            return dict(
+                result, status="ambiguous" if lots else "no_lot_reported", candidates=candidates
+            )
+        rings = (lots[0].get("geometry") or {}).get("rings")
+        if not rings or not candidates[0]["county_name"] or not candidates[0]["maptaxlot"]:
+            return dict(result, status="incomplete_lot")
+    except (requests.RequestException, ValueError, KeyError, TypeError):
+        return dict(result, status="unavailable")
+    polygon = dict(rings=rings, spatialReference={"wkid": 4326})
+    layers = intersections(
+        json.dumps(polygon, separators=(",", ":")), "esriGeometryPolygon", REGIONAL
+    )
+    return dict(result, status="review", lot=candidates[0], geometry=polygon, layers=layers)
+
+
 if __name__ == "__main__":
     print(json.dumps(lookup(address="1120 SW 5th Ave", city="Portland"), indent=2))

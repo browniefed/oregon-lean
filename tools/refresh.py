@@ -14,13 +14,31 @@ from pathlib import Path
 
 import generate
 import requests
-from fetch import CITY, ors_url
+from fetch import CITY, FORMER, LEG, ors_url
 from lxml import html
 from pdftext import digest
 
 CORPUS = Path("Portland/Corpus")
 REVIEW = Path("dist/refresh")
-CHAPTERS = ("90", "197A")
+ORS_INDEX = LEG + "/Pages/ORS.aspx"
+
+
+def chapters():
+    sources = json.loads((CORPUS / "Statutes/manifest.json").read_text())["sources"]
+    numbers = []
+    for url in sources:
+        if url == ORS_INDEX:
+            continue
+        m = re.fullmatch(re.escape(LEG) + r"/ors/ors([0-9]+)([a-z]*)\.html", url)
+        if not m:
+            raise ValueError(f"Unexpected statute URL {url}")
+        ch = str(int(m[1])) + m[2].upper()
+        if ors_url(ch) != url:
+            raise ValueError(f"Noncanonical chapter {url}")
+        numbers.append(ch)
+    if ORS_INDEX not in sources or len(set(numbers)) != 689:
+        raise ValueError("Review the statutory chapter inventory")
+    return numbers
 
 
 def jobs():
@@ -37,8 +55,46 @@ def jobs():
             if name == "code" and i == "33":
                 continue
             yield f"{folder}/{i}", f"{CITY}/{name}/{i}/{part}"
-    for ch in CHAPTERS:
-        yield "ors_html/" + ch, ors_url(ch)
+    yield "ors", ORS_INDEX
+    for ch in chapters():
+        yield ("extra/" if ch in FORMER else "ors_html/") + ch, ors_url(ch)
+
+
+def zoning_jobs(cache):
+    found = {}
+    paths = [cache / "code/33", *sorted((cache / "zoning_html").glob("*s"))]
+    if len(paths) != 10:
+        raise ValueError("Review the zoning directory")
+    for path in paths:
+        doc = html.parse(str(path))
+        count = 0
+        for a in doc.xpath('//main//a[contains(@href,".pdf")]'):
+            if not generate.clean(a.text_content()).startswith("33."):
+                continue
+            href = a.get("href")
+            if not re.fullmatch(r"/sites/default/files/[a-zA-Z0-9/_%.()-]+\.pdf", href):
+                raise ValueError("Review the zoning PDF URL " + href)
+            name = href.split("/")[-1]
+            if found.setdefault(name, href) != href:
+                raise ValueError("Ambiguous zoning filename")
+            count += 1
+        if not count and path.name != "10s":
+            raise ValueError("No chapters on " + str(path))
+    for name, href in sorted(found.items()):
+        yield "zoning_pdf/" + name, CITY + href
+
+
+def download_zoning(pool, cache):
+    results = dict([download(("code/33", CITY + "/code/33"))])
+    index = html.parse(str(cache / "code/33"))
+    directories = sorted(
+        {u for u in index.xpath("//main//a/@href") if re.fullmatch("/code/33/[0-9]+s", u)}
+    )
+    results.update(
+        pool.map(download, [("zoning_html/" + u.split("/")[-1], CITY + u) for u in directories])
+    )
+    results.update(pool.map(download, zoning_jobs(cache)))
+    return results
 
 
 def download(job):
@@ -52,7 +108,10 @@ def download(job):
         except requests.RequestException:
             if attempt == 2:
                 raise
-    if r.status_code != 200 or len(r.content) < 500 or b"<html" not in r.content.lower():
+    valid = (
+        r.content.startswith(b"%PDF-") if rel.endswith(".pdf") else b"<html" in r.content.lower()
+    )
+    if r.status_code != 200 or len(r.content) < 500 or not valid:
         raise ValueError(f"Incomplete source {url} HTTP {r.status_code}")
     p = generate.CACHE / rel
     p.parent.mkdir(parents=True, exist_ok=True)
@@ -69,15 +128,21 @@ def rows(book, root=CORPUS):
 
 
 def statutes():
-    manifest = json.loads((CORPUS / "Statutes/manifest.json").read_text())
-    generate.SOURCES.update(manifest["sources"])
-    replace = {ors_url(ch) for ch in CHAPTERS}
-    assert replace <= manifest["sources"].keys()
-    for row in rows("Statutes"):
-        if row["source"] not in replace:
-            yield row
-    for ch in CHAPTERS:
-        yield from generate.statute_chapter(ch)
+    yield from generate.statutes(chapters())
+
+
+def validate_statutes(previous, candidate):
+    old_text = {r["source"] for r in previous if r["kind"] == "text"}
+    new_text = set()
+    observed = set()
+    for row in candidate:
+        if row["kind"] == "text":
+            new_text.add(row["source"])
+        if row["kind"] in ("text", "history"):
+            observed.add(row["source"])
+    missing = (old_text - new_text) | ({ors_url(ch) for ch in chapters()} - observed)
+    if missing:
+        raise ValueError(f"Statute contents missing or replaced by headings in {sorted(missing)}")
 
 
 def inventory(records):
@@ -91,7 +156,7 @@ def inventory(records):
 def delta(book, before, after):
     for key in sorted(set(before) | set(after)):
         a, b = before.get(key, []), after.get(key, [])
-        if a != b:
+        if sorted(a) != sorted(b):
             yield dict(
                 book=book,
                 citation=key,
@@ -148,24 +213,39 @@ def report():
 def stage(cache):
     generate.CACHE = cache
     generate.OUT = REVIEW / "candidate/Portland/Corpus"
-    with ThreadPoolExecutor(2) as pool:
+    with ThreadPoolExecutor(3) as pool:
         inputs = dict(
             pool.map(download, [(s + ".index", CITY + "/" + s) for s in ("code", "charter")])
         )
         inputs.update(pool.map(download, jobs()))
+        inputs.update(download_zoning(pool, cache))
+    assemble(cache, inputs)
+
+
+def assemble(cache, inputs):
+    Path(".sources/pdftext").mkdir(parents=True, exist_ok=True)
+    generate.CACHE = cache
+    generate.OUT = REVIEW / "candidate/Portland/Corpus"
     (REVIEW / "inputs.json").write_text(json.dumps(inputs, indent=2) + "\n")
     generate.BOOKS["Statutes"] = statutes
     changes = []
-    for book in ["CityCode", "Charter", "Statutes"]:
+    for book in ["CityCode", "Charter", "Statutes", "Zoning"]:
         generate.generate(book, candidate=True)
         expected = set(json.loads((CORPUS / book / "manifest.json").read_text())["sources"])
-        good = {r["source"] for r in rows(book, generate.OUT) if r["kind"] == "text"}
-        if book == "Statutes" and any(ors_url(ch) not in good for ch in CHAPTERS):
-            raise ValueError("No statutory sections detected in an updated chapter")
-        if book != "Statutes":
+        if book == "Zoning":
+            published = list(rows(book, generate.OUT))
+            if not published or any(
+                r["source"] not in inputs or len(r["text"]) < 30 for r in published
+            ):
+                raise ValueError("Incomplete zoning chapter")
+        elif book == "Statutes":
+            validate_statutes(rows(book), rows(book, generate.OUT))
+        else:
             if not expected.issubset(inputs):
                 raise ValueError("Portland directory changed")
             for p in cache.glob("code/*" if book == "CityCode" else "articles/*"):
+                if p.name == "33":
+                    continue
                 doc = html.parse(str(p))
                 deleted = (
                     book == "Charter"
@@ -178,7 +258,11 @@ def stage(cache):
     (REVIEW / "changes.json").write_text(json.dumps(changes, indent=2) + "\n")
     baseline()
     summary = dict(
-        downloads=len(inputs), changes=Counter(c["change"] for c in changes), humanReview=True
+        downloads=len(inputs),
+        statuteChapters=len(chapters()),
+        zoningDocuments=len(published),
+        changes=Counter(c["change"] for c in changes),
+        humanReview=True,
     )
     (REVIEW / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     print(summary)

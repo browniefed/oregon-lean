@@ -62,6 +62,7 @@ python tools/metro.py
 python tools/sections.py
 python tools/structure.py
 python tools/city_sources.py
+python tools/irrigon.py --fetch
 python tools/codes.py
 python tools/zones.py
 python tools/models.py
@@ -80,8 +81,17 @@ python tools/transport.py
 python tools/catalog.py
 python tools/local_structure.py
 python tools/compare.py
+python tools/history.py
+python tools/events.py
+python tools/definitions.py
+python tools/archive_sections.py
 python tools/audit.py
 python tools/municipal_review.py
+python tools/reporter_leads.py
+python tools/diagnostics.py
+python tools/local_evidence.py
+python tools/lineage.py
+python tools/map_codes.py
 python tools/report.py
 python tools/verify.py
 lake build
@@ -211,10 +221,16 @@ one edition. Ignore local SQLite indexes and compiled files when distributing.
 
 ## Staging and release comparisons
 
-`python tools/refresh.py` downloads Portland code and Charter HTML plus ORS
-chapters 90 and 197A. It stages candidates and a copy of the baseline audit
-in the ignored output directory. Title 33 PDFs require separate ingestion.
-The [weekly workflow](../.github/workflows/refresh.yml) installs the three
+`python tools/refresh.py` stages the Portland code, Charter, Title 33 zoning
+PDFs and all 689 ORS chapter files, including former provisions. It compares
+the published volume counts and checks for missing bodies. Every duplicate
+record is counted. Reordering equal sets of records does not count as a text
+change. The baseline stays under the ignored output directory.
+`python tools/watch_local.py` reviews one directory per outstanding code
+collection, records the HTTP result and saves possible links under
+`dist/local-review`. It never follows embedded links. A state profile alone
+is flagged for further research. Check any new links before ingestion.
+The [weekly workflow](../.github/workflows/refresh.yml) installs the four
 candidate books only in a disposable checkout, regenerates structure and
 audit tables, then runs Lean and retains a review artifact. Review changed
 source hashes, additions, edits, deletions, newly unmatched occurrences and
@@ -251,3 +267,17 @@ and [selected adoption flags](local-adoptions.csv) from its
 Review these links and adoption dates when changing editions. The alert scan
 is scoped to the printed 2026 dates. It does not automatically discover new
 ordinances.
+
+
+## Municipal publications and audit indexes
+
+The [Irrigon inputs](irrigon-links.json) are a snapshot of the city code,
+charter, ordinance and resolution directories. Fetch these links before
+building the city code books. The PDF readers and macOS Vision fallback
+preserve the OCR distinction for the registers. Check source dates, new
+links and PDF warnings before refreshing the title inventory.
+`python tools/local_evidence.py` regenerates the municipal section ranges
+and jurisdiction inventories. `python tools/lineage.py` uses the session
+dates, amendment observations, unmatched occurrences and diagnostic tables.
+Run both before the report, integrity check and SQLite rebuild. The directory
+check CSVs in this release retain the initial search before importing Irrigon.

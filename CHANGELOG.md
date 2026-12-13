@@ -1,6 +1,17 @@
 # Oregon Lean releases
 
-## Unreleased
+## 0.6.0 · December 13, 2026
+
+* Added nine [Irrigon code titles](audit/irrigon-titles.csv), a charter and
+  181 ordinances and resolutions. Recorded the unavailable title and extraction
+  warnings. Indexed 10,064 municipal publication ranges across 52 cities.
+* Added [authority and constraint proofs](Oregon/Assessment.lean), an
+  [ORS timeline](audit/ors-timeline.csv), numbering paths and citation leads.
+  Nine additional chapter dates were recovered from printed declarations.
+* Expanded the [JSON interface](API.md) and county parcel queries. Rebuild
+  the SQLite index for schema 2. The [weekly workflow](.github/workflows/refresh.yml)
+  now stages all 689 ORS chapter files and Portland zoning PDFs and checks
+  outstanding local directories.
 
 * Added [Portland parcel containment](API.md#live-map-evidence), coordinate
   lookup and a [review file](audit/portland-map-review.csv) for map symbols

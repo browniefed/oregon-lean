@@ -11,6 +11,7 @@ from pathlib import Path
 from city_sources import ROOT, cached, roster
 from discover import extra, info, priority, textname
 from generate import BOOKS, CONTROL, SOURCES, clean, generate, record
+from irrigon import DIRECTORY, LINKS
 from local_headings import candidates
 from pdftext import digest
 from scans import pages
@@ -36,6 +37,7 @@ def sources():
             if city == "Dufur" and "2003" in u:
                 label = "Draft " + label
             d[city].setdefault(u, ["", label[:200]])
+    d["Irrigon"].update({u: v for u, v in LINKS.items() if v[0] != DIRECTORY})
     d["Gilliam County"] = {
         "https://cms3.revize.com/revize/gilliamnew/7.26.2022-GILLIAM%20COUNTY%20ZONING%20AND%20LAND%20DEVELOPMENT%20ORDINANCE.pdf": [
             "",
@@ -46,6 +48,10 @@ def sources():
 
 
 def selected(url, parent, label):
+    # Register entries can enact a process for applications or amend a map.
+    # These are numbered enactments and the charter linked directly by the city.
+    if url in LINKS and parent == LINKS[url][0] and parent != DIRECTORY:
+        return True
     if label == "homepage":
         return False
     title = (label + " " + textname(url)).replace("_", " ")

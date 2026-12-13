@@ -1,20 +1,48 @@
 # Seven workstreams in Oregon Lean
 
-Each workstream has working code or data. A successful build checks the encoded definitions and the integrity of the records. Completeness, currency and legal interpretation require separate review.
+The seven workstreams have executable or reproducible deliverables in 0.6.0.
+The [snapshot manifest](snapshot.json) records counts and checksums.
+The final column identifies evidence or decisions that require independent
+review. No build result certifies statewide completeness or legal effect.
 
-| Area | Verified in this edition | Remaining work |
+| Area | Delivered and checked | Human investigation |
 |---|---|---|
-| 1. Legal coverage | [800 core books](coverage.md) cover state publications and selected local, regional, judicial, agency, building, district and federal materials. [32 counties](counties.csv) and [131 cities](cities.csv) have some dedicated code text. | Obtain current codes for Deschutes, Douglas, Harney and Polk counties and 110 cities. Check 10,645 missing city bodies and 40 county entries. Verify completeness and editions everywhere, including incorporated standards and later judicial treatment. |
-| 2. Parcel zoning | [Parcel queries](../API.md#live-map-evidence) check Portland boundary and zone containment and distinguish touch-only neighbors. [Map symbols](portland-map-codes.csv) link to zoning chapters. [Infill checks](../Portland/Title33/Infill.lean) add floor area, visitability and the Constrained Sites overlay to selected base standards. | Resolve [county and historical designations](portland-map-review.csv), split lots, legal lot boundaries, effective maps, other overlays, district rules and exceptions. Add parcel services and standards beyond Portland. |
-| 3. Authority and conflicts | [Lean rules](../Oregon/Authority.lean) check supplied dependencies, a state rent-control restriction and mutually exclusive windows. The [resolver](../Oregon/Review.lean) also checks supplied priority and federal housing facts. | Establish applicability, controlling authority, delegation and interpretation for each rule and fact pattern. |
-| 4. Historical law | [Session acts](session-chapters.csv), [date evidence](commencements.csv), [amendments](amendments.csv), [rule comparisons](rule-changes.csv) and [local historical sections](historical-sections.csv) are searchable or indexed. | Resolve [35 date reviews](commencement-gaps.csv). Consolidate section histories, operative clauses, referenda, transition rights and local repeals. |
-| 5. Drafting review | [Unmatched occurrences](unmatched.csv), [prioritized findings](findings.csv), [definition chains](definition-links.csv) and [reporter leads](reporter-leads.csv) retain sources. | Compare original pages and editions, verify responsible offices and test conditional conflicts and unreachable exceptions individually. |
-| 6. Downstream use | The [JSON interface](../API.md) and Lean library support lookup, cross-references, selected proofs and versioned snapshots. | Extend rule coverage and backwards-compatibility testing. Only specific properties have proofs. |
-| 7. Publication updates | [Daily monitoring](../.github/workflows/monitor.yml), [weekly candidate builds](../.github/workflows/refresh.yml) and [tag checks](../.github/workflows/verify.yml) are configured. | Expand staged regeneration beyond Portland HTML and ORS chapters 90 and 197A. Review changed sources, extraction failures and legal effects before publishing. |
+| 1. Legal coverage | [802 books](coverage.md), [277 local scopes](jurisdictions.csv), [10,064 municipal PDF section candidates](publication-sections.csv) across 52 cities. Nine [Irrigon titles](irrigon-titles.csv) and 182 additional publications join the core. | [Local gaps](jurisdiction-review.csv) include 109 cities and four counties without dedicated core code text, 10,685 missing entries and the incomplete Irrigon title set. Compare editions, OCR, incorporated standards and court treatment. |
+| 2. Parcel zoning | [Portland containment and infill](../API.md#portland-site-checks), [public county polygons](../API.md#oregon-county-parcels), statewide and regional zoning intersections, and [map symbol tracing](portland-map-codes.csv). | Confirm parcel and legal lot equivalence, dates, exceptions, split zones and [map ambiguities](portland-map-review.csv). OWRD reported 13 participating counties during this check. Additional county service agreements and local rules vary. |
+| 3. Authority and conflicts | [Lean assessment](../Oregon/Assessment.lean) checks active versions, scoped dependencies, cycles, displacement and incompatible conditions. Favorable results require unresolved issues to be absent. | Establish the common fact pattern, legal priority, relationship evidence, interpretation and controlling versions. |
+| 4. Historical law | [52,366 change observations](ors-timeline.csv) link to chapter evidence. [8,594 numbering paths](ors-numbering.csv) preserve branches and possible reuse. [Historical sections](historical-sections.csv) retain their source editions. | [26 commencement cases](commencement-gaps.csv) need section-specific or external evidence. Review operative clauses, later enactments, election results and judicial orders before constructing law in force. |
+| 5. Drafting review | [Unmatched occurrences](unmatched.csv), [additional leads](citation-leads.csv), [findings](findings.csv), [definitions](definition-links.csv) and [reporter leads](reporter-leads.csv) retain distinct evidence. The interval checker can test a proposed exception against all base conditions. | Compare the original pages and responsible offices. A candidate match does not correct the printed citation. |
+| 6. Downstream use | [Lean library](../README.md#use-from-another-project), [JSON actions](../API.md), versioned SQLite schema 2 and [offline regressions](../tools/test_evidence.py). | Validate actual consumer facts, scope, version selection, attribution and intended use. Only specific properties have proofs. |
+| 7. Publication updates | [Daily monitoring](../.github/workflows/monitor.yml), [weekly regeneration](../.github/workflows/refresh.yml) of city code, Charter, zoning PDFs and all 689 ORS chapter files, and [release checks](../.github/workflows/verify.yml). | Review all staged changes before publication. Other publishers still require source-specific ingestion. See the [directory checks](local-directories.csv) and [candidate links](local-directory-links.csv). |
+
+## How to use the review files
+
+Start with the [jurisdiction queue](jurisdiction-review.csv) for sources and
+the [citation queue](findings.csv) for possible drafting problems. On
+December 13, 2026 the initial 114 local directory checks yielded 32 pages
+with candidate links, two PDFs, seven pages for inspection, 58 unavailable
+responses and 15 state profiles without a local directory. These checks
+precede the Irrigon import. The city listed ten titles. Its Title 3 link
+returned HTTP 403 and the Title 10 PDF emitted extraction warnings.
+
+The [OWRD public service](https://gis.wrd.state.or.us/server/rest/services/tax/Tax_Lots_Public_View_WGS84/FeatureServer/2)
+provides participating-county geometry for review. Query `parcelCounties`
+for current service coverage. No parcel polygons or owner records are
+bundled in the collection.
+
+## Citation changes in 0.6.0
+
+All [234 new occurrences](new-unmatched-v0.6.0.csv) come from Irrigon.
+The [municipal PDF leads](publication-leads.csv) identify 139 exact printed
+numbers and 22 possible parent sections among those occurrences. The other
+73 have no candidate in this index. Across all jurisdictions the same search
+found one or more candidates for 7,679 occurrences. The [separate evidence
+table](citation-leads.csv) covers 3,149 occurrences with a diagnostic,
+statute numbering path or OAR edition lead. The tables may overlap.
 
 ## Review progress in 0.5.0
 
-[Candidate texts](../supplements/locus/review/README.md) cover 5,118 of 10,679 distinct missing local section numbers. Verify the [29 alerts](../supplements/locus/review/edition-alerts.csv) first. Check the first-party sources before treating any lead as current. The 110 cities without core code text include Hood River and St. Helens, which have secondary LOCUS records. This leaves 108 cities without dedicated code text across either collection.
+[Candidate texts](../supplements/locus/review/README.md) cover 5,118 of 10,679 distinct missing local section numbers. Verify the [29 alerts](../supplements/locus/review/edition-alerts.csv) first. Check the first-party sources before treating any lead as current. In 0.5.0 the 110 cities without core code text include Hood River and St. Helens, which have secondary LOCUS records. This leaves 108 cities without dedicated code text across either collection.
 
 ## Coverage changes in 0.3.0 and 0.4.0
 

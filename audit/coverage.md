@@ -1,6 +1,6 @@
 # Snapshot inventory
 
-The core collection contains **417,137 records in 800 books**. A record may be a heading, link, historical entry, different edition, probable PDF section or complete document. Do not add these counts to estimate the number of laws.
+The core collection contains **417,329 records in 802 books**. A record may be a heading, link, historical entry, different edition, probable PDF section or complete document. Do not add these counts to estimate the number of laws.
 
 The bundled [LOCUS collection](../supplements/locus/README.md) adds **42,106 records in 32 books** under CC BY-NC 4.0. Its [separate audit](../supplements/locus/unmatched.csv) contains 8,144 unmatched occurrences. Editions overlap. The counts below describe the core collection.
 
@@ -8,7 +8,7 @@ The [municipal comparison](../supplements/locus/review/README.md) found candidat
 
 The Legislature lists 12,448 chapters in 40 sessions from 1999 through 2026. The snapshot includes 12,448 of those chapter texts. See the [session counts](sessions.csv), [individual chapters](session-chapters.csv) and [extraction issues](session-issues.csv).
 
-The [unmatched export](unmatched.csv) has **177,562 rows**, including 175,854 detected occurrences in these books and 1,708 separately labeled findings from lean-us-law. The two sources can overlap.
+The [unmatched export](unmatched.csv) has **177,796 rows**, including 176,088 detected occurrences in these books and 1,708 separately labeled findings from lean-us-law. The two sources can overlap.
 
 ## Coverage by place
 
@@ -16,9 +16,9 @@ The [city inventory](cities.csv) covers 241 cities. The [county inventory](count
 
 | Measure | Cities |
 |---|---:|
-| Municipal code text, including partial snapshots | 131 |
-| Local publications with extracted text | 74 |
-| One or both of the above | 178 |
+| Municipal code text, including partial snapshots | 132 |
+| Local publications with extracted text | 75 |
+| One or both of the above | 179 |
 | Historical planning text from the university archive | 215 |
 | ODOT transportation planning text | 230 |
 | Any of the four text sources | 239 |
@@ -28,7 +28,7 @@ Cities without their own embedded document text include Granite, Lonerock. See t
 
 The categories overlap. A single section qualifies for the first row. Plans, resolutions and a chapter of a code do not establish complete or current municipal law. Zone labels have no parcel geometry.
 
-The city PDF index includes 1,271 [candidate sections](city-headings.csv). The [zoning crosswalk](zoning.csv) contains 2,761 distinct combinations of published attributes. Consult the [source guide](local.md) for methods and limitations.
+The repeated-heading subset of the [municipal publication index](publication-sections.csv) includes 1,271 [candidate sections](city-headings.csv). The [zoning crosswalk](zoning.csv) contains 2,761 distinct combinations of published attributes. Consult the [source guide](local.md) for methods and limitations.
 
 Of 36 counties, **32** have some code or ordinance text in a dedicated book. The remaining counties are Deschutes County, Douglas County, Harney County, Polk County. Historical plans are listed separately. Review [county sources](county-sources.csv) and [county extraction gaps](county-gaps.csv).
 
@@ -374,6 +374,8 @@ The [reporter index](opinions.csv) and [authority register](authorities.csv) dis
 | Ione, OR | [LocalIone](../Portland/Corpus/LocalIone/manifest.json) | 1 | 1 | 26 |
 | Ione, OR | [PlansIone](../Portland/Corpus/PlansIone/manifest.json) | 3 | 3 | 7 |
 | Ione, OR | [TransportIone](../Portland/Corpus/TransportIone/manifest.json) | 1 | 1 | 7 |
+| Irrigon, OR | [CityIrrigon](../Portland/Corpus/CityIrrigon/manifest.json) | 10 | 10 | 141 |
+| Irrigon, OR | [LocalIrrigon](../Portland/Corpus/LocalIrrigon/manifest.json) | 182 | 182 | 93 |
 | Irrigon, OR | [PlansIrrigon](../Portland/Corpus/PlansIrrigon/manifest.json) | 8 | 8 | 3 |
 | Irrigon, OR | [TransportIrrigon](../Portland/Corpus/TransportIrrigon/manifest.json) | 1 | 1 | 0 |
 | Island City, OR | [LocalIslandCity](../Portland/Corpus/LocalIslandCity/manifest.json) | 3 | 3 | 12 |
@@ -861,19 +863,27 @@ A dash means the index or derived sections were excluded from the scan. A zero m
 
 | Report | Review rows |
 |---|---:|
+| [Local jurisdiction inventory](jurisdictions.csv) | 277 |
+| [Local code or body gaps](jurisdiction-review.csv) | 150 |
+| [Local references with a published heading candidate](publication-leads.csv) | 9,405 |
+| [Municipal PDF section candidates](publication-sections.csv) | 10,064 |
+| [Ambiguous or county map symbols](portland-map-review.csv) | 7 |
+| [Statutory changes with chapter date evidence](ors-timeline.csv) | 52,366 |
+| [Statutory numbering paths](ors-numbering.csv) | 8,594 |
+| [Unmatched core occurrences with additional evidence](citation-leads.csv) | 3,149 |
 | [Headings in archived development and zoning publications](historical-sections.csv) | 42,259 |
-| [Chapters needing date review](commencement-gaps.csv) | 35 |
-| [Printed chapter dates and operative clauses](commencements.csv) | 27,096 |
+| [Chapters needing date review](commencement-gaps.csv) | 26 |
+| [Printed chapter dates and operative clauses](commencements.csv) | 27,109 |
 | [Quoted definition candidates](defined-terms.csv) | 111,292 |
 | [Explicit definition references](definition-links.csv) | 3,846 |
 | [County extraction issues](county-gaps.csv) | 40 |
 | [Possible reporter volume transcription errors](reporter-leads.csv) | 166 |
-| [Follow-up on definitions, exceptions, fees and historical numbers](findings.csv) | 9,707 |
+| [Follow-up on definitions, exceptions, fees and historical numbers](findings.csv) | 9,731 |
 | [Amendment, history and timing language](amendments.csv) | 104,322 |
 | [Same-number rule comparison](rule-changes.csv) | 9,196 |
 | [Original municipal source gaps](municipal-gaps.csv) | 530 |
 | [Additional city code gaps](city-code-gaps.csv) | 10,141 |
-| [Ambiguous numbers excluded from unmatched citations](document-numbers.csv) | 102,842 |
+| [Ambiguous numbers excluded from unmatched citations](document-numbers.csv) | 105,679 |
 | [Clackamas Health Centers authority sequence](clackamas-fees.csv) | 1,393 |
 | [Portland policy retrieval or extraction issues](policy-gaps.csv) | 6 |
 | [Portland list items and duplicate labels](portland-structure.csv) | 2,239 |

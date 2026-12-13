@@ -279,6 +279,8 @@ import Portland.Corpus.TransportIndependence
 import Portland.Corpus.LocalIone
 import Portland.Corpus.PlansIone
 import Portland.Corpus.TransportIone
+import Portland.Corpus.CityIrrigon
+import Portland.Corpus.LocalIrrigon
 import Portland.Corpus.PlansIrrigon
 import Portland.Corpus.TransportIrrigon
 import Portland.Corpus.LocalIslandCity
@@ -884,7 +886,7 @@ private def places90 : Array Collection := #[
   ⟨.city "imbler", #[plansImbler, transportImbler]⟩,
   ⟨.city "independence", #[cityIndependence, localIndependence, plansIndependence, transportIndependence]⟩,
   ⟨.city "ione", #[localIone, plansIone, transportIone]⟩,
-  ⟨.city "irrigon", #[plansIrrigon, transportIrrigon]⟩,
+  ⟨.city "irrigon", #[cityIrrigon, localIrrigon, plansIrrigon, transportIrrigon]⟩,
   ⟨.city "island-city", #[localIslandCity, plansIslandCity, transportIslandCity]⟩,
   ⟨.city "jacksonville", #[cityJacksonville, plansJacksonville, transportJacksonville]⟩,
   ⟨.city "jefferson", #[cityJefferson, plansJefferson, transportJefferson]⟩,

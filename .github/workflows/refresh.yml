@@ -1,4 +1,4 @@
-name: Stage Portland and Oregon housing updates
+name: Stage Portland and Oregon statutory updates
 on:
   schedule:
     - cron: '19 14 * * 2'
@@ -22,16 +22,19 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install -r tools/requirements.txt
+      - name: Review local directories
+        run: python tools/watch_local.py
       - name: Fetch and compare publications
         run: python tools/refresh.py
       - name: Rebuild in the disposable runner
         run: |
           mkdir -p .sources
           cp -R dist/refresh/raw/. .sources/
-          for book in CityCode Charter Statutes; do
+          for book in CityCode Charter Statutes Zoning; do
             rsync -a --delete "dist/refresh/candidate/Portland/Corpus/$book/" "Portland/Corpus/$book/"
             cp "dist/refresh/candidate/Portland/Corpus/$book.lean" Portland/Corpus/
           done
+          python tools/sections.py
           python tools/structure.py
           python tools/compare.py
           python tools/history.py
@@ -43,6 +46,9 @@ jobs:
           python tools/municipal_review.py
           python tools/reporter_leads.py
           python tools/diagnostics.py
+          python tools/local_evidence.py
+          python tools/lineage.py
+          python tools/map_codes.py
           python tools/report.py
           git diff --stat > dist/refresh/files.txt
           git diff -- Portland/Structure Oregon/Supplement.lean > dist/refresh/definitions.patch
@@ -65,6 +71,7 @@ jobs:
         with:
           name: legal-change-review
           path: |
+            dist/local-review
             dist/refresh/*.json
             dist/refresh/new-unmatched.csv
             dist/refresh/*.patch

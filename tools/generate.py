@@ -132,17 +132,22 @@ def zoning():
             yield record("PCC " + label.split()[0], label, CITY + u, text, "pdf")
 
 
-def statutes():
+def statutes(chs=None):
     index = load("ors", LEG + "/Pages/ORS.aspx")
-    chs = chapters() + FORMER
+    if chs is None:
+        chs = chapters() + FORMER
     assert len(set(chs)) == 689
+    volumes = 0
     for n in index.xpath('//*[@id="WebPartWPQ7"]//tbody[@groupstring]'):
         if n.get("id").count("_") != 1:
             continue
+        volumes += 1
         a, b, count = map(
             int, re.search(r"Chapters (\d+)-(\d+).*\((\d+)\)", n.text_content()).groups()
         )
         assert sum(a <= int(re.match(r"\d+", c).group()) <= b for c in chs) == count, (a, b)
+    if volumes != 19:
+        raise ValueError(f"Expected 19 ORS volumes, found {volumes}")
     for ch in chs:
         yield from statute_chapter(ch)
 

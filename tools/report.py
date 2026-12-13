@@ -2,6 +2,10 @@
 
 import csv
 import json
+import re
+from pathlib import Path
+
+from pdftext import digest
 
 from audit import OUT, ROOT, jurisdiction
 
@@ -128,7 +132,7 @@ def write_report():
         )
         line()
         line(
-            f"The city PDF index includes {sum(int(r['pdf_sections']) for r in cities):,} [candidate sections](city-headings.csv). The [zoning crosswalk](zoning.csv) contains {sum(1 for _ in csv_rows('zoning.csv')):,} distinct combinations of published attributes. Consult the [source guide](local.md) for methods and limitations."
+            f"The repeated-heading subset of the [municipal publication index](publication-sections.csv) includes {sum(int(r['pdf_sections']) for r in cities):,} [candidate sections](city-headings.csv). The [zoning crosswalk](zoning.csv) contains {sum(1 for _ in csv_rows('zoning.csv')):,} distinct combinations of published attributes. Consult the [source guide](local.md) for methods and limitations."
         )
         line()
         missing_counties = [r["county"] for r in counties if not int(r["code_text"])]
@@ -189,6 +193,14 @@ def write_report():
         line("| Report | Review rows |")
         line("|---|---:|")
         for name, label in [
+            ("jurisdictions", "Local jurisdiction inventory"),
+            ("jurisdiction-review", "Local code or body gaps"),
+            ("publication-leads", "Local references with a published heading candidate"),
+            ("publication-sections", "Municipal PDF section candidates"),
+            ("portland-map-review", "Ambiguous or county map symbols"),
+            ("ors-timeline", "Statutory changes with chapter date evidence"),
+            ("ors-numbering", "Statutory numbering paths"),
+            ("citation-leads", "Unmatched core occurrences with additional evidence"),
             ("historical-sections", "Headings in archived development and zoning publications"),
             ("commencement-gaps", "Chapters needing date review"),
             ("commencements", "Printed chapter dates and operative clauses"),
@@ -219,5 +231,42 @@ def write_report():
             )
 
 
+def snapshot():
+    """Publish machine-readable counts and hashes without reading the private cache."""
+    books = [json.loads(p.read_text()) for p in sorted(ROOT.glob("*/manifest.json"))]
+    places = list(csv_rows("jurisdictions.csv"))
+    reports = {}
+    for name in (
+        "jurisdictions",
+        "jurisdiction-review",
+        "publication-sections",
+        "publication-leads",
+        "irrigon-titles",
+        "portland-map-review",
+        "ors-timeline",
+        "ors-numbering",
+        "commencement-gaps",
+        "unmatched",
+        "findings",
+        "citation-leads",
+        "definition-links",
+    ):
+        path = OUT / (name + ".csv")
+        reports[name] = dict(
+            path=path.as_posix(), records=sum(1 for _ in csv_rows(path.name)), sha256=digest(path)
+        )
+    return dict(
+        version=re.search(r'(?m)^version = "([0-9.]+)"', Path("lakefile.toml").read_text())[1],
+        indexSchema=2,
+        coreBooks=len(books),
+        coreRecords=sum(b["records"] for b in books),
+        jurisdictions=len(places),
+        dedicatedCodeText=sum(bool(int(r["codeRecords"])) for r in places),
+        reviewFiles=reports,
+        warning="Counts describe this edition. Verify current law and source terms independently.",
+    )
+
+
 if __name__ == "__main__":
     write_report()
+    (OUT / "snapshot.json").write_text(json.dumps(snapshot(), indent=2) + "\n")

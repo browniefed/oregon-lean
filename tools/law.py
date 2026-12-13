@@ -6,6 +6,7 @@ import json
 import sqlite3
 import subprocess
 import sys
+from collections import defaultdict
 from functools import lru_cache
 from pathlib import Path
 
@@ -17,7 +18,7 @@ MISSING = "Run python tools/index_law.py from the repository root to build or re
 @lru_cache(maxsize=2)
 def checked(version):
     with sqlite3.connect(DB.as_uri() + "?mode=ro", uri=True) as db:
-        if db.execute("PRAGMA user_version").fetchone()[0] != 1:
+        if db.execute("PRAGMA user_version").fetchone()[0] != 2:
             raise ValueError(MISSING)
         count = 0
         for path, size, stamp in db.execute("SELECT * FROM inputs"):
@@ -39,7 +40,7 @@ def decide(q):
     if q["action"] == "facilityAmendment":
         date = datetime.date.fromisoformat(q["day"])
         q = dict(q, dateCode=date.year * 10000 + date.month * 100 + date.day)
-    if q["action"] in ("asOf", "dependent"):
+    if q["action"] in ("asOf", "dependent", "authorityReview"):
 
         def version(v):
             r = v["rule"]
@@ -85,12 +86,97 @@ def read(entry):
     return row["text"]
 
 
+def evidence(db, topic, key, book=None, limit=None, offset=0):
+    sql = "SELECT data FROM evidence WHERE topic=? AND key=?"
+    args = [topic, key]
+    if book is not None:
+        sql += " AND book=?"
+        args.append(book)
+    sql += " ORDER BY rowid"
+    if limit is not None:
+        sql += " LIMIT ? OFFSET ?"
+        args.extend((limit, offset))
+    return [json.loads(row[0]) for row in db.execute(sql, args)]
+
+
+def timeline(db, q):
+    key = q["citation"]
+    if not isinstance(key, str) or not key.startswith("ORS ") or not key[4:].strip():
+        raise ValueError("Expected an ORS section")
+    day = datetime.date.fromisoformat(q["day"]) if "day" in q else None
+    items = evidence(db, "ors-timeline", key)
+    chapters = {}
+    for r in items:
+        chapter = r["chapter"]
+        date = r["chapterDate"]
+        if day is not None:
+            r["dateStatus"] = (
+                "unknown"
+                if not date
+                else (
+                    "effective_date_reached"
+                    if datetime.date.fromisoformat(date) <= day
+                    else "before_effective_date"
+                )
+            )
+        if chapter not in chapters:
+            chapters[chapter] = dict(
+                dates=evidence(db, "commencements", chapter),
+                review=evidence(db, "commencement-gaps", chapter),
+            )
+    return dict(
+        items=items,
+        chapters=chapters,
+        numbering=evidence(db, "ors-numbering", key),
+        notes=evidence(db, "amendments", key),
+        warning="Printed changes and chapter dates only. Verify clause scope, delayed operation, referenda, numbering and later law.",
+    )
+
+
+def citation_review(db, q, limit, offset):
+    key = q["target"]
+    if not isinstance(key, str) or not key.strip():
+        raise ValueError("Expected a non-empty target")
+    book = q.get("book")
+    if not book and not key.startswith(
+        ("ORS ", "OAR ", "PCC ", "Charter ", "ORCP ", "42 USC ", "24 CFR ")
+    ):
+        raise ValueError("Supply the source book to distinguish local numbering")
+    rows = evidence(db, "unmatched", key, book, limit + 1, offset)
+    findings = defaultdict(list)
+    for row in evidence(db, "findings", key, book):
+        findings[row["book"], row["source"]].append(row)
+    local = defaultdict(list)
+    if book:
+        for lead in table("publication-leads"):
+            if lead["target"] == key and lead["book"] == book:
+                local[int(lead["unmatchedRow"])].append(lead)
+    for row in rows[:limit]:
+        row["publicationLeads"] = local[row["unmatchedRow"]]
+        row["findings"] = findings[row["book"], row["source"]]
+    return dict(
+        items=rows[:limit],
+        nextOffset=offset + limit if len(rows) > limit else None,
+        numbering=evidence(db, "ors-numbering", key),
+        ruleEditions=(
+            [r for r in table("rule-editions") if r["citation"] == key]
+            if key.startswith("OAR ")
+            else []
+        ),
+        warning="Review leads only. Verify the source edition, numbering and responsible office before reporting a defect.",
+    )
+
+
 def run(db, q):
     action = q["action"]
     limit = q.get("limit", 20)
     offset = q.get("offset", 0)
     if type(limit) != int or not 1 <= limit <= 200 or type(offset) != int or offset < 0:
         raise ValueError("Expected limit 1–200 and nonnegative offset")
+    if action == "timeline":
+        return timeline(db, q)
+    if action == "citationReview":
+        return citation_review(db, q, limit, offset)
     joins = ""
     extra = ""
     where = []
@@ -186,26 +272,33 @@ def locus(q):
 
 
 def historical(q):
+    publication = q.get("action") == "publicationSection"
     matches = []
-    for row in table("historical-sections"):
+    for row in table("publication-sections" if publication else "historical-sections"):
         if row["place"] != q["place"] or row["number"] != q["number"]:
             continue
         if "document" in q and row["document"] != q["document"]:
             continue
         with (ROOT / row["file"]).open() as f:
             body = json.loads(next(l for n, l in enumerate(f, 1) if n == int(row["line"])))
-        if body["source"] != row["url"] or body["citation"] != row["document"]:
-            raise ValueError("Stale historical index")
+        if (
+            body["source"] != row["url"]
+            or body["citation"] != row["document"]
+            or (publication and body["kind"] != row["kind"])
+            or not 0 <= int(row["start"]) < int(row["stop"]) <= len(body["text"])
+        ):
+            raise ValueError("Stale section index")
         matches.append(
             dict(
                 row,
-                kind="historical_candidate",
+                kind="publication_candidate" if publication else "historical_candidate",
+                sourceKind=body["kind"],
                 text=body["text"][int(row["start"]) : int(row["stop"])],
             )
         )
     return dict(
         items=matches,
-        warning="Archived document dates are not effective dates. Verify extracted boundaries.",
+        warning="Verify edition, effective date, extracted boundaries and OCR against the source.",
     )
 
 
@@ -271,6 +364,18 @@ def commencement(q):
     )
 
 
+def jurisdiction(place):
+    info = next((r for r in table("jurisdictions") if r["place"] == place), None)
+    if not info:
+        raise ValueError("Unknown Oregon city or county")
+    labels = [r for r in table("zoning") if r["type"] + "/" + r["slug"] == place]
+    return dict(
+        coverage=info,
+        zoning=labels,
+        warning="Coverage counts and published symbols only. Verify editions and boundaries.",
+    )
+
+
 def site(q):
     # The explicit zone confirmation is a separate fact from a map intersection.
     live = query(dict(q["location"], action="parcel", live=q.get("live")))
@@ -332,6 +437,8 @@ def located_term(q):
 
 THEOREMS = {
     "lebanonStanding": "Metro.Lebanon.no_assumed_scope",
+    "authorityReview": "Oregon.Assessment.unresolved_blocks_permission",
+    "constraintSet": "Oregon.Assessment.feasible",
     "dependent": "Oregon.Authority.unchecked_link",
     "rentControl": "Oregon.Authority.restoration_ends_disaster_exception",
     "windows": "Oregon.Authority.no_common_value",
@@ -348,13 +455,17 @@ THEOREMS = {
 def query(q):
     if not isinstance(q, dict):
         raise ValueError("Expected a JSON object")
+    if q["action"] == "snapshot":
+        return json.loads((ROOT / "audit/snapshot.json").read_text())
     if q["action"] == "municipalReview":
         return municipal_review(q)
     if q["action"] == "locus":
         return locus(q)
     if q["action"] == "term":
         return located_term(q)
-    if q["action"] == "historicalSection":
+    if q["action"] == "jurisdiction":
+        return jurisdiction(q["place"])
+    if q["action"] in ("historicalSection", "publicationSection"):
         return historical(q)
     if q["action"] == "commencement":
         return commencement(q)
@@ -362,13 +473,26 @@ def query(q):
         return site(q)
 
     action = q["action"]
-    if action in ("parcel", "point"):
+    if action in ("parcel", "point", "oregonParcel", "parcelCounties"):
         if q.get("live") is not True:
             raise ValueError("Requires live:true for public GIS queries")
         if __package__:
-            from .parcel import lookup, point
+            from .parcel import lookup, oregon_parcel, point, public_counties
         else:
-            from parcel import lookup, point
+            from parcel import lookup, oregon_parcel, point, public_counties
+        if action == "parcelCounties":
+            return dict(counties=public_counties())
+        if action == "oregonParcel":
+            result = oregon_parcel(q["longitude"], q["latitude"])
+            if result["status"] == "review":
+                names = {result["lot"]["county_name"] + " County"}
+                for r in result["layers"]["stateZoning"].get("features", []):
+                    owner = r.get("ownerName") or ""
+                    names.add(owner.replace("Saint ", "St. ").replace(" Co.", " County"))
+                result["jurisdictionLeads"] = [
+                    r for r in table("jurisdictions") if r["name"] in names
+                ]
+            return result
         if action == "point":
             return point(q["longitude"], q["latitude"])
         return lookup(
@@ -387,6 +511,8 @@ def query(q):
         "rentCap",
         "resolve",
         "bounds",
+        "authorityReview",
+        "constraintSet",
         "dependent",
         "rentControl",
         "asOf",

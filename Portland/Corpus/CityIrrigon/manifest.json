@@ -1,0 +1,30 @@
+{
+  "book": "CityIrrigon",
+  "chunks": [
+    {
+      "count": 10,
+      "file": "000.jsonl",
+      "first": "Title 1",
+      "last": "Title 9",
+      "sha256": "2eb72ad8243e701c4e9bd88fd9a9842811a002167a3ea7b3804ebe2eca880f15"
+    }
+  ],
+  "distinct": 10,
+  "kinds": {
+    "link": 1,
+    "pdf": 9
+  },
+  "records": 10,
+  "sources": {
+    "https://cdn.townweb.com/ci.irrigon.or.us/wp-content/uploads/2023/03/Title-1-Amended-11.15.2022.pdf": "cca42479d55f2fee88fef71c5375b39722e9e8f81a95d747e5aec2c268899f4a",
+    "https://cdn.townweb.com/ci.irrigon.or.us/wp-content/uploads/2023/03/Title-2-BOARDS-AND-COMMISSIONS-Edits-and-changes-forthcoming.pdf": "6600226582d6a02ea19b33a2344f8d9cce1950256005c8e9eba6608830d86b85",
+    "https://cdn.townweb.com/ci.irrigon.or.us/wp-content/uploads/2023/03/Title-4-For-adoption-11.15.22.pdf": "0a47beb6d21778c29f047c7e215efa9b840a8e62b989f0686cd0ac2b4dea5446",
+    "https://cdn.townweb.com/ci.irrigon.or.us/wp-content/uploads/2023/03/Title-7-PUBLIC-WAYS-AND-PROPERTY-Edits-and-changes-forthcoming.pdf": "dcc50a14a910340a63dd422b4a33d893af7ed264201c70445df49dd54f8b9123",
+    "https://cdn.townweb.com/ci.irrigon.or.us/wp-content/uploads/2023/03/Title-9-BUILDING-REGULATIONS-Edits-and-changes-forthcoming.pdf": "138e17d933f0d739a0f66500999080f8cfc8e02cf96bfd6d6a86b35377ba7530",
+    "https://cdn.townweb.com/ci.irrigon.or.us/wp-content/uploads/2024/02/Title-10-Development-Code-Amended-1.16.2024-eff.-2-15-24.pdf": "a8f7a4cd5f442226128be34404cd708c3b3534ba3b8d2471ec1a1e8761f9a71d",
+    "https://cdn.townweb.com/ci.irrigon.or.us/wp-content/uploads/2026/09/TITLE-5-Public-Safety.pdf": "ac43cbdcee3368866d57d1debc55c1593d7a94f14423b721c501b35a4af62309",
+    "https://cdn.townweb.com/ci.irrigon.or.us/wp-content/uploads/2026/09/TITLE-6-Motor-Vehicles-And-Traffic.pdf": "7dff924bbaa3aba7956e954b41d0e02a4940faaadfed79f3edf4c0abd97a13e2",
+    "https://cdn.townweb.com/ci.irrigon.or.us/wp-content/uploads/2026/11/Title-8-UTILITIES-AND-FRANCHISES-ready.pdf": "7b9f8abd729a2ad11710aef785afdb5feb254e3a7fd879a90a3052d0774f5f37",
+    "https://ci.irrigon.or.us/city-code/": "a39c329ce0c137bbdff708498e70190a4ec5b91fefaf84227818ba92d1d51dca"
+  }
+}

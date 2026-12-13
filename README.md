@@ -11,10 +11,17 @@ and [local source guide](audit/local.md). All 241 cities and 36 counties have
 a registered lookup scope. Coverage ranges from complete documents to
 isolated sections, links or an empty collection.
 
-[Version 0.5.0](CHANGELOG.md) ships 417,137 core records plus 42,106 [LOCUS records](supplements/locus/README.md)
+[Version 0.6.0](CHANGELOG.md) ships 417,329 core records plus 42,106 [LOCUS records](supplements/locus/README.md)
 for 29 cities and three counties. Editions overlap. See the
 [seven workstreams and remaining gaps](audit/progress.md), [JSON API](API.md)
-and [review queue](audit/findings.csv).
+and [review queue](audit/findings.csv). The [snapshot manifest](audit/snapshot.json)
+gives release counts and checksums for the main evidence tables.
+
+The [local inventory](audit/jurisdictions.csv) lists all 277 jurisdictions.
+For new integrations, see the [municipal PDF and county parcel queries](API.md#local-coverage-and-municipal-pdfs),
+[authority checks](API.md#authority-and-constraints) and
+[statute timelines](API.md#statute-timelines-and-citation-review).
+Rebuild the local search index when upgrading to 0.6.0.
 
 Start with the [municipal edition alerts](supplements/locus/review/edition-alerts.csv)
 or compare [missing section bodies](supplements/locus/review/README.md)

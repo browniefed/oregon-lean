@@ -127,6 +127,16 @@ def main (args : List String) : IO Unit := do
     unless docs.any (·.text.contains lead.passage) &&
         (← IO.ofExcept (Metro.lookup (.city city) lead.key)).isEmpty do
       throw (IO.userError s!"Check county source for {city}")
+  let irr ← IO.ofExcept (Metro.Publications.lookup (.city "irrigon") "10-2A-1")
+  unless irr.any (fun (r,e) => r.document == "Title 10" && e.text.contains "10-2A-1") do
+    throw (IO.userError "Check Irrigon development code")
+  let unavailable ← IO.ofExcept (Metro.lookup (.city "irrigon") "Title 3")
+  unless unavailable.size == 1 && unavailable.all (·.kind == "link") do
+    throw (IO.userError "Recheck Irrigon Title 3 source coverage")
+  let published ← IO.ofExcept (Metro.Publications.lookup (.city "adams") "1.2.100")
+  unless published.any (fun (r,e) => r.method == "repeated_heading" &&
+      e.kind == "publication_candidate" && e.text.startsWith "1.2.100") do
+    throw (IO.userError "Check Adams municipal publication range")
   let stayton ← IO.ofExcept (Metro.lookup (.city "stayton") "1.04.210")
   unless stayton.any (fun e => e.kind == "section_candidate" && e.text.contains "DEFINITIONS") do
     throw (IO.userError "Stayton section candidate")

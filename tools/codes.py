@@ -5,6 +5,7 @@ import csv
 import duckdb
 from city_sources import roster
 from generate import BOOKS, generate
+from irrigon import generate_titles
 
 import metro
 from metro import BASE
@@ -51,6 +52,7 @@ def main():
             name = "City" + r["book"]
             BOOKS[name] = lambda n=name, c=cfg, p=r["city"]: metro.city(n, c, p)
             generate(name)
+        generate_titles(metro.inventory)
 
 
 if __name__ == "__main__":
