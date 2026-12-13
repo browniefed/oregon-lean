@@ -1,0 +1,55 @@
+{
+  "book": "FederalHousing",
+  "chunks": [
+    {
+      "count": 36,
+      "file": "000.jsonl",
+      "first": "42 USC 12131",
+      "last": "42 USC 3631",
+      "sha256": "73b6a25ceac8d492fe10f85bd40b1e0c411f242565465f180ae6977abf0d07f0"
+    }
+  ],
+  "distinct": 36,
+  "kinds": {
+    "federal_text": 36
+  },
+  "records": 36,
+  "sources": {
+    "https://uscode.house.gov/us/usc/t42/s12131/": "1af7d76d1beaaab57c9ea20987e6d35f34e59b0eec2ce67482f0aa7643a1f532",
+    "https://uscode.house.gov/us/usc/t42/s12132/": "65543a36c954576d4595fbaa4158c431bc036e789930e5f64f961132a992be5e",
+    "https://uscode.house.gov/us/usc/t42/s12133/": "2aad832366c9d760bd260bfca23c23e7c3a2aedd9ded1b640e845ba59749e970",
+    "https://uscode.house.gov/us/usc/t42/s12134/": "0dd9e57a36c078a2e5ba35c213af293d028f4411bab07ea240887a68d6db67b1",
+    "https://uscode.house.gov/us/usc/t42/s12181/": "20696eef2b821434bb631477fd51e82a10526abf54128e8c227024dbc0c01c01",
+    "https://uscode.house.gov/us/usc/t42/s12182/": "751179fc74b4a5525d0e1e0046629bcfba951080702625a01e94216b7055b98c",
+    "https://uscode.house.gov/us/usc/t42/s12183/": "b1e555dc25aac2fc0c888be880eee7d93aa6d31d076002d0913dea32b365cebc",
+    "https://uscode.house.gov/us/usc/t42/s12184/": "db6e68f2ff32681ed90278ae4ab5af751a72e6a05f3e7df823f8f7ccf6e3ce8d",
+    "https://uscode.house.gov/us/usc/t42/s12185/": "06ccf40d0b9e54f3e006d70c206485391917c79867b02d5e13e7333047d49e9a",
+    "https://uscode.house.gov/us/usc/t42/s12186/": "266afe5845187a43d8ce584323d2fa16be35091082de5bc3d57b0c921ea3025f",
+    "https://uscode.house.gov/us/usc/t42/s12187/": "3a046cb6342796dda84d12c7b877364e1f5ff55c7fa6e5abe888cbe8275398d8",
+    "https://uscode.house.gov/us/usc/t42/s12188/": "97397e12d198b892d55956724aab88f9e7bb2ce0e862c902f38531654ca91353",
+    "https://uscode.house.gov/us/usc/t42/s12189/": "967a22f43e05c476b2bdf7f9516e32b88e4cc9677c7f8203745ea0ff1938f1b1",
+    "https://uscode.house.gov/us/usc/t42/s1981/": "4efda301ed1af84f1d14da17e5e7561fdf9ee5835b1be62fe7fa595fa0f162ab",
+    "https://uscode.house.gov/us/usc/t42/s1982/": "03f5b08d97b973c1caa9e97d3e01aafe8fb1b822c84f3a16bf7a5f0fad3c8b53",
+    "https://uscode.house.gov/us/usc/t42/s1983/": "c584c17f61730823cd60bb687fa1c1d0145895f4afb02e5210272a7ec9c21066",
+    "https://uscode.house.gov/us/usc/t42/s3601/": "57f4299eee72e0fb72f8b01fde4638ea194fb24c39ca3975e3b0659e04aa8626",
+    "https://uscode.house.gov/us/usc/t42/s3602/": "4d476ed87c2d5f5923c50ed5667b7716cf855c454e1cf6ab1ea17b931636e4f9",
+    "https://uscode.house.gov/us/usc/t42/s3603/": "6dded5d2cabb9b758dbe710eca3b8edee1b34f13f3fa7fd2af034229112fb545",
+    "https://uscode.house.gov/us/usc/t42/s3604/": "7b605e4f59a105c8580e706638a56f52ae6199da79f0c8387202596e888394e6",
+    "https://uscode.house.gov/us/usc/t42/s3605/": "01f162fa1740d1d3fe14736f97beae412dd09caab6eeb2522876de3b9a79bdef",
+    "https://uscode.house.gov/us/usc/t42/s3606/": "ef75030c60ee21398ea735995c6a2484d6a90c72aa261a4f0131a8e592aab643",
+    "https://uscode.house.gov/us/usc/t42/s3607/": "1a96d5124e6c985a1032a1ef6c8b9f51fe37fa94232c926d2f86a14f3b16a4e4",
+    "https://uscode.house.gov/us/usc/t42/s3608/": "b94a4b59d5f1b0bece9ef976ed4587c9d7bfd4b23210014753c5b126495364c0",
+    "https://uscode.house.gov/us/usc/t42/s3609/": "d6640a986e879ced4ccd6b4ca2fcf75ee00dbb4f1bd0bd03b425feda8666ce6b",
+    "https://uscode.house.gov/us/usc/t42/s3610/": "5714ee8d32e770321d2d2f6c48b3c690398ad0b4a172f73e582ac6af8658e02c",
+    "https://uscode.house.gov/us/usc/t42/s3611/": "751b1df9e3c98aa45a6c20c3b0059e81f1cdb58253256350761c592f144f7cdd",
+    "https://uscode.house.gov/us/usc/t42/s3612/": "0510bc7b7034b01a48634988f87e3dd8409c344021a10b73eb135492c23d03e1",
+    "https://uscode.house.gov/us/usc/t42/s3613/": "1210c52e3310411fb69fc46ed5840bdc534b13e92626f9bbb37c97e8f43beba2",
+    "https://uscode.house.gov/us/usc/t42/s3614/": "76be3c207f59d62297bd5f16325c6e20c899cdf546774b4d7ebbc6ffcc613516",
+    "https://uscode.house.gov/us/usc/t42/s3615/": "2a01eab4fd17c7c3bf67e54b0829dd47c169711e49a9f45aae2b279604a201e1",
+    "https://uscode.house.gov/us/usc/t42/s3616/": "12a2150f221fdafa87d44bc86fe985ddbe1cb48e171b8f7b730b0fac9fb1e26e",
+    "https://uscode.house.gov/us/usc/t42/s3617/": "216dfa9b5b5a606aa7ef9e478a90733186bcdd65bb7868761fdc64ead66484da",
+    "https://uscode.house.gov/us/usc/t42/s3618/": "b4315d93a6895fd219f0c841c036973bab57a1f4168ff6a28dafd2c54c98f90c",
+    "https://uscode.house.gov/us/usc/t42/s3619/": "dc17e9be3daf8aa3ecb3e355634d6324e9d4c7b94e61a5a0c033070d19465bad",
+    "https://uscode.house.gov/us/usc/t42/s3631/": "992c6bdebf99f7568b671b4b6ae6ba4e0ffb5fe80eb389115ebb72aa67c450f6"
+  }
+}

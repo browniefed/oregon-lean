@@ -1,0 +1,20 @@
+{
+  "book": "LocalMaupin",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "Publication 0f8fb9d55ec9e73f",
+      "last": "Publication 0f8fb9d55ec9e73f",
+      "sha256": "965be1ae1b519accec018d2115042c88f5c47ef304f87fd133b2ea12a99a7985"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "local_pdf": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://cityofmaupin.org/wp-content/uploads/2021/08/Maupin-Adopted-Zoning-Ordinance-202019281.pdf": "0f8fb9d55ec9e73ffce4e60293ad17930b0fc7a61294c1a323c3cbf2e1879684"
+  }
+}

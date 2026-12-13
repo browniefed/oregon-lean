@@ -116,6 +116,38 @@ def write_report():
             f"The city PDF index includes {sum(int(r['pdf_sections']) for r in cities):,} [candidate sections](city-headings.csv). The [zoning crosswalk](zoning.csv) contains {sum(1 for _ in csv_rows('zoning.csv')):,} distinct combinations of published attributes. Consult the [source guide](local.md) for methods and limitations."
         )
         line()
+        missing_counties = [r["county"] for r in counties if not int(r["code_text"])]
+        line(
+            f"Of {len(counties)} counties, **{len(counties)-len(missing_counties)}** have some code or ordinance text in a dedicated book. The remaining counties are {', '.join(missing_counties)}. Historical plans are listed separately. Review [county sources](county-sources.csv) and [county extraction gaps](county-gaps.csv)."
+        )
+        line()
+        line("## Additional publications")
+        line()
+        line(
+            "The [reporter index](opinions.csv) and [authority register](authorities.csv) distinguish text from links. A case can have several citations and separate appellate proceedings. Review dates, OCR, later treatment and source quality before relying on a decision."
+        )
+        line()
+        line("| Publication | Text records | Metadata or history only |")
+        line("|---|---:|---:|")
+        for name in (
+            "OregonReports",
+            "OregonAppeals",
+            "CourtIndex",
+            "LandAppeals",
+            "BuildingAppeals",
+            "BuildingStandards",
+            "MetroRegional",
+            "TriMetCode",
+            "CleanWater",
+            "FederalHousing",
+            "FederalHousingRules",
+        ):
+            book = next(b for b in books if b["book"] == name)
+            nontext = sum(
+                book["kinds"].get(k, 0) for k in ("link", "heading", "history", "missing_body")
+            )
+            line(f"| {name} | {book['records']-nontext:,} | {nontext:,} |")
+        line()
         line("## Books")
         line()
         line("| Jurisdiction | Book | Records | Distinct keys | Detected unmatched occurrences |")
@@ -142,6 +174,10 @@ def write_report():
         line("| Report | Review rows |")
         line("|---|---:|")
         for name, label in [
+            ("county-gaps", "County extraction issues"),
+            ("findings", "Follow-up on definitions, exceptions, fees and historical numbers"),
+            ("amendments", "Amendment, history and timing language"),
+            ("rule-changes", "Same-number rule comparison"),
             ("municipal-gaps", "Original municipal source gaps"),
             ("city-code-gaps", "Additional city code gaps"),
             ("document-numbers", "Ambiguous numbers excluded from unmatched citations"),

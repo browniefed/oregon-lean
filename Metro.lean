@@ -1,3 +1,4 @@
+import Portland.Title33.Development
 import Metro.Search
 import Metro.Planning
 import Metro.Catalog
@@ -7,6 +8,6 @@ namespace Metro
 open Portland.Corpus
 
 def lookup (place : Jurisdiction) (key : String) (edition : Oregon.RuleEdition := .january2026) :=
-  lookupIn (localities.push (Oregon.collection edition)) place key
+  lookupIn ((localities ++ Oregon.additionalAuthorities).push (Oregon.collection edition)) place key
 
 end Metro

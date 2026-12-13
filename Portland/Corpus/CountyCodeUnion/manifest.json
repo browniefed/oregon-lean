@@ -1,0 +1,27 @@
+{
+  "book": "CountyCodeUnion",
+  "chunks": [
+    {
+      "count": 312,
+      "file": "000.jsonl",
+      "first": "1.01",
+      "last": "Doc ZOPASUUNCOOR_PREFACE_REPUBLICATION",
+      "sha256": "bf154c56daa0b404878b4ca0758d8e44d2fed0c216f74b5b6ad08b83d7dd61eb"
+    }
+  ],
+  "distinct": 312,
+  "kinds": {
+    "county_pdf": 3,
+    "heading": 39,
+    "history": 3,
+    "secondary": 267
+  },
+  "records": 312,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_2/1164165_html.parquet": "e895693c9d15f83ca28952e57b86658882a670b7833548c50371ab2fc6a162de",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_2/metadata/1164165.json": "c046f8cb131b2811b4c44a20dad235ed7b7c29fc23bc1b072714c09518e2e276",
+    "https://unioncountyor.gov/wp-content/uploads/2021/09/ORD-2021-04-Building-Codes-Enforcement.pdf": "8ff828fdc28acf5d20ca010f104e12c970ef5762560450be33bf52d73937aa68",
+    "https://unioncountyor.gov/wp-content/uploads/2025/04/1_Introductory-Provisions-and-Definitions.pdf": "5b3f7fc28a2ce394854543132790d751141037292bcdc22e876521b522a63d30",
+    "https://unioncountyor.gov/wp-content/uploads/2026/01/ORD-2026-01.pdf": "79a50f98fb6d2cb9a136472f7e26c40589dd6375fbf8e69e078ff0d6acf40805"
+  }
+}

@@ -1,0 +1,47 @@
+name: Check Oregon snapshot
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      LEAN_NUM_THREADS: '3'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: 'false'
+          build: 'true'
+          use-github-cache: 'false'
+      - run: lake env lean --run tools/Check.lean --all
+      - run: python -m pip install -r tools/requirements.txt
+      - name: Reproduce the review queues
+        run: |
+          python tools/history.py
+          python tools/audit.py
+          python tools/diagnostics.py
+          python tools/report.py
+          python tools/verify.py
+          git diff --exit-code --stat -- audit
+      - name: Exercise the public API
+        run: |
+          python tools/index_law.py
+          python -m unittest discover -s tools -p 'test_*.py'
+      - run: python tools/package.py
+      - uses: actions/upload-artifact@v7
+        with:
+          name: verified-oregon-snapshot
+          path: |
+            dist/*.zip
+            dist/*.sha256
+          compression-level: 0

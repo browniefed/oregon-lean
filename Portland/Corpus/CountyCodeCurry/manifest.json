@@ -1,0 +1,21 @@
+{
+  "book": "CountyCodeCurry",
+  "chunks": [
+    {
+      "count": 2,
+      "file": "000.jsonl",
+      "first": "County document 55ec510bd2582abf",
+      "last": "County document 95ef2950c7e5b72a",
+      "sha256": "305c8e56ae029cb455256e69f2281693b87ed95256395768388006d6255af473"
+    }
+  ],
+  "distinct": 2,
+  "kinds": {
+    "county_pdf": 2
+  },
+  "records": 2,
+  "sources": {
+    "https://cms6.revize.com/revize/currycounty/Article%2011.pdf": "55ec510bd2582abf1a28d3407ded7c79d71f4a3f70993f1961cd95ed1ba01c0c",
+    "https://cms6.revize.com/revize/currycounty/document_center/community%20devlopements/Curry%20County%20Zoning%20Ordinance%20Update%20-%202022.pdf": "95ef2950c7e5b72a988bdbe30b4894e929e797484daf1c68a6419b06e4130bdf"
+  }
+}

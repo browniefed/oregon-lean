@@ -13,12 +13,12 @@ structure Hit where
   source : String
   deriving Repr
 
-/-- Case-insensitive heading search in one city or county. Includes historical and
+/-- Case-insensitive heading search in one local, district or federal collection. Includes historical and
 link-only entries. An empty query gives no results. Limit the result size for large codes. -/
 def findHeadings (place : Jurisdiction) (term : String) (limit : Nat := 50) :
     Except String (Array Hit) := do
-  let some c := localities.find? (·.jurisdiction == place)
-    | throw s!"Unknown local jurisdiction {repr place}"
+  let some c := (localities ++ Oregon.additionalAuthorities).find? (·.jurisdiction == place)
+    | throw s!"Unknown search jurisdiction {repr place}"
   let needle := term.trimAscii.toString.toLower
   if needle.isEmpty || limit == 0 then return #[]
   let mut hits := #[]

@@ -1,0 +1,21 @@
+{
+  "book": "CountyCodeLinn",
+  "chunks": [
+    {
+      "count": 32,
+      "file": "000.jsonl",
+      "first": "Doc 03b3f94544e680ae",
+      "last": "Doc fbfd2660dd820aa8",
+      "sha256": "2f369135f71ed2b0431c87de2618a43f667015c1eda0d917afea2fd949d8cdce"
+    }
+  ],
+  "distinct": 32,
+  "kinds": {
+    "secondary": 32
+  },
+  "records": 32,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_3/1135857_html.parquet": "ede0835a588ad0a11e6752dfb54996d9872e2b07dd06451a5d6f0f062d60eb05",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_3/metadata/1135857.json": "62b0957b4b60695a3d4f86abea61777b6116eae1b04e14f02c052711cb3d8aba"
+  }
+}

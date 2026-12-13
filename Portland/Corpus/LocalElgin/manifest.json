@@ -1,0 +1,20 @@
+{
+  "book": "LocalElgin",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "Publication aef9dbf9030111a9",
+      "last": "Publication aef9dbf9030111a9",
+      "sha256": "6484b95b876f02486e607d10817b639a4f6b7cd2e8282e8d806e47eb15aa034d"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "local_pdf": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://cityofelginor.org/uploads/elgin-or-1987-amended-charter.pdf": "aef9dbf9030111a9acead38a9914aa4dc039d1e99d57a1561818385b3d86781c"
+  }
+}

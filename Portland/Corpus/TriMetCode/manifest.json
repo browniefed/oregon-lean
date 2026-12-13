@@ -1,0 +1,49 @@
+{
+  "book": "TriMetCode",
+  "chunks": [
+    {
+      "count": 28,
+      "file": "000.jsonl",
+      "first": "TriMet Chapter 1",
+      "last": "TriMet https://www.trimet.org/about/pdf/code/TriMet Administrative Rules bicycles",
+      "sha256": "5e2fde2457d0d717916d2a5ce56b312a8c1309acd14efaadabeb5ff381955335"
+    }
+  ],
+  "distinct": 28,
+  "kinds": {
+    "district_document": 27,
+    "history": 1
+  },
+  "records": 28,
+  "sources": {
+    "https://www.trimet.org/about/code.htm": "b1c0c253d488f6046381e492465dc97f939d227027353351bbeefa644a9ea529",
+    "https://www.trimet.org/about/pdf/code/TriMet_Administrative_Rules_Exclusion.pdf": "0c6c17838531c9af55f3694c51da4ae5640f6b3b05dc313a52469b61f04d4d0f",
+    "https://www.trimet.org/about/pdf/code/TriMet_Administrative_Rules_Interdiction_Commands.pdf": "55322e881895a87c0c42e57eba10fa762c8805a40d4edc2c3bca191e25070c81",
+    "https://www.trimet.org/about/pdf/code/TriMet_Administrative_Rules_Mobility_Device.pdf": "396a03cbd8630e128e994ae6e7f60786c74477ce79dd527acf355065f846e90b",
+    "https://www.trimet.org/about/pdf/code/TriMet_Administrative_Rules_Relocation_Appeal.pdf": "2527c4fd21e2732b3b7b1ba4973f55a8e990b76e258821b7ddabb1db2f5e3f8f",
+    "https://www.trimet.org/about/pdf/code/TriMet_Administrative_Rules_bicycles.pdf": "9ea1f852f23a7c620e5a792ad1a654f05ba29ff3c1ca5152ca5a0e528a537f89",
+    "https://www.trimet.org/about/pdf/code/TriMet_Code_Chapter_1.pdf": "6d8b9a9b08ca9af1e099e98ad0a40b84c145e3fa65f28c461343e45f1eda4612",
+    "https://www.trimet.org/about/pdf/code/TriMet_Code_Chapter_13.pdf": "ea6381a874e0188ba6d22ac0baf85388ff94d664f6f771ee4a1078a14d1cf1d2",
+    "https://www.trimet.org/about/pdf/code/TriMet_Code_Chapter_14.pdf": "1e3cfe7151fdb3f68deb517b69cfe805de9d88a5be0b4f11b77ffd2a9e34c650",
+    "https://www.trimet.org/about/pdf/code/TriMet_Code_Chapter_18.pdf": "6e658f53eb1d8116dcd3f3e8b13106618d5cb31ee7371d6ddb6e2ea1a187036a",
+    "https://www.trimet.org/about/pdf/code/TriMet_Code_Chapter_19.pdf": "2367cf9e1b3f0c2494eae5f9a817621b3d0c7a3e641feb3c050b7483cec3dd44",
+    "https://www.trimet.org/about/pdf/code/TriMet_Code_Chapter_2.pdf": "4a8960802f25b81aa447a9de7c38037b9069478329a1f1f6c67b315ad506caef",
+    "https://www.trimet.org/about/pdf/code/TriMet_Code_Chapter_20.pdf": "47d29fb84c900fe01b334f633f34fbc3e219a70eab82ffaa3f25ddaa6c3fc5dc",
+    "https://www.trimet.org/about/pdf/code/TriMet_Code_Chapter_21.pdf": "40843ac7362dd9461eb86fcf4d9e3649e0c9b793e18f2dd9d10f2f05d86089a3",
+    "https://www.trimet.org/about/pdf/code/TriMet_Code_Chapter_22.pdf": "749f968f5713f46423bb3b4753903f39c30989a9950f7d4943d0beb7be8f585a",
+    "https://www.trimet.org/about/pdf/code/TriMet_Code_Chapter_28.pdf": "661d174e44baceb27463051b86b3adc40fdc2cb2792af1916764d48aa3b9a0e8",
+    "https://www.trimet.org/about/pdf/code/TriMet_Code_Chapter_29.pdf": "5ec20b7a3bd4a74de929c52843835248df983f918e788653bb421b117c73c44e",
+    "https://www.trimet.org/about/pdf/code/TriMet_Code_Chapter_3.pdf": "c474b6870258be1552c31576bd67d271a32928f1ce3d88a8fe5e36fb9d4fc882",
+    "https://www.trimet.org/about/pdf/code/TriMet_Code_Chapter_30.pdf": "7cfb8fbd826672a6e371c942fd10fa37842f4c46d17d55aee659091e7690e62c",
+    "https://www.trimet.org/about/pdf/code/TriMet_Code_Chapter_7.pdf": "01b3fc788198a3da6b46d7b1590bf4878c5f910eac9aeacd0ecd1ec6c4f01389",
+    "https://www.trimet.org/about/pdf/code/TriMet_Code_Chapter_8.pdf": "7f8823f676994020f97f9500942e57d488c55be02d7a64d1ed1f18b3aa64154b",
+    "https://www.trimet.org/about/pdf/code/TriMet_Code_Chapter_9.pdf": "5e874069ef2ff16cd14aa5f61fe6361b0bf30f764d131aca5f7ec173d53dc270",
+    "https://www.trimet.org/about/pdf/code/TriMet_Code_Fares_Routes_TC.pdf": "7924dc2bcf3be3854eaf8190ceedb5d279d748a30154afca552df6614999e0f8",
+    "https://www.trimet.org/about/pdf/code/TriMet_Code_Ordinance_Disposition_Table.pdf": "9722f73520dcaacc7b1f8b433e51f9ecf558bce5bf2101504f6841591f571b84",
+    "https://www.trimet.org/about/pdf/code/TriMet_Code_Organization_TC.pdf": "3db59bf3dc35a6580d833b918d0d3cad186307fae274615bc12839a686f0ed0f",
+    "https://www.trimet.org/about/pdf/code/TriMet_Code_Regulations_TC.pdf": "1f3685f726818ca8cab5f12051fcb9e72bff7480a58e051df9b866d174990978",
+    "https://www.trimet.org/about/pdf/code/TriMet_Code_Special_Procedures_TC.pdf": "60a2b18c9e4ef5ac7562dd7d94629cbc66543e6a1a5242d9586e78ff3787138d",
+    "https://www.trimet.org/about/pdf/code/TriMet_Code_Taxation_TC.pdf": "328d10744ff7857530c881906f3f5522bb217987901d12679e673034489e17a4",
+    "https://www.trimet.org/about/pdf/code/TriMet_Code_Title_Pages.pdf": "ed1d4d425024b8d5ae14813d298f0afe010d0c220d2de0634e06c1a6f80db836"
+  }
+}

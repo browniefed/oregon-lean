@@ -1,0 +1,34 @@
+{
+  "book": "BuildingStandards",
+  "chunks": [
+    {
+      "count": 14,
+      "file": "000.jsonl",
+      "first": "BCD 23orsc-R310-amend",
+      "last": "OSFM 6-2025",
+      "sha256": "ee6762f57ea1e86634e7164a52d7927323a23214f4c658f41ae23803b0b81437"
+    }
+  ],
+  "distinct": 14,
+  "kinds": {
+    "standards_document": 14
+  },
+  "records": 14,
+  "sources": {
+    "https://www.oregon.gov/bcd/codes-stand/Documents/23orsc-R310-amend.pdf": "5a59113fa32e0d4f5f04bd3a044760b7ba31e55d13dc7205581d3473b9585e09",
+    "https://www.oregon.gov/bcd/codes-stand/Documents/23orsc-errata.pdf": "20bc6be031a5b63144de00748c23347f82532e8f774e677a922bd885047fc260",
+    "https://www.oregon.gov/bcd/codes-stand/Documents/23orsc-r327-amend.pdf": "f24ed23fbb106f8f2a88d4cff219c480aeabd4a694be86b03c46f4bc67819af5",
+    "https://www.oregon.gov/bcd/codes-stand/Documents/23orsc-stacked-amend.pdf": "63e3eddf88f9c86455e253744f2107fc3913d95b658970e06a2693b0f1f46248",
+    "https://www.oregon.gov/bcd/codes-stand/Documents/25oeesc.pdf": "b417fc4b5693e01f61b1f951ffa8b241386cd3b376ac7fad7bbf9b07e552957d",
+    "https://www.oregon.gov/bcd/codes-stand/Documents/25omsc-errata.pdf": "13b84702b70d6348a9cb1aa5139de989ce58628e82ee4f1448d91cd84a2f341e",
+    "https://www.oregon.gov/bcd/codes-stand/Documents/25ossc-ch34-amendments.pdf": "848e7902d94281f44461a0dd118efc4ebc3a9e4c5b09d804f6adc0815a45d38e",
+    "https://www.oregon.gov/bcd/codes-stand/Documents/25ossc-errata.pdf": "f7d44a930f2155e2b15f04bd2ac86d1d22849fdd283a0026c2c57c109f80d553",
+    "https://www.oregon.gov/bcd/codes-stand/Documents/26oesc-table1-E.pdf": "9fb530b4a48775dba4eb5512e5dafd7492e4cc1ea52f97c5791bd9dcbd025774",
+    "https://www.oregon.gov/bcd/codes-stand/Documents/26orsc-ch01.pdf": "b88c55270fcdb3a758b8667965398f1406195c9a1134a7b5e5d9c7e97d32cbd2",
+    "https://www.oregon.gov/bcd/codes-stand/Documents/md-2002-mdparks-code.pdf": "41c106977cfb13674e90c3d90e61a26577ee2af227d8290e718d4595bc0dd544",
+    "https://www.oregon.gov/bcd/codes-stand/Documents/md-2010omdisc-codebook.pdf": "a22f1a6d5766cacecfdf18f2aa1d1ca13f8613fc57218f92c08b5c8450ce498c",
+    "https://www.oregon.gov/bcd/codes-stand/Documents/sam-26-01-23orscref22ossc.pdf": "932f3dfff971c52246de21e868a8bd1561749f5fdebc16eddf43a422c4bc047e",
+    "https://www.oregon.gov/bcd/codes-stand/Pages/adopted-codes.aspx": "bbbe45d1b0cea28ec274eacefc936c9b14c747c50b00103cd3d4cf9887bc2274",
+    "https://www.oregon.gov/osfm/about-us/Rulemaking%20Documents/OSFM_6-2025.pdf": "4bc8b3727515c8f7ede714318231eb16396844f2ab6976ea2299704dee099cf0"
+  }
+}

@@ -43,6 +43,8 @@ namespace Portland.Corpus
 /-- Slugs distinguish cities and counties with the same name. -/
 inductive Jurisdiction where
   | oregon
+  | federal
+  | district (slug : String)
   | city (slug : String)
   | county (slug : String)
   deriving Repr, DecidableEq

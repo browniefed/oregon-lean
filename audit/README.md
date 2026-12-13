@@ -1,6 +1,6 @@
 # References for legislative review
 
-**Portland and Oregon · December 12, 2026**
+**Portland and Oregon · December 13, 2026**
 For the Portland Council Clerk, the responsible City bureaus and Oregon Legislative Counsel
 
 Please check the seven source locations below against the signed enactments,
@@ -149,7 +149,7 @@ a formula-like excerpt is spreadsheet escaping. For secondary municipal
 records, consult the [document index](municipal-index.csv) for provenance.
 A number missing from a partial archive says little about the live code.
 
-The [scanner](../tools/audit.py) recognizes selected explicit PCC, Charter,
+The [scanner](../tools/audit.py) recognizes selected Oregon appellate citations, 24 CFR, 42 USC, PCC, Charter,
 ORS, OAR and ORCP references, lists, bare rule numbers in rule publications,
 and common printed local section formats. It uses local keys only within
 their jurisdiction. OAR references are checked against January except within
@@ -162,6 +162,8 @@ numbers broken across lines, fall outside these patterns.
 
 | Category | Meaning |
 |---|---|
+| `reporter_no_match` | An Oregon or Oregon Appeals reporter citation lacks a text match. Check first pages, pinpoint citations and reporter coverage |
+| `federal_no_match` | A 24 CFR or 42 USC citation lacks a text match. The federal collection is selective |
 | `no_match` | No whole-section key found in the selected snapshot |
 | `missing_body` | A heading or placeholder is present without substantive text |
 | `other_edition_only` | The other OAR edition has an entry under this number |
@@ -186,8 +188,23 @@ For structural differences see [structure-gaps.csv](structure-gaps.csv) and
 [structure-summary.json](structure-summary.json). Some upstream identifiers
 include a version date while the source books keep repeated versions under
 one printed key. A difference can reflect the choice of identifier. The
-[edition comparison](rule-editions.csv) compares OAR numbers only. It does
-not detect changed wording under an unchanged number.
+[edition comparison](rule-editions.csv) compares OAR numbers only. The separate
+[rule comparison](rule-changes.csv) compares matching identifiers after
+collapsing whitespace and removing recognized page labels, headings, authority
+and history blocks. It flags duplicate versions or missing bodies and shows
+first differences. Extraction and formatting can account for a difference.
+
+[Amendments](amendments.csv) captures individual printed ORS amendment,
+repeal and numbering patterns and possible timing clauses. A "formerly" row
+points from the newer section to a former number. Read timing language in
+context. [Findings](findings.csv) groups selected non-archival references
+near fee, definition and exception language, and links historical references
+to possible successors. Direct text tests also look for narrowly phrased
+inverted bounds or self-definitions. They miss most natural-language variants.
+A negative scan cannot establish consistency. The first matching excerpt can
+supply context for several editions. Confirm the source URL and version.
+The [Lean checker](../Oregon/Review.lean) tests explicit comparable bounds
+and conflicting effects for a specified act and day using supplied evidence.
 
 The [Portland list review](portland-structure.csv) includes unnumbered items
 and repeated labels. [Zoning](Zoning-headings.csv) and [Gresham](Gresham-headings.csv)

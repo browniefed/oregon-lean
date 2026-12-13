@@ -47,7 +47,7 @@ def verifyFeeTable : IO Unit := do
 
 def main (args : List String) : IO Unit := do
   verifyFeeTable
-  let allBooks := Metro.localities.foldl (fun a c => a ++ c.books)
+  let allBooks := (Metro.localities ++ Oregon.additionalAuthorities).foldl (fun a c => a ++ c.books)
     (((Oregon.collection).books.push octoberRules) ++ Oregon.courtDocuments.books ++ Oregon.planningGuidance.books)
   unless Metro.localities.size == 277 &&
       (Metro.localities.toList.map (·.jurisdiction)).eraseDups.length == 277 do
@@ -126,6 +126,13 @@ def main (args : List String) : IO Unit := do
   let stayton ← IO.ofExcept (Metro.lookup (.city "stayton") "1.04.210")
   unless stayton.any (fun e => e.kind == "section_candidate" && e.text.contains "DEFINITIONS") do
     throw (IO.userError "Stayton section candidate")
+  for (place,key,kind) in [(Jurisdiction.federal,"42 USC 3604","federal_text"),
+      (.federal,"24 CFR 100.50","federal_rule"),
+      (.county "wallowa","County document 7f5ed9c5e7cde8f8","county_pdf"),
+      (.oregon,"360 Or 1","opinion"), (.oregon,"LUBA 2026-042","opinion"),
+      (.district "trimet","TriMet Chapter 1","district_document")] do
+    unless (← IO.ofExcept (Metro.lookup place key)).any (·.kind == kind) do
+      throw (IO.userError s!"Missing evidence {key}")
   let albany ← IO.ofExcept (Metro.findHeadings (.city "albany") "Ordinance 0001")
   unless albany.any (·.kind == "link") do throw (IO.userError "Missing Albany index link")
   let matchesFound ← IO.ofExcept (Metro.findHeadings (.city "eugene") " DEFINITIONS " 1)

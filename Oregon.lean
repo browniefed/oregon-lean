@@ -1,3 +1,6 @@
+import Oregon.Rent
+import Oregon.Review
+import Oregon.Authorities
 import Oregon.MiddleHousing
 import Oregon.Zoning
 import Portland.Corpus.PlanningModels
@@ -27,9 +30,9 @@ inductive RuleEdition where
 
 def collection (edition : RuleEdition := .january2026) : Collection :=
   ⟨.oregon, #[constitution, admissionActs, civilProcedure, statutes, sessionLaws,
-    sessionArchive, planningGoals, executiveOrders, courtRules, match edition with
+    sessionArchive, planningGoals, executiveOrders, courtRules, buildingStandards, match edition with
       | .january2026 => administrativeRules
-      | .october2026 => octoberRules]⟩
+      | .october2026 => octoberRules] ++ decisions.books⟩
 
 def lookup (citation : String) (edition : RuleEdition := .january2026) :=
   (collection edition).lookup citation

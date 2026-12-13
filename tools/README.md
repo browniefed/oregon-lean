@@ -128,3 +128,69 @@ select the intended Oregon partitions in [metro.py](metro.py). Preserve
 the source ID, date if available and all gaps. Register any new citation
 grammar in [audit.py](audit.py). Add lookup tests for collisions with existing
 jurisdictions. Do not merge a city and county just because they share a name.
+
+## County, court and agency expansion
+
+In a fresh acquisition run, use the same city setup, pinned source files,
+OCR executable and policy readers described above. Run the following before
+the final catalog and audit passes. Each source has a separate cache.
+The complete opinion download can take a while. The default LUBA acquisition
+only downloads 2025 and 2026 bodies. Use the full flags for this edition.
+
+```sh
+python tools/counties.py --fetch
+python tools/counties.py
+python tools/caselaw.py --fetch
+python tools/caselaw.py
+python tools/housing.py
+python tools/authorities.py --fetch --all-opinions
+python tools/agency.py
+python tools/authorities.py --all-opinions
+python tools/additional_scans.py
+python tools/counties.py
+python tools/authorities.py --all-opinions
+python tools/publications.py
+python tools/catalog.py
+python tools/local_structure.py
+```
+
+Sherman's binary Word ordinance uses macOS textutil or antiword on other
+systems. PDF extraction and fallback OCR can vary by platform. The Harvard
+reporter downloader skips cases marked outside Oregon and preserves
+metadata when opinion bodies are missing. The agency reader excludes the
+request form BCD 4623. Review the status of every link before publishing.
+
+## Auditing and versioning
+
+After any import rerun the complete sequence below. Changing the order or
+text of even one document can invalidate stored file positions.
+
+```sh
+python tools/history.py
+python tools/audit.py
+python tools/diagnostics.py
+python tools/report.py
+python tools/verify.py
+lake build
+lake env lean --run tools/Check.lean --all
+python tools/index_law.py
+python -m unittest discover -s tools -p 'test_*.py'
+python tools/package.py
+```
+
+[Publisher monitoring](../.github/workflows/monitor.yml) compares a daily
+core list plus a rotating 90-day sample of eligible manifest URLs. It
+reports raw SHA-256 differences and retrieval failures in a review artifact.
+Run `python tools/watch_sources.py --limit 8` for a sample or use `--full`
+for all eligible URLs. It skips historical archives, the restricted OAR
+portal and sites outside the host filter. Dynamic HTML alone can change
+a digest. A new chapter or moved link may require fresh discovery. Review
+changes before regenerating a snapshot. The job cannot edit the repository.
+
+The [verification workflow](../.github/workflows/verify.yml) runs manually
+or for version tags. It checks the Lean library, regenerates audit reports,
+tests the query interface and packages the source and checksum as artifacts.
+The version comes from [Lake](../lakefile.toml). For a release, update
+[the changelog](../CHANGELOG.md), run the local checks and compare the
+release file's SHA-256 against the adjacent checksum. A Git tag identifies
+one edition. Ignore local SQLite indexes and compiled files when distributing.

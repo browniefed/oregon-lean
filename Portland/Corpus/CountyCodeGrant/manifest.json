@@ -1,0 +1,21 @@
+{
+  "book": "CountyCodeGrant",
+  "chunks": [
+    {
+      "count": 31,
+      "file": "000.jsonl",
+      "first": "1.0",
+      "last": "Doc d21e90da42d1a189_0001",
+      "sha256": "bfe17e769a1a58f1e7bf70d51ae9ce07ef7f1131781df6e604f39228669f9e70"
+    }
+  ],
+  "distinct": 27,
+  "kinds": {
+    "secondary": 31
+  },
+  "records": 31,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_3/1135851_html.parquet": "0aab680704eea50ddef1686f586f7fe19e7da41c232b9514ab545b68d59379fb",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_3/metadata/1135851.json": "8c199cd40b117878eb4eb459fa7f710593f1cf801b4dfe7b45a38b3b27f2b4ed"
+  }
+}

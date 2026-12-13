@@ -1,0 +1,20 @@
+{
+  "book": "CountyCodeWasco",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "County document e23ee17258de117f",
+      "last": "County document e23ee17258de117f",
+      "sha256": "1c5158859827eae44a0f0e8cdbcaa0f215f3affdfd87d40e58659b0c36c6744c"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "county_pdf": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://cms5.revize.com/revize/wascocounty/document_center/Planning/FullWCLUDO_3_2021.pdf": "e23ee17258de117fcce82a134336d09dc7786d2654ac689a4f5da78e9e758c93"
+  }
+}

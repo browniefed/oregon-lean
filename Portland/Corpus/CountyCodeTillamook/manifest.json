@@ -1,0 +1,21 @@
+{
+  "book": "CountyCodeTillamook",
+  "chunks": [
+    {
+      "count": 50,
+      "file": "000.jsonl",
+      "first": "Doc 04b6fc90b746fd52_0001",
+      "last": "Doc 84459680840a45c4",
+      "sha256": "b11b4f202a029b0d3ef4c12fffcb1920258aab669a6a558aaf41bff893f15b98"
+    }
+  ],
+  "distinct": 50,
+  "kinds": {
+    "secondary": 50
+  },
+  "records": 50,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_3/1135864_html.parquet": "faf88fb8faf0f73cdf3c7aee819a366628af8485c194143b9a13c754ddd98d66",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_3/metadata/1135864.json": "bf2982edb68fbab11b91d25569f3240862fe740e6520b074b4638eb91697db31"
+  }
+}

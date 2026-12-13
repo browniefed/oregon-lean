@@ -1,0 +1,28 @@
+{
+  "book": "CountyCodeLincoln",
+  "chunks": [
+    {
+      "count": 21,
+      "file": "000.jsonl",
+      "first": "6.560",
+      "last": "Doc 10127c7c15ca55aa",
+      "sha256": "e80278affb5331586295a8485ab5f4c5946bead213be0ed406cf9ea21a7b8174"
+    },
+    {
+      "count": 20,
+      "file": "001.jsonl",
+      "first": "Doc 3734f30f1504d597",
+      "last": "Doc e67841eec5670799",
+      "sha256": "1fb09ff69693c23a6069ec41b96a5d6512095ce2b08eab759b8de29e1b158848"
+    }
+  ],
+  "distinct": 41,
+  "kinds": {
+    "secondary": 41
+  },
+  "records": 41,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_3/1135856_html.parquet": "600102af8ae299260a90f4a38dcbdc0f633fec804919ceb395e8ee442fa51545",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_3/metadata/1135856.json": "7e1590c77d1bccdf65492dfb61c4eff302612b8c2f327ca98c812d374c01b40f"
+  }
+}

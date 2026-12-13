@@ -1,0 +1,20 @@
+{
+  "book": "CountyCodeGilliam",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "County document c242f7b3bf2f0629",
+      "last": "County document c242f7b3bf2f0629",
+      "sha256": "522efb9057218af2c5787738c192a4b3b9d4fd0e7f1a534b2545bee2f485514e"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "county_ocr": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://cms3.revize.com/revize/gilliamnew/Ordinance%202019-03.pdf": "c242f7b3bf2f06299846e304be3a93da152c0633d414ed6c1b097946ba25dc26"
+  }
+}

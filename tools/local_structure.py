@@ -17,8 +17,12 @@ with open("audit/city-code-index.csv") as f:
     new = {r["book"] for r in csv.DictReader(f)}
 with open("audit/cities.csv") as f:
     slugs = {r["code_book"]: r["slug"] for r in csv.DictReader(f)}
+with open("audit/counties.csv") as f:
+    county_books = {r["code_book"]: r["slug"] for r in csv.DictReader(f) if r["code_book"]}
+slugs.update(county_books)
+new.update(set(county_books) - {"Clackamas"})
 for book in [*CITIES, "Clackamas", "Gresham", *sorted(new)]:
-    scope = ("county/" if book == "Clackamas" else "city/") + slugs.get(book, slug(book))
+    scope = ("county/" if book in county_books else "city/") + slugs.get(book, slug(book))
     keys = Counter(
         json.loads(line)["citation"]
         for p in sorted((OUT / ("GreshamSections" if book == "Gresham" else book)).glob("*.jsonl"))

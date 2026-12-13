@@ -1,0 +1,21 @@
+{
+  "book": "CountyCodeKlamath",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "Doc 7c5d6fd81a1db059",
+      "last": "Doc 7c5d6fd81a1db059",
+      "sha256": "e9381b8d85b8df116ce3fbe074b3535ccbc2c0e86aac909286226bc9be023f45"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "secondary": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_3/1155134_html.parquet": "c7317484f53034b6d1d3a0c7b02b6e17247a0d0fef57360f83bf7a6afdc400e6",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_3/metadata/1155134.json": "78cfbb0ef6bd3d352d573480ef2e41ee3f59488b935f8c730eae087f3e431e92"
+  }
+}

@@ -2,7 +2,7 @@
 
 # Oregon Lean
 
-Lean 4 library and offline source snapshot for Oregon and its local governments. Collected December 12, 2026. Start with the
+Lean 4 library and offline source snapshot for Oregon and its local governments. Snapshot through December 13, 2026. Start with the
 [coverage inventory](audit/coverage.md), [staff review memo](audit/README.md),
 [Clackamas fee references](audit/clackamas-fees.csv) or [all detected unmatched citations](audit/unmatched.csv).
 
@@ -10,6 +10,12 @@ See the [city inventory](audit/cities.csv), [county inventory](audit/counties.cs
 and [local source guide](audit/local.md). All 241 cities and 36 counties have
 a registered lookup scope. Coverage ranges from complete documents to
 isolated sections, links or an empty collection.
+
+[Version 0.2.0](CHANGELOG.md) adds county ordinance books, appellate decisions,
+regional authorities, housing regulations and [a local JSON API](API.md).
+Search by jurisdiction, follow references, inspect amendment language or
+query live map layers. The [review queue](audit/findings.csv) flags citations
+near definitions, exceptions, fees and historical numbering leads.
 
 ## What the library checks
 
@@ -24,7 +30,9 @@ isolated sections, links or an empty collection.
   declarations using the same `UsLaw.Sec` type. Local statuses are
   `.unknown`. A path can exist without a conclusion about legal effect.
 * **Executable interpretations.** Handwritten proofs cover selected
-  Oregon deposit deadlines, Portland relocation assistance and parking.
+  Oregon deposit deadlines, [rent increases](Oregon/Rent.lean), ADUs,
+  [dated rules and conflict checks](Oregon/Review.lean), Portland relocation
+  assistance, parking and [residential site standards](Portland/Title33/Development.lean).
   The upstream proofs check structural properties of an extraction.
   Most laws still need substantive modeling and legal review.
 
@@ -104,6 +112,38 @@ and [transportation plans](audit/transportation.csv) supply document keys.
 The [zoning table](audit/zoning.csv) identifies each publisher's labels.
 Use the [source guide](audit/local.md) to interpret missing text, duplicate
 keys, OCR quality, historical materials and plan status.
+
+## Additional authorities
+
+```lean
+import Metro
+
+#eval (Oregon.decisions.lookup "360 Or 1").map (·.map (·.source))
+#eval (Metro.lookup .federal "24 CFR 100.50").map (·.map (·.heading))
+#eval (Metro.lookup (.district "trimet") "TriMet Chapter 1").map (·.size)
+#eval Oregon.Rent.published 2026 none
+#eval Portland.Development.density "R5" 10000 2 true (some false)
+```
+
+* The [county survey](audit/county-sources.csv) lists retrieved and excluded
+  sources. Review the [county guide](audit/local.md#county-publications) before
+  relying on a county book. [Agency and district documents](audit/authorities.csv)
+  include selected [BCD materials](https://www.oregon.gov/bcd/codes-stand/Pages/adopted-codes.aspx),
+  [Metro plans and rules](https://www.oregonmetro.gov/metro-code),
+  [TriMet code](https://www.trimet.org/about/code.htm) and
+  [Clean Water Services standards](https://cleanwaterservices.org/development/dnc/view-the-standards/).
+  Some incorporated standards and the full Metro Code are outside this snapshot.
+* The [historical case register](audit/opinions.csv) tracks the Oregon and
+  Oregon Appeals reporters from the [Caselaw Access Project](https://lil.law.harvard.edu/our-work/caselaw-access-project/).
+  [Land use decisions](https://www.oregon.gov/luba/Pages/Final-Opinions.aspx)
+  cover the 2000–2026 directories, including orders and unpublished material.
+  The [Oregon Judicial Department listings](https://www.courts.oregon.gov/publications/sc/Pages/default.aspx)
+  are separate metadata records. Check the original court, history, opinion,
+  subsequent treatment and precedential status.
+* Federal coverage includes selected [Title 42 sections](https://uscode.house.gov/us/usc/t42/s3604/)
+  and section records from five volumes of [2025 Title 24 CFR](https://www.govinfo.gov/app/collection/cfr/2025/title24).
+  The XML reader keeps reserved numbers and nested revisions, and can omit
+  standalone appendices or lose formatting. Confirm the controlling edition.
 
 ## Publications and limits
 

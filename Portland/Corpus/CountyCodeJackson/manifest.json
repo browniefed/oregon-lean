@@ -1,0 +1,23 @@
+{
+  "book": "CountyCodeJackson",
+  "chunks": [
+    {
+      "count": 4,
+      "file": "000.jsonl",
+      "first": "County document 26bc088121cc4226",
+      "last": "County document 93f6fdcd21a35df3",
+      "sha256": "e00551b9c8980cfcf85444a32b43d4b8c3e0b75a5ed2a9cad8d3cb32318c3e41"
+    }
+  ],
+  "distinct": 4,
+  "kinds": {
+    "county_pdf": 4
+  },
+  "records": 4,
+  "sources": {
+    "https://cms2.revize.com/revize/jacksoncountyor/Document%20Center/Departments/Development%20Services/Planning%20Land%20Development%20Ordinance/Chapter%201%20-%20General%20Provisions.pdf": "61364c0594a6443a5af959ea490a8d3acf8f4a8c24b24cea5511a6b0d3fdd3a0",
+    "https://cms2.revize.com/revize/jacksoncountyor/Document%20Center/Departments/Development%20Services/Planning%20Land%20Development%20Ordinance/Chapter%2010%20-%20Land%20Division.pdf?t=202403041659270": "93f6fdcd21a35df3d1ca8e050e08590132c3d6dd9770706697ff1ae70015f938",
+    "https://cms2.revize.com/revize/jacksoncountyor/Document%20Center/Departments/Development%20Services/Planning%20Land%20Development%20Ordinance/Chapter%206.pdf": "26bc088121cc4226ace75bfc1cfec5da486f00fd882eba619b7f2504fb1f7c53",
+    "https://jacksoncountyor.gov/Document%20Center/Departments/Development%20Services/Planning%20Land%20Development%20Ordinance/Chapter%205%20-%20Zone%20Districts.pdf": "7c5cda5dac0e407d381313996c7fc71940435a4378f4bf5fb25a68aefb5afa32"
+  }
+}

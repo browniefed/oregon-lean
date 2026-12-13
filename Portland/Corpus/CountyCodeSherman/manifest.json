@@ -1,0 +1,20 @@
+{
+  "book": "CountyCodeSherman",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "County document 1ca55d5da463039d",
+      "last": "County document 1ca55d5da463039d",
+      "sha256": "17e2bba0c75cea36a2758bee42f654c08131992e3e54bf66a9c97ec3e22c3650"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "county_doc": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.shermancountyor.gov/DocumentCenter/View/449/Sherman-County-Zoning-Ordinance-DOCX": "1ca55d5da463039de33059bdaab843300a71f446cfdfd9a79e1ab6c2605efc73"
+  }
+}

@@ -12,7 +12,15 @@ ROOT = Path("Portland/Corpus")
 OUT = Path("audit")
 VENDOR = Path("vendor/lean-us-law/results/states/or/faults.csv")
 CITY = {"CityCode", "Charter", "Zoning", "ZoningSections", "PolicyIndex", "PolicyDocuments"}
-ARCHIVE = {"SessionArchive", "CourtArchive", "ExecutiveOrders"}
+ARCHIVE = {
+    "OregonReports",
+    "OregonAppeals",
+    "LandAppeals",
+    "BuildingAppeals",
+    "SessionArchive",
+    "CourtArchive",
+    "ExecutiveOrders",
+}
 RULES = {"AdministrativeRules", "OctoberRules"}
 # Local scope is defined by the recorded inventory, never by a number alone.
 with (OUT / "municipal-index.csv").open() as f:
@@ -37,7 +45,18 @@ for table, field in [("cities", "city"), ("counties", "county")]:
                     ARCHIVE.add(book)
 
 
+OTHER = {
+    "FederalHousingRules": "United States",
+    "FederalHousing": "United States",
+    "MetroRegional": "Metro, OR",
+    "TriMetCode": "TriMet, OR",
+    "CleanWater": "Clean Water Services, OR",
+}
+
+
 def jurisdiction(book):
+    if book in OTHER:
+        return OTHER[book]
     if book in CITY:
         return "Portland, OR"
     if book in LOCAL_NAMES:
@@ -50,6 +69,10 @@ def jurisdiction(book):
 
 
 def scope(book, citation):
+    if citation.startswith(("24 CFR ", "42 USC ")) or re.fullmatch(
+        r"\d+ Or (?:App )?\d+", citation
+    ):
+        return "shared"
     if citation.startswith("OAR "):
         return "OctoberRules" if book == "OctoberRules" else "AdministrativeRules"
     if book == "GreshamSections":
@@ -136,7 +159,16 @@ HYPHEN_CODES = {
     "CityHeppner",
     "CityJohnDay",
 }
-DOCUMENT_KINDS = {"local_pdf", "local_ocr", "planning_archive", "transport_plan", "transport_ocr"}
+DOCUMENT_KINDS = {
+    "county_pdf",
+    "county_ocr",
+    "county_doc",
+    "local_pdf",
+    "local_ocr",
+    "planning_archive",
+    "transport_plan",
+    "transport_ocr",
+}
 
 
 def ambiguity(book, kind, text, m):
@@ -154,10 +186,36 @@ def ambiguity(book, kind, text, m):
     return ""
 
 
+FEDERAL = {
+    "24 CFR": re.compile(r"\b24\s+C\.?\s*F\.?\s*R\.?\s*(?:§+\s*)?(\d{1,4}\.\d+[a-zA-Z]?)(?![\w-])"),
+    "42 USC": re.compile(r"\b42\s+U\.?\s*S\.?\s*C\.?\s*(?:§+\s*)?(\d{4,5}[a-z]*)(?![\w-])"),
+}
+REPORTER = re.compile(r"\b([1-9]\d{0,2}\s+Or\.?(?:\s+App\.?)?\s+[1-9]\d{0,3})\b")
+
+
+def target_key(k, printed):
+    if k == "reporter":
+        return " ".join(printed.replace(".", "").split())
+    if k == "ORCP":
+        printed = str(int(printed))
+        if printed in ("74", "75", "76", "77"):
+            printed = "74-77"
+    return k + " " + printed if k else printed
+
+
 def references(book, text):
+    for k, pattern in FEDERAL.items():
+        if k[:2] in text:
+            for match in pattern.finditer(text):
+                yield k, match
+    if " Or" in text:
+        for match in REPORTER.finditer(text):
+            yield "reporter", match
     if book in METRO:
         local = LOCAL_CODE.get(book, book)
-        expanded = local.startswith("City") or local.startswith(("city/", "county/"))
+        expanded = local.startswith(("City", "CountyCode")) or local.startswith(
+            ("city/", "county/")
+        )
         patterns = (
             [CITY_NUMBER, SHORT_SECTION]
             if expanded
@@ -184,6 +242,15 @@ def references(book, text):
         if k == "ORCP" and "ORCP" not in text:
             continue
         if k == "Charter" and (book in METRO or "Charter" not in text):
+            continue
+        if k in ("Charter", "PCC") and book in {
+            "OregonReports",
+            "OregonAppeals",
+            "LandAppeals",
+            "BuildingAppeals",
+            "BuildingStandards",
+            *OTHER,
+        }:
             continue
         if k == "PCC" and book in METRO:
             continue
@@ -295,7 +362,11 @@ def local_state_references():
         out = csv.DictWriter(dest, fieldnames=rows.fieldnames, lineterminator="\n")
         out.writeheader()
         for row in rows:
-            if row["jurisdiction"] == "Oregon" or row["category"] != "no_match":
+            if (
+                row["book"] in OTHER
+                or row["jurisdiction"] == "Oregon"
+                or row["category"] != "no_match"
+            ):
                 continue
             if row["book"] in ARCHIVE or not row["target"].startswith(("ORS ", "OAR ", "ORCP ")):
                 continue
@@ -347,11 +418,7 @@ def main():
             history = text.find("History:") if book in RULES else -1
             for k, m in references(book, text):
                 number = m[1]
-                if k == "ORCP":
-                    number = str(int(number))
-                    if number in ("74", "75", "76", "77"):
-                        number = "74-77"
-                target = (k + " " + number) if k else number
+                target = target_key(k, number)
                 if target == row["citation"]:
                     continue
                 key = (scope(book, target), target)
@@ -366,7 +433,9 @@ def main():
                     continue
                 status = classify(kinds, target, in_history)
                 if not kinds:
-                    if row["kind"] == "planning_guidance":
+                    if k in ("24 CFR", "42 USC", "reporter"):
+                        status = "reporter_no_match" if k == "reporter" else "federal_no_match"
+                    elif row["kind"] == "planning_guidance":
                         status = "guidance_no_match"
                     elif row["kind"] in ("planning_archive", "transport_plan", "transport_ocr"):
                         status = "archive_no_match"

@@ -34,3 +34,33 @@ The [zoning crosswalk](zoning.csv) combines distinct published attributes from t
 ## Retrieval checks
 
 The [2013 Tualatin transportation PDF](https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_tualatin_tsp_2013.pdf) yielded zero readable pages. The download matched the library's listed byte count. The [2025 plan](https://www.oregon.gov/odot/Planning/TPOD/tsp/city/city_of_tualatin_tsp_2025.pdf) has a separate record. The [city's amended plan exhibit](https://www.tualatinoregon.gov/sites/default/files/fileattachments/planning/page/4509/exhibit_9_-_amended_tualatin_transportation_system_plan.pdf) is another lead to check for the required edition. The two transportation items for Damascus and Pacific City remain unassigned in this incorporated-city catalog.
+
+## County publications
+
+[County sources](county-sources.csv) records direct documents, discovery
+pages, secondary records and exclusions. [County index](county-index.csv)
+preserves the archive's document IDs and [gaps](county-gaps.csv) identifies
+missing or unverifiable entries. Clackamas uses the dedicated reader.
+Other counties receive a separate book when text is available. A book can
+contain individual ordinances, a dated compilation or parts of a code.
+The [links used for discovery](../tools/county-links.json) cover all 36
+counties. Deschutes, Douglas, Harney and Polk have historical planning
+material but no dedicated code text in this edition.
+
+* The archived Marion partition points to Banff, Alberta. Both attachments
+  were excluded. The Marion book uses county-published documents.
+* The [Sherman ordinance](https://www.shermancountyor.gov/DocumentCenter/View/449/Sherman-County-Zoning-Ordinance-DOCX)
+  identifies a 1994 ordinance with a June 2003 revision. The download is
+  a binary Word file despite the link label. Check subsequent amendments.
+* [Wallowa's articles](https://www.wallowacounty.gov/240/Ordinance-Articles)
+  include plans and technical standards. Article 32 did not yield sufficient
+  readable text. Inspect the drawing and check later revisions.
+* In county records, `secondary` means an archive import. `county_pdf`,
+  `county_ocr` and `county_doc` distinguish direct documents and extraction
+  methods. Documents are deduplicated by byte digest within each county.
+  The text filters can retain supporting documents or proposed wording.
+  Verify the signed ordinance, maps and operative dates independently.
+
+For point and Portland parcel evidence see [live queries](../API.md#live-map-evidence).
+They run separately from the static classification table. Intersection
+results are dated observations and can change between service requests.

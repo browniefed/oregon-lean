@@ -1,0 +1,31 @@
+{
+  "book": "CountyCodeBenton",
+  "chunks": [
+    {
+      "count": 973,
+      "file": "000.jsonl",
+      "first": "1.005",
+      "last": "89.320",
+      "sha256": "19ae7b7657e9d79a093a5562ecdb89f377b2902065b8c805e42d9eb5744c0602"
+    },
+    {
+      "count": 579,
+      "file": "001.jsonl",
+      "first": "89.325",
+      "last": "Doc SUHITA",
+      "sha256": "9d47f496b80e3703f54532f60c0e1346f40a72ae1938907182ebc544f65b40fb"
+    }
+  ],
+  "distinct": 1551,
+  "kinds": {
+    "heading": 309,
+    "history": 19,
+    "missing_body": 14,
+    "secondary": 1210
+  },
+  "records": 1552,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_2/1155126_html.parquet": "68daf1120faa7c2e3fb41a2f6430f241fadc90eb9dc9ddf199dc56fab870ef6b",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_2/metadata/1155126.json": "06dd968271643854cb48a2af658154262899d02c8f90a3887cbb04456840ebf5"
+  }
+}

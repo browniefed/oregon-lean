@@ -30,6 +30,12 @@ def sources():
     for k, links in extra().items():
         for u, label in links:
             d[k][u] = ["", label]
+    for city, links in json.loads(Path("tools/city-supplements.json").read_text()).items():
+        for u in links:
+            label = textname(u)
+            if city == "Dufur" and "2003" in u:
+                label = "Draft " + label
+            d[city].setdefault(u, ["", label[:200]])
     d["Gilliam County"] = {
         "https://cms3.revize.com/revize/gilliamnew/7.26.2022-GILLIAM%20COUNTY%20ZONING%20AND%20LAND%20DEVELOPMENT%20ORDINANCE.pdf": [
             "",

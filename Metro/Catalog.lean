@@ -33,6 +33,7 @@ import Portland.Corpus.TransportAurora
 import Portland.Corpus.CityBakerCity
 import Portland.Corpus.PlansBakerCity
 import Portland.Corpus.TransportBakerCity
+import Portland.Corpus.LocalBandon
 import Portland.Corpus.PlansBandon
 import Portland.Corpus.TransportBandon
 import Portland.Corpus.CityBanks
@@ -161,6 +162,7 @@ import Portland.Corpus.TransportEaglePoint
 import Portland.Corpus.LocalEcho
 import Portland.Corpus.PlansEcho
 import Portland.Corpus.TransportEcho
+import Portland.Corpus.LocalElgin
 import Portland.Corpus.PlansElgin
 import Portland.Corpus.TransportElgin
 import Portland.Corpus.LocalElkton
@@ -258,6 +260,7 @@ import Portland.Corpus.TransportHillsboro
 import Portland.Corpus.CityHines
 import Portland.Corpus.PlansHines
 import Portland.Corpus.TransportHines
+import Portland.Corpus.LocalHoodRiver
 import Portland.Corpus.PlansHoodRiver
 import Portland.Corpus.TransportHoodRiver
 import Portland.Corpus.CityHubbard
@@ -273,6 +276,7 @@ import Portland.Corpus.CityIndependence
 import Portland.Corpus.LocalIndependence
 import Portland.Corpus.PlansIndependence
 import Portland.Corpus.TransportIndependence
+import Portland.Corpus.LocalIone
 import Portland.Corpus.PlansIone
 import Portland.Corpus.TransportIone
 import Portland.Corpus.PlansIrrigon
@@ -355,6 +359,7 @@ import Portland.Corpus.TransportMalin
 import Portland.Corpus.LocalManzanita
 import Portland.Corpus.PlansManzanita
 import Portland.Corpus.TransportManzanita
+import Portland.Corpus.LocalMaupin
 import Portland.Corpus.PlansMaupin
 import Portland.Corpus.TransportMaupin
 import Portland.Corpus.LocalMaywoodPark
@@ -624,6 +629,7 @@ import Portland.Corpus.TransportWallowa
 import Portland.Corpus.CityWarrenton
 import Portland.Corpus.PlansWarrenton
 import Portland.Corpus.TransportWarrenton
+import Portland.Corpus.LocalWasco
 import Portland.Corpus.PlansWasco
 import Portland.Corpus.TransportWasco
 import Portland.Corpus.PlansWaterloo
@@ -659,77 +665,108 @@ import Portland.Corpus.PlansYamhill
 import Portland.Corpus.TransportYamhill
 import Portland.Corpus.PlansYoncalla
 import Portland.Corpus.TransportYoncalla
+import Portland.Corpus.CountyCodeBaker
 import Portland.Corpus.CountyPlansBaker
 import Portland.Corpus.CountyTransportBaker
+import Portland.Corpus.CountyCodeBenton
 import Portland.Corpus.CountyPlansBenton
 import Portland.Corpus.CountyTransportBenton
 import Portland.Corpus.Clackamas
 import Portland.Corpus.CountyPlansClackamas
 import Portland.Corpus.CountyTransportClackamas
+import Portland.Corpus.CountyCodeClatsop
 import Portland.Corpus.CountyPlansClatsop
 import Portland.Corpus.CountyTransportClatsop
+import Portland.Corpus.CountyCodeColumbia
 import Portland.Corpus.CountyPlansColumbia
 import Portland.Corpus.CountyTransportColumbia
+import Portland.Corpus.CountyCodeCoos
 import Portland.Corpus.CountyPlansCoos
 import Portland.Corpus.CountyTransportCoos
+import Portland.Corpus.CountyCodeCrook
 import Portland.Corpus.CountyPlansCrook
 import Portland.Corpus.CountyTransportCrook
+import Portland.Corpus.CountyCodeCurry
 import Portland.Corpus.CountyPlansCurry
 import Portland.Corpus.CountyTransportCurry
 import Portland.Corpus.CountyPlansDeschutes
 import Portland.Corpus.CountyTransportDeschutes
 import Portland.Corpus.CountyPlansDouglas
 import Portland.Corpus.CountyTransportDouglas
+import Portland.Corpus.CountyCodeGilliam
 import Portland.Corpus.LocalGilliamCounty
 import Portland.Corpus.CountyPlansGilliam
 import Portland.Corpus.CountyTransportGilliam
+import Portland.Corpus.CountyCodeGrant
 import Portland.Corpus.CountyPlansGrant
 import Portland.Corpus.CountyTransportGrant
 import Portland.Corpus.CountyPlansHarney
 import Portland.Corpus.CountyTransportHarney
+import Portland.Corpus.CountyCodeHoodRiver
 import Portland.Corpus.CountyPlansHoodRiver
 import Portland.Corpus.CountyTransportHoodRiver
+import Portland.Corpus.CountyCodeJackson
 import Portland.Corpus.CountyPlansJackson
 import Portland.Corpus.CountyTransportJackson
+import Portland.Corpus.CountyCodeJefferson
 import Portland.Corpus.CountyPlansJefferson
 import Portland.Corpus.CountyTransportJefferson
+import Portland.Corpus.CountyCodeJosephine
 import Portland.Corpus.CountyPlansJosephine
 import Portland.Corpus.CountyTransportJosephine
+import Portland.Corpus.CountyCodeKlamath
 import Portland.Corpus.CountyPlansKlamath
 import Portland.Corpus.CountyTransportKlamath
+import Portland.Corpus.CountyCodeLake
 import Portland.Corpus.CountyPlansLake
 import Portland.Corpus.CountyTransportLake
+import Portland.Corpus.CountyCodeLane
 import Portland.Corpus.CountyPlansLane
 import Portland.Corpus.CountyTransportLane
+import Portland.Corpus.CountyCodeLincoln
 import Portland.Corpus.CountyPlansLincoln
 import Portland.Corpus.CountyTransportLincoln
+import Portland.Corpus.CountyCodeLinn
 import Portland.Corpus.CountyPlansLinn
 import Portland.Corpus.CountyTransportLinn
+import Portland.Corpus.CountyCodeMalheur
 import Portland.Corpus.CountyPlansMalheur
 import Portland.Corpus.CountyTransportMalheur
+import Portland.Corpus.CountyCodeMarion
 import Portland.Corpus.CountyPlansMarion
 import Portland.Corpus.CountyTransportMarion
+import Portland.Corpus.CountyCodeMorrow
 import Portland.Corpus.CountyPlansMorrow
 import Portland.Corpus.CountyTransportMorrow
+import Portland.Corpus.CountyCodeMultnomah
 import Portland.Corpus.CountyPlansMultnomah
 import Portland.Corpus.CountyTransportMultnomah
 import Portland.Corpus.CountyPlansPolk
 import Portland.Corpus.CountyTransportPolk
+import Portland.Corpus.CountyCodeSherman
 import Portland.Corpus.CountyPlansSherman
 import Portland.Corpus.CountyTransportSherman
+import Portland.Corpus.CountyCodeTillamook
 import Portland.Corpus.CountyPlansTillamook
+import Portland.Corpus.CountyCodeUmatilla
 import Portland.Corpus.CountyPlansUmatilla
 import Portland.Corpus.CountyTransportUmatilla
+import Portland.Corpus.CountyCodeUnion
 import Portland.Corpus.CountyPlansUnion
 import Portland.Corpus.CountyTransportUnion
+import Portland.Corpus.CountyCodeWallowa
 import Portland.Corpus.CountyPlansWallowa
 import Portland.Corpus.CountyTransportWallowa
+import Portland.Corpus.CountyCodeWasco
 import Portland.Corpus.CountyPlansWasco
 import Portland.Corpus.CountyTransportWasco
+import Portland.Corpus.CountyCodeWashington
 import Portland.Corpus.CountyPlansWashington
 import Portland.Corpus.CountyTransportWashington
+import Portland.Corpus.CountyCodeWheeler
 import Portland.Corpus.CountyPlansWheeler
 import Portland.Corpus.CountyTransportWheeler
+import Portland.Corpus.CountyCodeYamhill
 import Portland.Corpus.CountyPlansYamhill
 import Portland.Corpus.CountyTransportYamhill
 
@@ -751,7 +788,7 @@ private def places0 : Array Collection := #[
   ⟨.city "aumsville", #[plansAumsville, transportAumsville]⟩,
   ⟨.city "aurora", #[cityAurora, plansAurora, transportAurora]⟩,
   ⟨.city "baker-city", #[cityBakerCity, plansBakerCity, transportBakerCity]⟩,
-  ⟨.city "bandon", #[plansBandon, transportBandon]⟩,
+  ⟨.city "bandon", #[localBandon, plansBandon, transportBandon]⟩,
   ⟨.city "banks", #[cityBanks, plansBanks, transportBanks]⟩,
   ⟨.city "barlow", #[plansBarlow, transportBarlow]⟩,
   ⟨.city "bay-city", #[plansBayCity, transportBayCity]⟩,
@@ -800,7 +837,7 @@ private def places30 : Array Collection := #[
   ⟨.city "durham", #[localDurham, plansDurham, transportDurham]⟩,
   ⟨.city "eagle-point", #[cityEaglePoint, plansEaglePoint, transportEaglePoint]⟩,
   ⟨.city "echo", #[localEcho, plansEcho, transportEcho]⟩,
-  ⟨.city "elgin", #[plansElgin, transportElgin]⟩
+  ⟨.city "elgin", #[localElgin, plansElgin, transportElgin]⟩
 ]
 
 private def places60 : Array Collection := #[
@@ -840,13 +877,13 @@ private def places90 : Array Collection := #[
   ⟨.city "hermiston", #[cityHermiston, plansHermiston, transportHermiston]⟩,
   ⟨.city "hillsboro", #[hillsboro, plansHillsboro, transportHillsboro]⟩,
   ⟨.city "hines", #[cityHines, plansHines, transportHines]⟩,
-  ⟨.city "hood-river", #[plansHoodRiver, transportHoodRiver]⟩,
+  ⟨.city "hood-river", #[localHoodRiver, plansHoodRiver, transportHoodRiver]⟩,
   ⟨.city "hubbard", #[cityHubbard, plansHubbard, transportHubbard]⟩,
   ⟨.city "huntington", #[plansHuntington]⟩,
   ⟨.city "idanha", #[localIdanha, plansIdanha, transportIdanha]⟩,
   ⟨.city "imbler", #[plansImbler, transportImbler]⟩,
   ⟨.city "independence", #[cityIndependence, localIndependence, plansIndependence, transportIndependence]⟩,
-  ⟨.city "ione", #[plansIone, transportIone]⟩,
+  ⟨.city "ione", #[localIone, plansIone, transportIone]⟩,
   ⟨.city "irrigon", #[plansIrrigon, transportIrrigon]⟩,
   ⟨.city "island-city", #[localIslandCity, plansIslandCity, transportIslandCity]⟩,
   ⟨.city "jacksonville", #[cityJacksonville, plansJacksonville, transportJacksonville]⟩,
@@ -879,7 +916,7 @@ private def places120 : Array Collection := #[
   ⟨.city "madras", #[cityMadras, plansMadras, transportMadras]⟩,
   ⟨.city "malin", #[plansMalin, transportMalin]⟩,
   ⟨.city "manzanita", #[localManzanita, plansManzanita, transportManzanita]⟩,
-  ⟨.city "maupin", #[plansMaupin, transportMaupin]⟩,
+  ⟨.city "maupin", #[localMaupin, plansMaupin, transportMaupin]⟩,
   ⟨.city "maywood-park", #[localMaywoodPark, transportMaywoodPark]⟩,
   ⟨.city "mcminnville", #[plansMcMinnville, transportMcMinnville]⟩,
   ⟨.city "medford", #[cityMedford, plansMedford, transportMedford]⟩,
@@ -986,7 +1023,7 @@ private def places210 : Array Collection := #[
   ⟨.city "waldport", #[cityWaldport, plansWaldport, transportWaldport]⟩,
   ⟨.city "wallowa", #[localWallowa, plansWallowa, transportWallowa]⟩,
   ⟨.city "warrenton", #[cityWarrenton, plansWarrenton, transportWarrenton]⟩,
-  ⟨.city "wasco", #[plansWasco, transportWasco]⟩,
+  ⟨.city "wasco", #[localWasco, plansWasco, transportWasco]⟩,
   ⟨.city "waterloo", #[plansWaterloo, transportWaterloo]⟩,
   ⟨.city "west-linn", #[westLinn, plansWestLinn, transportWestLinn]⟩,
   ⟨.city "westfir", #[localWestfir, plansWestfir, transportWestfir]⟩,
@@ -1003,45 +1040,45 @@ private def places210 : Array Collection := #[
 
 private def places240 : Array Collection := #[
   ⟨.city "yoncalla", #[plansYoncalla, transportYoncalla]⟩,
-  ⟨.county "baker", #[countyPlansBaker, countyTransportBaker]⟩,
-  ⟨.county "benton", #[countyPlansBenton, countyTransportBenton]⟩,
+  ⟨.county "baker", #[countyCodeBaker, countyPlansBaker, countyTransportBaker]⟩,
+  ⟨.county "benton", #[countyCodeBenton, countyPlansBenton, countyTransportBenton]⟩,
   ⟨.county "clackamas", #[clackamas, countyPlansClackamas, countyTransportClackamas]⟩,
-  ⟨.county "clatsop", #[countyPlansClatsop, countyTransportClatsop]⟩,
-  ⟨.county "columbia", #[countyPlansColumbia, countyTransportColumbia]⟩,
-  ⟨.county "coos", #[countyPlansCoos, countyTransportCoos]⟩,
-  ⟨.county "crook", #[countyPlansCrook, countyTransportCrook]⟩,
-  ⟨.county "curry", #[countyPlansCurry, countyTransportCurry]⟩,
+  ⟨.county "clatsop", #[countyCodeClatsop, countyPlansClatsop, countyTransportClatsop]⟩,
+  ⟨.county "columbia", #[countyCodeColumbia, countyPlansColumbia, countyTransportColumbia]⟩,
+  ⟨.county "coos", #[countyCodeCoos, countyPlansCoos, countyTransportCoos]⟩,
+  ⟨.county "crook", #[countyCodeCrook, countyPlansCrook, countyTransportCrook]⟩,
+  ⟨.county "curry", #[countyCodeCurry, countyPlansCurry, countyTransportCurry]⟩,
   ⟨.county "deschutes", #[countyPlansDeschutes, countyTransportDeschutes]⟩,
   ⟨.county "douglas", #[countyPlansDouglas, countyTransportDouglas]⟩,
-  ⟨.county "gilliam", #[localGilliamCounty, countyPlansGilliam, countyTransportGilliam]⟩,
-  ⟨.county "grant", #[countyPlansGrant, countyTransportGrant]⟩,
+  ⟨.county "gilliam", #[countyCodeGilliam, localGilliamCounty, countyPlansGilliam, countyTransportGilliam]⟩,
+  ⟨.county "grant", #[countyCodeGrant, countyPlansGrant, countyTransportGrant]⟩,
   ⟨.county "harney", #[countyPlansHarney, countyTransportHarney]⟩,
-  ⟨.county "hood-river", #[countyPlansHoodRiver, countyTransportHoodRiver]⟩,
-  ⟨.county "jackson", #[countyPlansJackson, countyTransportJackson]⟩,
-  ⟨.county "jefferson", #[countyPlansJefferson, countyTransportJefferson]⟩,
-  ⟨.county "josephine", #[countyPlansJosephine, countyTransportJosephine]⟩,
-  ⟨.county "klamath", #[countyPlansKlamath, countyTransportKlamath]⟩,
-  ⟨.county "lake", #[countyPlansLake, countyTransportLake]⟩,
-  ⟨.county "lane", #[countyPlansLane, countyTransportLane]⟩,
-  ⟨.county "lincoln", #[countyPlansLincoln, countyTransportLincoln]⟩,
-  ⟨.county "linn", #[countyPlansLinn, countyTransportLinn]⟩,
-  ⟨.county "malheur", #[countyPlansMalheur, countyTransportMalheur]⟩,
-  ⟨.county "marion", #[countyPlansMarion, countyTransportMarion]⟩,
-  ⟨.county "morrow", #[countyPlansMorrow, countyTransportMorrow]⟩,
-  ⟨.county "multnomah", #[countyPlansMultnomah, countyTransportMultnomah]⟩,
+  ⟨.county "hood-river", #[countyCodeHoodRiver, countyPlansHoodRiver, countyTransportHoodRiver]⟩,
+  ⟨.county "jackson", #[countyCodeJackson, countyPlansJackson, countyTransportJackson]⟩,
+  ⟨.county "jefferson", #[countyCodeJefferson, countyPlansJefferson, countyTransportJefferson]⟩,
+  ⟨.county "josephine", #[countyCodeJosephine, countyPlansJosephine, countyTransportJosephine]⟩,
+  ⟨.county "klamath", #[countyCodeKlamath, countyPlansKlamath, countyTransportKlamath]⟩,
+  ⟨.county "lake", #[countyCodeLake, countyPlansLake, countyTransportLake]⟩,
+  ⟨.county "lane", #[countyCodeLane, countyPlansLane, countyTransportLane]⟩,
+  ⟨.county "lincoln", #[countyCodeLincoln, countyPlansLincoln, countyTransportLincoln]⟩,
+  ⟨.county "linn", #[countyCodeLinn, countyPlansLinn, countyTransportLinn]⟩,
+  ⟨.county "malheur", #[countyCodeMalheur, countyPlansMalheur, countyTransportMalheur]⟩,
+  ⟨.county "marion", #[countyCodeMarion, countyPlansMarion, countyTransportMarion]⟩,
+  ⟨.county "morrow", #[countyCodeMorrow, countyPlansMorrow, countyTransportMorrow]⟩,
+  ⟨.county "multnomah", #[countyCodeMultnomah, countyPlansMultnomah, countyTransportMultnomah]⟩,
   ⟨.county "polk", #[countyPlansPolk, countyTransportPolk]⟩,
-  ⟨.county "sherman", #[countyPlansSherman, countyTransportSherman]⟩,
-  ⟨.county "tillamook", #[countyPlansTillamook]⟩
+  ⟨.county "sherman", #[countyCodeSherman, countyPlansSherman, countyTransportSherman]⟩,
+  ⟨.county "tillamook", #[countyCodeTillamook, countyPlansTillamook]⟩
 ]
 
 private def places270 : Array Collection := #[
-  ⟨.county "umatilla", #[countyPlansUmatilla, countyTransportUmatilla]⟩,
-  ⟨.county "union", #[countyPlansUnion, countyTransportUnion]⟩,
-  ⟨.county "wallowa", #[countyPlansWallowa, countyTransportWallowa]⟩,
-  ⟨.county "wasco", #[countyPlansWasco, countyTransportWasco]⟩,
-  ⟨.county "washington", #[countyPlansWashington, countyTransportWashington]⟩,
-  ⟨.county "wheeler", #[countyPlansWheeler, countyTransportWheeler]⟩,
-  ⟨.county "yamhill", #[countyPlansYamhill, countyTransportYamhill]⟩
+  ⟨.county "umatilla", #[countyCodeUmatilla, countyPlansUmatilla, countyTransportUmatilla]⟩,
+  ⟨.county "union", #[countyCodeUnion, countyPlansUnion, countyTransportUnion]⟩,
+  ⟨.county "wallowa", #[countyCodeWallowa, countyPlansWallowa, countyTransportWallowa]⟩,
+  ⟨.county "wasco", #[countyCodeWasco, countyPlansWasco, countyTransportWasco]⟩,
+  ⟨.county "washington", #[countyCodeWashington, countyPlansWashington, countyTransportWashington]⟩,
+  ⟨.county "wheeler", #[countyCodeWheeler, countyPlansWheeler, countyTransportWheeler]⟩,
+  ⟨.county "yamhill", #[countyCodeYamhill, countyPlansYamhill, countyTransportYamhill]⟩
 ]
 
 def localities : Array Collection := #[places0, places30, places60, places90, places120, places150, places180, places210, places240, places270].flatten

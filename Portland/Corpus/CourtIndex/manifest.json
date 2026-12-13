@@ -1,0 +1,21 @@
+{
+  "book": "CourtIndex",
+  "chunks": [
+    {
+      "count": 3107,
+      "file": "000.jsonl",
+      "first": "334 Or App 1",
+      "last": "OJD S069417",
+      "sha256": "2705a21a2078c595c153e0eb90f8d65d110422385886250a3215664f0e1f6b97"
+    }
+  ],
+  "distinct": 3101,
+  "kinds": {
+    "link": 3107
+  },
+  "records": 3107,
+  "sources": {
+    "https://www.courts.oregon.gov/publications/coa/Pages/default.aspx": "3b45fbad6fec01e03ea153ce312c8974d11576a54bf7ad9efa14e2aa92281bf6",
+    "https://www.courts.oregon.gov/publications/sc/Pages/default.aspx": "15e373c03f654b68439d87d9b2bd5ae016ccf20ca0d676d8bee53f2197ca07b3"
+  }
+}

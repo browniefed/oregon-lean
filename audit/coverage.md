@@ -1,10 +1,10 @@
 # Snapshot inventory
 
-This build contains **340,083 records in 752 books**. A record may be a heading, link, historical entry, different edition, probable PDF section or complete document. Do not add these counts to estimate the number of laws.
+This build contains **417,137 records in 800 books**. A record may be a heading, link, historical entry, different edition, probable PDF section or complete document. Do not add these counts to estimate the number of laws.
 
 The Legislature lists 12,448 chapters in 40 sessions from 1999 through 2026. The snapshot includes 12,448 of those chapter texts. See the [session counts](sessions.csv), [individual chapters](session-chapters.csv) and [extraction issues](session-issues.csv).
 
-The [unmatched export](unmatched.csv) has **112,581 rows**, including 110,873 detected occurrences in these books and 1,708 separately labeled findings from lean-us-law. The two sources can overlap.
+The [unmatched export](unmatched.csv) has **170,810 rows**, including 169,102 detected occurrences in these books and 1,708 separately labeled findings from lean-us-law. The two sources can overlap.
 
 ## Coverage by place
 
@@ -13,8 +13,8 @@ The [city inventory](cities.csv) covers 241 cities. The [county inventory](count
 | Measure | Cities |
 |---|---:|
 | Municipal code text, including partial snapshots | 131 |
-| Local publications with extracted text | 68 |
-| One or both of the above | 172 |
+| Local publications with extracted text | 74 |
+| One or both of the above | 178 |
 | Historical planning text from the university archive | 209 |
 | ODOT transportation planning text | 230 |
 | Any of the four text sources | 239 |
@@ -25,6 +25,26 @@ Cities without their own embedded document text include Granite, Lonerock. See t
 The categories overlap. A single section qualifies for the first row. Plans, resolutions and a chapter of a code do not establish complete or current municipal law. Zone labels have no parcel geometry.
 
 The city PDF index includes 1,271 [candidate sections](city-headings.csv). The [zoning crosswalk](zoning.csv) contains 2,761 distinct combinations of published attributes. Consult the [source guide](local.md) for methods and limitations.
+
+Of 36 counties, **32** have some code or ordinance text in a dedicated book. The remaining counties are Deschutes County, Douglas County, Harney County, Polk County. Historical plans are listed separately. Review [county sources](county-sources.csv) and [county extraction gaps](county-gaps.csv).
+
+## Additional publications
+
+The [reporter index](opinions.csv) and [authority register](authorities.csv) distinguish text from links. A case can have several citations and separate appellate proceedings. Review dates, OCR, later treatment and source quality before relying on a decision.
+
+| Publication | Text records | Metadata or history only |
+|---|---:|---:|
+| OregonReports | 23,871 | 14 |
+| OregonAppeals | 30,578 | 269 |
+| CourtIndex | 0 | 3,107 |
+| LandAppeals | 3,635 | 0 |
+| BuildingAppeals | 116 | 1 |
+| BuildingStandards | 14 | 0 |
+| MetroRegional | 5 | 0 |
+| TriMetCode | 27 | 1 |
+| CleanWater | 1 | 0 |
+| FederalHousing | 36 | 0 |
+| FederalHousingRules | 4,920 | 52 |
 
 ## Books
 
@@ -37,10 +57,10 @@ The city PDF index includes 1,271 [candidate sections](city-headings.csv). The [
 | Adams, OR | [TransportAdams](../Portland/Corpus/TransportAdams/manifest.json) | 1 | 1 | 0 |
 | Adrian, OR | [PlansAdrian](../Portland/Corpus/PlansAdrian/manifest.json) | 2 | 2 | 0 |
 | Adrian, OR | [TransportAdrian](../Portland/Corpus/TransportAdrian/manifest.json) | 1 | 1 | 0 |
-| Albany, OR | [LocalAlbany](../Portland/Corpus/LocalAlbany/manifest.json) | 13,555 | 13,555 | 1425 |
+| Albany, OR | [LocalAlbany](../Portland/Corpus/LocalAlbany/manifest.json) | 13,555 | 13,555 | 1427 |
 | Albany, OR | [PlansAlbany](../Portland/Corpus/PlansAlbany/manifest.json) | 17 | 17 | 201 |
 | Albany, OR | [TransportAlbany](../Portland/Corpus/TransportAlbany/manifest.json) | 2 | 2 | 15 |
-| Amity, OR | [CityAmity](../Portland/Corpus/CityAmity/manifest.json) | 902 | 902 | 28 |
+| Amity, OR | [CityAmity](../Portland/Corpus/CityAmity/manifest.json) | 902 | 902 | 31 |
 | Amity, OR | [PlansAmity](../Portland/Corpus/PlansAmity/manifest.json) | 7 | 7 | 1 |
 | Amity, OR | [TransportAmity](../Portland/Corpus/TransportAmity/manifest.json) | 1 | 1 | 0 |
 | Antelope, OR | [PlansAntelope](../Portland/Corpus/PlansAntelope/manifest.json) | 1 | 1 | 0 |
@@ -59,29 +79,32 @@ The city PDF index includes 1,271 [candidate sections](city-headings.csv). The [
 | Aumsville, OR | [PlansAumsville](../Portland/Corpus/PlansAumsville/manifest.json) | 13 | 13 | 0 |
 | Aumsville, OR | [TransportAumsville](../Portland/Corpus/TransportAumsville/manifest.json) | 1 | 1 | 1 |
 | Aurora, OR | [CityAurora](../Portland/Corpus/CityAurora/manifest.json) | 1,058 | 1,058 | 231 |
-| Aurora, OR | [PlansAurora](../Portland/Corpus/PlansAurora/manifest.json) | 11 | 11 | 106 |
+| Aurora, OR | [PlansAurora](../Portland/Corpus/PlansAurora/manifest.json) | 11 | 11 | 107 |
 | Aurora, OR | [TransportAurora](../Portland/Corpus/TransportAurora/manifest.json) | 1 | 1 | 19 |
 | Baker City, OR | [CityBakerCity](../Portland/Corpus/CityBakerCity/manifest.json) | 737 | 737 | 56 |
 | Baker City, OR | [PlansBakerCity](../Portland/Corpus/PlansBakerCity/manifest.json) | 10 | 10 | 150 |
 | Baker City, OR | [TransportBakerCity](../Portland/Corpus/TransportBakerCity/manifest.json) | 1 | 1 | 1 |
+| Baker County, OR | [CountyCodeBaker](../Portland/Corpus/CountyCodeBaker/manifest.json) | 200 | 200 | 764 |
 | Baker County, OR | [CountyPlansBaker](../Portland/Corpus/CountyPlansBaker/manifest.json) | 12 | 12 | 19 |
 | Baker County, OR | [CountyTransportBaker](../Portland/Corpus/CountyTransportBaker/manifest.json) | 3 | 3 | 6 |
+| Bandon, OR | [LocalBandon](../Portland/Corpus/LocalBandon/manifest.json) | 1 | 1 | 218 |
 | Bandon, OR | [PlansBandon](../Portland/Corpus/PlansBandon/manifest.json) | 15 | 15 | 123 |
 | Bandon, OR | [TransportBandon](../Portland/Corpus/TransportBandon/manifest.json) | 1 | 1 | 45 |
-| Banks, OR | [CityBanks](../Portland/Corpus/CityBanks/manifest.json) | 876 | 876 | 9 |
+| Banks, OR | [CityBanks](../Portland/Corpus/CityBanks/manifest.json) | 876 | 876 | 11 |
 | Banks, OR | [PlansBanks](../Portland/Corpus/PlansBanks/manifest.json) | 4 | 4 | 341 |
 | Banks, OR | [TransportBanks](../Portland/Corpus/TransportBanks/manifest.json) | 1 | 1 | 16 |
 | Barlow, OR | [PlansBarlow](../Portland/Corpus/PlansBarlow/manifest.json) | 1 | 1 | 4 |
 | Barlow, OR | [TransportBarlow](../Portland/Corpus/TransportBarlow/manifest.json) | 1 | 1 | 0 |
 | Bay City, OR | [PlansBayCity](../Portland/Corpus/PlansBayCity/manifest.json) | 5 | 5 | 528 |
 | Bay City, OR | [TransportBayCity](../Portland/Corpus/TransportBayCity/manifest.json) | 1 | 1 | 15 |
-| Beaverton, OR | [Beaverton](../Portland/Corpus/Beaverton/manifest.json) | 1,581 | 1,581 | 271 |
+| Beaverton, OR | [Beaverton](../Portland/Corpus/Beaverton/manifest.json) | 1,581 | 1,581 | 272 |
 | Beaverton, OR | [LocalBeaverton](../Portland/Corpus/LocalBeaverton/manifest.json) | 1 | 1 | 0 |
-| Beaverton, OR | [PlansBeaverton](../Portland/Corpus/PlansBeaverton/manifest.json) | 150 | 150 | 689 |
+| Beaverton, OR | [PlansBeaverton](../Portland/Corpus/PlansBeaverton/manifest.json) | 150 | 150 | 691 |
 | Beaverton, OR | [TransportBeaverton](../Portland/Corpus/TransportBeaverton/manifest.json) | 1 | 1 | 0 |
 | Bend, OR | [PlansBend](../Portland/Corpus/PlansBend/manifest.json) | 99 | 99 | 276 |
 | Bend, OR | [TransportBend](../Portland/Corpus/TransportBend/manifest.json) | 1 | 1 | 9 |
-| Benton County, OR | [CountyPlansBenton](../Portland/Corpus/CountyPlansBenton/manifest.json) | 27 | 27 | 16 |
+| Benton County, OR | [CountyCodeBenton](../Portland/Corpus/CountyCodeBenton/manifest.json) | 1,552 | 1,551 | 15 |
+| Benton County, OR | [CountyPlansBenton](../Portland/Corpus/CountyPlansBenton/manifest.json) | 27 | 27 | 13 |
 | Benton County, OR | [CountyTransportBenton](../Portland/Corpus/CountyTransportBenton/manifest.json) | 1 | 1 | 8 |
 | Boardman, OR | [CityBoardman](../Portland/Corpus/CityBoardman/manifest.json) | 641 | 640 | 51 |
 | Boardman, OR | [LocalBoardman](../Portland/Corpus/LocalBoardman/manifest.json) | 15 | 15 | 24 |
@@ -94,12 +117,12 @@ The city PDF index includes 1,271 [candidate sections](city-headings.csv). The [
 | Brownsville, OR | [CityBrownsville](../Portland/Corpus/CityBrownsville/manifest.json) | 919 | 919 | 153 |
 | Brownsville, OR | [PlansBrownsville](../Portland/Corpus/PlansBrownsville/manifest.json) | 4 | 4 | 9 |
 | Brownsville, OR | [TransportBrownsville](../Portland/Corpus/TransportBrownsville/manifest.json) | 1 | 1 | 0 |
-| Burns, OR | [CityBurns](../Portland/Corpus/CityBurns/manifest.json) | 1,075 | 1,075 | 69 |
+| Burns, OR | [CityBurns](../Portland/Corpus/CityBurns/manifest.json) | 1,075 | 1,075 | 70 |
 | Burns, OR | [PlansBurns](../Portland/Corpus/PlansBurns/manifest.json) | 5 | 5 | 0 |
 | Burns, OR | [TransportBurns](../Portland/Corpus/TransportBurns/manifest.json) | 3 | 3 | 1 |
 | Butte Falls, OR | [LocalButteFalls](../Portland/Corpus/LocalButteFalls/manifest.json) | 62 | 62 | 12 |
 | Butte Falls, OR | [TransportButteFalls](../Portland/Corpus/TransportButteFalls/manifest.json) | 1 | 1 | 0 |
-| Canby, OR | [CityCanby](../Portland/Corpus/CityCanby/manifest.json) | 1,628 | 1,627 | 451 |
+| Canby, OR | [CityCanby](../Portland/Corpus/CityCanby/manifest.json) | 1,628 | 1,627 | 452 |
 | Canby, OR | [PlansCanby](../Portland/Corpus/PlansCanby/manifest.json) | 15 | 15 | 4 |
 | Canby, OR | [TransportCanby](../Portland/Corpus/TransportCanby/manifest.json) | 1 | 1 | 2 |
 | Cannon Beach, OR | [CityCannonBeach](../Portland/Corpus/CityCannonBeach/manifest.json) | 1,332 | 1,332 | 429 |
@@ -112,33 +135,36 @@ The city PDF index includes 1,271 [candidate sections](city-headings.csv). The [
 | Canyonville, OR | [PlansCanyonville](../Portland/Corpus/PlansCanyonville/manifest.json) | 13 | 13 | 131 |
 | Canyonville, OR | [TransportCanyonville](../Portland/Corpus/TransportCanyonville/manifest.json) | 1 | 1 | 0 |
 | Carlton, OR | [CityCarlton](../Portland/Corpus/CityCarlton/manifest.json) | 1,299 | 1,298 | 523 |
-| Carlton, OR | [PlansCarlton](../Portland/Corpus/PlansCarlton/manifest.json) | 20 | 20 | 261 |
+| Carlton, OR | [PlansCarlton](../Portland/Corpus/PlansCarlton/manifest.json) | 20 | 20 | 262 |
 | Carlton, OR | [TransportCarlton](../Portland/Corpus/TransportCarlton/manifest.json) | 1 | 1 | 19 |
-| Cascade Locks, OR | [CityCascadeLocks](../Portland/Corpus/CityCascadeLocks/manifest.json) | 532 | 532 | 4 |
+| Cascade Locks, OR | [CityCascadeLocks](../Portland/Corpus/CityCascadeLocks/manifest.json) | 532 | 532 | 5 |
 | Cascade Locks, OR | [PlansCascadeLocks](../Portland/Corpus/PlansCascadeLocks/manifest.json) | 12 | 12 | 0 |
 | Cascade Locks, OR | [TransportCascadeLocks](../Portland/Corpus/TransportCascadeLocks/manifest.json) | 1 | 1 | 12 |
-| Cave Junction, OR | [CityCaveJunction](../Portland/Corpus/CityCaveJunction/manifest.json) | 1,026 | 1,026 | 31 |
+| Cave Junction, OR | [CityCaveJunction](../Portland/Corpus/CityCaveJunction/manifest.json) | 1,026 | 1,026 | 32 |
 | Cave Junction, OR | [PlansCaveJunction](../Portland/Corpus/PlansCaveJunction/manifest.json) | 13 | 13 | 1 |
 | Cave Junction, OR | [TransportCaveJunction](../Portland/Corpus/TransportCaveJunction/manifest.json) | 1 | 1 | 0 |
-| Central Point, OR | [CityCentralPoint](../Portland/Corpus/CityCentralPoint/manifest.json) | 1,790 | 1,790 | 426 |
+| Central Point, OR | [CityCentralPoint](../Portland/Corpus/CityCentralPoint/manifest.json) | 1,790 | 1,790 | 427 |
 | Central Point, OR | [PlansCentralPoint](../Portland/Corpus/PlansCentralPoint/manifest.json) | 30 | 30 | 10 |
 | Central Point, OR | [TransportCentralPoint](../Portland/Corpus/TransportCentralPoint/manifest.json) | 1 | 1 | 0 |
 | Chiloquin, OR | [CityChiloquin](../Portland/Corpus/CityChiloquin/manifest.json) | 458 | 458 | 12 |
 | Chiloquin, OR | [PlansChiloquin](../Portland/Corpus/PlansChiloquin/manifest.json) | 1 | 1 | 0 |
 | Chiloquin, OR | [TransportChiloquin](../Portland/Corpus/TransportChiloquin/manifest.json) | 2 | 2 | 1 |
-| Clackamas County, OR | [Clackamas](../Portland/Corpus/Clackamas/manifest.json) | 885 | 885 | 1474 |
+| Clackamas County, OR | [Clackamas](../Portland/Corpus/Clackamas/manifest.json) | 885 | 885 | 1475 |
 | Clackamas County, OR | [CountyPlansClackamas](../Portland/Corpus/CountyPlansClackamas/manifest.json) | 70 | 70 | 0 |
 | Clackamas County, OR | [CountyTransportClackamas](../Portland/Corpus/CountyTransportClackamas/manifest.json) | 1 | 1 | 0 |
 | Clatskanie, OR | [CityClatskanie](../Portland/Corpus/CityClatskanie/manifest.json) | 725 | 725 | 472 |
 | Clatskanie, OR | [PlansClatskanie](../Portland/Corpus/PlansClatskanie/manifest.json) | 14 | 14 | 4 |
 | Clatskanie, OR | [TransportClatskanie](../Portland/Corpus/TransportClatskanie/manifest.json) | 1 | 1 | 1 |
+| Clatsop County, OR | [CountyCodeClatsop](../Portland/Corpus/CountyCodeClatsop/manifest.json) | 566 | 566 | 25 |
 | Clatsop County, OR | [CountyPlansClatsop](../Portland/Corpus/CountyPlansClatsop/manifest.json) | 44 | 44 | 1586 |
 | Clatsop County, OR | [CountyTransportClatsop](../Portland/Corpus/CountyTransportClatsop/manifest.json) | 1 | 1 | 0 |
+| Clean Water Services, OR | [CleanWater](../Portland/Corpus/CleanWater/manifest.json) | 1 | 1 | 2 |
 | Coburg, OR | [PlansCoburg](../Portland/Corpus/PlansCoburg/manifest.json) | 13 | 13 | 2 |
 | Coburg, OR | [TransportCoburg](../Portland/Corpus/TransportCoburg/manifest.json) | 1 | 1 | 1 |
-| Columbia City, OR | [LocalColumbiaCity](../Portland/Corpus/LocalColumbiaCity/manifest.json) | 60 | 60 | 144 |
-| Columbia City, OR | [PlansColumbiaCity](../Portland/Corpus/PlansColumbiaCity/manifest.json) | 20 | 20 | 94 |
+| Columbia City, OR | [LocalColumbiaCity](../Portland/Corpus/LocalColumbiaCity/manifest.json) | 60 | 60 | 145 |
+| Columbia City, OR | [PlansColumbiaCity](../Portland/Corpus/PlansColumbiaCity/manifest.json) | 20 | 20 | 95 |
 | Columbia City, OR | [TransportColumbiaCity](../Portland/Corpus/TransportColumbiaCity/manifest.json) | 1 | 1 | 1 |
+| Columbia County, OR | [CountyCodeColumbia](../Portland/Corpus/CountyCodeColumbia/manifest.json) | 7 | 7 | 29 |
 | Columbia County, OR | [CountyPlansColumbia](../Portland/Corpus/CountyPlansColumbia/manifest.json) | 24 | 24 | 23 |
 | Columbia County, OR | [CountyTransportColumbia](../Portland/Corpus/CountyTransportColumbia/manifest.json) | 1 | 1 | 0 |
 | Condon, OR | [PlansCondon](../Portland/Corpus/PlansCondon/manifest.json) | 3 | 3 | 3 |
@@ -146,14 +172,15 @@ The city PDF index includes 1,271 [candidate sections](city-headings.csv). The [
 | Coos Bay, OR | [CityCoosBay](../Portland/Corpus/CityCoosBay/manifest.json) | 1,412 | 1,412 | 112 |
 | Coos Bay, OR | [PlansCoosBay](../Portland/Corpus/PlansCoosBay/manifest.json) | 24 | 24 | 0 |
 | Coos Bay, OR | [TransportCoosBay](../Portland/Corpus/TransportCoosBay/manifest.json) | 1 | 1 | 0 |
-| Coos County, OR | [CountyPlansCoos](../Portland/Corpus/CountyPlansCoos/manifest.json) | 53 | 53 | 1563 |
+| Coos County, OR | [CountyCodeCoos](../Portland/Corpus/CountyCodeCoos/manifest.json) | 48 | 48 | 639 |
+| Coos County, OR | [CountyPlansCoos](../Portland/Corpus/CountyPlansCoos/manifest.json) | 53 | 53 | 1541 |
 | Coos County, OR | [CountyTransportCoos](../Portland/Corpus/CountyTransportCoos/manifest.json) | 1 | 1 | 0 |
 | Coquille, OR | [CityCoquille](../Portland/Corpus/CityCoquille/manifest.json) | 1,025 | 1,025 | 136 |
 | Coquille, OR | [PlansCoquille](../Portland/Corpus/PlansCoquille/manifest.json) | 7 | 7 | 0 |
 | Cornelius, OR | [Cornelius](../Portland/Corpus/Cornelius/manifest.json) | 1,237 | 1,237 | 520 |
 | Cornelius, OR | [PlansCornelius](../Portland/Corpus/PlansCornelius/manifest.json) | 16 | 16 | 446 |
 | Cornelius, OR | [TransportCornelius](../Portland/Corpus/TransportCornelius/manifest.json) | 1 | 1 | 1 |
-| Corvallis, OR | [CityCorvallis](../Portland/Corpus/CityCorvallis/manifest.json) | 1,267 | 1,267 | 1385 |
+| Corvallis, OR | [CityCorvallis](../Portland/Corpus/CityCorvallis/manifest.json) | 1,267 | 1,267 | 1386 |
 | Corvallis, OR | [PlansCorvallis](../Portland/Corpus/PlansCorvallis/manifest.json) | 29 | 29 | 2583 |
 | Corvallis, OR | [TransportCorvallis](../Portland/Corpus/TransportCorvallis/manifest.json) | 1 | 1 | 61 |
 | Cottage Grove, OR | [CityCottageGrove](../Portland/Corpus/CityCottageGrove/manifest.json) | 1,308 | 1,308 | 532 |
@@ -165,31 +192,33 @@ The city PDF index includes 1,271 [candidate sections](city-headings.csv). The [
 | Creswell, OR | [CityCreswell](../Portland/Corpus/CityCreswell/manifest.json) | 1,207 | 1,207 | 13 |
 | Creswell, OR | [PlansCreswell](../Portland/Corpus/PlansCreswell/manifest.json) | 14 | 14 | 158 |
 | Creswell, OR | [TransportCreswell](../Portland/Corpus/TransportCreswell/manifest.json) | 1 | 1 | 0 |
+| Crook County, OR | [CountyCodeCrook](../Portland/Corpus/CountyCodeCrook/manifest.json) | 1,212 | 1,212 | 448 |
 | Crook County, OR | [CountyPlansCrook](../Portland/Corpus/CountyPlansCrook/manifest.json) | 47 | 47 | 75 |
 | Crook County, OR | [CountyTransportCrook](../Portland/Corpus/CountyTransportCrook/manifest.json) | 1 | 1 | 0 |
 | Culver, OR | [CityCulver](../Portland/Corpus/CityCulver/manifest.json) | 583 | 583 | 42 |
 | Culver, OR | [PlansCulver](../Portland/Corpus/PlansCulver/manifest.json) | 2 | 2 | 0 |
 | Culver, OR | [TransportCulver](../Portland/Corpus/TransportCulver/manifest.json) | 1 | 1 | 0 |
+| Curry County, OR | [CountyCodeCurry](../Portland/Corpus/CountyCodeCurry/manifest.json) | 2 | 2 | 1770 |
 | Curry County, OR | [CountyPlansCurry](../Portland/Corpus/CountyPlansCurry/manifest.json) | 21 | 21 | 725 |
 | Curry County, OR | [CountyTransportCurry](../Portland/Corpus/CountyTransportCurry/manifest.json) | 1 | 1 | 0 |
-| Dallas, OR | [CityDallas](../Portland/Corpus/CityDallas/manifest.json) | 1,084 | 1,083 | 36 |
+| Dallas, OR | [CityDallas](../Portland/Corpus/CityDallas/manifest.json) | 1,084 | 1,083 | 37 |
 | Dallas, OR | [PlansDallas](../Portland/Corpus/PlansDallas/manifest.json) | 24 | 24 | 71 |
 | Dallas, OR | [TransportDallas](../Portland/Corpus/TransportDallas/manifest.json) | 1 | 1 | 18 |
-| Dayton, OR | [CityDayton](../Portland/Corpus/CityDayton/manifest.json) | 1,087 | 1,087 | 121 |
+| Dayton, OR | [CityDayton](../Portland/Corpus/CityDayton/manifest.json) | 1,087 | 1,087 | 122 |
 | Dayton, OR | [LocalDayton](../Portland/Corpus/LocalDayton/manifest.json) | 1 | 1 | 0 |
-| Dayton, OR | [PlansDayton](../Portland/Corpus/PlansDayton/manifest.json) | 14 | 14 | 31 |
+| Dayton, OR | [PlansDayton](../Portland/Corpus/PlansDayton/manifest.json) | 14 | 14 | 32 |
 | Dayville, OR | [PlansDayville](../Portland/Corpus/PlansDayville/manifest.json) | 5 | 5 | 2 |
 | Dayville, OR | [TransportDayville](../Portland/Corpus/TransportDayville/manifest.json) | 1 | 1 | 2 |
-| Depoe Bay, OR | [CityDepoeBay](../Portland/Corpus/CityDepoeBay/manifest.json) | 665 | 665 | 6 |
+| Depoe Bay, OR | [CityDepoeBay](../Portland/Corpus/CityDepoeBay/manifest.json) | 665 | 665 | 8 |
 | Depoe Bay, OR | [PlansDepoeBay](../Portland/Corpus/PlansDepoeBay/manifest.json) | 6 | 6 | 249 |
 | Depoe Bay, OR | [TransportDepoeBay](../Portland/Corpus/TransportDepoeBay/manifest.json) | 1 | 1 | 0 |
-| Deschutes County, OR | [CountyPlansDeschutes](../Portland/Corpus/CountyPlansDeschutes/manifest.json) | 99 | 99 | 1097 |
+| Deschutes County, OR | [CountyPlansDeschutes](../Portland/Corpus/CountyPlansDeschutes/manifest.json) | 99 | 99 | 1099 |
 | Deschutes County, OR | [CountyTransportDeschutes](../Portland/Corpus/CountyTransportDeschutes/manifest.json) | 1 | 1 | 18 |
 | Detroit, OR | [LocalDetroit](../Portland/Corpus/LocalDetroit/manifest.json) | 1 | 1 | 0 |
 | Detroit, OR | [PlansDetroit](../Portland/Corpus/PlansDetroit/manifest.json) | 4 | 4 | 34 |
 | Detroit, OR | [TransportDetroit](../Portland/Corpus/TransportDetroit/manifest.json) | 1 | 1 | 0 |
-| Donald, OR | [LocalDonald](../Portland/Corpus/LocalDonald/manifest.json) | 5 | 5 | 637 |
-| Donald, OR | [PlansDonald](../Portland/Corpus/PlansDonald/manifest.json) | 9 | 9 | 47 |
+| Donald, OR | [LocalDonald](../Portland/Corpus/LocalDonald/manifest.json) | 5 | 5 | 638 |
+| Donald, OR | [PlansDonald](../Portland/Corpus/PlansDonald/manifest.json) | 9 | 9 | 48 |
 | Donald, OR | [TransportDonald](../Portland/Corpus/TransportDonald/manifest.json) | 1 | 1 | 1 |
 | Douglas County, OR | [CountyPlansDouglas](../Portland/Corpus/CountyPlansDouglas/manifest.json) | 77 | 77 | 432 |
 | Douglas County, OR | [CountyTransportDouglas](../Portland/Corpus/CountyTransportDouglas/manifest.json) | 1 | 1 | 7 |
@@ -198,8 +227,8 @@ The city PDF index includes 1,271 [candidate sections](city-headings.csv). The [
 | Drain, OR | [TransportDrain](../Portland/Corpus/TransportDrain/manifest.json) | 1 | 1 | 0 |
 | Dufur, OR | [PlansDufur](../Portland/Corpus/PlansDufur/manifest.json) | 1 | 1 | 0 |
 | Dufur, OR | [TransportDufur](../Portland/Corpus/TransportDufur/manifest.json) | 1 | 1 | 0 |
-| Dundee, OR | [CityDundee](../Portland/Corpus/CityDundee/manifest.json) | 1,030 | 1,030 | 25 |
-| Dundee, OR | [PlansDundee](../Portland/Corpus/PlansDundee/manifest.json) | 34 | 34 | 435 |
+| Dundee, OR | [CityDundee](../Portland/Corpus/CityDundee/manifest.json) | 1,030 | 1,030 | 26 |
+| Dundee, OR | [PlansDundee](../Portland/Corpus/PlansDundee/manifest.json) | 34 | 34 | 436 |
 | Dundee, OR | [TransportDundee](../Portland/Corpus/TransportDundee/manifest.json) | 2 | 2 | 12 |
 | Dunes City, OR | [LocalDunesCity](../Portland/Corpus/LocalDunesCity/manifest.json) | 3 | 3 | 260 |
 | Dunes City, OR | [PlansDunesCity](../Portland/Corpus/PlansDunesCity/manifest.json) | 11 | 11 | 198 |
@@ -213,6 +242,7 @@ The city PDF index includes 1,271 [candidate sections](city-headings.csv). The [
 | Echo, OR | [LocalEcho](../Portland/Corpus/LocalEcho/manifest.json) | 9 | 9 | 93 |
 | Echo, OR | [PlansEcho](../Portland/Corpus/PlansEcho/manifest.json) | 8 | 8 | 47 |
 | Echo, OR | [TransportEcho](../Portland/Corpus/TransportEcho/manifest.json) | 1 | 1 | 1 |
+| Elgin, OR | [LocalElgin](../Portland/Corpus/LocalElgin/manifest.json) | 1 | 1 | 0 |
 | Elgin, OR | [PlansElgin](../Portland/Corpus/PlansElgin/manifest.json) | 6 | 6 | 8 |
 | Elgin, OR | [TransportElgin](../Portland/Corpus/TransportElgin/manifest.json) | 2 | 2 | 0 |
 | Elkton, OR | [LocalElkton](../Portland/Corpus/LocalElkton/manifest.json) | 1 | 1 | 138 |
@@ -225,7 +255,7 @@ The city PDF index includes 1,271 [candidate sections](city-headings.csv). The [
 | Estacada, OR | [LocalEstacada](../Portland/Corpus/LocalEstacada/manifest.json) | 4 | 4 | 10 |
 | Estacada, OR | [PlansEstacada](../Portland/Corpus/PlansEstacada/manifest.json) | 37 | 37 | 5 |
 | Estacada, OR | [TransportEstacada](../Portland/Corpus/TransportEstacada/manifest.json) | 1 | 1 | 0 |
-| Eugene, OR | [CityEugene](../Portland/Corpus/CityEugene/manifest.json) | 1,652 | 1,652 | 110 |
+| Eugene, OR | [CityEugene](../Portland/Corpus/CityEugene/manifest.json) | 1,652 | 1,652 | 111 |
 | Eugene, OR | [PlansEugene](../Portland/Corpus/PlansEugene/manifest.json) | 60 | 60 | 0 |
 | Fairview, OR | [Fairview](../Portland/Corpus/Fairview/manifest.json) | 1,522 | 1,522 | 29 |
 | Fairview, OR | [PlansFairview](../Portland/Corpus/PlansFairview/manifest.json) | 27 | 27 | 29 |
@@ -259,6 +289,7 @@ The city PDF index includes 1,271 [candidate sections](city-headings.csv). The [
 | Gervais, OR | [CityGervais](../Portland/Corpus/CityGervais/manifest.json) | 758 | 758 | 120 |
 | Gervais, OR | [PlansGervais](../Portland/Corpus/PlansGervais/manifest.json) | 5 | 5 | 0 |
 | Gervais, OR | [TransportGervais](../Portland/Corpus/TransportGervais/manifest.json) | 1 | 1 | 0 |
+| Gilliam County, OR | [CountyCodeGilliam](../Portland/Corpus/CountyCodeGilliam/manifest.json) | 1 | 1 | 21 |
 | Gilliam County, OR | [CountyPlansGilliam](../Portland/Corpus/CountyPlansGilliam/manifest.json) | 8 | 8 | 37 |
 | Gilliam County, OR | [CountyTransportGilliam](../Portland/Corpus/CountyTransportGilliam/manifest.json) | 2 | 2 | 8 |
 | Gilliam County, OR | [LocalGilliamCounty](../Portland/Corpus/LocalGilliamCounty/manifest.json) | 1 | 1 | 188 |
@@ -273,15 +304,16 @@ The city PDF index includes 1,271 [candidate sections](city-headings.csv). The [
 | Gold Hill, OR | [LocalGoldHill](../Portland/Corpus/LocalGoldHill/manifest.json) | 126 | 126 | 272 |
 | Gold Hill, OR | [PlansGoldHill](../Portland/Corpus/PlansGoldHill/manifest.json) | 2 | 2 | 0 |
 | Gold Hill, OR | [TransportGoldHill](../Portland/Corpus/TransportGoldHill/manifest.json) | 1 | 1 | 0 |
-| Grant County, OR | [CountyPlansGrant](../Portland/Corpus/CountyPlansGrant/manifest.json) | 5 | 5 | 250 |
+| Grant County, OR | [CountyCodeGrant](../Portland/Corpus/CountyCodeGrant/manifest.json) | 31 | 27 | 290 |
+| Grant County, OR | [CountyPlansGrant](../Portland/Corpus/CountyPlansGrant/manifest.json) | 5 | 5 | 200 |
 | Grant County, OR | [CountyTransportGrant](../Portland/Corpus/CountyTransportGrant/manifest.json) | 1 | 1 | 1 |
 | Grants Pass, OR | [PlansGrantsPass](../Portland/Corpus/PlansGrantsPass/manifest.json) | 57 | 57 | 473 |
 | Grass Valley, OR | [PlansGrassValley](../Portland/Corpus/PlansGrassValley/manifest.json) | 4 | 4 | 0 |
 | Grass Valley, OR | [TransportGrassValley](../Portland/Corpus/TransportGrassValley/manifest.json) | 1 | 1 | 0 |
 | Greenhorn, OR | [LocalGreenhorn](../Portland/Corpus/LocalGreenhorn/manifest.json) | 1 | 1 | 0 |
 | Greenhorn, OR | [TransportGreenhorn](../Portland/Corpus/TransportGreenhorn/manifest.json) | 1 | 1 | 1 |
-| Gresham, OR | [Gresham](../Portland/Corpus/Gresham/manifest.json) | 12 | 12 | 45 |
-| Gresham, OR | [PlansGresham](../Portland/Corpus/PlansGresham/manifest.json) | 70 | 70 | 141 |
+| Gresham, OR | [Gresham](../Portland/Corpus/Gresham/manifest.json) | 12 | 12 | 47 |
+| Gresham, OR | [PlansGresham](../Portland/Corpus/PlansGresham/manifest.json) | 70 | 70 | 143 |
 | Gresham, OR | [TransportGresham](../Portland/Corpus/TransportGresham/manifest.json) | 1 | 1 | 10 |
 | Haines, OR | [LocalHaines](../Portland/Corpus/LocalHaines/manifest.json) | 2 | 2 | 1 |
 | Haines, OR | [PlansHaines](../Portland/Corpus/PlansHaines/manifest.json) | 2 | 2 | 15 |
@@ -313,11 +345,13 @@ The city PDF index includes 1,271 [candidate sections](city-headings.csv). The [
 | Hillsboro, OR | [Hillsboro](../Portland/Corpus/Hillsboro/manifest.json) | 1,008 | 1,008 | 2228 |
 | Hillsboro, OR | [PlansHillsboro](../Portland/Corpus/PlansHillsboro/manifest.json) | 98 | 98 | 4 |
 | Hillsboro, OR | [TransportHillsboro](../Portland/Corpus/TransportHillsboro/manifest.json) | 2 | 2 | 3 |
-| Hines, OR | [CityHines](../Portland/Corpus/CityHines/manifest.json) | 814 | 813 | 72 |
+| Hines, OR | [CityHines](../Portland/Corpus/CityHines/manifest.json) | 814 | 813 | 73 |
 | Hines, OR | [PlansHines](../Portland/Corpus/PlansHines/manifest.json) | 7 | 7 | 16 |
 | Hines, OR | [TransportHines](../Portland/Corpus/TransportHines/manifest.json) | 1 | 1 | 5 |
-| Hood River County, OR | [CountyPlansHoodRiver](../Portland/Corpus/CountyPlansHoodRiver/manifest.json) | 18 | 18 | 795 |
+| Hood River County, OR | [CountyCodeHoodRiver](../Portland/Corpus/CountyCodeHoodRiver/manifest.json) | 88 | 80 | 310 |
+| Hood River County, OR | [CountyPlansHoodRiver](../Portland/Corpus/CountyPlansHoodRiver/manifest.json) | 18 | 18 | 776 |
 | Hood River County, OR | [CountyTransportHoodRiver](../Portland/Corpus/CountyTransportHoodRiver/manifest.json) | 4 | 4 | 6 |
+| Hood River, OR | [LocalHoodRiver](../Portland/Corpus/LocalHoodRiver/manifest.json) | 1 | 1 | 2 |
 | Hood River, OR | [PlansHoodRiver](../Portland/Corpus/PlansHoodRiver/manifest.json) | 55 | 55 | 38 |
 | Hood River, OR | [TransportHoodRiver](../Portland/Corpus/TransportHoodRiver/manifest.json) | 1 | 1 | 2 |
 | Hubbard, OR | [CityHubbard](../Portland/Corpus/CityHubbard/manifest.json) | 929 | 929 | 14 |
@@ -329,10 +363,11 @@ The city PDF index includes 1,271 [candidate sections](city-headings.csv). The [
 | Idanha, OR | [TransportIdanha](../Portland/Corpus/TransportIdanha/manifest.json) | 2 | 2 | 12 |
 | Imbler, OR | [PlansImbler](../Portland/Corpus/PlansImbler/manifest.json) | 3 | 3 | 0 |
 | Imbler, OR | [TransportImbler](../Portland/Corpus/TransportImbler/manifest.json) | 2 | 2 | 0 |
-| Independence, OR | [CityIndependence](../Portland/Corpus/CityIndependence/manifest.json) | 1,432 | 1,432 | 1836 |
+| Independence, OR | [CityIndependence](../Portland/Corpus/CityIndependence/manifest.json) | 1,432 | 1,432 | 1837 |
 | Independence, OR | [LocalIndependence](../Portland/Corpus/LocalIndependence/manifest.json) | 33 | 33 | 303 |
 | Independence, OR | [PlansIndependence](../Portland/Corpus/PlansIndependence/manifest.json) | 14 | 14 | 159 |
 | Independence, OR | [TransportIndependence](../Portland/Corpus/TransportIndependence/manifest.json) | 1 | 1 | 42 |
+| Ione, OR | [LocalIone](../Portland/Corpus/LocalIone/manifest.json) | 1 | 1 | 26 |
 | Ione, OR | [PlansIone](../Portland/Corpus/PlansIone/manifest.json) | 3 | 3 | 7 |
 | Ione, OR | [TransportIone](../Portland/Corpus/TransportIone/manifest.json) | 1 | 1 | 7 |
 | Irrigon, OR | [PlansIrrigon](../Portland/Corpus/PlansIrrigon/manifest.json) | 8 | 8 | 3 |
@@ -340,41 +375,45 @@ The city PDF index includes 1,271 [candidate sections](city-headings.csv). The [
 | Island City, OR | [LocalIslandCity](../Portland/Corpus/LocalIslandCity/manifest.json) | 3 | 3 | 12 |
 | Island City, OR | [PlansIslandCity](../Portland/Corpus/PlansIslandCity/manifest.json) | 3 | 3 | 0 |
 | Island City, OR | [TransportIslandCity](../Portland/Corpus/TransportIslandCity/manifest.json) | 1 | 1 | 47 |
+| Jackson County, OR | [CountyCodeJackson](../Portland/Corpus/CountyCodeJackson/manifest.json) | 4 | 4 | 94 |
 | Jackson County, OR | [CountyPlansJackson](../Portland/Corpus/CountyPlansJackson/manifest.json) | 60 | 60 | 474 |
 | Jackson County, OR | [CountyTransportJackson](../Portland/Corpus/CountyTransportJackson/manifest.json) | 1 | 1 | 0 |
 | Jacksonville, OR | [CityJacksonville](../Portland/Corpus/CityJacksonville/manifest.json) | 667 | 664 | 725 |
-| Jacksonville, OR | [PlansJacksonville](../Portland/Corpus/PlansJacksonville/manifest.json) | 12 | 12 | 77 |
+| Jacksonville, OR | [PlansJacksonville](../Portland/Corpus/PlansJacksonville/manifest.json) | 12 | 12 | 78 |
 | Jacksonville, OR | [TransportJacksonville](../Portland/Corpus/TransportJacksonville/manifest.json) | 1 | 1 | 6 |
+| Jefferson County, OR | [CountyCodeJefferson](../Portland/Corpus/CountyCodeJefferson/manifest.json) | 807 | 807 | 900 |
 | Jefferson County, OR | [CountyPlansJefferson](../Portland/Corpus/CountyPlansJefferson/manifest.json) | 36 | 36 | 1 |
 | Jefferson County, OR | [CountyTransportJefferson](../Portland/Corpus/CountyTransportJefferson/manifest.json) | 1 | 1 | 0 |
 | Jefferson, OR | [CityJefferson](../Portland/Corpus/CityJefferson/manifest.json) | 1,125 | 1,125 | 236 |
 | Jefferson, OR | [PlansJefferson](../Portland/Corpus/PlansJefferson/manifest.json) | 9 | 9 | 244 |
 | Jefferson, OR | [TransportJefferson](../Portland/Corpus/TransportJefferson/manifest.json) | 1 | 1 | 3 |
-| John Day, OR | [CityJohnDay](../Portland/Corpus/CityJohnDay/manifest.json) | 535 | 535 | 125 |
+| John Day, OR | [CityJohnDay](../Portland/Corpus/CityJohnDay/manifest.json) | 535 | 535 | 126 |
 | John Day, OR | [PlansJohnDay](../Portland/Corpus/PlansJohnDay/manifest.json) | 5 | 5 | 0 |
 | John Day, OR | [TransportJohnDay](../Portland/Corpus/TransportJohnDay/manifest.json) | 2 | 2 | 5 |
 | Johnson City, OR | [TransportJohnsonCity](../Portland/Corpus/TransportJohnsonCity/manifest.json) | 1 | 1 | 2 |
 | Jordan Valley, OR | [LocalJordanValley](../Portland/Corpus/LocalJordanValley/manifest.json) | 5 | 5 | 7 |
 | Jordan Valley, OR | [PlansJordanValley](../Portland/Corpus/PlansJordanValley/manifest.json) | 2 | 2 | 19 |
 | Jordan Valley, OR | [TransportJordanValley](../Portland/Corpus/TransportJordanValley/manifest.json) | 1 | 1 | 1 |
-| Joseph, OR | [CityJoseph](../Portland/Corpus/CityJoseph/manifest.json) | 754 | 754 | 19 |
+| Joseph, OR | [CityJoseph](../Portland/Corpus/CityJoseph/manifest.json) | 754 | 754 | 22 |
 | Joseph, OR | [PlansJoseph](../Portland/Corpus/PlansJoseph/manifest.json) | 5 | 5 | 0 |
 | Joseph, OR | [TransportJoseph](../Portland/Corpus/TransportJoseph/manifest.json) | 2 | 2 | 124 |
+| Josephine County, OR | [CountyCodeJosephine](../Portland/Corpus/CountyCodeJosephine/manifest.json) | 1,033 | 1,033 | 668 |
 | Josephine County, OR | [CountyPlansJosephine](../Portland/Corpus/CountyPlansJosephine/manifest.json) | 26 | 26 | 677 |
 | Josephine County, OR | [CountyTransportJosephine](../Portland/Corpus/CountyTransportJosephine/manifest.json) | 1 | 1 | 16 |
 | Junction City, OR | [CityJunctionCity](../Portland/Corpus/CityJunctionCity/manifest.json) | 1,331 | 1,331 | 88 |
 | Junction City, OR | [PlansJunctionCity](../Portland/Corpus/PlansJunctionCity/manifest.json) | 16 | 16 | 2 |
 | Junction City, OR | [TransportJunctionCity](../Portland/Corpus/TransportJunctionCity/manifest.json) | 1 | 1 | 0 |
-| Keizer, OR | [CityKeizer](../Portland/Corpus/CityKeizer/manifest.json) | 1,564 | 1,564 | 390 |
-| Keizer, OR | [PlansKeizer](../Portland/Corpus/PlansKeizer/manifest.json) | 40 | 40 | 316 |
+| Keizer, OR | [CityKeizer](../Portland/Corpus/CityKeizer/manifest.json) | 1,564 | 1,564 | 391 |
+| Keizer, OR | [PlansKeizer](../Portland/Corpus/PlansKeizer/manifest.json) | 40 | 40 | 317 |
 | Keizer, OR | [TransportKeizer](../Portland/Corpus/TransportKeizer/manifest.json) | 1 | 1 | 0 |
 | King City, OR | [CityKingCity](../Portland/Corpus/CityKingCity/manifest.json) | 1,146 | 1,144 | 119 |
 | King City, OR | [LocalKingCity](../Portland/Corpus/LocalKingCity/manifest.json) | 2 | 2 | 0 |
 | King City, OR | [PlansKingCity](../Portland/Corpus/PlansKingCity/manifest.json) | 3 | 3 | 0 |
 | King City, OR | [TransportKingCity](../Portland/Corpus/TransportKingCity/manifest.json) | 1 | 1 | 1 |
+| Klamath County, OR | [CountyCodeKlamath](../Portland/Corpus/CountyCodeKlamath/manifest.json) | 1 | 1 | 15 |
 | Klamath County, OR | [CountyPlansKlamath](../Portland/Corpus/CountyPlansKlamath/manifest.json) | 64 | 64 | 270 |
 | Klamath County, OR | [CountyTransportKlamath](../Portland/Corpus/CountyTransportKlamath/manifest.json) | 1 | 1 | 0 |
-| Klamath Falls, OR | [CityKlamathFalls](../Portland/Corpus/CityKlamathFalls/manifest.json) | 1,474 | 1,474 | 154 |
+| Klamath Falls, OR | [CityKlamathFalls](../Portland/Corpus/CityKlamathFalls/manifest.json) | 1,474 | 1,474 | 155 |
 | Klamath Falls, OR | [PlansKlamathFalls](../Portland/Corpus/PlansKlamathFalls/manifest.json) | 64 | 64 | 52 |
 | Klamath Falls, OR | [TransportKlamathFalls](../Portland/Corpus/TransportKlamathFalls/manifest.json) | 2 | 2 | 30 |
 | La Grande, OR | [CityLaGrande](../Portland/Corpus/CityLaGrande/manifest.json) | 1,253 | 1,253 | 808 |
@@ -383,20 +422,22 @@ The city PDF index includes 1,271 [candidate sections](city-headings.csv). The [
 | La Pine, OR | [CityLaPine](../Portland/Corpus/CityLaPine/manifest.json) | 1,486 | 1,486 | 134 |
 | La Pine, OR | [PlansLaPine](../Portland/Corpus/PlansLaPine/manifest.json) | 1 | 1 | 0 |
 | La Pine, OR | [TransportLaPine](../Portland/Corpus/TransportLaPine/manifest.json) | 1 | 1 | 0 |
-| Lafayette, OR | [LocalLafayette](../Portland/Corpus/LocalLafayette/manifest.json) | 274 | 273 | 721 |
-| Lafayette, OR | [PlansLafayette](../Portland/Corpus/PlansLafayette/manifest.json) | 12 | 12 | 348 |
+| Lafayette, OR | [LocalLafayette](../Portland/Corpus/LocalLafayette/manifest.json) | 274 | 273 | 722 |
+| Lafayette, OR | [PlansLafayette](../Portland/Corpus/PlansLafayette/manifest.json) | 12 | 12 | 349 |
 | Lafayette, OR | [TransportLafayette](../Portland/Corpus/TransportLafayette/manifest.json) | 1 | 1 | 12 |
+| Lake County, OR | [CountyCodeLake](../Portland/Corpus/CountyCodeLake/manifest.json) | 5 | 5 | 76 |
 | Lake County, OR | [CountyPlansLake](../Portland/Corpus/CountyPlansLake/manifest.json) | 7 | 7 | 288 |
 | Lake County, OR | [CountyTransportLake](../Portland/Corpus/CountyTransportLake/manifest.json) | 1 | 1 | 0 |
-| Lake Oswego, OR | [LakeOswego](../Portland/Corpus/LakeOswego/manifest.json) | 1,469 | 1,468 | 1221 |
+| Lake Oswego, OR | [LakeOswego](../Portland/Corpus/LakeOswego/manifest.json) | 1,469 | 1,468 | 1222 |
 | Lake Oswego, OR | [PlansLakeOswego](../Portland/Corpus/PlansLakeOswego/manifest.json) | 52 | 52 | 17 |
 | Lake Oswego, OR | [TransportLakeOswego](../Portland/Corpus/TransportLakeOswego/manifest.json) | 1 | 1 | 0 |
-| Lakeside, OR | [CityLakeside](../Portland/Corpus/CityLakeside/manifest.json) | 1,006 | 1,006 | 98 |
+| Lakeside, OR | [CityLakeside](../Portland/Corpus/CityLakeside/manifest.json) | 1,006 | 1,006 | 100 |
 | Lakeside, OR | [PlansLakeside](../Portland/Corpus/PlansLakeside/manifest.json) | 5 | 5 | 0 |
 | Lakeside, OR | [TransportLakeside](../Portland/Corpus/TransportLakeside/manifest.json) | 1 | 1 | 0 |
 | Lakeview, OR | [LocalLakeview](../Portland/Corpus/LocalLakeview/manifest.json) | 1 | 1 | 229 |
 | Lakeview, OR | [PlansLakeview](../Portland/Corpus/PlansLakeview/manifest.json) | 3 | 3 | 0 |
 | Lakeview, OR | [TransportLakeview](../Portland/Corpus/TransportLakeview/manifest.json) | 1 | 1 | 8 |
+| Lane County, OR | [CountyCodeLane](../Portland/Corpus/CountyCodeLane/manifest.json) | 58 | 58 | 3435 |
 | Lane County, OR | [CountyPlansLane](../Portland/Corpus/CountyPlansLane/manifest.json) | 84 | 84 | 11 |
 | Lane County, OR | [CountyTransportLane](../Portland/Corpus/CountyTransportLane/manifest.json) | 1 | 1 | 2 |
 | Lebanon, OR | [CityLebanon](../Portland/Corpus/CityLebanon/manifest.json) | 1,554 | 1,553 | 753 |
@@ -407,8 +448,10 @@ The city PDF index includes 1,271 [candidate sections](city-headings.csv). The [
 | Lincoln City, OR | [CityLincolnCity](../Portland/Corpus/CityLincolnCity/manifest.json) | 1,759 | 1,759 | 509 |
 | Lincoln City, OR | [PlansLincolnCity](../Portland/Corpus/PlansLincolnCity/manifest.json) | 54 | 54 | 1 |
 | Lincoln City, OR | [TransportLincolnCity](../Portland/Corpus/TransportLincolnCity/manifest.json) | 2 | 2 | 19 |
+| Lincoln County, OR | [CountyCodeLincoln](../Portland/Corpus/CountyCodeLincoln/manifest.json) | 41 | 41 | 352 |
 | Lincoln County, OR | [CountyPlansLincoln](../Portland/Corpus/CountyPlansLincoln/manifest.json) | 12 | 12 | 58 |
 | Lincoln County, OR | [CountyTransportLincoln](../Portland/Corpus/CountyTransportLincoln/manifest.json) | 1 | 1 | 24 |
+| Linn County, OR | [CountyCodeLinn](../Portland/Corpus/CountyCodeLinn/manifest.json) | 32 | 32 | 26 |
 | Linn County, OR | [CountyPlansLinn](../Portland/Corpus/CountyPlansLinn/manifest.json) | 39 | 39 | 20 |
 | Linn County, OR | [CountyTransportLinn](../Portland/Corpus/CountyTransportLinn/manifest.json) | 1 | 1 | 1 |
 | Long Creek, OR | [PlansLongCreek](../Portland/Corpus/PlansLongCreek/manifest.json) | 1 | 1 | 0 |
@@ -420,39 +463,43 @@ The city PDF index includes 1,271 [candidate sections](city-headings.csv). The [
 | Lowell, OR | [PlansLowell](../Portland/Corpus/PlansLowell/manifest.json) | 2 | 2 | 86 |
 | Lowell, OR | [TransportLowell](../Portland/Corpus/TransportLowell/manifest.json) | 1 | 1 | 86 |
 | Lyons, OR | [CityLyons](../Portland/Corpus/CityLyons/manifest.json) | 598 | 598 | 180 |
-| Lyons, OR | [LocalLyons](../Portland/Corpus/LocalLyons/manifest.json) | 3 | 3 | 25 |
+| Lyons, OR | [LocalLyons](../Portland/Corpus/LocalLyons/manifest.json) | 3 | 3 | 28 |
 | Lyons, OR | [PlansLyons](../Portland/Corpus/PlansLyons/manifest.json) | 2 | 2 | 0 |
 | Lyons, OR | [TransportLyons](../Portland/Corpus/TransportLyons/manifest.json) | 1 | 1 | 0 |
 | Madras, OR | [CityMadras](../Portland/Corpus/CityMadras/manifest.json) | 3 | 2 | 8 |
 | Madras, OR | [PlansMadras](../Portland/Corpus/PlansMadras/manifest.json) | 38 | 38 | 30 |
 | Madras, OR | [TransportMadras](../Portland/Corpus/TransportMadras/manifest.json) | 1 | 1 | 0 |
-| Malheur County, OR | [CountyPlansMalheur](../Portland/Corpus/CountyPlansMalheur/manifest.json) | 19 | 19 | 99 |
+| Malheur County, OR | [CountyCodeMalheur](../Portland/Corpus/CountyCodeMalheur/manifest.json) | 668 | 668 | 79 |
+| Malheur County, OR | [CountyPlansMalheur](../Portland/Corpus/CountyPlansMalheur/manifest.json) | 19 | 19 | 16 |
 | Malheur County, OR | [CountyTransportMalheur](../Portland/Corpus/CountyTransportMalheur/manifest.json) | 1 | 1 | 1 |
 | Malin, OR | [PlansMalin](../Portland/Corpus/PlansMalin/manifest.json) | 7 | 7 | 0 |
 | Malin, OR | [TransportMalin](../Portland/Corpus/TransportMalin/manifest.json) | 1 | 1 | 0 |
-| Manzanita, OR | [LocalManzanita](../Portland/Corpus/LocalManzanita/manifest.json) | 17 | 17 | 47 |
+| Manzanita, OR | [LocalManzanita](../Portland/Corpus/LocalManzanita/manifest.json) | 17 | 17 | 49 |
 | Manzanita, OR | [PlansManzanita](../Portland/Corpus/PlansManzanita/manifest.json) | 8 | 8 | 363 |
 | Manzanita, OR | [TransportManzanita](../Portland/Corpus/TransportManzanita/manifest.json) | 1 | 1 | 12 |
+| Marion County, OR | [CountyCodeMarion](../Portland/Corpus/CountyCodeMarion/manifest.json) | 12 | 12 | 254 |
 | Marion County, OR | [CountyPlansMarion](../Portland/Corpus/CountyPlansMarion/manifest.json) | 56 | 56 | 1424 |
 | Marion County, OR | [CountyTransportMarion](../Portland/Corpus/CountyTransportMarion/manifest.json) | 1 | 1 | 5 |
+| Maupin, OR | [LocalMaupin](../Portland/Corpus/LocalMaupin/manifest.json) | 1 | 1 | 15 |
 | Maupin, OR | [PlansMaupin](../Portland/Corpus/PlansMaupin/manifest.json) | 8 | 8 | 0 |
 | Maupin, OR | [TransportMaupin](../Portland/Corpus/TransportMaupin/manifest.json) | 1 | 1 | 2 |
 | Maywood Park, OR | [LocalMaywoodPark](../Portland/Corpus/LocalMaywoodPark/manifest.json) | 1 | 1 | 0 |
 | Maywood Park, OR | [TransportMaywoodPark](../Portland/Corpus/TransportMaywoodPark/manifest.json) | 1 | 1 | 0 |
 | McMinnville, OR | [PlansMcMinnville](../Portland/Corpus/PlansMcMinnville/manifest.json) | 34 | 34 | 47 |
 | McMinnville, OR | [TransportMcMinnville](../Portland/Corpus/TransportMcMinnville/manifest.json) | 1 | 1 | 1 |
-| Medford, OR | [CityMedford](../Portland/Corpus/CityMedford/manifest.json) | 1,823 | 1,818 | 39 |
-| Medford, OR | [PlansMedford](../Portland/Corpus/PlansMedford/manifest.json) | 158 | 158 | 2 |
+| Medford, OR | [CityMedford](../Portland/Corpus/CityMedford/manifest.json) | 1,823 | 1,818 | 40 |
+| Medford, OR | [PlansMedford](../Portland/Corpus/PlansMedford/manifest.json) | 158 | 158 | 3 |
 | Medford, OR | [TransportMedford](../Portland/Corpus/TransportMedford/manifest.json) | 1 | 1 | 0 |
 | Merrill, OR | [LocalMerrill](../Portland/Corpus/LocalMerrill/manifest.json) | 30 | 30 | 565 |
 | Merrill, OR | [PlansMerrill](../Portland/Corpus/PlansMerrill/manifest.json) | 1 | 1 | 0 |
 | Merrill, OR | [TransportMerrill](../Portland/Corpus/TransportMerrill/manifest.json) | 1 | 1 | 0 |
 | Metolius, OR | [PlansMetolius](../Portland/Corpus/PlansMetolius/manifest.json) | 3 | 3 | 0 |
 | Metolius, OR | [TransportMetolius](../Portland/Corpus/TransportMetolius/manifest.json) | 1 | 1 | 0 |
+| Metro, OR | [MetroRegional](../Portland/Corpus/MetroRegional/manifest.json) | 5 | 5 | 6 |
 | Mill City, OR | [CityMillCity](../Portland/Corpus/CityMillCity/manifest.json) | 947 | 947 | 263 |
 | Mill City, OR | [PlansMillCity](../Portland/Corpus/PlansMillCity/manifest.json) | 17 | 17 | 0 |
 | Mill City, OR | [TransportMillCity](../Portland/Corpus/TransportMillCity/manifest.json) | 1 | 1 | 0 |
-| Millersburg, OR | [CityMillersburg](../Portland/Corpus/CityMillersburg/manifest.json) | 876 | 876 | 159 |
+| Millersburg, OR | [CityMillersburg](../Portland/Corpus/CityMillersburg/manifest.json) | 876 | 876 | 163 |
 | Millersburg, OR | [PlansMillersburg](../Portland/Corpus/PlansMillersburg/manifest.json) | 4 | 4 | 0 |
 | Millersburg, OR | [TransportMillersburg](../Portland/Corpus/TransportMillersburg/manifest.json) | 2 | 2 | 2 |
 | Milton-Freewater, OR | [CityMiltonFreewater](../Portland/Corpus/CityMiltonFreewater/manifest.json) | 912 | 912 | 32 |
@@ -477,6 +524,7 @@ The city PDF index includes 1,271 [candidate sections](city-headings.csv). The [
 | Monument, OR | [TransportMonument](../Portland/Corpus/TransportMonument/manifest.json) | 1 | 1 | 2 |
 | Moro, OR | [PlansMoro](../Portland/Corpus/PlansMoro/manifest.json) | 5 | 5 | 0 |
 | Moro, OR | [TransportMoro](../Portland/Corpus/TransportMoro/manifest.json) | 1 | 1 | 0 |
+| Morrow County, OR | [CountyCodeMorrow](../Portland/Corpus/CountyCodeMorrow/manifest.json) | 878 | 876 | 289 |
 | Morrow County, OR | [CountyPlansMorrow](../Portland/Corpus/CountyPlansMorrow/manifest.json) | 53 | 53 | 89 |
 | Morrow County, OR | [CountyTransportMorrow](../Portland/Corpus/CountyTransportMorrow/manifest.json) | 1 | 1 | 0 |
 | Mosier, OR | [LocalMosier](../Portland/Corpus/LocalMosier/manifest.json) | 2 | 2 | 14 |
@@ -486,19 +534,20 @@ The city PDF index includes 1,271 [candidate sections](city-headings.csv). The [
 | Mount Angel, OR | [TransportMountAngel](../Portland/Corpus/TransportMountAngel/manifest.json) | 1 | 1 | 1 |
 | Mount Vernon, OR | [PlansMountVernon](../Portland/Corpus/PlansMountVernon/manifest.json) | 1 | 1 | 1 |
 | Mount Vernon, OR | [TransportMountVernon](../Portland/Corpus/TransportMountVernon/manifest.json) | 1 | 1 | 1 |
+| Multnomah County, OR | [CountyCodeMultnomah](../Portland/Corpus/CountyCodeMultnomah/manifest.json) | 63 | 63 | 3621 |
 | Multnomah County, OR | [CountyPlansMultnomah](../Portland/Corpus/CountyPlansMultnomah/manifest.json) | 50 | 50 | 54 |
 | Multnomah County, OR | [CountyTransportMultnomah](../Portland/Corpus/CountyTransportMultnomah/manifest.json) | 2 | 2 | 0 |
 | Myrtle Creek, OR | [CityMyrtleCreek](../Portland/Corpus/CityMyrtleCreek/manifest.json) | 1,052 | 1,052 | 329 |
 | Myrtle Creek, OR | [LocalMyrtleCreek](../Portland/Corpus/LocalMyrtleCreek/manifest.json) | 1 | 1 | 1 |
 | Myrtle Creek, OR | [PlansMyrtleCreek](../Portland/Corpus/PlansMyrtleCreek/manifest.json) | 18 | 18 | 601 |
 | Myrtle Creek, OR | [TransportMyrtleCreek](../Portland/Corpus/TransportMyrtleCreek/manifest.json) | 1 | 1 | 91 |
-| Myrtle Point, OR | [CityMyrtlePoint](../Portland/Corpus/CityMyrtlePoint/manifest.json) | 576 | 567 | 9 |
+| Myrtle Point, OR | [CityMyrtlePoint](../Portland/Corpus/CityMyrtlePoint/manifest.json) | 576 | 567 | 17 |
 | Myrtle Point, OR | [PlansMyrtlePoint](../Portland/Corpus/PlansMyrtlePoint/manifest.json) | 8 | 8 | 0 |
 | Myrtle Point, OR | [TransportMyrtlePoint](../Portland/Corpus/TransportMyrtlePoint/manifest.json) | 2 | 2 | 26 |
 | Nehalem, OR | [CityNehalem](../Portland/Corpus/CityNehalem/manifest.json) | 2 | 2 | 0 |
 | Nehalem, OR | [PlansNehalem](../Portland/Corpus/PlansNehalem/manifest.json) | 1 | 1 | 0 |
 | Nehalem, OR | [TransportNehalem](../Portland/Corpus/TransportNehalem/manifest.json) | 1 | 1 | 14 |
-| Newberg, OR | [CityNewberg](../Portland/Corpus/CityNewberg/manifest.json) | 1,540 | 1,540 | 1145 |
+| Newberg, OR | [CityNewberg](../Portland/Corpus/CityNewberg/manifest.json) | 1,540 | 1,540 | 1146 |
 | Newberg, OR | [PlansNewberg](../Portland/Corpus/PlansNewberg/manifest.json) | 68 | 68 | 9 |
 | Newberg, OR | [TransportNewberg](../Portland/Corpus/TransportNewberg/manifest.json) | 2 | 2 | 20 |
 | Newport, OR | [CityNewport](../Portland/Corpus/CityNewport/manifest.json) | 1,266 | 1,266 | 118 |
@@ -507,8 +556,8 @@ The city PDF index includes 1,271 [candidate sections](city-headings.csv). The [
 | North Bend, OR | [CityNorthBend](../Portland/Corpus/CityNorthBend/manifest.json) | 1 | 1 | 0 |
 | North Bend, OR | [PlansNorthBend](../Portland/Corpus/PlansNorthBend/manifest.json) | 12 | 12 | 71 |
 | North Bend, OR | [TransportNorthBend](../Portland/Corpus/TransportNorthBend/manifest.json) | 1 | 1 | 0 |
-| North Plains, OR | [CityNorthPlains](../Portland/Corpus/CityNorthPlains/manifest.json) | 969 | 969 | 1515 |
-| North Plains, OR | [LocalNorthPlains](../Portland/Corpus/LocalNorthPlains/manifest.json) | 170 | 170 | 196 |
+| North Plains, OR | [CityNorthPlains](../Portland/Corpus/CityNorthPlains/manifest.json) | 969 | 969 | 1517 |
+| North Plains, OR | [LocalNorthPlains](../Portland/Corpus/LocalNorthPlains/manifest.json) | 170 | 170 | 202 |
 | North Plains, OR | [PlansNorthPlains](../Portland/Corpus/PlansNorthPlains/manifest.json) | 23 | 23 | 77 |
 | North Plains, OR | [TransportNorthPlains](../Portland/Corpus/TransportNorthPlains/manifest.json) | 1 | 1 | 0 |
 | North Powder, OR | [LocalNorthPowder](../Portland/Corpus/LocalNorthPowder/manifest.json) | 5 | 5 | 32 |
@@ -524,31 +573,37 @@ The city PDF index includes 1,271 [candidate sections](city-headings.csv). The [
 | Ontario, OR | [CityOntario](../Portland/Corpus/CityOntario/manifest.json) | 1,398 | 1,398 | 276 |
 | Ontario, OR | [PlansOntario](../Portland/Corpus/PlansOntario/manifest.json) | 19 | 19 | 2 |
 | Ontario, OR | [TransportOntario](../Portland/Corpus/TransportOntario/manifest.json) | 2 | 2 | 1 |
-| Oregon | [AdministrativeRules](../Portland/Corpus/AdministrativeRules/manifest.json) | 40,768 | 40,763 | 10219 |
+| Oregon | [AdministrativeRules](../Portland/Corpus/AdministrativeRules/manifest.json) | 40,768 | 40,763 | 10438 |
 | Oregon | [AdmissionActs](../Portland/Corpus/AdmissionActs/manifest.json) | 1 | 1 | 0 |
+| Oregon | [BuildingAppeals](../Portland/Corpus/BuildingAppeals/manifest.json) | 117 | 101 | 3 |
+| Oregon | [BuildingStandards](../Portland/Corpus/BuildingStandards/manifest.json) | 14 | 14 | 4 |
 | Oregon | [CivilProcedure](../Portland/Corpus/CivilProcedure/manifest.json) | 81 | 81 | 0 |
 | Oregon | [Constitution](../Portland/Corpus/Constitution/manifest.json) | 41 | 40 | 0 |
-| Oregon | [CourtArchive](../Portland/Corpus/CourtArchive/manifest.json) | 2,144 | 2,144 | 344 |
-| Oregon | [CourtRules](../Portland/Corpus/CourtRules/manifest.json) | 32 | 32 | 10 |
-| Oregon | [ExecutiveOrders](../Portland/Corpus/ExecutiveOrders/manifest.json) | 540 | 536 | 20 |
+| Oregon | [CourtArchive](../Portland/Corpus/CourtArchive/manifest.json) | 2,144 | 2,144 | 500 |
+| Oregon | [CourtIndex](../Portland/Corpus/CourtIndex/manifest.json) | 3,107 | 3,101 | 0 |
+| Oregon | [CourtRules](../Portland/Corpus/CourtRules/manifest.json) | 32 | 32 | 18 |
+| Oregon | [ExecutiveOrders](../Portland/Corpus/ExecutiveOrders/manifest.json) | 540 | 536 | 21 |
 | Gresham, OR | [GreshamSections](../Portland/Corpus/GreshamSections/manifest.json) | 1,085 | 1,085 | — |
-| Oregon | [OctoberRules](../Portland/Corpus/OctoberRules/manifest.json) | 40,824 | 40,819 | 10694 |
-| Oregon | [PlanningGoals](../Portland/Corpus/PlanningGoals/manifest.json) | 21 | 21 | 0 |
-| Oregon | [PlanningModels](../Portland/Corpus/PlanningModels/manifest.json) | 12 | 12 | 0 |
-| Oregon | [SessionArchive](../Portland/Corpus/SessionArchive/manifest.json) | 12,306 | 12,306 | 164 |
-| Oregon | [SessionLaws](../Portland/Corpus/SessionLaws/manifest.json) | 144 | 144 | 0 |
-| Oregon | [Statutes](../Portland/Corpus/Statutes/manifest.json) | 73,688 | 73,343 | 11 |
+| Oregon | [LandAppeals](../Portland/Corpus/LandAppeals/manifest.json) | 3,635 | 3,545 | 3477 |
+| Oregon | [OctoberRules](../Portland/Corpus/OctoberRules/manifest.json) | 40,824 | 40,819 | 10915 |
+| Oregon | [OregonAppeals](../Portland/Corpus/OregonAppeals/manifest.json) | 30,847 | 30,809 | 26569 |
+| Oregon | [OregonReports](../Portland/Corpus/OregonReports/manifest.json) | 23,885 | 23,819 | 5318 |
+| Oregon | [PlanningGoals](../Portland/Corpus/PlanningGoals/manifest.json) | 21 | 21 | 1 |
+| Oregon | [PlanningModels](../Portland/Corpus/PlanningModels/manifest.json) | 12 | 12 | 3 |
+| Oregon | [SessionArchive](../Portland/Corpus/SessionArchive/manifest.json) | 12,306 | 12,306 | 845 |
+| Oregon | [SessionLaws](../Portland/Corpus/SessionLaws/manifest.json) | 144 | 144 | 21 |
+| Oregon | [Statutes](../Portland/Corpus/Statutes/manifest.json) | 73,688 | 73,343 | 199 |
 | Oregon City, OR | [OregonCity](../Portland/Corpus/OregonCity/manifest.json) | 1,951 | 1,951 | 275 |
 | Oregon City, OR | [PlansOregonCity](../Portland/Corpus/PlansOregonCity/manifest.json) | 25 | 25 | 65 |
 | Oregon City, OR | [TransportOregonCity](../Portland/Corpus/TransportOregonCity/manifest.json) | 2 | 2 | 48 |
 | Paisley, OR | [TransportPaisley](../Portland/Corpus/TransportPaisley/manifest.json) | 1 | 1 | 0 |
 | Pendleton, OR | [CityPendleton](../Portland/Corpus/CityPendleton/manifest.json) | 681 | 681 | 68 |
-| Pendleton, OR | [PlansPendleton](../Portland/Corpus/PlansPendleton/manifest.json) | 24 | 24 | 0 |
+| Pendleton, OR | [PlansPendleton](../Portland/Corpus/PlansPendleton/manifest.json) | 24 | 24 | 1 |
 | Pendleton, OR | [TransportPendleton](../Portland/Corpus/TransportPendleton/manifest.json) | 3 | 3 | 38 |
 | Philomath, OR | [CityPhilomath](../Portland/Corpus/CityPhilomath/manifest.json) | 928 | 928 | 170 |
 | Philomath, OR | [PlansPhilomath](../Portland/Corpus/PlansPhilomath/manifest.json) | 14 | 14 | 144 |
 | Philomath, OR | [TransportPhilomath](../Portland/Corpus/TransportPhilomath/manifest.json) | 1 | 1 | 0 |
-| Phoenix, OR | [CityPhoenix](../Portland/Corpus/CityPhoenix/manifest.json) | 946 | 946 | 43 |
+| Phoenix, OR | [CityPhoenix](../Portland/Corpus/CityPhoenix/manifest.json) | 946 | 946 | 44 |
 | Phoenix, OR | [LocalPhoenix](../Portland/Corpus/LocalPhoenix/manifest.json) | 1 | 1 | 405 |
 | Phoenix, OR | [PlansPhoenix](../Portland/Corpus/PlansPhoenix/manifest.json) | 15 | 15 | 258 |
 | Phoenix, OR | [TransportPhoenix](../Portland/Corpus/TransportPhoenix/manifest.json) | 1 | 1 | 0 |
@@ -561,9 +616,9 @@ The city PDF index includes 1,271 [candidate sections](city-headings.csv). The [
 | Port Orford, OR | [PlansPortOrford](../Portland/Corpus/PlansPortOrford/manifest.json) | 7 | 7 | 7 |
 | Port Orford, OR | [TransportPortOrford](../Portland/Corpus/TransportPortOrford/manifest.json) | 1 | 1 | 0 |
 | Portland, OR | [Charter](../Portland/Corpus/Charter/manifest.json) | 362 | 362 | 0 |
-| Portland, OR | [CityCode](../Portland/Corpus/CityCode/manifest.json) | 3,525 | 3,525 | 61 |
+| Portland, OR | [CityCode](../Portland/Corpus/CityCode/manifest.json) | 3,525 | 3,525 | 65 |
 | Portland, OR | [PlansPortland](../Portland/Corpus/PlansPortland/manifest.json) | 88 | 88 | 792 |
-| Portland, OR | [PolicyDocuments](../Portland/Corpus/PolicyDocuments/manifest.json) | 2,414 | 1,514 | 1234 |
+| Portland, OR | [PolicyDocuments](../Portland/Corpus/PolicyDocuments/manifest.json) | 2,414 | 1,514 | 1246 |
 | Portland, OR | [PolicyIndex](../Portland/Corpus/PolicyIndex/manifest.json) | 1,518 | 1,514 | — |
 | Portland, OR | [TransportPortland](../Portland/Corpus/TransportPortland/manifest.json) | 1 | 1 | 0 |
 | Portland, OR | [Zoning](../Portland/Corpus/Zoning/manifest.json) | 185 | 179 | 76 |
@@ -573,9 +628,9 @@ The city PDF index includes 1,271 [candidate sections](city-headings.csv). The [
 | Prairie City, OR | [TransportPrairieCity](../Portland/Corpus/TransportPrairieCity/manifest.json) | 1 | 1 | 1 |
 | Prescott, OR | [PlansPrescott](../Portland/Corpus/PlansPrescott/manifest.json) | 1 | 1 | 0 |
 | Prescott, OR | [TransportPrescott](../Portland/Corpus/TransportPrescott/manifest.json) | 1 | 1 | 0 |
-| Prineville, OR | [CityPrineville](../Portland/Corpus/CityPrineville/manifest.json) | 1,168 | 1,168 | 130 |
+| Prineville, OR | [CityPrineville](../Portland/Corpus/CityPrineville/manifest.json) | 1,168 | 1,168 | 131 |
 | Prineville, OR | [LocalPrineville](../Portland/Corpus/LocalPrineville/manifest.json) | 1,245 | 1,245 | 4 |
-| Prineville, OR | [PlansPrineville](../Portland/Corpus/PlansPrineville/manifest.json) | 12 | 12 | 71 |
+| Prineville, OR | [PlansPrineville](../Portland/Corpus/PlansPrineville/manifest.json) | 12 | 12 | 72 |
 | Prineville, OR | [TransportPrineville](../Portland/Corpus/TransportPrineville/manifest.json) | 2 | 2 | 0 |
 | Rainier, OR | [CityRainier](../Portland/Corpus/CityRainier/manifest.json) | 1,381 | 1,381 | 135 |
 | Rainier, OR | [LocalRainier](../Portland/Corpus/LocalRainier/manifest.json) | 20 | 20 | 6 |
@@ -601,7 +656,7 @@ The city PDF index includes 1,271 [candidate sections](city-headings.csv). The [
 | Rogue River, OR | [PlansRogueRiver](../Portland/Corpus/PlansRogueRiver/manifest.json) | 22 | 22 | 0 |
 | Rogue River, OR | [TransportRogueRiver](../Portland/Corpus/TransportRogueRiver/manifest.json) | 1 | 1 | 233 |
 | Roseburg, OR | [CityRoseburg](../Portland/Corpus/CityRoseburg/manifest.json) | 918 | 918 | 559 |
-| Roseburg, OR | [PlansRoseburg](../Portland/Corpus/PlansRoseburg/manifest.json) | 54 | 54 | 697 |
+| Roseburg, OR | [PlansRoseburg](../Portland/Corpus/PlansRoseburg/manifest.json) | 54 | 54 | 704 |
 | Roseburg, OR | [TransportRoseburg](../Portland/Corpus/TransportRoseburg/manifest.json) | 2 | 2 | 11 |
 | Rufus, OR | [PlansRufus](../Portland/Corpus/PlansRufus/manifest.json) | 7 | 7 | 0 |
 | Rufus, OR | [TransportRufus](../Portland/Corpus/TransportRufus/manifest.json) | 1 | 1 | 0 |
@@ -611,7 +666,7 @@ The city PDF index includes 1,271 [candidate sections](city-headings.csv). The [
 | Sandy, OR | [CitySandy](../Portland/Corpus/CitySandy/manifest.json) | 1,515 | 1,515 | 301 |
 | Sandy, OR | [PlansSandy](../Portland/Corpus/PlansSandy/manifest.json) | 38 | 38 | 75 |
 | Sandy, OR | [TransportSandy](../Portland/Corpus/TransportSandy/manifest.json) | 1 | 1 | 1 |
-| Scappoose, OR | [PlansScappoose](../Portland/Corpus/PlansScappoose/manifest.json) | 36 | 36 | 136 |
+| Scappoose, OR | [PlansScappoose](../Portland/Corpus/PlansScappoose/manifest.json) | 36 | 36 | 137 |
 | Scappoose, OR | [TransportScappoose](../Portland/Corpus/TransportScappoose/manifest.json) | 1 | 1 | 3 |
 | Scio, OR | [CityScio](../Portland/Corpus/CityScio/manifest.json) | 748 | 704 | 58 |
 | Scio, OR | [PlansScio](../Portland/Corpus/PlansScio/manifest.json) | 15 | 15 | 0 |
@@ -633,6 +688,7 @@ The city PDF index includes 1,271 [candidate sections](city-headings.csv). The [
 | Sheridan, OR | [LocalSheridan](../Portland/Corpus/LocalSheridan/manifest.json) | 1 | 1 | 0 |
 | Sheridan, OR | [PlansSheridan](../Portland/Corpus/PlansSheridan/manifest.json) | 8 | 8 | 24 |
 | Sheridan, OR | [TransportSheridan](../Portland/Corpus/TransportSheridan/manifest.json) | 1 | 1 | 24 |
+| Sherman County, OR | [CountyCodeSherman](../Portland/Corpus/CountyCodeSherman/manifest.json) | 1 | 1 | 14 |
 | Sherman County, OR | [CountyPlansSherman](../Portland/Corpus/CountyPlansSherman/manifest.json) | 15 | 15 | 15 |
 | Sherman County, OR | [CountyTransportSherman](../Portland/Corpus/CountyTransportSherman/manifest.json) | 1 | 1 | 0 |
 | Sherwood, OR | [PlansSherwood](../Portland/Corpus/PlansSherwood/manifest.json) | 15 | 15 | 254 |
@@ -642,12 +698,12 @@ The city PDF index includes 1,271 [candidate sections](city-headings.csv). The [
 | Siletz, OR | [PlansSiletz](../Portland/Corpus/PlansSiletz/manifest.json) | 3 | 3 | 0 |
 | Siletz, OR | [TransportSiletz](../Portland/Corpus/TransportSiletz/manifest.json) | 1 | 1 | 0 |
 | Silverton, OR | [CitySilverton](../Portland/Corpus/CitySilverton/manifest.json) | 1,652 | 1,652 | 44 |
-| Silverton, OR | [PlansSilverton](../Portland/Corpus/PlansSilverton/manifest.json) | 22 | 22 | 265 |
+| Silverton, OR | [PlansSilverton](../Portland/Corpus/PlansSilverton/manifest.json) | 22 | 22 | 266 |
 | Silverton, OR | [TransportSilverton](../Portland/Corpus/TransportSilverton/manifest.json) | 1 | 1 | 0 |
 | Sisters, OR | [CitySisters](../Portland/Corpus/CitySisters/manifest.json) | 18 | 18 | 0 |
 | Sisters, OR | [PlansSisters](../Portland/Corpus/PlansSisters/manifest.json) | 43 | 43 | 228 |
 | Sisters, OR | [TransportSisters](../Portland/Corpus/TransportSisters/manifest.json) | 1 | 1 | 2 |
-| Sodaville, OR | [PlansSodaville](../Portland/Corpus/PlansSodaville/manifest.json) | 6 | 6 | 92 |
+| Sodaville, OR | [PlansSodaville](../Portland/Corpus/PlansSodaville/manifest.json) | 6 | 6 | 93 |
 | Sodaville, OR | [TransportSodaville](../Portland/Corpus/TransportSodaville/manifest.json) | 1 | 1 | 0 |
 | Spray, OR | [PlansSpray](../Portland/Corpus/PlansSpray/manifest.json) | 1 | 1 | 0 |
 | Spray, OR | [TransportSpray](../Portland/Corpus/TransportSpray/manifest.json) | 1 | 1 | 0 |
@@ -663,16 +719,16 @@ The city PDF index includes 1,271 [candidate sections](city-headings.csv). The [
 | Stanfield, OR | [LocalStanfield](../Portland/Corpus/LocalStanfield/manifest.json) | 175 | 131 | 194 |
 | Stanfield, OR | [PlansStanfield](../Portland/Corpus/PlansStanfield/manifest.json) | 4 | 4 | 2 |
 | Stanfield, OR | [TransportStanfield](../Portland/Corpus/TransportStanfield/manifest.json) | 1 | 1 | 2 |
-| Stayton, OR | [LocalStayton](../Portland/Corpus/LocalStayton/manifest.json) | 934 | 934 | 1297 |
+| Stayton, OR | [LocalStayton](../Portland/Corpus/LocalStayton/manifest.json) | 934 | 934 | 1299 |
 | Stayton, OR | [PlansStayton](../Portland/Corpus/PlansStayton/manifest.json) | 44 | 44 | 2 |
 | Stayton, OR | [TransportStayton](../Portland/Corpus/TransportStayton/manifest.json) | 1 | 1 | 0 |
 | Sublimity, OR | [CitySublimity](../Portland/Corpus/CitySublimity/manifest.json) | 523 | 523 | 9 |
-| Sublimity, OR | [PlansSublimity](../Portland/Corpus/PlansSublimity/manifest.json) | 5 | 5 | 185 |
+| Sublimity, OR | [PlansSublimity](../Portland/Corpus/PlansSublimity/manifest.json) | 5 | 5 | 186 |
 | Summerville, OR | [TransportSummerville](../Portland/Corpus/TransportSummerville/manifest.json) | 1 | 1 | 0 |
 | Sumpter, OR | [LocalSumpter](../Portland/Corpus/LocalSumpter/manifest.json) | 2 | 2 | 18 |
 | Sumpter, OR | [PlansSumpter](../Portland/Corpus/PlansSumpter/manifest.json) | 1 | 1 | 3 |
 | Sumpter, OR | [TransportSumpter](../Portland/Corpus/TransportSumpter/manifest.json) | 1 | 1 | 3 |
-| Sutherlin, OR | [CitySutherlin](../Portland/Corpus/CitySutherlin/manifest.json) | 1,011 | 1,011 | 178 |
+| Sutherlin, OR | [CitySutherlin](../Portland/Corpus/CitySutherlin/manifest.json) | 1,011 | 1,011 | 180 |
 | Sutherlin, OR | [PlansSutherlin](../Portland/Corpus/PlansSutherlin/manifest.json) | 15 | 15 | 191 |
 | Sutherlin, OR | [TransportSutherlin](../Portland/Corpus/TransportSutherlin/manifest.json) | 1 | 1 | 1 |
 | Sweet Home, OR | [CitySweetHome](../Portland/Corpus/CitySweetHome/manifest.json) | 1,332 | 1,332 | 53 |
@@ -682,45 +738,51 @@ The city PDF index includes 1,271 [candidate sections](city-headings.csv). The [
 | Talent, OR | [TransportTalent](../Portland/Corpus/TransportTalent/manifest.json) | 1 | 1 | 0 |
 | Tangent, OR | [PlansTangent](../Portland/Corpus/PlansTangent/manifest.json) | 10 | 10 | 579 |
 | Tangent, OR | [TransportTangent](../Portland/Corpus/TransportTangent/manifest.json) | 1 | 1 | 0 |
-| The Dalles, OR | [CityTheDalles](../Portland/Corpus/CityTheDalles/manifest.json) | 1,529 | 1,529 | 68 |
+| The Dalles, OR | [CityTheDalles](../Portland/Corpus/CityTheDalles/manifest.json) | 1,529 | 1,529 | 69 |
 | The Dalles, OR | [LocalTheDalles](../Portland/Corpus/LocalTheDalles/manifest.json) | 1 | 1 | 5 |
 | The Dalles, OR | [PlansTheDalles](../Portland/Corpus/PlansTheDalles/manifest.json) | 15 | 15 | 1191 |
 | The Dalles, OR | [TransportTheDalles](../Portland/Corpus/TransportTheDalles/manifest.json) | 1 | 1 | 0 |
 | Tigard, OR | [PlansTigard](../Portland/Corpus/PlansTigard/manifest.json) | 52 | 52 | 301 |
-| Tigard, OR | [Tigard](../Portland/Corpus/Tigard/manifest.json) | 1,780 | 1,780 | 190 |
+| Tigard, OR | [Tigard](../Portland/Corpus/Tigard/manifest.json) | 1,780 | 1,780 | 191 |
 | Tigard, OR | [TransportTigard](../Portland/Corpus/TransportTigard/manifest.json) | 2 | 2 | 1 |
-| Tillamook County, OR | [CountyPlansTillamook](../Portland/Corpus/CountyPlansTillamook/manifest.json) | 25 | 25 | 628 |
-| Tillamook, OR | [CityTillamook](../Portland/Corpus/CityTillamook/manifest.json) | 936 | 936 | 208 |
+| Tillamook County, OR | [CountyCodeTillamook](../Portland/Corpus/CountyCodeTillamook/manifest.json) | 50 | 50 | 1 |
+| Tillamook County, OR | [CountyPlansTillamook](../Portland/Corpus/CountyPlansTillamook/manifest.json) | 25 | 25 | 629 |
+| Tillamook, OR | [CityTillamook](../Portland/Corpus/CityTillamook/manifest.json) | 936 | 936 | 210 |
 | Tillamook, OR | [PlansTillamook](../Portland/Corpus/PlansTillamook/manifest.json) | 9 | 9 | 15 |
 | Tillamook, OR | [TransportTillamook](../Portland/Corpus/TransportTillamook/manifest.json) | 2 | 2 | 1 |
 | Toledo, OR | [CityToledo](../Portland/Corpus/CityToledo/manifest.json) | 1,273 | 1,270 | 251 |
 | Toledo, OR | [PlansToledo](../Portland/Corpus/PlansToledo/manifest.json) | 17 | 17 | 24 |
 | Toledo, OR | [TransportToledo](../Portland/Corpus/TransportToledo/manifest.json) | 1 | 1 | 1 |
+| TriMet, OR | [TriMetCode](../Portland/Corpus/TriMetCode/manifest.json) | 28 | 28 | 0 |
 | Troutdale, OR | [PlansTroutdale](../Portland/Corpus/PlansTroutdale/manifest.json) | 14 | 14 | 0 |
 | Troutdale, OR | [TransportTroutdale](../Portland/Corpus/TransportTroutdale/manifest.json) | 1 | 1 | 0 |
-| Troutdale, OR | [Troutdale](../Portland/Corpus/Troutdale/manifest.json) | 1,054 | 1,053 | 252 |
-| Tualatin, OR | [PlansTualatin](../Portland/Corpus/PlansTualatin/manifest.json) | 57 | 57 | 7 |
+| Troutdale, OR | [Troutdale](../Portland/Corpus/Troutdale/manifest.json) | 1,054 | 1,053 | 253 |
+| Tualatin, OR | [PlansTualatin](../Portland/Corpus/PlansTualatin/manifest.json) | 57 | 57 | 10 |
 | Tualatin, OR | [TransportTualatin](../Portland/Corpus/TransportTualatin/manifest.json) | 1 | 1 | 0 |
-| Tualatin, OR | [Tualatin](../Portland/Corpus/Tualatin/manifest.json) | 1,060 | 1,059 | 14 |
+| Tualatin, OR | [Tualatin](../Portland/Corpus/Tualatin/manifest.json) | 1,060 | 1,059 | 17 |
 | Turner, OR | [LocalTurner](../Portland/Corpus/LocalTurner/manifest.json) | 12 | 12 | 97 |
 | Turner, OR | [PlansTurner](../Portland/Corpus/PlansTurner/manifest.json) | 7 | 7 | 2 |
 | Turner, OR | [TransportTurner](../Portland/Corpus/TransportTurner/manifest.json) | 1 | 1 | 2 |
 | Ukiah, OR | [PlansUkiah](../Portland/Corpus/PlansUkiah/manifest.json) | 4 | 4 | 20 |
 | Ukiah, OR | [TransportUkiah](../Portland/Corpus/TransportUkiah/manifest.json) | 1 | 1 | 1 |
-| Umatilla County, OR | [CountyPlansUmatilla](../Portland/Corpus/CountyPlansUmatilla/manifest.json) | 55 | 55 | 901 |
-| Umatilla County, OR | [CountyTransportUmatilla](../Portland/Corpus/CountyTransportUmatilla/manifest.json) | 4 | 4 | 27 |
+| Umatilla County, OR | [CountyCodeUmatilla](../Portland/Corpus/CountyCodeUmatilla/manifest.json) | 900 | 808 | 3289 |
+| Umatilla County, OR | [CountyPlansUmatilla](../Portland/Corpus/CountyPlansUmatilla/manifest.json) | 55 | 55 | 321 |
+| Umatilla County, OR | [CountyTransportUmatilla](../Portland/Corpus/CountyTransportUmatilla/manifest.json) | 4 | 4 | 18 |
 | Umatilla, OR | [CityUmatilla](../Portland/Corpus/CityUmatilla/manifest.json) | 932 | 932 | 78 |
 | Umatilla, OR | [PlansUmatilla](../Portland/Corpus/PlansUmatilla/manifest.json) | 7 | 7 | 0 |
 | Umatilla, OR | [TransportUmatilla](../Portland/Corpus/TransportUmatilla/manifest.json) | 3 | 3 | 9 |
-| Union County, OR | [CountyPlansUnion](../Portland/Corpus/CountyPlansUnion/manifest.json) | 20 | 20 | 45 |
-| Union County, OR | [CountyTransportUnion](../Portland/Corpus/CountyTransportUnion/manifest.json) | 2 | 2 | 2 |
+| Union County, OR | [CountyCodeUnion](../Portland/Corpus/CountyCodeUnion/manifest.json) | 312 | 312 | 227 |
+| Union County, OR | [CountyPlansUnion](../Portland/Corpus/CountyPlansUnion/manifest.json) | 20 | 20 | 19 |
+| Union County, OR | [CountyTransportUnion](../Portland/Corpus/CountyTransportUnion/manifest.json) | 2 | 2 | 1 |
 | Union, OR | [CityUnion](../Portland/Corpus/CityUnion/manifest.json) | 873 | 873 | 8 |
 | Union, OR | [PlansUnion](../Portland/Corpus/PlansUnion/manifest.json) | 8 | 8 | 16 |
 | Union, OR | [TransportUnion](../Portland/Corpus/TransportUnion/manifest.json) | 1 | 1 | 2 |
-| Unity, OR | [LocalUnity](../Portland/Corpus/LocalUnity/manifest.json) | 5 | 5 | 0 |
+| United States | [FederalHousing](../Portland/Corpus/FederalHousing/manifest.json) | 36 | 36 | 6 |
+| United States | [FederalHousingRules](../Portland/Corpus/FederalHousingRules/manifest.json) | 4,972 | 4,972 | 675 |
+| Unity, OR | [LocalUnity](../Portland/Corpus/LocalUnity/manifest.json) | 5 | 5 | 1 |
 | Unity, OR | [PlansUnity](../Portland/Corpus/PlansUnity/manifest.json) | 2 | 2 | 2 |
 | Unity, OR | [TransportUnity](../Portland/Corpus/TransportUnity/manifest.json) | 1 | 1 | 2 |
-| Vale, OR | [LocalVale](../Portland/Corpus/LocalVale/manifest.json) | 12 | 12 | 528 |
+| Vale, OR | [LocalVale](../Portland/Corpus/LocalVale/manifest.json) | 12 | 12 | 530 |
 | Vale, OR | [PlansVale](../Portland/Corpus/PlansVale/manifest.json) | 8 | 8 | 100 |
 | Vale, OR | [TransportVale](../Portland/Corpus/TransportVale/manifest.json) | 2 | 2 | 5 |
 | Veneta, OR | [CityVeneta](../Portland/Corpus/CityVeneta/manifest.json) | 1,007 | 1,007 | 76 |
@@ -731,30 +793,35 @@ The city PDF index includes 1,271 [candidate sections](city-headings.csv). The [
 | Waldport, OR | [CityWaldport](../Portland/Corpus/CityWaldport/manifest.json) | 671 | 671 | 18 |
 | Waldport, OR | [PlansWaldport](../Portland/Corpus/PlansWaldport/manifest.json) | 14 | 14 | 5 |
 | Waldport, OR | [TransportWaldport](../Portland/Corpus/TransportWaldport/manifest.json) | 1 | 1 | 0 |
+| Wallowa County, OR | [CountyCodeWallowa](../Portland/Corpus/CountyCodeWallowa/manifest.json) | 53 | 53 | 251 |
 | Wallowa County, OR | [CountyPlansWallowa](../Portland/Corpus/CountyPlansWallowa/manifest.json) | 5 | 5 | 184 |
 | Wallowa County, OR | [CountyTransportWallowa](../Portland/Corpus/CountyTransportWallowa/manifest.json) | 2 | 2 | 13 |
 | Wallowa, OR | [LocalWallowa](../Portland/Corpus/LocalWallowa/manifest.json) | 194 | 194 | 297 |
 | Wallowa, OR | [PlansWallowa](../Portland/Corpus/PlansWallowa/manifest.json) | 2 | 2 | 0 |
 | Wallowa, OR | [TransportWallowa](../Portland/Corpus/TransportWallowa/manifest.json) | 2 | 2 | 0 |
-| Warrenton, OR | [CityWarrenton](../Portland/Corpus/CityWarrenton/manifest.json) | 1,235 | 1,235 | 56 |
+| Warrenton, OR | [CityWarrenton](../Portland/Corpus/CityWarrenton/manifest.json) | 1,235 | 1,235 | 58 |
 | Warrenton, OR | [PlansWarrenton](../Portland/Corpus/PlansWarrenton/manifest.json) | 26 | 26 | 17 |
 | Warrenton, OR | [TransportWarrenton](../Portland/Corpus/TransportWarrenton/manifest.json) | 1 | 1 | 16 |
+| Wasco County, OR | [CountyCodeWasco](../Portland/Corpus/CountyCodeWasco/manifest.json) | 1 | 1 | 1447 |
 | Wasco County, OR | [CountyPlansWasco](../Portland/Corpus/CountyPlansWasco/manifest.json) | 21 | 21 | 433 |
 | Wasco County, OR | [CountyTransportWasco](../Portland/Corpus/CountyTransportWasco/manifest.json) | 1 | 1 | 0 |
+| Wasco, OR | [LocalWasco](../Portland/Corpus/LocalWasco/manifest.json) | 2 | 2 | 11 |
 | Wasco, OR | [PlansWasco](../Portland/Corpus/PlansWasco/manifest.json) | 5 | 5 | 0 |
 | Wasco, OR | [TransportWasco](../Portland/Corpus/TransportWasco/manifest.json) | 1 | 1 | 0 |
+| Washington County, OR | [CountyCodeWashington](../Portland/Corpus/CountyCodeWashington/manifest.json) | 1,489 | 1,489 | 157 |
 | Washington County, OR | [CountyPlansWashington](../Portland/Corpus/CountyPlansWashington/manifest.json) | 116 | 116 | 14 |
 | Washington County, OR | [CountyTransportWashington](../Portland/Corpus/CountyTransportWashington/manifest.json) | 2 | 2 | 1 |
 | Waterloo, OR | [PlansWaterloo](../Portland/Corpus/PlansWaterloo/manifest.json) | 3 | 3 | 45 |
 | Waterloo, OR | [TransportWaterloo](../Portland/Corpus/TransportWaterloo/manifest.json) | 1 | 1 | 0 |
 | West Linn, OR | [PlansWestLinn](../Portland/Corpus/PlansWestLinn/manifest.json) | 41 | 41 | 9 |
 | West Linn, OR | [TransportWestLinn](../Portland/Corpus/TransportWestLinn/manifest.json) | 2 | 2 | 0 |
-| West Linn, OR | [WestLinn](../Portland/Corpus/WestLinn/manifest.json) | 1,596 | 1,596 | 65 |
+| West Linn, OR | [WestLinn](../Portland/Corpus/WestLinn/manifest.json) | 1,596 | 1,596 | 66 |
 | Westfir, OR | [LocalWestfir](../Portland/Corpus/LocalWestfir/manifest.json) | 8 | 8 | 4 |
 | Westfir, OR | [PlansWestfir](../Portland/Corpus/PlansWestfir/manifest.json) | 2 | 2 | 0 |
 | Westfir, OR | [TransportWestfir](../Portland/Corpus/TransportWestfir/manifest.json) | 1 | 1 | 0 |
 | Weston, OR | [PlansWeston](../Portland/Corpus/PlansWeston/manifest.json) | 4 | 4 | 7 |
 | Weston, OR | [TransportWeston](../Portland/Corpus/TransportWeston/manifest.json) | 1 | 1 | 3 |
+| Wheeler County, OR | [CountyCodeWheeler](../Portland/Corpus/CountyCodeWheeler/manifest.json) | 1 | 1 | 43 |
 | Wheeler County, OR | [CountyPlansWheeler](../Portland/Corpus/CountyPlansWheeler/manifest.json) | 5 | 5 | 13 |
 | Wheeler County, OR | [CountyTransportWheeler](../Portland/Corpus/CountyTransportWheeler/manifest.json) | 2 | 2 | 5 |
 | Wheeler, OR | [PlansWheeler](../Portland/Corpus/PlansWheeler/manifest.json) | 2 | 2 | 7 |
@@ -763,7 +830,7 @@ The city PDF index includes 1,271 [candidate sections](city-headings.csv). The [
 | Willamina, OR | [TransportWillamina](../Portland/Corpus/TransportWillamina/manifest.json) | 1 | 1 | 0 |
 | Wilsonville, OR | [PlansWilsonville](../Portland/Corpus/PlansWilsonville/manifest.json) | 50 | 50 | 138 |
 | Wilsonville, OR | [TransportWilsonville](../Portland/Corpus/TransportWilsonville/manifest.json) | 1 | 1 | 0 |
-| Wilsonville, OR | [Wilsonville](../Portland/Corpus/Wilsonville/manifest.json) | 987 | 987 | 205 |
+| Wilsonville, OR | [Wilsonville](../Portland/Corpus/Wilsonville/manifest.json) | 987 | 987 | 207 |
 | Winston, OR | [LocalWinston](../Portland/Corpus/LocalWinston/manifest.json) | 31 | 31 | 1152 |
 | Winston, OR | [PlansWinston](../Portland/Corpus/PlansWinston/manifest.json) | 14 | 14 | 163 |
 | Winston, OR | [TransportWinston](../Portland/Corpus/TransportWinston/manifest.json) | 1 | 1 | 0 |
@@ -775,7 +842,8 @@ The city PDF index includes 1,271 [candidate sections](city-headings.csv). The [
 | Yachats, OR | [CityYachats](../Portland/Corpus/CityYachats/manifest.json) | 670 | 670 | 133 |
 | Yachats, OR | [PlansYachats](../Portland/Corpus/PlansYachats/manifest.json) | 10 | 10 | 29 |
 | Yachats, OR | [TransportYachats](../Portland/Corpus/TransportYachats/manifest.json) | 1 | 1 | 0 |
-| Yamhill County, OR | [CountyPlansYamhill](../Portland/Corpus/CountyPlansYamhill/manifest.json) | 70 | 70 | 190 |
+| Yamhill County, OR | [CountyCodeYamhill](../Portland/Corpus/CountyCodeYamhill/manifest.json) | 284 | 283 | 1547 |
+| Yamhill County, OR | [CountyPlansYamhill](../Portland/Corpus/CountyPlansYamhill/manifest.json) | 70 | 70 | 150 |
 | Yamhill County, OR | [CountyTransportYamhill](../Portland/Corpus/CountyTransportYamhill/manifest.json) | 2 | 2 | 0 |
 | Yamhill, OR | [CityYamhill](../Portland/Corpus/CityYamhill/manifest.json) | 1,336 | 1,336 | 78 |
 | Yamhill, OR | [PlansYamhill](../Portland/Corpus/PlansYamhill/manifest.json) | 8 | 8 | 7 |
@@ -789,9 +857,13 @@ A dash means the index or derived sections were excluded from the scan. A zero m
 
 | Report | Review rows |
 |---|---:|
+| [County extraction issues](county-gaps.csv) | 40 |
+| [Follow-up on definitions, exceptions, fees and historical numbers](findings.csv) | 9,707 |
+| [Amendment, history and timing language](amendments.csv) | 104,322 |
+| [Same-number rule comparison](rule-changes.csv) | 9,196 |
 | [Original municipal source gaps](municipal-gaps.csv) | 530 |
 | [Additional city code gaps](city-code-gaps.csv) | 10,141 |
-| [Ambiguous numbers excluded from unmatched citations](document-numbers.csv) | 93,784 |
+| [Ambiguous numbers excluded from unmatched citations](document-numbers.csv) | 97,181 |
 | [Clackamas Health Centers authority sequence](clackamas-fees.csv) | 1,393 |
 | [Portland policy retrieval or extraction issues](policy-gaps.csv) | 6 |
 | [Portland list items and duplicate labels](portland-structure.csv) | 2,239 |

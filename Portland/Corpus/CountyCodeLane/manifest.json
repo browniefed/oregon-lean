@@ -1,0 +1,28 @@
+{
+  "book": "CountyCodeLane",
+  "chunks": [
+    {
+      "count": 31,
+      "file": "000.jsonl",
+      "first": "Doc 010180e1a10ec087",
+      "last": "Doc 7e35dd497e31cf86",
+      "sha256": "61d0be6cde0bb8f4e25df05e067c73c86f95c0d031ee33347bd9aaf5d524c274"
+    },
+    {
+      "count": 27,
+      "file": "001.jsonl",
+      "first": "Doc 7e6c0bc783085455",
+      "last": "Doc faa121c292efbe91",
+      "sha256": "61e6dd7ad4fc9dc23f5c3b448e8e2331a6baaca6257bf6e1f7b74af77595f893"
+    }
+  ],
+  "distinct": 58,
+  "kinds": {
+    "secondary": 58
+  },
+  "records": 58,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_3/1135855_html.parquet": "088948ab9edf16cbf457a1f330a2b8fcd0161cc444ba8691dfee27f34eef7cc9",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_3/metadata/1135855.json": "e7efbae385b11f5168c45dd91f390dfb12e23f4e0a6acb0df9153d3de797e60d"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "book": "LocalBandon",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "Publication f2750530fb10b686",
+      "last": "Publication f2750530fb10b686",
+      "sha256": "187f00c34409aba04a3cc096d4fcdf2cb25d8a8de38b7d7299f0aa332d12fd23"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "local_pdf": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.bandon-or.gov/DocumentCenter/View/1275/Ordinance-No-1678-Master-Planned-Development---Approved": "f2750530fb10b686d70ae30a4af2ae7edfe713aebc969158c88e6c93fb2c9032"
+  }
+}

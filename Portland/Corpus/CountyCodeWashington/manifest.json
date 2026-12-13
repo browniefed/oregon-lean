@@ -1,0 +1,33 @@
+{
+  "book": "CountyCodeWashington",
+  "chunks": [
+    {
+      "count": 1111,
+      "file": "000.jsonl",
+      "first": "1.0",
+      "last": "8.16.100",
+      "sha256": "eef678a76bf19087cef5636bfc4c61debcb7ba3fc87c425ed6c01b80468a3783"
+    },
+    {
+      "count": 378,
+      "file": "001.jsonl",
+      "first": "8.16.110",
+      "last": "Doc WACO",
+      "sha256": "07513451b9d77de1c3be88b842bba04ae958c038caa0f999c9ce9b5c4b4c1093"
+    }
+  ],
+  "distinct": 1489,
+  "kinds": {
+    "county_pdf": 1,
+    "heading": 104,
+    "history": 17,
+    "missing_body": 18,
+    "secondary": 1349
+  },
+  "records": 1489,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_2/1155137_html.parquet": "b5c550e0c7a8ffa24b8458e89d6ba407e4576476518ccb4a6e3e593789124bc4",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_2/metadata/1155137.json": "1a5a13f11718d05e0bde907bfe69dd6b25ceff2bb6bf64058ccd5d5e2f1d1bf7",
+    "https://www.washingtoncountyor.gov/cao/documents/charter-washington-county-oregon/download?inline": "34d27aa1898959cefd451388b122ae3b8dbdf10439754942405c672d3d1dc11a"
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "book": "FederalHousingRules",
+  "chunks": [
+    {
+      "count": 828,
+      "file": "000.jsonl",
+      "first": "24 CFR 0.1",
+      "last": "24 CFR 200.1535",
+      "sha256": "042cc98fa2c7bfd3d6f09ed4975491a4f02b96150a8bfb4bca5cdf9f632395e1"
+    },
+    {
+      "count": 711,
+      "file": "001.jsonl",
+      "first": "24 CFR 200.1540",
+      "last": "24 CFR 232.1011",
+      "sha256": "2ab4a0a83ce317369e6c0f68a6a471c82677b10df4a631f5743846d23fc9f03f"
+    },
+    {
+      "count": 788,
+      "file": "002.jsonl",
+      "first": "24 CFR 232.1013",
+      "last": "24 CFR 3280.303",
+      "sha256": "65866a2ba666ce1e3da3d8d1f00b425fcfab6c44c463dec5cacb95611d82677d"
+    },
+    {
+      "count": 599,
+      "file": "003.jsonl",
+      "first": "24 CFR 3280.304",
+      "last": "24 CFR 5.2005",
+      "sha256": "c9c318a3af4e1b0f240a1d18b6ffb55848be85e4e93769b9f70f5b60ec03b973"
+    },
+    {
+      "count": 409,
+      "file": "004.jsonl",
+      "first": "24 CFR 5.2007",
+      "last": "24 CFR 578.37",
+      "sha256": "23d23576a021d817e384ffd1c37960c5b47351a0e4a2dbb983149253751abee8"
+    },
+    {
+      "count": 548,
+      "file": "005.jsonl",
+      "first": "24 CFR 578.39",
+      "last": "24 CFR 884.218",
+      "sha256": "0159a57e6395dbb688d5cd06b76d5684e45dac6ea76128f2d8ebe327de610c8b"
+    },
+    {
+      "count": 524,
+      "file": "006.jsonl",
+      "first": "24 CFR 884.219",
+      "last": "24 CFR 92.359",
+      "sha256": "9ecf5850a8a339dc8e7b0927de5f72dc9318145ed7b63cfeb34b1189a9ae41a9"
+    },
+    {
+      "count": 497,
+      "file": "007.jsonl",
+      "first": "24 CFR 92.4",
+      "last": "24 CFR 984.304",
+      "sha256": "0a79bcb36f9f66e1be9836c35717c4001f2812017628375f5ee7b9e1064fa2c0"
+    },
+    {
+      "count": 68,
+      "file": "008.jsonl",
+      "first": "24 CFR 984.305",
+      "last": "24 CFR 990.325",
+      "sha256": "55f672a87c4145987558d816d4849acaab91bd0af0a49d696b1838910bd45bd9"
+    }
+  ],
+  "distinct": 4972,
+  "kinds": {
+    "federal_rule": 4920,
+    "history": 52
+  },
+  "records": 4972,
+  "sources": {
+    "https://www.govinfo.gov/bulkdata/CFR/2025/title-24/CFR-2025-title24-vol1.xml": "3ee183117a41adfa608c1b1c150adeb9dfc53863dc8ed434bf1bfdb02a7583f6",
+    "https://www.govinfo.gov/bulkdata/CFR/2025/title-24/CFR-2025-title24-vol2.xml": "bcd7ac917a4b787e621ebc2bbeb6cb59935a7e2a4951bddb8f6f2d23ae7434ac",
+    "https://www.govinfo.gov/bulkdata/CFR/2025/title-24/CFR-2025-title24-vol3.xml": "0b10bddd53f7cd8b60490af332af2c42a39beb2d1726255e0dfe6f8dddccc505",
+    "https://www.govinfo.gov/bulkdata/CFR/2025/title-24/CFR-2025-title24-vol4.xml": "874eb572f78b4f8f131669ab161f071dc8feaff95579488a397b980cbb5f8d89",
+    "https://www.govinfo.gov/bulkdata/CFR/2025/title-24/CFR-2025-title24-vol5.xml": "04214f98d6cb5ad8dae3886efe4acc79406c9d418672513288b9a5a4b37ff103"
+  }
+}

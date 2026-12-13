@@ -1,0 +1,32 @@
+{
+  "book": "CountyCodeMarion",
+  "chunks": [
+    {
+      "count": 12,
+      "file": "000.jsonl",
+      "first": "County document 0ea68f72ccbe4723",
+      "last": "County document e324ef7e52dfa456",
+      "sha256": "039ad6c70afa7d2922226ea79b433f768a8d662fd990b5f078e10b91aa0cd5da"
+    }
+  ],
+  "distinct": 12,
+  "kinds": {
+    "county_ocr": 9,
+    "county_pdf": 3
+  },
+  "records": 12,
+  "sources": {
+    "https://www.co.marion.or.us/BOC/Documents/PW_Planning_120915_LA15-002OrdAdoption.pdf": "613eec65b0db36940badf1c99f3345c203f8e1351652f6c97822a5af0ec8909d",
+    "https://www.co.marion.or.us/PW/Planning/Documents/ADU%20Ordinance%201382.pdf": "9c6ad250c584945bc9538bf32e95a23983bc7551360ebf9f33284ee232ed2316",
+    "https://www.co.marion.or.us/PW/Planning/Documents/Chicken%20Ordinance%201357.pdf": "e324ef7e52dfa456e065d8c2fb5979f8e9158883c90d4a1e5713ba0ac168173e",
+    "https://www.co.marion.or.us/PW/Planning/Documents/Farm%20Rule%20Changes%20to%20Board.pdf": "d5064d8da1fdcd7e8550c837fe5e4941047b4b05b242f6edecfb4c1a0aa9aa38",
+    "https://www.co.marion.or.us/PW/Planning/Documents/Ordinance%201454.pdf": "0ea68f72ccbe4723acbcd4519bdf01616175464c44dc044b833c2355b416407b",
+    "https://www.co.marion.or.us/PW/Planning/Documents/Revised%20Mass%20Gathering%20Ord%201380.pdf": "1c873936f4bb53a793cd0afeb1cd3bd7a5ff9f4af4feeaaf4cb49bbd4bd7aeb7",
+    "https://www.co.marion.or.us/PW/Planning/zoning/Documents/ord1204.pdf": "2136aadceb3d9d42c1e35a922fd36f6d49ab2992676f192f56a4ee6656511df9",
+    "https://www.co.marion.or.us/PW/Planning/zoning/Documents/ord1230.pdf": "998ba7127d13dc93218ce2fe994eedf726166cf3ef15c3eae3faac91c189dcbd",
+    "https://www.co.marion.or.us/PW/Planning/zoning/Documents/ord1272offroad.pdf": "bb19ab3273d07deff230b083982793cedd40dd0b51af3f89a5eb7ff033a0f42e",
+    "https://www.co.marion.or.us/PW/Planning/zoning/Documents/ord1273noise.pdf": "8fc3ab024b7b569d86f37e66875791baaf4cb73207efe933b5281431e76fdbde",
+    "https://www.co.marion.or.us/PW/Planning/zoning/Documents/ord1279.pdf": "acdab6164485d9dc34653bc59fc89fa7073710ab36bfe89f0e1cf9c16b954879",
+    "https://www.co.marion.or.us/PW/Planning/zoning/Documents/zoningacronyms.pdf": "c74fbbb00a3a2c2e0cf1c24282d69fa6f92e3310567c1f79d0d0cbf99ad36d87"
+  }
+}

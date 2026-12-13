@@ -1,0 +1,58 @@
+{
+  "book": "CountyCodeMultnomah",
+  "chunks": [
+    {
+      "count": 10,
+      "file": "000.jsonl",
+      "first": "21.350",
+      "last": "County document 425416117c51f85f",
+      "sha256": "a6c28f6517bd89ce354d8dc1dea978fa1ffc31341cd6eee5eafcd439c7221d2b"
+    },
+    {
+      "count": 6,
+      "file": "001.jsonl",
+      "first": "County document 4b6c37786d8bc332",
+      "last": "County document 6ed010b13d7b3a5c",
+      "sha256": "fe084865c09e00db09b8a45b2a824f03cd57d16b66b0235ed09d50df95bc0eef"
+    },
+    {
+      "count": 47,
+      "file": "002.jsonl",
+      "first": "County document 772f83416c81b256",
+      "last": "Doc ee8b2b3997f0d027",
+      "sha256": "c0588e5cc741b70c2ca4276c58d95eadd79efc729f5e95ed711d135e7f97764c"
+    }
+  ],
+  "distinct": 63,
+  "kinds": {
+    "county_pdf": 22,
+    "secondary": 41
+  },
+  "records": 63,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_3/1135861_html.parquet": "ce415e7fbcb05fd57ae7e54215502ab43a96b5572e679a6f132eb6b42ca2fbac",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_3/metadata/1135861.json": "e2dbb928186782f5a6010fdef7679ce3e468bf53342357674279790fdd7e5994",
+    "https://multco.us/file/chapter_11:_revenue_and_taxation/download": "6ed010b13d7b3a5c7aaacf5b06ee7a1488fcd6a946e04a25c123a89fc26d2773",
+    "https://multco.us/file/chapter_12:_business_income_tax/download": "b750456661e7253d9be19c4df3f0e8bcca082c4edaadd51d9ec0ffe90cdfee2f",
+    "https://multco.us/file/chapter_13:_animal_services/download": "186b40746e1725f58dc873e4533cab9ed245a0dcea2fb89f5d1383571e06ab04",
+    "https://multco.us/file/chapter_15:_sheriff/download": "64d1bcda1a9ef73f1d20b605e9f1d6543c74046670fed573391068ab9f4df901",
+    "https://multco.us/file/chapter_17:_community_justice/download": "ab3f796886d68265116c8e53faf83ca20e8044fa80ab9e374d8d10340b33b217",
+    "https://multco.us/file/chapter_19:_library/download": "3a9dd04b0b4f017f7d5ca67ce172fc859233641c5c2e40c466d9c12604c3807a",
+    "https://multco.us/file/chapter_1:_general_provisions/download": "f3dec36c0fcf847eb8a9cfd04ee1ef9cd88be103ec0bccc948b8ef79d370c3dc",
+    "https://multco.us/file/chapter_21:_health/download": "64ed239ecb817aa2ed8a0af3a9ab3b6522a1506a222eaafc95a427b3157d6e8f",
+    "https://multco.us/file/chapter_22:_homeless_services_department/download": "3592234a299512c8b7b8c6287965c49839e8f4c4d281a9d78f4d83289b89b865",
+    "https://multco.us/file/chapter_23:_county_human_services/download": "d788ff59f9569e57cc83245cd91983e2aefe40148cf2077bd45db807653db332",
+    "https://multco.us/file/chapter_25:_non-departmental/download": "1d016c4c49458f337a4e66220af51bb1351b628860ab73a50800a21c6a316ca6",
+    "https://multco.us/file/chapter_27:_community_services/download": "c72420b4a3e843572155aa2ffcd0d409ccc048a2eddf8bc9b3737a7f5713e036",
+    "https://multco.us/file/chapter_29:_building_regulations/download": "4b6c37786d8bc332efb2eb0887a3dfa2522329f9b30dc982a564bf21603877bb",
+    "https://multco.us/file/chapter_29a:_references_to_ors,_1990_code_&_ordinances/download": "f7edcb39788fa13008bed2a8b5d4e1e7787bf39b9977dbfbef8306f43cd54351",
+    "https://multco.us/file/chapter_38_-_columbia_river_gorge_national_scenic_area/download": "4cda16825520a4493f4d80d20d72389924c21def078d129cb40d1e6240623efd",
+    "https://multco.us/file/chapter_39_-_zoning_code/download": "425416117c51f85f0b20459ee9fce9de4d4a158256164c27e14b57f19121b503",
+    "https://multco.us/file/chapter_3:_board_of_commissioners/download": "d14fd7209475e4b2e6e78133f65ca42ab96ccc11ea1576f363f10c04f905c002",
+    "https://multco.us/file/chapter_5:_elections/download": "968eb46692c87a2da3104ebb010a666590faf3a993c1c392f5461ceb6e8e30ef",
+    "https://multco.us/file/chapter_7:_county_management/download": "5ca31cc18ffd917742a43a162c2b5dd24a3797a4868e93adb791d5b57a432f51",
+    "https://multco.us/file/chapter_8:_county_assets/download": "f0c2f3c7bb08f763129d70bde6049c6ecc5b8a40a6f9601b84434a372ee64e54",
+    "https://multco.us/file/chapter_9:_county_employment/download": "772f83416c81b2564a8bccbc4ac430dfe544e9bb17b2d774dcead299bb16a3d3",
+    "https://multco.us/file/home_rule_charter_2022/download": "989cb1facae33d0c844d5598881e7135ba37b77dbac63e4c95541f5cd938f127"
+  }
+}

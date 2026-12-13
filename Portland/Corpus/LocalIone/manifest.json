@@ -1,0 +1,20 @@
+{
+  "book": "LocalIone",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "Publication feaf741b0023a0c2",
+      "last": "Publication feaf741b0023a0c2",
+      "sha256": "a6b1c390d356b456b7e2bd617954612ed2186afb37d8f2a7f5bfcd43bf7650d7"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "local_pdf": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://cityofioneoregon.gov/wp-content/uploads/2021/11/City-of-Ione-Zoning-Ordinance-.pdf": "feaf741b0023a0c22f6af56a9ca28ef0030af6fbe446610c8f794c7e646c7e03"
+  }
+}

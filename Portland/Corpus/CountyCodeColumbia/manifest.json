@@ -1,0 +1,27 @@
+{
+  "book": "CountyCodeColumbia",
+  "chunks": [
+    {
+      "count": 7,
+      "file": "000.jsonl",
+      "first": "County document 0626df746be245f4",
+      "last": "County document c98ebcdb9193a868",
+      "sha256": "9e497a8051410ac7faf465ca315c9a7d3f04f4043f008519c1e7f0efcde4a6cb"
+    }
+  ],
+  "distinct": 7,
+  "kinds": {
+    "county_ocr": 2,
+    "county_pdf": 5
+  },
+  "records": 7,
+  "sources": {
+    "https://evogov.s3.amazonaws.com/143/media/164230.pdf": "553c073aebf228f28e63e1459eedb5f7d239052ce2d351742dfd74fe9f30e42a",
+    "https://www.columbiacountyor.gov/media/Land_Development/planning division files/2023-4 Zoning Ordinance.pdf": "c2d14c66934b92fc803bcfb30b337bcdee233c7e01add65acb3891972cf0f50f",
+    "https://www.columbiacountyor.gov/media/Land_Development/planning division files/CC Stormwater-EC Ordinance.November 2001.pdf": "0626df746be245f43c3a25278d560add54019fdf49350be4a7b8a9e2a9e31231",
+    "https://www.columbiacountyor.gov/media/Land_Development/planning division files/Kennel Ordinance.May 2013.pdf": "3fbc8785d3c0e7fe6d3a02960c5dcc971bdc2ea13e11e0fcbe41687b619b9570",
+    "https://www.columbiacountyor.gov/media/Land_Development/planning division files/Marijuana Related Land Uses.Ord 2018-2.pdf": "2bf655b776d01e22a45a1caab812cb7a031305dccfccf5c30fb9667fe5bbdd51",
+    "https://www.columbiacountyor.gov/media/Land_Development/planning division files/Ord 2009-5 Repeal of Surface Mining Ordinance.pdf": "0aeb258a8fe882f4e1948619753e5dfe8605ac6be3c7530151ffaebfb4443a64",
+    "https://www.columbiacountyor.gov/media/Land_Development/planning division files/rural address ordinance.pdf": "c98ebcdb9193a86893db0cfbf7fa7be19116dbbb4c08380392f2e27808a12b63"
+  }
+}

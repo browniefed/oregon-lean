@@ -1,0 +1,30 @@
+{
+  "book": "CountyCodeJosephine",
+  "chunks": [
+    {
+      "count": 723,
+      "file": "000.jsonl",
+      "first": "1.01.010",
+      "last": "5.25.030",
+      "sha256": "fe0a2adcd8dbf9dc8e9466a1392a94b292d5c723961e28e4c446241f3cb2f4ec"
+    },
+    {
+      "count": 310,
+      "file": "001.jsonl",
+      "first": "5.25.040",
+      "last": "Doc 48882808",
+      "sha256": "61a6ec8678e85b744baef4bad5bb43a7e06c73b71c8ce376e49ed17d5781aaab"
+    }
+  ],
+  "distinct": 1033,
+  "kinds": {
+    "heading": 140,
+    "history": 7,
+    "secondary": 886
+  },
+  "records": 1033,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_2/1155133_html.parquet": "5862d721acae9d80671316a583f202ba1b575d76a78511d35a88b7218d1765c6",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_2/metadata/1155133.json": "8c83c9813f4399ac1762730d916e21d0b07e9118be85c3cbd543a7653bbf21cc"
+  }
+}

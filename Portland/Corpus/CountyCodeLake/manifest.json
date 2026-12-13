@@ -1,0 +1,24 @@
+{
+  "book": "CountyCodeLake",
+  "chunks": [
+    {
+      "count": 5,
+      "file": "000.jsonl",
+      "first": "County document ceaf3f77da1cc7fa",
+      "last": "Doc a6d4d6dfd27063e5",
+      "sha256": "170551c4a8632b416cc65235902959fc3f867c5f9cbd03f908ce430c1442fcd1"
+    }
+  ],
+  "distinct": 5,
+  "kinds": {
+    "county_ocr": 2,
+    "secondary": 3
+  },
+  "records": 5,
+  "sources": {
+    "https://cms3.revize.com/revize/lakecounty/government/docs/Lake_County_Zoning_Ordinance__Entire_Document_.pdf": "ceaf3f77da1cc7fa7bbe5c585502c2bdf5199b2686a344e356f4a23b91d77bac",
+    "https://cms3.revize.com/revize/lakecounty/government/docs/scanned_copy_of_the_land_development_ordinance.pdf": "e6f73cb71a8356f35766a9292905b95faa65697b63171197d9829bfaca985a6c",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_3/1135854_html.parquet": "932f36e8b63879715a07ac0ed07e1b538168c89551375a0b75a74fdfc63a3f70",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_3/metadata/1135854.json": "479019a74db5e7bfa2607e6566eec562f9fdadca909f178c978a53d055744faa"
+  }
+}

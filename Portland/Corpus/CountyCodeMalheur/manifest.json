@@ -1,0 +1,27 @@
+{
+  "book": "CountyCodeMalheur",
+  "chunks": [
+    {
+      "count": 668,
+      "file": "000.jsonl",
+      "first": "1-1-1",
+      "last": "Doc 82024470",
+      "sha256": "02fca2c9d7a071cd30384e7e3f4acd6090c015fe0e7c46870ec035b0e1d46fef"
+    }
+  ],
+  "distinct": 668,
+  "kinds": {
+    "county_ocr": 3,
+    "heading": 10,
+    "missing_body": 8,
+    "secondary": 647
+  },
+  "records": 668,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_2/1135858_html.parquet": "d2b6416d19b6286751a01e582113974b6cc730ef457f1fec89b6b14fd918b416",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_2/metadata/1135858.json": "6a36b0859fa3b4dc4a7487f27f8598d798a8eb3d3020716c675365c1a47cec9f",
+    "https://www.malheurco.org/wp-content/uploads/Departments/CountyCourt/82349981810205.pdf": "244989ae01f7756f052b8504133c4481f73ecc58adb28ac2cbbc45c66f470d5e",
+    "https://www.malheurco.org/wp-content/uploads/Departments/CountyCourt/Ordinance_210_Marijuana.pdf": "b128f32736ae9fd6481d57df9b0f6e45f7fb5c3f9780c2e4c85e7a7b761d9f08",
+    "https://www.malheurco.org/wp-content/uploads/Departments/CountyCourt/PUBLIC_NOTICES/Ordinance228.pdf": "72440c174cd6d9d9022974eadbfa74b96b2e02b3b27c72d18c60600bc9b09e90"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "book": "CountyCodeMorrow",
+  "chunks": [
+    {
+      "count": 682,
+      "file": "000.jsonl",
+      "first": "10.01",
+      "last": "93.038",
+      "sha256": "10a4c4e707342c07ecc9bfdbe5ee1e83743666a65a653d25bfb8d3e011dd58a0"
+    },
+    {
+      "count": 196,
+      "file": "001.jsonl",
+      "first": "93.050",
+      "last": "Doc 0-0-0-994",
+      "sha256": "69a6626086e692739c50037f547f7ff128e040833ba48aad4162e088611dd762"
+    }
+  ],
+  "distinct": 876,
+  "kinds": {
+    "heading": 91,
+    "secondary": 787
+  },
+  "records": 878,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_2/1135860_html.parquet": "78c123ff9e14fdda5099e1afc2357e817c2a9aa5051570fa078741dc4c1639b5",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_2/metadata/1135860.json": "d97aecc8139544ca9c785345d826f62bd1a6c841968bee4aaf2f13c42f87dd37"
+  }
+}

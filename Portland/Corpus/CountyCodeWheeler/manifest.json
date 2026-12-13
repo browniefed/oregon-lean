@@ -1,0 +1,20 @@
+{
+  "book": "CountyCodeWheeler",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "County document 3e6dd034d5253cc4",
+      "last": "County document 3e6dd034d5253cc4",
+      "sha256": "a560708a3d965b3753c11ce3d4da821a1b198dbbdd2f5b370c0c1e22ec1e7058"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "county_pdf": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://www.wheelercountyoregon.com/_files/ugd/73d52c_7dd4827d497148ceb17478ab78d65cd0.pdf": "3e6dd034d5253cc411feea25905db52928bc303b4a737cdac2af240c8e3d8cf3"
+  }
+}

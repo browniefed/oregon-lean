@@ -1,0 +1,26 @@
+{
+  "book": "MetroRegional",
+  "chunks": [
+    {
+      "count": 5,
+      "file": "000.jsonl",
+      "first": "Metro 2023-urban-growth-management-functional-plan-compliance-report-20240205",
+      "last": "Metro urban-growth-management-functional-plan-20260616",
+      "sha256": "a8a4291995d0497865f5ad72582d90acc1c0180c215ca7082b0a030ebea28dbb"
+    }
+  ],
+  "distinct": 5,
+  "kinds": {
+    "regional_document": 5
+  },
+  "records": 5,
+  "sources": {
+    "https://www.oregonmetro.gov/metro-code": "d83e802dd9b25e0de74d1bd09edf9070ede70384200f2292447c9cc48d695177",
+    "https://www.oregonmetro.gov/resources/urban-growth-management-functional-plan": "2982c9818fcec885485467ac90671b9fea41b787e0779849d2bdfa72e51e56f3",
+    "https://www.oregonmetro.gov/sites/default/files/2025-11/2023-urban-growth-management-functional-plan-compliance-report-20240205.pdf": "c1578dd200e41a6341b0a85f55a2d1a12054c59a1d844aacdd112d5a98fa9101",
+    "https://www.oregonmetro.gov/sites/default/files/2025-11/2024-urban-growth-management-functional-plan-compliance-report-20250129.pdf": "2f7c490674adec844f3250c113d82dde89918c978a044d9d7eb1e8ba8fc495e9",
+    "https://www.oregonmetro.gov/sites/default/files/2026-01/2025-urban-growth-management-functional-plan-compliance-report-20260107.pdf": "b0a59c8cfa9ebcc78ffffa0671e4b0c997e31b85537e05bfd93bd2c3e28bfbfe",
+    "https://www.oregonmetro.gov/sites/default/files/2026-06/urban-growth-management-functional-plan-20260616.pdf": "d4300408f18bc80002bb953e81182c583b616eb171160e1033b9b63c96900671",
+    "https://www.oregonmetro.gov/sites/default/files/2026-08/metro-administrative-rules-complete-20260716.pdf": "fc07a155f4f4700f8d586ae936e02d33ca142cb33bf7f786d8639740809055bb"
+  }
+}

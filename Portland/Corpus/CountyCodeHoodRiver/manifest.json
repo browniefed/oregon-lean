@@ -1,0 +1,23 @@
+{
+  "book": "CountyCodeHoodRiver",
+  "chunks": [
+    {
+      "count": 88,
+      "file": "000.jsonl",
+      "first": "5.49.420",
+      "last": "Doc b0ba3b54fc1005ab",
+      "sha256": "102381838e1955667a3139c57cab78a261f0af2b462b54228b56222a91aa1a11"
+    }
+  ],
+  "distinct": 80,
+  "kinds": {
+    "county_pdf": 1,
+    "secondary": 87
+  },
+  "records": 88,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_3/1155131_html.parquet": "c68f1c9c6a3cfd4b587517da8fa43f845f4a5e2896847458a936d62519dd361d",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_3/metadata/1155131.json": "515043cb5d35330ae6dee579cedf9cbad3fa93c82417989a38b0adc542125ec6",
+    "https://www.hoodrivercounty.gov/vertical/sites/%7B4BB5BFDA-3709-449E-9B16-B62A0A0DD6E4%7D/uploads/HRC_Snow_Removal_Special_Provisions.v.1.pdf": "3c54f271da53313f668aa51a3e1deb298af57b9815eaa601e25d9713ac4da542"
+  }
+}

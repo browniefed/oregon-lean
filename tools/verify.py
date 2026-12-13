@@ -5,7 +5,7 @@ import json
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from check_local import check_local
+from check_local import check_local, table
 from pdftext import digest
 
 from audit import OUT, ROOT, VENDOR, jurisdiction, located_rows, scope
@@ -45,6 +45,20 @@ def verify():
     totals = json.loads((OUT / "unmatched-summary.json").read_text())
     assert counted["snapshot"] == totals["snapshot"] and counted["upstream"] == totals["upstream"]
     assert sum(counted.values()) == totals["total"]
+    evidence = Counter()
+    for r in table("county-sources"):
+        if r["citation"]:
+            evidence[(r["book"], r["citation"], r["url"], r["status"])] += 1
+    for r in table("opinions"):
+        evidence[
+            (r["book"], r["citation"], r["source"], "opinion" if int(r["characters"]) else "link")
+        ] += 1
+    for r in table("authorities"):
+        evidence[(r["book"], r["citation"], r["url"], r["kind"])] += 1
+    evidence_books = {k[0] for k in evidence}
+    changes = defaultdict(list)
+    for r in table("amendments"):
+        changes[r["file"], int(r["line"])].append((r["source"], int(r["offset"]), r["printed"]))
     available = set()
     absent = set()
     appeals = 0
@@ -52,6 +66,13 @@ def verify():
     n = 0
     for book, row, p, num in located_rows():
         n += 1
+        if book in evidence_books or book.startswith("CountyCode"):
+            key = (book, row["citation"], row["source"], row["kind"])
+            assert evidence[key] > 0, key
+            evidence[key] -= 1
+        for src, start, printed in changes.pop((str(p), num), []):
+            assert src == row["citation"] and row["text"].startswith(printed, start)
+
         if row["citation"].startswith("Or Laws "):
             assert row["citation"] not in chapter_urls
             chapter_urls[row["citation"]] = row["source"]
@@ -74,6 +95,7 @@ def verify():
             absent.add((scope(book, r["target"]), r["target"]))
             if r["source"] == "PCC 29.60.070" and r["target"] == "PCC 22.20.030":
                 appeals += 1
+    assert not +evidence and not changes
     assert appeals == 2 and not refs and not other
     assert not absent.intersection(available), sorted(absent.intersection(available))[:10]
     assert len({j for j, c in available if c == "1.01.010"}) >= 2

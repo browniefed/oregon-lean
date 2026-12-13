@@ -34,7 +34,7 @@ def counties():
         yield dict(
             county=name + " County",
             slug=slug,
-            code_book="Clackamas" if slug == "clackamas" else "",
+            code_book="Clackamas" if slug == "clackamas" else "CountyCode" + name.replace(" ", ""),
             publication_book="LocalGilliamCounty" if slug == "gilliam" else "",
             archive_book="CountyPlans" + name.replace(" ", ""),
             transport_book="CountyTransport" + name.replace(" ", ""),
@@ -68,7 +68,18 @@ def coverage():
                 for k in ("code_book", "publication_book", "archive_book", "transport_book")
             )
             r.update(
-                code_text=sum(codes[k] for k in ["text", "secondary", "pdf", "ocr"]),
+                code_text=sum(
+                    codes[k]
+                    for k in [
+                        "text",
+                        "secondary",
+                        "pdf",
+                        "ocr",
+                        "county_ocr",
+                        "county_doc",
+                        "county_pdf",
+                    ]
+                ),
                 missing_body=codes["missing_body"],
                 publication_text=sum(pdfs[k] for k in ["local_pdf", "local_ocr", "local_html"]),
                 publication_link=pdfs["link"],

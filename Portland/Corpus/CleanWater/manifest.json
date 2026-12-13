@@ -1,0 +1,21 @@
+{
+  "book": "CleanWater",
+  "chunks": [
+    {
+      "count": 1,
+      "file": "000.jsonl",
+      "first": "CWS Design and Construction Standards",
+      "last": "CWS Design and Construction Standards",
+      "sha256": "8bf7ea640e8a5d7d032bfec421833785f0de432bf5e66fc60a4156907ab11045"
+    }
+  ],
+  "distinct": 1,
+  "kinds": {
+    "district_document": 1
+  },
+  "records": 1,
+  "sources": {
+    "https://cleanwaterservices.org/development/dnc/view-the-standards/": "b2372275fd79d7e872bd5a8b66ac09a33462facecf3fd06caad560ad290db249",
+    "https://cleanwaterservices.org/wp-content/uploads/2026/10/Full-Text-Standards_No-Standard-Details_RO-26-25.pdf": "6279c3b2b4c3ba0901963d3f217468b105f6d667ac4e807fcd7570e80be374e8"
+  }
+}

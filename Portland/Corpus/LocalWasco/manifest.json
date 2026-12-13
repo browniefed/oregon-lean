@@ -1,0 +1,21 @@
+{
+  "book": "LocalWasco",
+  "chunks": [
+    {
+      "count": 2,
+      "file": "000.jsonl",
+      "first": "Publication 22464163cbdcabe5",
+      "last": "Publication 431db9d6fedecbee",
+      "sha256": "affad465d8e6884192eab1f0fa0e3c5d25cd1e3bc5f5cdc0e74387357d85430b"
+    }
+  ],
+  "distinct": 2,
+  "kinds": {
+    "local_pdf": 2
+  },
+  "records": 2,
+  "sources": {
+    "https://wascooregon.com/wp-content/uploads/2023/11/ordinance-index.pdf": "22464163cbdcabe50884f738fa7f17b0dc2290a0a8073239eb661df26afc474a",
+    "https://wascooregon.com/wp-content/uploads/2023/11/zoning-ordinance-1130-98b-with-amendments.pdf": "431db9d6fedecbee1f2247227e17fffe9b8f95e4eac33be1955dfd552c94ced7"
+  }
+}

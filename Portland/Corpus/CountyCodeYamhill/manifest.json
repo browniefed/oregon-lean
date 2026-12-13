@@ -1,0 +1,29 @@
+{
+  "book": "CountyCodeYamhill",
+  "chunks": [
+    {
+      "count": 259,
+      "file": "000.jsonl",
+      "first": "1001.00",
+      "last": "Doc c10dfcaffe4497c0_0008",
+      "sha256": "02498b30f407bb60a6121488128b580938fca4e62d5f56df62430c684d0322cc"
+    },
+    {
+      "count": 25,
+      "file": "001.jsonl",
+      "first": "Doc c10dfcaffe4497c0_0009",
+      "last": "Doc e7769bf68ba22ade",
+      "sha256": "92bf4de535d1fa8512a6e9db186bc3d5494466bcbedd62faa5872ab264455e0b"
+    }
+  ],
+  "distinct": 283,
+  "kinds": {
+    "history": 1,
+    "secondary": 283
+  },
+  "records": 284,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_3/1135866_html.parquet": "4b91d979ef3e6c614934f4d84133808d9d259f482065fef8de97a1c199878de0",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_3/metadata/1135866.json": "eff42f128946662e68014c54d4b84a450fdb2bf1201649620220ee35c23816d7"
+  }
+}

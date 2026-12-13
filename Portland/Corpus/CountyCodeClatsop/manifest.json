@@ -1,0 +1,23 @@
+{
+  "book": "CountyCodeClatsop",
+  "chunks": [
+    {
+      "count": 566,
+      "file": "000.jsonl",
+      "first": "1.01.010",
+      "last": "Doc 47475334",
+      "sha256": "42168ab654ded7e861477f974e18650d76d9ae59c85e7f51e1a259587a48b341"
+    }
+  ],
+  "distinct": 566,
+  "kinds": {
+    "heading": 65,
+    "history": 5,
+    "secondary": 496
+  },
+  "records": 566,
+  "sources": {
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_2/1135846_html.parquet": "6489c770f137a8b1f5fc7dae2312997c47ce5590c8d902650357270061506e1a",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_2/metadata/1135846.json": "a855c2714b9470ac9f95afd6f29c339611cf5bcade683d7fc056de8683efe3cd"
+  }
+}

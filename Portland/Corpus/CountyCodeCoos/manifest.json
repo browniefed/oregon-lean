@@ -1,0 +1,38 @@
+{
+  "book": "CountyCodeCoos",
+  "chunks": [
+    {
+      "count": 43,
+      "file": "000.jsonl",
+      "first": "11.01.010",
+      "last": "County document 59edf7343a60f9e3",
+      "sha256": "b87a287cd167f6870812554cb1395f9be14aff42efb8d438a053b39da1baf7de"
+    },
+    {
+      "count": 5,
+      "file": "001.jsonl",
+      "first": "County document bb984336255f14ea",
+      "last": "Doc d62dc346d2a9a004",
+      "sha256": "d7d5224ad56d86a3c9dc23b3b761c852b7d423e617cdbf2bd51891157beef3dd"
+    }
+  ],
+  "distinct": 48,
+  "kinds": {
+    "county_pdf": 9,
+    "secondary": 39
+  },
+  "records": 48,
+  "sources": {
+    "https://co.coos.or.us/files/233244596/chapter_4_balance_of_county_zones_special_development_considerations_and_overlays.pdf": "0389d07fa54b41b55524b70c7921d42b92461c3d1c85e97705229285346dfecf",
+    "https://co.coos.or.us/files/390e8f215/Chapter+5.pdf": "13f4866a2a90d26d08eb7f0b416aa45d4c0931b7e7bd5df4345a029b4ef1dc1a",
+    "https://co.coos.or.us/files/659d3bab2/chapter_7_transportation_access_and_parking.pdf": "52ab6170667098db09baac2ede5f187ae7afdc57249bfe0a68b89c43168532e4",
+    "https://co.coos.or.us/files/7c590263b/chapter_2_definitions.pdf": "531d8252d4b63d014fe91137e520582ac61f9c1f3cc2537d4f595135df1600d9",
+    "https://co.coos.or.us/files/c2ea050e3/chapter_8_surveying_standards.pdf": "2f3e2dd50e7630a78949d90b394dd13dadb1d77ff9c91973593e8c4d0ffbd9df",
+    "https://co.coos.or.us/files/c7dd7ad95/chapter_3_estuary_.pdf": "59edf7343a60f9e38d5a2d1d58c5625209233a2f354a4ca87029c643b2b9cf4f",
+    "https://co.coos.or.us/files/e61169dff/chapter_6_lots_and_parcels_.pdf": "3c02c759691f22af04b31cd2965957ae43253dc81e309888f2480b5deff03f1e",
+    "https://co.coos.or.us/files/ebaf940c6/chapter_1_general_.pdf": "bb984336255f14ea3a360c56b85bfca63e78768d6eee2175d195beda80b7a244",
+    "https://co.coos.or.us/files/eda36f08f/article_13_-_community_development_land_use_buildings_and_construction.pdf": "1e2ac0210e6a1b584da708ff0d43fab310f48b289cabe7acd06a715a9acf38d8",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_2/1135848_html.parquet": "6727d5998af437f0095f1a16db4cf9251d58331297f64fb4868edb3a279f4b06",
+    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data_2/metadata/1135848.json": "02043eef10f5e408728a72c9f1abfb66b90e30668ee457e4f5d3a2e0325748c8"
+  }
+}
