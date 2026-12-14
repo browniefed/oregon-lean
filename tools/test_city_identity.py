@@ -3,21 +3,41 @@ from collections import Counter
 
 import city_identity as ci
 import cove
+import sisters
+from audit import scope
 from city_browser import inventory, quarantine
 from law import query
 
 
 class CityIdentityTests(unittest.TestCase):
+    def test_sisters_publisher(self):
+        sisters.verify()
+        self.assertEqual(scope("CitySisters", "Charter 2"), "CitySisters")
+        self.assertEqual(scope("CitySisters", "Charter 2-101"), "shared")
+        for key, kind, marker in [
+            ("Charter 2", "text", "Deschutes County, Oregon"),
+            ("Charter 42", "history", "Intentionally deleted"),
+            ("1.05.010", "text", "city of Sisters, Oregon"),
+            ("2.15.2700", "text", "Short-Term Rentals"),
+            ("3.2.700", "history", "Repealed by Ord."),
+            ("3.4.1100", "history", "Reserved"),
+        ]:
+            item, = query(dict(action="lookup", place="city/sisters", citation=key))["items"]
+            self.assertEqual(item["kind"], kind)
+            self.assertIn(marker, item["text"])
+        with self.assertRaises(ValueError):
+            sisters.section("1", "Chapter 1.05", "", "51442796", "1.05.010", "Definitions", "")
+
     def test_oregon_places(self):
         cities = ci.identities()
         self.assertEqual(len(cities), 241)
         self.assertTrue(all(r["geoid"].startswith("41") for r in cities))
         rows = list(ci.read(ci.COVERAGE))
         self.assertEqual(Counter(r["evidence"] for r in rows),
-                         {"name_and_oregon_marker": 226, "parent_document": 4,
-                          "publisher_review": 2, "no_code": 9})
+                         {"name_and_oregon_marker": 227, "parent_document": 4,
+                          "publisher_review": 1, "no_code": 9})
         self.assertEqual({r["city"] for r in rows if r["evidence"] == "publisher_review"},
-                         {"Sisters", "Nehalem"})
+                         {"Nehalem"})
         self.assertEqual(len(list(ci.read(ci.FLAGS))), 4)
 
     def test_wrong_publishers(self):

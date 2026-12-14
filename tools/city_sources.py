@@ -109,6 +109,8 @@ def roster():
             directory_code = ""
         if name == "The Dalles":
             directory_code = "https://ecode360.com/TH5023"
+        if name == "Sisters":
+            directory_code = "https://ecode360.com/SI4643"
         if name == "Huntington":
             website = "https://www.cityofhuntingtonor.gov/"
         yield dict(

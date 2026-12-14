@@ -524,3 +524,29 @@ when a directory has redirected to a namesake or a different government.
    rows, source and text digests, missing codes and LOCUS flags. Then run the
    complete offline checks and rebuild SQLite. For an existing Lake checkout
    rebuild the embedded indexes after changing JSON Lines files.
+
+### Rebuild Sisters
+
+The [Sisters capture](../audit/sisters.md) replaces a contents-only American
+Municipal Law partition. The city's municipal and development code links
+point to eCode360 SI4643. The original browser survey remains dated evidence.
+
+1. For offline review run `PYTHONPATH=tools python -c 'import sisters; sisters.verify()'`.
+   The [register](../audit/sisters-sections.csv) and manifest use SHA-256 of
+   the stored UTF-8 text, including the heading and rendered body. This
+   digest covers neither raw HTML nor linked media. The register preserves
+   the chapter and section URLs and omits duplicate image thumbnails.
+2. For a new publisher check use the optional Playwright installation from
+   the browser workflow. Preserve the old cache first. Run
+   `python tools/sisters_capture.py` to collect the title tree and chapter
+   text under `.sources/sisters/`. The script stops on a challenge, changed
+   place, edition or unexpected chapter structure. Check the displayed
+   legislation date, charter identity, title counts, unnumbered text, article
+   lists, empty sections, linked graphics and procurement exhibits before
+   accepting changes. Update the edition checks only after reconciliation.
+3. With the other municipal caches in place, run `python tools/codes.py`,
+   `python tools/catalog.py` and `python tools/local_structure.py`. Follow
+   the standard audit rebuild above. The citation audit writes
+   [Sisters occurrences](../audit/sisters-unmatched.csv) after the core
+   export. Regenerate the expansion coverage and city identity reports,
+   rebuild SQLite and run the offline and Lean checks.

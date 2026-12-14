@@ -25,7 +25,7 @@ PARENT_BOOKS = {
     "Monument": ("archive", "UO 1794/15012"),
     "Mosier": ("publication", "Publication 07418b882b71536a"),
 }
-PUBLISHER_REVIEW = {"Sisters", "Nehalem"}
+PUBLISHER_REVIEW = {"Nehalem"}
 
 
 def read(path):

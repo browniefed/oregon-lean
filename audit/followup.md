@@ -10,7 +10,7 @@ documented in the [rebuild guide](../tools/README.md#rebuild-the-municipal-and-e
 
 Through December 14, 2026 we captured **10,405 of 10,669 missing bodies**
 from 16 cities. This brings the combined Lean collection to 917 books
-and 458,620 records. The original city coverage count stays at 232 of
+and 459,762 records. The original city coverage count stays at 232 of
 241. The [recovery manifest](recovery.csv) lists counts and file hashes by place.
 Use `filled_gaps` to count recoveries. One additional article, Eugene
 § 4.990, supplies context only. The [local task list](local-todo.csv)
@@ -114,8 +114,8 @@ Keep the original printed text and source offsets when reporting an issue.
 
 | Coverage | Output |
 | --- | --- |
-| 178,519 core occurrences and upstream findings | [Core](triage-core.csv) including publisher matches, PDF candidates, reporter leads and other editions |
-| 84,890 historical markers and 17,799 multiple matches | [Variants](triage-variants.csv) including 35,564 numbering paths with a single text candidate and 14,279 dated edition leads |
+| 179,074 core occurrences and upstream findings | [Core](triage-core.csv) including publisher matches, PDF candidates, reporter leads and other editions |
+| 84,906 historical markers and 17,804 multiple matches | [Variants](triage-variants.csv) including 35,571 numbering paths with a single text candidate and 14,284 dated edition leads |
 | 5,768 expansion misses and 7,822 ambiguous references | [Unmatched](triage-unmatched.csv) and [ambiguous](triage-ambiguous.csv) |
 | 8,144 separately licensed LOCUS occurrences | [LOCUS triage](../supplements/locus/review/triage-locus.csv) |
 | References found inside the new publisher text | [Review queue](recovered-citations.csv) and [unmatched only](recovered-unmatched.csv) |

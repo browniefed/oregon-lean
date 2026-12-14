@@ -1,6 +1,6 @@
 # Snapshot inventory
 
-The core collection contains **415,742 records in 801 books**. A record may be a heading, link, historical entry, different edition, probable PDF section or complete document. Do not add these counts to estimate the number of laws.
+The core collection contains **416,884 records in 801 books**. A record may be a heading, link, historical entry, different edition, probable PDF section or complete document. Do not add these counts to estimate the number of laws.
 
 The bundled [LOCUS collection](../supplements/locus/README.md) adds **42,106 records in 32 books** under CC BY-NC 4.0. Its [separate audit](../supplements/locus/unmatched.csv) contains 8,144 unmatched occurrences. Editions overlap. The counts below describe the core collection.
 
@@ -8,7 +8,7 @@ The [municipal comparison](../supplements/locus/review/README.md) found candidat
 
 The Legislature lists 12,448 chapters in 40 sessions from 1999 through 2026. The snapshot includes 12,448 of those chapter texts. See the [session counts](sessions.csv), [individual chapters](session-chapters.csv) and [extraction issues](session-issues.csv).
 
-The [unmatched export](unmatched.csv) has **178,519 rows**, including 176,811 detected occurrences in these books and 1,708 separately labeled findings from lean-us-law. The two sources can overlap.
+The [unmatched export](unmatched.csv) has **179,074 rows**, including 177,366 detected occurrences in these books and 1,708 separately labeled findings from lean-us-law. The two sources can overlap.
 
 ## Coverage by place
 
@@ -707,9 +707,9 @@ The [reporter index](opinions.csv) and [authority register](authorities.csv) dis
 | Silverton, OR | [CitySilverton](../Portland/Corpus/CitySilverton/manifest.json) | 1,652 | 1,652 | 44 |
 | Silverton, OR | [PlansSilverton](../Portland/Corpus/PlansSilverton/manifest.json) | 22 | 22 | 266 |
 | Silverton, OR | [TransportSilverton](../Portland/Corpus/TransportSilverton/manifest.json) | 1 | 1 | 0 |
-| Sisters, OR | [CitySisters](../Portland/Corpus/CitySisters/manifest.json) | 18 | 18 | 0 |
-| Sisters, OR | [PlansSisters](../Portland/Corpus/PlansSisters/manifest.json) | 43 | 43 | 228 |
-| Sisters, OR | [TransportSisters](../Portland/Corpus/TransportSisters/manifest.json) | 1 | 1 | 2 |
+| Sisters, OR | [CitySisters](../Portland/Corpus/CitySisters/manifest.json) | 1,160 | 1,160 | 600 |
+| Sisters, OR | [PlansSisters](../Portland/Corpus/PlansSisters/manifest.json) | 43 | 43 | 184 |
+| Sisters, OR | [TransportSisters](../Portland/Corpus/TransportSisters/manifest.json) | 1 | 1 | 1 |
 | Sodaville, OR | [PlansSodaville](../Portland/Corpus/PlansSodaville/manifest.json) | 6 | 6 | 93 |
 | Sodaville, OR | [TransportSodaville](../Portland/Corpus/TransportSodaville/manifest.json) | 1 | 1 | 0 |
 | Spray, OR | [PlansSpray](../Portland/Corpus/PlansSpray/manifest.json) | 1 | 1 | 0 |
@@ -869,20 +869,20 @@ A dash means the index or derived sections were excluded from the scan. A zero m
 | [Ambiguous or county map symbols](portland-map-review.csv) | 7 |
 | [Statutory changes with chapter date evidence](ors-timeline.csv) | 52,366 |
 | [Statutory numbering paths](ors-numbering.csv) | 8,594 |
-| [Unmatched core occurrences with additional evidence](citation-leads.csv) | 3,159 |
+| [Unmatched core occurrences with additional evidence](citation-leads.csv) | 3,203 |
 | [Headings in archived development and zoning publications](historical-sections.csv) | 42,259 |
 | [Chapters needing date review](commencement-gaps.csv) | 26 |
 | [Printed chapter dates and operative clauses](commencements.csv) | 27,109 |
-| [Quoted definition candidates](defined-terms.csv) | 111,489 |
+| [Quoted definition candidates](defined-terms.csv) | 111,938 |
 | [Explicit definition references](definition-links.csv) | 3,847 |
 | [County extraction issues](county-gaps.csv) | 40 |
 | [Possible reporter volume transcription errors](reporter-leads.csv) | 166 |
-| [Follow-up on definitions, exceptions, fees and historical numbers](findings.csv) | 9,760 |
+| [Follow-up on definitions, exceptions, fees and historical numbers](findings.csv) | 9,811 |
 | [Amendment, history and timing language](amendments.csv) | 104,322 |
 | [Same-number rule comparison](rule-changes.csv) | 9,196 |
 | [Original municipal source gaps](municipal-gaps.csv) | 530 |
 | [Additional city code gaps](city-code-gaps.csv) | 10,125 |
-| [Ambiguous numbers excluded from unmatched citations](document-numbers.csv) | 102,178 |
+| [Ambiguous numbers excluded from unmatched citations](document-numbers.csv) | 102,049 |
 | [Clackamas Health Centers authority sequence](clackamas-fees.csv) | 1,393 |
 | [Portland policy retrieval or extraction issues](policy-gaps.csv) | 6 |
 | [Portland list items and duplicate labels](portland-structure.csv) | 2,239 |

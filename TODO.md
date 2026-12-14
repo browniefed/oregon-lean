@@ -144,7 +144,10 @@ Verify the issuer, jurisdiction and edition before using it.
 - [x] [Check all 241 city identities](audit/city-identity.md), remove the
   Dallas, Texas publication, replace the Cove duplicate and route six
   Baker County documents to the county.
-- [ ] Compare Nehalem and Sisters with full publisher editions, verify
+- [x] Replace the Sisters contents extract with the [city-linked charter and codes](audit/sisters.md).
+- [ ] Check the [Sisters citation leads](audit/sisters-unmatched.csv), graphics,
+  Title 2 exhibits and amendments after June 10, 2026.
+- [ ] Compare Nehalem with the full publisher edition, verify
   the 142 pages in [Cove's register](audit/cove-files.csv) and inspect the
   [Hillsboro map anomalies](supplements/locus/review/city-identity-flags.csv).
 - [ ] **L4 · Finish specific local checks.** Recover [Irrigon Title 3](audit/irrigon-titles.csv),
@@ -290,7 +293,7 @@ Verify the issuer, jurisdiction and edition before using it.
 
   | Queue | Starting count | Review method |
   | --- | ---: | --- |
-  | [Core unmatched](audit/unmatched.csv) | 178,519 | Separate 176,811 detections and 1,708 upstream findings. Check [numbering leads](audit/citation-leads.csv), [PDF leads](audit/publication-leads.csv) and [234 Irrigon additions](audit/new-unmatched-v0.6.0.csv). |
+  | [Core unmatched](audit/unmatched.csv) | 179,074 | Separate 177,366 detections and 1,708 upstream findings. Check [numbering leads](audit/citation-leads.csv), [PDF leads](audit/publication-leads.csv) and [234 Irrigon additions](audit/new-unmatched-v0.6.0.csv). |
   | [Expansion unmatched](audit/expansion-unmatched.csv) | 5,768 | Check missing text, historical numbers, external authorities and OCR against [candidate ranges](audit/expansion-sections.csv). |
   | [Expansion ambiguous](audit/expansion-ambiguous.csv) | 7,822 | Compare all candidate documents, chapters, dates and offsets. Preserve repeated numbers. |
   | [LOCUS unmatched](supplements/locus/unmatched.csv) | 8,144 | Use the separate [LOCUS leads](supplements/locus/review/citation-leads.csv) and confirm against the official edition. |

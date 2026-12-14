@@ -109,6 +109,7 @@ import Metro.Sections.CityShadyCove
 import Metro.Sections.CitySheridan
 import Metro.Sections.CitySiletz
 import Metro.Sections.CitySilverton
+import Metro.Sections.CitySisters
 import Metro.Sections.CitySpringfield
 import Metro.Sections.CityStanfield
 import Metro.Sections.CitySublimity

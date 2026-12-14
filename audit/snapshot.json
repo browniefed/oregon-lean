@@ -2,14 +2,14 @@
   "version": "0.6.0",
   "indexSchema": 2,
   "coreBooks": 801,
-  "coreRecords": 415742,
+  "coreRecords": 416884,
   "jurisdictions": 277,
   "dedicatedCodeText": 164,
   "reviewFiles": {
     "jurisdictions": {
       "path": "audit/jurisdictions.csv",
       "records": 277,
-      "sha256": "d6c0c77b48c406abe4b71baad24085e2b2938ed31939b1370f5591b55b88dc25"
+      "sha256": "b0f50d2d42923f2d53761af1ed7d1127aa4f06b48923f8795fd83c30b1058907"
     },
     "jurisdiction-review": {
       "path": "audit/jurisdiction-review.csv",
@@ -24,7 +24,7 @@
     "publication-leads": {
       "path": "audit/publication-leads.csv",
       "records": 9405,
-      "sha256": "344d9a1d322d4f45df2f042a1e834a8dfd9954bc6e8db4e0eaab4671f0050e06"
+      "sha256": "71d6ea27002ed32d38380ab747c67af41d278dbf3b69541303d327b7ba74e485"
     },
     "irrigon-titles": {
       "path": "audit/irrigon-titles.csv",
@@ -53,18 +53,18 @@
     },
     "unmatched": {
       "path": "audit/unmatched.csv",
-      "records": 178519,
-      "sha256": "813dfb895d82c4a3ffccf09f40f5b82a7e9876f8873eef7ce3f6754e946738d5"
+      "records": 179074,
+      "sha256": "4d2d9fb0748d447fde7f339a418e9f133a66a1f59085398d7871c201b96b0f90"
     },
     "findings": {
       "path": "audit/findings.csv",
-      "records": 9760,
-      "sha256": "4101298ec327de841719a9c30256ce16e3bc3c5ccf2df6186d47a5cc95ccf0ec"
+      "records": 9811,
+      "sha256": "f7ed4690b76025b1336366b83b9dc7af0ff8e421a9a6c547e5f2a0c67532b5d2"
     },
     "citation-leads": {
       "path": "audit/citation-leads.csv",
-      "records": 3159,
-      "sha256": "b9093a09f0ca9da89c81260eb6df014fa17a87ba4c5fa1212fa20a4fbd878bba"
+      "records": 3203,
+      "sha256": "aece451e7e27cd8266997d682766591ccf0326b3ce78e884e01815ace5343488"
     },
     "definition-links": {
       "path": "audit/definition-links.csv",

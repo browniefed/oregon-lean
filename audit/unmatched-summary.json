@@ -1111,6 +1111,17 @@
       "reporter_no_match": 0,
       "zoning_chapter_only": 0
     },
+    "CitySisters": {
+      "administrative_history": 0,
+      "archive_no_match": 0,
+      "chapter_only": 0,
+      "federal_no_match": 0,
+      "missing_body": 0,
+      "no_match": 600,
+      "other_edition_only": 0,
+      "reporter_no_match": 0,
+      "zoning_chapter_only": 0
+    },
     "CitySpringfield": {
       "administrative_history": 0,
       "archive_no_match": 0,
@@ -4732,7 +4743,7 @@
     },
     "PlansSisters": {
       "administrative_history": 0,
-      "archive_no_match": 228,
+      "archive_no_match": 184,
       "chapter_only": 0,
       "federal_no_match": 0,
       "missing_body": 0,
@@ -6360,7 +6371,7 @@
     },
     "TransportSisters": {
       "administrative_history": 0,
-      "archive_no_match": 2,
+      "archive_no_match": 1,
       "chapter_only": 0,
       "federal_no_match": 0,
       "missing_body": 0,
@@ -6667,7 +6678,7 @@
       "zoning_chapter_only": 74
     }
   },
-  "snapshot": 176811,
+  "snapshot": 177366,
   "upstream": 1708,
-  "total": 178519
+  "total": 179074
 }

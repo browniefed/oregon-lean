@@ -47,19 +47,19 @@ recovery, supporting publications and the separate LOCUS collection.
 Counts overlap. Sample locations are repository paths with one-based
 JSON Lines positions.
 
-* In **226** city collections a record includes both the city name and
+* In **227** city collections a record includes both the city name and
   an Oregon marker such as the state name or ORS. This is a screening
   signal. A reference to another place or a cited law can also match.
 * For **four** clipped collections we traced the source documents.
   Greenhorn uses a [charter archived by the League of Oregon Cities](https://www.orcities.org/application/files/1115/7420/7324/Greenhorn_05.pdf).
   Long Creek and Monument use historical University of Oregon packets.
   Mosier uses its city-hosted municipal code PDF. See the sample column.
-* **Nehalem and Sisters** have supporting publisher and directory evidence
-  but limited standalone text. Nehalem has two overlapping copies of a
+* **Sisters** now has [publisher text](sisters.md) including the
+  [charter provision naming Deschutes County, Oregon](https://ecode360.com/51442667).
+  The earlier secondary extract contained only contents and edition material.
+* **Nehalem** has two overlapping copies of a
   [charter provision](https://nehalem.municipal.codes/Charter/30).
-  Sisters has headings, contents and edition notes in the secondary extract.
-  Compare it with the [Sisters, Oregon publisher](https://ecode360.com/SI4643).
-  Neither extract supports a claim of complete code coverage.
+  Its limited text still needs publisher review.
 * **Nine** places still lack a dedicated code book. See the [remaining
   cities](expansion-remaining.csv). Their Oregon identity is established.
 

@@ -18,12 +18,17 @@ places to Oregon city profiles and Census identifiers. We removed a Dallas,
 Texas publication from The Dalles, replaced a duplicate Shady Cove book
 with Cove's own documents and moved six county publications to Baker County.
 The earlier Lakeside and Pendleton corrections are also included. The
-[current core](audit/coverage.md) contains **415,742 records in 801 books**.
+[current core](audit/coverage.md) contains **416,884 records in 801 books**.
 See [the evidence for each city](audit/city-identity.csv) for limits.
+
+[Sisters, Oregon](audit/sisters.md) now has 1,160 records from the city-linked
+charter, municipal code and development code. The [section register](audit/sisters-sections.csv)
+includes links to figures. Review [unmatched Sisters citations](audit/sisters-unmatched.csv)
+separately from the city identity check.
 
 | Collection | Current checkout |
 | --- | --- |
-| [Core snapshot](audit/coverage.md) | 415,742 records in 801 books. Records include links, headings, historical notes and multiple editions. |
+| [Core snapshot](audit/coverage.md) | 416,884 records in 801 books. Records include links, headings, historical notes and multiple editions. |
 | [Local jurisdictions](audit/jurisdictions.csv) | All 241 cities and 36 counties have lookup scopes. Dedicated code text is available for 132 cities and 32 counties, sometimes only in part. |
 | [Municipal PDFs](audit/publication-sections.csv) | 10,064 candidate section ranges from 50 cities and two counties. Check the original pages for boundaries, tables and OCR errors. |
 | [LOCUS supplement](supplements/locus/README.md) | 42,106 records for 29 cities and three counties. This separately licensed collection overlaps the core. |
@@ -339,7 +344,7 @@ lake env lean --run supplements/locus/Check.lean
 
 The core and expansion supply 901 books with 448,214 records. The combined
 check also reads the [recovered books](audit/recovery.csv) for a total of
-917 books and 458,620 records. The current municipal review checks 10,663 distinct keys.
+917 books and 459,762 records. The current municipal review checks 10,663 distinct keys.
 For v0.6.0, expect 802 core books with 417,329 records, 10,679 distinct
 municipal review keys covering 10,685 missing entries, and 42,106 LOCUS
 records. To check the complete vendored Oregon modules as well, run

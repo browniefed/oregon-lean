@@ -7,6 +7,7 @@ from pathlib import Path
 
 import city_identity
 import cove
+import sisters
 import issuers
 import city_access
 import publisher_comparison
@@ -223,6 +224,7 @@ def verify():
 if __name__ == "__main__":
     city_identity.verify()
     cove.verify()
+    sisters.verify()
     issuers.verify()
     issuers.identity()
     verify()

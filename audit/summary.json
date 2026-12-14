@@ -1441,6 +1441,20 @@
     "single_match": 957,
     "zoning_chapter_only": 0
   },
+  "CitySisters": {
+    "administrative_history": 0,
+    "archive_no_match": 0,
+    "chapter_only": 0,
+    "federal_no_match": 0,
+    "historical_marker": 16,
+    "missing_body": 0,
+    "multiple_records": 5,
+    "no_match": 553,
+    "other_edition_only": 0,
+    "reporter_no_match": 0,
+    "single_match": 464,
+    "zoning_chapter_only": 0
+  },
   "CitySpringfield": {
     "administrative_history": 0,
     "archive_no_match": 0,
@@ -6539,7 +6553,7 @@
   },
   "PlansSisters": {
     "administrative_history": 0,
-    "archive_no_match": 98,
+    "archive_no_match": 78,
     "chapter_only": 0,
     "federal_no_match": 0,
     "historical_marker": 7,
@@ -6548,7 +6562,7 @@
     "no_match": 0,
     "other_edition_only": 0,
     "reporter_no_match": 0,
-    "single_match": 13,
+    "single_match": 85,
     "zoning_chapter_only": 0
   },
   "PlansSodaville": {
@@ -9143,7 +9157,7 @@
   },
   "TransportSisters": {
     "administrative_history": 0,
-    "archive_no_match": 2,
+    "archive_no_match": 1,
     "chapter_only": 0,
     "federal_no_match": 0,
     "historical_marker": 0,
@@ -9152,7 +9166,7 @@
     "no_match": 0,
     "other_edition_only": 0,
     "reporter_no_match": 0,
-    "single_match": 0,
+    "single_match": 1,
     "zoning_chapter_only": 0
   },
   "TransportSpray": {

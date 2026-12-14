@@ -84,7 +84,8 @@ def scope(book, citation):
         or not citation.startswith(("ORS ", "ORCP ", "PCC ", "Charter "))
     ):
         return "city/" + book.split("/", 1)[1]
-    if book in METRO and not citation.startswith(("OAR ", "ORS ", "ORCP ", "PCC ", "Charter ")):
+    if book in METRO and (re.fullmatch(r"Charter (?:\d+|Preamble)", citation)
+                          or not citation.startswith(("OAR ", "ORS ", "ORCP ", "PCC ", "Charter "))):
         return LOCAL_CODE.get(book, book)
     return "shared"
 
@@ -530,3 +531,5 @@ if __name__ == "__main__":
     main()
     fee_schedule()
     local_state_references()
+    import sisters
+    (OUT / "sisters-unmatched.csv").write_bytes(sisters.unmatched())

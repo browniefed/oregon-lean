@@ -702,7 +702,7 @@ Siletz,transport,TransportSiletz,1,1,1,1,1,Portland/Corpus/TransportSiletz/000.j
 Silverton,code,CitySilverton,1652,1478,181,201,48,Portland/Corpus/CitySilverton/000.jsonl:4,1dfc8e49e94ade8404ac71e4df2892d9b2864d8637f449f4006060e44f1fb8eb
 Silverton,archive,PlansSilverton,22,5,5,5,5,Portland/Corpus/PlansSilverton/000.jsonl:18,92e64013d468bd8f9b538d2a7fdeb6285b14c68ce5ab511510d4a5bfd582924f
 Silverton,transport,TransportSilverton,1,1,1,1,1,Portland/Corpus/TransportSilverton/000.jsonl:1,f4a91df749b63370f772e69e18bd2c55ff6e70a5c6feb70ecc88056459977497
-Sisters,code,CitySisters,18,13,3,0,0,Portland/Corpus/CitySisters/000.jsonl:1,2eb438e5f64686101fba35b0483cc9cd6bd2c6dbebd2d9b293fd57528ff2a1fc
+Sisters,code,CitySisters,1160,1160,217,172,62,Portland/Corpus/CitySisters/000.jsonl:1,8b756e5d509964e57787e1499e4146b303926f36bdb1f52c3a0fdbe31bf10859
 Sisters,archive,PlansSisters,43,4,4,4,4,Portland/Corpus/PlansSisters/000.jsonl:32,5ea208df3413583e139c2f08ece7c58ed20fa5d22f25eafb06925754a242580a
 Sisters,transport,TransportSisters,1,1,1,1,1,Portland/Corpus/TransportSisters/000.jsonl:1,5fa65d381788c27cce792702fa3172a7c1fe79fc3484b13f19493cd17eb2e24d
 Sodaville,expansion,CitySupplement/sodaville,77,77,47,14,13,Metro/Expansion/Books/sodaville.jsonl:8,e9401f38811193f86b1d42dac89b393e0e821864157c0d87775fb9706a9284a0
