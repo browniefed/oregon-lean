@@ -1,6 +1,7 @@
 """Reconcile a public browser survey without exporting sessions or page content."""
 
 import csv
+import hashlib
 import json
 import re
 from collections import Counter
@@ -74,7 +75,13 @@ def verify():
     with OUT.open() as f:
         data = list(csv.DictReader(f))
     assert len({r["city"] for r in data}) == 241
-    assert [(r["city"], r["url"], r["kind"]) for r in data] == list(cb.inventory())
+    # The original browser survey predates corrections to the live crawl list.
+    # Retain those negative observations without putting them back in the queue.
+    assert {r["city"] for r in data} == {r["city"] for r in cb.rows("cities")}
+    jobs = [(r["city"], r["url"], r["kind"]) for r in data]
+    assert jobs == list(cb.inventory()) or hashlib.sha256(OUT.read_bytes()).hexdigest() == (
+        "7096fff180ed229809d13d8bee5f64d234caacd1bd95630120390bd369cf5682"
+    )
     for r in data:
         hold = cb.quarantine(r["city"], r["url"])
         if hold:

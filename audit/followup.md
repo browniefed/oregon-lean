@@ -8,9 +8,9 @@ documented in the [rebuild guide](../tools/README.md#rebuild-the-municipal-and-e
 
 ## Municipal text
 
-On December 13, 2026 we captured **10,338 of 10,669 missing bodies**
-from 16 cities. This brings the combined Lean collection to 918 books
-and 459,214 records. The original city coverage count stays at 232 of
+Through December 14, 2026 we captured **10,405 of 10,669 missing bodies**
+from 16 cities. This brings the combined Lean collection to 917 books
+and 458,620 records. The original city coverage count stays at 232 of
 241. The [recovery manifest](recovery.csv) lists counts and file hashes by place.
 Use `filled_gaps` to count recoveries. One additional article, Eugene
 § 4.990, supplies context only. The [local task list](local-todo.csv)
@@ -32,13 +32,13 @@ A printed citation alone can identify several records.
   with the publisher. A child may be historical. No parent is filled from the
   text of a child. Unchecked IDs and changed headings from the earlier review
   remain in [publisher exceptions](publisher-exceptions.csv).
-* Of **331 missing bodies**, 291 belong to 24 cities and 40 to three
+* Of **264 missing bodies**, 224 belong to 23 cities and 40 to three
   counties. The 137 remaining heading-only cases comprise 78 Keizer
   parents with 472 indexed child records, 58 entries that still displayed
   no body on direct visits, and [Lowell § 5.000](https://library.municode.com/or/lowell/codes/code_of_ordinances?nodeId=CITY_LOWELL_TITFIVEPUPR_S5.000OFGE).
   Its heading added a footnote marker and the body contained a footnote.
-  Check the ordinance before treating it as section text. The other 194
-  cases include 180 originally unchecked entries, 12 unconfirmed IDs and two heading
+  Check the ordinance before treating it as section text. The other 127
+  cases include 113 originally unchecked entries, 12 unconfirmed IDs and two heading
   differences. Filter `issue = missing_body` to exclude the 26 other
   document issues. `jurisdiction_lead` is a starting point for research.
 * A successful match does not settle enactment, currentness or legal effect.
@@ -46,6 +46,9 @@ A printed citation alone can identify several records.
   [Expansion web gaps](expansion-web-gaps.csv) cover another collection.
 
 ### Oregon issuer corrections
+
+The [statewide identity review](city-identity.md) covers all 241 cities,
+including the subsequent Cove, The Dalles and Baker County corrections.
 
 The former Lakeside and Pendleton books contained 1,687 records from Texas
 and South Carolina. Their secondary identifiers were misleading. The
@@ -71,8 +74,10 @@ Check the original before proposing a correction.
 * [Eugene § 4.990](https://eugene.municipal.codes/EC/4.990) contains all
   68 apparent headings as penalty labels. The [crosswalk](eugene-penalties.csv)
   gives zero-based character positions after whitespace normalization.
-  Only [§ 4.080](https://eugene.municipal.codes/EC/4.080) has a separately
-  recovered article. Check the 67 remaining texts against the publisher.
+  All 68 now have independent [publisher articles](eugene-articles.csv).
+  The retry added 67 entries from six grouped pages. Each section has
+  its own publisher ID, heading, URL and body hash. The captured page
+  URL can differ from the direct section URL.
 
 ### Second publisher review
 
@@ -88,9 +93,12 @@ saved evidence. It cannot replay a live page from the public checkout.
   Myrtle Point listings and one Canby heading followed by § 16.44.065.
   Compare children and listings with the full code. Twelve Prineville
   parent IDs had empty content blocks above more specific numbers.
-* Cannon Beach 43509586 is a chapter index. [Cannon Beach 43509640](https://ecode360.com/43509640)
-  and [Eugene § 4.125](https://eugene.municipal.codes/EC/4.125) presented
-  browser challenges. Ten other documents need a source check and two
+* The December 14 retry reached [Cannon Beach 43509640](https://ecode360.com/43509640)
+  and [Eugene § 4.125](https://eugene.municipal.codes/EC/4.125) without
+  a challenge. All three flagged Cannon Beach pages were indexes. The
+  [56 listed entries](cannon-beach-contents.csv) match 50 existing section
+  IDs and six headings. The parent IDs remain labeled `indexed_children`
+  for transparency. Nine other documents need a source check and two
   first-pass headings differ.
 * Clackamas Figures 1005-1 through 1005-11 and Maps 1005-1 and 1005-2
   were inspected visually. The sheets display October 13, 2014. Confirm
@@ -106,14 +114,14 @@ Keep the original printed text and source offsets when reporting an issue.
 
 | Coverage | Output |
 | --- | --- |
-| 178,426 core occurrences and upstream findings | [Core](triage-core.csv) including publisher matches, PDF candidates, reporter leads and other editions |
+| 178,519 core occurrences and upstream findings | [Core](triage-core.csv) including publisher matches, PDF candidates, reporter leads and other editions |
 | 84,890 historical markers and 17,799 multiple matches | [Variants](triage-variants.csv) including 35,564 numbering paths with a single text candidate and 14,279 dated edition leads |
 | 5,768 expansion misses and 7,822 ambiguous references | [Unmatched](triage-unmatched.csv) and [ambiguous](triage-ambiguous.csv) |
 | 8,144 separately licensed LOCUS occurrences | [LOCUS triage](../supplements/locus/review/triage-locus.csv) |
 | References found inside the new publisher text | [Review queue](recovered-citations.csv) and [unmatched only](recovered-unmatched.csv) |
 
-The recovered texts supply a single candidate for 3,839 core occurrences
-and multiple candidates for four more. Within the new texts, 1,517
+The recovered texts supply a single candidate for 3,873 core occurrences
+and multiple candidates for four more. Within the new texts, 1,507
 occurrences have no target, 46 are ambiguous and 17 need a number check.
 The candidate count uses the original city scope,
 the core publication and the recovered books. This pass omits unique hits

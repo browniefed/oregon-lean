@@ -72,6 +72,21 @@ def check_exceptions():
     from publisher_review import gaps, heading_hash
 
     original = {(r["book"], r["document"]): r for r in gaps()}
+    eugene = {r["citation"]: r for r in rows(AUDIT / "eugene-articles.csv")}
+    indexed = {r["document"]: r for r in rows(AUDIT / "city-code-index.csv")
+               if r["book"] == "CityCannonBeach"}
+    children = {}
+    for link in rows(AUDIT / "cannon-beach-contents.csv"):
+        child, parent = link["document"], link["parent"]
+        entry = indexed[child]
+        if (child in children or link["source"] != "https://ecode360.com/" + parent
+                or entry["location"] != "https://ecode360.com/" + child
+                or (entry["kind"] != "heading" and
+                    not link["heading"].startswith("§ " + entry["citation"] + ":"))):
+            raise ValueError(link)
+        children[child] = parent
+    if Counter(children.values()) != {"43509586": 28, "43509640": 20, "45285142": 8}:
+        raise ValueError("Recheck Cannon Beach tables of contents")
     manifest = ROOT / "Portland/Corpus/Clackamas/manifest.json"
     files = json.loads(manifest.read_text())["sources"]
     for first, later in zip_longest(rows(AUDIT / "publisher-exceptions.csv"),
@@ -98,7 +113,12 @@ def check_exceptions():
             if status == "subheading" and not evidence.split(" ", 1)[1].startswith(later["citation"] + "-"):
                 raise ValueError(later)
         elif book == "CityEugene":
-            if url != "https://eugene.municipal.codes/EC/" + doc:
+            if (status != "article_captured" or url != eugene[doc]["source"]
+                    or url != "https://eugene.municipal.codes/EC/" + doc):
+                raise ValueError(later)
+        elif book == "CityCannonBeach":
+            if (doc not in children.values() or status not in ("chapter_index", "article_index")
+                    or url != "https://ecode360.com/" + doc):
                 raise ValueError(later)
         elif status in ("numbered_parent", "chapter_index", "challenge"):
             if url != "https://ecode360.com/" + doc:

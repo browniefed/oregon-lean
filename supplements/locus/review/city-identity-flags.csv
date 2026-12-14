@@ -1,0 +1,5 @@
+city,citation,printed_marker,record,source
+Hillsboro,12.25.310,"Hillsboro, NC",supplements/locus/LocusOR/CityHillsboro/000.jsonl:262,https://huggingface.co/datasets/LocalLaws/LOCUS-v1/resolve/33d79c3a49412f701b7d9a18ce1a476cb68becd8/sections/part-00004.parquet#document=doc_4fe6cbc67961d42de7042379&section=486
+Hillsboro,12.62.500,State of New Hampshire,supplements/locus/LocusOR/CityHillsboro/000.jsonl:439,https://huggingface.co/datasets/LocalLaws/LOCUS-v1/resolve/33d79c3a49412f701b7d9a18ce1a476cb68becd8/sections/part-00004.parquet#document=doc_4fe6cbc67961d42de7042379&section=909
+Hillsboro,LOCUS doc_4fe6cbc67961d42de7042379 291,"Hillsboro, NC",supplements/locus/LocusOR/CityHillsboro/001.jsonl:99,https://huggingface.co/datasets/LocalLaws/LOCUS-v1/resolve/33d79c3a49412f701b7d9a18ce1a476cb68becd8/sections/part-00004.parquet#document=doc_4fe6cbc67961d42de7042379&section=291
+Hillsboro,LOCUS doc_4fe6cbc67961d42de7042379 880,"Hillsboro, MD",supplements/locus/LocusOR/CityHillsboro/001.jsonl:379,https://huggingface.co/datasets/LocalLaws/LOCUS-v1/resolve/33d79c3a49412f701b7d9a18ce1a476cb68becd8/sections/part-00004.parquet#document=doc_4fe6cbc67961d42de7042379&section=880

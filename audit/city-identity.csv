@@ -1,0 +1,242 @@
+city,gnis,geoid,profile,book,scope,evidence,sample
+Adair Village,2409661,4100275,https://sos.oregon.gov/blue-book/government/Pages/adair.aspx,CitySupplement/adair-village,partial,name_and_oregon_marker,Metro/Expansion/Books/adair-village.jsonl:7
+Adams,2409662,4100350,https://sos.oregon.gov/blue-book/government/Pages/adams.aspx,CitySupplement/adams,partial,name_and_oregon_marker,Metro/Expansion/Books/adams.jsonl:8
+Adrian,2409664,4100500,https://sos.oregon.gov/blue-book/government/Pages/adrian.aspx,,missing,no_code,
+Albany,2409675,4101000,https://sos.oregon.gov/blue-book/government/Pages/albany.aspx,CitySupplement/albany,partial,name_and_oregon_marker,Metro/Expansion/Books/albany.jsonl:1
+Amity,2409700,4102000,https://sos.oregon.gov/blue-book/government/Pages/amity.aspx,CityAmity,core,name_and_oregon_marker,Portland/Corpus/CityAmity/000.jsonl:4
+Antelope,2409714,4102250,https://sos.oregon.gov/blue-book/government/Pages/antelope.aspx,,missing,no_code,
+Arlington,2409730,4102800,https://sos.oregon.gov/blue-book/government/Pages/arlington.aspx,CitySupplement/arlington,partial,name_and_oregon_marker,Metro/Expansion/Books/arlington.jsonl:2
+Ashland,2409740,4103050,https://sos.oregon.gov/blue-book/government/Pages/ashland.aspx,CitySupplement/ashland,partial,name_and_oregon_marker,Metro/Expansion/Books/ashland.jsonl:1
+Astoria,2409744,4103150,https://sos.oregon.gov/blue-book/government/Pages/astoria.aspx,CityAstoria,core,name_and_oregon_marker,Portland/Corpus/CityAstoria/000.jsonl:1
+Athena,2409746,4103200,https://sos.oregon.gov/blue-book/government/Pages/athena.aspx,CitySupplement/athena,partial,name_and_oregon_marker,Metro/Expansion/Books/athena.jsonl:2
+Aumsville,2409756,4103250,https://sos.oregon.gov/blue-book/government/Pages/aumsville.aspx,CitySupplement/aumsville,partial,name_and_oregon_marker,Metro/Expansion/Books/aumsville.jsonl:1
+Aurora,2409758,4103300,https://sos.oregon.gov/blue-book/government/Pages/aurora.aspx,CityAurora,core,name_and_oregon_marker,Portland/Corpus/CityAurora/000.jsonl:1
+Baker City,2409773,4103650,https://sos.oregon.gov/blue-book/government/Pages/baker-city.aspx,CityBakerCity,core,name_and_oregon_marker,Portland/Corpus/CityBakerCity/000.jsonl:5
+Bandon,2409782,4103800,https://sos.oregon.gov/blue-book/government/Pages/bandon.aspx,CitySupplement/bandon,partial,name_and_oregon_marker,Metro/Expansion/Books/bandon.jsonl:4
+Banks,2409784,4103850,https://sos.oregon.gov/blue-book/government/Pages/banks.aspx,CityBanks,core,name_and_oregon_marker,Portland/Corpus/CityBanks/000.jsonl:5
+Barlow,2409787,4104000,https://sos.oregon.gov/blue-book/government/Pages/barlow.aspx,,missing,no_code,
+Bay City,2409797,4104800,https://sos.oregon.gov/blue-book/government/Pages/bay-city.aspx,CitySupplement/bay-city,partial,name_and_oregon_marker,Metro/Expansion/Books/bay-city.jsonl:2
+Beaverton,2409808,4105350,https://sos.oregon.gov/blue-book/government/Pages/beaverton.aspx,Beaverton,core,name_and_oregon_marker,Portland/Corpus/Beaverton/000.jsonl:2
+Bend,2409832,4105800,https://sos.oregon.gov/blue-book/government/Pages/bend.aspx,CitySupplement/bend,partial,name_and_oregon_marker,Metro/Expansion/Books/bend.jsonl:6
+Boardman,2409873,4107200,https://sos.oregon.gov/blue-book/government/Pages/boardman.aspx,CityBoardman,core,name_and_oregon_marker,Portland/Corpus/CityBoardman/000.jsonl:10
+Bonanza,2411707,4107300,https://sos.oregon.gov/blue-book/government/Pages/bonanza.aspx,,missing,no_code,
+Brookings,2409916,4108650,https://sos.oregon.gov/blue-book/government/Pages/brookings.aspx,CityBrookings,core,name_and_oregon_marker,Portland/Corpus/CityBrookings/000.jsonl:8
+Brownsville,2409923,4109050,https://sos.oregon.gov/blue-book/government/Pages/brownsville.aspx,CityBrownsville,core,name_and_oregon_marker,Portland/Corpus/CityBrownsville/000.jsonl:8
+Burns,2409949,4109800,https://sos.oregon.gov/blue-book/government/Pages/burns.aspx,CityBurns,core,name_and_oregon_marker,Portland/Corpus/CityBurns/000.jsonl:5
+Butte Falls,2411750,4110050,https://sos.oregon.gov/blue-book/government/Pages/butte-falls.aspx,CitySupplement/butte-falls,partial,name_and_oregon_marker,Metro/Expansion/Books/butte-falls.jsonl:5
+Canby,2409974,4110750,https://sos.oregon.gov/blue-book/government/Pages/canby.aspx,CityCanby,core,name_and_oregon_marker,Portland/Corpus/CityCanby/000.jsonl:1
+Cannon Beach,2409975,4110850,https://sos.oregon.gov/blue-book/government/Pages/cannon-beach.aspx,CityCannonBeach,core,name_and_oregon_marker,Portland/Corpus/CityCannonBeach/000.jsonl:3
+Canyon City,2413162,4110950,https://sos.oregon.gov/blue-book/government/Pages/canyon-city.aspx,CitySupplement/canyon-city,partial,name_and_oregon_marker,Metro/Expansion/Books/canyon-city.jsonl:3
+Canyonville,2409980,4111000,https://sos.oregon.gov/blue-book/government/Pages/canyonville.aspx,CityCanyonville,core,name_and_oregon_marker,Portland/Corpus/CityCanyonville/000.jsonl:3
+Carlton,2409986,4111150,https://sos.oregon.gov/blue-book/government/Pages/carlton.aspx,CityCarlton,core,name_and_oregon_marker,Portland/Corpus/CityCarlton/000.jsonl:1
+Cascade Locks,2409403,4111600,https://sos.oregon.gov/blue-book/government/Pages/cascade-locks.aspx,CityCascadeLocks,core,name_and_oregon_marker,Portland/Corpus/CityCascadeLocks/000.jsonl:5
+Cave Junction,2409414,4111850,https://sos.oregon.gov/blue-book/government/Pages/cave-junction.aspx,CityCaveJunction,core,name_and_oregon_marker,Portland/Corpus/CityCaveJunction/000.jsonl:3
+Central Point,2409428,4112400,https://sos.oregon.gov/blue-book/government/Pages/central-point.aspx,CityCentralPoint,core,name_and_oregon_marker,Portland/Corpus/CityCentralPoint/000.jsonl:10
+Chiloquin,2409451,4113050,https://sos.oregon.gov/blue-book/government/Pages/chiloquin.aspx,CityChiloquin,core,name_and_oregon_marker,Portland/Corpus/CityChiloquin/000.jsonl:1
+Clatskanie,2409472,4113750,https://sos.oregon.gov/blue-book/government/Pages/clatskanie.aspx,CityClatskanie,core,name_and_oregon_marker,Portland/Corpus/CityClatskanie/000.jsonl:9
+Coburg,2409497,4114400,https://sos.oregon.gov/blue-book/government/Pages/coburg.aspx,CitySupplement/coburg,partial,name_and_oregon_marker,Metro/Expansion/Books/coburg.jsonl:1
+Columbia City,2410201,4114750,https://sos.oregon.gov/blue-book/government/Pages/columbia-city.aspx,CitySupplement/columbia-city,partial,name_and_oregon_marker,Metro/Expansion/Books/columbia-city.jsonl:1
+Condon,2410215,4115000,https://sos.oregon.gov/blue-book/government/Pages/condon.aspx,CitySupplement/condon,partial,name_and_oregon_marker,Metro/Expansion/Books/condon.jsonl:6
+Coos Bay,2410223,4115250,https://sos.oregon.gov/blue-book/government/Pages/coos-bay.aspx,CityCoosBay,core,name_and_oregon_marker,Portland/Corpus/CityCoosBay/000.jsonl:11
+Coquille,2410226,4115350,https://sos.oregon.gov/blue-book/government/Pages/coquille.aspx,CityCoquille,core,name_and_oregon_marker,Portland/Corpus/CityCoquille/000.jsonl:3
+Cornelius,2410230,4115550,https://sos.oregon.gov/blue-book/government/Pages/cornelius.aspx,Cornelius,core,name_and_oregon_marker,Portland/Corpus/Cornelius/000.jsonl:5
+Corvallis,2410237,4115800,https://sos.oregon.gov/blue-book/government/Pages/corvallis.aspx,CityCorvallis,core,name_and_oregon_marker,Portland/Corpus/CityCorvallis/000.jsonl:2
+Cottage Grove,2410241,4115950,https://sos.oregon.gov/blue-book/government/Pages/cottage-grove.aspx,CityCottageGrove,core,name_and_oregon_marker,Portland/Corpus/CityCottageGrove/000.jsonl:11
+Cove,2410249,4116250,https://sos.oregon.gov/blue-book/government/Pages/cove.aspx,CityCove,core,name_and_oregon_marker,Portland/Corpus/CityCove/000.jsonl:1
+Creswell,2410264,4116950,https://sos.oregon.gov/blue-book/government/Pages/creswell.aspx,CityCreswell,core,name_and_oregon_marker,Portland/Corpus/CityCreswell/000.jsonl:3
+Culver,2410275,4117300,https://sos.oregon.gov/blue-book/government/Pages/culver.aspx,CityCulver,core,name_and_oregon_marker,Portland/Corpus/CityCulver/000.jsonl:1
+Dallas,2410287,4117700,https://sos.oregon.gov/blue-book/government/Pages/dallas.aspx,CityDallas,core,name_and_oregon_marker,Portland/Corpus/CityDallas/000.jsonl:2
+Dayton,2410299,4118250,https://sos.oregon.gov/blue-book/government/Pages/dayton.aspx,CityDayton,core,name_and_oregon_marker,Portland/Corpus/CityDayton/000.jsonl:3
+Dayville,2412411,4118300,https://sos.oregon.gov/blue-book/government/Pages/dayville.aspx,CitySupplement/dayville,historical_only,name_and_oregon_marker,Metro/Expansion/Books/dayville.jsonl:1
+Depoe Bay,2410325,4118850,https://sos.oregon.gov/blue-book/government/Pages/depoe-bay.aspx,CityDepoeBay,core,name_and_oregon_marker,Portland/Corpus/CityDepoeBay/000.jsonl:4
+Detroit,2410330,4119100,https://sos.oregon.gov/blue-book/government/Pages/detroit.aspx,CitySupplement/detroit,partial,name_and_oregon_marker,Metro/Expansion/Books/detroit.jsonl:2
+Donald,2410344,4120100,https://sos.oregon.gov/blue-book/government/Pages/donald.aspx,CitySupplement/donald,compilation,name_and_oregon_marker,Metro/Expansion/Books/donald.jsonl:63
+Drain,2410354,4120500,https://sos.oregon.gov/blue-book/government/Pages/drain.aspx,CityDrain,core,name_and_oregon_marker,Portland/Corpus/CityDrain/000.jsonl:4
+Dufur,2410366,4120900,https://sos.oregon.gov/blue-book/government/Pages/dufur.aspx,CitySupplement/dufur,partial,name_and_oregon_marker,Metro/Expansion/Books/dufur.jsonl:2
+Dundee,2410370,4121050,https://sos.oregon.gov/blue-book/government/Pages/dundee.aspx,CityDundee,core,name_and_oregon_marker,Portland/Corpus/CityDundee/000.jsonl:59
+Dunes City,2410371,4121150,https://sos.oregon.gov/blue-book/government/Pages/dunes-city.aspx,CitySupplement/dunes-city,partial,name_and_oregon_marker,Metro/Expansion/Books/dunes-city.jsonl:9
+Durham,2410376,4121250,https://sos.oregon.gov/blue-book/government/Pages/durham.aspx,CitySupplement/durham,partial,name_and_oregon_marker,Metro/Expansion/Books/durham.jsonl:11
+Eagle Point,2410382,4121550,https://sos.oregon.gov/blue-book/government/Pages/eagle-point.aspx,CityEaglePoint,core,name_and_oregon_marker,Portland/Corpus/CityEaglePoint/000.jsonl:3
+Echo,2410394,4122200,https://sos.oregon.gov/blue-book/government/Pages/echo.aspx,CitySupplement/echo,partial,name_and_oregon_marker,Metro/Expansion/Books/echo.jsonl:3
+Elgin,2410422,4122550,https://sos.oregon.gov/blue-book/government/Pages/elgin.aspx,CitySupplement/elgin,partial,name_and_oregon_marker,Metro/Expansion/Books/elgin.jsonl:14
+Elkton,2410429,4122800,https://sos.oregon.gov/blue-book/government/Pages/elkton.aspx,CitySupplement/elkton,partial,name_and_oregon_marker,Metro/Expansion/Books/elkton.jsonl:5
+Enterprise,2410445,4123500,https://sos.oregon.gov/blue-book/government/Pages/enterprise.aspx,CityEnterprise,core,name_and_oregon_marker,Portland/Corpus/CityEnterprise/000.jsonl:13
+Estacada,2410457,4123800,https://sos.oregon.gov/blue-book/government/Pages/estacada.aspx,CityEstacada,core,name_and_oregon_marker,Portland/Corpus/CityEstacada/000.jsonl:3
+Eugene,2410460,4123850,https://sos.oregon.gov/blue-book/government/Pages/eugene.aspx,CityEugene,core,name_and_oregon_marker,Portland/Corpus/CityEugene/000.jsonl:2
+Fairview,2410478,4124250,https://sos.oregon.gov/blue-book/government/Pages/fairview.aspx,Fairview,core,name_and_oregon_marker,Portland/Corpus/Fairview/000.jsonl:11
+Falls City,2410482,4124550,https://sos.oregon.gov/blue-book/government/Pages/falls-city.aspx,CityFallsCity,core,name_and_oregon_marker,Portland/Corpus/CityFallsCity/000.jsonl:34
+Florence,2410511,4126050,https://sos.oregon.gov/blue-book/government/Pages/florence.aspx,CityFlorence,core,name_and_oregon_marker,Portland/Corpus/CityFlorence/000.jsonl:20
+Forest Grove,2410518,4126200,https://sos.oregon.gov/blue-book/government/Pages/forest-grove.aspx,ForestGrove,core,name_and_oregon_marker,Portland/Corpus/ForestGrove/000.jsonl:2
+Fossil,2410533,4126650,https://sos.oregon.gov/blue-book/government/Pages/fossil.aspx,CitySupplement/fossil,partial,name_and_oregon_marker,Metro/Expansion/Books/fossil.jsonl:1
+Garibaldi,2410571,4128000,https://sos.oregon.gov/blue-book/government/Pages/garibaldi.aspx,CityGaribaldi,core,name_and_oregon_marker,Portland/Corpus/CityGaribaldi/000.jsonl:6
+Gaston,2410575,4128100,https://sos.oregon.gov/blue-book/government/Pages/gaston.aspx,CitySupplement/gaston,partial,name_and_oregon_marker,Metro/Expansion/Books/gaston.jsonl:52
+Gates,2410576,4128200,https://sos.oregon.gov/blue-book/government/Pages/gates.aspx,CitySupplement/gates,partial,name_and_oregon_marker,Metro/Expansion/Books/gates.jsonl:1
+Gearhart,2410578,4128450,https://sos.oregon.gov/blue-book/government/Pages/gearhart.aspx,CitySupplement/gearhart,partial,name_and_oregon_marker,Metro/Expansion/Books/gearhart.jsonl:1
+Gervais,2410585,4128650,https://sos.oregon.gov/blue-book/government/Pages/gervais.aspx,CityGervais,core,name_and_oregon_marker,Portland/Corpus/CityGervais/000.jsonl:59
+Gladstone,2410593,4129000,https://sos.oregon.gov/blue-book/government/Pages/gladstone.aspx,Gladstone,core,name_and_oregon_marker,Portland/Corpus/Gladstone/000.jsonl:22
+Glendale,2410599,4129350,https://sos.oregon.gov/blue-book/government/Pages/glendale.aspx,CityGlendale,core,name_and_oregon_marker,Portland/Corpus/CityGlendale/000.jsonl:1
+Gold Beach,2410609,4129900,https://sos.oregon.gov/blue-book/government/Pages/gold-beach.aspx,CitySupplement/gold-beach,compilation,name_and_oregon_marker,Metro/Expansion/Books/gold-beach.jsonl:2
+Gold Hill,2410610,4129950,https://sos.oregon.gov/blue-book/government/Pages/gold-hill.aspx,CitySupplement/gold-hill,partial,name_and_oregon_marker,Metro/Expansion/Books/gold-hill.jsonl:5
+Granite,2410642,4130500,https://sos.oregon.gov/blue-book/government/Pages/granite.aspx,,missing,no_code,
+Grants Pass,2410647,4130550,https://sos.oregon.gov/blue-book/government/Pages/grants-pass.aspx,CitySupplement/grants-pass,partial,name_and_oregon_marker,Metro/Expansion/Books/grants-pass.jsonl:1
+Grass Valley,2410652,4130650,https://sos.oregon.gov/blue-book/government/Pages/grass-valley.aspx,CitySupplement/grass-valley,historical_only,name_and_oregon_marker,Metro/Expansion/Books/grass-valley.jsonl:4
+Greenhorn,2410658,4131050,https://sos.oregon.gov/blue-book/government/Pages/greenhorn.aspx,CitySupplement/greenhorn,charter_only,parent_document,Metro/Expansion/Sources/greenhorn.jsonl:1
+Gresham,2410663,4131250,https://sos.oregon.gov/blue-book/government/Pages/gresham.aspx,Gresham,core,name_and_oregon_marker,Portland/Corpus/Gresham/000.jsonl:1
+Haines,2410683,4131600,https://sos.oregon.gov/blue-book/government/Pages/haines.aspx,CitySupplement/haines,partial,name_and_oregon_marker,Metro/Expansion/Books/haines.jsonl:3
+Halfway,2410686,4131650,https://sos.oregon.gov/blue-book/government/Pages/halfway.aspx,CityHalfway,core,name_and_oregon_marker,Portland/Corpus/CityHalfway/000.jsonl:1
+Halsey,2410690,4131750,https://sos.oregon.gov/blue-book/government/Pages/halsey.aspx,CityHalsey,core,name_and_oregon_marker,Portland/Corpus/CityHalsey/000.jsonl:9
+Happy Valley,2410698,4132050,https://sos.oregon.gov/blue-book/government/Pages/happy-valley.aspx,HappyValley,core,name_and_oregon_marker,Portland/Corpus/HappyValley/000.jsonl:1
+Harrisburg,2410707,4132550,https://sos.oregon.gov/blue-book/government/Pages/harrisburg.aspx,CityHarrisburg,core,name_and_oregon_marker,Portland/Corpus/CityHarrisburg/000.jsonl:1
+Helix,2410735,4133250,https://sos.oregon.gov/blue-book/government/Pages/helix.aspx,CitySupplement/helix,historical_only,name_and_oregon_marker,Metro/Expansion/Books/helix.jsonl:1
+Heppner,2410745,4133550,https://sos.oregon.gov/blue-book/government/Pages/heppner.aspx,CityHeppner,core,name_and_oregon_marker,Portland/Corpus/CityHeppner/000.jsonl:5
+Hermiston,2410748,4133700,https://sos.oregon.gov/blue-book/government/Pages/hermiston.aspx,CityHermiston,core,name_and_oregon_marker,Portland/Corpus/CityHermiston/000.jsonl:5
+Hillsboro,2410765,4134100,https://sos.oregon.gov/blue-book/government/Pages/hillsboro.aspx,Hillsboro,core,name_and_oregon_marker,Portland/Corpus/Hillsboro/000.jsonl:2
+Hines,2410768,4134250,https://sos.oregon.gov/blue-book/government/Pages/hines.aspx,CityHines,core,name_and_oregon_marker,Portland/Corpus/CityHines/000.jsonl:3
+Hood River,2410787,4134900,https://sos.oregon.gov/blue-book/government/Pages/hood-river-city.aspx,CitySupplement/hood-river,partial,name_and_oregon_marker,Metro/Expansion/Books/hood-river.jsonl:4
+Hubbard,2410798,4135450,https://sos.oregon.gov/blue-book/government/Pages/hubbard.aspx,CityHubbard,core,name_and_oregon_marker,Portland/Corpus/CityHubbard/000.jsonl:12
+Huntington,2410808,4135700,https://sos.oregon.gov/blue-book/government/Pages/huntington.aspx,CitySupplement/huntington,partial,name_and_oregon_marker,Metro/Expansion/Books/huntington.jsonl:1
+Idanha,2410094,4135800,https://sos.oregon.gov/blue-book/government/Pages/idanha.aspx,CitySupplement/idanha,partial,name_and_oregon_marker,Metro/Expansion/Books/idanha.jsonl:1
+Imbler,2410096,4136050,https://sos.oregon.gov/blue-book/government/Pages/imbler.aspx,CitySupplement/imbler,historical_only,name_and_oregon_marker,Metro/Expansion/Books/imbler.jsonl:1
+Independence,2410099,4136150,https://sos.oregon.gov/blue-book/government/Pages/independence.aspx,CityIndependence,core,name_and_oregon_marker,Portland/Corpus/CityIndependence/000.jsonl:1
+Ione,2410111,4136400,https://sos.oregon.gov/blue-book/government/Pages/ione.aspx,CitySupplement/ione,partial,name_and_oregon_marker,Metro/Expansion/Books/ione.jsonl:6
+Irrigon,2410115,4136500,https://sos.oregon.gov/blue-book/government/Pages/irrigon.aspx,CityIrrigon,core,name_and_oregon_marker,Portland/Corpus/CityIrrigon/000.jsonl:1
+Island City,2410120,4136750,https://sos.oregon.gov/blue-book/government/Pages/island-city.aspx,CitySupplement/island-city,partial,name_and_oregon_marker,Metro/Expansion/Books/island-city.jsonl:3
+Jacksonville,2410129,4137000,https://sos.oregon.gov/blue-book/government/Pages/jacksonville.aspx,CityJacksonville,core,name_and_oregon_marker,Portland/Corpus/CityJacksonville/000.jsonl:46
+Jefferson,2410137,4137250,https://sos.oregon.gov/blue-book/government/Pages/jefferson-city.aspx,CityJefferson,core,name_and_oregon_marker,Portland/Corpus/CityJefferson/000.jsonl:10
+John Day,2410144,4137550,https://sos.oregon.gov/blue-book/government/Pages/john-day.aspx,CityJohnDay,core,name_and_oregon_marker,Portland/Corpus/CityJohnDay/000.jsonl:5
+Johnson City,2410145,4137650,https://sos.oregon.gov/blue-book/government/Pages/johnson-city.aspx,,missing,no_code,
+Jordan Valley,2410149,4137850,https://sos.oregon.gov/blue-book/government/Pages/jordan-valley.aspx,CitySupplement/jordan-valley,partial,name_and_oregon_marker,Metro/Expansion/Books/jordan-valley.jsonl:5
+Joseph,2410150,4137900,https://sos.oregon.gov/blue-book/government/Pages/joseph.aspx,CityJoseph,core,name_and_oregon_marker,Portland/Corpus/CityJoseph/000.jsonl:4
+Junction City,2410157,4138000,https://sos.oregon.gov/blue-book/government/Pages/junction-city.aspx,CityJunctionCity,core,name_and_oregon_marker,Portland/Corpus/CityJunctionCity/000.jsonl:3
+Keizer,2410171,4138500,https://sos.oregon.gov/blue-book/government/Pages/keizer.aspx,CityKeizer,core,name_and_oregon_marker,Portland/Corpus/CityKeizer/000.jsonl:1
+King City,2411545,4139150,https://sos.oregon.gov/blue-book/government/Pages/king-city.aspx,CityKingCity,core,name_and_oregon_marker,Portland/Corpus/CityKingCity/000.jsonl:2
+Klamath Falls,2411554,4139700,https://sos.oregon.gov/blue-book/government/Pages/klamath-falls.aspx,CityKlamathFalls,core,name_and_oregon_marker,Portland/Corpus/CityKlamathFalls/000.jsonl:1
+La Grande,2411568,4140350,https://sos.oregon.gov/blue-book/government/Pages/la-grande.aspx,CityLaGrande,core,name_and_oregon_marker,Portland/Corpus/CityLaGrande/000.jsonl:1
+La Pine,2411579,4141050,https://sos.oregon.gov/blue-book/government/Pages/la-pine.aspx,CityLaPine,core,name_and_oregon_marker,Portland/Corpus/CityLaPine/000.jsonl:1
+Lafayette,2411593,4140300,https://sos.oregon.gov/blue-book/government/Pages/lafayette.aspx,CitySupplement/lafayette,compilation,name_and_oregon_marker,Metro/Expansion/Books/lafayette.jsonl:3
+Lake Oswego,2411606,4140550,https://sos.oregon.gov/blue-book/government/Pages/lake-oswego.aspx,LakeOswego,core,name_and_oregon_marker,Portland/Corpus/LakeOswego/000.jsonl:4
+Lakeside,2411611,4140650,https://sos.oregon.gov/blue-book/government/Pages/lakeside.aspx,CityLakeside,core,name_and_oregon_marker,Portland/Corpus/CityLakeside/000.jsonl:5
+Lakeview,2412870,4140700,https://sos.oregon.gov/blue-book/government/Pages/lakeview.aspx,CitySupplement/lakeview,partial,name_and_oregon_marker,Metro/Expansion/Books/lakeview.jsonl:4
+Lebanon,2410815,4141650,https://sos.oregon.gov/blue-book/government/Pages/lebanon.aspx,CityLebanon,core,name_and_oregon_marker,Portland/Corpus/CityLebanon/000.jsonl:3
+Lexington,2412892,4142200,https://sos.oregon.gov/blue-book/government/Pages/lexington.aspx,CitySupplement/lexington,historical_only,name_and_oregon_marker,Metro/Expansion/Books/lexington.jsonl:1
+Lincoln City,2410836,4142600,https://sos.oregon.gov/blue-book/government/Pages/lincoln-city.aspx,CityLincolnCity,core,name_and_oregon_marker,Portland/Corpus/CityLincolnCity/000.jsonl:1
+Lonerock,2410865,4143400,https://sos.oregon.gov/blue-book/government/Pages/lonerock.aspx,,missing,no_code,
+Long Creek,2410868,4143550,https://sos.oregon.gov/blue-book/government/Pages/long-creek.aspx,CitySupplement/long-creek,historical_only,parent_document,Portland/Corpus/PlansLongCreek/000.jsonl:1
+Lostine,2410882,4143900,https://sos.oregon.gov/blue-book/government/Pages/lostine.aspx,CitySupplement/lostine,partial,name_and_oregon_marker,Metro/Expansion/Books/lostine.jsonl:1
+Lowell,2410889,4144050,https://sos.oregon.gov/blue-book/government/Pages/lowell.aspx,CityLowell,core,name_and_oregon_marker,Portland/Corpus/CityLowell/000.jsonl:2
+Lyons,2410902,4144300,https://sos.oregon.gov/blue-book/government/Pages/lyons.aspx,CityLyons,core,name_and_oregon_marker,Portland/Corpus/CityLyons/000.jsonl:4
+Madras,2410909,4145250,https://sos.oregon.gov/blue-book/government/Pages/madras.aspx,CityMadras,core,name_and_oregon_marker,Portland/Corpus/CityMadras/000.jsonl:1
+Malin,2410914,4145400,https://sos.oregon.gov/blue-book/government/Pages/malin.aspx,CitySupplement/malin,historical_only,name_and_oregon_marker,Metro/Expansion/Books/malin.jsonl:1
+Manzanita,2411027,4145700,https://sos.oregon.gov/blue-book/government/Pages/manzanita.aspx,CitySupplement/manzanita,partial,name_and_oregon_marker,Metro/Expansion/Books/manzanita.jsonl:5
+Maupin,2411052,4146500,https://sos.oregon.gov/blue-book/government/Pages/maupin.aspx,CitySupplement/maupin,partial,name_and_oregon_marker,Metro/Expansion/Books/maupin.jsonl:1
+Maywood Park,2411055,4146730,https://sos.oregon.gov/blue-book/government/Pages/maywood-park.aspx,CitySupplement/maywood-park,partial,name_and_oregon_marker,Metro/Expansion/Books/maywood-park.jsonl:3
+McMinnville,2411065,4145000,https://sos.oregon.gov/blue-book/government/Pages/mcminnville.aspx,CitySupplement/mcminnville,partial,name_and_oregon_marker,Metro/Expansion/Books/mcminnville.jsonl:38
+Medford,2411069,4147000,https://sos.oregon.gov/blue-book/government/Pages/medford.aspx,CityMedford,core,name_and_oregon_marker,Portland/Corpus/CityMedford/000.jsonl:1
+Merrill,2411085,4147700,https://sos.oregon.gov/blue-book/government/Pages/merrill.aspx,CitySupplement/merrill,partial,name_and_oregon_marker,Metro/Expansion/Books/merrill.jsonl:5
+Metolius,2411091,4147750,https://sos.oregon.gov/blue-book/government/Pages/metolius.aspx,CitySupplement/metolius,partial,name_and_oregon_marker,Metro/Expansion/Books/metolius.jsonl:4
+Mill City,2411107,4148150,https://sos.oregon.gov/blue-book/government/Pages/mill-city.aspx,CityMillCity,core,name_and_oregon_marker,Portland/Corpus/CityMillCity/000.jsonl:7
+Millersburg,2411111,4148300,https://sos.oregon.gov/blue-book/government/Pages/millersburg.aspx,CityMillersburg,core,name_and_oregon_marker,Portland/Corpus/CityMillersburg/000.jsonl:10
+Milton-Freewater,2411115,4148600,https://sos.oregon.gov/blue-book/government/Pages/milton-freewater.aspx,CityMiltonFreewater,core,name_and_oregon_marker,Portland/Corpus/CityMiltonFreewater/000.jsonl:10
+Milwaukie,2411116,4148650,https://sos.oregon.gov/blue-book/government/Pages/milwaukie.aspx,Milwaukie,core,name_and_oregon_marker,Portland/Corpus/Milwaukie/000.jsonl:2
+Mitchell,2411126,4149150,https://sos.oregon.gov/blue-book/government/Pages/mitchell.aspx,CitySupplement/mitchell,partial,name_and_oregon_marker,Metro/Expansion/Books/mitchell.jsonl:1
+Molalla,2411131,4149450,https://sos.oregon.gov/blue-book/government/Pages/molalla.aspx,CityMolalla,core,name_and_oregon_marker,Portland/Corpus/CityMolalla/000.jsonl:3
+Monmouth,2411134,4149550,https://sos.oregon.gov/blue-book/government/Pages/monmouth.aspx,CityMonmouth,core,name_and_oregon_marker,Portland/Corpus/CityMonmouth/000.jsonl:4
+Monroe,2411135,4149600,https://sos.oregon.gov/blue-book/government/Pages/monroe.aspx,CityMonroe,core,name_and_oregon_marker,Portland/Corpus/CityMonroe/000.jsonl:83
+Monument,2411152,4149750,https://sos.oregon.gov/blue-book/government/Pages/monument.aspx,CitySupplement/monument,historical_only,parent_document,Portland/Corpus/PlansMonument/000.jsonl:1
+Moro,2411166,4150000,https://sos.oregon.gov/blue-book/government/Pages/moro.aspx,CitySupplement/moro,partial,name_and_oregon_marker,Metro/Expansion/Books/moro.jsonl:1
+Mosier,2411174,4150050,https://sos.oregon.gov/blue-book/government/Pages/mosier.aspx,CitySupplement/mosier,partial,parent_document,Portland/Corpus/LocalMosier/000.jsonl:1
+Mount Angel,2411176,4150150,https://sos.oregon.gov/blue-book/government/Pages/mt-angel.aspx,CitySupplement/mount-angel,partial,name_and_oregon_marker,Metro/Expansion/Books/mount-angel.jsonl:2
+Mount Vernon,2411182,4150250,https://sos.oregon.gov/blue-book/government/Pages/mt-vernon.aspx,CitySupplement/mount-vernon,partial,name_and_oregon_marker,Metro/Expansion/Books/mount-vernon.jsonl:2
+Myrtle Creek,2411204,4150950,https://sos.oregon.gov/blue-book/government/Pages/myrtle-creek.aspx,CityMyrtleCreek,core,name_and_oregon_marker,Portland/Corpus/CityMyrtleCreek/000.jsonl:30
+Myrtle Point,2411205,4151050,https://sos.oregon.gov/blue-book/government/Pages/myrtle-point.aspx,CityMyrtlePoint,core,name_and_oregon_marker,Portland/Corpus/CityMyrtlePoint/000.jsonl:4
+Nehalem,2411222,4151700,https://sos.oregon.gov/blue-book/government/Pages/nehalem.aspx,CityNehalem,core,publisher_review,Portland/Corpus/CityNehalem/000.jsonl:1
+Newberg,2411240,4152100,https://sos.oregon.gov/blue-book/government/Pages/newberg.aspx,CityNewberg,core,name_and_oregon_marker,Portland/Corpus/CityNewberg/000.jsonl:3
+Newport,2411248,4152450,https://sos.oregon.gov/blue-book/government/Pages/newport.aspx,CityNewport,core,name_and_oregon_marker,Portland/Corpus/CityNewport/000.jsonl:5
+North Bend,2411269,4153000,https://sos.oregon.gov/blue-book/government/Pages/north-bend.aspx,CityNorthBend,core,name_and_oregon_marker,Portland/Corpus/CityNorthBend/000.jsonl:1
+North Plains,2411276,4153150,https://sos.oregon.gov/blue-book/government/Pages/north-plains.aspx,CityNorthPlains,core,name_and_oregon_marker,Portland/Corpus/CityNorthPlains/000.jsonl:4
+North Powder,2411277,4153300,https://sos.oregon.gov/blue-book/government/Pages/north-powder.aspx,CitySupplement/north-powder,partial,name_and_oregon_marker,Metro/Expansion/Books/north-powder.jsonl:3
+Nyssa,2411286,4153750,https://sos.oregon.gov/blue-book/government/Pages/nyssa.aspx,CityNyssa,core,name_and_oregon_marker,Portland/Corpus/CityNyssa/000.jsonl:7
+Oakland,2411293,4154000,https://sos.oregon.gov/blue-book/government/Pages/oakland.aspx,CitySupplement/oakland,partial,name_and_oregon_marker,Metro/Expansion/Books/oakland.jsonl:1
+Oakridge,2411297,4154100,https://sos.oregon.gov/blue-book/government/Pages/oakridge.aspx,CitySupplement/oakridge,partial,name_and_oregon_marker,Metro/Expansion/Books/oakridge.jsonl:16
+Ontario,2411324,4154900,https://sos.oregon.gov/blue-book/government/Pages/ontario.aspx,CityOntario,core,name_and_oregon_marker,Portland/Corpus/CityOntario/000.jsonl:119
+Oregon City,2411332,4155200,https://sos.oregon.gov/blue-book/government/Pages/oregon-city.aspx,OregonCity,core,name_and_oregon_marker,Portland/Corpus/OregonCity/000.jsonl:1
+Paisley,2411353,4156250,https://sos.oregon.gov/blue-book/government/Pages/paisley.aspx,CitySupplement/paisley,partial,name_and_oregon_marker,Metro/Expansion/Books/paisley.jsonl:1
+Pendleton,2411399,4157150,https://sos.oregon.gov/blue-book/government/Pages/pendleton.aspx,CityPendleton,core,name_and_oregon_marker,Portland/Corpus/CityPendleton/000.jsonl:3
+Philomath,2411413,4157450,https://sos.oregon.gov/blue-book/government/Pages/philomath.aspx,CityPhilomath,core,name_and_oregon_marker,Portland/Corpus/CityPhilomath/000.jsonl:5
+Phoenix,2411415,4157500,https://sos.oregon.gov/blue-book/government/Pages/phoenix.aspx,CityPhoenix,core,name_and_oregon_marker,Portland/Corpus/CityPhoenix/000.jsonl:3
+Pilot Rock,2411422,4157650,https://sos.oregon.gov/blue-book/government/Pages/pilot-rock.aspx,CityPilotRock,core,name_and_oregon_marker,Portland/Corpus/CityPilotRock/000.jsonl:3
+Port Orford,2411467,4159250,https://sos.oregon.gov/blue-book/government/Pages/port-orford.aspx,CityPortOrford,core,name_and_oregon_marker,Portland/Corpus/CityPortOrford/000.jsonl:26
+Portland,2411471,4159000,https://sos.oregon.gov/blue-book/government/Pages/portland.aspx,CityCode,core,name_and_oregon_marker,Portland/Corpus/CityCode/000.jsonl:1
+Powers,2411482,4159600,https://sos.oregon.gov/blue-book/government/Pages/powers.aspx,,missing,no_code,
+Prairie City,2411484,4159650,https://sos.oregon.gov/blue-book/government/Pages/prairie-city.aspx,CitySupplement/prairie-city,historical_only,name_and_oregon_marker,Metro/Expansion/Books/prairie-city.jsonl:1
+Prescott,2411488,4159750,https://sos.oregon.gov/blue-book/government/Pages/prescott.aspx,CitySupplement/prescott,historical_only,name_and_oregon_marker,Metro/Expansion/Books/prescott.jsonl:1
+Prineville,2411494,4159850,https://sos.oregon.gov/blue-book/government/Pages/prineville.aspx,CityPrineville,core,name_and_oregon_marker,Portland/Corpus/CityPrineville/000.jsonl:5
+Rainier,2411511,4160850,https://sos.oregon.gov/blue-book/government/Pages/rainier.aspx,CityRainier,core,name_and_oregon_marker,Portland/Corpus/CityRainier/000.jsonl:13
+Redmond,2411533,4161200,https://sos.oregon.gov/blue-book/government/Pages/redmond.aspx,CityRedmond,core,name_and_oregon_marker,Portland/Corpus/CityRedmond/000.jsonl:2
+Reedsport,2410921,4161300,https://sos.oregon.gov/blue-book/government/Pages/reedsport.aspx,CitySupplement/reedsport,compilation,name_and_oregon_marker,Metro/Expansion/Books/reedsport.jsonl:6
+Richland,2410936,4161700,https://sos.oregon.gov/blue-book/government/Pages/richland.aspx,CitySupplement/richland,historical_only,name_and_oregon_marker,Metro/Expansion/Books/richland.jsonl:1
+Riddle,2410943,4161850,https://sos.oregon.gov/blue-book/government/Pages/riddle.aspx,CitySupplement/riddle,historical_only,name_and_oregon_marker,Metro/Expansion/Books/riddle.jsonl:1
+Rivergrove,2410964,4162250,https://sos.oregon.gov/blue-book/government/Pages/rivergrove.aspx,CitySupplement/rivergrove,partial,name_and_oregon_marker,Metro/Expansion/Books/rivergrove.jsonl:7
+Rockaway Beach,2410977,4162900,https://sos.oregon.gov/blue-book/government/Pages/rockaway-beach.aspx,CityRockawayBeach,core,name_and_oregon_marker,Portland/Corpus/CityRockawayBeach/000.jsonl:6
+Rogue River,2410984,4163450,https://sos.oregon.gov/blue-book/government/Pages/rogue-river.aspx,CityRogueRiver,core,name_and_oregon_marker,Portland/Corpus/CityRogueRiver/000.jsonl:3
+Roseburg,2410997,4163650,https://sos.oregon.gov/blue-book/government/Pages/roseburg.aspx,CityRoseburg,core,name_and_oregon_marker,Portland/Corpus/CityRoseburg/000.jsonl:3
+Rufus,2411013,4164200,https://sos.oregon.gov/blue-book/government/Pages/rufus.aspx,CitySupplement/rufus,historical_only,name_and_oregon_marker,Metro/Expansion/Books/rufus.jsonl:1
+Salem,2411764,4164900,https://sos.oregon.gov/blue-book/government/Pages/salem.aspx,CitySalem,core,name_and_oregon_marker,Portland/Corpus/CitySalem/000.jsonl:2524
+Sandy,2411809,4165250,https://sos.oregon.gov/blue-book/government/Pages/sandy.aspx,CitySandy,core,name_and_oregon_marker,Portland/Corpus/CitySandy/000.jsonl:3
+Scappoose,2411837,4165500,https://sos.oregon.gov/blue-book/government/Pages/scappoose.aspx,CitySupplement/scappoose,partial,name_and_oregon_marker,Metro/Expansion/Books/scappoose.jsonl:2
+Scio,2411840,4165650,https://sos.oregon.gov/blue-book/government/Pages/scio.aspx,CityScio,core,name_and_oregon_marker,Portland/Corpus/CityScio/000.jsonl:1
+Scotts Mills,2411843,4165800,https://sos.oregon.gov/blue-book/government/Pages/scotts-mills.aspx,CitySupplement/scotts-mills,partial,name_and_oregon_marker,Metro/Expansion/Books/scotts-mills.jsonl:12
+Seaside,2411854,4165950,https://sos.oregon.gov/blue-book/government/Pages/seaside.aspx,CitySupplement/seaside,partial,name_and_oregon_marker,Metro/Expansion/Books/seaside.jsonl:1
+Seneca,2411867,4166200,https://sos.oregon.gov/blue-book/government/Pages/seneca.aspx,CitySupplement/seneca,partial,name_and_oregon_marker,Metro/Expansion/Books/seneca.jsonl:3
+Shady Cove,2411872,4166550,https://sos.oregon.gov/blue-book/government/Pages/shady-cove.aspx,CityShadyCove,core,name_and_oregon_marker,Portland/Corpus/CityShadyCove/000.jsonl:5
+Shaniko,2411876,4166700,https://sos.oregon.gov/blue-book/government/Pages/shaniko.aspx,CitySupplement/shaniko,partial,name_and_oregon_marker,Metro/Expansion/Books/shaniko.jsonl:4
+Sheridan,2411886,4167050,https://sos.oregon.gov/blue-book/government/Pages/sheridan.aspx,CitySheridan,core,name_and_oregon_marker,Portland/Corpus/CitySheridan/000.jsonl:36
+Sherwood,2411889,4167100,https://sos.oregon.gov/blue-book/government/Pages/sherwood.aspx,Sherwood,core,name_and_oregon_marker,Portland/Corpus/Sherwood/000.jsonl:3
+Siletz,2411900,4167500,https://sos.oregon.gov/blue-book/government/Pages/siletz.aspx,CitySiletz,core,name_and_oregon_marker,Portland/Corpus/CitySiletz/000.jsonl:5
+Silverton,2411902,4167650,https://sos.oregon.gov/blue-book/government/Pages/silverton.aspx,CitySilverton,core,name_and_oregon_marker,Portland/Corpus/CitySilverton/000.jsonl:4
+Sisters,2411907,4167950,https://sos.oregon.gov/blue-book/government/Pages/sisters.aspx,CitySisters,core,publisher_review,Portland/Corpus/CitySisters/000.jsonl:1
+Sodaville,2411922,4168550,https://sos.oregon.gov/blue-book/government/Pages/sodaville.aspx,CitySupplement/sodaville,historical_only,name_and_oregon_marker,Metro/Expansion/Books/sodaville.jsonl:8
+Spray,2413318,4169450,https://sos.oregon.gov/blue-book/government/Pages/spray.aspx,CitySupplement/spray,historical_only,name_and_oregon_marker,Metro/Expansion/Books/spray.jsonl:1
+Springfield,2411961,4169600,https://sos.oregon.gov/blue-book/government/Pages/springfield.aspx,CitySpringfield,core,name_and_oregon_marker,Portland/Corpus/CitySpringfield/000.jsonl:8
+St. Helens,2411759,4164600,https://sos.oregon.gov/blue-book/government/Pages/st-helens.aspx,CitySupplement/st-helens,partial,name_and_oregon_marker,Metro/Expansion/Books/st-helens.jsonl:3
+St. Paul,2411763,4164850,https://sos.oregon.gov/blue-book/government/Pages/st-paul.aspx,CitySupplement/st-paul,partial,name_and_oregon_marker,Metro/Expansion/Books/st-paul.jsonl:9
+Stanfield,2411967,4169900,https://sos.oregon.gov/blue-book/government/Pages/stanfield.aspx,CityStanfield,core,name_and_oregon_marker,Portland/Corpus/CityStanfield/000.jsonl:1
+Stayton,2411975,4170200,https://sos.oregon.gov/blue-book/government/Pages/stayton.aspx,CitySupplement/stayton,compilation,name_and_oregon_marker,Metro/Expansion/Books/stayton.jsonl:4
+Sublimity,2411991,4170700,https://sos.oregon.gov/blue-book/government/Pages/sublimity.aspx,CitySublimity,core,name_and_oregon_marker,Portland/Corpus/CitySublimity/000.jsonl:1
+Summerville,2413348,4170850,https://sos.oregon.gov/blue-book/government/Pages/summerville.aspx,,missing,no_code,
+Sumpter,2412002,4171000,https://sos.oregon.gov/blue-book/government/Pages/sumpter.aspx,CitySupplement/sumpter,partial,name_and_oregon_marker,Metro/Expansion/Books/sumpter.jsonl:13
+Sutherlin,2412018,4171650,https://sos.oregon.gov/blue-book/government/Pages/sutherlin.aspx,CitySutherlin,core,name_and_oregon_marker,Portland/Corpus/CitySutherlin/000.jsonl:3
+Sweet Home,2412022,4171950,https://sos.oregon.gov/blue-book/government/Pages/sweet-home.aspx,CitySweetHome,core,name_and_oregon_marker,Portland/Corpus/CitySweetHome/000.jsonl:3
+Talent,2412031,4172500,https://sos.oregon.gov/blue-book/government/Pages/talent.aspx,CitySupplement/talent,partial,name_and_oregon_marker,Metro/Expansion/Books/talent.jsonl:64
+Tangent,2412033,4172600,https://sos.oregon.gov/blue-book/government/Pages/tangent.aspx,CitySupplement/tangent,partial,name_and_oregon_marker,Metro/Expansion/Books/tangent.jsonl:7
+The Dalles,2412059,4172950,https://sos.oregon.gov/blue-book/government/Pages/the-dalles.aspx,CityTheDalles,core,name_and_oregon_marker,Portland/Corpus/CityTheDalles/000.jsonl:2
+Tigard,2412069,4173650,https://sos.oregon.gov/blue-book/government/Pages/tigard.aspx,Tigard,core,name_and_oregon_marker,Portland/Corpus/Tigard/000.jsonl:80
+Tillamook,2412070,4173700,https://sos.oregon.gov/blue-book/government/Pages/tillamook-city.aspx,CityTillamook,core,name_and_oregon_marker,Portland/Corpus/CityTillamook/000.jsonl:5
+Toledo,2412076,4174000,https://sos.oregon.gov/blue-book/government/Pages/toledo.aspx,CityToledo,core,name_and_oregon_marker,Portland/Corpus/CityToledo/000.jsonl:3
+Troutdale,2412098,4174850,https://sos.oregon.gov/blue-book/government/Pages/troutdale.aspx,Troutdale,core,name_and_oregon_marker,Portland/Corpus/Troutdale/000.jsonl:3
+Tualatin,2412103,4174950,https://sos.oregon.gov/blue-book/government/Pages/tualatin.aspx,Tualatin,core,name_and_oregon_marker,Portland/Corpus/Tualatin/000.jsonl:21
+Turner,2412115,4175150,https://sos.oregon.gov/blue-book/government/Pages/turner.aspx,CitySupplement/turner,partial,name_and_oregon_marker,Metro/Expansion/Books/turner.jsonl:2
+Ukiah,2412126,4175550,https://sos.oregon.gov/blue-book/government/Pages/ukiah.aspx,CitySupplement/ukiah,historical_only,name_and_oregon_marker,Metro/Expansion/Books/ukiah.jsonl:1
+Umatilla,2412127,4175650,https://sos.oregon.gov/blue-book/government/Pages/umatilla-city.aspx,CityUmatilla,core,name_and_oregon_marker,Portland/Corpus/CityUmatilla/000.jsonl:6
+Union,2412129,4175850,https://sos.oregon.gov/blue-book/government/Pages/union-city.aspx,CityUnion,core,name_and_oregon_marker,Portland/Corpus/CityUnion/000.jsonl:5
+Unity,2412133,4176250,https://sos.oregon.gov/blue-book/government/Pages/unity.aspx,CitySupplement/unity,partial,name_and_oregon_marker,Metro/Expansion/Books/unity.jsonl:23
+Vale,2412141,4176600,https://sos.oregon.gov/blue-book/government/Pages/vale.aspx,CitySupplement/vale,compilation,name_and_oregon_marker,Metro/Expansion/Books/vale.jsonl:75
+Veneta,2412148,4177050,https://sos.oregon.gov/blue-book/government/Pages/veneta.aspx,CityVeneta,core,name_and_oregon_marker,Portland/Corpus/CityVeneta/000.jsonl:16
+Vernonia,2412152,4177250,https://sos.oregon.gov/blue-book/government/Pages/vernonia.aspx,CitySupplement/vernonia,partial,name_and_oregon_marker,Metro/Expansion/Books/vernonia.jsonl:12
+Waldport,2412167,4178000,https://sos.oregon.gov/blue-book/government/Pages/waldport.aspx,CityWaldport,core,name_and_oregon_marker,Portland/Corpus/CityWaldport/000.jsonl:3
+Wallowa,2412172,4178150,https://sos.oregon.gov/blue-book/government/Pages/wallowa-city.aspx,CitySupplement/wallowa,partial,name_and_oregon_marker,Metro/Expansion/Books/wallowa.jsonl:1
+Warrenton,2412184,4178900,https://sos.oregon.gov/blue-book/government/Pages/warrenton.aspx,CityWarrenton,core,name_and_oregon_marker,Portland/Corpus/CityWarrenton/000.jsonl:3
+Wasco,2412186,4178950,https://sos.oregon.gov/blue-book/government/Pages/wasco-city.aspx,CitySupplement/wasco,partial,name_and_oregon_marker,Metro/Expansion/Books/wasco.jsonl:1
+Waterloo,2413454,4179050,https://sos.oregon.gov/blue-book/government/Pages/waterloo.aspx,CitySupplement/waterloo,historical_only,name_and_oregon_marker,Metro/Expansion/Books/waterloo.jsonl:2
+West Linn,2412224,4180150,https://sos.oregon.gov/blue-book/government/Pages/west-linn.aspx,WestLinn,core,name_and_oregon_marker,Portland/Corpus/WestLinn/000.jsonl:11
+Westfir,2412234,4179950,https://sos.oregon.gov/blue-book/government/Pages/westfir.aspx,CitySupplement/westfir,partial,name_and_oregon_marker,Metro/Expansion/Books/westfir.jsonl:1
+Weston,2412241,4180350,https://sos.oregon.gov/blue-book/government/Pages/weston.aspx,CitySupplement/weston,partial,name_and_oregon_marker,Metro/Expansion/Books/weston.jsonl:1
+Wheeler,2412250,4181300,https://sos.oregon.gov/blue-book/government/Pages/wheeler-city.aspx,CitySupplement/wheeler,partial,name_and_oregon_marker,Metro/Expansion/Books/wheeler.jsonl:1
+Willamina,2412264,4182350,https://sos.oregon.gov/blue-book/government/Pages/willamina.aspx,CitySupplement/willamina,partial,name_and_oregon_marker,Metro/Expansion/Books/willamina.jsonl:7
+Wilsonville,2412277,4182800,https://sos.oregon.gov/blue-book/government/Pages/wilsonville.aspx,Wilsonville,core,name_and_oregon_marker,Portland/Corpus/Wilsonville/000.jsonl:2
+Winston,2412287,4183400,https://sos.oregon.gov/blue-book/government/Pages/winston.aspx,CitySupplement/winston,partial,name_and_oregon_marker,Metro/Expansion/Books/winston.jsonl:1
+Wood Village,2412294,4183950,https://sos.oregon.gov/blue-book/government/Pages/wood-village.aspx,CitySupplement/wood-village,partial,name_and_oregon_marker,Metro/Expansion/Books/wood-village.jsonl:1
+Woodburn,2412296,4183750,https://sos.oregon.gov/blue-book/government/Pages/woodburn.aspx,CitySupplement/woodburn,compilation,name_and_oregon_marker,Metro/Expansion/Books/woodburn.jsonl:5
+Yachats,2412313,4184200,https://sos.oregon.gov/blue-book/government/Pages/yachats.aspx,CityYachats,core,name_and_oregon_marker,Portland/Corpus/CityYachats/000.jsonl:9
+Yamhill,2412316,4184250,https://sos.oregon.gov/blue-book/government/Pages/yamhill-city.aspx,CityYamhill,core,name_and_oregon_marker,Portland/Corpus/CityYamhill/000.jsonl:3
+Yoncalla,2412320,4184600,https://sos.oregon.gov/blue-book/government/Pages/yoncalla.aspx,CitySupplement/yoncalla,partial,name_and_oregon_marker,Metro/Expansion/Books/yoncalla.jsonl:1

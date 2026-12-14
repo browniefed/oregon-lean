@@ -11,8 +11,8 @@ def books : Array (Jurisdiction × Book) := #[
   (.city "canyonville", (⟨"Recovered/CityCanyonville", #[⟨"13.04.010", "18.96.060", 527, include_str "Recovered/CityCanyonville.jsonl"⟩]⟩ : Book)),
   -- 3666e97d659bf587d3381c4f0309b58600da43804e05dc9aaa2c6df0a87d7df0
   (.city "carlton", (⟨"Recovered/CityCarlton", #[⟨"13.04.010", "8.50.080", 585, include_str "Recovered/CityCarlton.jsonl"⟩]⟩ : Book)),
-  -- d9594abe8714ee3ee7c1ea1142977574da19d8cd5176f8e539d62647584109e0
-  (.city "eugene", (⟨"Recovered/CityEugene", #[⟨"4.080", "4.990", 2, include_str "Recovered/CityEugene.jsonl"⟩]⟩ : Book)),
+  -- 2e46c6fed850bf75fe88a30fc20fca4c6abec147aa1184995e3c2057e737bc10
+  (.city "eugene", (⟨"Recovered/CityEugene", #[⟨"4.080", "4.990", 69, include_str "Recovered/CityEugene.jsonl"⟩]⟩ : Book)),
   -- 95a5b6fc4265061b00f1fb215c7e0b61f5171a37b641c6afa298755b2d48ef29
   (.city "gervais", (⟨"Recovered/CityGervais", #[⟨"17.04.010", "17.96.050", 252, include_str "Recovered/CityGervais.jsonl"⟩]⟩ : Book)),
   -- 775b3059963b51823b8e18c8385dd12083a63b95b9b4254f20dabb552203def8

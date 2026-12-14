@@ -19,7 +19,7 @@ city/canby,Canby,CityCanby,1590,1,,0,0,PlansCanby,0,,18,missing_bodies,https://c
 city/canyon-city,Canyon City,,0,0,,0,0,PlansCanyonCity,0,,1,dedicated_code_needed,https://townofcanyoncityor.com/|https://sos.oregon.gov/blue-book/government/Pages/canyon-city.aspx
 city/canyonville,Canyonville,CityCanyonville,500,527,LocalCanyonville,1,8,PlansCanyonville,331,,1,missing_bodies,https://www.cityofcanyonville.com/|https://sos.oregon.gov/blue-book/government/Pages/canyonville.aspx
 city/carlton,Carlton,CityCarlton,568,585,,0,0,PlansCarlton,307,,9,missing_bodies,https://library.municode.com/or/carlton/codes/code_of_ordinances|https://www.ci.carlton.or.us/|https://sos.oregon.gov/blue-book/government/Pages/carlton.aspx
-city/clatskanie,Clatskanie,CityClatskanie,706,2,,0,0,PlansClatskanie,0,,1,missing_bodies,https://www.sterlingcodifiers.com/codebook/index.php?book_id=7022|https://www.cityofclatskanie.com/|https://sos.oregon.gov/blue-book/government/Pages/clatskanie.aspx
+city/clatskanie,Clatskanie,CityClatskanie,706,2,,0,0,PlansClatskanie,0,,1,missing_bodies,https://www.sterlingcodifiers.com/codebook/index.php?book_id=7022|https://sos.oregon.gov/blue-book/government/Pages/clatskanie.aspx
 city/coburg,Coburg,,0,0,,0,0,PlansCoburg,0,,7,dedicated_code_needed,https://www.coburgoregon.org/sites/default/files/fileattachments/planning/page/421/coburg_development_code_linked_final_6_1_18_002.pdf|https://www.coburgoregon.gov/|https://sos.oregon.gov/blue-book/government/Pages/coburg.aspx
 city/columbia-city,Columbia City,,0,0,LocalColumbiaCity,60,406,PlansColumbiaCity,295,,7,dedicated_code_needed,https://www.columbia-city.org/menupages/publicrecords/ordinancescharter.html|https://columbia-city.org/|https://sos.oregon.gov/blue-book/government/Pages/columbia-city.aspx
 city/condon,Condon,,0,0,,0,0,PlansCondon,0,,1,dedicated_code_needed,https://cityofcondon.com/ordinances/|https://cityofcondon.com/|https://sos.oregon.gov/blue-book/government/Pages/condon.aspx
@@ -45,13 +45,13 @@ city/granite,Granite,,0,0,,0,0,,0,,0,dedicated_code_needed,https://sos.oregon.go
 city/grants-pass,Grants Pass,,0,0,,0,0,PlansGrantsPass,721,,9,dedicated_code_needed,https://www.grantspassoregon.gov/316/Municipal-Code|https://www.grantspassoregon.gov/|https://sos.oregon.gov/blue-book/government/Pages/grants-pass.aspx
 city/grass-valley,Grass Valley,,0,0,,0,0,PlansGrassValley,0,,5,dedicated_code_needed,https://www.grassvalleyoregon.com/|https://sos.oregon.gov/blue-book/government/Pages/grass-valley.aspx
 city/greenhorn,Greenhorn,,0,0,LocalGreenhorn,1,0,,0,,0,dedicated_code_needed,https://sos.oregon.gov/blue-book/government/Pages/greenhorn.aspx
-city/haines,Haines,,0,0,LocalHaines,2,4,PlansHaines,0,,1,dedicated_code_needed,https://library.municode.com/or/hines/codes/code_of_ordinances|https://www.cityofhainesor.org/|https://sos.oregon.gov/blue-book/government/Pages/haines.aspx
+city/haines,Haines,,0,0,LocalHaines,1,0,PlansHaines,0,,1,dedicated_code_needed,https://www.cityofhainesor.org/|https://sos.oregon.gov/blue-book/government/Pages/haines.aspx
 city/helix,Helix,,0,0,,0,0,PlansHelix,0,,4,dedicated_code_needed,https://sos.oregon.gov/blue-book/government/Pages/helix.aspx
 city/heppner,Heppner,CityHeppner,569,3,,0,0,PlansHeppner,0,CityHeppner,0,missing_bodies,https://www.sterlingcodifiers.com/codebook/index.php?book_id=952|https://cityofheppner.org/|https://sos.oregon.gov/blue-book/government/Pages/heppner.aspx
 city/hillsboro,Hillsboro,Hillsboro,375,507,,0,0,PlansHillsboro,4,CityHillsboro,49,missing_bodies,https://qcode.us/codes/hillsboro/|https://www.hillsboro-oregon.gov/|https://sos.oregon.gov/blue-book/government/Pages/hillsboro.aspx
 city/hines,Hines,CityHines,381,329,,0,0,PlansHines,0,,6,missing_bodies,https://library.municode.com/or/hines/codes/code_of_ordinances|https://www.cityofhines.gov/|https://sos.oregon.gov/blue-book/government/Pages/hines.aspx
 city/hood-river,Hood River,,0,0,LocalHoodRiver,1,8,PlansHoodRiver,16,CityHoodRiver,9,secondary_only,https://hoodriver.municipal.codes/|https://cityofhoodriver.gov/|https://sos.oregon.gov/blue-book/government/Pages/hood-river-city.aspx
-city/huntington,Huntington,,0,0,,0,0,PlansHuntington,0,,1,dedicated_code_needed,https://library.municode.com/wv/huntington/codes/code_of_ordinances|https://www.visithuntingtonor.org/city-of-huntington.html|https://sos.oregon.gov/blue-book/government/Pages/huntington.aspx
+city/huntington,Huntington,,0,0,,0,0,PlansHuntington,0,,1,dedicated_code_needed,https://www.cityofhuntingtonor.gov/|https://sos.oregon.gov/blue-book/government/Pages/huntington.aspx
 city/idanha,Idanha,,0,0,LocalIdanha,2,153,PlansIdanha,0,,6,dedicated_code_needed,https://sos.oregon.gov/blue-book/government/Pages/idanha.aspx
 city/imbler,Imbler,,0,0,,0,0,PlansImbler,0,,0,dedicated_code_needed,https://cityofimbler.org/|https://sos.oregon.gov/blue-book/government/Pages/imbler.aspx
 city/ione,Ione,,0,0,LocalIone,1,107,PlansIone,0,,0,dedicated_code_needed,https://www.cityofioneoregon.com/ordinances/|https://cityofioneoregon.gov/|https://sos.oregon.gov/blue-book/government/Pages/ione.aspx
@@ -126,7 +126,7 @@ city/toledo,Toledo,CityToledo,626,514,,0,0,PlansToledo,110,,6,missing_bodies,htt
 city/turner,Turner,,0,0,LocalTurner,12,328,PlansTurner,0,,6,dedicated_code_needed,https://cityofturner.org/index.asp?SEC=14CD4F13-7BF8-4260-8892-F5FD3284B384|https://turneroregon.gov/|https://sos.oregon.gov/blue-book/government/Pages/turner.aspx
 city/ukiah,Ukiah,,0,0,,0,0,PlansUkiah,0,,4,dedicated_code_needed,https://cityofukiahoregon.com/|https://sos.oregon.gov/blue-book/government/Pages/ukiah.aspx
 city/umatilla,Umatilla,CityUmatilla,386,425,,0,0,PlansUmatilla,0,,14,missing_bodies,https://www.sterlingcodifiers.com/codebook/index.php?book_id=901|https://www.umatilla.gov/|https://sos.oregon.gov/blue-book/government/Pages/umatilla-city.aspx
-city/unity,Unity,,0,0,LocalUnity,5,0,PlansUnity,0,,1,dedicated_code_needed,https://www.bakercountyor.gov/|https://sos.oregon.gov/blue-book/government/Pages/unity.aspx
+city/unity,Unity,,0,0,,0,0,PlansUnity,0,,1,dedicated_code_needed,https://sos.oregon.gov/blue-book/government/Pages/unity.aspx
 city/vale,Vale,,0,0,LocalVale,12,133,PlansVale,89,,5,dedicated_code_needed,https://www.cityofvale.com/city-code/|https://www.cityofvale.com/|https://sos.oregon.gov/blue-book/government/Pages/vale.aspx
 city/vernonia,Vernonia,,0,0,,0,0,PlansVernonia,0,,8,dedicated_code_needed,https://www.vernonia-or.gov/municipal-code/|https://www.vernonia-or.gov/|https://sos.oregon.gov/blue-book/government/Pages/vernonia.aspx
 city/wallowa,Wallowa,,0,0,LocalWallowa,194,44,PlansWallowa,0,,1,dedicated_code_needed,https://cityofwallowa.weebly.com/|https://sos.oregon.gov/blue-book/government/Pages/wallowa-city.aspx

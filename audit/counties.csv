@@ -1,5 +1,5 @@
 county,slug,code_book,publication_book,archive_book,transport_book,code_text,missing_body,publication_text,publication_link,pdf_sections,archive_text,archive_link,transport_text,zone_labels
-Baker County,baker,CountyCodeBaker,,CountyPlansBaker,CountyTransportBaker,186,0,0,0,0,3,9,3,13
+Baker County,baker,CountyCodeBaker,LocalBakerCounty,CountyPlansBaker,CountyTransportBaker,186,0,6,0,0,3,9,3,13
 Benton County,benton,CountyCodeBenton,,CountyPlansBenton,CountyTransportBenton,1210,14,0,0,0,5,22,1,17
 Clackamas County,clackamas,Clackamas,,CountyPlansClackamas,CountyTransportClackamas,775,0,0,0,0,2,68,1,73
 Clatsop County,clatsop,CountyCodeClatsop,,CountyPlansClatsop,CountyTransportClatsop,496,0,0,0,0,3,41,1,26

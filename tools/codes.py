@@ -7,6 +7,7 @@ from city_sources import roster
 from generate import BOOKS, generate
 from irrigon import generate_titles
 import issuers
+import cove
 
 import metro
 from metro import BASE
@@ -14,7 +15,7 @@ from metro import BASE
 
 def config(row):
     # GNIS metadata conflicted with the legal text for these two partitions.
-    if "City" + row["book"] in issuers.BOOK_IDS:
+    if "City" + row["book"] in {*issuers.BOOK_IDS, cove.BOOK}:
         return None
     gnis = row["gnis"]
     for folder in ["data", "data_2", "data_3"]:
@@ -58,6 +59,7 @@ def main():
             generate(name)
         generate_titles(metro.inventory)
         issuers.publish(metro.inventory)
+        cove.publish(metro.inventory)
 
 
 if __name__ == "__main__":

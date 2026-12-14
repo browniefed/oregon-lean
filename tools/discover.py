@@ -4,6 +4,7 @@ import json
 import re
 from urllib.parse import unquote, urldefrag, urljoin, urlsplit
 
+from city_browser import quarantine
 from city_sources import ROOT, cached, clean, fetch_web, roster
 from lxml import html
 
@@ -98,6 +99,8 @@ def roots(r):
     if r["city"] == "North Bend":
         urls.pop(r["directory_code"], None)
     for u, label in extra().get(r["city"], []):
+        if quarantine(r["city"], u):
+            continue
         urls[u] = label
     return {u: ("", label) for u, label in urls.items() if u}
 
@@ -119,7 +122,7 @@ def discover(depth=2):
                 if host(u).endswith(PUBLISHERS):
                     continue
                 for child, title in links(u):
-                    if child in urls:
+                    if child in urls or quarantine(name, child):
                         continue
                     urls[child] = (u, title)
                     added.append(child)

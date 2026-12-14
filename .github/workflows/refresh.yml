@@ -55,8 +55,9 @@ jobs:
           python tools/edition.py
           python tools/triage.py
           python tools/followup.py
+          python tools/city_identity.py
           python tools/report.py
-          git diff -- audit/triage-summary.csv audit/structure-review.csv audit/ors-print-versions.csv audit/recovered-citations.csv audit/intervention.csv > dist/refresh/review.patch
+          git diff -- audit/city-identity.csv audit/city-book-identity.csv audit/triage-summary.csv audit/structure-review.csv audit/ors-print-versions.csv audit/recovered-citations.csv audit/intervention.csv > dist/refresh/review.patch
           git diff --stat > dist/refresh/files.txt
           git diff -- Portland/Structure Oregon/Supplement.lean > dist/refresh/definitions.patch
           python tools/verify.py

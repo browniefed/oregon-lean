@@ -584,7 +584,6 @@ import Portland.Corpus.TransportTalent
 import Portland.Corpus.PlansTangent
 import Portland.Corpus.TransportTangent
 import Portland.Corpus.CityTheDalles
-import Portland.Corpus.LocalTheDalles
 import Portland.Corpus.PlansTheDalles
 import Portland.Corpus.TransportTheDalles
 import Portland.Corpus.Tigard
@@ -613,7 +612,6 @@ import Portland.Corpus.TransportUmatilla
 import Portland.Corpus.CityUnion
 import Portland.Corpus.PlansUnion
 import Portland.Corpus.TransportUnion
-import Portland.Corpus.LocalUnity
 import Portland.Corpus.PlansUnity
 import Portland.Corpus.TransportUnity
 import Portland.Corpus.LocalVale
@@ -670,6 +668,7 @@ import Portland.Corpus.TransportYamhill
 import Portland.Corpus.PlansYoncalla
 import Portland.Corpus.TransportYoncalla
 import Portland.Corpus.CountyCodeBaker
+import Portland.Corpus.LocalBakerCounty
 import Portland.Corpus.CountyPlansBaker
 import Portland.Corpus.CountyTransportBaker
 import Portland.Corpus.CountyCodeBenton
@@ -1010,7 +1009,7 @@ private def places180 : Array Collection := #[
 ]
 
 private def places210 : Array Collection := #[
-  ⟨.city "the-dalles", #[cityTheDalles, localTheDalles, plansTheDalles, transportTheDalles]⟩,
+  ⟨.city "the-dalles", #[cityTheDalles, plansTheDalles, transportTheDalles]⟩,
   ⟨.city "tigard", #[tigard, plansTigard, transportTigard]⟩,
   ⟨.city "tillamook", #[cityTillamook, plansTillamook, transportTillamook]⟩,
   ⟨.city "toledo", #[cityToledo, plansToledo, transportToledo]⟩,
@@ -1020,7 +1019,7 @@ private def places210 : Array Collection := #[
   ⟨.city "ukiah", #[plansUkiah, transportUkiah]⟩,
   ⟨.city "umatilla", #[cityUmatilla, plansUmatilla, transportUmatilla]⟩,
   ⟨.city "union", #[cityUnion, plansUnion, transportUnion]⟩,
-  ⟨.city "unity", #[localUnity, plansUnity, transportUnity]⟩,
+  ⟨.city "unity", #[plansUnity, transportUnity]⟩,
   ⟨.city "vale", #[localVale, plansVale, transportVale]⟩,
   ⟨.city "veneta", #[cityVeneta, plansVeneta, transportVeneta]⟩,
   ⟨.city "vernonia", #[plansVernonia, transportVernonia]⟩,
@@ -1044,7 +1043,7 @@ private def places210 : Array Collection := #[
 
 private def places240 : Array Collection := #[
   ⟨.city "yoncalla", #[plansYoncalla, transportYoncalla]⟩,
-  ⟨.county "baker", #[countyCodeBaker, countyPlansBaker, countyTransportBaker]⟩,
+  ⟨.county "baker", #[countyCodeBaker, localBakerCounty, countyPlansBaker, countyTransportBaker]⟩,
   ⟨.county "benton", #[countyCodeBenton, countyPlansBenton, countyTransportBenton]⟩,
   ⟨.county "clackamas", #[clackamas, countyPlansClackamas, countyTransportClackamas]⟩,
   ⟨.county "clatsop", #[countyCodeClatsop, countyPlansClatsop, countyTransportClatsop]⟩,

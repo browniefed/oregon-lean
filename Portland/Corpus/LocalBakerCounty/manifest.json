@@ -1,25 +1,26 @@
 {
-  "book": "LocalUnity",
+  "book": "LocalBakerCounty",
   "chunks": [
     {
-      "count": 5,
+      "count": 6,
       "file": "000.jsonl",
-      "first": "Publication 3573496d8a08237c",
+      "first": "Publication 022ca433d20878e0",
       "last": "Publication 8c42f7b1efca2e44",
-      "sha256": "5be12b0e46131f193e432706fbe472f2b0f9511efafe1c80c91eb425c59fecbd"
+      "sha256": "d2d9846f3da95a7a0529d378b3bf8a374ce98fea208416d214ddf4fee1f11842"
     }
   ],
-  "distinct": 5,
+  "distinct": 6,
   "kinds": {
-    "local_ocr": 2,
+    "local_ocr": 3,
     "local_pdf": 3
   },
-  "records": 5,
+  "records": 6,
   "sources": {
     "https://www.bakercountyor.gov/commissioners/pdfs/2001-01_Coordination_Ordinance.pdf": "3573496d8a08237c67646b6a26e59ae4990d0226882e90647106957b72591a93",
     "https://www.bakercountyor.gov/commissioners/pdfs/Resolution_No_2009-1020_Coordination.pdf": "4218a4a85b7f98db3921befe2130a9109260c035b55278568393293030f4ae7a",
     "https://www.bakercountyor.gov/pages/pdfs/BOC_ORDINANCE_NO_2026-001.pdf": "5517ef184a1269eb820a11fcdd1144701430e15bd1f18150e36031ac32725e80",
     "https://www.bakercountyor.gov/pages/pdfs/ordinances/Baker_County_Onsite_Septic_Inspection_Ordinance.pdf": "59afc8a2d20162ea5a319238b7bb9337b332e1c196118ccefae170c38601f5be",
-    "https://www.bakercountyor.gov/pages/pdfs/ordinances/TLT_Ordinance_5-21-25.pdf": "8c42f7b1efca2e44502c222519c9adae3b19a39925316e12b806544199697230"
+    "https://www.bakercountyor.gov/pages/pdfs/ordinances/TLT_Ordinance_5-21-25.pdf": "8c42f7b1efca2e44502c222519c9adae3b19a39925316e12b806544199697230",
+    "https://www.cityofhainesor.org/uploads/1/0/7/3/10737093/ordinance_no_2019-02_nuisance_ordinance-baker_county.pdf": "022ca433d20878e0792ebc4905caba23c28a300b28918f9349012a705c353eba"
   }
 }

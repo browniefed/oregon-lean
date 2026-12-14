@@ -37,7 +37,6 @@ import Metro.Sections.CityCoosBay
 import Metro.Sections.CityCoquille
 import Metro.Sections.CityCorvallis
 import Metro.Sections.CityCottageGrove
-import Metro.Sections.CityCove
 import Metro.Sections.CityCreswell
 import Metro.Sections.CityCulver
 import Metro.Sections.CityDallas

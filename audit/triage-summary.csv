@@ -4,13 +4,13 @@ ambiguous,repeated_in_document,4917
 core,administrative_history,15213
 core,archive_no_match,52644
 core,chapter_only,822
-core,check_scan,4347
+core,check_scan,4470
 core,federal_no_match,2548
-core,missing_body,532
-core,no_match,57301
+core,missing_body,498
+core,no_match,57271
 core,pdf_candidate,6742
 core,pdf_multiple,937
-core,publisher_body,3839
+core,publisher_body,3873
 core,publisher_duplicates,4
 core,reporter_candidate,166
 core,reporter_no_match,31388

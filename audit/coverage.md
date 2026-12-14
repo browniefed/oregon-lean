@@ -1,6 +1,6 @@
 # Snapshot inventory
 
-The core collection contains **416,403 records in 802 books**. A record may be a heading, link, historical entry, different edition, probable PDF section or complete document. Do not add these counts to estimate the number of laws.
+The core collection contains **415,742 records in 801 books**. A record may be a heading, link, historical entry, different edition, probable PDF section or complete document. Do not add these counts to estimate the number of laws.
 
 The bundled [LOCUS collection](../supplements/locus/README.md) adds **42,106 records in 32 books** under CC BY-NC 4.0. Its [separate audit](../supplements/locus/unmatched.csv) contains 8,144 unmatched occurrences. Editions overlap. The counts below describe the core collection.
 
@@ -8,7 +8,7 @@ The [municipal comparison](../supplements/locus/review/README.md) found candidat
 
 The Legislature lists 12,448 chapters in 40 sessions from 1999 through 2026. The snapshot includes 12,448 of those chapter texts. See the [session counts](sessions.csv), [individual chapters](session-chapters.csv) and [extraction issues](session-issues.csv).
 
-The [unmatched export](unmatched.csv) has **178,426 rows**, including 176,718 detected occurrences in these books and 1,708 separately labeled findings from lean-us-law. The two sources can overlap.
+The [unmatched export](unmatched.csv) has **178,519 rows**, including 176,811 detected occurrences in these books and 1,708 separately labeled findings from lean-us-law. The two sources can overlap.
 
 ## Coverage by place
 
@@ -17,8 +17,8 @@ The [city inventory](cities.csv) covers 241 cities. The [county inventory](count
 | Measure | Cities |
 |---|---:|
 | Municipal code text, including partial snapshots | 132 |
-| Local publications with extracted text | 75 |
-| One or both of the above | 179 |
+| Local publications with extracted text | 73 |
+| One or both of the above | 178 |
 | Historical planning text from the university archive | 215 |
 | ODOT transportation planning text | 230 |
 | Any of the four text sources | 239 |
@@ -91,6 +91,7 @@ The [reporter index](opinions.csv) and [authority register](authorities.csv) dis
 | Baker County, OR | [CountyCodeBaker](../Portland/Corpus/CountyCodeBaker/manifest.json) | 200 | 200 | 764 |
 | Baker County, OR | [CountyPlansBaker](../Portland/Corpus/CountyPlansBaker/manifest.json) | 12 | 12 | 19 |
 | Baker County, OR | [CountyTransportBaker](../Portland/Corpus/CountyTransportBaker/manifest.json) | 3 | 3 | 6 |
+| Baker County, OR | [LocalBakerCounty](../Portland/Corpus/LocalBakerCounty/manifest.json) | 6 | 6 | 2 |
 | Bandon, OR | [LocalBandon](../Portland/Corpus/LocalBandon/manifest.json) | 1 | 1 | 218 |
 | Bandon, OR | [PlansBandon](../Portland/Corpus/PlansBandon/manifest.json) | 15 | 15 | 126 |
 | Bandon, OR | [TransportBandon](../Portland/Corpus/TransportBandon/manifest.json) | 1 | 1 | 45 |
@@ -190,7 +191,7 @@ The [reporter index](opinions.csv) and [authority register](authorities.csv) dis
 | Cottage Grove, OR | [CityCottageGrove](../Portland/Corpus/CityCottageGrove/manifest.json) | 1,308 | 1,308 | 532 |
 | Cottage Grove, OR | [PlansCottageGrove](../Portland/Corpus/PlansCottageGrove/manifest.json) | 87 | 87 | 485 |
 | Cottage Grove, OR | [TransportCottageGrove](../Portland/Corpus/TransportCottageGrove/manifest.json) | 1 | 1 | 0 |
-| Cove, OR | [CityCove](../Portland/Corpus/CityCove/manifest.json) | 672 | 672 | 25 |
+| Cove, OR | [CityCove](../Portland/Corpus/CityCove/manifest.json) | 12 | 12 | 123 |
 | Cove, OR | [PlansCove](../Portland/Corpus/PlansCove/manifest.json) | 1 | 1 | 4 |
 | Cove, OR | [TransportCove](../Portland/Corpus/TransportCove/manifest.json) | 2 | 2 | 4 |
 | Creswell, OR | [CityCreswell](../Portland/Corpus/CityCreswell/manifest.json) | 1,207 | 1,207 | 13 |
@@ -319,7 +320,7 @@ The [reporter index](opinions.csv) and [authority register](authorities.csv) dis
 | Gresham, OR | [Gresham](../Portland/Corpus/Gresham/manifest.json) | 12 | 12 | 47 |
 | Gresham, OR | [PlansGresham](../Portland/Corpus/PlansGresham/manifest.json) | 70 | 70 | 143 |
 | Gresham, OR | [TransportGresham](../Portland/Corpus/TransportGresham/manifest.json) | 1 | 1 | 10 |
-| Haines, OR | [LocalHaines](../Portland/Corpus/LocalHaines/manifest.json) | 2 | 2 | 1 |
+| Haines, OR | [LocalHaines](../Portland/Corpus/LocalHaines/manifest.json) | 1 | 1 | 0 |
 | Haines, OR | [PlansHaines](../Portland/Corpus/PlansHaines/manifest.json) | 2 | 2 | 15 |
 | Haines, OR | [TransportHaines](../Portland/Corpus/TransportHaines/manifest.json) | 1 | 1 | 5 |
 | Halfway, OR | [CityHalfway](../Portland/Corpus/CityHalfway/manifest.json) | 5 | 5 | 15 |
@@ -745,7 +746,6 @@ The [reporter index](opinions.csv) and [authority register](authorities.csv) dis
 | Tangent, OR | [PlansTangent](../Portland/Corpus/PlansTangent/manifest.json) | 10 | 10 | 929 |
 | Tangent, OR | [TransportTangent](../Portland/Corpus/TransportTangent/manifest.json) | 1 | 1 | 0 |
 | The Dalles, OR | [CityTheDalles](../Portland/Corpus/CityTheDalles/manifest.json) | 1,529 | 1,529 | 69 |
-| The Dalles, OR | [LocalTheDalles](../Portland/Corpus/LocalTheDalles/manifest.json) | 1 | 1 | 5 |
 | The Dalles, OR | [PlansTheDalles](../Portland/Corpus/PlansTheDalles/manifest.json) | 15 | 15 | 1191 |
 | The Dalles, OR | [TransportTheDalles](../Portland/Corpus/TransportTheDalles/manifest.json) | 1 | 1 | 0 |
 | Tigard, OR | [PlansTigard](../Portland/Corpus/PlansTigard/manifest.json) | 52 | 52 | 301 |
@@ -785,7 +785,6 @@ The [reporter index](opinions.csv) and [authority register](authorities.csv) dis
 | Union, OR | [TransportUnion](../Portland/Corpus/TransportUnion/manifest.json) | 1 | 1 | 2 |
 | United States | [FederalHousing](../Portland/Corpus/FederalHousing/manifest.json) | 36 | 36 | 6 |
 | United States | [FederalHousingRules](../Portland/Corpus/FederalHousingRules/manifest.json) | 4,972 | 4,972 | 675 |
-| Unity, OR | [LocalUnity](../Portland/Corpus/LocalUnity/manifest.json) | 5 | 5 | 1 |
 | Unity, OR | [PlansUnity](../Portland/Corpus/PlansUnity/manifest.json) | 2 | 2 | 2 |
 | Unity, OR | [TransportUnity](../Portland/Corpus/TransportUnity/manifest.json) | 1 | 1 | 2 |
 | Vale, OR | [LocalVale](../Portland/Corpus/LocalVale/manifest.json) | 12 | 12 | 530 |
@@ -874,7 +873,7 @@ A dash means the index or derived sections were excluded from the scan. A zero m
 | [Headings in archived development and zoning publications](historical-sections.csv) | 42,259 |
 | [Chapters needing date review](commencement-gaps.csv) | 26 |
 | [Printed chapter dates and operative clauses](commencements.csv) | 27,109 |
-| [Quoted definition candidates](defined-terms.csv) | 111,484 |
+| [Quoted definition candidates](defined-terms.csv) | 111,489 |
 | [Explicit definition references](definition-links.csv) | 3,847 |
 | [County extraction issues](county-gaps.csv) | 40 |
 | [Possible reporter volume transcription errors](reporter-leads.csv) | 166 |
@@ -883,7 +882,7 @@ A dash means the index or derived sections were excluded from the scan. A zero m
 | [Same-number rule comparison](rule-changes.csv) | 9,196 |
 | [Original municipal source gaps](municipal-gaps.csv) | 530 |
 | [Additional city code gaps](city-code-gaps.csv) | 10,125 |
-| [Ambiguous numbers excluded from unmatched citations](document-numbers.csv) | 103,959 |
+| [Ambiguous numbers excluded from unmatched citations](document-numbers.csv) | 102,178 |
 | [Clackamas Health Centers authority sequence](clackamas-fees.csv) | 1,393 |
 | [Portland policy retrieval or extraction issues](policy-gaps.csv) | 6 |
 | [Portland list items and duplicate labels](portland-structure.csv) | 2,239 |

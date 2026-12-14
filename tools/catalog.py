@@ -35,7 +35,7 @@ def counties():
             county=name + " County",
             slug=slug,
             code_book="Clackamas" if slug == "clackamas" else "CountyCode" + name.replace(" ", ""),
-            publication_book="LocalGilliamCounty" if slug == "gilliam" else "",
+            publication_book="Local" + name + "County" if slug in {"gilliam", "baker"} else "",
             archive_book="CountyPlans" + name.replace(" ", ""),
             transport_book="CountyTransport" + name.replace(" ", ""),
         )

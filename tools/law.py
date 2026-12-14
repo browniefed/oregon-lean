@@ -392,6 +392,8 @@ def jurisdiction(place):
         recovery=next((r for r in table("recovery") if r["place"] == place), None),
         coreCoverage=info,
         cityCode=city_code,
+        cityIdentity=next((r for r in table("city-identity") if r["city"] == info["name"]), None)
+                     if city_code else None,
         zoning=labels,
         warning="Coverage counts and published symbols only. Verify editions and boundaries.",
     )

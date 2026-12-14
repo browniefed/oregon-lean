@@ -35,8 +35,8 @@ original leads for review.
 
 The first pass now excludes 16 out-of-state Lakeside gaps. The
 [second review](exception-review.csv) keeps the original statuses intact
-and adds observations for all 221 exceptions, including one recovered
-Eugene article. Use [pending IDs](recovery-pending.csv) for current work.
+and adds observations for all 221 exceptions, including 68 recovered
+Eugene articles and three [Cannon Beach indexes](cannon-beach-contents.csv). Use [pending IDs](recovery-pending.csv) for current work.
 
 The [review index](publisher-review.jsonl) covers all 10,669 missing-body
 records plus 26 other source gaps such as empty documents and map scans.

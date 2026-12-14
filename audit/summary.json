@@ -399,10 +399,10 @@
     "historical_marker": 1,
     "missing_body": 0,
     "multiple_records": 0,
-    "no_match": 25,
+    "no_match": 67,
     "other_edition_only": 0,
     "reporter_no_match": 0,
-    "single_match": 246,
+    "single_match": 28,
     "zoning_chapter_only": 0
   },
   "CityCreswell": {
@@ -3275,6 +3275,20 @@
     "single_match": 23,
     "zoning_chapter_only": 0
   },
+  "LocalBakerCounty": {
+    "administrative_history": 0,
+    "archive_no_match": 0,
+    "chapter_only": 0,
+    "federal_no_match": 1,
+    "historical_marker": 1,
+    "missing_body": 0,
+    "multiple_records": 0,
+    "no_match": 1,
+    "other_edition_only": 0,
+    "reporter_no_match": 0,
+    "single_match": 20,
+    "zoning_chapter_only": 0
+  },
   "LocalBandon": {
     "administrative_history": 0,
     "archive_no_match": 0,
@@ -3539,20 +3553,6 @@
     "other_edition_only": 0,
     "reporter_no_match": 0,
     "single_match": 176,
-    "zoning_chapter_only": 0
-  },
-  "LocalHaines": {
-    "administrative_history": 0,
-    "archive_no_match": 0,
-    "chapter_only": 0,
-    "federal_no_match": 0,
-    "historical_marker": 0,
-    "missing_body": 0,
-    "multiple_records": 0,
-    "no_match": 1,
-    "other_edition_only": 0,
-    "reporter_no_match": 0,
-    "single_match": 5,
     "zoning_chapter_only": 0
   },
   "LocalHalfway": {
@@ -4031,20 +4031,6 @@
     "single_match": 0,
     "zoning_chapter_only": 0
   },
-  "LocalTheDalles": {
-    "administrative_history": 0,
-    "archive_no_match": 0,
-    "chapter_only": 0,
-    "federal_no_match": 0,
-    "historical_marker": 0,
-    "missing_body": 0,
-    "multiple_records": 0,
-    "no_match": 5,
-    "other_edition_only": 0,
-    "reporter_no_match": 0,
-    "single_match": 0,
-    "zoning_chapter_only": 0
-  },
   "LocalTurner": {
     "administrative_history": 0,
     "archive_no_match": 0,
@@ -4057,20 +4043,6 @@
     "other_edition_only": 0,
     "reporter_no_match": 0,
     "single_match": 24,
-    "zoning_chapter_only": 0
-  },
-  "LocalUnity": {
-    "administrative_history": 0,
-    "archive_no_match": 0,
-    "chapter_only": 0,
-    "federal_no_match": 1,
-    "historical_marker": 1,
-    "missing_body": 0,
-    "multiple_records": 0,
-    "no_match": 0,
-    "other_edition_only": 0,
-    "reporter_no_match": 0,
-    "single_match": 15,
     "zoning_chapter_only": 0
   },
   "LocalVale": {

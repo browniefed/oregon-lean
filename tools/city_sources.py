@@ -13,6 +13,7 @@ from zipfile import ZipFile
 
 import requests
 from fetch import CACHE
+from city_browser import quarantine
 from lxml import etree, html
 
 from metro import DATA, PIN
@@ -100,14 +101,24 @@ def roster():
             landing = ""
         if name == "North Bend" or name == "Yoncalla" and "yamhill" in code:
             code = ""
+        website = https(site or landing)
+        directory_code = https(code)
+        if quarantine(name, website):
+            website = ""
+        if quarantine(name, directory_code):
+            directory_code = ""
+        if name == "The Dalles":
+            directory_code = "https://ecode360.com/TH5023"
+        if name == "Huntington":
+            website = "https://www.cityofhuntingtonor.gov/"
         yield dict(
             city=name,
             gnis=gnis,
             slug=re.sub("[^a-z0-9]+", "-", name.lower()).strip("-"),
             book=re.sub("[^A-Za-z0-9]", "", name),
             profile=profile,
-            website=https(site or landing),
-            directory_code=https(code),
+            website=website,
+            directory_code=directory_code,
         )
 
 

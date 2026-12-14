@@ -37,6 +37,15 @@ QUARANTINE = {
 
 
 def quarantine(city, url):
+    parts = urlsplit(url)
+    host = (parts.hostname or "").lower()
+    if host in {"dallascityhall.com", "www.dallascityhall.com"} or (
+            host == "codelibrary.amlegal.com" and parts.path.lower().startswith("/codes/dallas/")):
+        return "wrong_jurisdiction"
+    if city == "Clatskanie" and host in {"cityofclatskanie.com", "www.cityofclatskanie.com"}:
+        return "unrelated_redirect"
+    if host == "library.municode.com" and re.match(r"^/(?!or/)[a-z]{2}/", parts.path.lower()):
+        return "wrong_jurisdiction"
     return QUARANTINE.get((city, url))
 
 
@@ -80,6 +89,8 @@ def inventory():
         for row in sources[city["slug"]]:
             url = row["url"]
             host = urlsplit(url).hostname
+            if quarantine(name, url):
+                continue
             if row["http"] in {"403", "406", "465", "503"} and host not in hosts:
                 urls[url] = "sample"
                 hosts.add(host)
@@ -87,6 +98,8 @@ def inventory():
             # Keep a profile separate from dedicated municipal sources.
             urls[city["profile"]] = "state_profile"
         for url, kind in urls.items():
+            if quarantine(name, url):
+                continue
             parsed = urlsplit(url)
             if (
                 parsed.scheme == "https"

@@ -60,13 +60,17 @@ class FollowupTests(unittest.TestCase):
         observed = list(triage.rows(triage.AUDIT / "exception-review.csv"))
         self.assertEqual(len(observed), 221)
         challenges = {r["document"] for r in observed if r["observation"] == "challenge"}
-        self.assertEqual(challenges, {"4.125", "43509640"})
+        self.assertFalse(challenges)
 
     def test_penalty_rows_are_not_articles(self):
         followup.check_exceptions()
         penalties = list(followup.penalty_labels())
         self.assertEqual(len(penalties), 68)
-        self.assertEqual([r[1] for r in penalties if r[-1]], ["4.080"])
+        self.assertTrue(all(r[-1] == recovery.EUGENE + r[1] for r in penalties))
+        pending = list(triage.rows(triage.AUDIT / "recovery-pending.csv"))
+        self.assertFalse(any(r["book"] == "CityEugene" for r in pending))
+        self.assertEqual(Counter(r["outcome"] for r in pending if r["book"] == "CityCannonBeach"),
+                         {"indexed_children": 3})
         self.assertEqual(list(triage.rows(triage.AUDIT / "eugene-penalties.csv"))[0]["citation"], "4.080")
 
     def test_fuller_road(self):

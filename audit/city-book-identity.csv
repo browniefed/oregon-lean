@@ -1,0 +1,869 @@
+city,collection,book,records,text_records,city_mentions,oregon_markers,both,sample,ordered_source_text_sha256
+Adair Village,expansion,CitySupplement/adair-village,353,353,67,88,27,Metro/Expansion/Books/adair-village.jsonl:7,89ccb980e253914c2cf9e77c51a8c235dd1874c1869168e4bc3c9a77f7668d0e
+Adair Village,archive,PlansAdairVillage,6,3,3,3,3,Portland/Corpus/PlansAdairVillage/000.jsonl:4,7bc701094f6b4c5d1bb2a41d9655f8fabc50f77c1fb4b6b4b0b7f97cc5fe93f4
+Adair Village,transport,TransportAdairVillage,1,1,1,1,1,Portland/Corpus/TransportAdairVillage/000.jsonl:1,727eec5d5f04655a075a4794d61344ad2b001e72ca7ab87f699e08ae3849f5d5
+Adair Village,source,Metro/Expansion/Sources/adair-village,2,2,2,2,2,Metro/Expansion/Sources/adair-village.jsonl:1,e2a2b6339c6708ab83b970a7dd6366d27fa0989cb0a2cf435d432616a70584d5
+Adams,expansion,CitySupplement/adams,156,156,97,36,28,Metro/Expansion/Books/adams.jsonl:8,7af8be2d0ef865831ed77ebef780e89ad0d19f7d2ee66ee8c14e429bb357104f
+Adams,publication,LocalAdams,142,139,97,38,31,Portland/Corpus/LocalAdams/000.jsonl:7,0e075e47b40b5b7b268c5fd0e9c400ad3fde131e64b8062493b8501e1302be13
+Adams,archive,PlansAdams,4,3,3,3,3,Portland/Corpus/PlansAdams/000.jsonl:2,b2f8f5c0fa4ebd36a2b0337d55a157509ae991f725f13c7ad164c391b0dfb1fd
+Adams,transport,TransportAdams,1,1,1,1,1,Portland/Corpus/TransportAdams/000.jsonl:1,67f92fbae0379d30fb9b17651a351b12664e994d76f85bf704519baa61d43966
+Adrian,archive,PlansAdrian,2,2,2,2,2,Portland/Corpus/PlansAdrian/000.jsonl:1,9d42778b358deec7e3af6204fef94c9f4c10d450660100ab647a923b469776e6
+Adrian,transport,TransportAdrian,1,1,1,1,1,Portland/Corpus/TransportAdrian/000.jsonl:1,c81800c840244699832179b36f42a47a4bc5294ba83f188ebdc9381ffcaf8653
+Albany,expansion,CitySupplement/albany,15,15,10,7,6,Metro/Expansion/Books/albany.jsonl:1,64cbcdcea8a07d064c5ef77ffc4b464a211661821efca7fa979d034a1acb3bb5
+Albany,publication,LocalAlbany,13555,565,551,393,389,Portland/Corpus/LocalAlbany/001.jsonl:4617,ff3c52a7fd735de6fff972528bc819215f6b3780d1f7e2d0754d953537e49157
+Albany,archive,PlansAlbany,17,4,4,4,4,Portland/Corpus/PlansAlbany/000.jsonl:1,7dac8bd09a50554fb9af610e2bb6431b508f77d93b97d8910f374e2f03ad762b
+Albany,transport,TransportAlbany,2,2,2,2,2,Portland/Corpus/TransportAlbany/000.jsonl:1,38f333d4c35d83963d7bc4b22e6982f2f23c57c938d0763863d5c1755da55f30
+Albany,source,Metro/Expansion/Sources/albany,4,4,4,4,4,Metro/Expansion/Sources/albany.jsonl:1,81847f50232311a8c3819dcf36580128ba5bc0472823f28a974b96f6045c01ab
+Amity,code,CityAmity,902,820,21,103,10,Portland/Corpus/CityAmity/000.jsonl:4,88c68e9ea848e2a6469c6b0650cff2a9700190e5a3ea1887b26f8c978e966e10
+Amity,archive,PlansAmity,7,1,1,1,1,Portland/Corpus/PlansAmity/000.jsonl:7,e61c60f076dff13c6541aeac300ac6929883ab394470ae410a82310f474d5cb8
+Amity,transport,TransportAmity,1,1,1,1,1,Portland/Corpus/TransportAmity/000.jsonl:1,c12b20529989b86b5362558f6c33f5844ae02b20e0676c4678de281db8e4870a
+Antelope,archive,PlansAntelope,1,1,1,1,1,Portland/Corpus/PlansAntelope/000.jsonl:1,9aba2c94b4ac51d298d653ea2db5fa48adc25758f2455cebc1004163e966b8d3
+Antelope,transport,TransportAntelope,1,1,1,1,1,Portland/Corpus/TransportAntelope/000.jsonl:1,e973485649ee285e75c12d71354ef4e8cd0363fd1da73c6997d28d7a4ec5d6af
+Arlington,expansion,CitySupplement/arlington,88,88,61,15,14,Metro/Expansion/Books/arlington.jsonl:2,67dbbdf73b3bc19eb9d7058a4f5a59ff9cd5c629ba073a7c51e364c940102e09
+Arlington,publication,LocalArlington,2,2,2,2,2,Portland/Corpus/LocalArlington/000.jsonl:1,25afdc1dcf157139161cf0e7a88a9df143006a2a57667a225ea4ebba10fd0240
+Arlington,archive,PlansArlington,8,3,3,3,3,Portland/Corpus/PlansArlington/000.jsonl:4,7442b88fc92f8977838ef7148ee0fd93b31e8b13098caf1a932c59d32f91e0be
+Arlington,transport,TransportArlington,1,1,1,1,1,Portland/Corpus/TransportArlington/000.jsonl:1,52c21f1c35281d2ff2a29f8b262c8d23b4d06150f3040fa9f0ba2a55cfaaf7ea
+Arlington,source,Metro/Expansion/Sources/arlington,1,1,1,1,1,Metro/Expansion/Sources/arlington.jsonl:1,2b45a24698c027c5d18f44377ef780f85c86a6516f1c25d8e42c1a076aadfa4a
+Ashland,expansion,CitySupplement/ashland,276,276,78,74,34,Metro/Expansion/Books/ashland.jsonl:1,37d1ab173fdd0641401df4c86713976396ce8358a0ce426b2dc5460f96e030b6
+Ashland,archive,PlansAshland,30,4,4,4,4,Portland/Corpus/PlansAshland/000.jsonl:1,bb00ca4eaf27c9d4a44deb4715ee98f6d2f823f742b9fe5178f67967ddbb75eb
+Ashland,transport,TransportAshland,1,1,1,1,1,Portland/Corpus/TransportAshland/000.jsonl:1,db4cb272e83af14e47769082730e995c3f277ff8cd0e498ff16a8fce08928151
+Ashland,source,Metro/Expansion/Sources/ashland,276,276,78,74,34,Metro/Expansion/Sources/ashland.jsonl:5,d67004ac5dff537509eabecac145f8856bd0dfb68279b2453df95a58eb42dce6
+Astoria,code,CityAstoria,1013,1013,130,121,50,Portland/Corpus/CityAstoria/000.jsonl:1,e99863c25b97b64d9682c78f0f4d59c900eab4bdd1feaddf287bae1d866ca1fd
+Astoria,publication,LocalAstoria,1,1,1,1,1,Portland/Corpus/LocalAstoria/000.jsonl:1,207831c9e5e45d85bb1f29b55c5b673f151258e9aa79c715563c5414ed29f864
+Astoria,archive,PlansAstoria,31,2,2,2,2,Portland/Corpus/PlansAstoria/000.jsonl:30,ddde842854faf7c65a1716dc93e5571c567c875b69fbbaac5447fe5cb8fcd202
+Astoria,transport,TransportAstoria,2,2,2,2,2,Portland/Corpus/TransportAstoria/000.jsonl:1,a41989b60d5cdeb412d5dbe11616ea18b9918b6f7fd84dd5f5f16929b57f4a52
+Athena,expansion,CitySupplement/athena,686,686,250,115,69,Metro/Expansion/Books/athena.jsonl:2,09c81d57ac6b8a99789fa0edc9f7b23ba2ad1386b2285fbb4a2176e239318bd4
+Athena,publication,LocalAthena,46,46,46,45,45,Portland/Corpus/LocalAthena/000.jsonl:1,33c065f858dc7f4edcc12b44e0f557f63d24c3c49ddc0ea13e723fafb16dd7ac
+Athena,archive,PlansAthena,3,3,3,3,3,Portland/Corpus/PlansAthena/000.jsonl:1,91a914e76a5b76792a3539a39417f14c856702635d39cf8cbc658cf5ac1b7049
+Aumsville,expansion,CitySupplement/aumsville,735,735,103,100,30,Metro/Expansion/Books/aumsville.jsonl:1,c6ad80b1e3f295157091f8d6088d1f9e37ee1229d78c8c016ec37de6aaea0ee0
+Aumsville,archive,PlansAumsville,13,3,3,3,3,Portland/Corpus/PlansAumsville/000.jsonl:7,f04c5aa9819b38bba99129881babfb4640d95e338e9efcec2399119b507b4e13
+Aumsville,transport,TransportAumsville,1,1,1,1,1,Portland/Corpus/TransportAumsville/000.jsonl:1,e5351dc3b4e4e484b63547f87bc36ef55fb4b5ea3a3d3181617f90c02766ad23
+Aumsville,source,Metro/Expansion/Sources/aumsville,34,34,34,28,28,Metro/Expansion/Sources/aumsville.jsonl:2,4f42a80913f45c323a23b02e231b31690d0149b170a68ff6e04b7b5e0bc0e109
+Aurora,code,CityAurora,1058,483,76,86,25,Portland/Corpus/CityAurora/000.jsonl:1,8035df56e12c64fc426cc4ea3530999ea874b0d101528b0c399393f33dcb270e
+Aurora,archive,PlansAurora,11,4,4,4,4,Portland/Corpus/PlansAurora/000.jsonl:1,e37bd887eff6e4e1872392d5742afa41439cbe67525f7f323a8b36d4409430a2
+Aurora,transport,TransportAurora,1,1,1,1,1,Portland/Corpus/TransportAurora/000.jsonl:1,b89f47f34217ad1230daf5ec2df1dc536f6358fac87d03fa5af8e3c0b78ce2b3
+Aurora,recovery,Metro/Recovered/CityAurora,455,455,53,67,16,Metro/Recovered/CityAurora.jsonl:12,d591fe19341709b3887947d2d5a50f827714871195ddba74ffa4b6b4d2804d19
+Baker City,code,CityBakerCity,737,691,158,116,68,Portland/Corpus/CityBakerCity/000.jsonl:5,46d49fcf9a43598957c3759d1836c62f65cc2f887aac8ba42bcc8f9e744eb140
+Baker City,archive,PlansBakerCity,10,3,3,3,3,Portland/Corpus/PlansBakerCity/000.jsonl:7,a49e761dc86b3fa8c2955c5bb7c7523f43a675abced3837b9b49afde29d19d50
+Baker City,transport,TransportBakerCity,1,1,1,1,1,Portland/Corpus/TransportBakerCity/000.jsonl:1,344eedd41410906916eafa7cb0babe4536b6bb4292f127bd22e51fa1d9e1c690
+Baker City,locus,CityBakerCity,345,345,106,79,51,supplements/locus/LocusOR/CityBakerCity/000.jsonl:12,b85bb8f40595df05094da6afd72207fefb64a744198214d6a20c46b780200a79
+Bandon,expansion,CitySupplement/bandon,1069,1069,466,155,102,Metro/Expansion/Books/bandon.jsonl:4,e625d0ea8c93c5d9ef8c1f9c5f840157bb3e28b2f05111b5d4d2893204e490b2
+Bandon,publication,LocalBandon,1,1,1,1,1,Portland/Corpus/LocalBandon/000.jsonl:1,71dd129cf09a826cbb3def50ac1f3dadf44ab0e0aee039bd9efc38de26bc828c
+Bandon,archive,PlansBandon,15,5,5,5,5,Portland/Corpus/PlansBandon/000.jsonl:1,37eca4a3ded051f45731a18decb87cb098f15c611525fb3cf8ab077a441a07ae
+Bandon,transport,TransportBandon,1,1,1,1,1,Portland/Corpus/TransportBandon/000.jsonl:1,f87a7cbc75becd040e09b48a1c95cd450ed41f9034969f1c723e24e25a41bdb9
+Bandon,source,Metro/Expansion/Sources/bandon,13,13,13,13,13,Metro/Expansion/Sources/bandon.jsonl:1,923ff106287fa24ac87f8ab62198a235852ce0c605deb389593a13800a3382a1
+Banks,code,CityBanks,876,829,141,111,44,Portland/Corpus/CityBanks/000.jsonl:5,a2c71447fe3a4ef03d3800128ef6a444939074ae27874ba44015b383e4722e5d
+Banks,archive,PlansBanks,4,1,1,1,1,Portland/Corpus/PlansBanks/000.jsonl:4,b9fa8e33d535728cccc21a4d95757e4f48be903538c8c7ddc523cf420ab06cbf
+Banks,transport,TransportBanks,1,1,1,1,1,Portland/Corpus/TransportBanks/000.jsonl:1,fe3876bfc0f11a57e51f24fd7bce7e25fd01a0545ff37e861bc174e6798ba086
+Barlow,archive,PlansBarlow,1,1,1,1,1,Portland/Corpus/PlansBarlow/000.jsonl:1,b05757bca9d2c551103cff8e3082c7e68a523da744a31efe0815ddfe03935c9b
+Barlow,transport,TransportBarlow,1,1,1,1,1,Portland/Corpus/TransportBarlow/000.jsonl:1,f84e2e00f06bfeeabb798b527fbbd435447bac62a7428c24683f7f734be40979
+Bay City,expansion,CitySupplement/bay-city,32,32,6,4,3,Metro/Expansion/Books/bay-city.jsonl:2,8b0e3e24ad981d8dd9cbf17c359ebdd49e10367f3460a6f0bc0ae0bf3623d188
+Bay City,archive,PlansBayCity,5,3,3,3,3,Portland/Corpus/PlansBayCity/000.jsonl:1,7d4eb148889b861445af53e8499b0497a365cc44eb7e9037fd26678c6db331aa
+Bay City,transport,TransportBayCity,1,1,1,1,1,Portland/Corpus/TransportBayCity/000.jsonl:1,cee3258ba7c19f7d369dfbd1757c260fbbb9096a49fc74495c7aca1fe3ec25b3
+Bay City,source,Metro/Expansion/Sources/bay-city,2,2,2,2,2,Metro/Expansion/Sources/bay-city.jsonl:1,2959345a45eb53b9e5a19be1a528d5eccfd5fad36197e32f0f10d155b9d92ea6
+Beaverton,code,Beaverton,1581,1581,146,267,36,Portland/Corpus/Beaverton/000.jsonl:2,273d6d16d200856c09e429b4c30ec65faec9183206243ead7dd236630c31aff0
+Beaverton,publication,LocalBeaverton,1,1,1,0,0,Portland/Corpus/LocalBeaverton/000.jsonl:1,716c75ae0ce048e30a660903abbd9f7feb42f36b5c0f7aa2d42d70151b9ab004
+Beaverton,archive,PlansBeaverton,150,6,6,6,6,Portland/Corpus/PlansBeaverton/000.jsonl:3,6dc00624b173d472b34a5b4224ccf8990cbdf6529b74f5ae76e84a7f9a2f022a
+Beaverton,transport,TransportBeaverton,1,1,1,1,1,Portland/Corpus/TransportBeaverton/000.jsonl:1,56a6c0a92f67393bb07fc24afb52b6bbda4a0aadbb31a6cfa6fd6ff6ebb5a90d
+Bend,expansion,CitySupplement/bend,287,287,70,49,24,Metro/Expansion/Books/bend.jsonl:6,647dc885dd52034f382572fa88deacb7b9fb64d022e9ffc6cfd837a2ab307464
+Bend,archive,PlansBend,99,7,7,7,7,Portland/Corpus/PlansBend/000.jsonl:54,a9c0c0640f0d2269813bea2518a1198659433053c493d35459c733c3e003dc33
+Bend,transport,TransportBend,1,1,1,1,1,Portland/Corpus/TransportBend/000.jsonl:1,2b2f740e8c22a5188e24686c6ab6196bb8be60df1bd0ac9b6abe821bb3a3be18
+Bend,source,Metro/Expansion/Sources/bend,287,287,70,49,24,Metro/Expansion/Sources/bend.jsonl:21,df4059416e37b07b7406e7c2dac900e1bd6adca6d2cb906938ea83c467489b20
+Boardman,code,CityBoardman,641,576,94,115,40,Portland/Corpus/CityBoardman/000.jsonl:10,1311a6eb7475346d91c70d9084468a2c9c7bf56509a6f4b51ede7bde2d1947c0
+Boardman,publication,LocalBoardman,15,15,15,12,12,Portland/Corpus/LocalBoardman/000.jsonl:1,56c9eaa017877bfe8f6917b4b60eb086cdce113c67333294a50460e85f55b12d
+Boardman,archive,PlansBoardman,15,3,3,3,3,Portland/Corpus/PlansBoardman/000.jsonl:12,286bdea2c4136320e9b63ba98c67b8f05251543b825c970bc92ecca6c610a54c
+Boardman,transport,TransportBoardman,2,2,2,2,2,Portland/Corpus/TransportBoardman/000.jsonl:1,2b01944d718f65b5e4f1718ab7ba4f4bcb2dad373833224829fec5eefed1a27f
+Bonanza,transport,TransportBonanza,1,1,1,1,1,Portland/Corpus/TransportBonanza/000.jsonl:1,53dcf8317b851762d0bd43bb43d3d3c8decdec9b47e817c166e1bbf21ff62c95
+Brookings,code,CityBrookings,1383,1235,248,187,71,Portland/Corpus/CityBrookings/000.jsonl:8,11778816e15dad96df546240b3d84afdb1c956bf882a694d19661ac1241fd47b
+Brookings,archive,PlansBrookings,90,4,4,4,4,Portland/Corpus/PlansBrookings/000.jsonl:75,1ea3b330264a03322b87c9d6ce6c5d693d12a91b3ad5eb0ae475726f69f77ef5
+Brookings,transport,TransportBrookings,1,1,1,1,1,Portland/Corpus/TransportBrookings/000.jsonl:1,bcbfe87df72de99eb215502ba8114bd79542afb9373fffc36156d1efed601fa3
+Brookings,locus,CityBrookings,1162,1162,245,176,74,supplements/locus/LocusOR/CityBrookings/000.jsonl:9,0b27ec92fc20dbdc8f6eae23cb205e30184ec1ac0732cb165460c15ff043b6fc
+Brownsville,code,CityBrownsville,919,801,144,141,56,Portland/Corpus/CityBrownsville/000.jsonl:8,b45dd8568d9577ed705e3b46d79acd1b5cfe2b4dd2801ea14d0f552311ac657c
+Brownsville,archive,PlansBrownsville,4,2,2,2,2,Portland/Corpus/PlansBrownsville/000.jsonl:3,96f5342e22618ee47be1e2ec617290325c3bedf971099126912c9d34a0f4b13f
+Brownsville,transport,TransportBrownsville,1,1,1,1,1,Portland/Corpus/TransportBrownsville/000.jsonl:1,11a9ff2cf07847f76fea037e859df94fceecd498d853b013c45ee5d4302102ad
+Burns,code,CityBurns,1075,933,191,190,58,Portland/Corpus/CityBurns/000.jsonl:5,33ee6f2571d1c7d1fba8164530ab1c2f6c863fa76c8e02d12101a3f2ebd044e8
+Burns,archive,PlansBurns,5,1,1,1,1,Portland/Corpus/PlansBurns/000.jsonl:5,efb198a92cd2d7029da8706265096c307a0f43b60d107f7920dbe08f01480196
+Burns,transport,TransportBurns,3,3,3,3,3,Portland/Corpus/TransportBurns/000.jsonl:1,736e16a08e1f203c1492c2c7380613a1fac31c19e5a4af2a5e98b230f312f851
+Burns,locus,CityBurns,913,913,211,180,61,supplements/locus/LocusOR/CityBurns/000.jsonl:5,3e4cf83a2b7b567f586808fd97ad8c040478b150fd8775441cf649db11126c44
+Butte Falls,expansion,CitySupplement/butte-falls,299,299,71,65,29,Metro/Expansion/Books/butte-falls.jsonl:5,0a745dc713e802bd49f25ad8e04d606c4956e710124af243d11a2d7c17a560f8
+Butte Falls,publication,LocalButteFalls,62,62,61,49,49,Portland/Corpus/LocalButteFalls/000.jsonl:2,4b92e694dce172147794d53ce3dbea18025906840aeda4f775760afe51ea3981
+Butte Falls,transport,TransportButteFalls,1,1,1,1,1,Portland/Corpus/TransportButteFalls/000.jsonl:1,fae1903698b7ee59e8f7f9191ca8b5ac702e3e9f1dfbf47c9b50e5aac5112037
+Canby,code,CityCanby,1628,1598,183,147,55,Portland/Corpus/CityCanby/000.jsonl:1,be88ba402954231fd598d05461784858a258636c89a5aa198892abb6fa9834e7
+Canby,archive,PlansCanby,15,4,4,4,4,Portland/Corpus/PlansCanby/000.jsonl:7,055d82f8f54e002fe14565ccf065fdde12751a91cecb773f3390bb0ced7a2db3
+Canby,transport,TransportCanby,1,1,1,1,1,Portland/Corpus/TransportCanby/000.jsonl:1,bf0588e62ae13773561aa4acfcaa37bd8daeac20482eb8160951885f4e75ae27
+Cannon Beach,code,CityCannonBeach,1332,1164,114,176,45,Portland/Corpus/CityCannonBeach/000.jsonl:3,641ef4d908fde60ea09f95e8b9aaaeb943cdaa4387e1192d6a3dbe9c279ee37b
+Cannon Beach,archive,PlansCannonBeach,34,2,2,2,2,Portland/Corpus/PlansCannonBeach/000.jsonl:1,3b6d9d7772759e2639b7d51408d3865eb86e781b1ae5dc4f7eb632444ccb5023
+Cannon Beach,transport,TransportCannonBeach,1,1,1,1,1,Portland/Corpus/TransportCannonBeach/000.jsonl:1,fd4c4a02fc391ea665eedf83ac9ed543f8cfc25ae3bb47b34d8bdf8ffeae92a8
+Canyon City,expansion,CitySupplement/canyon-city,182,182,38,33,10,Metro/Expansion/Books/canyon-city.jsonl:3,6bc411e78d8c0bcb195aca6200232787ba0b7b2c9ed9f128c57eb988435ab683
+Canyon City,archive,PlansCanyonCity,1,0,0,0,0,,1352a14eaf982f1e100206e1793520834ca138584e85062fa1cf923c81cd8372
+Canyon City,transport,TransportCanyonCity,1,1,1,1,1,Portland/Corpus/TransportCanyonCity/000.jsonl:1,e16e8199e0bd112a0edf943c0b1956f96ac74bfa54ed99db9f21cd290dff3183
+Canyon City,source,Metro/Expansion/Sources/canyon-city,27,27,27,19,19,Metro/Expansion/Sources/canyon-city.jsonl:1,dbfbbe67d3e263f9afc9dbf2bd57f20d61380083fbaf906cf76ba177b43854f7
+Canyonville,code,CityCanyonville,1106,522,49,59,19,Portland/Corpus/CityCanyonville/000.jsonl:3,90e1a45829ce17302d9343e574e88ce31ecb9b169345908786bf5e2b4b2da982
+Canyonville,publication,LocalCanyonville,1,1,1,1,1,Portland/Corpus/LocalCanyonville/000.jsonl:1,c82dcf64bcb2ce00bb5a4c97d3f771a0b653958a710bc42da31df8d13241c3a0
+Canyonville,archive,PlansCanyonville,13,3,3,3,3,Portland/Corpus/PlansCanyonville/000.jsonl:6,897b091210a75d8873184be150fb8a2f7674d098d08a73f2f054f624be008a89
+Canyonville,transport,TransportCanyonville,1,1,1,1,1,Portland/Corpus/TransportCanyonville/000.jsonl:1,a9dad3cdf81856ea0c704f91c46228b75accbc6a999a617b2f37cfb4f34f0f14
+Canyonville,recovery,Metro/Recovered/CityCanyonville,527,527,46,51,10,Metro/Recovered/CityCanyonville.jsonl:1,8bf16c38a47ab4d1ff9599a3fc009d59dcc1b1b343d82b04685dc5c03d5fd571
+Carlton,code,CityCarlton,1299,580,131,131,54,Portland/Corpus/CityCarlton/000.jsonl:1,2aa1b26054c8fe529420bee83ae7458cd6be7bce649df4372542ff7d6680c273
+Carlton,archive,PlansCarlton,20,4,4,4,4,Portland/Corpus/PlansCarlton/000.jsonl:12,6267ddccfe1ccaabc80169e4ac7b5702c12b9f803787d0b945029d05a3ff7a55
+Carlton,transport,TransportCarlton,1,1,1,1,1,Portland/Corpus/TransportCarlton/000.jsonl:1,d10cc405766cf122971ca0612e3b3140b55a451f1990974051ef3c8846867c14
+Carlton,recovery,Metro/Recovered/CityCarlton,585,585,112,70,31,Metro/Recovered/CityCarlton.jsonl:7,eccc15b6c943bf5271dfefc3ae6c1d73e04911c908e134b95faf0bd8b42a383b
+Cascade Locks,code,CityCascadeLocks,532,486,29,35,9,Portland/Corpus/CityCascadeLocks/000.jsonl:5,0ac7244bbd295fe4ba46cab49a5fd0c7dd9b7f32708aaff5b87b9caced077926
+Cascade Locks,archive,PlansCascadeLocks,12,0,0,0,0,,b54e0d92b58c006d40a5e4911f90c1221648085a2aa13fa02865ec24de032c11
+Cascade Locks,transport,TransportCascadeLocks,1,1,1,1,1,Portland/Corpus/TransportCascadeLocks/000.jsonl:1,509beed296baaf6427e6ce9baa099042b16e6508986e192574201155b58c42d9
+Cave Junction,code,CityCaveJunction,1026,999,86,111,35,Portland/Corpus/CityCaveJunction/000.jsonl:3,64078a3adca03dd8b2c1315bb64c04e3df1b48740a880b10f253c7e0525d40fb
+Cave Junction,archive,PlansCaveJunction,13,1,1,1,1,Portland/Corpus/PlansCaveJunction/000.jsonl:13,f4293aab52fc77f27ad826fafed5e81ee227deceb2db1060dde18a042be4400e
+Cave Junction,transport,TransportCaveJunction,1,1,1,1,1,Portland/Corpus/TransportCaveJunction/000.jsonl:1,da4e0db104ed15ce37dc8919426fcc1c1178776b0bca67f8fb40b8bb1c5a4b74
+Central Point,code,CityCentralPoint,1790,1615,212,272,67,Portland/Corpus/CityCentralPoint/000.jsonl:10,f79859c29d048017771e4eb45995216b562665564ebc5719424c6c3f1a5e0272
+Central Point,archive,PlansCentralPoint,30,3,3,3,3,Portland/Corpus/PlansCentralPoint/000.jsonl:28,5d85f8ee3a10e6d059f2a521d220b791d67297d7b3eacd3b028e826188e2c969
+Central Point,transport,TransportCentralPoint,1,1,1,1,1,Portland/Corpus/TransportCentralPoint/000.jsonl:1,7c48fd5149b17ed10620f0f8220f3f65b7b35953d8358b703e2a414f4bff3da4
+Chiloquin,code,CityChiloquin,458,456,37,45,16,Portland/Corpus/CityChiloquin/000.jsonl:1,0b5a02fef3241f516c0bd63f1dd8a539043a481f44c82ad5d084de48c557c535
+Chiloquin,archive,PlansChiloquin,1,1,1,1,1,Portland/Corpus/PlansChiloquin/000.jsonl:1,ff4d947202df9b821e3febaee4c84f2addabb3ef8c297aa682b5ab5e631dcbdc
+Chiloquin,transport,TransportChiloquin,2,2,2,2,2,Portland/Corpus/TransportChiloquin/000.jsonl:1,2ecf8c38109dec007a6686a5348cadafe4ea4ec79a8ef9fff57aa03ee745eb4a
+Clatskanie,code,CityClatskanie,725,706,56,107,23,Portland/Corpus/CityClatskanie/000.jsonl:9,7331268d777457ea8f9b4b7d5e98c2c5f2a4d86e0496c704f8f4a14a620f8c1c
+Clatskanie,archive,PlansClatskanie,14,4,4,4,4,Portland/Corpus/PlansClatskanie/000.jsonl:6,eb74ed2eb5ecebb889d14180810b7a02c5172a8025f6fbb465d403b7faf20650
+Clatskanie,transport,TransportClatskanie,1,1,1,1,1,Portland/Corpus/TransportClatskanie/000.jsonl:1,f5c5055a85103bfae8a0e6f34a428b843c4b85f4314fd77f3dbbd802eba4cb74
+Coburg,expansion,CitySupplement/coburg,49,49,26,26,22,Metro/Expansion/Books/coburg.jsonl:1,8a3a395ffa17024ad65d77ef2c8b46b84c2d71f21e015ae2367f4c0c7dd25928
+Coburg,archive,PlansCoburg,13,4,4,4,4,Portland/Corpus/PlansCoburg/000.jsonl:7,44081faea8338c8cd14156a6f5c938fc30c094fbb149198a51bbac0935cf196c
+Coburg,transport,TransportCoburg,1,1,1,1,1,Portland/Corpus/TransportCoburg/000.jsonl:1,c9563f83976721c445feb0ee73b732c089b708e9f0e3d42e7f674097c2011bc1
+Coburg,source,Metro/Expansion/Sources/coburg,1,1,1,1,1,Metro/Expansion/Sources/coburg.jsonl:1,0caf2aec29bc8dd837d4035e2346c50a8642dc9dae1ca7074ea8423d3036e5f5
+Columbia City,expansion,CitySupplement/columbia-city,1066,1066,333,180,97,Metro/Expansion/Books/columbia-city.jsonl:1,9d5cf135089116b58cae9b606463696966c07516260780cb93df69dc55f14e54
+Columbia City,publication,LocalColumbiaCity,60,60,59,47,47,Portland/Corpus/LocalColumbiaCity/000.jsonl:1,6768f1f02d0df4d71f104e76daf4487ce3702e12d74e42c8d17f6190086647c6
+Columbia City,archive,PlansColumbiaCity,20,3,3,3,3,Portland/Corpus/PlansColumbiaCity/000.jsonl:1,7129ca1f4ec4458e871418b543642e4b1b7e0191986d051395c7f59147cf842e
+Columbia City,transport,TransportColumbiaCity,1,1,1,1,1,Portland/Corpus/TransportColumbiaCity/000.jsonl:1,ec56a0f3ee7f7d4aade7b9e77ecf2486eeef3a6442964fc56e705aaabe80559f
+Condon,expansion,CitySupplement/condon,504,504,179,31,26,Metro/Expansion/Books/condon.jsonl:6,1be5630452a7a7980c7fd7a43d6d019dac556fde618c88d5ed43919aa9e0865e
+Condon,archive,PlansCondon,3,2,2,2,2,Portland/Corpus/PlansCondon/000.jsonl:1,d209bca9937a519deeee14cec7ce82352142e0aedff1004ccaf0d0399728aa47
+Condon,transport,TransportCondon,1,1,1,1,1,Portland/Corpus/TransportCondon/000.jsonl:1,d37fb816d2a4c2c7a9b76c365fe43122e7c55977df90c18b680722f54ce3ac0d
+Condon,source,Metro/Expansion/Sources/condon,9,9,9,7,7,Metro/Expansion/Sources/condon.jsonl:1,6824088e0a44ff49356b05ec0befd446b432f4ea9a904b6a7c41fd9f3f740e85
+Coos Bay,code,CityCoosBay,1412,1412,258,236,96,Portland/Corpus/CityCoosBay/000.jsonl:11,0fc807594d6488f25b2dcfbf4a9ed05f5bd70d9c5edfccf1c4e964249e497108
+Coos Bay,archive,PlansCoosBay,24,4,4,4,4,Portland/Corpus/PlansCoosBay/000.jsonl:21,c9369edb950498833958c54282b8d2ceeafb4a4bd83d19b8193d211dfcbbcf8c
+Coos Bay,transport,TransportCoosBay,1,1,1,1,1,Portland/Corpus/TransportCoosBay/000.jsonl:1,739d2fed44a80443a52447529de4ce8f435bb5b5f170d85f4767595433c1b240
+Coos Bay,locus,CityCoosBay,1195,1195,262,213,98,supplements/locus/LocusOR/CityCoosBay/000.jsonl:10,caeefe556322a493119ee629830cdf3768a15c6c93c639b73a2eb96085a8cf24
+Coquille,code,CityCoquille,1025,934,140,162,65,Portland/Corpus/CityCoquille/000.jsonl:3,98c0932e053374bc3b4e89484d411744ea01b3230832f3b9f68e1ba1f6ddf09b
+Coquille,archive,PlansCoquille,7,1,1,1,1,Portland/Corpus/PlansCoquille/000.jsonl:7,26ad8c152a1ad367d2ab536a0df0b8201466b55ae02531639ae86bbbf638367c
+Cornelius,code,Cornelius,1237,1070,117,211,57,Portland/Corpus/Cornelius/000.jsonl:5,719ba9df7bd05f267c0605bf47115aa2ce811647143ff28f100b7cbc7889107e
+Cornelius,archive,PlansCornelius,16,4,4,4,4,Portland/Corpus/PlansCornelius/000.jsonl:1,01b504744a10cc7738dcbab44ffcff768dfcd4d7f91f5c20c8db5c3102949139
+Cornelius,transport,TransportCornelius,1,1,1,1,1,Portland/Corpus/TransportCornelius/000.jsonl:1,bbdd995b110c33347185f92f020e749b5b0a4287db189f2002986831cd7b4f8f
+Corvallis,code,CityCorvallis,1267,1158,232,210,104,Portland/Corpus/CityCorvallis/000.jsonl:2,c3da52ea1881c56fc6a87687565408fd200526c0a04010b8f452a57c66d9ecb2
+Corvallis,archive,PlansCorvallis,29,6,6,6,6,Portland/Corpus/PlansCorvallis/000.jsonl:1,e501b882ec47f60a767d23538661737e0c5c829d2f56e7684a6190145a342028
+Corvallis,transport,TransportCorvallis,1,1,1,1,1,Portland/Corpus/TransportCorvallis/000.jsonl:1,89f2240ce806dacf4b61650e2c405e07e5531ce6f027d2d278905ab4bb651c12
+Corvallis,locus,CityCorvallis,1392,1392,276,253,113,supplements/locus/LocusOR/CityCorvallis/000.jsonl:11,ad1a92e1a1c66f20644633f704aaa59beac9e0370a2a38200e9faa3d0f89c6fe
+Cottage Grove,code,CityCottageGrove,1308,1295,137,208,53,Portland/Corpus/CityCottageGrove/000.jsonl:11,5fb9821df519d2713a58832b12be01c3b91ba63d72b86239fa76075b1090d7fc
+Cottage Grove,archive,PlansCottageGrove,87,6,6,6,6,Portland/Corpus/PlansCottageGrove/000.jsonl:82,9893b0f970d688cde83899b389ece679178a9fcf7c570b1163860ec1cdf5b648
+Cottage Grove,transport,TransportCottageGrove,1,1,1,1,1,Portland/Corpus/TransportCottageGrove/000.jsonl:1,7334c681ecc750a5f84f8ea831474b61ea8242ebc21af6e47bb29697a7b67542
+Cove,code,CityCove,12,12,12,11,11,Portland/Corpus/CityCove/000.jsonl:1,fa18d9a8031768e95cd53e18edb37f496caea104dff221f8f409358e80b9489e
+Cove,archive,PlansCove,1,1,1,1,1,Portland/Corpus/PlansCove/000.jsonl:1,6c67d1db014322bf6e42e2ca6ee00b776370c9c3620d9279e5d442c48e69ed8d
+Cove,transport,TransportCove,2,2,2,2,2,Portland/Corpus/TransportCove/000.jsonl:1,9d796f73d352354d35b1fa3551b0a68d5033a2e5c187881a5bd56a111a34c743
+Creswell,code,CityCreswell,1207,1207,201,199,61,Portland/Corpus/CityCreswell/000.jsonl:3,83f6b541499c158776b0dbb52228fbcf8cc85d5f60eff9103c6af2d428004d76
+Creswell,archive,PlansCreswell,14,5,5,5,5,Portland/Corpus/PlansCreswell/000.jsonl:10,767af541ba840a89c8f1cc8b60d5341f0d5c90c4ad537bd3e162a54bf609e22d
+Creswell,transport,TransportCreswell,1,1,1,1,1,Portland/Corpus/TransportCreswell/000.jsonl:1,fd6180c231fa64c205ae7818f1bcc757ee40588d1cbac7837680fe38c46e91ed
+Culver,code,CityCulver,583,572,140,124,52,Portland/Corpus/CityCulver/000.jsonl:1,4adbf4dd8b066caf1624e5f115c341675cd68c647614b6791827a386b65ffd98
+Culver,archive,PlansCulver,2,1,1,1,1,Portland/Corpus/PlansCulver/000.jsonl:2,9593896032688e290b2de4920e090c78d8d096b500d9049b530730923148e25b
+Culver,transport,TransportCulver,1,1,1,1,1,Portland/Corpus/TransportCulver/000.jsonl:1,f979ec19735a3e6f92a43541d502884bfc29777c4eee60b3c827220558014283
+Dallas,code,CityDallas,1084,1083,91,108,33,Portland/Corpus/CityDallas/000.jsonl:2,7b793fe9b1240dc4a3d67806133e6366d5e98ffd66d775e4e95b957dbd9409af
+Dallas,archive,PlansDallas,24,4,4,4,4,Portland/Corpus/PlansDallas/000.jsonl:21,70ae650198e163e0ec38b75172aeb8cf6f22fc9a815242897416eded138034b8
+Dallas,transport,TransportDallas,1,1,1,1,1,Portland/Corpus/TransportDallas/000.jsonl:1,4f268925516c183a4afe47512b934fb152d181a3b6c179066e555ace4bfe1b4d
+Dayton,code,CityDayton,1087,1087,209,124,45,Portland/Corpus/CityDayton/000.jsonl:3,95d742714a556e078a962396b115a1a4854f824e6a32ac0ae9cd97c3f74ff15e
+Dayton,publication,LocalDayton,1,1,1,1,1,Portland/Corpus/LocalDayton/000.jsonl:1,db55619c39db3ca758a40ffbe1242363a0d1660f505da77b9be6b99818e00387
+Dayton,archive,PlansDayton,14,3,3,3,3,Portland/Corpus/PlansDayton/000.jsonl:12,16a9b79989fc46bad4420b6f7a2451b2a4bd1cab731486efab19558c0832d07b
+Dayville,expansion,CitySupplement/dayville,1,1,1,1,1,Metro/Expansion/Books/dayville.jsonl:1,6e45583e4fd8de22d46ac7c8bc015db31764fc26976e71e92a01eb97b141893b
+Dayville,archive,PlansDayville,5,2,2,2,2,Portland/Corpus/PlansDayville/000.jsonl:3,d19bd9e58c7f6d119c189e12172960d1af34e7fae86bbe74ee4a7da33d801969
+Dayville,transport,TransportDayville,1,1,1,1,1,Portland/Corpus/TransportDayville/000.jsonl:1,32ceeee414f13878898e09f3cfae6b8163853a7723cfb256dbfe7f27b6673eee
+Depoe Bay,code,CityDepoeBay,665,609,23,60,13,Portland/Corpus/CityDepoeBay/000.jsonl:4,ebbe96a143702a4c06dbc28c4187b864a9938673841b23e583b0ffac4405c60c
+Depoe Bay,archive,PlansDepoeBay,6,3,3,3,3,Portland/Corpus/PlansDepoeBay/000.jsonl:4,e6c89a9219778f6dc8344c0fd7e587477f5659b23632e17e99cba124953d8b12
+Depoe Bay,transport,TransportDepoeBay,1,1,1,1,1,Portland/Corpus/TransportDepoeBay/000.jsonl:1,c6c487972cd82a46b4f4dd45ff6719af11e80e5c49c08acaf69b2d853dd0206e
+Detroit,expansion,CitySupplement/detroit,653,653,222,147,79,Metro/Expansion/Books/detroit.jsonl:2,0b1a81053ab8d69813eefb67dba5887ac4f28ebe89597cd18fb378fb65109a64
+Detroit,publication,LocalDetroit,1,1,1,1,1,Portland/Corpus/LocalDetroit/000.jsonl:1,1c36992116d5b0310b88c4c200e07b18c409ff85b9aef05da24dfa57ead23401
+Detroit,archive,PlansDetroit,4,3,3,3,3,Portland/Corpus/PlansDetroit/000.jsonl:1,331659ceb1ab8a6a1444082d6fc15bdfb3b6ed661f9f6c0c6945122faa584281
+Detroit,transport,TransportDetroit,1,1,1,1,1,Portland/Corpus/TransportDetroit/000.jsonl:1,87a8aafd1514f9fb252259347cc2fb7ac78fddce38c8f43cce447202e49d3356
+Detroit,source,Metro/Expansion/Sources/detroit,222,222,209,161,157,Metro/Expansion/Sources/detroit.jsonl:1,338a62a435c4dc5395a3119de97769a7ff68cc8be356c92fe8e8ace0b65735dd
+Donald,expansion,CitySupplement/donald,254,254,73,19,13,Metro/Expansion/Books/donald.jsonl:63,d6a599c33d31595e39e5b8418461dd5d478979b9f524e6b638997d5ecce65046
+Donald,publication,LocalDonald,5,5,5,4,4,Portland/Corpus/LocalDonald/000.jsonl:1,e9a581aa655a86ec6c8f782af5a5bad3c2d0e8e62418665d71eb9aa17844ccca
+Donald,archive,PlansDonald,9,4,4,4,4,Portland/Corpus/PlansDonald/000.jsonl:1,02620a5ad4b46bbe01808ead49e5e8c76f888f0c2e381208e33ff972c69d148a
+Donald,transport,TransportDonald,1,1,1,1,1,Portland/Corpus/TransportDonald/000.jsonl:1,6521699a08f3ba97ad8c75b135c278de0fcf092058a6f8e60ff64b787057b0db
+Drain,code,CityDrain,713,660,26,20,11,Portland/Corpus/CityDrain/000.jsonl:4,64562295bc94200682041997ed924ef2a7188da0c5eb076128a70126b2ab24a8
+Drain,archive,PlansDrain,2,0,0,0,0,,7f89ce72eeeaf3473b4124cd75ed5339ed92c363a79b701883594c7d6fc863fc
+Drain,transport,TransportDrain,1,1,1,1,1,Portland/Corpus/TransportDrain/000.jsonl:1,634f438ba9ae18a49893147a3c28a66bd7cb8ae404d12ef6bb71ff285b483203
+Dufur,expansion,CitySupplement/dufur,68,68,37,14,12,Metro/Expansion/Books/dufur.jsonl:2,a3fd43a1f8574eb61d5337bb903591d65c9fb7aa8379d88c6f82058acbd025e1
+Dufur,archive,PlansDufur,1,1,1,1,1,Portland/Corpus/PlansDufur/000.jsonl:1,10897f4f480dece5694fae1965b0324cd6026c4aac904db78873f607c54be97a
+Dufur,transport,TransportDufur,1,1,1,1,1,Portland/Corpus/TransportDufur/000.jsonl:1,e5816d2565110723635bda165660e5e312625f9ba9388a98698a70a0a2dfe238
+Dufur,source,Metro/Expansion/Sources/dufur,1,1,1,1,1,Metro/Expansion/Sources/dufur.jsonl:1,4c7557a96d54b0bbd7447f1181ef373320dc7a1b6552c1134c944880be754cd7
+Dundee,code,CityDundee,1030,1015,162,181,59,Portland/Corpus/CityDundee/000.jsonl:59,750375b876c1d028099bf0a7e8dd0e217a6e8be6a3820a0bd2038e3cdae44e40
+Dundee,archive,PlansDundee,34,3,3,3,3,Portland/Corpus/PlansDundee/000.jsonl:32,778186aff7ff4e52f23bd93b42a9f169608efbd1414be28236a5fcbe279adfe9
+Dundee,transport,TransportDundee,2,2,2,2,2,Portland/Corpus/TransportDundee/000.jsonl:1,a1e8cd42da49aca50bf35a7fc5316181f9c40ae97191333568fba30bb61e55e6
+Dunes City,expansion,CitySupplement/dunes-city,153,153,97,28,22,Metro/Expansion/Books/dunes-city.jsonl:9,a2f8c8c0d903d7f4366289c6c644a50d24d466333ea3d03aab6f3ccec251dfae
+Dunes City,publication,LocalDunesCity,3,3,3,2,2,Portland/Corpus/LocalDunesCity/000.jsonl:1,0d6bb8ca519443876ad173b9ca5d64cfcfe94f828a34a52f8004ff02bbeeda8f
+Dunes City,archive,PlansDunesCity,11,3,3,3,3,Portland/Corpus/PlansDunesCity/000.jsonl:7,91e831d5a18d66eec65286f0759fa5ff34f013df6b1f3884148fc2c19d600238
+Dunes City,transport,TransportDunesCity,1,1,1,1,1,Portland/Corpus/TransportDunesCity/000.jsonl:1,1e4941c6df306676942790c19b339f73bc2eb5ecca78e6026f35595a8bacfa7d
+Durham,expansion,CitySupplement/durham,813,813,142,96,36,Metro/Expansion/Books/durham.jsonl:11,353987bcbd162403c31b2199f0a3e959f4a6b3651eeb835dae9e6b8171343117
+Durham,publication,LocalDurham,22,21,21,21,21,Portland/Corpus/LocalDurham/000.jsonl:2,65bca992c9e1bd596d5f0ae3306e48146d0ce3e29c52534323129b56b5525142
+Durham,archive,PlansDurham,14,4,4,4,4,Portland/Corpus/PlansDurham/000.jsonl:9,89ea22ac7e9905ca976cedbcc694368694314861ecc95e96374ec649b6308fca
+Durham,transport,TransportDurham,1,1,1,1,1,Portland/Corpus/TransportDurham/000.jsonl:1,400d056466717a62f0bb9db020d237e97c99e3bcb6a9a689d9d1a4f7868d922e
+Eagle Point,code,CityEaglePoint,1491,1316,227,189,71,Portland/Corpus/CityEaglePoint/000.jsonl:3,bc83c923dbed9c0b5de8aae5ebc9dc8ceed01389f0b17f5e9c7dded30d9d7be5
+Eagle Point,archive,PlansEaglePoint,20,1,1,1,1,Portland/Corpus/PlansEaglePoint/000.jsonl:20,019a88ad0299fdde15c6d0f40d8476921e9a6c83472f01da0ea468110a34df1c
+Eagle Point,transport,TransportEaglePoint,1,1,1,1,1,Portland/Corpus/TransportEaglePoint/000.jsonl:1,29c62669ab7a9ba323c767a14621206426a7df81f74dd2461ecbc316bb6e83b4
+Echo,expansion,CitySupplement/echo,207,207,32,48,18,Metro/Expansion/Books/echo.jsonl:3,94a2c0a295a897441b64b127eb864780b5aae8fc7e791fdd0ab2584a3fba7b35
+Echo,publication,LocalEcho,9,9,9,9,9,Portland/Corpus/LocalEcho/000.jsonl:1,247a2b2745e46f36146fd6158919a052560950c6ddeb7e8f115a9c1ad5422f3f
+Echo,archive,PlansEcho,8,5,5,5,5,Portland/Corpus/PlansEcho/000.jsonl:3,7c43c11ec07bb2746df68d7bafb504b9c0bedeed6a58f328f249bbb25e13351d
+Echo,transport,TransportEcho,1,1,1,1,1,Portland/Corpus/TransportEcho/000.jsonl:1,eabc2504199d97c189e48f147200285ebc3875ab70be64c7dcb8d278178eff09
+Elgin,expansion,CitySupplement/elgin,56,56,6,8,4,Metro/Expansion/Books/elgin.jsonl:14,cfc56ce63afc3c5af98d349dd4dc16bbde0ed4c2e0ca8f17b06eaffef9d29bda
+Elgin,publication,LocalElgin,1,1,1,1,1,Portland/Corpus/LocalElgin/000.jsonl:1,96a51e91765537d000ed70fd705ec3058cf7bad5e12668211c406babf8be5cbd
+Elgin,archive,PlansElgin,6,2,2,2,2,Portland/Corpus/PlansElgin/000.jsonl:4,58c8ae6435fcb4975e864975b390aabdbecd5d17534b02ab6405a70f5b6270c2
+Elgin,transport,TransportElgin,2,2,2,2,2,Portland/Corpus/TransportElgin/000.jsonl:1,8e33edb0fb10e7417b2c55be197d3564060a904f39da50878ba37e3780e2900a
+Elkton,expansion,CitySupplement/elkton,137,137,36,37,15,Metro/Expansion/Books/elkton.jsonl:5,27a72fdf16331d96f29019c7e3abaac0ade70436803dafffd5b1d72f0b608e23
+Elkton,publication,LocalElkton,1,1,1,1,1,Portland/Corpus/LocalElkton/000.jsonl:1,96390ac063a2005cb0aa871714d472984ccafa978488112f4a31de10afc68098
+Elkton,archive,PlansElkton,1,1,1,1,1,Portland/Corpus/PlansElkton/000.jsonl:1,80a0ea308352288a110a3577bdc72df10569380079427e7fa275202890a5b3fe
+Elkton,transport,TransportElkton,1,1,1,1,1,Portland/Corpus/TransportElkton/000.jsonl:1,4fb3452ad29d940e751382c384d019f3815aabb3192a98fef3c6447d61b63575
+Enterprise,code,CityEnterprise,907,834,237,152,70,Portland/Corpus/CityEnterprise/000.jsonl:13,6732cfc67e151c981b4283a26986de3f7bdaf15b1206b96c4481213d48446e21
+Enterprise,archive,PlansEnterprise,7,2,2,2,2,Portland/Corpus/PlansEnterprise/000.jsonl:6,ff30a6c2f1c3a87940e566c897fc6af23eac03cdbb59c2ba76641b336c146e68
+Enterprise,transport,TransportEnterprise,2,2,2,2,2,Portland/Corpus/TransportEnterprise/000.jsonl:1,d5d3baa7252660aa7f0733ab921785d7d3f098ab51e4776118a5b4ada7c37c8e
+Estacada,code,CityEstacada,988,988,93,131,30,Portland/Corpus/CityEstacada/000.jsonl:3,1b73619f1ca2c61f12b186c1f9012af889cbe3db52b73d9dbd54927b7d288673
+Estacada,publication,LocalEstacada,4,4,4,3,3,Portland/Corpus/LocalEstacada/000.jsonl:1,d68035c5d212374d4942a411823c4c186b9a2e1be64b6630afbd3aa5ed6c76f9
+Estacada,archive,PlansEstacada,37,3,3,3,3,Portland/Corpus/PlansEstacada/000.jsonl:35,57fa64dd39806493d5f46d4e0ef4e14818c58b27b890594678aeab07365c5456
+Estacada,transport,TransportEstacada,1,1,1,1,1,Portland/Corpus/TransportEstacada/000.jsonl:1,a02176d4fa69243c047a4ab15487b984b89b010ed7b083c230ad48cebadc42fb
+Eugene,code,CityEugene,1652,1584,316,250,78,Portland/Corpus/CityEugene/000.jsonl:2,43543d502f8d3ad6bfc159a3cb6456c884a7230eb543e783091d8052af41be20
+Eugene,archive,PlansEugene,60,5,5,5,5,Portland/Corpus/PlansEugene/000.jsonl:20,ada84ae9cecb64728336a9b8ddcfab75a3c0a447b7bc4d1cd2b19e3b6faf1e78
+Eugene,recovery,Metro/Recovered/CityEugene,69,69,1,11,0,Metro/Recovered/CityEugene.jsonl:66,1a1381178c6b5ffe4988a5e8b1df47fcd5fd703f413b49079bc7db1eabe0ccdd
+Eugene,locus,CityEugene,1687,1687,188,265,56,supplements/locus/LocusOR/CityEugene/000.jsonl:2,3d6e2dc525523c2e5fc6d9082ad41cf478bdb0de462518285d48660beeb58b6b
+Fairview,code,Fairview,1522,1336,282,211,76,Portland/Corpus/Fairview/000.jsonl:11,e97547e52cd2284ac7b1f36e5f0d1f4d7a11553cef3b33176391f1c1abb99c94
+Fairview,archive,PlansFairview,27,4,4,4,4,Portland/Corpus/PlansFairview/000.jsonl:18,e97d2add703da1e284acc72a7c18ac2819c8444d274884df867dd5b504f1b8ec
+Fairview,transport,TransportFairview,2,2,2,2,2,Portland/Corpus/TransportFairview/000.jsonl:1,d2fe7263aeccb0d1dc7492b8b99ee5e6684ddadfefd7ceab83a402ab3ee07440
+Falls City,code,CityFallsCity,563,495,18,25,8,Portland/Corpus/CityFallsCity/000.jsonl:34,85f1b1a9c77c3b8107962d7a147cf139e14fb09138ffef74c98b8432e55bcc2b
+Falls City,publication,LocalFallsCity,1,1,1,1,1,Portland/Corpus/LocalFallsCity/000.jsonl:1,26c0127c8b22c5e9fcc929f3d3e7a82e1a286253b06364a382abbd3267ae33ff
+Falls City,archive,PlansFallsCity,4,1,1,1,1,Portland/Corpus/PlansFallsCity/000.jsonl:4,7837d2e3b65a3350645bdf6da32e4f1d8a207be1dde3212cd03b222901b2823d
+Falls City,transport,TransportFallsCity,1,1,1,1,1,Portland/Corpus/TransportFallsCity/000.jsonl:1,393f77c45f6f22f4c1424ede95ff3e06b0a8e49b37c36ad754421deb9ea02e23
+Florence,code,CityFlorence,1465,1465,1465,194,194,Portland/Corpus/CityFlorence/000.jsonl:20,d5209fb21b1ae533b8296e4f3e7485f38af03efc1ddcb11d583098a4ed6ca21d
+Florence,publication,LocalFlorence,2,2,2,1,1,Portland/Corpus/LocalFlorence/000.jsonl:1,c47b77fde2c792ce798163d0e6487c63196f9842b5313ac67070facbd811091b
+Florence,archive,PlansFlorence,35,6,5,5,5,Portland/Corpus/PlansFlorence/000.jsonl:30,ed3eaf54ed43676deadc7ce3321c92081db4dac40ef350a5e2f175940a274ef0
+Florence,transport,TransportFlorence,1,1,1,1,1,Portland/Corpus/TransportFlorence/000.jsonl:1,8b3a7b29915156fd7513b0f43cb251e35a013f7f9fbfad08ad59e962b02085f6
+Forest Grove,code,ForestGrove,797,797,33,31,9,Portland/Corpus/ForestGrove/000.jsonl:2,983f19751524ddf40fedafec5372506bcfde4478907984780ae43bdafa76181d
+Forest Grove,archive,PlansForestGrove,14,1,1,1,1,Portland/Corpus/PlansForestGrove/000.jsonl:14,da530bdd3ce3d4e4de9117725bd7aea7f56368bf0cf0aaa05e7964f865cace6c
+Forest Grove,transport,TransportForestGrove,1,1,1,1,1,Portland/Corpus/TransportForestGrove/000.jsonl:1,d3990e7364b417f72b27bcd2e6eb179b2f7edb466a410770663220f169631830
+Fossil,expansion,CitySupplement/fossil,114,114,46,28,22,Metro/Expansion/Books/fossil.jsonl:1,f75b40f4be4da95739c37a3712c697e65a72c8c621e90bcd09b2f6eb92b0b743
+Fossil,publication,LocalFossil,6,6,6,6,6,Portland/Corpus/LocalFossil/000.jsonl:1,d5613fae0f7078a8a0184afdfdbbeb9deb4ca4a895f7c5ef243fb60fa7bf2497
+Fossil,archive,PlansFossil,4,2,2,2,2,Portland/Corpus/PlansFossil/000.jsonl:3,e22d9ade5245d2ae2f800c937e2d14fa78badeecaa318b0b63a7242c8bf69b57
+Fossil,transport,TransportFossil,1,1,1,1,1,Portland/Corpus/TransportFossil/000.jsonl:1,4d2d1f804eceefe63b34dfa2cf48534af233ef54738f90a4deac52a38db66eb6
+Garibaldi,code,CityGaribaldi,1146,962,203,175,76,Portland/Corpus/CityGaribaldi/000.jsonl:6,ffcbeed1763b24b92808403370d5f71cc05943dd54138341ff77b37baf6f6a23
+Garibaldi,publication,LocalGaribaldi,20,20,18,2,2,Portland/Corpus/LocalGaribaldi/000.jsonl:3,16ba58d643b6456f975c841343c7b4658fa74b0707db8ee97740188d888159f2
+Garibaldi,archive,PlansGaribaldi,6,4,4,4,4,Portland/Corpus/PlansGaribaldi/000.jsonl:3,f2ae7f01d798aa90a43be0089de7c74e1bd51c5300156a3eb8caa8be53fc2e3f
+Garibaldi,transport,TransportGaribaldi,1,1,1,1,1,Portland/Corpus/TransportGaribaldi/000.jsonl:1,34a1bd291b3e07e4d78e5d4c891eb99f86196efb9442f7a620160940d5e93ffa
+Garibaldi,locus,CityGaribaldi,1023,1023,258,163,79,supplements/locus/LocusOR/CityGaribaldi/000.jsonl:6,90f93002a71ab194613c8855368e2364123f2a251422cb953885c28be5965ebc
+Gaston,expansion,CitySupplement/gaston,194,194,107,12,6,Metro/Expansion/Books/gaston.jsonl:52,b1aedc6023712dc0c957f6afb0e6207ffe2861dbb0aa9ab3012f648f7ea978bd
+Gaston,publication,LocalGaston,8,8,8,7,7,Portland/Corpus/LocalGaston/000.jsonl:1,6b4b7ac5b444b03704e7408e78a9fb3347afc41aabcf8f7c2fd7ac123f7dbd7c
+Gaston,archive,PlansGaston,7,7,7,7,7,Portland/Corpus/PlansGaston/000.jsonl:1,567c785d7f45896ea1f76b29a1604e9f466ba780c70f168fb4b2d82b8486aab1
+Gaston,transport,TransportGaston,1,1,1,1,1,Portland/Corpus/TransportGaston/000.jsonl:1,70fa2a2eb79858dcebb7fb564d9936e4d1b59b3451113ed86a65207e76e6bfe8
+Gaston,source,Metro/Expansion/Sources/gaston,1,1,1,1,1,Metro/Expansion/Sources/gaston.jsonl:1,25a646590a247f7f94f363b556c58c9cfac7abafff746380b817d2de5ad17206
+Gates,expansion,CitySupplement/gates,500,500,250,84,63,Metro/Expansion/Books/gates.jsonl:1,bda8502e7543c59959a7f4232a7f94373fea93bcbd4ac19a292d104674fba36a
+Gates,publication,LocalGates,2,2,2,2,2,Portland/Corpus/LocalGates/000.jsonl:1,387aab0a90837ccfa90dc47a984a212709c07ff1336adbcba6d9f9b961b27fbc
+Gates,archive,PlansGates,2,2,2,2,2,Portland/Corpus/PlansGates/000.jsonl:1,6932d95dddf9971a89ecdeb87674cf6c3d0bca3dc0d4aa5efae0bb773b1b3277
+Gates,transport,TransportGates,1,1,1,1,1,Portland/Corpus/TransportGates/000.jsonl:1,f2f8d8673f028fb05f57de5fc658cf1ba4c213c74fda3111d5200b5405e77f58
+Gearhart,expansion,CitySupplement/gearhart,338,338,45,46,14,Metro/Expansion/Books/gearhart.jsonl:1,72afff6ec29f8301aa948e04addb59c201453bf93cc3a0d504464b188aa95548
+Gearhart,archive,PlansGearhart,5,3,3,3,3,Portland/Corpus/PlansGearhart/000.jsonl:1,16367a61d74db7f67a1dbb22ac416b18fb2d0873d1641d6b3b29305c795d372d
+Gearhart,transport,TransportGearhart,1,1,1,1,1,Portland/Corpus/TransportGearhart/000.jsonl:1,bccc1998d30b3c9c65909aa8eb1bf3ff54eb8d9ade48eb84d444201c1c90b899
+Gearhart,source,Metro/Expansion/Sources/gearhart,4,4,3,2,2,Metro/Expansion/Sources/gearhart.jsonl:3,906677abf395ea7ce0d1c322119fd148ff8eccc8ba1633427e0e82d9d9cd346d
+Gervais,code,CityGervais,758,440,68,64,28,Portland/Corpus/CityGervais/000.jsonl:59,d25bf279939201664cc2fd662d50db7ff6a5094fb1eeb5150903eda1c6fc93a2
+Gervais,archive,PlansGervais,5,1,1,1,1,Portland/Corpus/PlansGervais/000.jsonl:3,cc0291147747d3eff4fb07d852a80dd8b2941340d655567d975d84b8630b663a
+Gervais,transport,TransportGervais,1,1,1,1,1,Portland/Corpus/TransportGervais/000.jsonl:1,532a02a463cf3467823f29d86cf8bc48d38a3ec5b962a8105061efcd804b37a6
+Gervais,recovery,Metro/Recovered/CityGervais,252,252,33,37,9,Metro/Recovered/CityGervais.jsonl:2,5181c677f36e6ad9e673cd37632ed3265fa14335739ddf3fa5196e0a6f8a934b
+Gladstone,code,Gladstone,80,80,10,25,5,Portland/Corpus/Gladstone/000.jsonl:22,34da24bf2f10e97b6719f56a3818629d901c00dfac3b7ae6860db8d9c0fef7e8
+Gladstone,archive,PlansGladstone,15,1,1,1,1,Portland/Corpus/PlansGladstone/000.jsonl:15,b5c6f0f8066796b05160058bc662d46cf0348bec6019e6e1af990b5331c5d244
+Gladstone,transport,TransportGladstone,1,1,1,1,1,Portland/Corpus/TransportGladstone/000.jsonl:1,2a8db33a02128b2159ad5e07f37fc484eb644381ce71b75594dd0b3a45128491
+Glendale,code,CityGlendale,535,496,32,63,15,Portland/Corpus/CityGlendale/000.jsonl:1,2bfe86785f9262a15bb206ddc6a9ea5ba0e4912cd329e4269de354b391164095
+Glendale,archive,PlansGlendale,6,3,3,3,3,Portland/Corpus/PlansGlendale/000.jsonl:4,1a98c97f496c225b125b268d2053e3c7bb56aa300fe583349e9dbcde4d9c4fcd
+Glendale,transport,TransportGlendale,1,1,1,0,0,Portland/Corpus/TransportGlendale/000.jsonl:1,c143d1b88277b52ab8eb277fb69ab44d21cace0c83f6d201e06e358170a463e3
+Gold Beach,expansion,CitySupplement/gold-beach,328,328,172,69,56,Metro/Expansion/Books/gold-beach.jsonl:2,ee210da891f8baac69cd8f514fb280041da11189b3569a8acdf4f3a287c18494
+Gold Beach,publication,LocalGoldBeach,3,3,3,3,3,Portland/Corpus/LocalGoldBeach/000.jsonl:1,3b0fe1d90b0af22c737596656c2ca500345cf89b9a3225fa96aab2daa0490d9d
+Gold Beach,archive,PlansGoldBeach,5,3,3,3,3,Portland/Corpus/PlansGoldBeach/000.jsonl:3,0aae33a7e52885535bd5531d0cbe8e71897620ddfe26fb2bb1fde3772962589d
+Gold Hill,expansion,CitySupplement/gold-hill,641,641,73,97,23,Metro/Expansion/Books/gold-hill.jsonl:5,7ef7e7f83af8bdfea8f11a618c160d81c49d53e073395d6cbdfe839cbb513bd3
+Gold Hill,publication,LocalGoldHill,126,121,46,57,36,Portland/Corpus/LocalGoldHill/000.jsonl:1,17674151a3a7081402b698c670c356a92a8a84f05619258423288a548f85fb4d
+Gold Hill,archive,PlansGoldHill,2,0,0,0,0,,831ea4911a5e44b80580dd0d2acbe72fc998c92c9800c7dd8639f0eba87371de
+Gold Hill,transport,TransportGoldHill,1,1,0,1,0,,bc98fe7cf02aeaa95b512613feab90722d4795fac540d96facd342e492f2900f
+Grants Pass,expansion,CitySupplement/grants-pass,955,955,473,167,103,Metro/Expansion/Books/grants-pass.jsonl:1,aaf1b44643adee63c346aeca1f5812e9efbecc49040a234da9e7e966e35ad707
+Grants Pass,archive,PlansGrantsPass,57,4,4,4,4,Portland/Corpus/PlansGrantsPass/000.jsonl:24,a8ed80fe7dd25db52209689f3370b290c7a17823940a3f5c35f5290780c8b8ac
+Grants Pass,source,Metro/Expansion/Sources/grants-pass,11,11,11,10,10,Metro/Expansion/Sources/grants-pass.jsonl:1,4213f092856b7f6f28cc7f4fdd2685418a076bbe9e489175df9b7e2ea0ccb147
+Grass Valley,expansion,CitySupplement/grass-valley,23,23,7,5,4,Metro/Expansion/Books/grass-valley.jsonl:4,762f71b07381f2100e0f125929fed0e15b2f63facee2b69f0dd77898212d9ced
+Grass Valley,archive,PlansGrassValley,4,2,2,2,2,Portland/Corpus/PlansGrassValley/000.jsonl:2,f1831830178b44ea9e34ffcbf0f9e7ed8252840c73600ff28e1585505b634907
+Grass Valley,transport,TransportGrassValley,1,1,1,1,1,Portland/Corpus/TransportGrassValley/000.jsonl:1,82d0bab551f6f78f7247266d132f7b0be502ecd78e5afa8c42c07ca0b4cf8b34
+Greenhorn,expansion,CitySupplement/greenhorn,20,20,3,2,0,Metro/Expansion/Books/greenhorn.jsonl:6,86c001525054a012142a1fefe81723895936185a95d8e0ffcd77e7cb79057ce1
+Greenhorn,publication,LocalGreenhorn,1,1,1,1,1,Portland/Corpus/LocalGreenhorn/000.jsonl:1,b44efa1c152affe874abba9cae76e56fb64eee777003a92abf788219c89d739b
+Greenhorn,transport,TransportGreenhorn,1,1,0,1,0,,3c87c1501dd1bc7b8657213d0ed86624a653833b80796fae5a6c9c103ed85487
+Greenhorn,source,Metro/Expansion/Sources/greenhorn,1,1,1,1,1,Metro/Expansion/Sources/greenhorn.jsonl:1,57e654a5e09c0501e2a74bb1e25ca9480f86dd93a2972583bcf20db2582bc267
+Gresham,code,Gresham,12,12,12,12,12,Portland/Corpus/Gresham/000.jsonl:1,0f71ab7bd65dcbc94d77b00b1e5a097abd04b656fc260eb21fdfee44cc8bdfa0
+Gresham,archive,PlansGresham,70,5,5,5,5,Portland/Corpus/PlansGresham/000.jsonl:66,801cdf210ac96ee1785506b1548111eb929e2d1f50322b714f0450f62fa675b4
+Gresham,transport,TransportGresham,1,1,1,1,1,Portland/Corpus/TransportGresham/000.jsonl:1,0e80b155f14425f6652acf2cfb1947a1ffff1277f8ead1e74d6e71ab919c01c6
+Gresham,related,GreshamSections,1085,1085,481,217,139,Portland/Corpus/GreshamSections/000.jsonl:2,295944704c1a53e72a53e559d37d6ca40e72b24c2a157e5206b1c225c1641223
+Haines,expansion,CitySupplement/haines,61,61,21,12,7,Metro/Expansion/Books/haines.jsonl:3,6e0856d779f852d8144698159eee9df288d55c908bb1e7fae4d34e6f9af5af00
+Haines,publication,LocalHaines,1,1,1,1,1,Portland/Corpus/LocalHaines/000.jsonl:1,1dc96125d51d9b6804f486ad6b64a4ab88eef5f70bb6987412c51c89a87ef818
+Haines,archive,PlansHaines,2,2,2,2,2,Portland/Corpus/PlansHaines/000.jsonl:1,d846d45f271e95633d47adb57fbebb4bf6894102faa471b0c135eb404491464e
+Haines,transport,TransportHaines,1,1,1,1,1,Portland/Corpus/TransportHaines/000.jsonl:1,7c07d16774d05a882a980ab877ab9037b712544f3c740a4e4470da4be5b50b0a
+Haines,source,Metro/Expansion/Sources/haines,2,2,2,2,2,Metro/Expansion/Sources/haines.jsonl:1,d470beea69ad2344445e57f0f04b51ec1c19472a168f5529f5a82d3d57fd78a0
+Halfway,code,CityHalfway,5,5,5,5,5,Portland/Corpus/CityHalfway/000.jsonl:1,06598083d1a95f92b5f9b47f700406fac751170778d2a31d5b89f95d34474c2a
+Halfway,publication,LocalHalfway,4,4,4,4,4,Portland/Corpus/LocalHalfway/000.jsonl:1,809e50ddde5b53c83d1a12feb780a14caf8bf086c8e6aebe4871316ee78f266a
+Halfway,archive,PlansHalfway,7,2,2,2,2,Portland/Corpus/PlansHalfway/000.jsonl:6,84dd99ef53cf5825108fa1cef0ef03ffcb7df101df170986c18bc97630aaecd2
+Halfway,transport,TransportHalfway,1,1,1,1,1,Portland/Corpus/TransportHalfway/000.jsonl:1,b7dab1fd30a30afa97053308889d50eac0cd1df9118bae2147761979527cf7fb
+Halsey,code,CityHalsey,842,711,154,130,55,Portland/Corpus/CityHalsey/000.jsonl:9,976279fbd554ad7857c0c33c69d3d84072d3b635845b028677aadc77e90f8d1b
+Halsey,publication,LocalHalsey,1,1,1,1,1,Portland/Corpus/LocalHalsey/000.jsonl:1,6345713147c8470ca462b84e4b08c7e216ab54331fc9801c2ecfd8bbdfb54ff0
+Halsey,archive,PlansHalsey,3,0,0,0,0,,75b87f4d6220f544ceb1192161c011a006d9f40fbe42f6e6f5793505fb9dd923
+Halsey,transport,TransportHalsey,1,1,1,1,1,Portland/Corpus/TransportHalsey/000.jsonl:1,8ffaa31fd6ddcbe66906fcadcdb53cfc2681b09bdc3056060d0756899233f252
+Happy Valley,code,HappyValley,949,824,147,174,56,Portland/Corpus/HappyValley/000.jsonl:1,2cf3990973f5883ea9107c797278ef6f8f2b85e94741a2ea99959d593274073d
+Happy Valley,archive,PlansHappyValley,103,2,2,2,2,Portland/Corpus/PlansHappyValley/000.jsonl:102,bfb38fabec57b5e3166d4d0ebb0fe7c198b3f2d85903d1a20f3be9515bd19af2
+Happy Valley,transport,TransportHappyValley,1,1,1,1,1,Portland/Corpus/TransportHappyValley/000.jsonl:1,5cfc823ef96c56c65130a29d2514e16d811400847eb5482413e1a0a0492e5017
+Harrisburg,code,CityHarrisburg,977,867,172,151,55,Portland/Corpus/CityHarrisburg/000.jsonl:1,b97e755a0e5a5a63e5aa53c385dc8feebf81758a68082ca7b7b331c18690be85
+Harrisburg,archive,PlansHarrisburg,12,2,2,2,2,Portland/Corpus/PlansHarrisburg/000.jsonl:11,49eec4f3162b0f7527d524186b518d18189643fdd199af394f644ea0679f48f7
+Harrisburg,transport,TransportHarrisburg,1,1,1,1,1,Portland/Corpus/TransportHarrisburg/000.jsonl:1,66f670c8a88cd09db27c2aa54f266f41fe5d9444b13fc0da27d400151801b94a
+Helix,expansion,CitySupplement/helix,9,9,6,6,3,Metro/Expansion/Books/helix.jsonl:1,976b817064b2d60566052c87d5c7bbe3097bd9a7af4774b7576ea99231328f46
+Helix,archive,PlansHelix,2,2,2,2,2,Portland/Corpus/PlansHelix/000.jsonl:1,586f5a5ac9ce0284f48df49dd1e65a934430d11634761e3352b224a3ecfab39a
+Helix,transport,TransportHelix,1,1,1,1,1,Portland/Corpus/TransportHelix/000.jsonl:1,a69cee70db01dbf522e344e86986ee8dfc962483dd39547e2149c50475418478
+Heppner,code,CityHeppner,588,569,86,102,45,Portland/Corpus/CityHeppner/000.jsonl:5,3c22ceb29b9959730da3254ccc2fe70a5b259e77749bda2074459913dac47abf
+Heppner,archive,PlansHeppner,3,2,2,2,2,Portland/Corpus/PlansHeppner/000.jsonl:1,0cf0b92c0d2832ebd576f78fc334d774ca05dca702410d862f3c418d39d7ea4c
+Heppner,transport,TransportHeppner,1,1,1,1,1,Portland/Corpus/TransportHeppner/000.jsonl:1,9c5db3ee33f44992a4b63926b1adade8ecad5b68fe7ef27b5c56f0d9887c6754
+Heppner,locus,CityHeppner,339,339,68,78,39,supplements/locus/LocusOR/CityHeppner/000.jsonl:1,e1d2b24fe97f042a40613b33d065020a68fe7c512afcef09f36858bee1f4e60d
+Hermiston,code,CityHermiston,1292,1111,128,200,52,Portland/Corpus/CityHermiston/000.jsonl:5,1ace2b56d68d3d3b2b4084188b46bddc5f3993360d36db136b01117f44748796
+Hermiston,archive,PlansHermiston,24,1,1,1,1,Portland/Corpus/PlansHermiston/000.jsonl:24,68a3974dd2990d3da79da8fcb55df7f939c00f643635a9f52af00f5e8d3a9dc3
+Hermiston,transport,TransportHermiston,2,2,2,2,2,Portland/Corpus/TransportHermiston/000.jsonl:1,589680c8bcf34c7fe4bd9e4d9b3c5409f30e1d9367490799e0a83edfd72f1f9f
+Hermiston,locus,CityHermiston,746,746,122,159,55,supplements/locus/LocusOR/CityHermiston/000.jsonl:1,578ee5be815ef8b61ef5d9f59b0f0b07eee434e49851a591bb8c1a2b3dfc8bb4
+Hillsboro,code,Hillsboro,1008,375,23,48,11,Portland/Corpus/Hillsboro/000.jsonl:2,a73bb157ad0b2a61e9e4526113406c729dc322db9a07d3e1bd55d43f87968696
+Hillsboro,archive,PlansHillsboro,98,6,6,6,6,Portland/Corpus/PlansHillsboro/000.jsonl:1,44a7269648500a2b2e73f1037da575dfad4627a676067c8f377cff34dd2b4ef4
+Hillsboro,transport,TransportHillsboro,2,2,2,2,2,Portland/Corpus/TransportHillsboro/000.jsonl:1,d8856cbc6935bf29c5e4dd2ab985ee93a1f56e58d475e3b80f5df1e412583124
+Hillsboro,recovery,Metro/Recovered/Hillsboro,507,507,47,76,11,Metro/Recovered/Hillsboro.jsonl:76,0ca010725cb3a0470e5dd906cba4b8f03a27669a5b848bbaf685a03178d9a43c
+Hillsboro,locus,CityHillsboro,1233,1233,185,123,28,supplements/locus/LocusOR/CityHillsboro/000.jsonl:16,bb33efd975aff9bb41d3b14eef27ee19a8cb31779d012e08043afa2908ed3b8d
+Hines,code,CityHines,814,383,58,76,25,Portland/Corpus/CityHines/000.jsonl:3,4c511dfbbce8f38c8e3482fc13f9cad911c1a5ee0c3e239424350f16bfc770c1
+Hines,archive,PlansHines,7,3,3,3,3,Portland/Corpus/PlansHines/000.jsonl:3,42ebacaddeb712d202de831b5b95065bbf887497e299fc96831d087a79b07008
+Hines,transport,TransportHines,1,1,1,1,1,Portland/Corpus/TransportHines/000.jsonl:1,51fcba7b6ef42e13b2ccfe1728751268a8048609eada9f8a5cdfe266e6ba956d
+Hines,recovery,Metro/Recovered/CityHines,328,328,15,39,6,Metro/Recovered/CityHines.jsonl:2,7a8f251c0f185557d539f002382a02eda87766fc5723d23227e3bd844e32dd36
+Hood River,expansion,CitySupplement/hood-river,258,258,61,55,23,Metro/Expansion/Books/hood-river.jsonl:4,cc644717eb1cb69bd5a170615735bdae0101844711c3fe1a7d727bd55fca777e
+Hood River,publication,LocalHoodRiver,1,1,1,1,1,Portland/Corpus/LocalHoodRiver/000.jsonl:1,101adaa64223eda8780da86abfa48c70efeb380a12b2f461508127d6b8db3fbd
+Hood River,archive,PlansHoodRiver,55,4,4,4,4,Portland/Corpus/PlansHoodRiver/000.jsonl:36,53c9e727fbb142baee5bb3657e3bc808a6262d6a09fa242ac6b9eb1fafbdd534
+Hood River,transport,TransportHoodRiver,1,1,1,1,1,Portland/Corpus/TransportHoodRiver/000.jsonl:1,8c1a23790728a403669e07b17054e3d88760cb575d95456ebdfa3dac2a18e18c
+Hood River,source,Metro/Expansion/Sources/hood-river,248,248,55,53,21,Metro/Expansion/Sources/hood-river.jsonl:30,17ab79db9ac44a1177b4bcafce95a09fb33d4e0a46175798207cdc6aeb0c1ad3
+Hood River,locus,CityHoodRiver,1252,1252,173,177,58,supplements/locus/LocusOR/CityHoodRiver/000.jsonl:3,7e1617b195f3becdb0023425f6ab42c23dd40dcbf9793de37ae65557e2ae4c29
+Hubbard,code,CityHubbard,929,797,152,134,56,Portland/Corpus/CityHubbard/000.jsonl:12,3182ec82a3dce298da8e1ca1087ce4caa38fce76e5a048a85dba0e89dd82c6c3
+Hubbard,archive,PlansHubbard,14,3,3,3,3,Portland/Corpus/PlansHubbard/000.jsonl:12,1d30575de33a476fd34f7bdeedadebc6933a84970983c15ce5f23fa4f6f4e03b
+Hubbard,transport,TransportHubbard,1,1,1,1,1,Portland/Corpus/TransportHubbard/000.jsonl:1,35b93c940a2a04149ec8540a57132287389e7482db000fb6fa983b109c908b40
+Huntington,expansion,CitySupplement/huntington,684,684,155,64,34,Metro/Expansion/Books/huntington.jsonl:1,4a60cb8b5fd1fefaf1f863b98298000652ab01aa7ed93d4a233ad02fba5340e4
+Huntington,archive,PlansHuntington,1,1,1,1,1,Portland/Corpus/PlansHuntington/000.jsonl:1,e68ccbae7de46d990088863da3b5f9b357630259b282079066559c026f03e8ca
+Huntington,source,Metro/Expansion/Sources/huntington,9,9,9,9,9,Metro/Expansion/Sources/huntington.jsonl:1,861a56c02eb6b92a29773c1b7e9b30b93eed093d3076f7f957dd87afc5829cf3
+Idanha,expansion,CitySupplement/idanha,161,161,19,15,8,Metro/Expansion/Books/idanha.jsonl:1,adb0cfeb7cd16b0b45538a99dbb9d5dcd0e0ab4dbdf291e837eb2960dc277231
+Idanha,publication,LocalIdanha,2,2,2,2,2,Portland/Corpus/LocalIdanha/000.jsonl:1,395ac4dcf7c017be06b58c0a57a1d6b9a4750c75f711bf79d8ffa20bae8e7146
+Idanha,archive,PlansIdanha,3,3,3,3,3,Portland/Corpus/PlansIdanha/000.jsonl:1,b79dfa9b5ef86c005da4df4d7e73e97c948d705586132a778ce9081ce45f8610
+Idanha,transport,TransportIdanha,2,2,2,2,2,Portland/Corpus/TransportIdanha/000.jsonl:1,35ad74aad255c985a38934612024c12e1eda04a738c09dd75c2feadd52e9d634
+Imbler,expansion,CitySupplement/imbler,1,1,1,1,1,Metro/Expansion/Books/imbler.jsonl:1,a044d1fdf1cb594b9ee1c7a936318021c71b21fe9a7d76bc75fccdb5c241a0a3
+Imbler,archive,PlansImbler,3,2,2,2,2,Portland/Corpus/PlansImbler/000.jsonl:2,e9bf478024ca56199681faabb58bf277f4f3151cec8f441685389d992e2fbe1a
+Imbler,transport,TransportImbler,2,2,2,2,2,Portland/Corpus/TransportImbler/000.jsonl:1,43380722c8f6182e630a4cb6f8c5a58bafbb7f08e780d9abfb7233098b14eb77
+Independence,code,CityIndependence,1432,1311,191,229,61,Portland/Corpus/CityIndependence/000.jsonl:1,58280fb1880261f3d62dc1a69bead6e0d3fdcaf678c4500039ab50385f3d4306
+Independence,publication,LocalIndependence,33,33,26,20,16,Portland/Corpus/LocalIndependence/000.jsonl:1,60dc92e3416e94f566435f0c212928addafa28f5ca56ad5646813d00f067091e
+Independence,archive,PlansIndependence,14,4,4,4,4,Portland/Corpus/PlansIndependence/000.jsonl:11,b7342f4ae845a687e1d285039cf49bd2c75ba120905df1285a313cf3f78459c6
+Independence,transport,TransportIndependence,1,1,1,1,1,Portland/Corpus/TransportIndependence/000.jsonl:1,5ecf28ebbfcc3493b76634c9ebb3496f1932d4e0b002abb37167f943f5a98c89
+Ione,expansion,CitySupplement/ione,137,137,9,7,2,Metro/Expansion/Books/ione.jsonl:6,6a88d8bd37a15bd2f3e43608b561b7ad93904e70447d16a6f34ccd7ffe2d77a7
+Ione,publication,LocalIone,1,1,1,1,1,Portland/Corpus/LocalIone/000.jsonl:1,5d232a73d55a91ae9f8d4696b593c05f840251e78150283b004b2b969d39e534
+Ione,archive,PlansIone,3,2,1,2,1,Portland/Corpus/PlansIone/000.jsonl:3,b87f52507eb9a701b7d890c8ac841820b4e5149700ddec254ac0aa9eaf971a4f
+Ione,transport,TransportIone,1,1,1,1,1,Portland/Corpus/TransportIone/000.jsonl:1,ca27969ba37ca9a8f9745a9db35dd27fc636f6e6039f8b13ce13a2cb98a4f610
+Irrigon,code,CityIrrigon,10,9,9,9,9,Portland/Corpus/CityIrrigon/000.jsonl:1,33a38a8f016b962ec0b3eb9990a432070810b54aee7b06254b646b059c5182ad
+Irrigon,publication,LocalIrrigon,182,182,181,132,131,Portland/Corpus/LocalIrrigon/000.jsonl:1,29bfd9a82d526623b22d79e55ab60a9224812559ffb5550716a674da6d5f6ec9
+Irrigon,archive,PlansIrrigon,8,1,1,1,1,Portland/Corpus/PlansIrrigon/000.jsonl:8,3abda84326e06dd1b4a316b046edebdca1099b6b2b855c62b6ce72defd567d4f
+Irrigon,transport,TransportIrrigon,1,1,1,1,1,Portland/Corpus/TransportIrrigon/000.jsonl:1,bee208613f1311dc65c6d36677661b60c6b2cfbafa5192ed4fb6167ded6889e3
+Island City,expansion,CitySupplement/island-city,111,111,59,16,13,Metro/Expansion/Books/island-city.jsonl:3,7c68ff67702d3acce933befc2d12dfc85e842dc0c861a7514d6702dcd8ec81e1
+Island City,publication,LocalIslandCity,3,3,3,3,3,Portland/Corpus/LocalIslandCity/000.jsonl:1,cfc96d8fb77b2886d020e680019e177734fd061a41c26ec86ecfeca5f419edde
+Island City,archive,PlansIslandCity,3,2,2,2,2,Portland/Corpus/PlansIslandCity/000.jsonl:1,eadaae13992325ad393d034d99d77239c4caf16426b6a93d33076914177630dc
+Island City,transport,TransportIslandCity,1,1,1,1,1,Portland/Corpus/TransportIslandCity/000.jsonl:1,5c450e625459fc3647867996ee463aca586739cb6bc6b83905e4417c17ef0386
+Jacksonville,code,CityJacksonville,667,605,102,102,41,Portland/Corpus/CityJacksonville/000.jsonl:46,5ce8f93cae972848e31c280c82bf33f84d43b864877d344670f5e93e4681cb58
+Jacksonville,archive,PlansJacksonville,12,3,3,3,3,Portland/Corpus/PlansJacksonville/000.jsonl:10,e8d8fb3656dd323b3da41db6c5448b0c6a887676e302ec4764e5c1c4c94f31c5
+Jacksonville,transport,TransportJacksonville,1,1,1,1,1,Portland/Corpus/TransportJacksonville/000.jsonl:1,df00bcf25645fc12e611a94f6913ace223e2d24b464c29e602f78cb08e721804
+Jefferson,code,CityJefferson,1125,990,125,147,54,Portland/Corpus/CityJefferson/000.jsonl:10,699d7b3cc37d711bbb371dea1039d24ae6eea3252820ddfbdeca9ad8e2faf20c
+Jefferson,archive,PlansJefferson,9,2,2,2,2,Portland/Corpus/PlansJefferson/000.jsonl:8,d26297eef1238d090da50f763ab41815fa88305cd96a24a248f5e19805d39bf2
+Jefferson,transport,TransportJefferson,1,1,1,1,1,Portland/Corpus/TransportJefferson/000.jsonl:1,438115d02302698bff0c3c09b8cb2df0d45787a622fc1c0d318292e27194ba05
+John Day,code,CityJohnDay,535,458,65,139,37,Portland/Corpus/CityJohnDay/000.jsonl:5,f1462dae66978ebd72dbd05c0e5245898a290752498b03c1a30c78b3937424b4
+John Day,archive,PlansJohnDay,5,1,1,1,1,Portland/Corpus/PlansJohnDay/000.jsonl:5,9ce2f458246215c1a6d24d18ba23a69585de6fbf0b0ffcd859b79f389589c17d
+John Day,transport,TransportJohnDay,2,2,2,2,2,Portland/Corpus/TransportJohnDay/000.jsonl:1,4a5794a04a15d55676dd19373730d2e4bf97bc3806bfe1bae974a23fefdd5e62
+John Day,locus,CityJohnDay,392,392,70,127,44,supplements/locus/LocusOR/CityJohnDay/000.jsonl:6,10529d39fe23bcde5bf6efff6210287adfd627780f3834cd5842c780001546d0
+Johnson City,transport,TransportJohnsonCity,1,1,1,1,1,Portland/Corpus/TransportJohnsonCity/000.jsonl:1,d74d9f3b7a35d4f7be2b9dfe30033d8496717278098f485cc257ae7382e9aee2
+Jordan Valley,expansion,CitySupplement/jordan-valley,95,95,5,8,2,Metro/Expansion/Books/jordan-valley.jsonl:5,6ef423f65892171761b56db73139441411c78a64fa62386f6998c8a6afbb786e
+Jordan Valley,publication,LocalJordanValley,5,5,5,3,3,Portland/Corpus/LocalJordanValley/000.jsonl:2,e7723455e02753655d5ccf7e23a4587a13ac0ccea3420d4dcb45f27b4ab35b67
+Jordan Valley,archive,PlansJordanValley,2,2,2,2,2,Portland/Corpus/PlansJordanValley/000.jsonl:1,fedc0ec68a28e0786e6517640a400e9b3062f6f707d63a5322953e73aec25551
+Jordan Valley,transport,TransportJordanValley,1,1,1,1,1,Portland/Corpus/TransportJordanValley/000.jsonl:1,e10b5f7996806c731c3166a3bce013ab630870cb0dbd33a64450d004739f1eb7
+Jordan Valley,source,Metro/Expansion/Sources/jordan-valley,1,1,1,1,1,Metro/Expansion/Sources/jordan-valley.jsonl:1,a3557e49e1e34e134c3842f4e864a3bbb800826d13a986cabea102fd3624aca3
+Joseph,code,CityJoseph,754,681,51,87,27,Portland/Corpus/CityJoseph/000.jsonl:4,76878cda52c9aec5bec4666b2d5add2bfb93d92a43db92002d2ab015aaf676de
+Joseph,archive,PlansJoseph,5,0,0,0,0,,b64bc59c5a82e832b976cfddf9564000844a96d7bab9496db49b7392de86a9fe
+Joseph,transport,TransportJoseph,2,2,2,2,2,Portland/Corpus/TransportJoseph/000.jsonl:1,760d47e3e7852acdf993e7ef329cad8a2bbb9dc5e1b5cfa92995c51951fe1e69
+Joseph,locus,CityJoseph,643,643,55,90,29,supplements/locus/LocusOR/CityJoseph/000.jsonl:4,b1a78c48e967aa558356712c2006221d4b1c4002e20977ac0b25822333acde5e
+Junction City,code,CityJunctionCity,1331,1320,183,208,80,Portland/Corpus/CityJunctionCity/000.jsonl:3,0cc2e15b4fd00b975b13ddbc9ad3ceb89fcd4f99736258ce931034b63c8624f9
+Junction City,archive,PlansJunctionCity,16,5,5,5,5,Portland/Corpus/PlansJunctionCity/000.jsonl:1,92ca85c6e4f65b3527d0fbe42fb9e9e8058033862ffce5c71b29e5bbd61abf21
+Junction City,transport,TransportJunctionCity,1,1,1,1,1,Portland/Corpus/TransportJunctionCity/000.jsonl:1,0e947b32e8e60069904d476dd91ec10628e9af01566928db705ff58c9251b5e4
+Keizer,code,CityKeizer,1564,1395,152,219,34,Portland/Corpus/CityKeizer/000.jsonl:1,2dc57cca9fcad33c54c301bae31e0f2e02113373d0b018d73199c24b77050523
+Keizer,archive,PlansKeizer,40,3,3,3,3,Portland/Corpus/PlansKeizer/000.jsonl:25,b6e21a37b0c9d22b6ea5f046fa41b2b0216ffad1958e21cac718dc837c2eb104
+Keizer,transport,TransportKeizer,1,1,1,1,1,Portland/Corpus/TransportKeizer/000.jsonl:1,5371f6a9e10aa5a7e4df966da611bd63100a414860126f544d6bacf5d5d3360a
+King City,code,CityKingCity,1146,1012,103,164,33,Portland/Corpus/CityKingCity/000.jsonl:2,e57297b3f693f6f5180abb3a0a21cec1589de9eb61a25934976cc7518b3cc955
+King City,publication,LocalKingCity,2,0,0,0,0,,dee3683f494f9127f6f24af21860bf64805159b55d444a3d810ccd17f33f0516
+King City,archive,PlansKingCity,3,0,0,0,0,,0e4e43560a30fa055b8dedf92ff966e22364e9c6635a74647bb1668811a63989
+King City,transport,TransportKingCity,1,1,1,1,1,Portland/Corpus/TransportKingCity/000.jsonl:1,3932bf5878a934de37e6b6877af2e20a8ec40fc20c799ef673808e3fa0b61d20
+Klamath Falls,code,CityKlamathFalls,1474,1294,81,148,24,Portland/Corpus/CityKlamathFalls/000.jsonl:1,20c1e8f6b4f7860f0b729284f23d3ab8b85b6e5e63e4ef19603cdef5a0ed7050
+Klamath Falls,archive,PlansKlamathFalls,64,3,3,3,3,Portland/Corpus/PlansKlamathFalls/000.jsonl:62,6bf3074a238212c2216d17c6f679a43670b022d965608a06512a1ddd06e01cb9
+Klamath Falls,transport,TransportKlamathFalls,2,2,2,2,2,Portland/Corpus/TransportKlamathFalls/000.jsonl:1,bcb2b7e68ee508fc63a7e03889cccd933ecfff9ce5aedb144237a1ee9f809a74
+Klamath Falls,locus,CityKlamathFalls,1357,1357,102,138,24,supplements/locus/LocusOR/CityKlamathFalls/000.jsonl:1,5d251d74504504400b27deaf2eca6b35f44a346e469b5f7905a9f3e8a8bffbe2
+La Grande,code,CityLaGrande,1253,1091,47,100,26,Portland/Corpus/CityLaGrande/000.jsonl:1,8d18984513f3525d1f30ef65303807d35f9d9c04e74e14b86eded4ef01f82d0b
+La Grande,archive,PlansLaGrande,18,3,3,3,3,Portland/Corpus/PlansLaGrande/000.jsonl:11,ebaff339823c4adf2e027b3fda76cf0a0b69dcea646d51c6528a9537bf0e186d
+La Grande,transport,TransportLaGrande,2,2,2,2,2,Portland/Corpus/TransportLaGrande/000.jsonl:1,bf4b08878bf221f9626d658bc5b62525fc0650feb3c155502fe0c48b0b8e308c
+La Grande,locus,CityLaGrande,1073,1073,67,101,28,supplements/locus/LocusOR/CityLaGrande/000.jsonl:1,889c4e2b8c1a4da03b785e06f2176907bf3506acd5388da3c35f6ddd1f388b87
+La Pine,code,CityLaPine,1486,1295,97,218,42,Portland/Corpus/CityLaPine/000.jsonl:1,7840df66ed8f99a39c0dbc382fac6c9cd67098d6fe83d1b3cff8e4a88bb5a736
+La Pine,archive,PlansLaPine,1,0,0,0,0,,3411df7a0b905a88df8d29f50b73f42cde8d831c044bf6c1c8481d67af1423d9
+La Pine,transport,TransportLaPine,1,1,1,1,1,Portland/Corpus/TransportLaPine/000.jsonl:1,adfe62b3f5701ab830a83df42d2907fcd3d064b2028bfae1fb67b21126e8e699
+La Pine,locus,CityLaPine,1299,1299,98,204,42,supplements/locus/LocusOR/CityLaPine/000.jsonl:1,3f4eb020ab86b4dc23952046dd3542d4767f26437e18ddf180521cc232cd079c
+Lafayette,expansion,CitySupplement/lafayette,555,555,188,69,32,Metro/Expansion/Books/lafayette.jsonl:3,f03e77343a1f676b99cc31c1b7eba0158139ffb36d2ed0e056fb00d924b802a8
+Lafayette,publication,LocalLafayette,274,274,174,58,54,Portland/Corpus/LocalLafayette/000.jsonl:7,12b9b170caf7abd3c561b1bcd7f49493f58892abd051284cc9779f2c49c7c436
+Lafayette,archive,PlansLafayette,12,4,4,4,4,Portland/Corpus/PlansLafayette/000.jsonl:6,a1ed8c850d836be30cfa3422269c9560f4326e3ae28061a5a8b2dc604dad182d
+Lafayette,transport,TransportLafayette,1,1,1,1,1,Portland/Corpus/TransportLafayette/000.jsonl:1,c9db48c99b88b68d1ca577d91624398cf6e5ffd985056cc69bc0f813d5e015b5
+Lake Oswego,code,LakeOswego,1469,1274,228,199,83,Portland/Corpus/LakeOswego/000.jsonl:4,95873258e2929a299c849c83fab163984175511eef630255f5ac356c4ba01f44
+Lake Oswego,archive,PlansLakeOswego,52,2,2,1,1,Portland/Corpus/PlansLakeOswego/000.jsonl:51,ed225118271ee3cab71e59185a8f5b6a5897b68e260c45670925917858a1c8bf
+Lake Oswego,transport,TransportLakeOswego,1,1,1,1,1,Portland/Corpus/TransportLakeOswego/000.jsonl:1,53ff02d4a1d326cf14f4b6a4b56d7cdf73c97774dd084a925c1518f044c97c09
+Lakeside,code,CityLakeside,451,449,158,32,30,Portland/Corpus/CityLakeside/000.jsonl:5,50233218a1f2bd513c48375dbed60cae888ab0f920720851c0bc0a5517151ffb
+Lakeside,archive,PlansLakeside,5,1,1,1,1,Portland/Corpus/PlansLakeside/000.jsonl:4,5affcfb2021b63e89d66b93f6b8ed127bf81e608822d40c3dac4ee4969be0952
+Lakeside,transport,TransportLakeside,1,1,1,1,1,Portland/Corpus/TransportLakeside/000.jsonl:1,3b1f87c2e87bf44e65e4efc0dde41cbd024b6d0e9b71635eb9e0246869d62e82
+Lakeview,expansion,CitySupplement/lakeview,142,142,99,38,36,Metro/Expansion/Books/lakeview.jsonl:4,175d134c6df5c3fbaf97b6264c803893aeddfb87f9c74994ac6e92465a77eb7f
+Lakeview,publication,LocalLakeview,1,1,1,1,1,Portland/Corpus/LocalLakeview/000.jsonl:1,0887c1af0a5f306130be7d5284e33c7eee753fac9e475a58cc25e9884ea69a2e
+Lakeview,archive,PlansLakeview,3,2,2,2,2,Portland/Corpus/PlansLakeview/000.jsonl:1,f8e07f2eb54f14289262847ddf55156f749e2d219c4fed05c49537c487d75f67
+Lakeview,transport,TransportLakeview,1,1,1,1,1,Portland/Corpus/TransportLakeview/000.jsonl:1,87f17b83ad7ee60ff242d01de1ffaf9f729ec8377a155b9cb7087f9db43337fb
+Lebanon,code,CityLebanon,1554,261,52,69,26,Portland/Corpus/CityLebanon/000.jsonl:3,54f77131311f5644938a3e1a3058c07e95c20001958c3a29428abad2e2ad8b3f
+Lebanon,archive,PlansLebanon,32,8,8,8,8,Portland/Corpus/PlansLebanon/000.jsonl:11,c0d4b80fb60fb9ebe3e73ae1ebb56e77cb6cfe465a3160752b1bf024ecbc310a
+Lebanon,transport,TransportLebanon,1,1,1,1,1,Portland/Corpus/TransportLebanon/000.jsonl:1,d611d129a536c7e965a3c6226c8e253482ec3bdfdd2cfe3079fcb2445cccb481
+Lebanon,recovery,Metro/Recovered/CityLebanon,1119,1119,207,196,78,Metro/Recovered/CityLebanon.jsonl:24,c2130da3a44593c03499bf29f47f199a0f098e2fcee5ee7e3e5e428a1b7d11ea
+Lebanon,locus,CityLebanon,1418,1418,303,270,110,supplements/locus/LocusOR/CityLebanon/000.jsonl:3,8f63e96fa0779d7b0a12973e34db206bf02eef70da7d23ca54805a47fb7b3cfe
+Lexington,expansion,CitySupplement/lexington,248,248,30,32,11,Metro/Expansion/Books/lexington.jsonl:1,4add35e5b9a47de9156a6327e2b0203d30f74ad31741b5c6df7cd897e3b1240d
+Lexington,archive,PlansLexington,4,2,2,2,2,Portland/Corpus/PlansLexington/000.jsonl:1,6d610bba6887185f6c5b72efe1ce6ff56f462d665417cc4d7acf55aaf0df7d91
+Lexington,transport,TransportLexington,1,1,1,1,1,Portland/Corpus/TransportLexington/000.jsonl:1,84ba52a8d02a71f3acb355c6ea2f71c32f51bd017657a5a46d3a403918b13420
+Lincoln City,code,CityLincolnCity,1759,1594,210,303,109,Portland/Corpus/CityLincolnCity/000.jsonl:1,b326ab574a5ee759884b1e5d22f7ab8a174a5af6056a4d9b1044da8bf04e25dc
+Lincoln City,archive,PlansLincolnCity,54,4,4,4,4,Portland/Corpus/PlansLincolnCity/000.jsonl:51,cc2be02b1de4f48b5180286b1e5c9a5edabbfdd192695026b761003a087221e1
+Lincoln City,transport,TransportLincolnCity,2,2,2,2,2,Portland/Corpus/TransportLincolnCity/000.jsonl:1,836f664e60853f9473997b4c8b7703bd5626728d4ce8df3861270e73c85cba43
+Lincoln City,locus,CityLincolnCity,1600,1600,252,302,128,supplements/locus/LocusOR/CityLincolnCity/000.jsonl:1,4ebee68b7519a1f5287940293a23bf8405625e0ae1897e41ed39a658b36f2727
+Long Creek,expansion,CitySupplement/long-creek,1,1,1,0,0,Metro/Expansion/Books/long-creek.jsonl:1,4f153bc061bfe53bcdf7f0c4d8d8f8ca38bbfb710213619a55a721f88481c414
+Long Creek,archive,PlansLongCreek,1,1,1,1,1,Portland/Corpus/PlansLongCreek/000.jsonl:1,1ae520e7448af70630e5fdfaabe2bfcd2a93a4e3bc2552af9184d962bf045c3e
+Long Creek,transport,TransportLongCreek,1,1,1,1,1,Portland/Corpus/TransportLongCreek/000.jsonl:1,259c1f4d7a71e0fdd2ec0a53cacebe48ed8f00002f6a94259eef16fac52d0751
+Lostine,expansion,CitySupplement/lostine,135,135,63,67,59,Metro/Expansion/Books/lostine.jsonl:1,d7d15c723fce07f6d1d6849e70f455ac3d144448cf0ba04d91160ce6383e365b
+Lostine,publication,LocalLostine,2,2,2,2,2,Portland/Corpus/LocalLostine/000.jsonl:1,2cb400e27e9df30c99e7f2a9fff64817881e38c2cd26597bfd724e29b4b558bd
+Lostine,archive,PlansLostine,1,1,1,1,1,Portland/Corpus/PlansLostine/000.jsonl:1,ae0ef5612028bdfc0a274c9f644b16d7b409577aba594b9cd36d6474c8215827
+Lostine,transport,TransportLostine,1,1,1,0,0,Portland/Corpus/TransportLostine/000.jsonl:1,bb8b6ac43a305eb06d18565947863bbcb2e01b5a88c31e87a5741ac6a168f709
+Lowell,code,CityLowell,801,192,28,28,10,Portland/Corpus/CityLowell/000.jsonl:2,6cdeccee5eab9feeadae9c76beb318fc1b631c2e10ba37de8d88c20300df12eb
+Lowell,archive,PlansLowell,2,2,2,2,2,Portland/Corpus/PlansLowell/000.jsonl:1,6741f9795a1e43c997c5f43a35ffe53a07bca186fc996a973415c20bfe5afc91
+Lowell,transport,TransportLowell,1,1,1,1,1,Portland/Corpus/TransportLowell/000.jsonl:1,aa7e8c230ce9f1c663f3c1451ab7733c2f9998d15433273a63e42b0ddf50089e
+Lowell,recovery,Metro/Recovered/CityLowell,530,530,169,114,62,Metro/Recovered/CityLowell.jsonl:32,fe8a8fab35a3d77bf47a9571cde3d25676c0742a3b47113fea1a8415bca9897d
+Lyons,code,CityLyons,598,500,140,114,54,Portland/Corpus/CityLyons/000.jsonl:4,eabe3d06d3900237026ac4be1262e5d36ed1cb13c71881bc5191a37a4b076da0
+Lyons,publication,LocalLyons,3,3,2,3,2,Portland/Corpus/LocalLyons/000.jsonl:2,8a0060daef904fb4cdc080e65d0138e2d4e300fdc6009efab66bce540f8739b5
+Lyons,archive,PlansLyons,2,0,0,0,0,,6fb61416fd3753025771fe1feeffaeb00960e1c718bae2ea3f8ce466ea5ecf57
+Lyons,transport,TransportLyons,1,1,1,1,1,Portland/Corpus/TransportLyons/000.jsonl:1,9458646b81efc7f91ffa2350b52d0d54dee7b5d7562e090a1a3eaaeb053022f9
+Madras,code,CityMadras,3,3,3,3,3,Portland/Corpus/CityMadras/000.jsonl:1,c6d9045dd6aa61b2555a766d665bcac4742581b115c3c7ef635f1ec9144103dd
+Madras,archive,PlansMadras,38,4,4,4,4,Portland/Corpus/PlansMadras/000.jsonl:35,a08ecbcebd20bf6f913fd17964876abdc492e947c097dcf53c58547eee154b4a
+Madras,transport,TransportMadras,1,1,1,1,1,Portland/Corpus/TransportMadras/000.jsonl:1,9d28feee053f977a0fce67198a9c602ce15c3791ce48ab306d882ca5dbc94862
+Madras,locus,CityMadras,856,856,153,166,64,supplements/locus/LocusOR/CityMadras/000.jsonl:8,7fe3da6b180c24aa1f02c745e11c26cb08c999b018a57b6ee59f24cc9e0bcb56
+Malin,expansion,CitySupplement/malin,3,3,3,3,3,Metro/Expansion/Books/malin.jsonl:1,75c28fb4023fd1b92a0618cafdd61f3f58eebd43051e13d71c231e5f692ac006
+Malin,archive,PlansMalin,7,2,2,2,2,Portland/Corpus/PlansMalin/000.jsonl:5,1f0955ad9e5d3aaf2d2855b03bbea424ccacebf9f9adfe877d618031a9d45f8e
+Malin,transport,TransportMalin,1,1,1,1,1,Portland/Corpus/TransportMalin/000.jsonl:1,ccbe1aa4a735f73ab2b6f967a8b44b4017ade2fe18cbd9fd97a537f0e0b1ee4e
+Manzanita,expansion,CitySupplement/manzanita,191,191,45,36,16,Metro/Expansion/Books/manzanita.jsonl:5,17081547ba5115a8315d00c59ccd528d899a072348baf40f582de244d43455d2
+Manzanita,publication,LocalManzanita,17,17,17,13,13,Portland/Corpus/LocalManzanita/000.jsonl:1,41123889c7b08129fce1b54b0703d338a92fdb7af49950cbde1d70c8defdafda
+Manzanita,archive,PlansManzanita,8,3,3,3,3,Portland/Corpus/PlansManzanita/000.jsonl:4,4b910db50adaab27445a2d4a80d8e028033d8829628a2f9c725d168d8731eeef
+Manzanita,transport,TransportManzanita,1,1,1,1,1,Portland/Corpus/TransportManzanita/000.jsonl:1,ef5a83e8ab15f73525bdfb28bbc8fa9b356d049f4fd5710a1c1bbcac0a792dc2
+Maupin,expansion,CitySupplement/maupin,415,415,79,88,26,Metro/Expansion/Books/maupin.jsonl:1,851a95b45d014a67ac8d7e179699784cc39bda3302f31c0eabf68f76c915ab26
+Maupin,publication,LocalMaupin,1,1,1,1,1,Portland/Corpus/LocalMaupin/000.jsonl:1,c44720122a79975b071b6b8659615f26cc7853f55a5505df3d995e62af429fb5
+Maupin,archive,PlansMaupin,8,2,2,2,2,Portland/Corpus/PlansMaupin/000.jsonl:7,c085dd220198c9a1f9435b2accc78f090e4cabae76027c164bc654347cb84914
+Maupin,transport,TransportMaupin,1,1,1,1,1,Portland/Corpus/TransportMaupin/000.jsonl:1,34391065481e76c878877b5ca95f9727b7e8ca7489d1000e543d75882fdc7be3
+Maupin,source,Metro/Expansion/Sources/maupin,331,331,74,72,24,Metro/Expansion/Sources/maupin.jsonl:42,11171bd57126271c7c363b03d5a666a908dd88abb1e2675830673e88da2134f5
+Maywood Park,expansion,CitySupplement/maywood-park,233,233,80,35,16,Metro/Expansion/Books/maywood-park.jsonl:3,a8d36283d30a88c4490be67569a1e2d4b5a4bb3bde4417026cbc49a3ed230519
+Maywood Park,publication,LocalMaywoodPark,1,1,1,1,1,Portland/Corpus/LocalMaywoodPark/000.jsonl:1,3e48f238f1d9e57f67e669faeec286fe4ecea00c6c1c8e313d8aa5499ca74eff
+Maywood Park,transport,TransportMaywoodPark,1,1,1,1,1,Portland/Corpus/TransportMaywoodPark/000.jsonl:1,a3743df0bcb4d9f1677ec249e58525838ae1244b8b1c9d7735b32f5c1035e240
+Maywood Park,source,Metro/Expansion/Sources/maywood-park,204,204,71,32,15,Metro/Expansion/Sources/maywood-park.jsonl:2,a749b13b8eb4927f6d27a20bc418dc6ad441dfeea161aa808725dbb8f9ebabff
+McMinnville,expansion,CitySupplement/mcminnville,816,816,217,91,37,Metro/Expansion/Books/mcminnville.jsonl:38,db2a51fc8bb004481669f9886245644db404d9f025aa6884dfdeb426575f48cf
+McMinnville,archive,PlansMcMinnville,34,4,4,3,3,Portland/Corpus/PlansMcMinnville/000.jsonl:18,901810c51a1a1f96a3c14a38b3c4f22e86fa2c4fdfaccdbe96b9b7713791e9bd
+McMinnville,transport,TransportMcMinnville,1,1,1,1,1,Portland/Corpus/TransportMcMinnville/000.jsonl:1,ca09ec48e973e37f27be297c80eb518037958875d801f0c85594255342a961e4
+McMinnville,source,Metro/Expansion/Sources/mcminnville,2,2,2,2,2,Metro/Expansion/Sources/mcminnville.jsonl:1,81847d52a1ed08f0b6b5d6444142a894074f03d7c16cb597fa250a3689f99326
+Medford,code,CityMedford,1823,1823,283,255,112,Portland/Corpus/CityMedford/000.jsonl:1,f43fed75195bca685bcfb45d8c807b2f3acab07225a607579778e2c765bfeabc
+Medford,archive,PlansMedford,158,2,2,2,2,Portland/Corpus/PlansMedford/000.jsonl:157,9acc075aadf65448ec7083bab721bb96803d957787efb90e38161521f9cab9bb
+Medford,transport,TransportMedford,1,1,1,1,1,Portland/Corpus/TransportMedford/000.jsonl:1,2eabae449920713555f1e48761324e71ef0cd787a6d9c63388f9c92e438175f1
+Medford,locus,CityMedford,1393,1393,284,257,111,supplements/locus/LocusOR/CityMedford/000.jsonl:1,90c3088fda2df053470ea1f73502122fde2080bab493317db0d58c881df132f2
+Merrill,expansion,CitySupplement/merrill,329,329,87,11,7,Metro/Expansion/Books/merrill.jsonl:5,9d1f0c9c269b766c73ce6b277f385f865ec0529777037b4ab651f2cc6ad2e3ca
+Merrill,publication,LocalMerrill,30,30,25,10,9,Portland/Corpus/LocalMerrill/000.jsonl:1,57943a4d0bc2af9dac01a3291be1bd9db3ba04814628ffe452a6a46e7f8de952
+Merrill,archive,PlansMerrill,1,1,1,1,1,Portland/Corpus/PlansMerrill/000.jsonl:1,4b94181b37dbe4bf9a6ee89ad1502f2de55345c335c5c64753ce8b924dd04120
+Merrill,transport,TransportMerrill,1,1,1,1,1,Portland/Corpus/TransportMerrill/000.jsonl:1,e9cec04c008f57b75ae18ff12ed25201d2bc948555c2d27eb7db117e7cdbf17f
+Metolius,expansion,CitySupplement/metolius,47,47,4,4,1,Metro/Expansion/Books/metolius.jsonl:4,4c0743faf6df56704b2421380b73cccdc234984d05bfd4fbc5463b784103dd9c
+Metolius,archive,PlansMetolius,3,2,2,2,2,Portland/Corpus/PlansMetolius/000.jsonl:2,cbb188d9089a879ab88da3b7981331f4f262f0e5a850e38ddaa6041920fa829e
+Metolius,transport,TransportMetolius,1,1,1,1,1,Portland/Corpus/TransportMetolius/000.jsonl:1,95194557b851f02e0231c51720a22634bbda20ed35be4b1b03d7e10d9954186b
+Metolius,source,Metro/Expansion/Sources/metolius,17,17,3,4,1,Metro/Expansion/Sources/metolius.jsonl:12,d795a40847de1a8f94bbbad1da1edf9a18fec8f37805afbd6789358b6d6204e1
+Mill City,code,CityMillCity,947,915,111,149,56,Portland/Corpus/CityMillCity/000.jsonl:7,188333c57b11d874eb88d9c1e7badf8817b3f87f72d2aea96373d7228e7e1bc5
+Mill City,archive,PlansMillCity,17,0,0,0,0,,d00d02a631d78ad7cb81960f1ddcbc901f39a501168f35ded623dc4af899847e
+Mill City,transport,TransportMillCity,1,1,1,1,1,Portland/Corpus/TransportMillCity/000.jsonl:1,2ae45b701fe6fe34554cfe0f2ab0b7978c1169d10d1c57f31fd550e2d9147ae0
+Millersburg,code,CityMillersburg,876,778,140,133,38,Portland/Corpus/CityMillersburg/000.jsonl:10,307f56f019a9345979f29f369c384eb7a85047a9cc3eb013fc625596ce8c640b
+Millersburg,archive,PlansMillersburg,4,1,1,1,1,Portland/Corpus/PlansMillersburg/000.jsonl:3,0fea941cb259251f23705699241ab94c844136f222f85079f5b3b317edce8bc8
+Millersburg,transport,TransportMillersburg,2,2,2,2,2,Portland/Corpus/TransportMillersburg/000.jsonl:1,99f809b60b9e03a3c899b74bf95fbe8882fa6f9b636f9fa4a080c61f7944394a
+Milton-Freewater,code,CityMiltonFreewater,912,885,74,118,30,Portland/Corpus/CityMiltonFreewater/000.jsonl:10,8cb7c2f8a4e654f0732b62c7efe262a40a4751d70239713fe54be7aecec1938d
+Milton-Freewater,archive,PlansMiltonFreewater,13,4,4,4,4,Portland/Corpus/PlansMiltonFreewater/000.jsonl:7,3687928f614deeef91d9c4af6f4f520fcc716322ac70fe4161cd7d7a32574397
+Milton-Freewater,transport,TransportMiltonFreewater,1,1,1,1,1,Portland/Corpus/TransportMiltonFreewater/000.jsonl:1,fa88a4ddf8cdd525c9e1025ced398e500f5363455e3ad967f491709daee768be
+Milwaukie,code,Milwaukie,1866,1677,282,250,83,Portland/Corpus/Milwaukie/000.jsonl:2,54e08ce01e436d2854f38889686a92c0233b1af73ccc333d6525642b04a95b22
+Milwaukie,publication,LocalMilwaukie,4,4,4,4,4,Portland/Corpus/LocalMilwaukie/000.jsonl:1,d314b77a17b809741f90bc9011e9502a1b95250cd37c5e8df00a353261c3d25b
+Milwaukie,archive,PlansMilwaukie,36,3,3,3,3,Portland/Corpus/PlansMilwaukie/000.jsonl:34,efa970c420b72995edb25fb85220bac13d601518fa00e3b27bf94500ff3b8ee5
+Milwaukie,transport,TransportMilwaukie,1,1,1,1,1,Portland/Corpus/TransportMilwaukie/000.jsonl:1,ea1587cd18284f6232fdd3a17804d0ea8deac2222492a1334a3b576dbc3a4cae
+Mitchell,expansion,CitySupplement/mitchell,129,129,27,18,12,Metro/Expansion/Books/mitchell.jsonl:1,57fdd764c33a249142e645f5a9a23d8b1982a41742f2417a27e66a77c1739b2c
+Mitchell,transport,TransportMitchell,1,1,1,1,1,Portland/Corpus/TransportMitchell/000.jsonl:1,3c8e56d83359bf739694f84663350b40ceeef3c50224772554a4ab770634df96
+Mitchell,source,Metro/Expansion/Sources/mitchell,6,6,6,5,5,Metro/Expansion/Sources/mitchell.jsonl:1,09c3f0f3516cfaf0b5fdf2fb6798575109ed1dd69917535a4e6b2ac67b8967da
+Molalla,code,CityMolalla,1187,1030,185,168,66,Portland/Corpus/CityMolalla/000.jsonl:3,46c964fd778da47b440041de3c0439c72ebde07eb2f7bbd52fcd17e8e605dd64
+Molalla,publication,LocalMolalla,1,1,1,1,1,Portland/Corpus/LocalMolalla/000.jsonl:1,499fd377576c10af55ef7a84edd13b241f4e7b6726cd055b500f6a3444c79b79
+Molalla,archive,PlansMolalla,11,3,3,3,3,Portland/Corpus/PlansMolalla/000.jsonl:9,d02b295984f1cff5c626b1cda73f6f693deedb1aa86eb776fe044031b4fc0261
+Molalla,transport,TransportMolalla,1,1,1,1,1,Portland/Corpus/TransportMolalla/000.jsonl:1,736ebe9dcae3d2503d23280ed0df8cd43fec213a4cfe0c403eec1005cc8954f5
+Monmouth,code,CityMonmouth,1446,1289,217,245,82,Portland/Corpus/CityMonmouth/000.jsonl:4,c651d0f214dd0d5dcf63824eabc686906b380c0582018146f6e08798a35a0b11
+Monmouth,archive,PlansMonmouth,37,6,6,6,6,Portland/Corpus/PlansMonmouth/000.jsonl:32,7c4f7b17983d6d44e2173778601c9383e6accfc01e15d8629267bf0e83d51041
+Monmouth,transport,TransportMonmouth,1,1,1,1,1,Portland/Corpus/TransportMonmouth/000.jsonl:1,f84eb6444fc28268083fb478056ede1dcfcf6610ce8d9fa80017e1ef6b22a2f9
+Monroe,code,CityMonroe,448,409,13,20,8,Portland/Corpus/CityMonroe/000.jsonl:83,212da294c6a61a96545139e82a8d48457c92d06515a5073180ebb403b095c23f
+Monroe,archive,PlansMonroe,4,0,0,0,0,,61a6d01e2e688a7077e0d066d160dd28ba2daffef7741e0c6ae988d04fafaf21
+Monroe,transport,TransportMonroe,1,1,1,1,1,Portland/Corpus/TransportMonroe/000.jsonl:1,997bf54acb8728a54c8991120d9da20a66c81d893db8cc9a703ce322173c0c46
+Monument,expansion,CitySupplement/monument,1,1,1,0,0,Metro/Expansion/Books/monument.jsonl:1,430e46d7009a4961c50d04ae676e8d0acd424a203e26c479164cf112c5792db9
+Monument,archive,PlansMonument,3,3,3,3,3,Portland/Corpus/PlansMonument/000.jsonl:1,9c5fefae6cd951d37d0a99bcfec97093e167bc35e42a68c18447393ba7a5abb5
+Monument,transport,TransportMonument,1,1,1,1,1,Portland/Corpus/TransportMonument/000.jsonl:1,b5789b77a2f56fb0f8c2f01450e32f2f1b805c4b1eba39c3389c6e5fbc2a313b
+Moro,expansion,CitySupplement/moro,207,207,98,40,29,Metro/Expansion/Books/moro.jsonl:1,ba0054b425ef8f8cac0198ce6446de6900259f17cca61fe178b05bfb99e68a81
+Moro,archive,PlansMoro,5,2,2,2,2,Portland/Corpus/PlansMoro/000.jsonl:2,53e9c2f323a77f2ed226b0f4237426dc6a2c0d697ce88b95fea5e8d2ccd17ee2
+Moro,transport,TransportMoro,1,1,1,1,1,Portland/Corpus/TransportMoro/000.jsonl:1,825a988bf815870535798570a2f0eb14484d7eabef7410fb8246e78535d1b6c2
+Moro,source,Metro/Expansion/Sources/moro,9,9,9,8,8,Metro/Expansion/Sources/moro.jsonl:1,5054597798e82a19a8fd43676c6928bb2e68ffc50c8df2ca0875854a4ab0d5d0
+Mosier,expansion,CitySupplement/mosier,3,3,3,0,0,Metro/Expansion/Books/mosier.jsonl:1,28933f97bb4be54ed4554bb9f6b24eda3c0807d2d6449aaee31c545b1adbab78
+Mosier,publication,LocalMosier,2,2,2,2,2,Portland/Corpus/LocalMosier/000.jsonl:1,a05e20fab97458af8eb4e883923d968acb06b3752247285d2a76c21e8bc2527b
+Mosier,archive,PlansMosier,2,2,2,2,2,Portland/Corpus/PlansMosier/000.jsonl:1,f7610170c919ac8425ceaf11f730e52df9882675193d997f600f499efbfc2f41
+Mosier,transport,TransportMosier,1,1,1,1,1,Portland/Corpus/TransportMosier/000.jsonl:1,017f4b6b31ff909dfbdd01fd7c0794ca94407a2e033b7e1eeee98428c1c1f089
+Mount Angel,expansion,CitySupplement/mount-angel,628,628,91,74,31,Metro/Expansion/Books/mount-angel.jsonl:2,afc808ea5fdb9996fbb476b7ba9d6756765ebf1dece498f3864b31630c57acec
+Mount Angel,archive,PlansMountAngel,6,3,3,3,3,Portland/Corpus/PlansMountAngel/000.jsonl:2,ed887fbfd4de42bf69a2f3e9fb432457fb31dd8e4139614e57202d5b07b1e069
+Mount Angel,transport,TransportMountAngel,1,1,1,1,1,Portland/Corpus/TransportMountAngel/000.jsonl:1,5e23bf416afca0df4701878307c930b616f816460776dc9da81ef09660029dfe
+Mount Angel,source,Metro/Expansion/Sources/mount-angel,574,574,67,55,21,Metro/Expansion/Sources/mount-angel.jsonl:37,348c9b4f1d570e81322edcdd4c648e7abcd1b240163c27cb4952a41e19353785
+Mount Vernon,expansion,CitySupplement/mount-vernon,212,212,49,50,26,Metro/Expansion/Books/mount-vernon.jsonl:2,54ac4ba96d3aaea4ce3340ad856d13a2c1f2b4f90af669dbc2cd78d825d469c4
+Mount Vernon,archive,PlansMountVernon,1,1,1,1,1,Portland/Corpus/PlansMountVernon/000.jsonl:1,d5b286feb4c59838d724bb4821dccb54de91fc2eaa2486082a7f9a3bef0a1233
+Mount Vernon,transport,TransportMountVernon,1,1,1,1,1,Portland/Corpus/TransportMountVernon/000.jsonl:1,19dbf9375c24448fc6c512bc7f03d1d932c2a22c8537fd73c1953c904417f8b6
+Mount Vernon,source,Metro/Expansion/Sources/mount-vernon,18,18,16,17,15,Metro/Expansion/Sources/mount-vernon.jsonl:1,23ec1388a0fb272901b25c2da7bbfa8e8a784c83488e4d1cd72c23bfe1fd39a0
+Myrtle Creek,code,CityMyrtleCreek,1052,934,179,154,45,Portland/Corpus/CityMyrtleCreek/000.jsonl:30,644627501fee4a350cd2a544c2ee1ccccdc81e44203194415e91ce1c5c8c69fa
+Myrtle Creek,publication,LocalMyrtleCreek,1,1,1,1,1,Portland/Corpus/LocalMyrtleCreek/000.jsonl:1,30951c85c4a4c306d5a186c411822ae7de403c762dc7fea91aacfe675e90f3e9
+Myrtle Creek,archive,PlansMyrtleCreek,18,3,3,3,3,Portland/Corpus/PlansMyrtleCreek/000.jsonl:1,df83a83af40af2f14ea81224bf9b81e950a49b2fded3a35126477571e33b35d3
+Myrtle Creek,transport,TransportMyrtleCreek,1,1,1,1,1,Portland/Corpus/TransportMyrtleCreek/000.jsonl:1,8da019674df7451148c8b3e8377f5c21eef69298a6d9484e2e2789b58f79c98a
+Myrtle Point,code,CityMyrtlePoint,576,516,20,78,12,Portland/Corpus/CityMyrtlePoint/000.jsonl:4,50604e8485b2ba9b56bb1b14f1d0e0146abb352b35ee5e96ffa3f4c1ddaa3d0f
+Myrtle Point,archive,PlansMyrtlePoint,8,1,1,1,1,Portland/Corpus/PlansMyrtlePoint/000.jsonl:5,898e2daec05d97fed94af3fb2d971a5e9201a7f29650b8247099e4d87a74cf92
+Myrtle Point,transport,TransportMyrtlePoint,2,2,2,2,2,Portland/Corpus/TransportMyrtlePoint/000.jsonl:1,eef5b86388dc3ba73f5459563b1d0a07fb0dd584e8dbfc7a235df9eec091d569
+Nehalem,code,CityNehalem,2,2,2,0,0,Portland/Corpus/CityNehalem/000.jsonl:1,cacba9abb529c9e452f8cd7094e2bd756d9467512727390f3e8d69b96a54525d
+Nehalem,archive,PlansNehalem,1,0,0,0,0,,12c310d5eca11a26587badd3b779307e41d4fd1006b7fabfcfb14f9d7e20af41
+Nehalem,transport,TransportNehalem,1,1,1,1,1,Portland/Corpus/TransportNehalem/000.jsonl:1,bda3159ad2ae6603505edfeec7281052f9f4862c9ff25422ca17ecd27ffd92e7
+Newberg,code,CityNewberg,1540,1528,226,279,95,Portland/Corpus/CityNewberg/000.jsonl:3,8c3466d8dd5d9e45ef3540e2dc61e6c4f450ffacd98acd9ddb5d8791f4d1aa3f
+Newberg,archive,PlansNewberg,68,5,5,5,5,Portland/Corpus/PlansNewberg/000.jsonl:1,181771dd26dd19166eb25d36098c7ea49946f5b30c7c31022c15273d98c20432
+Newberg,transport,TransportNewberg,2,2,2,2,2,Portland/Corpus/TransportNewberg/000.jsonl:1,2add431be1d216a46edcb91b303d63989272020e8aa72c7209587cd0bbd7265d
+Newberg,locus,CityNewberg,1462,1462,236,262,90,supplements/locus/LocusOR/CityNewberg/000.jsonl:3,158546df155825f2190bc731fe20c53bc7384058be181833257b679f716e9401
+Newport,code,CityNewport,1266,646,90,95,33,Portland/Corpus/CityNewport/000.jsonl:5,5945dac9bacbf8702a5d00744228f8516896e96f71c514e326e45a3a5d8f8c53
+Newport,archive,PlansNewport,58,2,2,2,2,Portland/Corpus/PlansNewport/000.jsonl:40,0c4959991a7021a910fe93c95a979c8ef46323af70e90f09cb2d9c545f0f2c03
+Newport,transport,TransportNewport,2,2,2,2,2,Portland/Corpus/TransportNewport/000.jsonl:1,2fdb5dec509afd43b7848fd58c5f897b84c36af963eb198194c10cd02a904dc9
+Newport,recovery,Metro/Recovered/CityNewport,527,527,134,70,38,Metro/Recovered/CityNewport.jsonl:5,f4bb70e552bc8412fc4207d5de9732e3e02dbad47a14882b5f3a07fabec32450
+North Bend,code,CityNorthBend,1,1,1,1,1,Portland/Corpus/CityNorthBend/000.jsonl:1,36f76b15d46392afc75716c1370a825582dfadaa50af6e1766f76c272fe8a180
+North Bend,archive,PlansNorthBend,12,3,3,3,3,Portland/Corpus/PlansNorthBend/000.jsonl:1,91daa1f4e6b80db5f0e337d4064a79e35f5608ecdcfb466a6022b86e6c48810b
+North Bend,transport,TransportNorthBend,1,1,1,1,1,Portland/Corpus/TransportNorthBend/000.jsonl:1,1935e5a3f4a28c999216dacb0df1b3bfeee924ef5423c49162c9abdbc57f5e47
+North Plains,code,CityNorthPlains,969,881,35,97,16,Portland/Corpus/CityNorthPlains/000.jsonl:4,70c517f20363106f71b91c32a1062ae7692b23dc87134a2f3b03d6f74c2f4889
+North Plains,publication,LocalNorthPlains,170,170,170,167,167,Portland/Corpus/LocalNorthPlains/000.jsonl:1,e23ab8ded74e5c0c514e3624caa2b7f2076b0de40613b037af37684efbdfb17f
+North Plains,archive,PlansNorthPlains,23,3,3,3,3,Portland/Corpus/PlansNorthPlains/000.jsonl:21,8dcb354215602cfd7329281831b2888601b4d6e37227c53cc1ebf9b1f79a895b
+North Plains,transport,TransportNorthPlains,1,1,1,1,1,Portland/Corpus/TransportNorthPlains/000.jsonl:1,b29530d814f622bafd0611e13d7814fdf33e5e40bdeb29f4dfea3a7497eec647
+North Powder,expansion,CitySupplement/north-powder,86,86,24,15,9,Metro/Expansion/Books/north-powder.jsonl:3,ebb6d4c998b183041491fc00e648429e42aa50ed076157bf13434daf8b55c366
+North Powder,publication,LocalNorthPowder,5,5,5,5,5,Portland/Corpus/LocalNorthPowder/000.jsonl:1,386d630265ae0407e74e853734b94475e375850cd7ebf74d66734dadf4e17b0f
+North Powder,archive,PlansNorthPowder,1,1,1,1,1,Portland/Corpus/PlansNorthPowder/000.jsonl:1,1190bcf7485a911ef1f989390b7eea6c005bec09b868d82c00125c7013b59cc1
+North Powder,transport,TransportNorthPowder,3,3,3,3,3,Portland/Corpus/TransportNorthPowder/000.jsonl:1,18e16a9697354dab895378288ad69f1fa9c8fa783f99bcb4e2c634f8df924589
+Nyssa,code,CityNyssa,900,877,69,160,32,Portland/Corpus/CityNyssa/000.jsonl:7,bbb4182fa525cbfe906710397710d55c938be98165af468e8d47d99074ad61d1
+Nyssa,publication,LocalNyssa,1,1,1,1,1,Portland/Corpus/LocalNyssa/000.jsonl:1,401d352ef8e6694ff7e4b7bd1b262a515b466167119416975c64976c2dde44e3
+Nyssa,archive,PlansNyssa,8,3,2,2,2,Portland/Corpus/PlansNyssa/000.jsonl:4,e971895b183b930de680283dbdd457effffb164054f5b6a56613a9fac74cc1b1
+Nyssa,transport,TransportNyssa,3,3,3,3,3,Portland/Corpus/TransportNyssa/000.jsonl:1,e12a78f75fde6c87e9806b395f72a6b1c006458849c4264f837b386216e58178
+Oakland,expansion,CitySupplement/oakland,411,411,135,78,37,Metro/Expansion/Books/oakland.jsonl:1,68a3953a9e94405ee0717e75a680e0df58db192fcbb706137bcb964318c0c57d
+Oakland,archive,PlansOakland,5,5,5,5,5,Portland/Corpus/PlansOakland/000.jsonl:1,b9602435a55caf004dbc56dbfac9fd86819bc88bfaa60b4d217b52a717567639
+Oakland,source,Metro/Expansion/Sources/oakland,18,18,18,13,13,Metro/Expansion/Sources/oakland.jsonl:1,0c910a751d66c1d11002f519089a718b433c38c2b8eb852eb121eb9635f98753
+Oakridge,expansion,CitySupplement/oakridge,870,870,283,61,37,Metro/Expansion/Books/oakridge.jsonl:16,97e5c500f188f68f42cec0ec8ea780ea66f8a48dc980d3135ef91fc9ff5458f4
+Oakridge,archive,PlansOakridge,5,2,2,2,2,Portland/Corpus/PlansOakridge/000.jsonl:4,3dff7ccb4c31ee6b7a2be23fe0a879fd9101180e9a292a22f0fbb3c34c624efb
+Oakridge,transport,TransportOakridge,2,2,2,2,2,Portland/Corpus/TransportOakridge/000.jsonl:1,273a8a22932b66a2c4e1a9a83a2aeb1e1486bd5d377bbab1416d75637c555cf1
+Oakridge,source,Metro/Expansion/Sources/oakridge,11,11,11,11,11,Metro/Expansion/Sources/oakridge.jsonl:1,09601035a8b3832d040ce44d915be9dc851d294026d3491ad1504ccb3c30ecba
+Ontario,code,CityOntario,1398,313,54,60,24,Portland/Corpus/CityOntario/000.jsonl:119,18da6f88fafbc9b4133587c60139e296ddc6f9a0ed44aa0d85f9ae4ee370d1c0
+Ontario,archive,PlansOntario,19,4,4,4,4,Portland/Corpus/PlansOntario/000.jsonl:1,f34f36ba8179ae2fbc2a1eaa06a62ff1266d3d4392d8f554dde2a1a19269268b
+Ontario,transport,TransportOntario,2,2,2,2,2,Portland/Corpus/TransportOntario/000.jsonl:1,475bc658b195b539b511ac7170d43b7e6f9106c952c9df86b75c0b5844c8078d
+Ontario,recovery,Metro/Recovered/CityOntario,976,976,155,215,61,Metro/Recovered/CityOntario.jsonl:22,3724d49f0da26cb94c42b14ebd92f071f56c743bdb1829e2bb36e7b246f5751d
+Ontario,locus,CityOntario,998,998,185,243,91,supplements/locus/LocusOR/CityOntario/000.jsonl:21,4c8749ab3031177edddb63b3745e8398f385ea0b4d20d18220ada16062d903e8
+Oregon City,code,OregonCity,1951,1836,239,414,239,Portland/Corpus/OregonCity/000.jsonl:1,778a9ab7f92fbcc3912dbca1238b75ae98eaab7d17fa632f996cc99eda501049
+Oregon City,archive,PlansOregonCity,25,7,7,7,7,Portland/Corpus/PlansOregonCity/000.jsonl:1,a0a21f40054e2256d6407663e9e63028e05648b50f0ed49fb5f663292ef993fe
+Oregon City,transport,TransportOregonCity,2,2,2,2,2,Portland/Corpus/TransportOregonCity/000.jsonl:1,57444b9c658093782ba7463b54936c810e3bf5294ef294fa3c95bfc43b279445
+Paisley,expansion,CitySupplement/paisley,64,64,11,11,7,Metro/Expansion/Books/paisley.jsonl:1,c9816f58a1f826fb0aed713ee562245acdae80667004e11449306dc0c14b7590
+Paisley,transport,TransportPaisley,1,1,1,1,1,Portland/Corpus/TransportPaisley/000.jsonl:1,179aaa1aefd486dfc75ef77ea57f486bc0407b032c7c76e8cffdabd0e5765de3
+Paisley,source,Metro/Expansion/Sources/paisley,2,2,2,2,2,Metro/Expansion/Sources/paisley.jsonl:1,7ead55c52cad77d1a380259d85ae0bf386c84fbbfcf5d674bb682f2063d68d8b
+Pendleton,code,CityPendleton,310,310,251,199,192,Portland/Corpus/CityPendleton/000.jsonl:3,6ab98953c9c61220d8262c84787af5ccd9fc79407c123a25930546fdff97f89d
+Pendleton,archive,PlansPendleton,24,2,2,2,2,Portland/Corpus/PlansPendleton/000.jsonl:23,3a3cad09ee181d8e485db09c9472dc4d722e85d1028403d6f46e6dd5b3e1be19
+Pendleton,transport,TransportPendleton,3,3,3,3,3,Portland/Corpus/TransportPendleton/000.jsonl:1,15f0548b48a483cfb5d678ed9d4150b75129a1ce32fda6c995483b889f3a5a32
+Philomath,code,CityPhilomath,928,805,183,129,59,Portland/Corpus/CityPhilomath/000.jsonl:5,0a1d9aa26025e6ed6377ed350218132c1094384deca4f448dcd24abf9e710c34
+Philomath,archive,PlansPhilomath,14,3,3,3,3,Portland/Corpus/PlansPhilomath/000.jsonl:2,29ceb616d945ae1ec700c059691150068754b3b6c569c9fcd4248881d34bd845
+Philomath,transport,TransportPhilomath,1,1,1,1,1,Portland/Corpus/TransportPhilomath/000.jsonl:1,66a3c00f376d1f4cd0a8a3de8b38da0d5aea2dad1742bfbf60b7bbd77e1d45ad
+Phoenix,code,CityPhoenix,946,827,114,176,46,Portland/Corpus/CityPhoenix/000.jsonl:3,832b286213f1239c692477ae2efd92339e228fd1741c42afbbef7744d150cfcf
+Phoenix,publication,LocalPhoenix,1,1,1,1,1,Portland/Corpus/LocalPhoenix/000.jsonl:1,d9f96b7e433fb9e2ac66630430028c3577e27bdb00978f28b380eec31dd9ebc9
+Phoenix,archive,PlansPhoenix,15,4,4,4,4,Portland/Corpus/PlansPhoenix/000.jsonl:12,009b2d60435753f2ea4b5bca26a63ec474f5ec74905db183fc6b8edc1e2a74da
+Phoenix,transport,TransportPhoenix,1,1,1,1,1,Portland/Corpus/TransportPhoenix/000.jsonl:1,0ca7ebbf1d885c7f9e407c4a87661839519f034d6c483860c646cf5d99489f92
+Pilot Rock,code,CityPilotRock,967,839,129,126,40,Portland/Corpus/CityPilotRock/000.jsonl:3,2ba6c2219c7daec3a9b6ba8b2f6212888e294a4e27052c743167b86010092749
+Pilot Rock,archive,PlansPilotRock,11,4,4,4,4,Portland/Corpus/PlansPilotRock/000.jsonl:1,19ecb0acdbcdd0bbb9f03407dd58d9d1a634793e600ef610c49366e2a7665fa8
+Pilot Rock,transport,TransportPilotRock,2,2,2,2,2,Portland/Corpus/TransportPilotRock/000.jsonl:1,2e82d9a4d63b42f4e01df6d67ebb43eaa525bd110cb7e6fbdd0f0c611f95017c
+Port Orford,code,CityPortOrford,849,738,192,138,58,Portland/Corpus/CityPortOrford/000.jsonl:26,07ef4d8d9a955125afd195a171e9cffb79aba9e922feb77dcd0fa0d72b8b899e
+Port Orford,archive,PlansPortOrford,7,2,2,2,2,Portland/Corpus/PlansPortOrford/000.jsonl:5,5134468f5a230cc9c3d58427417011d4b0c0955969773f1aba5ee8dbb6bbf0b9
+Port Orford,transport,TransportPortOrford,1,1,1,1,1,Portland/Corpus/TransportPortOrford/000.jsonl:1,908e27c28fefd3046be3302e6670f9209a731de2cc4adedc3eb4b8b4c1a1b680
+Portland,code,CityCode,3525,3120,892,599,266,Portland/Corpus/CityCode/000.jsonl:1,a08c66bdd9f248569e81f8f201995899f81826db1a0836da27bd9fd999ac9045
+Portland,archive,PlansPortland,88,20,19,19,19,Portland/Corpus/PlansPortland/000.jsonl:61,6f7ed12ac53a98fd2272a62b6b5bd39859b8b47e97e4d4f1c264fd6e2b18075f
+Portland,transport,TransportPortland,1,1,1,1,1,Portland/Corpus/TransportPortland/000.jsonl:1,c7272a6f78470ec6171592c0b33cdf3d4beb5af08ce253f7b399b61d85253b19
+Portland,related,Charter,362,297,64,34,18,Portland/Corpus/Charter/000.jsonl:1,451af1122cb9cc84e8d52d103f1f38ead49fc46c56779885cd843fb5af5c426a
+Portland,related,Zoning,185,185,183,59,59,Portland/Corpus/Zoning/000.jsonl:4,8ae9565e968370f5a894cd7559ce668227d626af14f058b2494c11433bcff4d2
+Portland,related,ZoningSections,1471,1471,395,98,56,Portland/Corpus/ZoningSections/000.jsonl:61,1d5f75f218c2aac6aeb9107465c33f0f1a094e6a507d89e10dc6fc23b535dd03
+Portland,related,PolicyIndex,1518,0,0,0,0,,47cc47b564c6f211ed9257181c718defde735df4a96d16830af76ffa810d2a5e
+Portland,related,PolicyDocuments,2414,2414,1737,1034,860,Portland/Corpus/PolicyDocuments/000.jsonl:24,b28c482176669f7e956298a507ec2bb6524877f4913d07deb1200b6b6031e253
+Portland,locus,CityPortland,6389,6388,1245,695,289,supplements/locus/LocusOR/CityPortland/000.jsonl:1,6f57cf72acd5a4b56e4235268d2130d232f3adc97081da9f78008a114f969469
+Powers,transport,TransportPowers,1,1,1,1,1,Portland/Corpus/TransportPowers/000.jsonl:1,048a86f7fc3d4b9a39a541f1c352d2a2b105cab843c85e24209e3dcd088c5519
+Prairie City,expansion,CitySupplement/prairie-city,1,1,1,1,1,Metro/Expansion/Books/prairie-city.jsonl:1,b93ef52ceb265bbe5f2e3f6007ab4d94d431ba0a1037d4bbf7f94cc355450c88
+Prairie City,archive,PlansPrairieCity,2,2,2,2,2,Portland/Corpus/PlansPrairieCity/000.jsonl:1,df2c617f7cb7d1ea935a260fffa81667793d17002ef8bfdadc99ec628f571d50
+Prairie City,transport,TransportPrairieCity,1,1,1,1,1,Portland/Corpus/TransportPrairieCity/000.jsonl:1,3791f95b2e078089367b430fef82bf41f425a61f20e4a5659438458d23030f72
+Prescott,expansion,CitySupplement/prescott,1,1,1,1,1,Metro/Expansion/Books/prescott.jsonl:1,916708387f3fbb19208ecf57dedc7589ef43b72d69a53a49fabbb8c400ad81d7
+Prescott,archive,PlansPrescott,1,1,1,1,1,Portland/Corpus/PlansPrescott/000.jsonl:1,bc207c7871da867fd2cd962f2bb83ca7f71c896ccf8b65fc540ed71e4f41ebe0
+Prescott,transport,TransportPrescott,1,1,1,0,0,Portland/Corpus/TransportPrescott/000.jsonl:1,2940b33de13989da633115f518ab57403e4a94cd8722036e725add8a5b08b5aa
+Prineville,code,CityPrineville,1168,997,133,167,58,Portland/Corpus/CityPrineville/000.jsonl:5,58e0ed123d27d3b430de9237ef19b222079bd0f9058d3ff5feeb1a8f7330c95c
+Prineville,publication,LocalPrineville,1245,54,53,44,43,Portland/Corpus/LocalPrineville/000.jsonl:1192,0fa282fb4636bfa6255563698f243656dbda4f2455a55db83f3d3b357b4583ca
+Prineville,archive,PlansPrineville,12,6,6,6,6,Portland/Corpus/PlansPrineville/000.jsonl:1,2ed9a774629b27a052102cea2d0ee14e6e645fde886326499cd7600296237e6c
+Prineville,transport,TransportPrineville,2,2,2,2,2,Portland/Corpus/TransportPrineville/000.jsonl:1,d87081123e63cf446882755262ade3ef103d7bda09a07c661f5e25ee75602622
+Rainier,code,CityRainier,1381,1194,217,177,64,Portland/Corpus/CityRainier/000.jsonl:13,d99b7621274df4a85ccb687d63dc70c3aa55769d12004e3e475e3e2ae9f6c2cc
+Rainier,publication,LocalRainier,20,20,20,15,15,Portland/Corpus/LocalRainier/000.jsonl:1,c38d10d565f841119bcb3559534ba7c93fb84849c5e276c6589d9748ae745443
+Rainier,archive,PlansRainier,8,3,3,3,3,Portland/Corpus/PlansRainier/000.jsonl:6,111840d34942e93461a2dfb500398972e61dce347dd2ede3b205c5b43843b660
+Rainier,transport,TransportRainier,1,1,1,1,1,Portland/Corpus/TransportRainier/000.jsonl:1,0d2b79532441ca34f8dda8395ddced40ec26b6c633c458860e2ddef891e154ad
+Redmond,code,CityRedmond,1656,1443,315,201,94,Portland/Corpus/CityRedmond/000.jsonl:2,062ee66def465e7f563da19afecee7d3944a43ae20f137db031fed43de7cdd4c
+Redmond,archive,PlansRedmond,37,5,5,5,5,Portland/Corpus/PlansRedmond/000.jsonl:6,0d73c501e952aa75198c03bbb6c7c71548dfbc11b4232ee19b72f6057105ded1
+Redmond,transport,TransportRedmond,1,1,1,1,1,Portland/Corpus/TransportRedmond/000.jsonl:1,73bf84a909b50437a73bb771d679c762b85e426d97bd80b82b044e946621d966
+Reedsport,expansion,CitySupplement/reedsport,926,926,374,405,328,Metro/Expansion/Books/reedsport.jsonl:6,1cf446ef0a55511471e7a8bf43f4039eea4d4515d44cbe368562e1077c454a3e
+Reedsport,archive,PlansReedsport,12,3,3,3,3,Portland/Corpus/PlansReedsport/000.jsonl:6,30565bd98b4b03658b87b9db9a2e4be1503822a57a4b2885087c7db7b27234cc
+Reedsport,transport,TransportReedsport,2,2,2,2,2,Portland/Corpus/TransportReedsport/000.jsonl:1,090116118f58b077080dd9680f8e99a9966f5d443dc2cb65be71fe362afd66b6
+Reedsport,source,Metro/Expansion/Sources/reedsport,1,1,1,1,1,Metro/Expansion/Sources/reedsport.jsonl:1,cf07d2e179299aba55575d047ecead8c9026e4177caad4b83dfc7a61acc31f1a
+Richland,expansion,CitySupplement/richland,2,2,2,2,2,Metro/Expansion/Books/richland.jsonl:1,fb2c80125f90a382696a8b16a4a23e7a85751aff4c304f244781c3421f26f587
+Richland,archive,PlansRichland,2,2,2,2,2,Portland/Corpus/PlansRichland/000.jsonl:1,54cfd75b192cde66ff5df92ae6d25335463b46be053ca038c75b3b8300bb6d41
+Richland,transport,TransportRichland,1,1,1,1,1,Portland/Corpus/TransportRichland/000.jsonl:1,f998035e9191b4591d4604f36609bd8e0f07142cc496f6b44eb89a360db7ec55
+Riddle,expansion,CitySupplement/riddle,2,2,2,1,1,Metro/Expansion/Books/riddle.jsonl:1,5a6243ffd0a9f55bb00565d3039e37d7724cf102b032e74d96b116fa30ec1385
+Riddle,archive,PlansRiddle,2,2,2,2,2,Portland/Corpus/PlansRiddle/000.jsonl:1,87a2830d1bbc9d350afcd956497858685d0347c485f618447e3894dcd296f730
+Riddle,transport,TransportRiddle,1,1,1,1,1,Portland/Corpus/TransportRiddle/000.jsonl:1,6195d24e4c089e73705063f6cf5dad37d27476a237f5810be717e928331ae4e6
+Rivergrove,expansion,CitySupplement/rivergrove,134,134,60,10,7,Metro/Expansion/Books/rivergrove.jsonl:7,7f2e01d35c896489325c4ab980c420da3d4415054ab14c1f5403149b089a4baa
+Rivergrove,publication,LocalRivergrove,8,8,8,7,7,Portland/Corpus/LocalRivergrove/000.jsonl:2,0ce025055e7a7c9c554ee48d14d4277ccb93f5839e8cebac525da54a1e0dbce6
+Rivergrove,archive,PlansRivergrove,4,3,3,3,3,Portland/Corpus/PlansRivergrove/000.jsonl:1,780d608b2f39699beadb35480bb6c81bdf7622b47b684cdc3f4c4be3e3e69a1d
+Rivergrove,transport,TransportRivergrove,1,1,1,1,1,Portland/Corpus/TransportRivergrove/000.jsonl:1,fa3a6a5fa7c7c20a41c0f95145b217d937238dacef7c5df82afba2a194ff909f
+Rockaway Beach,code,CityRockawayBeach,608,565,121,77,41,Portland/Corpus/CityRockawayBeach/000.jsonl:6,b95ec226d991efcbe4109e15e537b61e3bffc3aab1d84f3a7cf94719ccbd3ed1
+Rockaway Beach,publication,LocalRockawayBeach,8,8,8,8,8,Portland/Corpus/LocalRockawayBeach/000.jsonl:1,48435b9981fa910530e1a63aa61e1264206fb50815685c0630ea4e005204eba9
+Rockaway Beach,archive,PlansRockawayBeach,7,2,2,2,2,Portland/Corpus/PlansRockawayBeach/000.jsonl:6,883be484045e38634ccd26c831bba630e2197f602d105990f7c23c11aefcc11d
+Rockaway Beach,transport,TransportRockawayBeach,1,1,1,1,1,Portland/Corpus/TransportRockawayBeach/000.jsonl:1,42a36adcc02710f33064c534dfd5771ec4212186664fd82b768af3cb0f8af64a
+Rogue River,code,CityRogueRiver,1299,1149,191,214,87,Portland/Corpus/CityRogueRiver/000.jsonl:3,1b58fa10d4983843714a84e8187af9821bf638e18b5da2c546e74a039161b811
+Rogue River,archive,PlansRogueRiver,22,0,0,0,0,,3ad1354de58bbe3a64d514ae4474e1cb6d0c147a0325ba0a937638cf42e14360
+Rogue River,transport,TransportRogueRiver,1,1,1,1,1,Portland/Corpus/TransportRogueRiver/000.jsonl:1,f3b1430fde2c8af824245037ce09cd135679a169d8e245ff5649fcee87e17801
+Roseburg,code,CityRoseburg,918,821,113,166,55,Portland/Corpus/CityRoseburg/000.jsonl:3,f2fd169d74962d45405ea399d49ba2622a4bc9001b992d05401e6ddc5f8dbf2a
+Roseburg,archive,PlansRoseburg,54,3,3,3,3,Portland/Corpus/PlansRoseburg/000.jsonl:52,150fe2a37892af89385a1697c2228f1da83a8355dbd0526d93d59d1ab6cfc70d
+Roseburg,transport,TransportRoseburg,2,2,2,2,2,Portland/Corpus/TransportRoseburg/000.jsonl:1,e4bedae8ef1a169d1d9716a533cbe8fdb621c52117c78cb8bf65c5a6f08bd474
+Roseburg,locus,CityRoseburg,860,860,150,147,58,supplements/locus/LocusOR/CityRoseburg/000.jsonl:3,e7f538b29f29769eb1cf86e36d630678a2d2a31afdb0b9bac09a73c596a27fdd
+Rufus,expansion,CitySupplement/rufus,1,1,1,1,1,Metro/Expansion/Books/rufus.jsonl:1,b8beb7984d232b8b6e62d1376e6a6b6ef88635e989d30df0b6f7f26e95c94f77
+Rufus,archive,PlansRufus,7,2,2,2,2,Portland/Corpus/PlansRufus/000.jsonl:4,032ec19222a87a07df394e0cda6c9719955b50d4398416403a79a1c5713e61f1
+Rufus,transport,TransportRufus,1,1,1,1,1,Portland/Corpus/TransportRufus/000.jsonl:1,4bdf72b00cf099b01632d38813b7f5dc56393e86c6c426529bef9cf00e164ebf
+Salem,code,CitySalem,2963,421,20,26,7,Portland/Corpus/CitySalem/000.jsonl:2524,5157967cfd62bfebefca3f3ad123bbdf035fa42eaad50a82947dc589c9817cf6
+Salem,archive,PlansSalem,181,12,12,12,12,Portland/Corpus/PlansSalem/000.jsonl:92,888704558adf8ae2a5ea4d6d947e8fbdefa31052a4839834e27acb08fb08d41b
+Salem,transport,TransportSalem,2,2,2,2,2,Portland/Corpus/TransportSalem/000.jsonl:1,d5e853ca8749114468081b52c90563bb6f82886a641d0ef1539457c1d944b9e1
+Salem,recovery,Metro/Recovered/CitySalem,2367,2367,282,420,73,Metro/Recovered/CitySalem.jsonl:2,ca92d42930efba35dcbc5c8069ecc8051c1e76c3931ae86d13b30cd0c6c23900
+Salem,locus,CitySalem,2893,2893,396,479,120,supplements/locus/LocusOR/CitySalem/000.jsonl:2,72f1b56f995b838945885edb4c32cf465994c4f6f51b1e8635298f2f841688e6
+Sandy,code,CitySandy,1515,364,60,72,26,Portland/Corpus/CitySandy/000.jsonl:3,572b14624751d5ed2c229894bdf8d15a5d3bb5989d1d67a135af6a186051be0f
+Sandy,archive,PlansSandy,38,5,5,5,5,Portland/Corpus/PlansSandy/000.jsonl:21,12b84bfd4129b95feda237e147c8b344a557b823725dad9bc8611260bb93103f
+Sandy,transport,TransportSandy,1,1,1,1,1,Portland/Corpus/TransportSandy/000.jsonl:1,74080333d1beea2a2b6902f391d8565aa9eb0e6dd48711cb938339446423a911
+Sandy,recovery,Metro/Recovered/CitySandy,969,969,142,131,39,Metro/Recovered/CitySandy.jsonl:98,1f5bca9251a15c979ae57e3fadfaa3c1df5ef6fb49dcf5b1c99f788c668c6112
+Scappoose,expansion,CitySupplement/scappoose,2130,2130,907,547,383,Metro/Expansion/Books/scappoose.jsonl:2,8cd1db5e077a794d400b67d626ec7954c521f6c9ebbc09834fc7e1da53a5a76f
+Scappoose,archive,PlansScappoose,36,3,3,3,3,Portland/Corpus/PlansScappoose/000.jsonl:19,1f355905bc29c87878e90dc084323f8c8ab441d566abdead35643c9be5b5ce26
+Scappoose,transport,TransportScappoose,1,1,1,1,1,Portland/Corpus/TransportScappoose/000.jsonl:1,1daf309a40a829fe23637068c99943d4616788288484a939ab27b699a30c79eb
+Scappoose,source,Metro/Expansion/Sources/scappoose,208,208,208,202,202,Metro/Expansion/Sources/scappoose.jsonl:1,3c542119cb8342778a6e2f1eeaa4cae9505150d3aee5cadec79331ca718616cd
+Scio,code,CityScio,748,408,45,82,22,Portland/Corpus/CityScio/000.jsonl:1,1d6095a627467caec583c7a6efec4a200d4fe57bbb3482eaf7df91c9e7318e82
+Scio,archive,PlansScio,15,1,1,1,1,Portland/Corpus/PlansScio/000.jsonl:11,7d8f80dbb05b4afce4b02a01379445ae926c305704b09758ef9792b29efe3ff6
+Scio,transport,TransportScio,1,1,1,1,1,Portland/Corpus/TransportScio/000.jsonl:1,3b903a5d557674dd37902e5d7fbb1c35e5cff26fbc63533a8c5327ce51257689
+Scio,recovery,Metro/Recovered/CityScio,259,259,45,25,17,Metro/Recovered/CityScio.jsonl:1,3b5a34a02d8ee1a10f143831159154cd386b48b4a8c44ae96f7cffb925464202
+Scotts Mills,expansion,CitySupplement/scotts-mills,130,130,41,31,18,Metro/Expansion/Books/scotts-mills.jsonl:12,82030aad23ee5516fdc8978a2b040680093eb488318bc37789a84e9f29f87225
+Scotts Mills,archive,PlansScottsMills,4,4,4,4,4,Portland/Corpus/PlansScottsMills/000.jsonl:1,a3b559c3ed0fa3384b6eea7c409dd7eed5a73dcbe227392373d77c42fefcc40b
+Scotts Mills,transport,TransportScottsMills,1,1,1,0,0,Portland/Corpus/TransportScottsMills/000.jsonl:1,6597f517c4ecbecc105554b896bb6adca6cb77a1be088b7be4b912fb2fb3ed14
+Scotts Mills,source,Metro/Expansion/Sources/scotts-mills,6,6,6,6,6,Metro/Expansion/Sources/scotts-mills.jsonl:1,937f8f03c383893c91a293e0f4aa7a4c5faf318d1ea4b1ee295d0c03158a1b39
+Seaside,expansion,CitySupplement/seaside,403,403,42,42,10,Metro/Expansion/Books/seaside.jsonl:1,f0f64738254f0f1e7349e345f71e383b938d52b57c49adc3ca236bc4a96a9be9
+Seaside,archive,PlansSeaside,8,4,4,4,4,Portland/Corpus/PlansSeaside/000.jsonl:4,b3aade72e7646fbe46e4da3b4fa87f099c7a3647e2c584217a89252e0cb03071
+Seaside,transport,TransportSeaside,1,1,1,1,1,Portland/Corpus/TransportSeaside/000.jsonl:1,b05f8644393067d0be675fbdbfa0ab0e0f93083d6b6ae2cc45e04ba6bdbd210b
+Seaside,source,Metro/Expansion/Sources/seaside,4,4,4,1,1,Metro/Expansion/Sources/seaside.jsonl:4,cd844d273109c271d936dad217d21bb6aef80ce030299217067c5ee843f99c7d
+Seneca,expansion,CitySupplement/seneca,84,84,50,17,15,Metro/Expansion/Books/seneca.jsonl:3,b8b64e125fe2fb028960b00a2675fd58a8ae886c9c2d07e80cbdaeb7470601ee
+Seneca,publication,LocalSeneca,154,154,151,109,109,Portland/Corpus/LocalSeneca/000.jsonl:2,d863a518376ce2fbd1a9177eeb62a7e66199bd0f9d1ca200b3825cdb2ba75bd8
+Seneca,archive,PlansSeneca,2,2,2,2,2,Portland/Corpus/PlansSeneca/000.jsonl:1,4c828ad5e5931e90852bb7d22e10abb0f3fcbebe66762439085e38dedb4028ea
+Seneca,transport,TransportSeneca,1,1,1,1,1,Portland/Corpus/TransportSeneca/000.jsonl:1,cd63acb62094b3559cea3e94e3dbc95e4419baedbfe30f87f2d2ca4d51d9ce42
+Seneca,source,Metro/Expansion/Sources/seneca,1,1,1,1,1,Metro/Expansion/Sources/seneca.jsonl:1,5b9e166607a55a96402bf43dada5223051d8686bd05643d5f3fc617a55e9a219
+Shady Cove,code,CityShadyCove,672,608,57,57,21,Portland/Corpus/CityShadyCove/000.jsonl:5,7f108e5a80927ae69205b7466b0cf8f645b1143b382d791c5820251a3283b3ac
+Shady Cove,publication,LocalShadyCove,2,2,2,2,2,Portland/Corpus/LocalShadyCove/000.jsonl:1,6245c19a24922d7f1d7bb3561a051819d08fe868064327403a805f39940ffe98
+Shady Cove,archive,PlansShadyCove,7,0,0,0,0,,32fc4a8704396785048667ceb68d0ac34666cfe168393badab0011bb89416ceb
+Shady Cove,transport,TransportShadyCove,1,1,1,1,1,Portland/Corpus/TransportShadyCove/000.jsonl:1,eaaa3133939bde61b72175dd0c6bc717e74a48fdbf8a97fa097e3b3973a22ae6
+Shaniko,expansion,CitySupplement/shaniko,48,48,7,3,1,Metro/Expansion/Books/shaniko.jsonl:4,3d8863481b0c3d85de25cb2b6e4a832317cfc72e025191fef7ac72d94e82d748
+Shaniko,archive,PlansShaniko,1,1,1,1,1,Portland/Corpus/PlansShaniko/000.jsonl:1,d11c5b277ad83342e0672ed629bf5fea8c5afe6972ba51353812b61d934433b9
+Shaniko,transport,TransportShaniko,1,1,1,1,1,Portland/Corpus/TransportShaniko/000.jsonl:1,96357b3aed2e4754646912c17f95574f0ba8d92aa0c2166ba788a1da337a643a
+Shaniko,source,Metro/Expansion/Sources/shaniko,11,11,5,3,3,Metro/Expansion/Sources/shaniko.jsonl:5,f1a4262a744d087094faec246186f732bd4fb5bb1b7333c4b72b803af736d71b
+Sheridan,code,CitySheridan,447,404,47,83,23,Portland/Corpus/CitySheridan/000.jsonl:36,2c42e0ed76659653793f3388bcc72db6482bfc70d13d20f15c81356d34c1cd46
+Sheridan,publication,LocalSheridan,1,1,1,1,1,Portland/Corpus/LocalSheridan/000.jsonl:1,dcf271b2bee6bde409e30b4c7fdff7e7bcc65a4fb034b33ad592f1b31bec863e
+Sheridan,archive,PlansSheridan,8,1,1,1,1,Portland/Corpus/PlansSheridan/000.jsonl:8,c432200d5fe03a4df39bab5d60713912bccfc37952f968ed96880f8c0f55d315
+Sheridan,transport,TransportSheridan,1,1,1,1,1,Portland/Corpus/TransportSheridan/000.jsonl:1,cd402e0a90d7568f218eeb683cef4c8b1e26c191abada1a9a8444e47dacd931a
+Sherwood,code,Sherwood,607,560,73,102,28,Portland/Corpus/Sherwood/000.jsonl:3,91cac4c7e8434ce99a98221fd4169ac31552407ec45cadb7f910201e6c7a578c
+Sherwood,archive,PlansSherwood,15,4,4,4,4,Portland/Corpus/PlansSherwood/000.jsonl:12,42b14ca62b738b13f5b724d62383f4dfc4560e91acb8aff1ae5f2f6c7a115057
+Sherwood,transport,TransportSherwood,1,1,1,1,1,Portland/Corpus/TransportSherwood/000.jsonl:1,a408c918f272f9939d252361eb29c75148c220bb488746817848fef8117f7cbd
+Siletz,code,CitySiletz,536,494,64,101,35,Portland/Corpus/CitySiletz/000.jsonl:5,b6f27ebff5a5b7a06ac65f07cab14dd768550165b7e3ac44620685be6bae67e6
+Siletz,archive,PlansSiletz,3,0,0,0,0,,d26bb7390d7e3bcc17088fa885213fb943b247ac05102678fa070b069a74eb26
+Siletz,transport,TransportSiletz,1,1,1,1,1,Portland/Corpus/TransportSiletz/000.jsonl:1,7af130a0601250c7ef8ab72c929d5adb0e6e7246bb489d1596447449f2ac856b
+Silverton,code,CitySilverton,1652,1478,181,201,48,Portland/Corpus/CitySilverton/000.jsonl:4,1dfc8e49e94ade8404ac71e4df2892d9b2864d8637f449f4006060e44f1fb8eb
+Silverton,archive,PlansSilverton,22,5,5,5,5,Portland/Corpus/PlansSilverton/000.jsonl:18,92e64013d468bd8f9b538d2a7fdeb6285b14c68ce5ab511510d4a5bfd582924f
+Silverton,transport,TransportSilverton,1,1,1,1,1,Portland/Corpus/TransportSilverton/000.jsonl:1,f4a91df749b63370f772e69e18bd2c55ff6e70a5c6feb70ecc88056459977497
+Sisters,code,CitySisters,18,13,3,0,0,Portland/Corpus/CitySisters/000.jsonl:1,2eb438e5f64686101fba35b0483cc9cd6bd2c6dbebd2d9b293fd57528ff2a1fc
+Sisters,archive,PlansSisters,43,4,4,4,4,Portland/Corpus/PlansSisters/000.jsonl:32,5ea208df3413583e139c2f08ece7c58ed20fa5d22f25eafb06925754a242580a
+Sisters,transport,TransportSisters,1,1,1,1,1,Portland/Corpus/TransportSisters/000.jsonl:1,5fa65d381788c27cce792702fa3172a7c1fe79fc3484b13f19493cd17eb2e24d
+Sodaville,expansion,CitySupplement/sodaville,77,77,47,14,13,Metro/Expansion/Books/sodaville.jsonl:8,e9401f38811193f86b1d42dac89b393e0e821864157c0d87775fb9706a9284a0
+Sodaville,archive,PlansSodaville,6,3,3,3,3,Portland/Corpus/PlansSodaville/000.jsonl:1,78e506d02b878aa4be341c7cb55cf220a0eb95303d2bba79e5643d389897e2bd
+Sodaville,transport,TransportSodaville,1,1,1,0,0,Portland/Corpus/TransportSodaville/000.jsonl:1,3339a1a919ff6ccecc7fba19331fd4da101dcd494b3a0a3b48271e01d4457249
+Spray,expansion,CitySupplement/spray,1,1,1,1,1,Metro/Expansion/Books/spray.jsonl:1,35ed3a1cc50e30a4f781c5f5bc8180c06306b112ac650d383984800546433b49
+Spray,archive,PlansSpray,1,1,1,1,1,Portland/Corpus/PlansSpray/000.jsonl:1,2a0334bf7c1db97ee497f8c74e0b6c53f96832391d281163927b19d47a7853ff
+Spray,transport,TransportSpray,1,1,1,1,1,Portland/Corpus/TransportSpray/000.jsonl:1,15309be238d0c8405597be1716f0392851c2ef42fa8e8c5e232c7650b105727e
+Springfield,code,CitySpringfield,1805,1559,316,285,109,Portland/Corpus/CitySpringfield/000.jsonl:8,00d50f8592b32a04395726fc13f19cd11115cec873ef3b91520ccfeded4e71c3
+Springfield,publication,LocalSpringfield,2,2,1,2,1,Portland/Corpus/LocalSpringfield/000.jsonl:1,5976858d8b9c9522732c16d5041da565a95e8692189d804ed7af44818b425975
+Springfield,archive,PlansSpringfield,72,7,7,7,7,Portland/Corpus/PlansSpringfield/000.jsonl:44,fd66b96d70ac6603de51028a67febe42ba09c1bef9e348d3e63a67f26844f5f5
+Springfield,transport,TransportSpringfield,2,2,2,2,2,Portland/Corpus/TransportSpringfield/000.jsonl:1,a936da3a5d99e6784929ddc39d2e03cd6d75655be0e92c0d0dba006a54f2af19
+St. Helens,expansion,CitySupplement/st-helens,462,462,285,59,47,Metro/Expansion/Books/st-helens.jsonl:3,87f3ff60e6586554466b8ab4688c94befb27595aa58c315b4b6a6f78485554a3
+St. Helens,archive,PlansStHelens,66,5,5,5,5,Portland/Corpus/PlansStHelens/000.jsonl:52,5c0c97d6c6d20cb402dfb6adc4c10c2ebd8259b8dbf6684cacfa698077c0ab51
+St. Helens,transport,TransportStHelens,1,1,1,1,1,Portland/Corpus/TransportStHelens/000.jsonl:1,6ebb693356a2a0b358870b1fdd789e5d7a77cdb4f17a2e6f0df810f2de5ebf84
+St. Helens,source,Metro/Expansion/Sources/st-helens,3,3,3,3,3,Metro/Expansion/Sources/st-helens.jsonl:1,4295b672e09861b2958208fc79352fcf00c67fa890d7065f4a3371ff7278f1aa
+St. Helens,locus,CityStHelens,1636,1636,366,311,126,supplements/locus/LocusOR/CityStHelens/000.jsonl:3,8c23500af6351b2a4721cffeb4e8393000606291b057b3eb7b7c0f62e24c71de
+St. Paul,expansion,CitySupplement/st-paul,320,320,162,19,15,Metro/Expansion/Books/st-paul.jsonl:9,e97a349ba8956161b7506e27346e7d5bf6ca56b2e946a42207c2ffe51539c960
+St. Paul,archive,PlansStPaul,2,2,2,2,2,Portland/Corpus/PlansStPaul/000.jsonl:1,07b65a912da6972cd3fa57067359e7a56d4c807764884d3b4f0d2d7e04a71722
+St. Paul,transport,TransportStPaul,1,1,1,1,1,Portland/Corpus/TransportStPaul/000.jsonl:1,97c0b216acb143683e4a46e99b83fa471b85ad5977152e6134b3e06410e09d51
+St. Paul,source,Metro/Expansion/Sources/st-paul,1,1,1,1,1,Metro/Expansion/Sources/st-paul.jsonl:1,84b3012a31f9cf03308d1c2ca9b23fa315290196b4fc137436e49a89b22130a2
+Stanfield,code,CityStanfield,652,573,55,93,21,Portland/Corpus/CityStanfield/000.jsonl:1,6f9575d1d67131a9c1c2a5e6466c9975dcc9ed91ad73800517a461f91bb7549a
+Stanfield,publication,LocalStanfield,175,175,165,61,61,Portland/Corpus/LocalStanfield/000.jsonl:5,acd9f70c885ef69d6fbb98af760c4519a48b4771cc030c43ba4452252a05f3b8
+Stanfield,archive,PlansStanfield,4,1,1,1,1,Portland/Corpus/PlansStanfield/000.jsonl:4,b479e97e0643efbd0caa5fcddefa70989d8a01257eb9fe00b987e1ae36124b72
+Stanfield,transport,TransportStanfield,1,1,1,1,1,Portland/Corpus/TransportStanfield/000.jsonl:1,80229f54eb0ea5ff646d13b05a5a8775b748914e5af4cb9158c5a5c4f91d7397
+Stayton,expansion,CitySupplement/stayton,1358,1358,307,222,108,Metro/Expansion/Books/stayton.jsonl:4,cd5556a06e3607a77c10391d2c206b58e424d7d12793fa79bb3ceebb28c6cb7b
+Stayton,publication,LocalStayton,934,916,375,290,228,Portland/Corpus/LocalStayton/000.jsonl:3,e67a317262b2936927d98001d1825731c695f7f9bc490df79260f74bfebf6f32
+Stayton,archive,PlansStayton,44,4,4,4,4,Portland/Corpus/PlansStayton/000.jsonl:25,e0feb22761567f0b94f7822e58ac5bb1bd8a25b7e953cdab7f7735441a47bee5
+Stayton,transport,TransportStayton,1,1,1,1,1,Portland/Corpus/TransportStayton/000.jsonl:1,6ffd1becc750de37750928bd75e347ba6a4dc6d755bdd08f034724e0f234fe04
+Sublimity,code,CitySublimity,523,488,28,35,12,Portland/Corpus/CitySublimity/000.jsonl:1,65e2309247256de200762e2529ca8e707074a35dd5ddfeaf02e2f858c6c90783
+Sublimity,archive,PlansSublimity,5,3,3,3,3,Portland/Corpus/PlansSublimity/000.jsonl:3,283803e61a21f164b31999bb9f7faf46e9530d4498e91a85c45dbffa970e717b
+Summerville,transport,TransportSummerville,1,1,1,1,1,Portland/Corpus/TransportSummerville/000.jsonl:1,8c694ee9dbf4bfd2d12cb045386e7a4181c65756191641d8eeeac21e065ac550
+Sumpter,expansion,CitySupplement/sumpter,46,46,27,4,4,Metro/Expansion/Books/sumpter.jsonl:13,aed8f01c541508978780bf3d85b30d4024832c5d5a68ca73ced62dff3012d17f
+Sumpter,publication,LocalSumpter,2,2,2,2,2,Portland/Corpus/LocalSumpter/000.jsonl:1,5bcc5dffe70c79af3a7dc5fde38c2c06c1cc8b352a4a1c0166e53ec056e5a09d
+Sumpter,archive,PlansSumpter,1,1,1,1,1,Portland/Corpus/PlansSumpter/000.jsonl:1,3c2af4101f82d616dd7699953c152bf10519f12a9afd2d371b695b43cee1455e
+Sumpter,transport,TransportSumpter,1,1,1,1,1,Portland/Corpus/TransportSumpter/000.jsonl:1,bb17b413317e9c224fa644d0ae0b8e3c44acbab7864fc78486b9170d0b2fc4ea
+Sumpter,source,Metro/Expansion/Sources/sumpter,1,1,1,1,1,Metro/Expansion/Sources/sumpter.jsonl:1,744fb0b864e255ba1ed7393366e6b1cc315a928a37de84c2071427527fc5549e
+Sutherlin,code,CitySutherlin,1011,888,101,192,43,Portland/Corpus/CitySutherlin/000.jsonl:3,9c5efcf2ec6ea38c37263378ca8d700dac8329c76b57a80b044f0c3c71621cda
+Sutherlin,archive,PlansSutherlin,15,3,3,3,3,Portland/Corpus/PlansSutherlin/000.jsonl:13,69aa5a03dfc1388c87001de3f5cde79eb12171f980c276a04395d59db44faab8
+Sutherlin,transport,TransportSutherlin,1,1,1,1,1,Portland/Corpus/TransportSutherlin/000.jsonl:1,dfee7c0bc5dc5a652458ef8b1046bc65bc5a032721c9afcaf0f3f633882b834d
+Sweet Home,code,CitySweetHome,1332,1332,186,130,48,Portland/Corpus/CitySweetHome/000.jsonl:3,541b959784728f183eaffc744703e9d83b444ce5f8b8ba6d2639eaae0c98c710
+Sweet Home,archive,PlansSweetHome,5,4,4,4,4,Portland/Corpus/PlansSweetHome/000.jsonl:2,d8daae88362279ba08d6f32fefa7758a766f5938f2d18348fec3e52488e19fd6
+Sweet Home,transport,TransportSweetHome,1,1,1,1,1,Portland/Corpus/TransportSweetHome/000.jsonl:1,e9e918c5abca5a41a53a7f91966517e64eba9430edaac186637da99bb6d2c7c6
+Talent,expansion,CitySupplement/talent,287,287,64,39,18,Metro/Expansion/Books/talent.jsonl:64,5b5ccc7ed35ad9e206359615798c7309f323d46adb94427bd5ee6c7e2954d0fb
+Talent,archive,PlansTalent,19,4,4,4,4,Portland/Corpus/PlansTalent/000.jsonl:8,bbfe3e3cecf88e69685cb6476922ec5dcc5aebdab4dfb471099389b432e1b5e1
+Talent,transport,TransportTalent,1,1,1,1,1,Portland/Corpus/TransportTalent/000.jsonl:1,41e895c42e521ef01bfc0b3f5ec68f4fbd0e4edbfbefc5c13554b8ebbafc42ff
+Talent,source,Metro/Expansion/Sources/talent,287,287,64,39,18,Metro/Expansion/Sources/talent.jsonl:19,2b0ae4d79168848d109fcc14a6acaa79772ebd7e43c067fec800cdb10700120d
+Tangent,expansion,CitySupplement/tangent,316,316,108,101,50,Metro/Expansion/Books/tangent.jsonl:7,fbbb482a0c18118326bd415ab28401a19b4eb1b9ea648d805754f7a14231888e
+Tangent,archive,PlansTangent,10,5,5,5,5,Portland/Corpus/PlansTangent/000.jsonl:4,418929172527c01ce13af6811622b0de85e22c92dec351a58fc6f3c0160b1535
+Tangent,transport,TransportTangent,1,1,1,1,1,Portland/Corpus/TransportTangent/000.jsonl:1,5fb516a7d15fd0e61c14358b6f7680af0920b95fb2a1fc431af1b9d07c16050b
+Tangent,source,Metro/Expansion/Sources/tangent,1,1,1,1,1,Metro/Expansion/Sources/tangent.jsonl:1,e004a2956d58a8c3d004e626b6663366dffe8394e9539ef19a8cb32e99add4ef
+The Dalles,code,CityTheDalles,1529,1317,221,320,93,Portland/Corpus/CityTheDalles/000.jsonl:2,97c794411ea7ecf11cdcc95f4bcd8e087ba80e6960882928f04aeee57e9fc686
+The Dalles,archive,PlansTheDalles,15,5,5,5,5,Portland/Corpus/PlansTheDalles/000.jsonl:11,f9b2c1463d5185e5db2d02e8cf02aefa480e233f8d574edb659492c420c4fe02
+The Dalles,transport,TransportTheDalles,1,1,1,1,1,Portland/Corpus/TransportTheDalles/000.jsonl:1,8582fb8e6025e8a1d7afa3957d4a8036682adb8606b79c781a5a1045948afb28
+The Dalles,locus,CityTheDalles,1447,1447,281,313,105,supplements/locus/LocusOR/CityTheDalles/000.jsonl:2,16f0cfddf9f64ffd3b0d6c543200efc8c6b37dfe8c8a28ef89b651f14612f61f
+Tigard,code,Tigard,1780,1574,267,231,71,Portland/Corpus/Tigard/000.jsonl:80,def84272949dc4e12ac6e4ba0eb507e961aa7f1972a59b709b4f31ece909d1cf
+Tigard,archive,PlansTigard,52,4,4,4,4,Portland/Corpus/PlansTigard/000.jsonl:49,cae8da9d7c42a525292290d12eb7757194423914b0e8f6b612fbd11c9042defb
+Tigard,transport,TransportTigard,2,2,2,2,2,Portland/Corpus/TransportTigard/000.jsonl:1,eeb7713e882e8e8b6ba31c948c1de77080a126146729aead1d5e2a78cdc2da1c
+Tillamook,code,CityTillamook,936,842,50,39,21,Portland/Corpus/CityTillamook/000.jsonl:5,f1f28b9a1ca731a7d19a68313756bab393ad8572e86b3460c8863f8853841504
+Tillamook,archive,PlansTillamook,9,3,3,3,3,Portland/Corpus/PlansTillamook/000.jsonl:7,13161e88f4dd9f7c000ffb1b3abe17ca7e07173212fb57703d379c3d4a90db82
+Tillamook,transport,TransportTillamook,2,2,2,2,2,Portland/Corpus/TransportTillamook/000.jsonl:1,396349ee4bfe63f48b27182c22eb466023450ec98f577f55de4df4eb83bc9de5
+Toledo,code,CityToledo,1273,627,120,120,49,Portland/Corpus/CityToledo/000.jsonl:3,b7b588e2a44bf8f1f5688d822ae661a331e4ff699b61def27eef3d486b0a3aef
+Toledo,archive,PlansToledo,17,5,5,5,5,Portland/Corpus/PlansToledo/000.jsonl:7,ea9e58672b0cb177b9c678eb02dcc6c37905cbce75976a4ab6f50c0e1ee45f2a
+Toledo,transport,TransportToledo,1,1,1,1,1,Portland/Corpus/TransportToledo/000.jsonl:1,664cb86c191bcfc913c95f12588802efe57ff52e4428d012989f5d5f7a800a17
+Toledo,recovery,Metro/Recovered/CityToledo,514,514,85,66,22,Metro/Recovered/CityToledo.jsonl:15,560b6d7ca89488604bdaf0fbab05cfbda7a770b6a3018a923d02e34b96b92024
+Troutdale,code,Troutdale,1054,1037,137,144,52,Portland/Corpus/Troutdale/000.jsonl:3,f354ea57f6732f948e97f32e928b72b6dc256103959ea1102dd40bfb5459d96a
+Troutdale,archive,PlansTroutdale,14,3,3,3,3,Portland/Corpus/PlansTroutdale/000.jsonl:12,057c11ae49811be062b920998b42bb16f41b713950c044b0e2333da32f9609e5
+Troutdale,transport,TransportTroutdale,1,1,1,1,1,Portland/Corpus/TransportTroutdale/000.jsonl:1,7f667c9e1b9d12522053affb098b3c18920c431d08e26d9a7ab49eee90b330a6
+Tualatin,code,Tualatin,1060,1027,200,162,61,Portland/Corpus/Tualatin/000.jsonl:21,6dbd9fdada72eff4246cea2c4ab3a41c9c745f47313d32e150c56f6e102552ed
+Tualatin,archive,PlansTualatin,57,5,5,5,5,Portland/Corpus/PlansTualatin/000.jsonl:47,965227a6b51c7707c69154605bac1ba493648cc75ccb6640542f226e885df44c
+Tualatin,transport,TransportTualatin,1,1,1,1,1,Portland/Corpus/TransportTualatin/000.jsonl:1,36b6dad79c3f5f3c0c2a742911a71d36a2d4437938ffe66781f1fa49d972d8fd
+Turner,expansion,CitySupplement/turner,364,364,143,53,25,Metro/Expansion/Books/turner.jsonl:2,c6c39143e89eae692faeb8ea8760c762c3013e20b36cb4b348999359184aecfc
+Turner,publication,LocalTurner,12,12,12,8,8,Portland/Corpus/LocalTurner/000.jsonl:2,7d7458e5727fb4e8a61e41f510f0f0185971dff08f7497f26d0543e4b395afc4
+Turner,archive,PlansTurner,7,2,2,2,2,Portland/Corpus/PlansTurner/000.jsonl:4,ea3e6d89b384077eab1c9d6efc9ac2415e1706dbcf2e6ce8b2fef4dbed1e183a
+Turner,transport,TransportTurner,1,1,1,1,1,Portland/Corpus/TransportTurner/000.jsonl:1,06fcc563a1c56bff73980eaaa0e83e0ee6e33fcb2a1c71b009e8a0883cb13f5b
+Ukiah,expansion,CitySupplement/ukiah,104,104,9,19,6,Metro/Expansion/Books/ukiah.jsonl:1,77279ab75bbd276f15edf797f3c1e112208cfe223baf8495040da394c1140868
+Ukiah,archive,PlansUkiah,4,3,3,3,3,Portland/Corpus/PlansUkiah/000.jsonl:2,06e460cc5b0510ccd488a9f3f13443c109c90c48602714ef81b08ab3b9c70760
+Ukiah,transport,TransportUkiah,1,1,1,1,1,Portland/Corpus/TransportUkiah/000.jsonl:1,1c9ce74e0e5ca18cf68d8c81559998eb80bbdad005164c816f4cea864a0f51b0
+Umatilla,code,CityUmatilla,932,390,59,91,27,Portland/Corpus/CityUmatilla/000.jsonl:6,1c9a2691a128d1fd271f41fd0f833336f046fdc5ab5e5153dbe2be0a47887e75
+Umatilla,archive,PlansUmatilla,7,2,2,2,2,Portland/Corpus/PlansUmatilla/000.jsonl:2,503d5b9f86b8021c7ee1566bec17ec7ea990b5daf3deb823a0f1d9fbb6ce7e8c
+Umatilla,transport,TransportUmatilla,3,3,2,2,2,Portland/Corpus/TransportUmatilla/000.jsonl:1,7e5a869430d0b051d3a4ea3ba53bea3f884a143b0526d3ca3a2a75d090542ad9
+Umatilla,recovery,Metro/Recovered/CityUmatilla,422,422,44,51,21,Metro/Recovered/CityUmatilla.jsonl:6,a8e5b35422a79f123af73ce29a4c8547f45e1f9c0da03f554db711575f44e54f
+Union,code,CityUnion,873,800,168,128,78,Portland/Corpus/CityUnion/000.jsonl:5,96ae31fa8697155444a068f18b470f0781474cad6918d0d1dad2c5f22ff6154b
+Union,archive,PlansUnion,8,2,2,2,2,Portland/Corpus/PlansUnion/000.jsonl:7,2c034386b5562cbb41f5848961e74d29e0a3b68b1137f9878aa467718226ff03
+Union,transport,TransportUnion,1,1,1,1,1,Portland/Corpus/TransportUnion/000.jsonl:1,24b96cb4514479cdf49af41b42ff527b82af5d60820c867901c8816831380c7f
+Unity,expansion,CitySupplement/unity,54,54,10,6,4,Metro/Expansion/Books/unity.jsonl:23,b14c665ffaf29fa1f98bc4a53b1be27c23ca5d3daf78e0833260c7e604612142
+Unity,archive,PlansUnity,2,2,2,2,2,Portland/Corpus/PlansUnity/000.jsonl:1,92a49d6af862af04392d08256019d547163c4da62663db92c4cef05af4c34c96
+Unity,transport,TransportUnity,1,1,1,1,1,Portland/Corpus/TransportUnity/000.jsonl:1,40b11a7ddc0d9710182295557f81aed5b075ef1f6541275f562527617501782d
+Unity,source,Metro/Expansion/Sources/unity,2,2,2,2,2,Metro/Expansion/Sources/unity.jsonl:1,d4a43668a29ac50e60f200f6f7a5bee642c040afe05e5ffbd04dacc5e4d5ca22
+Vale,expansion,CitySupplement/vale,650,650,76,72,27,Metro/Expansion/Books/vale.jsonl:75,d1ec9d7e7ee6383dbf892107673061f2f1007470d260d7483d2ad21556d0c92c
+Vale,publication,LocalVale,12,12,12,11,11,Portland/Corpus/LocalVale/000.jsonl:2,64988174102dd0c3f44128b35fe4d98f82f31e2fc7560e7c8e43c3ba4c4dfc37
+Vale,archive,PlansVale,8,3,3,3,3,Portland/Corpus/PlansVale/000.jsonl:4,2d6c2d4112247815be7492c72e87220d72dd222ad807f95b1413fee5576b29a2
+Vale,transport,TransportVale,2,2,2,2,2,Portland/Corpus/TransportVale/000.jsonl:1,ab6fceccee12d30bdde7728bfbf46ccd00ffb2de9598d5125d9af68e12aafdfa
+Veneta,code,CityVeneta,1007,876,146,152,47,Portland/Corpus/CityVeneta/000.jsonl:16,5495af44f4b4d88049b429c906ec81cb3c0b9b50bc0d31c599e35c08dc287713
+Veneta,archive,PlansVeneta,22,4,4,4,4,Portland/Corpus/PlansVeneta/000.jsonl:19,e1ef9a9c2cc11ca463ff44451ada09a79f74926915ca315e4d897f290315aa12
+Veneta,transport,TransportVeneta,1,1,1,1,1,Portland/Corpus/TransportVeneta/000.jsonl:1,055cccad1cf4a33aeec22ff66b3f31d09c5b954f5f76ef28de5d1fa6ceb3881c
+Vernonia,expansion,CitySupplement/vernonia,353,353,60,63,19,Metro/Expansion/Books/vernonia.jsonl:12,4986923403abb0896ded86569307eb422986fc515a28bd5793f7844b04e8c791
+Vernonia,archive,PlansVernonia,13,2,2,2,2,Portland/Corpus/PlansVernonia/000.jsonl:10,4393e1ea3b968346ab3507961c298b632679ab5786e9423db581af78c591ea6c
+Vernonia,transport,TransportVernonia,1,1,1,1,1,Portland/Corpus/TransportVernonia/000.jsonl:1,3077943d09931d967dac95351925cf56173831649705a2d5b40fb5c0431c40c2
+Vernonia,source,Metro/Expansion/Sources/vernonia,20,20,13,18,12,Metro/Expansion/Sources/vernonia.jsonl:1,ae1636e5a6b6c1387d97abe72f8933787e37774c7258feba59e0d2f62df54094
+Waldport,code,CityWaldport,671,669,130,108,46,Portland/Corpus/CityWaldport/000.jsonl:3,76931d045e105888a6337eb8da0a08481a1aa1af79f7f8c3bd88614953c24137
+Waldport,archive,PlansWaldport,14,4,4,4,4,Portland/Corpus/PlansWaldport/000.jsonl:9,c6c627796a581d6f0a60458c3d8072b6fdc576c3f9d800ea3098e69dd1d64556
+Waldport,transport,TransportWaldport,1,1,1,1,1,Portland/Corpus/TransportWaldport/000.jsonl:1,486c6cd7c716f69461d098727ca2848b0d0355f8ccdf6667764f46b8dbac1e89
+Wallowa,expansion,CitySupplement/wallowa,1261,1261,512,333,251,Metro/Expansion/Books/wallowa.jsonl:1,5989010030641436147b3e368ee424a1ced5411f6f3cc6b68f0326912db2c8e2
+Wallowa,publication,LocalWallowa,194,194,193,181,180,Portland/Corpus/LocalWallowa/000.jsonl:1,575f30df357ee145c38c2268aefea90619e5f69d7be226bbf9707dbbd1684e33
+Wallowa,archive,PlansWallowa,2,2,2,2,2,Portland/Corpus/PlansWallowa/000.jsonl:1,5a45b0d8aab62c6d80a0217c07bf0de6127f5499ed00ac62c5f66534bf1c34f5
+Wallowa,transport,TransportWallowa,2,2,2,1,1,Portland/Corpus/TransportWallowa/000.jsonl:2,d2dbe21de4a20ca7fe6cb8c2fbd451c77ceb6a18a6e3bd7625eede01f5be9bbc
+Warrenton,code,CityWarrenton,1235,1043,262,225,95,Portland/Corpus/CityWarrenton/000.jsonl:3,afb10f6fcc5eba6f14628dfaacd3e089a8fefe619809d706cc2ca7be067c5843
+Warrenton,archive,PlansWarrenton,26,1,1,1,1,Portland/Corpus/PlansWarrenton/000.jsonl:26,94baf5738376137bd702407b4299dfca9099616890962a3de4e4efacaa2e8214
+Warrenton,transport,TransportWarrenton,1,1,1,1,1,Portland/Corpus/TransportWarrenton/000.jsonl:1,cf2886bc8231b08ff17ab14d441d82e6d5b14dd48314b95a04364fb5b367fe55
+Warrenton,locus,CityWarrenton,1133,1133,305,216,105,supplements/locus/LocusOR/CityWarrenton/000.jsonl:3,fda6d23eb8ab2f71b2cfc740f5e5be95de4283b19b5aa554c369594029506585
+Wasco,expansion,CitySupplement/wasco,43,43,29,19,18,Metro/Expansion/Books/wasco.jsonl:1,90299aa4f152cce55a0700cd196ba09949a27a9233b8b02debae24b09cd157f0
+Wasco,publication,LocalWasco,2,2,2,2,2,Portland/Corpus/LocalWasco/000.jsonl:1,1c62f869252234929d1f512ca8d4b32c4a277ac48d7cd3f34c8b8d0fc840eae1
+Wasco,archive,PlansWasco,5,2,2,2,2,Portland/Corpus/PlansWasco/000.jsonl:1,b1ec661e001afb77cdc6844019b99956149430669b3a50a8a31ac12b8378e5df
+Wasco,transport,TransportWasco,1,1,1,1,1,Portland/Corpus/TransportWasco/000.jsonl:1,37dbb94eef624cf91f205f149438ae6343df2786bd471e94a10b42b7a6671e63
+Waterloo,expansion,CitySupplement/waterloo,41,41,6,2,2,Metro/Expansion/Books/waterloo.jsonl:2,427777137ff3e9d8fbb7e87bc959e18d8713903f52027875bd5758323963ed45
+Waterloo,archive,PlansWaterloo,3,2,2,2,2,Portland/Corpus/PlansWaterloo/000.jsonl:1,164835b8263e9f136634527c216981ce5f111405cd1a41b7f353da3c715caae4
+Waterloo,transport,TransportWaterloo,1,1,1,1,1,Portland/Corpus/TransportWaterloo/000.jsonl:1,8731af92558f5f91a9a21d9472137d9df8646135b50158ffd566437e2068abe8
+West Linn,code,WestLinn,1596,1507,214,222,77,Portland/Corpus/WestLinn/000.jsonl:11,410403839b7ff9570e65b80f331a966a9fa3ba3e219a6849e47370c78e48716a
+West Linn,archive,PlansWestLinn,41,4,4,4,4,Portland/Corpus/PlansWestLinn/000.jsonl:28,5e5ac318809ea936f5f76bdde2e39a7518071228583f6e3d79e6d05b4b8b17b6
+West Linn,transport,TransportWestLinn,2,2,2,2,2,Portland/Corpus/TransportWestLinn/000.jsonl:1,e5bf1ab3c81bb12c04a57669de42251ef03f60edc3c6a060aa51aecc50a59149
+West Linn,locus,CityWestLinn,1464,1464,302,213,80,supplements/locus/LocusOR/CityWestLinn/000.jsonl:10,1defb607497b9898160c2a0f9e7917ddcd8647e9a0ad65fd861cbccbc84f1d80
+Westfir,expansion,CitySupplement/westfir,47,47,11,7,4,Metro/Expansion/Books/westfir.jsonl:1,c6c3ff8977fab4cf4ce60aaa16d7dde85fa0d8a1ff987577249af3f822db731b
+Westfir,publication,LocalWestfir,8,8,7,7,6,Portland/Corpus/LocalWestfir/000.jsonl:1,06e319d7c2e97172fcb6baa4ca1e9ef9c71f60221cd411dcdced3b6ffd616b57
+Westfir,archive,PlansWestfir,2,2,2,2,2,Portland/Corpus/PlansWestfir/000.jsonl:1,8a714f8867c4b2511ec2e6b830874cfd9ca250feea796bc55c49f1a143f22fb9
+Westfir,transport,TransportWestfir,1,1,1,1,1,Portland/Corpus/TransportWestfir/000.jsonl:1,f6757ed880a2aea0e792dab81853f2911b0c376b9ff5165156f573c6494e7124
+Weston,expansion,CitySupplement/weston,3,3,1,1,1,Metro/Expansion/Books/weston.jsonl:1,cd42605e1ba6cbd4ccd6a668d8b3547759f15710c6e13296a88cbfa74f78926b
+Weston,archive,PlansWeston,4,3,3,3,3,Portland/Corpus/PlansWeston/000.jsonl:1,6bf52eafc5f5e03c4ade773dc00859a5c449e92465d73ec4a311bf287a15565c
+Weston,transport,TransportWeston,1,1,1,1,1,Portland/Corpus/TransportWeston/000.jsonl:1,cfc47cdf1de4a1ce54bdb261e3d9f6f0997bebf2edc3335d9bc51f93de4a568e
+Weston,source,Metro/Expansion/Sources/weston,1,1,1,1,1,Metro/Expansion/Sources/weston.jsonl:1,be69cfff1fe3dcb05de8f78056285062f8ba33c0ae8547c517173e43c2938c44
+Wheeler,expansion,CitySupplement/wheeler,672,672,244,141,112,Metro/Expansion/Books/wheeler.jsonl:1,75ad1ccc646cfd28e60635c4a540f9feea9da0fec6854b53a89e2ac7b54f7c31
+Wheeler,archive,PlansWheeler,2,1,1,1,1,Portland/Corpus/PlansWheeler/000.jsonl:2,4b0c8d5a65c043708828e2a1be5c392dd7cdd674b4c0c284e137d5c8546f2e10
+Wheeler,transport,TransportWheeler,1,1,1,1,1,Portland/Corpus/TransportWheeler/000.jsonl:1,0c3c2dff3281d5e4b99c945cab0d7c44db5ea4b88fe01546d9a60b2c129893db
+Wheeler,source,Metro/Expansion/Sources/wheeler,40,40,40,40,40,Metro/Expansion/Sources/wheeler.jsonl:1,7b5895ef9cff3f2e7d88c6466bab48cfb9014a576198af9845184a7a174b34dd
+Willamina,expansion,CitySupplement/willamina,709,709,188,56,22,Metro/Expansion/Books/willamina.jsonl:7,8f12da5deb5501f6ecf3c7008f52b692a7d1240b302907debcfa0937c0fbb05a
+Willamina,archive,PlansWillamina,7,4,4,4,4,Portland/Corpus/PlansWillamina/000.jsonl:2,b80973e2f13f49741de50286604dafa99c7547be01e51a89363175498d5d93b3
+Willamina,transport,TransportWillamina,1,1,1,1,1,Portland/Corpus/TransportWillamina/000.jsonl:1,203eb11bfa41e6167cf8e86b8f6412fa30cfa91bafbcf38e36eeaa4dcab5b8d8
+Willamina,source,Metro/Expansion/Sources/willamina,2,2,2,2,2,Metro/Expansion/Sources/willamina.jsonl:1,4fa1b56ef3425c7e1326d75da00d851226b141d79c46e1cb3834080e3732d4d8
+Wilsonville,code,Wilsonville,987,892,252,196,95,Portland/Corpus/Wilsonville/000.jsonl:2,fa9e9e467e5344dbca0a28be509df1dbd4968466c6f5e3e6fe99c9df93e686f6
+Wilsonville,archive,PlansWilsonville,50,6,6,6,6,Portland/Corpus/PlansWilsonville/000.jsonl:28,9beaab88c0fee61ae1fe1b135bb47dd0e2318c88b3b523e70b3c86e3fc846719
+Wilsonville,transport,TransportWilsonville,1,1,1,1,1,Portland/Corpus/TransportWilsonville/000.jsonl:1,d2e6fe4a0d11d2971f18c85d797e5bd88630ad48344757fca50cf479d3fd0c41
+Winston,expansion,CitySupplement/winston,782,782,267,87,69,Metro/Expansion/Books/winston.jsonl:1,cfdc723fc7dd05399dd637dfa4c1e20ee2654a0cc46809177bc6b49419b0a1db
+Winston,publication,LocalWinston,31,31,31,28,28,Portland/Corpus/LocalWinston/000.jsonl:1,eeda6d011fa53dd4657adc156aeb98ea0a58f83493914a10fa78f769033b2909
+Winston,archive,PlansWinston,14,5,5,5,5,Portland/Corpus/PlansWinston/000.jsonl:6,b0921cf5ae66b71bf0896ed79d5a6f43c4877fd24e68cdceb52be227c66f982d
+Winston,transport,TransportWinston,1,1,1,1,1,Portland/Corpus/TransportWinston/000.jsonl:1,e384681affc4714821789c937647f13867ac13e4609d211794453a87e3ce9f2f
+Wood Village,expansion,CitySupplement/wood-village,244,244,50,46,17,Metro/Expansion/Books/wood-village.jsonl:1,4d9f82f65269ef51a6ca4dfa663d4741632479bce3554211f41840ed829d38f6
+Wood Village,publication,LocalWoodVillage,1,1,1,1,1,Portland/Corpus/LocalWoodVillage/000.jsonl:1,dac7f0804e49448917269e1dc9642b293dba5f9f1082aa352b251a7d324daca9
+Wood Village,archive,PlansWoodVillage,10,4,4,4,4,Portland/Corpus/PlansWoodVillage/000.jsonl:6,97cba922ab53cd44e9f41f039670930a78100889417daf4fd7214820169abd6b
+Wood Village,transport,TransportWoodVillage,1,1,1,1,1,Portland/Corpus/TransportWoodVillage/000.jsonl:1,4a349f4fda59df5b0605ce63877395b18b05365ee43b6ad2fdb34573f0a6c86f
+Wood Village,source,Metro/Expansion/Sources/wood-village,244,244,50,46,17,Metro/Expansion/Sources/wood-village.jsonl:8,0fba6914a2d3c5f0e3bf1dba2778f0099255ea4e308d504299f4f4f9d3b4cefa
+Woodburn,expansion,CitySupplement/woodburn,1665,1665,748,244,156,Metro/Expansion/Books/woodburn.jsonl:5,d8ef28b427234ed43cb780392f5c1936b98db3a7df93f62053d409b35f67ea92
+Woodburn,archive,PlansWoodburn,19,7,7,7,7,Portland/Corpus/PlansWoodburn/000.jsonl:7,c1ceea7c0bee1fff93cd7a708214a2804898ef43c8b2ce50b21c77e4415cee84
+Woodburn,transport,TransportWoodburn,1,1,1,1,1,Portland/Corpus/TransportWoodburn/000.jsonl:1,1f944ee934769d443984d49fbda328a772b58d47442e5c89917e0abbcfad0650
+Woodburn,source,Metro/Expansion/Sources/woodburn,2,2,2,2,2,Metro/Expansion/Sources/woodburn.jsonl:1,839a41f8114f2d9ce454386bdcb6e09a6153d2c23b78ee3f90655b90fdc5b9df
+Yachats,code,CityYachats,670,588,81,116,35,Portland/Corpus/CityYachats/000.jsonl:9,c2443ad89fe37b43c9fdc53c8016e26cf1cbc718f02a46a254cdee6bf78fadc2
+Yachats,archive,PlansYachats,10,4,4,4,4,Portland/Corpus/PlansYachats/000.jsonl:6,51145500a9b33de0de1414ac14976836296b78170d50ea32ee905a513da62ad1
+Yachats,transport,TransportYachats,1,1,1,1,1,Portland/Corpus/TransportYachats/000.jsonl:1,7c923801697b62aedb6b37817efba83877fd1d09ce66fcab4d95bf3f32d452fe
+Yamhill,code,CityYamhill,1336,1198,199,192,69,Portland/Corpus/CityYamhill/000.jsonl:3,2a3589a6bd3c4309e5cc0a00c521f989d94d324e0ed0907cea7b07a03b2fc6d1
+Yamhill,archive,PlansYamhill,8,1,1,1,1,Portland/Corpus/PlansYamhill/000.jsonl:8,5e39adca33269ef87d4e514fc7931e7f42562d3c2de5da4895617245cf8b9556
+Yamhill,transport,TransportYamhill,1,1,1,1,1,Portland/Corpus/TransportYamhill/000.jsonl:1,d92417539bd5e5a7754100419004a36a6cf4a003e7726c634203462e2fae5a13
+Yoncalla,expansion,CitySupplement/yoncalla,256,256,50,39,12,Metro/Expansion/Books/yoncalla.jsonl:1,8355424388b99809e5cf7c424540283b8feb0927feb587c70ad7292172906c05
+Yoncalla,archive,PlansYoncalla,2,2,2,2,2,Portland/Corpus/PlansYoncalla/000.jsonl:1,e08319fe317beb2f2d8ea26375fd68cafe4bab4d42f16ce8d776dd8dd74535e9
+Yoncalla,transport,TransportYoncalla,1,1,1,1,1,Portland/Corpus/TransportYoncalla/000.jsonl:1,d3b72a1f533a5072ac8121b68a98cf0af98155bf8565d3a0ebb46b2bdf71cf63
+Yoncalla,source,Metro/Expansion/Sources/yoncalla,256,256,50,39,12,Metro/Expansion/Sources/yoncalla.jsonl:46,c0f4ec82c33e0eec45f5d9f0324eac09b32863f4224a5d6b11f21deb11bbdc96

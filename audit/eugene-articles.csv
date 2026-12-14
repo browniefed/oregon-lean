@@ -1,3 +1,70 @@
-citation,heading,source,sha256
-4.080,Noise Disturbance – Prohibited.,https://eugene.municipal.codes/EC/4.080,7d69c6c3a21506fce8d0beb5b07ad0da551f8ffbbf3bbdb48fb635a44564b8f4
-4.990,Penalties – Specific.,https://eugene.municipal.codes/EC/4.990,76d7f7a865ff890fa704bf1f0c8f28cef50cf00c3b03959a1933b9803a002b94
+citation,heading,source,sha256,captured_from
+4.080,Noise Disturbance – Prohibited.,https://eugene.municipal.codes/EC/4.080,7d69c6c3a21506fce8d0beb5b07ad0da551f8ffbbf3bbdb48fb635a44564b8f4,https://eugene.municipal.codes/EC/4.080
+4.125,Minors – Entering or Remaining on Licensed Premises Prohibited – Exception.,https://eugene.municipal.codes/EC/4.125,85be85434635bc5b887fa24c1a803ddfd0ec819b40e153e4f6a6fb47bbda45a9,https://eugene.municipal.codes/EC/4.125
+4.130,Minors – Permitting Minors to Remain on Licensed Premises.,https://eugene.municipal.codes/EC/4.130,fa34b5698911363a933780ab00697442a432211b726c97e422c3e2b7f3e3a159,https://eugene.municipal.codes/EC/4.125
+4.140,Minors – Delivering or Selling.,https://eugene.municipal.codes/EC/4.140,b1918670bf3d84ac81b18011700706821a7893662f2399fac92fa5b81ad8b215,https://eugene.municipal.codes/EC/4.125
+4.145,Misrepresentation of Age by a Minor.,https://eugene.municipal.codes/EC/4.145,9388b35e40827fe39f3b92116b97cf5b4c968dfd547d358c589463c0621a16f0,https://eugene.municipal.codes/EC/4.125
+4.155,Sales By Unlicensed Persons Prohibited.,https://eugene.municipal.codes/EC/4.155,7404d2d0782e7ef29869ea5ec3fa9fd22bc9b41b578f4edd2a8049f35c9b86cd,https://eugene.municipal.codes/EC/4.125
+4.160,Conduct on Licensed Premises.,https://eugene.municipal.codes/EC/4.160,0d2814305e8542a02a0f90e84af348c3547d4ad9d0a4a8344bddc319d4ff13d5,https://eugene.municipal.codes/EC/4.125
+4.165,Consumption of Liquor on Premises Licensed Only for Malt Beverages.,https://eugene.municipal.codes/EC/4.165,615d1b1ea8d944d32e4d51387671435ebf11e4a5609d14902746087ea520b3e0,https://eugene.municipal.codes/EC/4.125
+4.180,Bartender Not to Drink on Duty.,https://eugene.municipal.codes/EC/4.180,559db3fcdcf41d726e5d0bed21fb260b0eabebc19fc9c0ec9632a8b5229cd1e6,https://eugene.municipal.codes/EC/4.125
+4.191,Possession of Unlabeled Keg of Beer.,https://eugene.municipal.codes/EC/4.191,d1446593a2fe63ffed2050ba2a67c6a7c6c3520c3955b450a5c097ec55fe9bb0,https://eugene.municipal.codes/EC/4.125
+4.195,"Consumption, Sale, Etc., in Dance Halls.",https://eugene.municipal.codes/EC/4.195,6319ac23860d876dceb0ddefdbd50f68bb7237bdc3e4c104bcd611da59fc8d4b,https://eugene.municipal.codes/EC/4.125
+4.241,Use of Marijuana Items in Public Place.,https://eugene.municipal.codes/EC/4.241,6c7ef65396bfc275ca988e5a798a46dfdcb1a0f76cb09b5e69564cf9c6f7118d,https://eugene.municipal.codes/EC/4.125
+4.242,Marijuana in Public View.,https://eugene.municipal.codes/EC/4.242,26742d25d475ede80614e0a08265b7093c9ee851c040c1644113b3596db0e4f3,https://eugene.municipal.codes/EC/4.125
+4.265,Professional Carnivals Prohibited – Exceptions.,https://eugene.municipal.codes/EC/4.265,64b40b08c4685da8a1cf549e0e53fd395bb0721292bf2de407ab4e9011472db6,https://eugene.municipal.codes/EC/4.265
+4.300,"Booths, Enclosures, Etc., Obstructing View Prohibited.",https://eugene.municipal.codes/EC/4.300,d1f59172ff084451f41836c6f378e0eaf69aa4c67ff7ad02afbbb460532fc311,https://eugene.municipal.codes/EC/4.265
+4.310,"Playing Pool, Billiards, Etc., for Money – Prohibited.",https://eugene.municipal.codes/EC/4.310,d311c98498f3f5c6db15e6d44e87101112dad2790bf4cedb3bb464b68c5fc24c,https://eugene.municipal.codes/EC/4.265
+4.705,Offensive Physical Contact Prohibited.,https://eugene.municipal.codes/EC/4.705,495469458784b7faf706ad222bc087fa16e607ead3926a4080be686a3e88df02,https://eugene.municipal.codes/EC/4.705
+4.707,Pedestrians.,https://eugene.municipal.codes/EC/4.707,789a3da2f315ce9091ab615de70cf68aa08a9462a300c86015bce76d73f2a713,https://eugene.municipal.codes/EC/4.705
+4.710,Telephonic Harassment.,https://eugene.municipal.codes/EC/4.710,dc20fa2917a935f4280610f772072b7d53fc1664787c174fad6c292fe672c502,https://eugene.municipal.codes/EC/4.705
+4.725,Disorderly Conduct.,https://eugene.municipal.codes/EC/4.725,4a495ddfd6849c4efaa1cd365b21837f54e38250872101051a91ccf36b15f83b,https://eugene.municipal.codes/EC/4.705
+4.728,Recklessly Endangering Another Person.,https://eugene.municipal.codes/EC/4.728,7f9f98d97911372999eed66d3823f239dc9d1840fae10f32249af8b41a3763ef,https://eugene.municipal.codes/EC/4.705
+4.729,Assault.,https://eugene.municipal.codes/EC/4.729,3cf3f43efa87e6acc38b98f8908cd6f54772c0dcf1de4046b480bde3eb2c1ae7,https://eugene.municipal.codes/EC/4.705
+4.730,Menacing.,https://eugene.municipal.codes/EC/4.730,70be869ecc6c840113e9d08176af1320d6569a80e8c73097fcdd13a90ecb980c,https://eugene.municipal.codes/EC/4.705
+4.731,Bias Crime in the Second Degree.,https://eugene.municipal.codes/EC/4.731,f21072466e5e7199c196e5d51d9265cc34eda622ad3aa495111b3cadd9355b2e,https://eugene.municipal.codes/EC/4.705
+4.732,Intimidation by Display of a Noose.,https://eugene.municipal.codes/EC/4.732,3649b6773c8ab13ce42a110fc7ae0b37771b8c2f0a86b7720bdbbf2668aa00e6,https://eugene.municipal.codes/EC/4.705
+4.735,Conduct on “Drive-In” Premises.,https://eugene.municipal.codes/EC/4.735,76e25dc2904b2e375f3a9c5749db4b339159320477895d8acd3dce8e93ced418,https://eugene.municipal.codes/EC/4.705
+4.760,Prohibited Nudity.,https://eugene.municipal.codes/EC/4.760,42547b125eaaedc1fe2d5a884320bb00d4b86d1cf124995d616cabb6145d2310,https://eugene.municipal.codes/EC/4.705
+4.770,Urinating or Defecating.,https://eugene.municipal.codes/EC/4.770,1f314cec16784d2e490c269fe36d25bded5c8da93060e2924ece4a11e6bee2ee,https://eugene.municipal.codes/EC/4.705
+4.780,Criminal Mischief in the Third Degree.,https://eugene.municipal.codes/EC/4.780,7f4c381c7ee31b195f87334c7e33f1a5b9bae7ed1cdb37ecc7aea9688a5ac4c7,https://eugene.municipal.codes/EC/4.780
+4.782,Criminal Mischief in the Second Degree.,https://eugene.municipal.codes/EC/4.782,6d594a1a2c6e3cac740911faf613944532883d9f050201cbd2179f7371824274,https://eugene.municipal.codes/EC/4.780
+4.795,"Detention of City Books, Papers, Etc.",https://eugene.municipal.codes/EC/4.795,9ec2e406dabc005c9696c996855f6a77867e87ccbce11b4ed04c152d1de41379,https://eugene.municipal.codes/EC/4.780
+4.806,Criminal Trespass in the Second Degree by a Guest.,https://eugene.municipal.codes/EC/4.806,f9741d1003f24f4d270549f027e90672c9a4fbfeed19e992d3607b5f300e2c24,https://eugene.municipal.codes/EC/4.780
+4.807,Criminal Trespass in the Second Degree.,https://eugene.municipal.codes/EC/4.807,b1ab62badc49b50da9da5f1612fcc104969cbbefba56f97f1d8a01cb010b055c,https://eugene.municipal.codes/EC/4.780
+4.808,Criminal Trespass in the First Degree.,https://eugene.municipal.codes/EC/4.808,f56484dbe4fea53c6331965d55e4b10a1fc80f90a33526623aa7cc16f573df98,https://eugene.municipal.codes/EC/4.780
+4.809,Criminal Trespass While in Possession of Firearm.,https://eugene.municipal.codes/EC/4.809,05407ad33ee6ded384b9fdc1b459bc0b6d2ca6dad34b163035281f0114d62387,https://eugene.municipal.codes/EC/4.780
+4.815,Prohibited Camping.,https://eugene.municipal.codes/EC/4.815,61bab0afa9a04c40bf07199e36297dec75fb215734d7c5aa9ba4174e57871f45,https://eugene.municipal.codes/EC/4.780
+4.830,Portion of Street Reserved for Vehicular Traffic.,https://eugene.municipal.codes/EC/4.830,526ab6f4b381e6a336dc8aa8fdfbbf32a40b1c9d893c4c82bd3cc255e33fc821,https://eugene.municipal.codes/EC/4.830
+4.832,Public Ways – Obstructing Vegetation Prohibited.,https://eugene.municipal.codes/EC/4.832,b270bd5aea046dccc9cc7892b91fd609c1107db18e374dbba3622044f9c4ddd7,https://eugene.municipal.codes/EC/4.830
+4.833,Foliage – Obstruct Vision at Intersection.,https://eugene.municipal.codes/EC/4.833,8dc874d1e29bf7d1d54f074451b229bd343377b7fbe56d61b865e856d187b383,https://eugene.municipal.codes/EC/4.830
+4.835,Depositing Materials in Streets.,https://eugene.municipal.codes/EC/4.835,c44352d58ffa7f7e05a4095e01ea236b5fea2810467e2ee906889bece2222e59,https://eugene.municipal.codes/EC/4.830
+4.855,Certain Uses of Streets and Sidewalks Permitted.,https://eugene.municipal.codes/EC/4.855,4a61316558bedfb3de20426d04146ff3f5cffb8f89895965b9cac419fda0e4d1,https://eugene.municipal.codes/EC/4.830
+4.860,"Certain Activities on Streets, Sidewalks, Accessways, and Shared-Use Paths Prohibited.",https://eugene.municipal.codes/EC/4.860,e3128d1fc405dadcced585ae4e0c0bba08a3d7f63280d5ec62b6db587311157c,https://eugene.municipal.codes/EC/4.830
+4.872,Downtown Activity Zone – Prohibited Acts.,https://eugene.municipal.codes/EC/4.872,3425015e3dd96511552b74c18a9c78aeaf06c68775671193c14d151f7645078b,https://eugene.municipal.codes/EC/4.830
+4.880,Possession of a Burglary Tool or Theft Device.,https://eugene.municipal.codes/EC/4.880,c2442bfa35fe8222ee42bf771cc1cd0979a91786736f47011578f4771964f3be,https://eugene.municipal.codes/EC/4.880
+4.882,Unlawful Entry Into a Motor Vehicle.,https://eugene.municipal.codes/EC/4.882,21ba1c1fc1375dd4597ed934b23862b56bda5e1e4af44bdf323c4f7bad6891b3,https://eugene.municipal.codes/EC/4.880
+4.885,Weapons – Discharging Firearms.,https://eugene.municipal.codes/EC/4.885,bf6de9742b19c5d6c0a43498671fe162df378541d906033a39820e521eb9fe49,https://eugene.municipal.codes/EC/4.880
+4.886,Weapons – Pointing Firearm at Another.,https://eugene.municipal.codes/EC/4.886,1c6b5bc97c9794936affc37247619431aacf386114831593c2a7bc14b209477c,https://eugene.municipal.codes/EC/4.880
+4.887,Weapons – Carrying of Concealed Weapon.,https://eugene.municipal.codes/EC/4.887,21cfb454bdba82976ea5823df4ae11c26daa77e24b80ed2d4c671f43edf02c66,https://eugene.municipal.codes/EC/4.880
+4.888,Weapons – Unlawful Possession of Firearms.,https://eugene.municipal.codes/EC/4.888,db7b0849eebe997e0d0ff718371c572905f299ee73cb51042f72bf8b7000b77d,https://eugene.municipal.codes/EC/4.880
+4.895,"Weapons – Bean Shooter, Toy Pistols, Etc.",https://eugene.municipal.codes/EC/4.895,d7eddb363ef294532223f62542962704898191065598658e6a7ae18c2ac780a7,https://eugene.municipal.codes/EC/4.880
+4.904,Emergency Telephone System – Improper Use.,https://eugene.municipal.codes/EC/4.904,61fd725c3d9e0c6bc4791effbb51653642970083d847f61be714a1749cbba363,https://eugene.municipal.codes/EC/4.880
+4.905,Initiating a False Report.,https://eugene.municipal.codes/EC/4.905,4172c507f3ae347f47cb20d1be519d63e8ffe80cedf43fb5ca84ea7050313e3b,https://eugene.municipal.codes/EC/4.880
+4.906,Giving False Information to Peace Officer or Enforcement Officer in Connection with a Citation or Warrant.,https://eugene.municipal.codes/EC/4.906,aeae5870dcb5f87013efb6024f42e854ea94a389027ea9433d027b98d343c3c1,https://eugene.municipal.codes/EC/4.880
+4.907,Interfering With a Peace Officer.,https://eugene.municipal.codes/EC/4.907,5b10a558d20a5f1da2829a31927d42ce77002eca099859fb698d4c2947ce4fb0,https://eugene.municipal.codes/EC/4.880
+4.908,False Swearing.,https://eugene.municipal.codes/EC/4.908,6c76ec959d9682141516e86a522041126870dc42f8db5a2ff6109ea2c3ff3514,https://eugene.municipal.codes/EC/4.880
+4.910,Resisting Arrest.,https://eugene.municipal.codes/EC/4.910,675e45a32ee298d65f9333c6a65368b80206864d5b80dcb70707ea3b4d768009,https://eugene.municipal.codes/EC/4.880
+4.911,Refusing to Assist a Peace Officer.,https://eugene.municipal.codes/EC/4.911,55a29ff25669d0c8a8d0a857a668b8210144b54f667cb4c5bba28682bd217e8b,https://eugene.municipal.codes/EC/4.880
+4.920,Criminal Impersonation.,https://eugene.municipal.codes/EC/4.920,9cda64e5e424cd89499a8391badeec21aea6b88afe632199b5adb6efd7d20bc9,https://eugene.municipal.codes/EC/4.880
+4.934,Fireworks Restrictions.,https://eugene.municipal.codes/EC/4.934,f257f8bd67eaa8a009f9d5a29a0bcc20392e05344412a0133a4d5a4bf99a7166,https://eugene.municipal.codes/EC/4.880
+4.940,Fire Control.,https://eugene.municipal.codes/EC/4.940,e99300fc8238ba060180bcdfc5fcf777e6ac077a312adbebd276f086c484f782,https://eugene.municipal.codes/EC/4.880
+4.941,Interference with a Firefighter or Emergency Medical Technician.,https://eugene.municipal.codes/EC/4.941,045c71f55acccb016a168cf830c003ddecb1a42a0d5b7567b3aac4361405776a,https://eugene.municipal.codes/EC/4.880
+4.942,Obstructing Governmental or Judicial Administration.,https://eugene.municipal.codes/EC/4.942,a08c980bfffd4b0c564da69739ca099fa77597ef0e25b3119ed9b49d2de61f33,https://eugene.municipal.codes/EC/4.880
+4.943,Tampering with Physical Evidence.,https://eugene.municipal.codes/EC/4.943,14f28bd5ab9c858d123fd6cf7f7c86dd48199e837251d96350c9e9c57e028a50,https://eugene.municipal.codes/EC/4.880
+4.945,Trains – Jumping On or Off.,https://eugene.municipal.codes/EC/4.945,b54276c4bfa2b3b86ad89b2706cc400835eed17709a04d40652cafa4ac9fdb09,https://eugene.municipal.codes/EC/4.880
+4.950,Awnings – Throwing Lighted Matter On.,https://eugene.municipal.codes/EC/4.950,ebe087956e9bbf8aa6745fc3fd29c172d15a561bd3ef580bd8dcc9ab6713a011,https://eugene.municipal.codes/EC/4.880
+4.965,Interfering With Water Mains or Pipes.,https://eugene.municipal.codes/EC/4.965,a752bbe33d0be7b1b4cf08883ca0d7e62b70a2d155d14d51c29b3dad12083311,https://eugene.municipal.codes/EC/4.880
+4.977,Interfering with Public Transportation.,https://eugene.municipal.codes/EC/4.977,6c77d5d176ea4d0f4bf307a783ab8b338f80e605b400e9c56ae5062f5a84a906,https://eugene.municipal.codes/EC/4.880
+4.979,Motor Assisted Scooter Sales.,https://eugene.municipal.codes/EC/4.979,360fe91e19a59f335f7a4dd933154c4ca7abddd56a30182f0d5ab83ac612de01,https://eugene.municipal.codes/EC/4.880
+4.990,Penalties – Specific.,https://eugene.municipal.codes/EC/4.990,76d7f7a865ff890fa704bf1f0c8f28cef50cf00c3b03959a1933b9803a002b94,https://eugene.municipal.codes/EC/4.990

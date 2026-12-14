@@ -10,20 +10,22 @@ checks for selected questions about housing, zoning and other topics.
 [Use the JSON API](API.md#quick-start) · [Import in Lean](#use-from-another-project) ·
 [Run the checks](#verify-or-rebuild) · [Project TODO and handoff](TODO.md)
 
-## Coverage as of December 13, 2026
+## Coverage as of December 14, 2026
 
-**Use the current branch for Lakeside and Pendleton.** The earlier release
-included records from Lakeside, Texas and Pendleton, South Carolina under
-Oregon identifiers. The [replacement inventory](audit/issuer-files.csv)
-links to the Oregon issuers. Rebuild downstream indexes before reuse.
-The corrected core contains **416,403 records**. The [verification report](audit/followup.md#oregon-issuer-corrections)
-explains the source changes and two inaccessible files.
+**Use the current branch and rebuild downstream indexes.** The
+[city identity audit](audit/city-identity.md) matches all 241 incorporated
+places to Oregon city profiles and Census identifiers. We removed a Dallas,
+Texas publication from The Dalles, replaced a duplicate Shady Cove book
+with Cove's own documents and moved six county publications to Baker County.
+The earlier Lakeside and Pendleton corrections are also included. The
+[current core](audit/coverage.md) contains **415,742 records in 801 books**.
+See [the evidence for each city](audit/city-identity.csv) for limits.
 
-| Collection | What v0.6.0 includes |
+| Collection | Current checkout |
 | --- | --- |
-| [Core snapshot](audit/coverage.md) | 417,329 records in 802 books. Records include links, headings, historical notes and multiple editions. |
+| [Core snapshot](audit/coverage.md) | 415,742 records in 801 books. Records include links, headings, historical notes and multiple editions. |
 | [Local jurisdictions](audit/jurisdictions.csv) | All 241 cities and 36 counties have lookup scopes. Dedicated code text is available for 132 cities and 32 counties, sometimes only in part. |
-| [Municipal PDFs](audit/publication-sections.csv) | 10,064 candidate section ranges from 52 cities. Check the original pages for boundaries, tables and OCR errors. |
+| [Municipal PDFs](audit/publication-sections.csv) | 10,064 candidate section ranges from 50 cities and two counties. Check the original pages for boundaries, tables and OCR errors. |
 | [LOCUS supplement](supplements/locus/README.md) | 42,106 records for 29 cities and three counties. This separately licensed collection overlaps the core. |
 
 **After v0.6.0** the [100-city expansion](audit/expansion.md) added 32,472
@@ -36,7 +38,7 @@ next for each city. Review [unmatched](audit/expansion-unmatched.csv) and
 [ambiguous citations](audit/expansion-ambiguous.csv) separately.
 
 **Latest verification pass.** [Read the results and remaining work](audit/followup.md).
-The publisher books now supply text for **10,338 of 10,669** corrected
+The publisher books now supply text for **10,405 of 10,669** corrected
 missing bodies in 16 cities, including all 507 Hillsboro gaps. See [recovery by city](audit/recovery.csv),
 [unmatched references from this text](audit/recovered-unmatched.csv) and
 [items for a reviewer](audit/intervention.csv). The API also supports
@@ -335,9 +337,9 @@ lake env lean --run tools/CheckExpansion.lean
 lake env lean --run supplements/locus/Check.lean
 ```
 
-The core and expansion supply 902 books with 448,875 records. The combined
+The core and expansion supply 901 books with 448,214 records. The combined
 check also reads the [recovered books](audit/recovery.csv) for a total of
-918 books and 459,214 records. The current municipal review checks 10,663 distinct keys.
+917 books and 458,620 records. The current municipal review checks 10,663 distinct keys.
 For v0.6.0, expect 802 core books with 417,329 records, 10,679 distinct
 municipal review keys covering 10,685 missing entries, and 42,106 LOCUS
 records. To check the complete vendored Oregon modules as well, run

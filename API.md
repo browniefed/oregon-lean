@@ -417,6 +417,20 @@ are one-based data records in their respective CSV files, excluding the
 header. Embedded line breaks do not start a new record. Keep LOCUS leads in
 the [separate supplemental review](supplements/locus/review/README.md).
 
+## City identity
+
+A `jurisdiction` request for a city returns `cityIdentity` with its Oregon
+state profile, GNIS, Census GEOID, book, scope and evidence category.
+County responses use `null`. The [identity report](audit/city-identity.md)
+explains the distinction between city registration and source coverage.
+For example, Cove and Shady Cove have separate collections.
+
+```jsonl
+{"action":"jurisdiction","place":"city/cove"}
+{"action":"lookup","place":"city/cove","citation":"Charter 2020"}
+{"action":"lookup","place":"city/shady-cove","citation":"10.01"}
+```
+
 ## Recovered municipal text
 
 Rebuild the local index after upgrading. A lookup can return the old

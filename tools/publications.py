@@ -8,6 +8,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+from city_browser import quarantine
 from city_sources import ROOT, cached, roster
 from discover import extra, info, priority, textname
 from generate import BOOKS, CONTROL, SOURCES, clean, generate, record
@@ -44,6 +45,19 @@ def sources():
             "Gilliam County zoning and land development ordinance",
         ]
     }
+    # These six county enactments were discovered on city landing pages.
+    # Keep the Unity-specific ordinances in the separate expansion collection.
+    d["Baker County"] = {}
+    for city in ("Unity", "Haines"):
+        for url in list(d[city]):
+            if (city == "Unity" and url.startswith("https://www.bakercountyor.gov/")
+                    and "/planning/unity/" not in url and url.lower().endswith(".pdf")) or (
+                    city == "Haines" and url.endswith("ordinance_no_2019-02_nuisance_ordinance-baker_county.pdf")):
+                d["Baker County"][url] = d[city].pop(url)
+    for city, links in d.items():
+        for url, (parent, _) in list(links.items()):
+            if quarantine(city, url) or quarantine(city, parent):
+                del links[url]
     return d
 
 
@@ -166,7 +180,8 @@ def main():
         w.writerow(
             "city slug citation status http issue text_pages ocr_pages image_or_blank_pages label url referring_page sha256".split()
         )
-        for row in [*roster(), dict(city="Gilliam County", slug="gilliam", book="GilliamCounty")]:
+        for row in [*roster(), dict(city="Baker County", slug="baker", book="BakerCounty"),
+                    dict(city="Gilliam County", slug="gilliam", book="GilliamCounty")]:
             name = "Local" + row["book"]
             SOURCES.clear()
             rows = list(entries(row, links.get(row["city"], {}), w))

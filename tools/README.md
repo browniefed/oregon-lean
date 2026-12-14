@@ -494,3 +494,33 @@ eligible source URLs, including hashed expansion sources. The [weekly refresh](.
 stages candidate Portland and ORS changes, reruns the new generators and
 includes a review patch in its artifact. Inspect the candidate sources and
 tests before promotion. These jobs do not publish candidate legal text.
+
+## Verify city identity
+
+Run `python tools/city_identity.py --check` for the offline review. It also
+runs in `tools/verify.py`. See the [results and limitations](../audit/city-identity.md).
+Check both identifiers and actual text when adding a city. Check every attachment
+when a directory has redirected to a namesake or a different government.
+
+1. To verify the reference from the original Census Gazetteer and Oregon Blue
+   Book downloads, run `python tools/city_identity.py --check --reference`.
+   This uses `.sources/metro/gaz` and `.sources/cities/state` from
+   `city_sources.py`. For a new vintage, compare the state list and Census
+   incorporated-place rows first. Running with `--reference` alone replaces
+   the reference CSV and regenerates the review.
+2. Keep rejected links out of discovery, publication selection and the live
+   browser queue. The original survey in `audit/city-access.csv` is pinned
+   separately so its negative evidence survives directory corrections.
+3. To reproduce Cove, save the public [city PDFs](../audit/cove-files.csv)
+   under `.sources/cove/` using the original filenames. For the eleven scans,
+   run `page_review.recognize` with the file SHA-256, original page count,
+   file name, document key and English Tesseract data as in the OCR run above.
+   `cove.publish` reads those local page caches and the native council rules.
+   `codes.py` uses this path instead of the rejected secondary partition.
+   The city labels supply document keys. Do not silently correct OCR in the
+   stored text.
+4. Regenerate the catalog, coverage, municipal and expansion indexes before
+   running `python tools/city_identity.py`. Review the changes to the sample
+   rows, source and text digests, missing codes and LOCUS flags. Then run the
+   complete offline checks and rebuild SQLite. For an existing Lake checkout
+   rebuild the embedded indexes after changing JSON Lines files.

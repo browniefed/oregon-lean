@@ -150,15 +150,30 @@ def main (args : List String) : IO Unit := do
   unless (← IO.ofExcept (Metro.lookup .oregon "PCC 30.01.085")).isEmpty do
     throw (IO.userError "municipal result in state lookup")
   for (city, key, marker) in [
+      ("cove", "Charter 2020", "Cove, Union County, Oregon"),
+      ("cove", "Ordinance 1984-3", "City of Cove, Oregon"),
+      ("shady-cove", "10.01", "Shady Cove City Code"),
       ("lakeside", "10.01", "Lakeside City Code"),
       ("pendleton", "3.10", "Middle Housing Options"),
       ("pendleton", "3.08", "Temporary Storage"),
       ("pendleton", "16.01", "Purpose. This Section"),
       ("eugene", "4.080", "Noise Disturbance"),
+      ("eugene", "4.125", "section 4.135"),
+      ("eugene", "4.979", "Motor Assisted Scooter Sales"),
       ("eugene", "4.990", "500 fine or 30 days")] do
     let actual ← IO.ofExcept (Metro.lookup (.city city) key)
     unless actual.any (fun e => e.text.contains marker && e.kind != "missing_body") do
       throw (IO.userError s!"Review corrected Oregon source {city} {key}")
+  for (city, key) in [("cove", "10.01"), ("the-dalles", "Publication 55f71bf8895cb55f"),
+                      ("unity", "Publication 3573496d8a08237c"), ("haines", "Publication 022ca433d20878e0")] do
+    unless (← IO.ofExcept (Metro.lookup (.city city) key)).isEmpty do
+      throw (IO.userError s!"Wrong issuer at {city} {key}")
+  unless (← IO.ofExcept (Metro.lookup (.county "baker") "Publication 022ca433d20878e0")).size == 1 do
+    throw (IO.userError "Baker County ordinance missing")
+  let bakerRanges ← IO.ofExcept (Metro.Publications.lookup (.county "baker") "4.1")
+  unless bakerRanges.any (fun (r, _) => r.document == "Publication 022ca433d20878e0") &&
+      (← IO.ofExcept (Metro.Publications.lookup (.city "haines") "4.1")).isEmpty do
+    throw (IO.userError "Rebuild the publication index for Baker County")
   let h ← IO.ofExcept (Metro.lookup (.city "hillsboro") "2.04.010")
   unless h.size == 2 && h.any (·.kind == "missing_body") &&
       h.any (fun e => e.kind == "publisher_match" && e.text.contains "Municipal Judge") do

@@ -5,7 +5,7 @@ provision to an identifiable edition, and turn selected rules into tested Lean
 models. Keep the published text, evidence of its legal effect and conclusions
 proved by the model separate.
 
-This checklist covers all seven workstreams as of **December 13, 2026**.
+This checklist covers all seven workstreams as of **December 14, 2026**.
 The data baseline is [commit 845c1e3](https://github.com/browniefed/oregon-lean/commit/845c1e3f3cb9e0f5bc927eb129771c5473366dd2).
 Use the current branch for the city expansion. The v0.6.0 release predates it.
 
@@ -105,14 +105,14 @@ Verify the issuer, jurisdiction and edition before using it.
     2026-01. The [PDF manifest](audit/expansion-files.csv) identifies these
     four copies under `confirm-adoption`. Obtain a signed copy or independent
     adoption evidence. Preserve uncertainty about any blank fields.
-- [ ] **L3 · Restore the remaining 331 of 10,669 missing bodies.** The corrected inventory covers
+- [ ] **L3 · Restore the remaining 264 of 10,669 missing bodies.** The corrected inventory covers
   32 cities (10,629 entries) and Benton, Malheur and Washington counties
   (14, 8 and 18). Join [city](audit/city-code-gaps.csv), [regional](audit/municipal-gaps.csv)
   and [county](audit/county-gaps.csv) gaps to [publisher evidence](audit/publisher-review.jsonl)
   by **book and document ID**. Printed numbers repeat.
   - [x] Match the 4,783 previously observed text hashes and retain the
     original headings alongside their [publisher text](Metro/Recovered).
-  - [ ] Check 1,517 [new unmatched references](audit/recovered-unmatched.csv)
+  - [ ] Check 1,507 [new unmatched references](audit/recovered-unmatched.csv)
     and [63 ambiguous or uncertain numbers](audit/recovered-citations.csv).
   - [ ] Verify completeness against the applicable edition. Filter
     `verify_recovery` or `restore_bodies` and check `pending_bodies` first.
@@ -127,8 +127,9 @@ Verify the issuer, jurisdiction and edition before using it.
     `inspect_documents` jurisdictions have 26 other gaps, including Happy
     Valley and Clackamas County. Use the [second review](audit/exception-review.csv) and
     [Eugene crosswalk](audit/eugene-penalties.csv). Verify empty entries,
-    map scans and the remaining 67 Eugene sections. The Eugene 4.125 and
-    Cannon Beach 43509640 pages requested browser verification.
+    maps and changes in publisher editions. The December 14 browser retry
+    recovered all 67 outstanding Eugene sections and identified three
+    Cannon Beach parent indexes with [56 matching IDs](audit/cannon-beach-contents.csv).
   - [ ] Check the [29 LOCUS edition alerts](supplements/locus/review/edition-alerts.csv)
     and [801 text differences](supplements/locus/review/publisher-differences.csv).
     Investigate 1,813 unavailable comparisons and six ambiguous keys.
@@ -140,6 +141,12 @@ Verify the issuer, jurisdiction and edition before using it.
   against amendments, PDF images and exhibits. Obtain Lakeside's two
   sign-in-only documents. Verify the inferred Pendleton headings before
   using section boundaries. Check Tualatin 8-3-220 against a signed copy.
+- [x] [Check all 241 city identities](audit/city-identity.md), remove the
+  Dallas, Texas publication, replace the Cove duplicate and route six
+  Baker County documents to the county.
+- [ ] Compare Nehalem and Sisters with full publisher editions, verify
+  the 142 pages in [Cove's register](audit/cove-files.csv) and inspect the
+  [Hillsboro map anomalies](supplements/locus/review/city-identity-flags.csv).
 - [ ] **L4 · Finish specific local checks.** Recover [Irrigon Title 3](audit/irrigon-titles.csv),
   verify Title 10 against the PDF and check the other eight title editions.
   Resolve [six Portland policy gaps](audit/policy-gaps.csv), verify [Title 33 headings](audit/Zoning-headings.csv)
@@ -283,7 +290,7 @@ Verify the issuer, jurisdiction and edition before using it.
 
   | Queue | Starting count | Review method |
   | --- | ---: | --- |
-  | [Core unmatched](audit/unmatched.csv) | 178,426 | Separate 176,718 detections and 1,708 upstream findings. Check [numbering leads](audit/citation-leads.csv), [PDF leads](audit/publication-leads.csv) and [234 Irrigon additions](audit/new-unmatched-v0.6.0.csv). |
+  | [Core unmatched](audit/unmatched.csv) | 178,519 | Separate 176,811 detections and 1,708 upstream findings. Check [numbering leads](audit/citation-leads.csv), [PDF leads](audit/publication-leads.csv) and [234 Irrigon additions](audit/new-unmatched-v0.6.0.csv). |
   | [Expansion unmatched](audit/expansion-unmatched.csv) | 5,768 | Check missing text, historical numbers, external authorities and OCR against [candidate ranges](audit/expansion-sections.csv). |
   | [Expansion ambiguous](audit/expansion-ambiguous.csv) | 7,822 | Compare all candidate documents, chapters, dates and offsets. Preserve repeated numbers. |
   | [LOCUS unmatched](supplements/locus/unmatched.csv) | 8,144 | Use the separate [LOCUS leads](supplements/locus/review/citation-leads.csv) and confirm against the official edition. |
@@ -364,7 +371,7 @@ git diff --check
 git status --short
 ```
 
-The baseline combined check covers **902 books and 449,801 records**. Add
+The baseline combined check covers **901 books and 448,214 records**. Add
 the totals from [recovery.csv](audit/recovery.csv) for the current checkout. LOCUS
 has a separate 42,106 records. If counts change, explain the difference and
 update affected fixtures. Passing checks establish consistency within the

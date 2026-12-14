@@ -2,20 +2,19 @@
   "book": "LocalHaines",
   "chunks": [
     {
-      "count": 2,
+      "count": 1,
       "file": "000.jsonl",
-      "first": "Publication 022ca433d20878e0",
+      "first": "Publication a7a38c5d9d486e65",
       "last": "Publication a7a38c5d9d486e65",
-      "sha256": "66ecd13c60f3ffd511d99274e39aac0d06beed92485682b2535f12102d2da985"
+      "sha256": "d3951896403623f969489d16dbc062b35a3b220a57b23c319b28af3b2a77c994"
     }
   ],
-  "distinct": 2,
+  "distinct": 1,
   "kinds": {
-    "local_ocr": 2
+    "local_ocr": 1
   },
-  "records": 2,
+  "records": 1,
   "sources": {
-    "https://www.cityofhainesor.org/uploads/1/0/7/3/10737093/haines_charter.pdf": "a7a38c5d9d486e65c9f6d6dafd49095a7d4685614f52ab6a8e6c20d37eecbf55",
-    "https://www.cityofhainesor.org/uploads/1/0/7/3/10737093/ordinance_no_2019-02_nuisance_ordinance-baker_county.pdf": "022ca433d20878e0792ebc4905caba23c28a300b28918f9349012a705c353eba"
+    "https://www.cityofhainesor.org/uploads/1/0/7/3/10737093/haines_charter.pdf": "a7a38c5d9d486e65c9f6d6dafd49095a7d4685614f52ab6a8e6c20d37eecbf55"
   }
 }

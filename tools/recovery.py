@@ -44,9 +44,11 @@ def evidence():
             if r["status"] in ("body_observed", "heading_only")}
     # The scraped Eugene labels describe the penalty table, not section headings.
     # Require published article titles and hashes in a separate evidence register.
-    for r in csv.DictReader((AUDIT / "eugene-articles.csv").read_text().splitlines()):
+    articles = list(csv.DictReader((AUDIT / "eugene-articles.csv").read_text().splitlines()))
+    urls = {r["source"] for r in articles}
+    for r in articles:
         key = r["citation"]
-        if ("CityEugene", key) in index or r["source"] != EUGENE + key:
+        if ("CityEugene", key) in index or r["source"] != EUGENE + key or r["captured_from"] not in urls:
             raise ValueError("Duplicate or unexpected Eugene source")
         index["CityEugene", key] = dict(book="CityEugene", document=key, citation=key,
             expected=heading_hash(r["heading"]), source=r["source"], body=r["sha256"],
@@ -223,6 +225,8 @@ def outputs():
     if not recovered <= missing_bodies or not missing_bodies <= original.keys():
         raise ValueError("Publisher supplement differs from the missing body inventory")
     pending = []
+    with (AUDIT / "cannon-beach-contents.csv").open() as f:
+        contents = {("CityCannonBeach", r["parent"]) for r in csv.DictReader(f)}
     for r in map(json.loads, INDEX.read_text().splitlines()):
         key = r["book"], r["document"]
         if key in recovered:
@@ -231,6 +235,8 @@ def outputs():
             source, outcome = observations.get(key, (chapter(r), "unvisited"))
         else:
             source, outcome = r["source"] or original[key]["source"], "publisher_exception"
+        if key in contents:
+            outcome = "indexed_children"
         issue = "missing_body" if key in missing_bodies else original[key]["issue_or_heading"]
         pending.append([*key, r["citation"], r["status"], source, outcome, issue, leads[key[0]]])
     yield AUDIT / "recovery-pending.csv", csvtext(

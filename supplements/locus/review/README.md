@@ -1,5 +1,7 @@
 # Municipal section review
 
+The [city identity check](city-identity-flags.csv) flags four Hillsboro records with out-of-state map labels. Review the original maps before using those passages.
+
 Use [edition alerts](edition-alerts.csv) to start a manual review. For a specific section, find its jurisdiction and printed number in [missing bodies](missing-bodies.csv) and open the corresponding line of [evidence](evidence.jsonl). The [summary](summary.json) provides machine-readable counts.
 
 ## Publisher fingerprints

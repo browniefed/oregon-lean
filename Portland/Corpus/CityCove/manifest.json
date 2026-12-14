@@ -2,22 +2,31 @@
   "book": "CityCove",
   "chunks": [
     {
-      "count": 672,
+      "count": 12,
       "file": "000.jsonl",
-      "first": "10.01",
-      "last": "Doc 41580446",
-      "sha256": "2e84b26360e77ac6a511fe2f448f38805db3158321c93eee22f23a557d01e1a2"
+      "first": "Charter 2020",
+      "last": "Resolution 2022-2",
+      "sha256": "8dc6403c1c5bcc425cb1c11eec86aff492f62a7a0c9e12b0521053317d2c181e"
     }
   ],
-  "distinct": 672,
+  "distinct": 12,
   "kinds": {
-    "heading": 64,
-    "history": 2,
-    "secondary": 606
+    "ocr": 11,
+    "pdf": 1
   },
-  "records": 672,
+  "records": 12,
   "sources": {
-    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/data/2410249_html.parquet": "c4531e7c14ab743526fe9ce2047be10558fb0358b69e5082f6efdfd13ad28eb7",
-    "https://huggingface.co/datasets/endomorphosis/american_municipal_law/resolve/dfc6ba0b3f5c7aa556a8f7888e7471674ecbceda/american_law/metadata/2410249.json": "ddf141502c0849043aa922a307dd2a305a188ad36580090a3a3b999fd218ca36"
+    "https://cityofcove.org/wp-content/uploads/2020/06/1-1990-Partition-and-Subdivision.pdf": "e37bf2e4a340022662309327ece1af229c675b1c36068cb7136d7834a5639835",
+    "https://cityofcove.org/wp-content/uploads/2020/06/2-2019-ATV.pdf": "ed7d0ebf35ba17d4756ef7b7e8330d48d4a3b0b8aa15392e7efeecd71dbf3da7",
+    "https://cityofcove.org/wp-content/uploads/2020/06/3-2009-Cross-Connection-Control.pdf": "78edeaf7000506b5ca40eb9c86351bcc9d5e8b65a7a7c0070d8e33296d5a6d72",
+    "https://cityofcove.org/wp-content/uploads/2020/06/Zoning-Ordinance.pdf": "82d26086395301e8eaf5f1594d4482f1da77b000596c131bdc5039310b614c01",
+    "https://cityofcove.org/wp-content/uploads/2020/11/01-2020-Ditch-Maintenance.pdf": "7e23e33c3f0ff97780baeba961525a9ae98402ba6929da2a06dd2102eae029f8",
+    "https://cityofcove.org/wp-content/uploads/2021/01/Charter-Final-2020.pdf": "c1dfe4c144e702001c75db3b0948cc5d941e757c27cee41b412a2a6259a26c81",
+    "https://cityofcove.org/wp-content/uploads/2021/02/ORD-2003-4.pdf": "6fe0da225e50a4770341ea64c00327a725aa83c4c788beab7d876f7ec4a4f38e",
+    "https://cityofcove.org/wp-content/uploads/2021/05/City-of-Cove-Nuisance-Ordinance-Number-1-2021.pdf": "aaaf048000d898cbf75bd1f3685fdbffdc47a57d863e231c2c68f7aeca7fe348",
+    "https://cityofcove.org/wp-content/uploads/2022/02/Rules-of-Council-2022.pdf": "539c6cbb8b63bb24af45c815fa16931624816ae96c6682294a17f8662e847346",
+    "https://cityofcove.org/wp-content/uploads/2022/06/2-1997-Right-Of-Way-Ord.pdf": "867d51a736ba892dedd2821d21f9849645c3558b23c0db7e826c5b887711edb7",
+    "https://cityofcove.org/wp-content/uploads/2022/06/Resolution-2022-2-Fines-Resolution.pdf": "950df0e158a280942e35b86d9d9fbd82faaf0912d68c3304744f15a99e24e61d",
+    "https://cityofcove.org/wp-content/uploads/2025/03/ORD-1976-04-Sewers.pdf": "b9c98c2a6c012cf87ff245dd650ea0086285ec05d051b0018eb56e41980e2da9"
   }
 }
