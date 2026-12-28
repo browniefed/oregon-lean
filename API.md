@@ -194,6 +194,8 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | Rule | Edition | Measurement | Unit |
 | --- | --- | --- | --- |
 | panelDepth | 2026 OESC | Enclosed panel front depth, customary basis | um |
+| panelLighting | 2026 OESC | §110.26(D) indoor working-space floor average | milli-fc |
+| highVoltageLighting | 2026 OESC | §110.34(D) indoor working-space floor average | milli-fc |
 | applianceDepth | 2025 OMSC | Control-side service depth | um |
 | applianceWidth | 2025 OMSC | Control-side service width | um |
 | cleanoutHeight | 2026 OPSC | Vertical clearance on the cleanout route | um |

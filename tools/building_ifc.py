@@ -390,23 +390,61 @@ def credit_total(obj, a, fact, detail):
     return sum(p.NominalValue.wrappedValue for p in values.values())
 
 
+def floor_light(obj, project, a, detail):
+    """Read a documented floor average in lux, without estimating lighting from fixtures."""
+    require(obj.is_a("IfcSpace"), "expected a working-space IfcSpace")
+    definition = occurrence_set(obj, "OregonWorkingLight", "IfcPropertySet")
+    detail["definition"] = definition.GlobalId
+    prop = named_values(definition.HasProperties)["AverageFloorIlluminance"]
+    require(
+        prop.is_a("IfcPropertySingleValue")
+        and prop.NominalValue is not None
+        and prop.NominalValue.is_a("IfcIlluminanceMeasure"),
+        "expected a single illuminance measure",
+    )
+    unit = prop.Unit
+    if unit is None:
+        (unit,) = [
+            u for u in project.UnitsInContext.Units if u.UnitType == "ILLUMINANCEUNIT"
+        ]
+    require(
+        unit.is_a("IfcSIUnit")
+        and unit.UnitType == "ILLUMINANCEUNIT"
+        and unit.Name == "LUX"
+        and unit.Prefix is None,
+        "expected unprefixed lux",
+    )
+    lux = Fraction(str(prop.NominalValue.wrappedValue))
+    require(lux >= 0, "negative illumination")
+    detail.update(lux=str(lux), propertyStepId=prop.id(), unitStepId=unit.id())
+    require(
+        a.get("floorAverageConfirmed") is True,
+        "verify floor measurement basis, report and complete working area",
+    )
+    return 1000 * lux * Fraction(3048, 10000) ** 2
+
+
 def quantity_facts(entries, products, project, confirmed):
     facts, details = [], {}
     for guid, a in sorted(entries.items()):
         require(guid in products, "unknown quantity subject ID")
         rule = a.get("rule")
-        energy = rule in ("officeCredits", "energyCredits")
-        require(energy or rule == "roofLayerWeight", "unsupported quantity check")
-        fact = base_fact(
-            a, guid, rule, "credits" if energy else "milli-lb/ft2", confirmed
-        )
+        if rule in ("officeCredits", "energyCredits"):
+            unit = "credits"
+        elif rule in ("panelLighting", "highVoltageLighting"):
+            unit = "milli-fc"
+        else:
+            require(rule == "roofLayerWeight", "unsupported quantity check")
+            unit = "milli-lb/ft2"
+        fact = base_fact(a, guid, rule, unit, confirmed)
         detail = {}
         try:
-            measurement = (
-                credit_total(products[guid], a, fact, detail)
-                if energy
-                else roof_weight(products[guid], project, a, detail)
-            )
+            if unit == "credits":
+                measurement = credit_total(products[guid], a, fact, detail)
+            elif unit == "milli-fc":
+                measurement = floor_light(products[guid], project, a, detail)
+            else:
+                measurement = roof_weight(products[guid], project, a, detail)
             detail["rounding"] = record_value(fact, measurement)
         except (KeyError, ValueError, TypeError, AttributeError, IndexError) as exc:
             detail["problem"] = str(exc)

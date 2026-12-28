@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "sha256": "4c2d5bc69315150f50ba88e362591a047a3be86d553d417f932750b057c965ff",
+  "coverageConfirmed": true,
+  "quantities": {
+    "0000000000000000000040": {
+      "rule": "panelLighting", "edition": "2026 OESC",
+      "source": "Synthetic EP-03 indoor panel space, floor report L-1",
+      "scopeConfirmed": true, "exceptionsCleared": true,
+      "floorAverageConfirmed": true, "uncertainty": 0
+    }
+  }
+}

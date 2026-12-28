@@ -10,8 +10,8 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | Seventeen experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
-| 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, plus roof layer quantities and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
+| 2. Rules | Nineteen experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, plus documented floor illuminance, roof layer quantities and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and five additional checks on supplied facts. | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
 The plan reviews by Claude Fable 5.2 and Gemini Neon led to separate source,
@@ -224,6 +224,22 @@ uncertainty and edition fields as spaces. Only direct occurrence definitions
 are read. The following names are project conventions. The report identifies
 the definition and contributing STEP entities. Missing physical geometry
 still blocks obstruction checks when both kinds of evidence are in one file.
+
+* `panelLighting` and `highVoltageLighting` screen the indoor floor average
+  under [Oregon §§110.26(D) and 110.34(D)](https://www.oregon.gov/bcd/codes-stand/Documents/26oesc-table1-E.pdf#page=3).
+  Select the applicable section independently. Scope under §110.26(D) covers
+  the listed indoor service, switching, panelboard and motor-control equipment.
+  Use the [lighting fixture](../../tools/fixtures/building/lighting.ifc) and
+  [manifest](../../tools/fixtures/building/lighting.json) for an example.
+  Supply one IfcSpace property set `OregonWorkingLight` containing
+  `AverageFloorIlluminance` as an IfcPropertySingleValue of type
+  IfcIlluminanceMeasure. Specify lux on the property or in the project.
+  Confirm the report measures the entire working area at floor level with
+  `floorAverageConfirmed`. The adapter multiplies lux by 0.3048² and then
+  by 1,000 for thousandths of a foot-candle. It adds one unit of uncertainty
+  for fractional results. Lean compares against 10,000 milli-fc. Verify
+  controls, lighting outlets and maintenance safety separately. Fixture
+  locations alone cannot establish floor illuminance.
 
 * `roofLayerWeight` expects an IfcCovering of type ROOFING with one
   IfcElementQuantity named `OregonRoofLayer`. Provide `NetWeight` as

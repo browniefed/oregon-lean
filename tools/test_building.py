@@ -57,6 +57,8 @@ class Building(unittest.TestCase):
             ("applianceWidth", "2025 OMSC", "um", 762000),
             ("cleanoutHeight", "2026 OPSC", "um", 457200),
             ("fireRoadHeight", "2025 OFC", "um", 4114800),
+            ("panelLighting", "2026 OESC", "milli-fc", 10000),
+            ("highVoltageLighting", "2026 OESC", "milli-fc", 10000),
             ("panelDepth", "2026 OESC", "um", 914400),
             ("applianceDepth", "2025 OMSC", "um", 762000),
             ("cleanoutWidth", "2026 OPSC", "um", 762000),
@@ -290,7 +292,7 @@ class Building(unittest.TestCase):
             registry = [
                 row for row in csv.DictReader(f) if row["status"] == "experimental"
             ]
-        self.assertEqual(len(registry), 17)
+        self.assertEqual(len(registry), 19)
         examples = [{"rule": row["rule"], "subject": "inventory"} for row in registry]
         result = query({"action": "building", "facts": examples})
         for row, finding in zip(registry, result["findings"]):
@@ -776,3 +778,31 @@ END-ISO-10303-21;
         del a["pdxLongTerm"]
         check(single, *([MISSING] * 4))
         self.assertEqual(statuses(cases), results)
+
+    def test_lighting_schedule(self):
+        src = (DATA / "lighting.ifc").read_text()
+        self.manifest = json.loads((DATA / "lighting.json").read_text())
+        (g,) = self.manifest["quantities"]
+        a = self.manifest["quantities"][g]
+        facts, ev = extract(DATA / "lighting.ifc", self.manifest)
+        self.assertEqual(facts[0]["measured"], 10219)
+        self.assertEqual(facts[0]["uncertainty"], 1)
+        self.assertEqual(ev["quantities"][g]["propertyStepId"], 42)
+        a["rule"] = "highVoltageLighting"
+        for case in [
+            src.replace("110.", "100."),
+            src.replace("110.", "0."),
+            src.replace("110.", "107.64"),
+            src.replace("110.", "-1."),
+            src.replace(".LUX.", ".LUMEN."),
+            src.replace("IFCILLUMINANCEMEASURE", "IFCREAL"),
+            src.replace(",#43);", ",$);"),
+            src.replace("((#5))", "((#5,#43))").replace(",#43);", ",$);"),
+        ]:
+            facts.extend(self.changed(case)[0])
+        del a["floorAverageConfirmed"]
+        facts.extend(self.changed(src)[0])
+        self.assertEqual(
+            statuses(facts),
+            [MET, FAIL, FAIL, REVIEW, MISSING, MISSING, MISSING, MISSING, MET, MISSING],
+        )

@@ -6,6 +6,7 @@ namespace Oregon.Building
 open Lean
 
 inductive Rule where
+  | panelLighting | highVoltageLighting
   | panelDepth | applianceDepth | cleanoutWidth | parkingWidth | fireRoadWidth
   | cleanoutHeight | fireRoadHeight | applianceWidth
   | parkingCount | parkingVanCount | parkingReservedCount
@@ -28,6 +29,14 @@ def inches (n : Nat) := n * 25400
 /-- Each rule selects a single branch. Scope confirmation includes the entire
 printed scope below. A threshold is never supplied by the geometry adapter. -/
 def spec : Rule → Spec
+  | .panelLighting => ⟨"2026 OESC", "110.26(D)",
+    "Indoor working space at covered equipment, average floor illuminance",
+    "Lighting controls, extra outlets, equipment classification and service access",
+    "milli-fc", 10000, false⟩
+  | .highVoltageLighting => ⟨"2026 OESC", "110.34(D)",
+    "Indoor working space within 110.34, average floor illuminance",
+    "Lighting controls, safe access for repairs and remaining 110.34 conditions",
+    "milli-fc", 10000, false⟩
   | .panelDepth => ⟨"2026 OESC", "110.26(A)(1), Table 110.26(A)(1)",
     "Ordinary new enclosed panel, energized service, US customary basis, 1–150 V to ground",
     "Width, height, doors, dedicated space, replacements, elevators and special installations",
