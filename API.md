@@ -186,9 +186,15 @@ source links, check register and counts of indexed provision identifiers. Omit
 `discipline` for all entries. Include a nonempty `prefix` for matching source
 locators. For example, query
 `{"action":"buildingInventory","discipline":"electrical","prefix":"110.26(A)(2)"}`
-to see separate width and door-motion topics. Selected NEC and OMSC locators include
+to see separate width and door-motion topics. Selected NEC, OMSC, OPSC and ORSC locators include
 `printedPage`, `sha256`, `topic`, `rules` and `gap`. Their `scope` is
 `partial` for a related experimental check or `review` for unimplemented topics.
+For plumbing, `plumbingCrosswalk` compares the contents snapshot with the
+[change-summary index](audit/opsc-2026-change-pages.csv). Use a prefix such
+as `713.7` to find the page, numeric token color (`marker`), paired number
+(`relatedIdentifier`) and exact contents match (`inContents`). For a UPC
+range, only the start and end are indexed. Some entries have a `review`
+note explaining a mismatch. Consult the source page before applying a rule.
 Counts include unimplemented provisions and repeated amendment rows.
 A missing locator means the index is incomplete or the reference differs.
 The `structLean` action returns structural code identifiers and relationships.

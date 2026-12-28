@@ -8,6 +8,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
+import opsc_locators
 from building_ifc import extract, review
 from building_report import ADVICE
 from law import query
@@ -227,6 +228,55 @@ class Building(unittest.TestCase):
         )
         with self.assertRaises(ValueError):
             query(dict(base, discipline="unknown"))
+
+    def test_change_summary_inventory(self):
+        base = {"action": "buildingInventory", "discipline": "plumbing"}
+        report = query(base)
+        key = "BCD 26opsc-change-summary"
+        self.assertEqual(report["locatorCounts"][key], 765)
+        counts = report["plumbingCrosswalk"]
+        self.assertEqual(counts["matchingHeadings"], 553)
+        self.assertEqual(counts["contentsWithoutHeading"], 1503)
+        self.assertEqual(len(counts["headingsOutsideContents"]), 14)
+        self.assertIn("1317.1.3", counts["headingsOutsideContents"])
+        self.assertNotIn("713.7", counts["headingsOutsideContents"])
+        notes = [
+            r for r in query(dict(base, prefix="1317.1.3"))["locators"] if "review" in r
+        ]
+        self.assertEqual([(n["page"], n["marker"]) for n in notes], [(66, "blue")])
+        self.assertIn("integrated body", notes[0]["review"])
+        self.assertNotIn(
+            "plumbingCrosswalk", query(dict(base, discipline="electrical"))
+        )
+
+        def pages(prefix):
+            return [
+                (
+                    r["identifier"],
+                    r["page"],
+                    r["marker"],
+                    r["relatedIdentifier"],
+                    r["inContents"],
+                )
+                for r in query(dict(base, prefix=prefix))["locators"]
+                if r["source"] == key
+            ]
+
+        self.assertEqual(pages("713.7"), [("713.7", 45, "red", "713.2", False)])
+        self.assertEqual(
+            pages("713.2"),
+            [
+                ("713.2", 45, "upc-start", "713.6", True),
+                ("713.2", 45, "blue", "713.7", True),
+            ],
+        )
+        self.assertIn(("507.7", 35, "blue", "507.14", True), pages("507.7"))
+        self.assertEqual(pages("707.9"), [("707.9", 43, "plain", None, True)])
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "unreviewed.pdf"
+            path.write_bytes(b"other printing")
+            with self.assertRaisesRegex(ValueError, "reviewed"):
+                opsc_locators.generate(path)
 
     def test_mechanical_and_state_locators(self):
         def find(area, prefix):

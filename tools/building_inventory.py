@@ -2,10 +2,16 @@
 
 import csv
 import hashlib
+import io
 import json
 import re
 from collections import Counter
 from pathlib import Path
+
+if __package__:
+    from . import opsc_locators
+else:
+    import opsc_locators
 
 ROOT = Path(__file__).resolve().parents[1]
 AUDIT = ROOT / "audit"
@@ -90,6 +96,50 @@ def plumbing_scope(identifier):
         if 1 <= chapter <= 11 or 13 <= chapter <= 17
         else "outside-state-list"
     )
+
+
+def plumbing_crosswalk(toc, sources, index, topics):
+    """Keep the UPC references, paired numbers and Oregon contents as distinct evidence."""
+    raw = opsc_locators.SNAPSHOT.read_bytes()
+    if (
+        hashlib.sha256(raw).hexdigest()
+        != "c149b0b8afa0cdf784585beb195cb4de5ab80db5bbb6728d2382496d82c1d22f"
+    ):
+        raise ValueError("Unexpected OPSC change-summary locator snapshot")
+    name = "BCD 26opsc-change-summary"
+    sources[name] = opsc_locators.URL
+    headings = set()
+    notes = {
+        (r["identifier"], r["page"]): r["review"]
+        for r in rows("opsc-2026-heading-review.csv")
+    }
+    unmatched = set()
+    for row in csv.DictReader(io.StringIO(raw.decode("ascii"))):
+        identifier = row["identifier"]
+        marker = row["marker"]
+        heading = marker in {"plain", "blue", "purple"}
+        if heading:
+            headings.add(identifier)
+            if identifier not in toc:
+                unmatched.add((identifier, row["page"]))
+        index.append(("plumbing", name, identifier, "source-locator", int(row["page"])))
+        topics[len(index) - 1] = {
+            "marker": marker,
+            "relatedIdentifier": row["related"] or None,
+            "inContents": identifier in toc,
+            "sha256": opsc_locators.PDF_SHA256,
+        }
+        if heading and identifier not in toc:
+            topics[len(index) - 1]["review"] = notes.get((identifier, row["page"]))
+    if unmatched != set(notes) or not all(notes.values()):
+        raise ValueError(
+            "Reconcile missing OPSC identifiers with page-specific review notes"
+        )
+    return {
+        "matchingHeadings": len(headings & toc),
+        "headingsOutsideContents": sorted(headings - toc),
+        "contentsWithoutHeading": len(toc - headings),
+    }
 
 
 def inventory(request):
@@ -199,7 +249,8 @@ def inventory(request):
         sources["OPSC 2026 TOC"] = next(
             e["reader"] for e in editions if e["discipline"] == "plumbing"
         )
-        for identifier in raw.decode().splitlines():
+        plumbing_ids = raw.decode().splitlines()
+        for identifier in plumbing_ids:
             index.append(
                 (
                     "plumbing",
@@ -209,6 +260,7 @@ def inventory(request):
                     None,
                 )
             )
+        crosswalk = plumbing_crosswalk(set(plumbing_ids), sources, index, topics)
     prefix = request.get("prefix")
     result = {
         "editions": editions,
@@ -218,6 +270,8 @@ def inventory(request):
         "complete": False,
         "warning": "Partial index only. A locator does not establish adoption, text verification, or implementation.",
     }
+    if "plumbing" in selected:
+        result["plumbingCrosswalk"] = crosswalk
     if prefix is not None:
         if not isinstance(prefix, str) or not prefix.strip():
             raise ValueError("Supply a nonempty provision prefix")
