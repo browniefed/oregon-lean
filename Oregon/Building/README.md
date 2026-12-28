@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | Fourteen experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | Seventeen experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, plus roof layer quantities and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and five additional checks on supplied facts. | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -158,6 +158,38 @@ construct examples at and below the limits.
   required depth and the level surface is suitable. Measure the uninterrupted
   strip containing the face midpoint. Do not combine unrelated depth and
   width findings to infer a compliant working volume.
+
+### Accessible aisles and obstructions
+
+All parking rules, including `parkingWidth`, require an explicit `pdxLongTerm`
+boolean. See the [parking example](../../tools/fixtures/building/parking.json)
+and [IFC4 file](../../tools/fixtures/building/parking.ifc). Run them with
+
+```sh
+dist/ifc-env/bin/python tools/building_ifc.py tools/fixtures/building/parking.ifc tools/fixtures/building/parking.json
+```
+
+Declare each `parkingAisles` entry by GlobalId of a USERDEFINED IfcSpace
+with ObjectType `ParkingAccessAisle`. List the served accessible PARKING
+spaces by ID in `stalls`, using the classifications below. Supply the local
+`widthAxis` (X or Y) for each volume. Set `layoutConfirmed` only after
+checking all served spaces, exact adjacency and designation against the plan.
+For a single stall, identify the passenger side in its solid frame, e.g.
+`passengerSide` of `+X` or `-X` for X width. A directly adjoining aisle
+must span the stall's length at the same level in this profile. Other
+geometry needs review. Two accessible stalls on opposite sides trigger
+the sharing exception for the passenger-side check. The width check still
+applies, including the wider minimum for a van or wheelchair-only stall
+under [ODOT §1.0](https://www.oregon.gov/odot/ada/technical/ADA_Standards-Accessible-Parking.pdf#page=5).
+
+Use `uncertainty` in µm for width. Set `classificationUncertainty` to zero
+only when side and intersection classifications are unambiguous. Confirm
+all relevant physical objects, ramps and the vertical extent of each
+survey volume via `obstacleSurveyConfirmed`. Tangent objects have no
+positive intersection. The example has a column in a shared aisle.
+Expect a width match, an inapplicable side check, and an intrusion failure
+for the aisle alone. The checks do not simulate a parked vehicle blocking
+a ramp or establish the adequacy of the accessible route.
 
 ### Accessible parking counts
 

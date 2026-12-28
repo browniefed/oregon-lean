@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "sha256": "b8f4c9767a4412592935a1101af73089c1e68543b60060f15ea622f1099ad942",
+  "coverageConfirmed": true,
+  "disciplines": [
+    "architecture",
+    "structure",
+    "electrical",
+    "mechanical",
+    "plumbing",
+    "fire"
+  ],
+  "parkingLots": {
+    "0000000000000000000050": {
+      "source": "Synthetic lot schedule and survey",
+      "edition": "2025 ORS",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "pdxLongTerm": false,
+      "uncertainty": 0,
+      "inventoryConfirmed": true
+    }
+  },
+  "spaces": {
+    "0000000000000000000010": {
+      "source": "Synthetic lot schedule and survey",
+      "edition": "2025 ORS",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "pdxLongTerm": false,
+      "uncertainty": 0,
+      "rule": "parkingWidth",
+      "widthAxis": "X"
+    },
+    "0000000000000000000020": {
+      "source": "Synthetic lot schedule and survey",
+      "edition": "2025 ORS",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "pdxLongTerm": false,
+      "uncertainty": 0,
+      "rule": "parkingWidth",
+      "widthAxis": "X"
+    }
+  },
+  "parkingAisles": {
+    "0000000000000000000040": {
+      "source": "Synthetic lot schedule and survey",
+      "edition": "2025 ORS",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "pdxLongTerm": false,
+      "uncertainty": 0,
+      "layoutConfirmed": true,
+      "obstacleSurveyConfirmed": true,
+      "widthAxis": "X",
+      "classificationUncertainty": 0,
+      "stalls": {
+        "0000000000000000000010": {
+          "widthAxis": "X"
+        },
+        "0000000000000000000020": {
+          "widthAxis": "X"
+        }
+      }
+    }
+  }
+}

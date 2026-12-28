@@ -78,6 +78,7 @@ class Building(unittest.TestCase):
                     {
                         "rule": rule,
                         "subject": rule,
+                        "pdxLongTerm": False,
                         "evidenceRef": "fixture",
                         "unit": unit,
                         "edition": edition,
@@ -289,7 +290,7 @@ class Building(unittest.TestCase):
             registry = [
                 row for row in csv.DictReader(f) if row["status"] == "experimental"
             ]
-        self.assertEqual(len(registry), 14)
+        self.assertEqual(len(registry), 17)
         examples = [{"rule": row["rule"], "subject": "inventory"} for row in registry]
         result = query({"action": "building", "facts": examples})
         for row, finding in zip(registry, result["findings"]):
@@ -449,6 +450,7 @@ class IFC(unittest.TestCase):
                 "source": "fixture",
                 "widthAxis": "X",
                 "straightSurveyConfirmed": True,
+                "pdxLongTerm": False,
                 "scopeConfirmed": True,
                 "exceptionsCleared": True,
                 "uncertainty": 0,
@@ -705,3 +707,72 @@ END-ISO-10303-21;
         self.assertEqual(statuses(facts), [MET, MET, FAIL] + [MET] * 3 + [MISSING] * 9)
         with self.assertRaises(ValueError):
             self.changed(source.replace(",#15)", ",#15,#11)"))
+
+    def test_access_aisle(self):
+        model = DATA / "parking.ifc"
+        self.manifest = json.loads((DATA / "parking.json").read_text())
+        facts, ev = extract(model, self.manifest)
+        aisle = str(40).zfill(22)
+        self.assertEqual(
+            ev["parkingAisles"][aisle]["obstructions"][aisle], [str(30).zfill(22)]
+        )
+        self.assertEqual(statuses(facts), [MET] * 6 + ["inapplicable", FAIL, MET, MET])
+        del self.manifest["spaces"], self.manifest["parkingLots"]
+        a = self.manifest["parkingAisles"][aisle]
+        txt = model.read_text()
+        cases = []
+
+        def check(text, *expected):
+            items, _ = self.changed(text)
+            cases.extend(items)
+            self.assertEqual(len(items), len(expected))
+            results.extend(expected)
+
+        results = []
+        check(
+            txt.replace("2438.4", "2438.398").replace("2590.8", "2590.799"),
+            FAIL,
+            "inapplicable",
+            FAIL,
+            MET,
+            MET,
+        )
+        check(txt.replace("2590.8", "2590.9"), MISSING, MISSING, MISSING)
+        check(txt.replace("WheelchairUserOnly", "Standard"), MISSING, MISSING, MISSING)
+        check(
+            txt.replace("-2590.8,0.,0.", "2590.8,0.,0."),
+            MISSING,
+            MISSING,
+            MISSING,
+        )
+        del a["stalls"][HVAC]
+        single = (
+            txt.split("#20=")[0]
+            + "#40="
+            + txt.split("#40=")[1].split("#50=")[0]
+            + "ENDSEC;\nEND-ISO-10303-21;\n"
+        )
+        single = single.replace("2438.4", "1828.8").replace("-2590.8", "-2286.0")
+        check(single, MET, MISSING, FAIL, MET)
+        a["stalls"][PANEL]["passengerSide"] = "-X"
+        check(single, MET, FAIL, FAIL, MET)
+        a["stalls"][PANEL]["passengerSide"] = "+X"
+        check(single.replace("Accessible", "VanAccessible"), FAIL, MET, FAIL, MET)
+        check(single.replace("0.,1100.,0.", "0.,3050.,0."), MET, MET, MET, MET)
+        check(single.replace("0.,1100.,0.", "-2286.,1100.,0."), MET, MET, MET, FAIL)
+        check(single.replace("#35,#31", "$,$"), MET, MET, MISSING, MISSING)
+        check(
+            single.replace(
+                "#16=IFCAXIS2PLACEMENT3D(#17,$,$);",
+                "#16=IFCAXIS2PLACEMENT3D(#17,#7,#38);\n#38=IFCDIRECTION((-1.,0.,0.));",
+            ),
+            MET,
+            FAIL,
+            FAIL,
+            MET,
+        )
+        a["pdxLongTerm"] = True
+        check(single, *(["inapplicable"] * 4))
+        del a["pdxLongTerm"]
+        check(single, *([MISSING] * 4))
+        self.assertEqual(statuses(cases), results)

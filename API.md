@@ -202,11 +202,18 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | parkingCount | 2025 ORS | Accessible stalls in one affected lot | stalls |
 | parkingVanCount | 2025 ORS | Van-accessible stalls including wheelchair-only stalls | stalls |
 | parkingReservedCount | 2025 ORS | Wheelchair-only stalls | stalls |
+| parkingAisleWidth | 2025 ORS | Access aisle width, with `vanAisle` true for any van or wheelchair-only stall | um |
+| parkingAisleSide | 2025 ORS | Passenger-side match (1 or 0), with `sharedAisle` true for two adjacent accessible stalls sharing the aisle | match |
+| parkingIntrusions | 2025 ORS | Count of intruding objects in one surveyed stall or aisle | objects |
 | parkingWidth | 2025 ORS | Accessible parking space width | um |
 | fireRoadWidth | 2025 OFC | Yamhill ordinary commercial access road width | um |
 | officeCredits | 2025 OEESC | Unadjusted zone 4C office credits | credits |
 | energyCredits | 2025 OEESC | Single-use table row selected by `useType` and `climateZone` | credits |
 | roofLayerWeight | 2025 OSSC (April 2026) | Second covering weight, exception cap only | milli-lb/ft2 |
+
+All parking rules require `pdxLongTerm` to resolve the airport exclusion.
+Use zero uncertainty for exact side and intrusion classifications. See
+[aisle evidence](Oregon/Building/README.md#accessible-aisles-and-obstructions).
 
 The three lot rules use `lot` with integer `total`, `accessible`, `van` and
 `reserved` counts, `pdxLongTerm` and, for partial hundreds over 1,000,

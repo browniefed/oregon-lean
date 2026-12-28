@@ -217,14 +217,12 @@ def space_facts(spaces, products, boxes, scale, context, confirmed, surveyed, it
                 obj.PredefinedType == kind and (not label or obj.ObjectType == label),
                 "space role mismatch",
             )
-            region = box(obj, scale, context)
             axis = a.get("widthAxis")
-            require(axis in ("X", "Y"), "supply widthAxis in the extrusion frame")
-            x, y, z, t, w, d, h = region
-            if axis == "Y":
-                region = x, y, z, (t + 1) % 4, d, w, h
+            region = transverse_box(obj, axis, scale, context)
+            h = region[6]
             detail["widthAxis"] = axis
             if parking:
+                fact["pdxLongTerm"] = a.get("pdxLongTerm")
                 value = region[4]
             elif rule in ("cleanoutHeight", "fireRoadHeight"):
                 require(
@@ -420,6 +418,113 @@ def quantity_facts(entries, products, project, confirmed):
 STALL_TYPES = {"Standard", "Accessible", "VanAccessible", "WheelchairUserOnly"}
 
 
+def transverse_box(obj, axis, scale, context):
+    """Orient local X across the marked width, preserving its positive direction."""
+    require(axis in ("X", "Y"), "supply widthAxis in the extrusion frame")
+    x, y, z, t, w, d, h = box(obj, scale, context)
+    return (x, y, z, (t + 1) % 4, d, w, h) if axis == "Y" else (x, y, z, t, w, d, h)
+
+
+def aisle_layout(guid, entry, products, scale, context, detail):
+    aisle = products[guid]
+    require(
+        aisle.is_a("IfcSpace")
+        and aisle.PredefinedType == "USERDEFINED"
+        and aisle.ObjectType == "ParkingAccessAisle",
+        "expected ParkingAccessAisle volume",
+    )
+    axis = entry.get("widthAxis")
+    region = transverse_box(aisle, axis, scale, context)
+    x, y, z, t, w, d, _ = region
+    volumes = {guid: region}
+    stalls = entry.get("stalls", {})
+    require(
+        isinstance(stalls, dict) and len(stalls) in (1, 2),
+        "identify one or two served stalls",
+    )
+    sides = set()
+    wide = False
+    passenger_match = None
+    detail["stalls"] = {}
+    for stall_id, evidence in sorted(stalls.items()):
+        stall = products[stall_id]
+        require(
+            stall.is_a("IfcSpace")
+            and stall.PredefinedType == "PARKING"
+            and stall.ObjectType in STALL_TYPES - {"Standard"},
+            "expected an accessible stall designation",
+        )
+        wide |= stall.ObjectType in ("VanAccessible", "WheelchairUserOnly")
+        stall_axis = evidence.get("widthAxis")
+        volume = transverse_box(stall, stall_axis, scale, context)
+        sx, sy, sz, st, sw, sd, _ = volume
+        across, along = rotate(sx - x, sy - y, -t)
+        require(
+            (st - t) % 2 == 0
+            and sz == z
+            and 2 * abs(across) == w + sw
+            and 2 * abs(along) + sd <= d,
+            "expected flush full-length adjacency at the same elevation",
+        )
+        side = 1 if across > 0 else -1
+        require(side not in sides, "shared stalls must flank the aisle")
+        sides.add(side)
+        relative = ("-" if side == (1 if st == t else -1) else "+") + stall_axis
+        if len(stalls) == 1 and evidence.get("passengerSide") in (
+            "+" + stall_axis,
+            "-" + stall_axis,
+        ):
+            passenger_match = int(relative == evidence["passengerSide"])
+        detail["stalls"][stall_id] = {"role": stall.ObjectType, "aisleSide": relative}
+        volumes[stall_id] = volume
+    return volumes, wide, passenger_match
+
+
+def aisle_facts(entries, products, boxes, scale, context, confirmed, surveyed):
+    facts, details = [], {}
+    assigned = set()
+    for guid, a in sorted(entries.items()):
+        require(guid in products, "unknown access aisle ID")
+        covered = confirmed and a.get("layoutConfirmed") is True
+        width = base_fact(a, guid, "parkingAisleWidth", "um", covered)
+        side = base_fact(a, guid, "parkingAisleSide", "match", covered)
+        side["uncertainty"] = a.get("classificationUncertainty")
+        detail = {}
+        volumes = {guid: None}
+        try:
+            volumes, wide, match = aisle_layout(
+                guid, a, products, scale, context, detail
+            )
+            width["vanAisle"] = wide
+            detail["roundingUm"] = record_value(width, volumes[guid][4])
+            side.update(sharedAisle=len(volumes) == 3, measured=match)
+        except (ValueError, TypeError, KeyError, AttributeError, IndexError) as exc:
+            detail["problem"] = str(exc)
+        require(not assigned.intersection(volumes), "reused parking survey subject")
+        assigned.update(volumes)
+        results = [width, side]
+        detail["obstructions"] = {}
+        for subject, volume in volumes.items():
+            complete = (
+                covered
+                and surveyed
+                and bool(boxes)
+                and a.get("obstacleSurveyConfirmed") is True
+            )
+            obstacles = base_fact(a, subject, "parkingIntrusions", "objects", complete)
+            obstacles["uncertainty"] = a.get("classificationUncertainty")
+            if volume is not None and complete:
+                blockers = sorted(other for _, _, other, _ in intrusions(volume, boxes))
+                detail["obstructions"][subject] = blockers
+                obstacles["measured"] = len(blockers)
+            results.append(obstacles)
+        for fact in results:
+            fact["pdxLongTerm"] = a.get("pdxLongTerm")
+        facts.extend(results)
+        details[guid] = detail
+    return facts, details
+
+
 def parking_facts(entries, model, products, confirmed):
     """Count a complete partition of marked stalls, preserving the IDs for each classification."""
     if not entries:
@@ -526,7 +631,8 @@ def extract(path, assertions):
     by_id = {p.GlobalId: p for p in products}
     quantities = assertions.get("quantities", {})
     lots = assertions.get("parkingLots", {})
-    require(subjects or spaces or quantities or lots, "no supported subjects")
+    aisles = assertions.get("parkingAisles", {})
+    require(subjects or spaces or quantities or lots or aisles, "no supported subjects")
     items = assertions.get("equipment", {})
     require(set(items) <= subjects.keys(), "unknown equipment ID")
     boxes, problems = {}, {}
@@ -588,6 +694,10 @@ def extract(path, assertions):
     facts.extend(amounts)
     parking, lot_details = parking_facts(lots, model, by_id, confirmed)
     facts.extend(parking)
+    aisle_checks, aisle_details = aisle_facts(
+        aisles, by_id, boxes, scale, context, confirmed, surveyed
+    )
+    facts.extend(aisle_checks)
     require(not ifcopenshell.get_log(), "IFC entity decoding reported errors")
     return facts, {
         "sha256": digest,
@@ -599,6 +709,7 @@ def extract(path, assertions):
         "spaces": space_details,
         "quantities": quantity_details,
         "parkingLots": lot_details,
+        "parkingAisles": aisle_details,
     }
 
 

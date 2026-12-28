@@ -9,6 +9,7 @@ inductive Rule where
   | panelDepth | applianceDepth | cleanoutWidth | parkingWidth | fireRoadWidth
   | cleanoutHeight | fireRoadHeight | applianceWidth
   | parkingCount | parkingVanCount | parkingReservedCount
+  | parkingAisleWidth | parkingAisleSide | parkingIntrusions
   | officeCredits | energyCredits | roofLayerWeight
   deriving FromJson, ToJson, DecidableEq, Repr
 
@@ -43,6 +44,16 @@ def spec : Rule → Spec
     "Accessible parking stall at an affected building",
     "Access aisle, count, signs, obstructions and federal accessibility requirements",
     "um", inches 108, false⟩
+  | .parkingAisleWidth => ⟨"2025 ORS", "447.233(2)(b)–(c), ODOT 2023 §1.0",
+    "Width of an adjacent access aisle serving one or two accessible stalls",
+    "Markings, signs, slope, routes and federal or stricter local requirements", "um", 0, false⟩
+  | .parkingAisleSide => ⟨"2025 ORS", "447.233(2)(d)",
+    "Passenger side of a single accessible stall with a directly adjacent aisle",
+    "Two adjacent accessible stalls sharing an aisle", "match", 1, false⟩
+  | .parkingIntrusions => ⟨"2025 ORS", "447.233(3)",
+    "Count of obstacles intersecting the surveyed parking or access aisle volume",
+    "Curb-cut or ramp blockage by parked vehicles, unmodeled objects and maintenance",
+    "objects", 0, true⟩
   | .parkingCount => ⟨"2025 ORS", "447.233(2)(a)",
     "Minimum accessible count in one affected lot, round up partial units",
     "Stall dimensions, signs, other accessibility codes and special occupancies",
@@ -142,6 +153,8 @@ structure Facts where
   climateZone : Option String := none
   lot : Option LotCounts := none
   pdxLongTerm : Option Bool := none
+  vanAisle : Option Bool := none
+  sharedAisle : Option Bool := none
   partialHundredConfirmed : Option Bool := none
   deriving FromJson, ToJson
 
@@ -168,7 +181,9 @@ def energySelection (f : Facts) : Option Nat := do
 
 def selectedSpec (f : Facts) : Spec :=
   let s := spec f.rule
-  if f.rule.lotCheck then
+  if f.rule == .parkingAisleWidth then
+    { s with limit := inches (if f.vanAisle == some true then 96 else 72) }
+  else if f.rule.lotCheck then
     let limit := match f.rule, f.lot with
       | .parkingCount, some l => accessibleMinimum l.total
       | .parkingVanCount, some l => vanMinimum l.accessible
@@ -205,10 +220,24 @@ def Stop.status : Stop → Status
   | .outside => inapplicable
   | .review => requiresReview
 
-def lotStop (f : Facts) : Option (Stop × String) := do
-  if !f.rule.lotCheck then none
+def parkingStop (f : Facts) : Option (Stop × String) :=
+  if !(f.rule.lotCheck || f.rule == .parkingWidth || f.rule == .parkingAisleWidth ||
+       f.rule == .parkingAisleSide || f.rule == .parkingIntrusions) then none
   else if f.pdxLongTerm.isNone then some (.missing, "Confirm Portland airport long-term status.")
   else if f.pdxLongTerm == some true then some (.outside, "ORS 447.233(6) exclusion.")
+  else if f.rule == .parkingAisleWidth && f.vanAisle.isNone then
+    some (.missing, "Identify all served stalls and any van or wheelchair-only designation.")
+  else if f.rule == .parkingAisleSide && f.sharedAisle.isNone then
+    some (.missing, "Verify the number and placement of adjacent accessible stalls.")
+  else if f.rule == .parkingAisleSide && f.sharedAisle == some true &&
+      f.coverageConfirmed == some true && f.exceptionsCleared == some true then
+    some (.outside, "Shared by two adjacent accessible stalls under ORS 447.233(2)(d).")
+  else if f.rule == .parkingAisleSide && f.measured.any (· > 1) then
+    some (.review, "Side match must be zero or one.")
+  else if (f.rule == .parkingAisleSide || f.rule == .parkingIntrusions) &&
+      f.uncertainty.any (· != 0) then
+    some (.review, "Confirm exact placement or overlap before classifying.")
+  else if !f.rule.lotCheck then none
   else match f.lot with
   | none => some (.missing, "Supply counts for one complete parking lot.")
   | some l =>
@@ -234,7 +263,7 @@ def gate (f : Facts) : Option (Stop × String) :=
     some (.review, "Edition outside the supported branch.")
   else if f.scopeConfirmed == some false then
     some (.outside, "Confirmed outside this branch.")
-  else if (lotStop f).isSome then lotStop f
+  else if (parkingStop f).isSome then parkingStop f
   else if f.exceptionsCleared.isNone then
     some (.missing, "Check exceptions and alternate methods.")
   else if f.exceptionsCleared != some true then
@@ -322,7 +351,8 @@ def report (facts : Array Facts) : Except String Json := do
     let (status, reason) := evaluate f
     let metadata := toJson (selectedSpec f)
     let metadata := if (f.rule == Rule.energyCredits && (energySelection f).isNone) ||
-        (f.rule.lotCheck && (f.lot.isNone || (lotStop f).isSome)) then
+        (f.rule == Rule.parkingAisleWidth && f.vanAisle.isNone) ||
+        (f.rule.lotCheck && (f.lot.isNone || (parkingStop f).isSome)) then
       metadata.setObjVal! "limit" Json.null else metadata
     Json.mkObj [("subject", toJson f.subject), ("rule", toJson f.rule),
       ("spec", metadata), ("status", toJson status), ("reason", toJson reason),
