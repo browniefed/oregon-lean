@@ -131,8 +131,32 @@ Keep three outputs separate.
    A failed condition can rule out an exception without establishing a
    violation. For example, a heavy roof layer may need another structural
    analysis. Read `checkScope` and `outsideCheck` before acting on a finding.
-   The command below
-   requires no local copy of a code book or language model at runtime.
+   Both exports run locally from the evidence and compiled rules. They
+   need no publisher text or language model at runtime.
+
+| Audience | IFC option | JSON action | Content |
+| --- | --- | --- | --- |
+| Recipient reviewing an issue | `--qualitative` | `buildingNotice` | Outcome, scope, exclusions, citation, source link, reason and next step |
+| Designer sizing a correction | `--findings-only` | `buildingReport` | Also includes applicable values, measurements and targets where supported |
+| Internal reviewer | Default | `building` | Detailed facts and assumptions. The IFC command also retains the evidence trace |
+
+For the first option, run this example.
+
+```sh
+dist/ifc-env/bin/python tools/building_ifc.py tools/fixtures/building/service.ifc tools/fixtures/building/service.json --qualitative
+```
+
+The panel fails the working-depth check under 2026 OESC §110.26(A)(1).
+The notice explains that the space is too shallow and suggests relocating
+the obstruction or panel and checking the full volume again. It omits
+dimensions, rule limits and correction amounts. It names other working-space
+issues left open. A reviewer can look up the controlling table using the
+citation. The notice is built from selected fields and original messages
+for each check. It never reads the submitted facts to compose the message.
+Missing evidence or uncertainty produces a request for review without
+prescribing a change to the building.
+
+For the numerical report, run the same example with the other option.
 
 ```sh
 dist/ifc-env/bin/python tools/building_ifc.py tools/fixtures/building/service.ifc tools/fixtures/building/service.json --findings-only
@@ -145,7 +169,7 @@ this numerical comparison if uncertainty stays at 1 mm. Confirm the new
 layout against the other requirements. The geometry calculation, scope,
 source interpretation and suggestions are outside the proof.
 
-The export uses one-based item numbers in the private review's order.
+Both exports use one-based item numbers in the private review's order.
 Keep the matching private run and exact model version. Measurements and
 the pattern of findings can still be sensitive. Review before sharing.
 Neither the detailed API nor the inventory is an access-controlled public

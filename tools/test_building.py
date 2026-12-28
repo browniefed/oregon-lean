@@ -10,7 +10,7 @@ from pathlib import Path
 
 import opsc_locators
 from building_ifc import extract, review
-from building_report import ADVICE
+from building_report import ADVICE, ISSUE, notices_only
 from law import query
 
 DATA = Path(__file__).parent / "fixtures" / "building"
@@ -2500,6 +2500,86 @@ class Building(unittest.TestCase):
             self.assertTrue(result["checkScope"] and result["outsideCheck"])
             self.assertIn(result["status"], (MISSING, REVIEW))
 
+    def test_notice_templates(self):
+        # Exercise every failure template independently of the geometric fixtures.
+        self.assertEqual(set(ISSUE), set(ADVICE))
+        facts = [{"rule": rule, "subject": "PRIVATE_MARKER"} for rule in ADVICE]
+        decision = query({"action": "building", "facts": facts})
+        for finding in decision["findings"]:
+            finding.update(status=FAIL, reason="PRIVATE_MARKER", measured=123456789)
+            finding["spec"]["limit"] = 123456789
+        notices = notices_only(decision)
+        self.assertNotIn("PRIVATE_MARKER", json.dumps(notices))
+        self.assertNotIn("123456789", json.dumps(notices))
+        self.assertEqual(len(notices["findings"]), len(ISSUE))
+        for i, row in enumerate(notices["findings"], 1):
+            self.assertEqual(
+                set(row),
+                {
+                    "item",
+                    "rule",
+                    "status",
+                    "edition",
+                    "citation",
+                    "source",
+                    "why",
+                    "nextStep",
+                    "checkScope",
+                    "outsideCheck",
+                },
+            )
+            self.assertEqual(row["item"], i)
+            self.assertEqual(row["why"], ISSUE[row["rule"]])
+            for k in ("why", "nextStep", "checkScope", "outsideCheck"):
+                self.assertTrue(row[k])
+                self.assertNotRegex(
+                    row[k], r"\d\s*(?:°|%|mm|inches|feet|degrees|ft\b)|[±$]"
+                )
+            self.assertNotRegex(row["why"], r"\d")
+            self.assertTrue(row["citation"] and row["source"] and row["edition"])
+
+    def test_notice(self):
+        panel, hvac = json.loads((DATA / "facts.json").read_text())["facts"]
+        secret = "PRIVATE_MARKER"
+        panel.update(subject=secret, evidenceRef=secret, reason=secret, citation=secret)
+        facts = [
+            panel,
+            dict(panel, measured=700000),
+            hvac,
+            dict(panel, measured=914400),
+            dict(panel, scopeConfirmed=None),
+            dict(panel, scopeConfirmed=False),
+        ]
+        notice = query({"action": "buildingNotice", "facts": facts})
+        encoded = json.dumps(notice)
+        for value in (
+            secret,
+            "800",
+            "700",
+            "914",
+            "915",
+            " mm",
+            "target",
+            '"change"',
+            "basis",
+            "assumptions",
+        ):
+            self.assertNotIn(value, encoded)
+        rows = notice["findings"]
+        self.assertEqual(
+            [r["status"] for r in rows],
+            [FAIL, FAIL, MET, REVIEW, MISSING, "inapplicable"],
+        )
+        self.assertEqual(dict(rows[0], item=2), rows[1])
+        self.assertIn("too shallow", rows[0]["why"])
+        self.assertIn("obstruction", rows[0]["nextStep"])
+        self.assertIn("110.26(A)(1)", rows[0]["citation"])
+        for row in rows[2:]:
+            self.assertNotIn("obstruction", row["nextStep"])
+        with self.assertRaises(ValueError) as ctx:
+            query({"action": "buildingNotice", "facts": [dict(panel, rule=secret)]})
+        self.assertNotIn(secret, str(ctx.exception))
+
     def test_findings_only(self):
         panel, hvac = json.loads((DATA / "facts.json").read_text())["facts"]
         secret = "PRIVATE_SENTINEL"
@@ -4357,6 +4437,20 @@ END-""",
         ):
             self.assertNotIn(hidden, exported)
         self.assertEqual(report["findings"][0]["target"], "915.4 mm")
+        notices = review(MODEL, self.manifest, qualitative=True)
+        for hidden in (
+            "PRIVATE_SENTINEL",
+            PANEL,
+            HVAC,
+            DUCT,
+            self.manifest["sha256"],
+            " mm",
+            "target",
+        ):
+            self.assertNotIn(hidden, json.dumps(notices))
+        for short, full in zip(notices["findings"], report["findings"]):
+            for key in ("item", "rule", "status", "edition", "citation", "source"):
+                self.assertEqual(short[key], full[key])
         result = review(
             DATA / "openings.ifc",
             json.loads((DATA / "openings.json").read_text()),

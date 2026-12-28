@@ -104,6 +104,136 @@ ADVICE = {
     "roofLayerWeight": "Review a lighter covering or a separate structural assessment. This checks one exception only.",
 }
 
+# Written for a recipient who can consult the cited edition separately.
+# No interpolation of measurements, private reasons, limits or source excerpts.
+ISSUE = {
+    "adaCount": "A parking use has too few accessible spaces even if other uses have more than required.",
+    "adaVanCount": "The facility has too few van spaces for its required accessible count.",
+    "adaWidths": "The stall and aisle widths do not work together under any applicable layout.",
+    "adaLength": "The aisle stops short of an end of the stall.",
+    "adaAisleSide": "The angled van space lacks a passenger-side aisle.",
+    "adaHeadroom": "Overhead clearance is insufficient somewhere on the van route, stall or aisle.",
+    "adaLayout": "The survey flags a marking, accessible route or traffic conflict.",
+    "adaSignHeight": "The bottom of the sign sits too close to the finished surface.",
+    "adaSignContent": "The sign survey found missing or deficient identification.",
+    "hoodSuppression": "The hood record fails a suppression or approval check.",
+    "gasTestPressure": "The recorded pressure fell below the required test pressure.",
+    "gasTestDuration": "The recorded pressure hold was too short.",
+    "gasTestDrop": "The test record shows a perceptible pressure loss.",
+    "h2Floor": "The floor area is too large for this natural ventilation option.",
+    "h2Output": "The rated generation exceeds what this floor area supports under the selected option.",
+    "h2Short": "A ventilation opening is too narrow.",
+    "h2Band": "A ventilation opening extends outside its permitted zone.",
+    "h2FreeArea": "An opening provides too little net free area for the garage volume.",
+    "h2Pair": "The openings fail the location, outdoor connection or permanence check.",
+    "h2Ignition": "An ignition source sits too high for this ventilation arrangement.",
+    "h2Engineered": "The recorded decision denies approval for this alternative.",
+    "guardPresent": "The survey found an exposed edge without the required guard.",
+    "guardHeight": "The guard is too low above the walking surface.",
+    "guardEnds": "The guard ends too close to the protected area.",
+    "guardGap": "A guard opening is too large.",
+    "pitFloor": "The appliance sits too close to the pit floor.",
+    "pitSides": "The pit wall leaves too little space beside the appliance.",
+    "pitControl": "The excavation leaves too little room at the controls.",
+    "pitLining": "The pit lining ends too low relative to adjoining grade.",
+    "pitSafeguards": "The installation fails the soil separation or flood protection check.",
+    "escapeOpenings": "The survey found no qualifying escape opening for this space.",
+    "pdxFireGrade": "A segment of the fire access route is too steep.",
+    "yamhillFireGrade": "A segment is too steep for the selected fire road classification.",
+    "pdxHydrantWidth": "The hydrant road has insufficient usable width.",
+    "pdxDeadEndWidth": "The dead-end road is too narrow for its length.",
+    "pdxGateWidth": "The gate leaves too little clear width for fire access.",
+    "pdxGateMotion": "The gate movement falls outside the allowed operating modes.",
+    "pdxLaneSigns": "A required side of the fire lane lacks signs.",
+    "loftRungWidth": "A ladder rung has too little usable width.",
+    "loftPitchMin": "Adjacent ladder rungs are too close together.",
+    "loftPitchMax": "Adjacent ladder rungs are too far apart.",
+    "loftPitchSpread": "Rung spacing varies too much along the ladder.",
+    "loftIncline": "The ladder angle falls outside the permitted range.",
+    "loftRungRating": "A rung has an insufficient load rating.",
+    "loftFloorArea": "The platform is too large for the selected sleeping loft classification.",
+    "loftHighArea": "Too much loft area lies under the higher ceiling zones.",
+    "loftHeadroom": "The sleeping loft lacks headroom.",
+    "loftBelow": "There is too little headroom below the loft.",
+    "loftRoomShare": "The loft occupies too much of the room to use this exception.",
+    "shieldThickness": "The mechanical pipe shield is too thin.",
+    "shieldExtension": "The shield ends too close to the framing edge.",
+    "nailThickness": "The protective steel plate is too thin.",
+    "nailExtension": "The plate extends too little beyond the pipe.",
+    "cleanoutFront": "The front clearance is too small for the cleanout.",
+    "cleanoutPath": "The surveyed path lacks a continuous clear approach to the cleanout.",
+    "cleanoutExtension": "The extension is too long for this substitution exception.",
+    "rearDepth": "The rear service gap is too shallow.",
+    "limitedShort": "The shorter side of the equipment access opening is too small.",
+    "limitedLong": "The longer side of the equipment access opening is too small.",
+    "openPassage": "The open equipment leaves do not preserve a continuous passage.",
+    "largeAccess": "The surveyed entrances fall short of the required access at the ends of the equipment.",
+    "dedicatedHeight": "A foreign system intrudes into the dedicated electrical space.",
+    "gravityLoad": "The load increase exceeds the screening limit. Structural capacity still needs review.",
+    "panelDepth": "The clear working space in front of the panel is too shallow.",
+    "replacementDepth": "The available depth is insufficient even under the replacement exception.",
+    "panelWidth": "The surveyed working space in front of the panel is too narrow.",
+    "panelHeight": "The working space above the standing surface lacks headroom.",
+    "panelOpening": "A door or hinged panel cannot open far enough.",
+    "personnelOpening": "The door does not open far enough in the exit direction.",
+    "panelLighting": "Average illumination at the working surface is too low.",
+    "highVoltageLighting": "Average floor illumination is too low in the equipment work area.",
+    "applianceOpeningShort": "The shorter side of the appliance access opening is too small.",
+    "applianceOpeningLong": "The longer side of the appliance access opening is too small.",
+    "garageHeight": "The appliance sits too low over the vehicle area.",
+    "ignitionHeight": "The ignition source sits too close to the floor.",
+    "applianceGrade": "The installation is too low relative to adjoining grade.",
+    "applianceService": "The clear area at the service point cannot accommodate the required working space.",
+    "atticFloorWidth": "The continuous attic walkway is too narrow.",
+    "underfloorLining": "The passage lining ends too low relative to grade.",
+    "applianceRouteWidth": "The appliance access passage is too narrow.",
+    "applianceRouteHeight": "The appliance access passage lacks headroom.",
+    "applianceRouteLength": "The travel distance to the appliance is too long for this access arrangement.",
+    "applianceDepth": "The level work area at the appliance controls is too shallow.",
+    "applianceWidth": "The level work area at the appliance controls is too narrow.",
+    "cleanoutWidth": "The approach to the cleanout is too narrow.",
+    "cleanoutHeight": "The approach to the cleanout lacks headroom.",
+    "fireRoadWidth": "The fire access road is too narrow.",
+    "fireRoadHeight": "The fire access road lacks overhead clearance.",
+    "parkingWidth": "The accessible stall is too narrow.",
+    "parkingCount": "The lot has too few accessible spaces.",
+    "parkingVanCount": "Too few designated accessible stalls qualify as van spaces.",
+    "parkingReservedCount": "Too few van stalls are reserved for wheelchair users.",
+    "parkingAisleWidth": "The parking access aisle is too narrow.",
+    "parkingAisleSide": "The aisle is on the wrong side for passenger access.",
+    "parkingIntrusions": "An obstruction intersects the parking or aisle clearance.",
+    "officeCredits": "The proposed office measures provide too few energy credits.",
+    "energyCredits": "The proposed measures provide too few credits for this use and climate zone.",
+    "roofLayerWeight": "The new covering is too heavy for this exception. Roof capacity still needs review.",
+}
+
+NOTICE_SCOPE = {
+    "loftIncline": "Inclination of the sleeping loft ladder",
+    "loftHighArea": "Share of the sleeping loft beneath higher ceilings",
+    "replacementDepth": "Working depth for a qualifying in-place service replacement",
+    "parkingReservedCount": "Wheelchair reservations among van stalls",
+}
+
+NOTICE_STATUS = {
+    "conditionMet": (
+        "The supplied evidence meets this individual condition.",
+        "Check the remaining requirements separately.",
+    ),
+    "requiresReview": (
+        "The evidence does not settle this condition.",
+        "Resolve applicability and uncertainty in the private review.",
+    ),
+    "missingEvidence": (
+        "The evidence is incomplete.",
+        "Check the private record for missing information.",
+    ),
+    "inapplicable": (
+        "This check falls outside the confirmed scope.",
+        "Check whether another provision applies.",
+    ),
+}
+
+
 DISPLAY = {
     "milli-psig": "psig",
     "g": "kg",
@@ -135,7 +265,7 @@ def quantity(n, unit):
     return f"{number} {DISPLAY[unit]}"
 
 
-def explain(finding, item, sources, facts):
+def header(finding, item, sources):
     spec = finding["spec"]
     rule, status = finding["rule"], finding["status"]
     result = {
@@ -152,6 +282,31 @@ def explain(finding, item, sources, facts):
     }
     if rule == "h2Ignition" and spec["citation"] == "304.5.2":
         result["source"] = sources[rule].split("#")[0] + "#page=4"
+    return result
+
+
+def notice(finding, item, sources):
+    """Build a fresh notice without touching the raw facts or quantitative report."""
+    result = header(finding, item, sources)
+    rule, status = result["rule"], result["status"]
+    if rule in NOTICE_SCOPE:
+        result["checkScope"] = NOTICE_SCOPE[rule]
+    if status == "conditionFailed":
+        result["why"] = ISSUE[rule]
+        result["nextStep"] = ADVICE[rule]
+        if rule == "adaLength":
+            result["nextStep"] = (
+                "Extend or realign the aisle to cover both ends of the stall."
+            )
+    else:
+        result["why"], result["nextStep"] = NOTICE_STATUS[status]
+    return result
+
+
+def explain(finding, item, sources, facts):
+    result = header(finding, item, sources)
+    spec = finding["spec"]
+    rule, status = finding["rule"], finding["status"]
     if status not in ("conditionMet", "conditionFailed"):
         result["why"] = finding["reason"]
         result["nextStep"] = {
@@ -583,15 +738,32 @@ def explain(finding, item, sources, facts):
     return result
 
 
-def findings_only(decision, facts):
+def sources_by_rule():
     with (Path(__file__).resolve().parents[1] / "audit/building-checks.csv").open(
         encoding="utf-8"
     ) as f:
-        sources = {
+        return {
             r["rule"]: r["source"]
             for r in csv.DictReader(f)
             if r["status"] == "experimental"
         }
+
+
+def notices_only(decision):
+    sources = sources_by_rule()
+    return {
+        "findings": [
+            notice(f, i, sources) for i, f in enumerate(decision["findings"], 1)
+        ],
+        "warning": (
+            "Experimental individual checks. A failed exception may require a different analysis. "
+            "Match each item to the private review and confirm changes with a qualified reviewer."
+        ),
+    }
+
+
+def findings_only(decision, facts):
+    sources = sources_by_rule()
     return {
         "findings": [
             explain(f, i, sources, facts[i - 1])

@@ -198,6 +198,15 @@ note explaining a mismatch. Consult the source page before applying a rule.
 Counts include unimplemented provisions and repeated amendment rows.
 A missing locator means the index is incomplete or the reference differs.
 The `structLean` action returns structural code identifiers and relationships.
+
+Use `buildingNotice` with the same `facts` array to share a qualitative
+finding. The response keeps edition and section identifiers, the source
+link, scope, exclusions, status, a short reason and a suggested next step.
+Numerical measurements, limits, targets and private input are omitted.
+Match the item number to the private run. Use the IFC option `--qualitative`
+for the same output. The detailed evaluator and inventory remain accessible
+through separate actions. Restrict access to those actions independently.
+
 Use `buildingReport` with the same `facts` array for a
 [findings-only export](Oregon/Building/README.md#sharing-findings-without-sharing-the-source-book).
 Each item has a one-based number. `checkScope` describes the selected test

@@ -13,9 +13,11 @@ checks for selected questions about housing, zoning and other topics.
 ## Building checks and IFC
 
 [Run the experimental pilot](Oregon/Building/README.md) for individual
-electrical, mechanical, plumbing, accessibility, fire, energy and structural
-checks. The [API](API.md#building-checks) includes a [findings-only export](Oregon/Building/README.md#sharing-findings-without-sharing-the-source-book)
-and the [StructLean graph](vendor/structlean/OREGON.md). The
+electrical, mechanical, plumbing, accessibility, fire, energy, residential and
+structural checks. Use [`--qualitative`](Oregon/Building/README.md#sharing-findings-without-sharing-the-source-book)
+to share a cited issue and suggested fix without measurements or numerical
+limits. The [API](API.md#building-checks) offers both report formats and
+the [StructLean graph](vendor/structlean/OREGON.md). The
 [register](audit/building-checks.csv) records sources and remaining gaps.
 
 ## Coverage as of December 14, 2026

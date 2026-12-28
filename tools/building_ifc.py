@@ -3885,8 +3885,10 @@ def extract(path, assertions):
     }
 
 
-def review(path, assertions, *, findings_only=False):
+def review(path, assertions, *, findings_only=False, qualitative=False):
     facts, evidence = extract(path, assertions)
+    if qualitative:
+        return query({"action": "buildingNotice", "facts": facts})
     if findings_only:
         return query({"action": "buildingReport", "facts": facts})
     return dict(query({"action": "building", "facts": facts}), ifc=evidence)
@@ -3896,7 +3898,13 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("model", type=Path)
     parser.add_argument("manifest", type=Path)
-    parser.add_argument(
+    exports = parser.add_mutually_exclusive_group()
+    exports.add_argument(
+        "--qualitative",
+        action="store_true",
+        help="Export cited findings and next steps without measurements or numerical limits",
+    )
+    exports.add_argument(
         "--findings-only",
         action="store_true",
         help="Export findings without the manifest, private references or model identifiers",
@@ -3909,6 +3917,7 @@ if __name__ == "__main__":
                     args.model,
                     json.loads(args.manifest.read_text()),
                     findings_only=args.findings_only,
+                    qualitative=args.qualitative,
                 ),
                 indent=2,
             )
@@ -3925,6 +3934,6 @@ if __name__ == "__main__":
     ) as error:
         parser.error(
             "Check the private model and manifest."
-            if args.findings_only
+            if args.findings_only or args.qualitative
             else str(error)
         )
