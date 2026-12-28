@@ -740,7 +740,7 @@ def named_values(items):
     return result
 
 
-def si_quantity(q, project, kind, name, scales):
+def si_quantity(q, project, kind, name, scales, *, allow_zero=False):
     unit = q.Unit
     if unit is None:
         (unit,) = [u for u in project.UnitsInContext.Units if u.UnitType == kind]
@@ -752,7 +752,7 @@ def si_quantity(q, project, kind, name, scales):
         "unsupported quantity unit",
     )
     raw = Fraction(str(q[3]))
-    require(raw > 0, "expected positive quantity")
+    require(raw > 0 or (allow_zero and raw == 0), "invalid quantity sign")
     return raw * scales[unit.Prefix]
 
 
@@ -1264,6 +1264,220 @@ def distribution_system(space, system_id, kinds, expected, trace):
         ]
         require(memberships == [system], "resolve overlapping equipment assignments")
     return system, members, len(served)
+
+
+PROJECT_ENERGY_PROFILES = {
+    "references": (
+        "OregonEnergyReferences",
+        (
+            "energyVentilationBasis",
+            "energyElectricalBasis",
+            "compressedAirBasis",
+            "renewableBasis",
+            "onSiteBasis",
+            "creditAdjustmentBasis",
+        ),
+        {
+            "VentilationBasis": "IfcLabel",
+            "AlternateApproved": "IfcBoolean",
+            "ElectricalBasis": "IfcLabel",
+            "ReliesCompressed": "IfcBoolean",
+            "ReliesRenewables": "IfcBoolean",
+            "ReliesOnSite": "IfcBoolean",
+            "UsesAdjustmentE": "IfcBoolean",
+        },
+    ),
+    "classification": (
+        "OregonEnvelopeSpace",
+        ("spaceApproval", "radiantClassification"),
+        {
+            "Classification": "IfcLabel",
+            "OfficialApproved": "IfcBoolean",
+            "LimitedRadiant": "IfcBoolean",
+        },
+    ),
+    "leakage": (
+        "OregonEnvelopeTest",
+        ("leakageException", "leakageSubmission"),
+        {
+            "LeakageMicroCfmFt2": "IfcInteger",
+            "TestVerified": "IfcBoolean",
+            "ReportRequired": "IfcBoolean",
+            "ReportSubmitted": "IfcBoolean",
+        },
+    ),
+    "renewable": (
+        "OregonRenewableClaim",
+        ("renewableMinimum", "renewableCredit", "renewableAllocation"),
+        {
+            "CreditSelected": "IfcBoolean",
+            "BaseMilliCredits": "IfcInteger",
+            "ClaimedMilliCredits": "IfcInteger",
+            "RequiredMilliCredits": "IfcInteger",
+        },
+    ),
+}
+
+
+def project_floors(building, project, products, a, trace):
+    """One quantity pair per complete storey, including unconditioned floors."""
+    energy_stories(building, a, trace)
+    errors = a["floorErrorsUm2"]
+    require(
+        isinstance(errors, dict) and sorted(errors) == sorted(a["stories"]),
+        "verify area errors for each storey",
+    )
+    floors = []
+    for guid in sorted(errors):
+        storey = products[guid]
+        require(
+            len(storey.Decomposes) == 1 and not storey.Nests and not storey.IsNestedBy,
+            "reconcile the storey decomposition",
+        )
+        definition = occurrence_set(storey, "OregonEnergyAreas", "IfcElementQuantity")
+        values = named_values(definition.Quantities)
+        require(
+            isinstance(errors[guid], dict)
+            and set(values)
+            == {"GrossFloorArea", "ConditionedFloorArea"}
+            == set(errors[guid]),
+            "verify both floor quantities",
+        )
+        detail = trace.setdefault("floors", {}).setdefault(
+            guid, {"definition": definition.GlobalId}
+        )
+        floor = {}
+        for key, q in values.items():
+            require(q.is_a("IfcQuantityArea"), "expected storey area")
+            area = si_quantity(
+                q,
+                project,
+                "AREAUNIT",
+                "SQUARE_METRE",
+                {None: 10**12, "MILLI": 10**6},
+                allow_zero=key == "ConditionedFloorArea",
+            )
+            detail[key] = q.id()
+            floor["gross" if key == "GrossFloorArea" else "conditioned"] = energy_point(
+                area, errors[guid][key]
+            )
+        require(
+            floor["conditioned"]["value"] <= floor["gross"]["value"],
+            "reconcile conditioned and gross areas",
+        )
+        floors.append(floor)
+    return floors
+
+
+def project_ratings(model, building, a, trace):
+    """Single-building, on-site photovoltaic inventory, without thermal conversion."""
+    devices = model.by_type("IfcSolarDevice")
+    entries = a["panels"]
+    require(
+        list(model.by_type("IfcBuilding")) == [building]
+        and not model.by_type("IfcElectricGenerator")
+        and isinstance(entries, dict)
+        and sorted(entries) == sorted(d.GlobalId for d in devices),
+        "reconcile all generating equipment on this project",
+    )
+    ratings = []
+    for device in sorted(devices, key=lambda d: d.GlobalId):
+        guid = device.GlobalId
+        detail = trace.setdefault("panels", {}).setdefault(guid, {})
+        require(
+            device.PredefinedType == "SOLARPANEL"
+            and not device.IsDecomposedBy
+            and not device.IsNestedBy,
+            "verify photovoltaic panel without nested generation",
+        )
+        (rel,) = device.ContainedInStructure
+        require(rel.RelatingStructure.GlobalId in a["stories"], "verify panel storey")
+        detail["storey"] = rel.RelatingStructure.GlobalId
+        pset = occurrence_set(device, "OregonSolarRating", "IfcPropertySet")
+        props = named_values(pset.HasProperties)
+        require(set(props) == {"MinimumPower"}, "verify the minimum electric rating")
+        prop = props["MinimumPower"]
+        require(
+            prop.is_a("IfcPropertySingleValue")
+            and prop.NominalValue.is_a("IfcPowerMeasure")
+            and prop.Unit.is_a("IfcSIUnit")
+            and prop.Unit.UnitType == "POWERUNIT"
+            and prop.Unit.Name == "WATT"
+            and prop.Unit.Prefix in (None, "KILO"),
+            "use an explicit minimum rating in W or kW",
+        )
+        value = Fraction(str(prop.NominalValue.wrappedValue)) * (
+            1000000 if prop.Unit.Prefix else 1000
+        )
+        require(value > 0, "verify positive panel rating")
+        ratings.append(energy_point(value, entries[guid]["errorMilliW"]))
+        detail.update(definition=pset.GlobalId, step=prop.id(), unit=prop.Unit.id())
+    return ratings
+
+
+def project_energy_reviews(
+    entries, model, project, products, scale, context, confirmed
+):
+    require(
+        isinstance(entries, dict) and set(entries) <= PROJECT_ENERGY_PROFILES.keys(),
+        "unknown energy project profile",
+    )
+    facts, details = [], {}
+    for profile, (pset, rules, fields) in PROJECT_ENERGY_PROFILES.items():
+        if profile not in entries:
+            continue
+        group = entries[profile]
+        require(
+            isinstance(group, dict) and group,
+            "identify reviewed energy project objects",
+        )
+        details[profile] = {}
+        for guid, a in sorted(group.items()):
+            obj = products.get(guid)
+            kind = "IfcSpace" if profile == "classification" else "IfcBuilding"
+            require(
+                obj is not None and obj.is_a(kind) and isinstance(a, dict),
+                "verify energy project subject",
+            )
+            trace = details[profile][guid] = {}
+            common = {
+                k: a.get(k)
+                for k in ("recordRef", "recordConfirmed", "inventoryConfirmed")
+            }
+            r = {}
+            try:
+                r, _ = inspection_record(obj, pset, a["recordRef"], fields, trace)
+                if profile == "classification" and r.get("limitedRadiant") is True:
+                    _, name, _, types, _ = ENERGY_PROFILES["radiant"]
+                    detail = trace.setdefault("spot", {})
+                    spot, _ = inspection_record(
+                        obj, name, a["recordRef"], types, detail
+                    )
+                    spot.update(radiant_survey(obj, a, scale, context, detail))
+                    r["spot"] = {**spot, **common}
+                elif profile == "leakage":
+                    value = r.pop("leakageMicroCfmFt2", None)
+                    r["floors"] = project_floors(obj, project, products, a, trace)
+                    if value is not None:
+                        r["leakageMicroCfmFt2"] = energy_point(
+                            value, a["errorMicroCfmFt2"]
+                        )
+                        r["testBasisConfirmed"] = a.get("testBasisConfirmed")
+                elif profile == "renewable" and r.get("creditSelected") is True:
+                    r["capConfirmed"] = a.get("capConfirmed")
+                    r["creditBasisConfirmed"] = a.get("creditBasisConfirmed")
+                    r["floors"] = project_floors(obj, project, products, a, trace)
+                    r["ratingsMilliW"] = project_ratings(model, obj, a, trace)
+                    r["electricBasisConfirmed"] = a.get("electricBasisConfirmed")
+            except VENTILATION_ERRORS as exc:
+                # Independent report, designation and allocation decisions
+                # survive a missing geometry, floor or nameplate measurement.
+                trace["problem"] = str(exc)
+            for rule in rules:
+                fact = base_fact(a, guid, rule, "determination", confirmed)
+                fact["energyProjectReview"] = {**r, **common}
+                facts.append(fact)
+    return facts, details
 
 
 LIGHTING_PROFILES = {
@@ -6729,6 +6943,7 @@ def extract(path, assertions):
         or rooms
         or assertions.get("adaFacilities")
         or assertions.get("adaAisles")
+        or assertions.get("energyProjectReviews")
         or assertions.get("lightingReviews")
         or assertions.get("energySystemReviews")
         or assertions.get("energyHVACReviews")
@@ -6883,6 +7098,16 @@ def extract(path, assertions):
         assertions.get("energyHVACReviews", {}), model, by_id, scale, context, confirmed
     )
     facts.extend(energy)
+    project_energy, project_details = project_energy_reviews(
+        assertions.get("energyProjectReviews", {}),
+        model,
+        project,
+        by_id,
+        scale,
+        context,
+        confirmed,
+    )
+    facts.extend(project_energy)
     lighting, lighting_details = lighting_reviews(
         assertions.get("lightingReviews", {}), model, by_id, scale, context, confirmed
     )
@@ -7076,6 +7301,7 @@ def extract(path, assertions):
         "sleepingLofts": loft_details,
         "mechanicalRecords": record_details,
         "equipmentReviews": inspection_details,
+        "energyProjectReviews": project_details,
         "lightingReviews": lighting_details,
         "energySystemReviews": energy_system_details,
         "energyHVACReviews": energy_details,

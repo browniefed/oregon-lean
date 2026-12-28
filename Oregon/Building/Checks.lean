@@ -10,6 +10,7 @@ import Oregon.Building.ServiceAccess
 import Oregon.Building.Interfaces
 import Oregon.Building.Repair
 import Oregon.Building.EnergyHVAC
+import Oregon.Building.EnergyProject
 import Oregon.Building.EnergyLighting
 import Oregon.Building.EnergySystems
 import Oregon.Building.Guard
@@ -69,6 +70,10 @@ inductive Rule where
   | parkingCount | parkingVanCount | parkingReservedCount
   | parkingAisleWidth | parkingAisleSide | parkingIntrusions
   | snowRepair | criticalRepair | gravityRetrofit | alteredCapacity
+  | energyVentilationBasis | energyElectricalBasis | spaceApproval | radiantClassification
+  | leakageException | leakageSubmission | compressedAirBasis | renewableBasis
+  | onSiteBasis | creditAdjustmentBasis | renewableMinimum | renewableCredit
+  | renewableAllocation
   | interiorLightingPower | newSpaceLighting | interiorLightingControls | exteriorLightingPower
   | exteriorSiteAllowance | exteriorLightingControls | dwellingEfficacy | lightingArea
   | energyDoorException | dataHVAC | computerPath | dedicatedPower | voltageDropBasis | outletException
@@ -602,6 +607,45 @@ def spec : Rule → Spec
     "Vertical clearance over a straight Yamhill commercial fire access route, customary basis",
     "Width, local modifications, special apparatus, turns and alternative approvals",
     "um", inches 162, false⟩
+  | .energyVentilationBasis => ⟨"2025 OEESC", "E301.1.1",
+    "Oregon ventilation reference in the energy review",
+    "Separate modifications and actual ventilation performance", "determination", 1, false⟩
+  | .energyElectricalBasis => ⟨"2025 OEESC", "E301.1.2",
+    "Electrical reference in the Oregon energy review",
+    "Separate modifications and independent electrical compliance", "determination", 1, false⟩
+  | .spaceApproval => ⟨"2025 OEESC", "E301.2(a)",
+    "Official approval of a semiheated or unconditioned designation",
+    "Suitability of the classification and separate heating conditions", "determination", 1, false⟩
+  | .radiantClassification => ⟨"2025 OEESC", "E301.2(a)",
+    "Classification of a space with verified limited radiant heating",
+    "Separate approval, heating scope and field verification", "determination", 1, false⟩
+  | .leakageException => ⟨"2025 OEESC", "E301.2(b)",
+    "Area, air leakage and procedure for the Oregon envelope exception",
+    "Underlying envelope requirements, test conduct and other exceptions", "determination", 1, false⟩
+  | .leakageSubmission => ⟨"2025 OEESC", "E104.2",
+    "Submission of the applicable building leakage test report",
+    "Independent report validation and remaining construction documents", "determination", 1, false⟩
+  | .compressedAirBasis => ⟨"2025 OEESC", "E301.6(a)",
+    "Use of the omitted compressed air energy provision",
+    "Independent installation and pressure vessel requirements", "determination", 1, false⟩
+  | .renewableBasis => ⟨"2025 OEESC", "E301.6(c)",
+    "Use of the omitted general renewable energy requirement",
+    "Other mandates and optional project credits", "determination", 1, false⟩
+  | .onSiteBasis => ⟨"2025 OEESC", "E301.6(d)",
+    "Use of the omitted on-site generation requirement",
+    "Other mandates and optional credit calculation", "determination", 1, false⟩
+  | .creditAdjustmentBasis => ⟨"2025 OEESC", "E301.7(a)",
+    "Use of the excluded credit adjustment option",
+    "Other adjustments, use classification and eligibility", "determination", 1, false⟩
+  | .renewableMinimum => ⟨"2025 OEESC", "E301.7(c)",
+    "Initial on-site electrical rating for the renewable credit",
+    "Thermal ratings, credit calculation and allocation cap", "determination", 1, false⟩
+  | .renewableCredit => ⟨"2025 OEESC", "E301.7(c)",
+    "Electrical renewable credit claim after the conditioned area deduction",
+    "Independent base credit, thermal systems, rounding policy and allocation cap", "determination", 1, false⟩
+  | .renewableAllocation => ⟨"2025 OEESC", "BCD training slide 26, E301.7(c) context",
+    "Confirmed renewable share of the required credits under state training guidance",
+    "Independent verification of the controlling cap and project credit requirement", "determination", 1, false⟩
   | .interiorLightingPower => ⟨"2025 OEESC", "E301.5(a)",
     "Input power for an altered interior lighting system",
     "Independent allowance calculation, new spaces and controls", "determination", 1, false⟩
@@ -819,6 +863,7 @@ structure Facts where
   probeUm : Option Nat := none
   adaFacility : Option ADA.Facility := none
   adaBay : Option ADA.Bay := none
+  energyProjectReview : Option EnergyProject.Record := none
   lightingReview : Option EnergyLighting.Record := none
   energySystemReview : Option EnergySystems.Record := none
   energyHVACReview : Option EnergyHVAC.Record := none
@@ -1221,6 +1266,29 @@ def adaFacts (f : Facts) : Facts :=
     | .adaSignHeight => b.signErrorUm
     | _ => some 0
   { f with measured := n, uncertainty := e }
+
+def Rule.energyProjectKind : Rule → Option EnergyProject.Check
+  | .energyVentilationBasis => some .ventilation
+  | .energyElectricalBasis => some .electrical
+  | .spaceApproval => some .designation
+  | .radiantClassification => some .radiant
+  | .leakageException => some .leakage
+  | .leakageSubmission => some .report
+  | .compressedAirBasis => some .compressed
+  | .renewableBasis => some .renewables
+  | .onSiteBasis => some .onSite
+  | .creditAdjustmentBasis => some .adjustment
+  | .renewableMinimum => some .minimum
+  | .renewableCredit => some .formula
+  | .renewableAllocation => some .cap
+  | _ => none
+
+def energyProjectResult (f : Facts) : Option Equipment.Finding := do
+  EnergyProject.evaluate (← f.rule.energyProjectKind) (← f.energyProjectReview)
+
+def energyProjectFacts (f : Facts) : Facts :=
+  if f.rule.energyProjectKind.isNone then f
+  else { f with measured := (energyProjectResult f).bind Equipment.Finding.value, uncertainty := some 0 }
 
 def Rule.lightingKind : Rule → Option EnergyLighting.Check
   | .interiorLightingPower => some .interiorPower
@@ -2359,6 +2427,19 @@ def adaStop (f : Facts) : Option (Stop × String) := Id.run do
     return some (.review, "Use values derived from the federal survey.")
   return none
 
+def energyProjectStop (f : Facts) : Option (Stop × String) := Id.run do
+  if f.rule.energyProjectKind.isNone then return none
+  if f.coverageConfirmed != some true then
+    return some (.missing, "Verify the complete energy project inventory.")
+  match energyProjectResult f with
+  | none => return some (.missing, "Complete the equipment, system and review evidence for this check.")
+  | some (.outside reason) => return some (.outside, reason)
+  | some (.review reason) => return some (.review, reason)
+  | some result =>
+    if result.value != f.measured || f.uncertainty != some 0 then
+      return some (.review, "Use the determination derived from the energy project evidence.")
+    return none
+
 def lightingStop (f : Facts) : Option (Stop × String) := Id.run do
   if f.rule.lightingKind.isNone then return none
   if f.coverageConfirmed != some true then
@@ -2845,6 +2926,7 @@ def preflight (f : Facts) : Option (Stop × String) :=
   else if f.exceptionsCleared != some true then
     some (.review, "Possible exception or alternate method.")
   else if (adaStop f).isSome then adaStop f
+  else if (energyProjectStop f).isSome then energyProjectStop f
   else if (lightingStop f).isSome then lightingStop f
   else if (energySystemStop f).isSome then energySystemStop f
   else if (energyHVACStop f).isSome then energyHVACStop f
@@ -2985,11 +3067,14 @@ def report (facts : Array Facts) : Except String Json := do
     let f := interfaceFacts (accessFacts (installationFacts (locationFacts (structureFacts f))))
     let f := garageFacts (repairFacts (hydrogenFacts (guardFacts (pitFacts (elevationFacts f)))))
     let f := energyHVACFacts f
+    let f := energyProjectFacts f
     let f := lightingFacts f
     let f := energySystemFacts f
     let (status, reason) := evaluate f
     let reason := if f.rule.energySystemKind.isSome && (status == conditionMet || status == conditionFailed) then
       ((energySystemResult f).map Equipment.Finding.reason).getD reason
+    else if f.rule.energyProjectKind.isSome && (status == conditionMet || status == conditionFailed) then
+      ((energyProjectResult f).map Equipment.Finding.reason).getD reason
     else if f.rule.lightingKind.isSome && (status == conditionMet || status == conditionFailed) then
       ((lightingResult f).map Equipment.Finding.reason).getD reason
     else if f.rule.energyHVACKind.isSome && (status == conditionMet || status == conditionFailed) then
@@ -3016,7 +3101,7 @@ def report (facts : Array Facts) : Except String Json := do
       toJson (spec f.rule) else toJson (selectedSpec f)
     let hideSurvey := (f.rule.pipeCheck || f.rule == Rule.applianceService || f.rule.elevation ||
       f.rule.pitCheck || f.rule.guardCheck || f.rule.hydrogenCheck || f.rule.recordCheck ||
-      f.rule.lightingKind.isSome || f.rule.energySystemKind.isSome || f.rule.energyHVACKind.isSome || f.rule.garageKind.isSome || f.rule.repairCheck || f.rule.interfaceKind.isSome || f.rule.serviceAccess || f.rule.installationCheck || f.rule.locationCheck || f.rule.structureCheck || f.rule.equipmentCheck || f.rule.exitDevice || f.rule.lightRecord || f.rule.adaBay || f.rule.adaCountCheck) && (gate f).isSome
+      f.rule.energyProjectKind.isSome || f.rule.lightingKind.isSome || f.rule.energySystemKind.isSome || f.rule.energyHVACKind.isSome || f.rule.garageKind.isSome || f.rule.repairCheck || f.rule.interfaceKind.isSome || f.rule.serviceAccess || f.rule.installationCheck || f.rule.locationCheck || f.rule.structureCheck || f.rule.equipmentCheck || f.rule.exitDevice || f.rule.lightRecord || f.rule.adaBay || f.rule.adaCountCheck) && (gate f).isSome
     let metadata := if hideSurvey || ((f.rule.protection || f.rule.loftCheck || f.rule.pdxFire || f.rule.grade || f.rule == Rule.escapeOpenings) && (gate f).isSome) ||
         (cleanoutStop f).isSome || (f.rule.limited && (specialSpaceStop f).isSome) ||
         (f.rule == Rule.dedicatedHeight && (dedicatedStop f).isSome) ||
@@ -3027,6 +3112,12 @@ def report (facts : Array Facts) : Except String Json := do
         (f.rule == Rule.parkingAisleWidth && f.vanAisle.isNone) ||
         (f.rule.lotCheck && (f.lot.isNone || (parkingStop f).isSome)) then
       metadata.setObjVal! "limit" Json.null else metadata
+    let metadata := match f.rule.energyProjectKind, f.energyProjectReview with
+      | some k, some r =>
+        if status == conditionMet || status == conditionFailed then
+          metadata.setObjVal! "energyProject" (EnergyProject.metrics k r)
+        else metadata
+      | _, _ => metadata
     let metadata := match f.rule.lightingKind, f.lightingReview with
       | some k, some r =>
         if status == conditionMet || status == conditionFailed then

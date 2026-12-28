@@ -4,6 +4,19 @@ import csv
 from pathlib import Path
 
 ADVICE = {
+    "energyVentilationBasis": "Use the Oregon mechanical code or obtain approval for the alternate standard.",
+    "energyElectricalBasis": "Revise the electrical reference to include the applicable Oregon amendments.",
+    "spaceApproval": "Obtain the building official’s determination and update the space schedule.",
+    "radiantClassification": "Reconcile the design with the unconditioned designation and request official review.",
+    "leakageException": "Recheck the area and leakage report or use another applicable compliance path.",
+    "leakageSubmission": "Submit the verified leakage test report to the building official.",
+    "compressedAirBasis": "Remove that reliance and check the applicable installation requirements.",
+    "renewableBasis": "Correct the compliance basis and identify any separate renewable mandates.",
+    "onSiteBasis": "Correct the basis and review optional credits independently.",
+    "creditAdjustmentBasis": "Remove the excluded adjustment and recalculate the required credits.",
+    "renewableMinimum": "Increase qualifying rated output or choose other efficiency measures.",
+    "renewableCredit": "Reduce the claim or increase qualifying generation and recheck the floor schedule.",
+    "renewableAllocation": "Reduce the renewable allocation and obtain remaining credits from eligible measures.",
     "interiorLightingPower": "Reduce connected lighting power or document a qualifying allowance for the altered space.",
     "newSpaceLighting": "Resolve the new space review findings and obtain a revised determination.",
     "interiorLightingControls": "Correct the control sequence for the altered space and repeat the controls review.",
@@ -215,6 +228,19 @@ ADVICE = {
 # Written for a recipient who can consult the cited edition separately.
 # No interpolation of measurements, private reasons, limits or source excerpts.
 ISSUE = {
+    "energyVentilationBasis": "The alternate ventilation reference lacks approval.",
+    "energyElectricalBasis": "The electrical reference omits Oregon amendments.",
+    "spaceApproval": "The proposed space designation lacks official approval.",
+    "radiantClassification": "The classification conflicts with the qualifying limited radiant heating arrangement.",
+    "leakageException": "The reviewed evidence rules out this leakage exception.",
+    "leakageSubmission": "The required leakage report was not submitted.",
+    "compressedAirBasis": "The review relies on an omitted compressed air provision.",
+    "renewableBasis": "The review treats an omitted renewable provision as an Oregon requirement.",
+    "onSiteBasis": "The review relies on an omitted on-site generation requirement.",
+    "creditAdjustmentBasis": "The credit calculation uses the excluded adjustment option.",
+    "renewableMinimum": "The on-site rating is too low for the project area.",
+    "renewableCredit": "The on-site rating after the conditioned area deduction cannot support the credit claim.",
+    "renewableAllocation": "The claim exceeds the confirmed renewable credit share.",
     "interiorLightingPower": "The altered interior system draws more power than the supported limit allows.",
     "newSpaceLighting": "The new space lighting review found a deficiency.",
     "interiorLightingControls": "The interior controls review found a deficiency.",
@@ -605,6 +631,21 @@ INSTALLATION_CAUSES = {
 }
 
 
+PROJECT_ENERGY_RULES = {
+    "energyVentilationBasis",
+    "energyElectricalBasis",
+    "spaceApproval",
+    "radiantClassification",
+    "leakageException",
+    "leakageSubmission",
+    "compressedAirBasis",
+    "renewableBasis",
+    "onSiteBasis",
+    "creditAdjustmentBasis",
+    "renewableMinimum",
+    "renewableCredit",
+    "renewableAllocation",
+}
 LIGHTING_RULES = {
     "interiorLightingPower",
     "newSpaceLighting",
@@ -657,6 +698,12 @@ GARAGE_CAUSES = {
 
 def failure_reason(rule, spec):
     # Never echo unknown codes or free-form review notes.
+    if rule == "leakageException":
+        return {
+            "area": "The conditioned area is too large for the leakage exception.",
+            "test": "The test did not meet the required procedure.",
+            "rate": "Air leakage exceeds the allowance for this exception.",
+        }.get(spec.get("energyProject", {}).get("leakageIssue"), ISSUE[rule])
     if rule in ("dataPower", "dataHVAC"):
         if spec.get("pathMismatch") is True:
             return "The review follows the wrong path for the loads this system serves."
@@ -694,6 +741,12 @@ def failure_reason(rule, spec):
 
 
 def failure_advice(rule, spec):
+    if rule == "leakageException":
+        return {
+            "area": "Review the underlying envelope requirements or another applicable exception.",
+            "test": "Correct the test procedure and obtain a verified result.",
+            "rate": "Locate and seal leakage paths, then repeat the test or use another compliance path.",
+        }.get(spec.get("energyProject", {}).get("leakageIssue"), ADVICE[rule])
     if rule in INTERFACE_RULES:
         issues = spec.get("interfaceIssues", [])
         if issues and all(issue in INTERFACE_FIXES for issue in issues):
@@ -799,6 +852,15 @@ def explain(finding, item, sources, facts):
         result["why"] = (
             f"The proposed load of {value} ± {error} N stays within the 5% increase "
             "even at the lowest supported existing load. Capacity needs a separate check."
+        )
+    elif rule in PROJECT_ENERGY_RULES:
+        result["why"] = failure_reason(rule, spec) if failed else finding["reason"]
+        result.update(
+            {
+                k: v
+                for k, v in spec["energyProject"].items()
+                if k != "leakageIssue" and v is not None
+            }
         )
     elif rule in LIGHTING_RULES:
         result["why"] = failure_reason(rule, spec) if failed else finding["reason"]

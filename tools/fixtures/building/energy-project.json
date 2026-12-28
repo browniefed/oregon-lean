@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "sha256": "2fedadbf71c29bd8fcc7be17526e263241268c1a1e01f53fd8f4b37e81ea4a61",
+  "coverageConfirmed": true,
+  "energyProjectReviews": {
+    "references": {
+      "0000000000000000000010": {
+        "source": "PRIVATE-ANALYSIS",
+        "edition": "2025 OEESC",
+        "recordRef": "PRIVATE-PROJECT",
+        "scopeConfirmed": true,
+        "exceptionsCleared": true,
+        "inventoryConfirmed": true,
+        "recordConfirmed": true
+      }
+    },
+    "classification": {
+      "0000000000000000000090": {
+        "source": "PRIVATE-ANALYSIS",
+        "edition": "2025 OEESC",
+        "recordRef": "PRIVATE-SPOT",
+        "scopeConfirmed": true,
+        "exceptionsCleared": true,
+        "inventoryConfirmed": true,
+        "recordConfirmed": true,
+        "spots": [
+          "0000000000000000000100",
+          "0000000000000000000110"
+        ],
+        "errors": {
+          "FloorUm2": 0,
+          "HeatedUm2": 0
+        }
+      }
+    },
+    "leakage": {
+      "0000000000000000000010": {
+        "source": "PRIVATE-ANALYSIS",
+        "edition": "2025 OEESC",
+        "recordRef": "PRIVATE-PROJECT",
+        "scopeConfirmed": true,
+        "exceptionsCleared": true,
+        "inventoryConfirmed": true,
+        "recordConfirmed": true,
+        "stories": [
+          "0000000000000000000011",
+          "0000000000000000000012",
+          "0000000000000000000013",
+          "0000000000000000000016"
+        ],
+        "storiesConfirmed": true,
+        "floorErrorsUm2": {
+          "0000000000000000000011": {
+            "GrossFloorArea": 0,
+            "ConditionedFloorArea": 0
+          },
+          "0000000000000000000012": {
+            "GrossFloorArea": 0,
+            "ConditionedFloorArea": 0
+          },
+          "0000000000000000000013": {
+            "GrossFloorArea": 0,
+            "ConditionedFloorArea": 0
+          },
+          "0000000000000000000016": {
+            "GrossFloorArea": 0,
+            "ConditionedFloorArea": 0
+          }
+        },
+        "errorMicroCfmFt2": 0,
+        "testBasisConfirmed": true
+      }
+    },
+    "renewable": {
+      "0000000000000000000010": {
+        "source": "PRIVATE-ANALYSIS",
+        "edition": "2025 OEESC",
+        "recordRef": "PRIVATE-PROJECT",
+        "scopeConfirmed": true,
+        "exceptionsCleared": true,
+        "inventoryConfirmed": true,
+        "recordConfirmed": true,
+        "stories": [
+          "0000000000000000000011",
+          "0000000000000000000012",
+          "0000000000000000000013",
+          "0000000000000000000016"
+        ],
+        "storiesConfirmed": true,
+        "floorErrorsUm2": {
+          "0000000000000000000011": {
+            "GrossFloorArea": 0,
+            "ConditionedFloorArea": 0
+          },
+          "0000000000000000000012": {
+            "GrossFloorArea": 0,
+            "ConditionedFloorArea": 0
+          },
+          "0000000000000000000013": {
+            "GrossFloorArea": 0,
+            "ConditionedFloorArea": 0
+          },
+          "0000000000000000000016": {
+            "GrossFloorArea": 0,
+            "ConditionedFloorArea": 0
+          }
+        },
+        "electricBasisConfirmed": true,
+        "capConfirmed": true,
+        "creditBasisConfirmed": true,
+        "panels": {
+          "0000000000000000000021": {
+            "errorMilliW": 0
+          },
+          "0000000000000000000022": {
+            "errorMilliW": 0
+          }
+        }
+      }
+    }
+  }
+}

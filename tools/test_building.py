@@ -121,10 +121,26 @@ class Building(unittest.TestCase):
         for key, count in (("E301.5(a)", 6), ("E301.5(b)", 2)):
             self.assertEqual(energy[key]["scope"], "partial")
             self.assertEqual(len(energy[key]["rules"]), count)
-        for key in ("E301.2(b)", "E301.6(a)", "E301.7(c)"):
-            self.assertEqual(energy[key]["scope"], "source-locator")
+        for key in (
+            "E104.2",
+            "E301.1.1",
+            "E301.1.2",
+            "E301.2(a)",
+            "E301.2(b)",
+            "E301.6(a)",
+            "E301.6(c)",
+            "E301.6(d)",
+            "E301.7(a)",
+            "E301.7(c)",
+        ):
+            self.assertEqual(energy[key]["scope"], "partial")
             self.assertTrue(energy[key]["gap"])
-            self.assertEqual(energy[key]["rules"], [])
+            self.assertEqual(
+                len(energy[key]["rules"]), 2 if key in ("E301.2(a)", "E301.7(c)") else 1
+            )
+        for key in ("E101.1", "E104.2.1", "E201.2"):
+            self.assertEqual(energy[key]["scope"], "source-locator")
+            self.assertEqual(energy[key].get("rules", []), [])
 
     def test_data_center_intervals(self):
         from fractions import Fraction
@@ -174,6 +190,150 @@ class Building(unittest.TestCase):
                         },
                     }
                 )
+        self.assertEqual(statuses(cases), expected)
+
+    def test_energy_project(self):
+        from fractions import Fraction
+        from itertools import product
+
+        unit = 304800**2
+        outside = "inapplicable"
+        cases, expected = [], []
+
+        def point(n, error=0):
+            return {"value": n, "error": error}
+
+        def floor(g, c, error=0):
+            return {"gross": point(g * unit), "conditioned": point(c * unit, error)}
+
+        base = {
+            "recordRef": "PRIVATE",
+            "recordConfirmed": True,
+            "inventoryConfirmed": True,
+            "floors": [floor(5000, 5000), floor(5000, 5000)],
+            "testBasisConfirmed": True,
+            "leakageMicroCfmFt2": point(300000),
+            "testVerified": True,
+            "creditSelected": True,
+            "electricBasisConfirmed": True,
+            "creditBasisConfirmed": True,
+            "ratingsMilliW": [point(6792187, 1)],
+            "baseMilliCredits": 14000,
+            "capConfirmed": True,
+            "claimedMilliCredits": 25090,
+            "requiredMilliCredits": 43000,
+        }
+
+        def add(rule, state, **updates):
+            cases.append(
+                {
+                    "rule": rule,
+                    "subject": "PRIVATE",
+                    "evidenceRef": "PRIVATE",
+                    "scopeConfirmed": True,
+                    "exceptionsCleared": True,
+                    "coverageConfirmed": True,
+                    "edition": "2025 OEESC",
+                    "unit": "determination",
+                    "measured": 1,
+                    "uncertainty": 0,
+                    "energyProjectReview": dict(base, **updates),
+                }
+            )
+            expected.append(state)
+
+        add("energyVentilationBasis", MET, ventilationBasis="OMSC")
+        add("energyVentilationBasis", REVIEW, ventilationBasis="other")
+        add(
+            "energyVentilationBasis",
+            FAIL,
+            ventilationBasis="alternate",
+            alternateApproved=False,
+        )
+        add("energyVentilationBasis", MISSING, ventilationBasis="alternate")
+        add("energyElectricalBasis", MET, electricalBasis="OESC")
+        for rule, field in (
+            ("compressedAirBasis", "reliesCompressed"),
+            ("renewableBasis", "reliesRenewables"),
+            ("onSiteBasis", "reliesOnSite"),
+            ("creditAdjustmentBasis", "usesAdjustmentE"),
+        ):
+            for value, state in [(None, MISSING), (True, FAIL), (False, MET)]:
+                add(rule, state, **{field: value})
+        add("spaceApproval", FAIL, classification="semiheated", officialApproved=False)
+        add("spaceApproval", outside, classification="conditioned")
+        add(
+            "radiantClassification",
+            MISSING,
+            classification="unconditioned",
+            limitedRadiant=True,
+        )
+        add("leakageSubmission", outside, reportRequired=False)
+        add("leakageSubmission", MET, reportRequired=True, reportSubmitted=True)
+        add("leakageException", FAIL, testVerified=False)
+        add("leakageException", MISSING, testBasisConfirmed=False)
+        add("leakageException", MISSING, floors=[floor(1, 2)])
+        for area, error, state in [
+            (24999, 0, MET),
+            (25000, 0, FAIL),
+            (25000, 1, REVIEW),
+            (25001, unit, FAIL),
+        ]:
+            add("leakageException", state, floors=[floor(26000, area, error)])
+        for rate, error, state in [
+            (300000, 0, MET),
+            (300001, 0, FAIL),
+            (300000, 1, REVIEW),
+            (299999, 1, MET),
+        ]:
+            add("leakageException", state, leakageMicroCfmFt2=point(rate, error))
+        for power, error, state in [
+            (1000000, 0, MET),
+            (999999, 0, FAIL),
+            (1000000, 1, REVIEW),
+            (1000001, 1, MET),
+        ]:
+            add("renewableMinimum", state, ratingsMilliW=[point(power, error)])
+        add("renewableMinimum", outside, creditSelected=False)
+        add("renewableMinimum", MISSING, electricBasisConfirmed=False)
+        add("renewableCredit", REVIEW, ratingsMilliW=[])
+        add("renewableCredit", MISSING, creditBasisConfirmed=False)
+        add("renewableCredit", MISSING, inventoryConfirmed=False)
+        # Oregon training slide 26. The rounded display exceeds the
+        # unrounded amount. Only test the exact comparison after confirmation.
+        rating = Fraction(60375 * 1125, 10000)
+        credit = 14 * (rating - 5000) / 1000
+        self.assertEqual(round(credit * 10), 251)
+        self.assertEqual(int(credit * 1000), 25090)
+        add("renewableCredit", MET)
+        add("renewableCredit", FAIL, claimedMilliCredits=25091)
+        add("renewableAllocation", MET, claimedMilliCredits=25800)
+        add("renewableAllocation", FAIL, claimedMilliCredits=25801)
+        add("renewableAllocation", MISSING, capConfirmed=False)
+        # Independently enumerate possible top-three rankings across a tie.
+        for power, claim in product(
+            (2499999, 2500000, 2500001), (2496, 2497, 2498, 2499)
+        ):
+            possible = set()
+            for x, y, w in product(
+                range(999, 1002), range(998, 1001), range(power - 1, power + 2)
+            ):
+                top = sum(sorted([1000, 1000, x, y], reverse=True)[:3])
+                possible.add(claim <= Fraction(1000 * (w - 500 * top), 100 * 4004))
+            state = REVIEW if len(possible) > 1 else MET if True in possible else FAIL
+            add(
+                "renewableCredit",
+                state,
+                baseMilliCredits=1000,
+                claimedMilliCredits=claim,
+                ratingsMilliW=[point(power, 1)],
+                floors=[
+                    floor(1001, 1000),
+                    floor(1001, 1000),
+                    floor(1001, 1000, unit),
+                    floor(1001, 999, unit),
+                ],
+            )
         self.assertEqual(statuses(cases), expected)
 
     def test_lighting(self):
@@ -5143,7 +5303,7 @@ class Building(unittest.TestCase):
             registry = [
                 row for row in csv.DictReader(f) if row["status"] == "experimental"
             ]
-        self.assertEqual(len(registry), 206)
+        self.assertEqual(len(registry), 219)
         self.assertEqual(set(ADVICE), {r["rule"] for r in registry})
         examples = [{"rule": row["rule"], "subject": "inventory"} for row in registry]
         result = query({"action": "building", "facts": examples})
@@ -7892,6 +8052,76 @@ END-""",
         self.assertEqual(
             statuses(cases), [MET, REVIEW, FAIL, FAIL, MISSING, MISSING, MET, MISSING]
         )
+
+    def test_ifc_energy_project(self):
+        path = DATA / "energy-project.ifc"
+        src = path.read_text()
+        self.manifest = json.loads(path.with_suffix(".json").read_text())
+        unit = 304800**2
+        for qualitative in (True, False):
+            result = review(
+                path,
+                self.manifest,
+                qualitative=qualitative,
+                findings_only=not qualitative,
+            )
+            rows = result["findings"]
+            self.assertEqual(
+                [r["status"] for r in rows],
+                [MET, FAIL, MET, MET, FAIL, MET, MET, MET, MET, FAIL, MET, FAIL, MET],
+            )
+            self.assertNotIn("PRIVATE", json.dumps(result))
+            self.assertNotIn(PANEL, json.dumps(result))
+            self.assertIn("deduction", rows[11]["why"])
+            self.assertIn("training.pdf", rows[12]["source"])
+            if qualitative:
+                self.assertNotRegex(
+                    json.dumps(result),
+                    r"projectUm2|MilliCredits|25000|25500|300000|43000|ratingMilliW|leakageIssue",
+                )
+            else:
+                self.assertEqual(rows[8]["conditionedUm2"]["value"], 15000 * unit)
+                self.assertEqual(rows[10]["minimumLowerMilliW"], 2500000)
+                self.assertEqual(rows[11]["projectUm2"]["value"], 25000 * unit)
+                self.assertEqual(rows[11]["topUpperUm2"], 13000 * unit)
+                self.assertEqual(rows[11]["supportedMilliCredits"], 25200)
+                self.assertEqual(rows[11]["ratingMilliW"]["value"], 11000000)
+                self.assertEqual(rows[12]["capMilliCredits"], 25800)
+        cases, expected = [], []
+
+        def check(index, state, old=None, new=None):
+            if old:
+                self.assertIn(old, src)
+            qs, _ = self.changed(src.replace(old, new) if old else src)
+            cases.append(qs[index])
+            expected.append(state)
+
+        check(7, FAIL, "IFCLABEL('unconditioned')", "IFCLABEL('semiheated')")
+        check(
+            7, REVIEW, "'Automatic',$,IFCBOOLEAN(.T.)", "'Automatic',$,IFCBOOLEAN(.F.)"
+        )
+        check(7, REVIEW, "4000.,0.,0.", "5000.,0.,0.")
+        check(7, MISSING, "'PRIVATE-SPOT'", "'PRIVATE-OTHER'")
+        check(8, FAIL, "IFCINTEGER(300000)", "IFCINTEGER(300001)")
+        check(8, MISSING, "185.80608000", "800.0")
+        check(8, MET, "185.80608000", "0.0")
+        check(9, FAIL, "'GrossFloorArea'", "'OtherArea'")
+        check(11, MET, "IFCINTEGER(25500)", "IFCINTEGER(25200)")
+        check(11, MISSING, ".SOLARPANEL.", ".SOLARCOLLECTOR.")
+        check(11, MISSING, "IFCPOWERMEASURE(6.0),#20", "IFCPOWERMEASURE(6.0),#18")
+        check(11, REVIEW, "IFCPOWERMEASURE(6.0),#20", "IFCPOWERMEASURE(6.05357142),#20")
+        check(11, MISSING, "'GrossFloorArea'", "'OtherArea'")
+        check(12, MET, "'GrossFloorArea'", "'OtherArea'")
+        groups = self.manifest["energyProjectReviews"]
+        groups["leakage"][PANEL]["stories"].pop()
+        check(8, MISSING)
+        groups["renewable"][PANEL]["panels"].pop(str(21).zfill(22))
+        check(10, MISSING)
+        check(11, MISSING)
+        self.assertEqual(statuses(cases), expected)
+        notices = query({"action": "buildingNotice", "facts": [cases[4]]})
+        self.assertIn("seal leakage", notices["findings"][0]["nextStep"])
+        self.assertNotIn("300001", json.dumps(notices))
 
     def test_ifc_lighting(self):
         path = DATA / "energy-lighting.ifc"

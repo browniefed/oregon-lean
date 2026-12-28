@@ -95,6 +95,24 @@ allowance references from §9.5.2.2 and Tables 9.5.2.1-1, 9.5.2.1-2 or
 ratings against product data and check the dwelling exclusions against
 the complete building schedule.
 
+For [envelope and project decisions](README.md#envelope-and-project-energy-checks),
+obtain the official space approval, leakage report, test protocol review,
+verified gross and conditioned areas by floor, and the specific project
+credit record. Confirm the E301.2(b) procedure and denominator under
+§5.4.3.1.4. For E301.7(c) verify the base credit under §11.5.3,
+eligible equipment, ranking of partially conditioned floors, rounding
+and the controlling credit cap. [State training slides 25–26](https://www.oregon.gov/bcd/codes-stand/Documents/25oeesc-codeupdatetraining.pdf#page=25)
+provide a worked example. Check the governing text independently.
+
+The [project evidence register](../../audit/oeesc-project-evidence.csv)
+pins the reviewed [BCD forms and training materials](https://www.oregon.gov/bcd/codes-stand/Pages/energy-commercial-compliance.aspx).
+Record a new hash and recheck the relevant page whenever a form changes.
+For an exact leakage boundary, refer the discrepancy between the
+[Part IIB checkbox](https://www.oregon.gov/bcd/codes-stand/Documents/oeesc-compliance-form.pdf#page=3)
+and [E301.2(b)](https://www.oregon.gov/bcd/codes-stand/Documents/25oeesc.pdf#page=3)
+to the reviewing official. Do not use the general blower door limit for
+the narrower vestibule exception.
+
 ## NEC verification
 
 On December 28, 2026 a local Codex review identified an issued 2026 NFPA 70

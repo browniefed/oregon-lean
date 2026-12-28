@@ -390,6 +390,19 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | parkingIntrusions | 2025 ORS | Count of intruding objects in one surveyed stall or aisle | objects |
 | parkingWidth | 2025 ORS | Accessible parking space width | um |
 | fireRoadWidth | 2025 OFC | Yamhill ordinary commercial access road width | um |
+| energyVentilationBasis | 2025 OEESC | Oregon ventilation reference in the energy review | determination |
+| energyElectricalBasis | 2025 OEESC | Electrical reference in the Oregon energy review | determination |
+| spaceApproval | 2025 OEESC | Official approval of a semiheated or unconditioned designation | determination |
+| radiantClassification | 2025 OEESC | Classification of a space with verified limited radiant heating | determination |
+| leakageException | 2025 OEESC | Area, air leakage and procedure for the Oregon envelope exception | determination |
+| leakageSubmission | 2025 OEESC | Submission of the applicable building leakage test report | determination |
+| compressedAirBasis | 2025 OEESC | Use of the omitted compressed air energy provision | determination |
+| renewableBasis | 2025 OEESC | Use of the omitted general renewable energy requirement | determination |
+| onSiteBasis | 2025 OEESC | Use of the omitted on-site generation requirement | determination |
+| creditAdjustmentBasis | 2025 OEESC | Use of the excluded credit adjustment option | determination |
+| renewableMinimum | 2025 OEESC | Initial on-site electrical rating for the renewable credit | determination |
+| renewableCredit | 2025 OEESC | Electrical renewable credit claim after the conditioned area deduction | determination |
+| renewableAllocation | 2025 OEESC | Confirmed renewable share of the required credits under state training guidance | determination |
 | interiorLightingPower | 2025 OEESC | Input power for an altered interior lighting system | determination |
 | newSpaceLighting | 2025 OEESC | Review of lighting for a newly created interior space | determination |
 | interiorLightingControls | 2025 OEESC | Review of changed interior lighting controls | determination |
@@ -430,6 +443,17 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | alteredCapacity | 2025 OSSC (April 2026) | Remaining gravity capacity after an alteration reduces an existing member's capacity | determination |
 | gravityLoad | 2025 OSSC (April 2026) | Proposed design gravity force on one existing element | N |
 | roofLayerWeight | 2025 OSSC (April 2026) | Second covering weight, exception cap only | milli-lb/ft2 |
+
+For [envelope and project energy checks](Oregon/Building/README.md#envelope-and-project-energy-checks)
+use `energyProjectReview` from [EnergyProject.lean](Oregon/Building/EnergyProject.lean).
+This synthetic claim meets the initial rating threshold but exceeds
+the amount supported after the conditioned area deduction. Use
+`buildingReport` to see the supported amount in thousandths of a credit.
+Check `renewableMinimum` and `renewableAllocation` independently.
+
+```json
+{"action":"buildingNotice","facts":[{"rule":"renewableCredit","subject":"Building A","edition":"2025 OEESC","unit":"determination","evidenceRef":"Private survey","scopeConfirmed":true,"exceptionsCleared":true,"coverageConfirmed":true,"energyProjectReview":{"recordRef":"Private schedule","recordConfirmed":true,"inventoryConfirmed":true,"creditSelected":true,"electricBasisConfirmed":true,"creditBasisConfirmed":true,"floors":[{"gross":{"value":929030400000000,"error":0},"conditioned":{"value":929030400000000,"error":0}}],"ratingsMilliW":[{"value":6000000,"error":0}],"baseMilliCredits":14000,"claimedMilliCredits":15000}}]}
+```
 
 For [lighting alterations and efficacy](Oregon/Building/README.md#lighting-alterations-and-efficacy)
 use `lightingReview` from [EnergyLighting.lean](Oregon/Building/EnergyLighting.lean).

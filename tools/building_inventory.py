@@ -19,6 +19,18 @@ CORPUS = ROOT / "Portland/Corpus"
 
 
 ENERGY_TOPICS = {
+    "E104.2": (
+        2,
+        "Check applicability, report contents and other construction documents independently.",
+    ),
+    "E301.1.1": (
+        3,
+        "Check any further modifications, alternate approvals and ventilation performance.",
+    ),
+    "E301.1.2": (
+        3,
+        "Verify the governing Oregon electrical edition and any further modifications.",
+    ),
     "E301.2(a)": (
         3,
         "Verify official approval, the space classification and limited radiant heating conditions.",
@@ -110,7 +122,7 @@ ENERGY_TOPICS = {
     ),
     "E301.7(c)": (
         5,
-        "Check the marked renewable rating definition, conditioned floor schedule, project area and applicable base credit.",
+        "Verify project and conditioned area schedules, base credit, thermal systems and rounding. See renewableAllocation separately for the training cap.",
     ),
     "E301.7(b)": (
         5,

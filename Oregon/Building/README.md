@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 206 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 219 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and five additional checks on supplied facts. | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -2079,6 +2079,100 @@ E301.5(a) starts on page 4 and continues on page 5. Entries marked
 `partial` link to selected experimental rules. A `source-locator`
 is a reference for further review. Counts include parent headings and
 do not measure coverage of the underlying standards.
+
+### Envelope and project energy checks
+
+Run the [four-storey example](../../tools/fixtures/building/energy-project.ifc)
+and its [review manifest](../../tools/fixtures/building/energy-project.json).
+
+```sh
+dist/ifc-env/bin/python tools/building_ifc.py tools/fixtures/building/energy-project.ifc tools/fixtures/building/energy-project.json --qualitative
+```
+
+The example satisfies the leakage exception but lacks the separate report
+submission. Its proposed solar allocation fits under the reviewed cap and
+meets the initial rating criterion. The formula supports fewer credits than
+the project claims. Use `--findings-only` to inspect the area, rating and
+credit calculations. Share only the intended export. The default output
+includes private references and a model trace.
+
+[EnergyProject.lean](EnergyProject.lean) covers selected conditions from
+[construction documents](https://www.oregon.gov/bcd/codes-stand/Documents/25oeesc.pdf#page=2),
+[references and envelope](https://www.oregon.gov/bcd/codes-stand/Documents/25oeesc.pdf#page=3)
+and [omissions and credits](https://www.oregon.gov/bcd/codes-stand/Documents/25oeesc.pdf#page=5).
+Read the visible insertions and deletions on the marked pages. The allocation
+check cites [Oregon training slide 26](https://www.oregon.gov/bcd/codes-stand/Documents/25oeesc-codeupdatetraining.pdf#page=26)
+separately. A reviewer must confirm the applicable provision and share.
+
+**IFC contract.** Group subject GlobalIds by profile in `energyProjectReviews`.
+Use the model hash, top-level `coverageConfirmed`, and per-subject
+`source`, `edition` of `2025 OEESC`, `scopeConfirmed`, `exceptionsCleared`,
+`inventoryConfirmed`, `recordConfirmed` and private `recordRef`. Use
+occurrence IfcPropertySingleValue records with matching `RecordRef`
+(IfcIdentifier), IfcBoolean decisions, IfcLabel choices and nonnegative
+IfcInteger scaled values. Omit unknown decisions. An independent reviewer
+must confirm the legal scope, project boundary and complete export.
+
+* **references** on IfcBuilding uses `OregonEnergyReferences`. For energy
+  cross-references without further modifications, record `VentilationBasis`
+  (`OMSC` or `alternate` with `AlternateApproved`) and `ElectricalBasis`
+  (`OESC` or `unamended`). The four flags `ReliesCompressed`,
+  `ReliesRenewables`, `ReliesOnSite` and `UsesAdjustmentE` record whether
+  the analysis depends on an omitted provision under E301.6(a), (c), (d)
+  or E301.7(a), respectively. Installing equipment alone never implies such
+  reliance. Assess other mandatory provisions and adjustments separately.
+* **classification** on IfcSpace uses `OregonEnvelopeSpace`. Record
+  `Classification` (`conditioned`, `semiheated` or `unconditioned`),
+  `OfficialApproved` and `LimitedRadiant`. When reviewing limited radiant
+  heating, supply the same private reference on `OregonRadiantReview`
+  and include the [radiant survey](#hvac-energy-amendments) spot IDs
+  and errors. The decision recomputes both the union of heated areas
+  and the control check. Unresolved heating conditions require review.
+  The approval and heating decisions remain separate.
+* **leakage** on IfcBuilding uses `OregonEnvelopeTest`. Supply the
+  verified, normalized test result as `LeakageMicroCfmFt2` in millionths
+  of cfm per square foot. Add `errorMicroCfmFt2` and `testBasisConfirmed`
+  to the manifest. Verify the correct test area, pressure and procedure
+  separately. Never normalize the flow by the gross conditioned floor
+  area used for eligibility. Record `TestVerified` for procedure review.
+  The area cutoff is strict and the leakage cutoff includes equality.
+  At exact equality, flag the filing for human review. One checkbox in
+  [Part IIB of the state form](https://www.oregon.gov/bcd/codes-stand/Documents/oeesc-compliance-form.pdf#page=3)
+  uses a stricter comparison than both the form’s introduction to this
+  exception and the amendment. This check evaluates the amendment.
+  A failure rules out this exception only. The independent E104.2 check
+  uses `ReportRequired` and `ReportSubmitted`.
+* **renewable** on IfcBuilding uses `OregonRenewableClaim`. Record
+  `CreditSelected`, `BaseMilliCredits`, `ClaimedMilliCredits` and
+  `RequiredMilliCredits` in thousandths of a credit for the numeric fields.
+  The last field is the project's adjusted total requirement. In the manifest,
+  `electricBasisConfirmed` establishes an exclusively photovoltaic rating
+  inventory. `creditBasisConfirmed` confirms the base amount, floor ranking
+  basis and use of the unrounded comparison. `capConfirmed` independently
+  confirms applicability of the training share and project total. No
+  credit is automatically added to the project's earned credit schedule.
+
+**Floor inventory.** For leakage and renewable calculations, provide
+`stories`, `storiesConfirmed` and `floorErrorsUm2` keyed by storey.
+Each direct IfcBuildingStorey needs one `OregonEnergyAreas`
+IfcElementQuantity with `GrossFloorArea` and `ConditionedFloorArea`
+as IfcQuantityArea in square metres or square millimetres. Supply absolute
+errors under both keys in square micrometres. Include zero conditioned
+area explicitly when applicable. Confirm the schedule independently,
+including the treatment of mixed occupancy, mezzanines and shared spaces.
+
+**Renewable calculation.** Use one building and all its on-site
+IfcSolarDevice occurrences of type SOLARPANEL directly contained by
+storeys. Key `panels` by GlobalId with `errorMilliW` for each. Record
+`MinimumPower` in `OregonSolarRating` as an IfcPowerMeasure with an explicit
+W or kW unit. Thermal systems, other generators and joint projects require
+separate review. Total project gross area determines the initial threshold
+and the formula denominator. The deduction uses the sum of up to three
+largest conditioned floor areas. Lean ranks lower and upper bounds
+separately, so uncertainty can change the selected floors. A negative
+residual supports no positive claim. The tests reproduce the state
+example's displayed credit figure while checking the exact unrounded
+amount. Verify any permitted rounding before using the result.
 
 ### Lighting alterations and efficacy
 
