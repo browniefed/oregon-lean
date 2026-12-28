@@ -4,6 +4,15 @@ import csv
 from pathlib import Path
 
 ADVICE = {
+    "personnelHardware": "Have the door designer select compatible panic or fire exit hardware and verify safe egress.",
+    "exitListing": "Verify the listing against the exact assembly and select a compatible listed device if necessary.",
+    "exitActuator": "Select a compatible device with a longer active span and remeasure the installed leaf.",
+    "exitForce": "Have a qualified technician service or replace the device and retest the unlatching force.",
+    "balancedPad": "Review the push pad selection and placement from the latch edge. Recheck release span and operation.",
+    "electricalLocks": "Have the electrical and life safety reviewers coordinate access control while preserving safe egress.",
+    "panelControls": "Provide lighting that can operate independently of automatic controls and verify it in the workspace.",
+    "highVoltageControls": "Revise the control scheme so lighting remains available independently of automatic controls. Test the result.",
+    "lightingService": "Have a qualified designer revise the lighting location or service access and reassess maintenance hazards.",
     "adaSlope": "Review the spot elevations and regrade the affected surface. Recheck drainage, the seam and the diagonal slope.",
     "adaLevel": "Bring adjoining finishes flush, remove abrupt transitions and resurvey the entire joint.",
     "adaFinish": "Review the paving and surface treatment with the designer and verify the installed finish.",
@@ -112,6 +121,15 @@ ADVICE = {
 # Written for a recipient who can consult the cited edition separately.
 # No interpolation of measurements, private reasons, limits or source excerpts.
 ISSUE = {
+    "personnelHardware": "The door lacks a qualifying exit device.",
+    "exitListing": "The recorded device lacks a required listing.",
+    "exitActuator": "The active release span is too short for this leaf.",
+    "exitForce": "The device takes too much force to unlatch.",
+    "balancedPad": "The release device has the wrong type or reaches too far across the balanced door.",
+    "electricalLocks": "The recorded lock or access arrangements leave the enclosure insufficiently secured.",
+    "panelControls": "Automatic controls can shut off all reviewed workspace lighting.",
+    "highVoltageControls": "Automatic controls can shut off all reviewed workspace lighting.",
+    "lightingService": "The review identified hazards during lighting maintenance.",
     "adaSlope": "Part of the stall or access aisle is too steep in the direction of greatest slope.",
     "adaLevel": "The surveyed surfaces have a change in level.",
     "adaFinish": "The surface review reports a stability, firmness or slip resistance deficiency.",
@@ -245,6 +263,8 @@ NOTICE_STATUS = {
 
 
 DISPLAY = {
+    "milli-lbf": "lbf",
+    "mN": "N",
     "milli-psig": "psig",
     "g": "kg",
     "milli-lb": "lb",
@@ -290,6 +310,10 @@ def header(finding, item, sources):
         "outsideCheck": spec["excluded"],
         "source": sources[rule],
     }
+    if rule in ("personnelOpening", "personnelHardware") and spec[
+        "citation"
+    ].startswith("110.33(A)(3)"):
+        result["source"] = sources[rule].split("#")[0] + "#page=4"
     if rule == "h2Ignition" and spec["citation"] == "304.5.2":
         result["source"] = sources[rule].split("#")[0] + "#page=4"
     return result
@@ -328,7 +352,11 @@ def explain(finding, item, sources, facts):
             result["nextStep"] = ADVICE[rule]
         return result
     if (
-        rule in ("panelDepth", "panelHeight", "personnelOpening", "dedicatedHeight")
+        rule in ("panelDepth", "panelHeight", "dedicatedHeight")
+        or (
+            rule in ("personnelOpening", "personnelHardware")
+            and facts.get("doorSection") != "110.31(A)(4)"
+        )
         or rule
         in ("openPassage", "largeAccess", "limitedShort", "limitedLong", "rearDepth")
         or rule
@@ -381,6 +409,57 @@ def explain(finding, item, sources, facts):
             f"The proposed load of {value} ± {error} N stays within the 5% increase "
             "even at the lowest supported existing load. Capacity needs a separate check."
         )
+    elif rule in ("balancedPad", "exitActuator"):
+        d = facts["exitDevice"]
+        pad = rule == "balancedPad"
+        if pad and not d["pushPad"]:
+            result["why"] = "The reviewed device is not a push pad."
+        else:
+            key = "reach" if pad else "actuator"
+            label = "Reach from the latch edge" if pad else "Active span"
+            direction = "at most" if pad else "at least"
+            result["why"] = (
+                f"{label} is {quantity(d[key+'Um'],'um')} ± {quantity(d[key+'ErrorUm'],'um')}. "
+                f"It must be {direction} half the leaf width of "
+                f"{quantity(d['leafUm'],'um')} ± {quantity(d['leafErrorUm'],'um')}."
+            )
+    elif rule in ("electricalLocks", "exitListing"):
+        d = facts["exitDevice"]
+        if rule == "electricalLocks":
+            pairs = [
+                ("lockInstalled", "installed lock"),
+                ("keptLocked", "secured door"),
+                ("qualifiedOnly", "restricted access"),
+            ]
+        else:
+            pairs = [("ul305", "UL 305")]
+            if d["kind"] == "fireExit":
+                pairs.append(("ul10c", "UL 10C"))
+        result["why"] = (
+            ("Negative findings for " if failed else "The record confirms ")
+            + ", ".join(label for key, label in pairs if d.get(key) is (not failed))
+            + "."
+        )
+    elif rule in (
+        "personnelHardware",
+        "panelControls",
+        "highVoltageControls",
+        "lightingService",
+    ):
+        if failed:
+            result["why"] = ISSUE[rule]
+        elif rule == "personnelHardware":
+            result["why"] = (
+                "The recorded device falls within an accepted exit hardware category. Verify installation separately."
+            )
+        elif rule == "lightingService":
+            result["why"] = (
+                "The maintenance assessment records safe access for lighting service."
+            )
+        else:
+            result["why"] = (
+                "The reviewed schedule includes lighting independent of automatic control."
+            )
     elif rule == "adaSlope":
         result["why"] = (
             "The survey checks the steepest direction on each triangle against 1:48."

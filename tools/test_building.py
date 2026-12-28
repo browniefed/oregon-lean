@@ -2575,12 +2575,176 @@ class Building(unittest.TestCase):
             )
         )
 
+    def test_electrical_records(self):
+        base = {
+            "subject": "SECRET",
+            "evidenceRef": "SECRET",
+            "edition": "2026 OESC",
+            "scopeConfirmed": True,
+            "exceptionsCleared": True,
+            "coverageConfirmed": True,
+            "unit": "determination",
+            "doorSection": "110.26(C)(3)",
+            "ratedAmps": 800,
+            "qualifyingDevices": True,
+            "excludedDwelling": False,
+            "entranceAndEgress": True,
+            "distanceUm": 7599999,
+            "distanceErrorUm": 0,
+            "unitBasis": "SI",
+            "measured": 1,
+            "uncertainty": 0,
+        }
+        dev = {
+            "kind": "panic",
+            "recordConfirmed": True,
+            "singleLeaf": True,
+            "osscVerified": True,
+            "leafUm": 900000,
+            "leafErrorUm": 0,
+            "actuatorUm": 450000,
+            "actuatorErrorUm": 0,
+            "balanced": True,
+            "panicRequired": True,
+            "pushPad": True,
+            "reachUm": 450000,
+            "reachErrorUm": 0,
+            "ul305": True,
+            "forceBasis": "SI",
+            "peakMilli": 67000,
+            "forceErrorMilli": 0,
+        }
+        examples, expected = [], []
+
+        def add(rule, status, changes=None, **fields):
+            examples.append(
+                dict(base, rule=rule, exitDevice=dict(dev, **(changes or {})), **fields)
+            )
+            expected.append(status)
+
+        outside = "inapplicable"
+        add("personnelHardware", MET)
+        add("personnelHardware", FAIL, {"kind": "absent"})
+        add("personnelHardware", MISSING, doorSection=None)
+        add("personnelHardware", outside, ratedAmps=799)
+        add("personnelHardware", outside, excludedDwelling=True)
+        add("personnelHardware", outside, distanceUm=7600000)
+        add("personnelHardware", REVIEW, distanceErrorUm=1)
+        add("personnelHardware", REVIEW, {"singleLeaf": False})
+        add(
+            "personnelHardware",
+            MET,
+            doorSection="110.33(A)(3)",
+            ratedAmps=None,
+            excludedDwelling=True,
+        )
+        add(
+            "personnelHardware",
+            outside,
+            doorSection="110.33(A)(3)",
+            entranceAndEgress=False,
+        )
+        add("personnelHardware", MISSING, doorSection="110.33(A)(3)", distanceUm=None)
+        enclosure = {
+            "doorSection": "110.31(A)(4)",
+            "distanceUm": None,
+            "unitBasis": None,
+            "ratedAmps": None,
+        }
+        add(
+            "personnelOpening",
+            MET,
+            **enclosure,
+            personnelDoor=True,
+            measured=90000,
+            unit="millidegrees",
+        )
+        add("personnelHardware", outside, **enclosure, personnelDoor=False)
+        add(
+            "electricalLocks",
+            MET,
+            {"lockInstalled": True, "keptLocked": True, "qualifiedOnly": True},
+            **enclosure,
+        )
+        add(
+            "electricalLocks",
+            FAIL,
+            {"lockInstalled": True, "keptLocked": True, "qualifiedOnly": False},
+            **enclosure,
+        )
+        add("electricalLocks", FAIL, {"lockInstalled": False}, **enclosure)
+        add(
+            "electricalLocks",
+            REVIEW,
+            {"lockInstalled": False, "keptLocked": True},
+            **enclosure,
+        )
+        add("exitListing", MET)
+        add("exitListing", MISSING, {"kind": "fireExit"})
+        add("exitListing", FAIL, {"kind": "fireExit", "ul10c": False})
+        add("exitListing", MET, {"kind": "fireExit", "ul10c": True})
+        for rule in ("exitListing", "balancedPad", "exitActuator", "exitForce"):
+            add(rule, MISSING, {"osscVerified": None})
+            add(rule, REVIEW, {"osscVerified": False})
+        for rule, key in [("balancedPad", "reach"), ("exitActuator", "actuator")]:
+            add(rule, MET)
+            add(rule, FAIL, {key + "Um": 450001 if key == "reach" else 449999})
+            add(rule, REVIEW, {key + "ErrorUm": 1})
+            add(rule, REVIEW, {"leafErrorUm": 1})
+            add(rule, MISSING, {key + "Um": None})
+        add("balancedPad", FAIL, {"pushPad": False, "reachUm": None})
+        add("balancedPad", outside, {"balanced": False})
+        for basis, unit, limit in [("SI", "mN", 67000), ("US", "milli-lbf", 15000)]:
+            for delta, error, status in [
+                (0, 0, MET),
+                (1, 0, FAIL),
+                (0, 1, REVIEW),
+                (1, 1, REVIEW),
+                (-1, 1, MET),
+                (0, None, MISSING),
+            ]:
+                add(
+                    "exitForce",
+                    status,
+                    {
+                        "peakMilli": limit + delta,
+                        "forceErrorMilli": error,
+                        "forceBasis": basis,
+                    },
+                    unit=unit,
+                )
+        for groups, status in [
+            ([], MISSING),
+            (None, MISSING),
+            ([False, False], FAIL),
+            ([False, True], MET),
+        ]:
+            add(
+                "panelControls",
+                status,
+                lightReview={"reviewConfirmed": True, "independent": groups},
+            )
+        for action in ("buildingReport", "buildingNotice"):
+            report = query({"action": action, "facts": examples})
+            self.assertNotIn("SECRET", json.dumps(report))
+            rows = report["findings"]
+            self.assertEqual([r["status"] for r in rows], expected)
+            self.assertTrue(rows[8]["source"].endswith("#page=4"))
+            self.assertIn("110.31(A)(4)", rows[11]["citation"])
+            if action == "buildingNotice":
+                self.assertNotRegex(
+                    json.dumps(report), r"450000|450001|67000|lbf|mN|±|UL 305|UL 10C"
+                )
+            else:
+                self.assertIn("15.001 lbf", json.dumps(report))
+                self.assertIn("67.001 N", json.dumps(report))
+
     def test_register(self):
         with (DATA.parents[2] / "audit/building-checks.csv").open() as f:
             registry = [
                 row for row in csv.DictReader(f) if row["status"] == "experimental"
             ]
-        self.assertEqual(len(registry), 103)
+        self.assertEqual(len(registry), 112)
         self.assertEqual(set(ADVICE), {r["rule"] for r in registry})
         examples = [{"rule": row["rule"], "subject": "inventory"} for row in registry]
         result = query({"action": "building", "facts": examples})
@@ -4146,6 +4310,71 @@ END-ISO-10303-21;
         self.manifest["equipment"][HVAC]["rule"] = "replacementDepth"
         with self.assertRaises(ValueError):
             self.changed(source)
+
+    def test_exit_devices_and_lights(self):
+        src = (DATA / "electrical.ifc").read_text()
+        self.manifest = json.loads((DATA / "electrical.json").read_text())
+        door = next(iter(self.manifest["openings"].values()))
+        space = next(iter(self.manifest["quantities"].values()))
+        facts, trace = self.changed(src)
+        self.assertEqual(
+            trace["openings"][str(50).zfill(22)]["device"]["steps"]["Kind"], 103
+        )
+        expected = [MET, FAIL, MET, FAIL, "inapplicable", FAIL, MET, MET]
+
+        def check(text, rule, status):
+            (f,) = [row for row in self.changed(text)[0] if row["rule"] == rule]
+            facts.append(f)
+            expected.append(status)
+
+        check(
+            src.replace("IFCLABEL('fireExit')", "IFCLABEL('absent')"),
+            "personnelHardware",
+            FAIL,
+        )
+        check(src.replace("IFCINTEGER(15001)", "IFCREAL(15001.)"), "exitForce", MISSING)
+        check(src.replace("IFCINTEGER(15001)", "IFCINTEGER(-1)"), "exitForce", MISSING)
+        check(src.replace("DEV-1", "DEV-2"), "exitListing", MISSING)
+        check(src.replace("ActuatorUm", "LeafUm"), "exitActuator", MISSING)
+        check(
+            src.replace("SINGLE_SWING_LEFT", "DOUBLE_DOOR_SINGLE_SWING"),
+            "personnelHardware",
+            REVIEW,
+        )
+        door.update(
+            doorSection="110.31(A)(4)", personnelDoor=True, travelConfirmed=False
+        )
+        door.pop("workspace")
+        check(src, "electricalLocks", MET)
+        check(src, "personnelOpening", MISSING)
+        check(src, "personnelHardware", MET)
+        check(
+            src.replace(
+                "'QualifiedOnly',$,IFCBOOLEAN(.T.)", "'QualifiedOnly',$,IFCBOOLEAN(.F.)"
+            ),
+            "electricalLocks",
+            FAIL,
+        )
+        space.update(rule="highVoltageLighting")
+        check(src, "lightingService", FAIL)
+        check(src, "highVoltageControls", MET)
+        check(
+            src.replace(
+                "'Independent.B',$,IFCBOOLEAN(.T.)", "'Independent.B',$,IFCBOOLEAN(.F.)"
+            ),
+            "highVoltageControls",
+            FAIL,
+        )
+        check(
+            src.replace("Independent.B", "Independent.a"),
+            "highVoltageControls",
+            MISSING,
+        )
+        space.update(groups=["A"])
+        check(src, "highVoltageControls", MISSING)
+        space.update(reviewConfirmed=False)
+        check(src, "lightingService", MISSING)
+        self.assertEqual(statuses(facts), expected)
 
     def test_lighting_schedule(self):
         src = (DATA / "lighting.ifc").read_text()

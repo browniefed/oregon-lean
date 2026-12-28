@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 103 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 112 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and five additional checks on supplied facts. | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -433,6 +433,63 @@ between their rectangular projections. Supply `distanceErrorUm` separately
 from angle uncertainty. Test each door and applicable workspace pairing
 separately. The example has a 7,610 mm gap, inside 25 ft but outside 7.6 m.
 The opening check excludes exit hardware and other means-of-egress rules.
+
+### Electrical door and lighting records
+
+Run the [synthetic inspection](../../tools/fixtures/building/electrical.json)
+to compare the three independent door issues with the lighting findings.
+
+```sh
+dist/ifc-env/bin/python tools/building_ifc.py tools/fixtures/building/electrical.ifc tools/fixtures/building/electrical.json --qualitative
+```
+
+In `openings`, set `doorSection` to enable the hardware checks. Select a
+branch only after confirming equipment and enclosure scope. Run each
+applicable branch separately. The legacy angle-only input still uses
+§110.26(C)(3) when the field is omitted.
+
+| Section | Additional evidence |
+| --- | --- |
+| `110.26(C)(3)` | Rating, device, dwelling, door function and proximity evidence above |
+| `110.31(A)(4)` | Confirm the enclosure provision. Check access on each door. Set `personnelDoor` for the additional swing and exit device checks. |
+| `110.33(A)(3)` | Door function and proximity evidence. The ordinary rating and dwelling filters do not apply to this branch. |
+
+Use a direct occurrence property set `OregonExitDevice` on the IfcDoor.
+Match its IfcIdentifier `RecordRef` to the manifest's `recordRef` and confirm
+`recordConfirmed` against the inspection. Use IfcPropertySingleValue without
+unit overrides. A missing swing survey leaves the angle unresolved even
+when the hardware record is complete.
+
+* Confirm `singleLeaf` for hardware. Supply IfcLabel `Kind` as `panic`,
+  `fireExit`, `absent` or `other`. A qualifying category alone says nothing
+  about fire door suitability or assembly installation.
+* The [Table 1-E note](https://www.oregon.gov/bcd/codes-stand/Documents/26oesc-table1-E.pdf#page=3)
+  points to OSSC §§1010.2.8.3–4. These four comparisons are conditional.
+  Set `osscVerified` only after independently confirming the applicable
+  structural edition, criteria, units and exceptions against the adopted
+  book. Record that review privately. Set `panicRequired` for balanced doors.
+* Use IfcBoolean `Ul305`, `Ul10c`, `Balanced` and `PushPad`. The measured
+  `LeafUm`, `ActuatorUm`, `ReachUm` and corresponding `LeafErrorUm`,
+  `ActuatorErrorUm`, `ReachErrorUm` are nonnegative IfcInteger micrometres.
+  Measure actual leaf width, active release span and farthest pad reach
+  from the latch edge. The frame opening cannot substitute for the leaf.
+  Lean checks both measurement errors together.
+* Pair IfcLabel `ForceBasis` (`SI` or `US`) with IfcInteger `PeakMilli` and
+  `ForceErrorMilli` in millinewtons or thousandths of a pound-force.
+  Measure unlatching separately from opening force.
+* Use IfcBoolean `LockInstalled`, `KeptLocked` and `QualifiedOnly` for
+  enclosure access. Verify safe egress separately.
+
+For either floor lighting survey, include `reviewConfirmed` in the
+`quantities` entry to add control checks. Confirm a complete functional
+review with an explicit list of `groups`. Match `recordRef` to the
+IfcIdentifier `RecordRef` in an occurrence set `OregonWorkingControls` on
+the IfcSpace. Include one IfcBoolean `Independent.<id>` per group. True
+means the group can illuminate the workspace independently of automation.
+For §110.34(D), add IfcBoolean `MaintenanceSafe` from the assessment of
+exposure to live parts and other equipment during lighting service.
+The records represent human findings. IFC geometry cannot prove control
+behavior, ongoing lock use or maintenance safety.
 
 ### Hood and gas test records
 
@@ -1375,8 +1432,8 @@ still blocks obstruction checks when both kinds of evidence are in one file.
   Confirm the report measures the entire working area at floor level with
   `floorAverageConfirmed`. The adapter multiplies lux by 0.3048² and then
   by 1,000 for thousandths of a foot-candle. It adds one unit of uncertainty
-  for fractional results. Lean compares against 10,000 milli-fc. Verify
-  controls, lighting outlets and maintenance safety separately. Fixture
+  for fractional results. Lean compares against 10,000 milli-fc. See the separate
+  [control and maintenance checks](#electrical-door-and-lighting-records). Verify lighting outlets independently. Fixture
   locations alone cannot establish floor illuminance.
 
 * `gravityLoad` screens the increase in design gravity load for one existing

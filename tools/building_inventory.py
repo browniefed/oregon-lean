@@ -201,7 +201,48 @@ def inventory(request):
             sources[name] = r["source"]
             for identifier, page in locators(name, r["text"]):
                 scope = "source-locator"
-                if name == "BCD 23orsc-R310-amend" and identifier == "R310.1":
+                if name == "BCD 26oesc-table1-E" and identifier in (
+                    "110.26(C)(3)",
+                    "110.31(A)(4)",
+                    "110.33(A)(3)",
+                    "110.26(D)",
+                    "110.34(D)",
+                ):
+                    scope = "partial"
+                    lighting = identifier.endswith("(D)")
+                    if lighting:
+                        rules = (
+                            ["panelLighting", "panelControls"]
+                            if identifier == "110.26(D)"
+                            else [
+                                "highVoltageLighting",
+                                "highVoltageControls",
+                                "lightingService",
+                            ]
+                        )
+                    else:
+                        rules = [
+                            "personnelOpening",
+                            "personnelHardware",
+                            "exitListing",
+                            "exitActuator",
+                            "exitForce",
+                            "balancedPad",
+                        ]
+                        if identifier == "110.31(A)(4)":
+                            rules.append("electricalLocks")
+                    topics[len(index)] = {
+                        "rules": rules,
+                        "sha256": next(
+                            row["sha256"] for row in checks if row["rule"] == rules[0]
+                        ),
+                        "gap": (
+                            "Verify lighting outlets, remaining base requirements and field performance."
+                            if lighting
+                            else "Verify section scope and egress. OSSC installation checks require independent confirmation of the controlling provision."
+                        ),
+                    }
+                elif name == "BCD 23orsc-R310-amend" and identifier == "R310.1":
                     scope = "partial"
                     topics[len(index)] = {
                         "rules": ["escapeOpenings"],

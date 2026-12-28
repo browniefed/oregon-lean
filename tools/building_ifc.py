@@ -986,6 +986,195 @@ def door_distance(door, area):
     return gap, int(squared != gap * gap)
 
 
+def electrical_record(obj, name, record_ref, types, detail, groups=False):
+    """Only occurrence records with an exact private reference and explicit units."""
+    definition = occurrence_set(obj, name, "IfcPropertySet")
+    detail["definition"] = definition.GlobalId
+    values = named_values(definition.HasProperties)
+    require(
+        len({k.casefold() for k in values}) == len(values),
+        "ambiguous electrical record fields",
+    )
+    record = {}
+    circuits = {}
+    for key, prop in values.items():
+        circuit = groups and key.startswith("Independent.")
+        expected = (
+            "IfcBoolean"
+            if circuit
+            else "IfcIdentifier" if key == "RecordRef" else types.get(key)
+        )
+        require(
+            expected
+            and prop.is_a("IfcPropertySingleValue")
+            and prop.Unit is None
+            and prop.NominalValue is not None
+            and prop.NominalValue.is_a(expected),
+            "verify electrical record field, type and units",
+        )
+        value = prop.NominalValue.wrappedValue
+        require(
+            type(value) is not int or value >= 0, "negative electrical record value"
+        )
+        if circuit:
+            label = key.split(".", 1)[1]
+            require(
+                label.strip() and label == label.strip(),
+                "identify each illumination group",
+            )
+            circuits[label] = value
+        elif key == "RecordRef":
+            require(
+                value.strip() and value == record_ref,
+                "verify the nominated inspection record",
+            )
+        else:
+            record[key[0].lower() + key[1:]] = value
+    require("RecordRef" in values, "identify the inspection record")
+    detail["steps"] = {key: p.id() for key, p in values.items()}
+    return record, circuits
+
+
+def exit_records(angles, entries, products, details, confirmed):
+    facts = []
+    for angle in angles:
+        if angle["rule"] != "personnelOpening":
+            continue
+        key = angle["subject"]
+        a = entries[key]
+        if "doorSection" not in a:
+            continue
+        door = products[key]
+        device = {}
+        detail = details[key]["device"] = {}
+        try:
+            fields = {"Kind": "IfcLabel", "ForceBasis": "IfcLabel"}
+            fields.update(
+                dict.fromkeys(
+                    (
+                        "LeafUm",
+                        "LeafErrorUm",
+                        "ActuatorUm",
+                        "ActuatorErrorUm",
+                        "PeakMilli",
+                        "ForceErrorMilli",
+                        "ReachUm",
+                        "ReachErrorUm",
+                    ),
+                    "IfcInteger",
+                )
+            )
+            fields.update(
+                dict.fromkeys(
+                    (
+                        "Ul305",
+                        "Ul10c",
+                        "Balanced",
+                        "PushPad",
+                        "LockInstalled",
+                        "KeptLocked",
+                        "QualifiedOnly",
+                    ),
+                    "IfcBoolean",
+                )
+            )
+            device, _ = electrical_record(
+                door, "OregonExitDevice", a.get("recordRef"), fields, detail
+            )
+            device.update(
+                {
+                    k: a.get(k)
+                    for k in (
+                        "recordConfirmed",
+                        "singleLeaf",
+                        "osscVerified",
+                        "panicRequired",
+                    )
+                }
+            )
+            if (
+                "DOUBLE_DOOR" in str(door.OperationType)
+                or len(details[key].get("leaves", {})) > 1
+            ):
+                device["singleLeaf"] = False
+        except (KeyError, ValueError, TypeError, AttributeError, IndexError) as exc:
+            detail["problem"] = str(exc)
+        rules = [
+            "personnelHardware",
+            "exitListing",
+            "exitActuator",
+            "exitForce",
+            "balancedPad",
+        ]
+        if angle["doorSection"] == "110.31(A)(4)":
+            rules.append("electricalLocks")
+        for rule in rules:
+            unit = "determination"
+            if rule == "exitForce":
+                unit = "milli-lbf" if device.get("forceBasis") == "US" else "mN"
+            f = base_fact(a, key, rule, unit, confirmed)
+            for field in (
+                "doorSection",
+                "personnelDoor",
+                "ratedAmps",
+                "qualifyingDevices",
+                "entranceAndEgress",
+                "excludedDwelling",
+                "unitBasis",
+                "distanceUm",
+                "distanceErrorUm",
+            ):
+                f[field] = angle.get(field)
+            f["exitDevice"] = device
+            facts.append(f)
+    return facts
+
+
+def lighting_records(entries, products, details, confirmed):
+    facts = []
+    for guid, a in sorted(entries.items()):
+        if a["rule"] not in ("panelLighting", "highVoltageLighting"):
+            continue
+        if "reviewConfirmed" not in a:
+            continue
+        high = a["rule"] == "highVoltageLighting"
+        detail = details[guid]["controls"] = {}
+        record = {}
+        try:
+            obj = products[guid]
+            require(obj.is_a("IfcSpace"), "identify working-space survey")
+            record, groups = electrical_record(
+                obj,
+                "OregonWorkingControls",
+                a.get("recordRef"),
+                {"MaintenanceSafe": "IfcBoolean"},
+                detail,
+                groups=True,
+            )
+            record["reviewConfirmed"] = a.get("reviewConfirmed")
+            inventory = a.get("groups")
+            if (
+                isinstance(inventory, list)
+                and groups
+                and sorted(inventory) == sorted(groups)
+            ):
+                record["independent"] = [groups[k] for k in sorted(groups)]
+            else:
+                detail["groupProblem"] = (
+                    "reconcile the complete lighting group inventory"
+                )
+        except (KeyError, ValueError, TypeError, AttributeError, IndexError) as exc:
+            detail["problem"] = str(exc)
+            record = {}
+        for rule in (
+            ("highVoltageControls", "lightingService") if high else ("panelControls",)
+        ):
+            f = base_fact(a, guid, rule, "determination", confirmed)
+            f["lightReview"] = record
+            facts.append(f)
+    return facts
+
+
 def opening_facts(entries, products, boxes, scale, context, confirmed, items):
     """Read a complete schedule of verified angular travel, in millidegrees."""
     facts, details = [], {}
@@ -1025,24 +1214,29 @@ def opening_facts(entries, products, boxes, scale, context, confirmed, items):
                     "unitBasis",
                 ):
                     f[key] = a.get(key)
-                space = a.get("workspace")
-                detail["workspace"] = space
-                area = products[space]
-                require(
-                    area.is_a("IfcSpace")
-                    and area.PredefinedType == "USERDEFINED"
-                    and area.ObjectType == "PanelWorkingSpace"
-                    and a.get("workspaceConfirmed") is True,
-                    "identify and confirm the complete working-space footprint",
-                )
-                err = a.get("distanceErrorUm")
-                require(
-                    type(err) is int and err >= 0,
-                    "supply horizontal distance uncertainty",
-                )
-                gap, rounding = door_distance(boxes[guid], box(area, scale, context))
-                f.update(distanceUm=gap, distanceErrorUm=err + rounding)
-                detail["distanceRoundingUm"] = rounding
+                f["doorSection"] = a.get("doorSection", "110.26(C)(3)")
+                f["personnelDoor"] = a.get("personnelDoor")
+                if f["doorSection"] != "110.31(A)(4)":
+                    space = a.get("workspace")
+                    detail["workspace"] = space
+                    area = products[space]
+                    require(
+                        area.is_a("IfcSpace")
+                        and area.PredefinedType == "USERDEFINED"
+                        and area.ObjectType == "PanelWorkingSpace"
+                        and a.get("workspaceConfirmed") is True,
+                        "identify and confirm the complete working-space footprint",
+                    )
+                    err = a.get("distanceErrorUm")
+                    require(
+                        type(err) is int and err >= 0,
+                        "supply horizontal distance uncertainty",
+                    )
+                    gap, rounding = door_distance(
+                        boxes[guid], box(area, scale, context)
+                    )
+                    f.update(distanceUm=gap, distanceErrorUm=err + rounding)
+                    detail["distanceRoundingUm"] = rounding
                 prefix = "EgressMilliDegrees."
             definition = occurrence_set(obj, "OregonOpeningTravel", "IfcPropertySet")
             detail["definition"] = definition.GlobalId
@@ -4079,6 +4273,7 @@ def extract(path, assertions):
     angles, opening_details = opening_facts(
         openings, by_id, boxes, scale, context, confirmed, items
     )
+    facts.extend(exit_records(angles, openings, by_id, opening_details, confirmed))
     facts.extend(angles)
     passages, passage_details = passage_facts(
         assertions.get("electricalPassages", {}),
@@ -4094,6 +4289,7 @@ def extract(path, assertions):
     facts.extend(passages)
     amounts, quantity_details = quantity_facts(quantities, by_id, project, confirmed)
     facts.extend(amounts)
+    facts.extend(lighting_records(quantities, by_id, quantity_details, confirmed))
     ada_counts, ada_lots = ada_facilities(
         assertions.get("adaFacilities", {}), model, by_id, confirmed
     )

@@ -1,4 +1,5 @@
 import Lean
+import Oregon.Building.Electrical
 import Oregon.Building.Mechanical
 import Oregon.Building.Guard
 import Oregon.Building.Parking
@@ -29,6 +30,8 @@ inductive Rule where
   | limitedShort | limitedLong | rearDepth
   | openPassage | largeAccess
   | dedicatedHeight | panelWidth | panelHeight | panelOpening | personnelOpening
+  | personnelHardware | exitListing | exitActuator | exitForce | balancedPad | electricalLocks
+  | panelControls | highVoltageControls | lightingService
   | panelLighting | highVoltageLighting
   | panelDepth | replacementDepth | applianceDepth | cleanoutWidth | parkingWidth | fireRoadWidth
   | nailThickness | nailExtension | shieldThickness | shieldExtension
@@ -138,6 +141,33 @@ def spec : Rule → Spec
     "Vertical extent free of foreign systems over the entire covered panel footprint from floor or grade",
     "Protection above the zone, sprinklers, removable ceilings, overhangs and special equipment",
     "um", 0, false⟩
+  | .personnelHardware => ⟨"2026 OESC", "110.26(C)(3), Oregon Table 1-E",
+    "Panic or fire exit device category on the verified personnel door",
+    "Listing, installation, fire door suitability and other OSSC criteria", "determination", 1, false⟩
+  | .exitListing => ⟨"2026 OESC", "OSSC 1010.2.8.3 (Table 1-E informational note)",
+    "Recorded listings for the selected panic or fire exit device",
+    "Independent listing verification, applicability and assembly compatibility", "determination", 1, false⟩
+  | .exitActuator => ⟨"2026 OESC", "OSSC 1010.2.8.3 (Table 1-E informational note)",
+    "Active release span compared with the actual leaf width",
+    "Pad location, fire rating and hardware selection", "determination", 1, false⟩
+  | .exitForce => ⟨"2026 OESC", "OSSC 1010.2.8.3 (Table 1-E informational note)",
+    "Maximum documented unlatching force for the selected device",
+    "Opening force, test method and independent field verification", "mN", 67000, true⟩
+  | .balancedPad => ⟨"2026 OESC", "OSSC 1010.2.8.4 (Table 1-E informational note)",
+    "Push pad type and farthest extent measured from the latch edge of a balanced leaf",
+    "Actuating span, door swing and other egress hardware provisions", "determination", 1, false⟩
+  | .electricalLocks => ⟨"2026 OESC", "110.31(A)(4), Oregon Table 1-E",
+    "Door lock installation, secured status and qualified access under the confirmed enclosure provision",
+    "Emergency release, egress safety, other doors and continuing operation", "determination", 1, false⟩
+  | .panelControls => ⟨"2026 OESC", "110.26(D)",
+    "Independent lighting at an indoor working space under the ordinary equipment provision",
+    "Floor illumination, lighting outlets, energy controls and equipment scope", "determination", 1, false⟩
+  | .highVoltageControls => ⟨"2026 OESC", "110.34(D)",
+    "Independent lighting at an indoor workspace under the high voltage provision",
+    "Floor illumination, outlet placement and unchanged code provisions", "determination", 1, false⟩
+  | .lightingService => ⟨"2026 OESC", "110.34(D)",
+    "Reviewed lighting maintenance exposure at an indoor high voltage workspace",
+    "Work procedures, independent safety assessment and unchanged code provisions", "determination", 1, false⟩
   | .panelLighting => ⟨"2026 OESC", "110.26(D)",
     "Indoor working space at covered equipment, average floor illuminance",
     "Lighting controls, extra outlets, equipment classification and service access",
@@ -495,6 +525,10 @@ structure Facts where
   qualifyingDevices : Option Bool := none
   excludedDwelling : Option Bool := none
   entranceAndEgress : Option Bool := none
+  doorSection : Option String := none
+  personnelDoor : Option Bool := none
+  exitDevice : Option Electrical.Device := none
+  lightReview : Option Electrical.Lighting := none
   equipmentWidthUm : Option Nat := none
   equipmentHeightUm : Option Nat := none
   surveyWidthUm : Option Nat := none
@@ -1012,6 +1046,41 @@ def elevationFacts (f : Facts) : Facts :=
     return e
   { f with measured := f.mounting.bind (·.gapUm), uncertainty := error }
 
+def Rule.exitDevice : Rule → Bool
+  | .personnelHardware | .exitListing | .exitActuator | .exitForce | .balancedPad | .electricalLocks => true
+  | _ => false
+
+def Rule.lightRecord : Rule → Bool
+  | .panelControls | .highVoltageControls | .lightingService => true
+  | _ => false
+
+def doorSpec (s : Spec) (f : Facts) : Spec :=
+  if f.rule == .exitForce && f.exitDevice.bind (·.forceBasis) == some "US" then
+    { s with limit := 15000, unit := "milli-lbf" }
+  else if f.rule == .personnelOpening || f.rule == .personnelHardware then
+    match f.doorSection with
+    | some "110.31(A)(4)" => { s with citation := "110.31(A)(4), Oregon Table 1-E" }
+    | some "110.33(A)(3)" => { s with citation := "110.33(A)(3), Oregon Table 1-E" }
+    | some "110.26(C)(3)" | none => s
+    | _ => { s with citation := "Oregon Table 1-E, door provision unresolved" }
+  else s
+
+def electricalFacts (f : Facts) : Facts :=
+  let d := f.exitDevice.getD {}
+  let l := f.lightReview.getD {}
+  if f.rule == .exitForce then { f with measured := d.peakMilli, uncertainty := d.forceErrorMilli }
+  else if !(f.rule.exitDevice || f.rule.lightRecord) then f
+  else
+    let ok := match f.rule with
+      | .personnelHardware => d.hardware
+      | .exitListing => d.listing
+      | .exitActuator => d.span false
+      | .balancedPad => d.span true
+      | .electricalLocks => d.access
+      | .lightingService => l.maintenanceSafe
+      | _ => l.control
+    { f with measured := ok.map Bool.toNat, uncertainty := some 0 }
+
 def selectedSpec (f : Facts) : Spec :=
   let s := spec f.rule
   if f.rule == Rule.gravityLoad then
@@ -1044,6 +1113,7 @@ def selectedSpec (f : Facts) : Spec :=
     | some "attic" => { s with citation := "306.3" }
     | some "underfloor" => { s with citation := "306.4" }
     | _ => s
+  else if f.rule.exitDevice || f.rule == .personnelOpening then doorSpec s f
   else if f.rule.adaBay || f.rule.adaCountCheck then adaSpec s f
   else if f.rule.recordCheck then recordSpec s f
   else if f.rule.hydrogenCheck then hydrogenSpec s f
@@ -1491,24 +1561,91 @@ theorem door_in_range (limit d err : Nat) (h : doorDistanceStop limit d err = no
     · assumption
     · contradiction
 
+def proximityStop (f : Facts) : Option (Stop × String) :=
+  match f.unitBasis, f.distanceUm, f.distanceErrorUm with
+  | some basis, some d, some e =>
+    if basis == "US" then doorDistanceStop (inches 300) d e
+    else if basis == "SI" then doorDistanceStop 7600000 d e
+    else some (.review, "Confirm published proximity basis.")
+  | _, _, _ => some (.missing, "Supply unit basis, nearest distance and distance error.")
+
+def personnelStop (f : Facts) : Option (Stop × String) := Id.run do
+  if f.doorSection.isNone && f.rule != .personnelOpening then
+    return some (.missing, "Identify the applicable Oregon door provision.")
+  if f.rule == .electricalLocks && f.doorSection != some "110.31(A)(4)" then
+    return some (.review, "Verify enclosure scope under the door lock provision.")
+  match f.doorSection.getD "110.26(C)(3)" with
+  | "110.31(A)(4)" =>
+    if f.rule == .electricalLocks then return none
+    if f.personnelDoor.isNone then return some (.missing, "Confirm personnel door use.")
+    if f.personnelDoor == some false then return some (.outside, "Not a personnel door under the enclosure provision.")
+    return none
+  | "110.33(A)(3)" =>
+    if f.entranceAndEgress.isNone then return some (.missing, "Confirm door function for the working space.")
+    if f.entranceAndEgress == some false then return some (.outside, "Outside the working-space door branch.")
+    return proximityStop f
+  | "110.26(C)(3)" =>
+    if f.ratedAmps.isNone || f.qualifyingDevices.isNone ||
+        f.excludedDwelling.isNone || f.entranceAndEgress.isNone then
+      return some (.missing, "Confirm equipment rating, devices, occupancy and door function.")
+    if f.ratedAmps == some 0 then return some (.review, "Verify equipment rating.")
+    if f.ratedAmps.any (· < 800) || f.qualifyingDevices == some false ||
+        f.excludedDwelling == some true || f.entranceAndEgress == some false then
+      return some (.outside, "Outside the Oregon personnel-door branch.")
+    return proximityStop f
+  | _ => return some (.review, "Verify the selected Oregon door provision.")
+
+def electricalStop (f : Facts) : Option (Stop × String) := Id.run do
+  if !(f.rule.exitDevice || f.rule.lightRecord) then return none
+  if f.coverageConfirmed != some true then return some (.missing, "Confirm coverage of the electrical survey.")
+  if f.rule.exitDevice then
+    if let some stop := personnelStop f then return some stop
+    let some d := f.exitDevice | return some (.missing, "Provide the door inspection record.")
+    if d.recordConfirmed != some true then return some (.missing, "Verify the door inspection record.")
+    if f.rule == .electricalLocks then
+      if d.lockInstalled == some false && d.keptLocked == some true then
+        return some (.review, "Resolve conflicting lock observations.")
+    else
+      if d.singleLeaf.isNone then return some (.missing, "Verify which leaf the hardware record covers.")
+      if d.singleLeaf != some true then return some (.review, "Review multi-leaf assemblies separately.")
+      if d.kind.isNone then return some (.missing, "Verify the installed exit hardware category.")
+      if d.hardware.isNone then return some (.review, "Unsupported device category.")
+      if f.rule != .personnelHardware then
+        if d.hardware == some false then return some (.outside, "Resolve the device category before checking the installation.")
+        if d.osscVerified.isNone then return some (.missing, "Independently verify the controlling OSSC installation rule.")
+        if d.osscVerified != some true then return some (.review, "Confirm the applicable OSSC edition, scope and exceptions.")
+      if f.rule == .exitForce then
+        if d.forceBasis.isNone then return some (.missing, "Select the documented force basis.")
+        if !d.forceBasis.any (["US", "SI"].contains ·) then return some (.review, "Verify force units.")
+      if f.rule == .balancedPad then
+        if d.balanced == some false || d.panicRequired == some false then
+          return some (.outside, "Outside the balanced door panic provision.")
+        if d.balanced.isNone || d.panicRequired.isNone || d.pushPad.isNone then
+          return some (.missing, "Verify balanced operation, panic requirement and pad type.")
+      if f.rule == .exitActuator || f.rule == .balancedPad then
+        let some w := d.leafUm | return some (.missing, "Measure the door leaf.")
+        let some ew := d.leafErrorUm | return some (.missing, "Bound leaf width uncertainty.")
+        if w ≤ ew then return some (.review, "Verify a positive leaf width.")
+        let pad := f.rule == .balancedPad
+        if !pad || d.pushPad == some true then
+          let some x := (if pad then d.reachUm else d.actuatorUm) | return some (.missing, "Measure the active span or pad reach.")
+          let some ex := (if pad then d.reachErrorUm else d.actuatorErrorUm) | return some (.missing, "Bound device measurement uncertainty.")
+          if x > w + ew + ex || x == 0 then return some (.review, "Reconcile device and leaf dimensions.")
+          if (d.span pad).isNone then return some (.review, "Measurement uncertainty crosses the leaf proportion limit.")
+  else if !(f.lightReview.any (·.reviewConfirmed == some true)) then
+    return some (.missing, "Verify the lighting control or maintenance assessment.")
+  let actual := electricalFacts f
+  if actual.measured.isNone || actual.uncertainty.isNone then
+    return some (.missing, "Complete the electrical record and its measurement bounds.")
+  if f.measured != actual.measured || f.uncertainty != actual.uncertainty then
+    return some (.review, "Use the result derived from the electrical record.")
+  return none
+
 def openingStop (f : Facts) : Option (Stop × String) :=
   if f.rule != .panelOpening && f.rule != .personnelOpening then none
   else if f.measured.any (· > 360000) then some (.review, "Invalid opening angle.")
   else if f.rule == .panelOpening then equipmentStop f
-  else if f.ratedAmps.isNone || f.qualifyingDevices.isNone ||
-      f.excludedDwelling.isNone || f.entranceAndEgress.isNone then
-    some (.missing, "Confirm equipment rating, devices, occupancy and door function.")
-  else if f.ratedAmps == some 0 then some (.review, "Verify equipment rating.")
-  else if f.ratedAmps.any (· < 800) || f.qualifyingDevices == some false ||
-      f.excludedDwelling == some true || f.entranceAndEgress == some false then
-    some (.outside, "Outside the Oregon personnel-door branch.")
-  else
-    match f.unitBasis, f.distanceUm, f.distanceErrorUm with
-    | some basis, some d, some e =>
-      if basis == "US" then doorDistanceStop (inches 300) d e
-      else if basis == "SI" then doorDistanceStop 7600000 d e
-      else some (.review, "Confirm published proximity basis.")
-    | _, _, _ => some (.missing, "Supply unit basis, nearest distance and distance error.")
+  else personnelStop f
 
 def serviceFacts (f : Facts) : Facts :=
   if f.rule != .applianceService then f else
@@ -1884,6 +2021,7 @@ def preflight (f : Facts) : Option (Stop × String) :=
   else if (passageStop f).isSome then passageStop f
   else if (dedicatedStop f).isSome then dedicatedStop f
   else if (panelStop f).isSome then panelStop f
+  else if (electricalStop f).isSome then electricalStop f
   else if (openingStop f).isSome then openingStop f
   else if f.rule == Rule.energyCredits && (f.useType.isNone || f.climateZone.isNone) then
     some (.missing, "Supply the building use and climate zone.")
@@ -1991,7 +2129,7 @@ def report (facts : Array Facts) : Except String Json := do
   if facts.isEmpty then throw "Supply at least one building check"
   let findings := facts.map fun f =>
     let f := serviceFacts (escapeFacts (fireFacts (loftFacts (passageFacts f))))
-    let f := adaFacts (recordFacts f)
+    let f := electricalFacts (adaFacts (recordFacts f))
     let f := hydrogenFacts (guardFacts (pitFacts (elevationFacts f)))
     let (status, reason) := evaluate f
     let reason := if f.rule == Rule.escapeOpenings && status == conditionFailed then
@@ -2000,7 +2138,7 @@ def report (facts : Array Facts) : Except String Json := do
       toJson (spec f.rule) else toJson (selectedSpec f)
     let hideSurvey := (f.rule == Rule.applianceService || f.rule.elevation ||
       f.rule.pitCheck || f.rule.guardCheck || f.rule.hydrogenCheck || f.rule.recordCheck ||
-      f.rule.adaBay || f.rule.adaCountCheck) && (gate f).isSome
+      f.rule.exitDevice || f.rule.lightRecord || f.rule.adaBay || f.rule.adaCountCheck) && (gate f).isSome
     let metadata := if hideSurvey || ((f.rule.protection || f.rule.loftCheck || f.rule.pdxFire || f.rule.grade || f.rule == Rule.escapeOpenings) && (gate f).isSome) ||
         (cleanoutStop f).isSome || (f.rule.limited && (specialSpaceStop f).isSome) ||
         (f.rule == Rule.dedicatedHeight && (dedicatedStop f).isSome) ||

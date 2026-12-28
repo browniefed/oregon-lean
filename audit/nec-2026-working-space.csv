@@ -17,8 +17,8 @@ identifier,page,printedPage,topic,rules,gap
 110.26(B),74,70-71,Use of workspace,,Check storage and servicing safeguards
 110.26(C)(1),74,70-71,General access,,Assess entrance and exit suitability
 110.26(C)(2),74,70-71,Large equipment,largeAccess,Verify device grouping and escape route alternatives
-110.26(C)(3),75,70-72,Personnel doors,personnelOpening,Apply Oregon amendment on Table 1-E page 3 and check hardware
-110.26(D),75,70-72,Indoor illumination,panelLighting,Apply Oregon amendment on Table 1-E page 3 and check automatic controls
+110.26(C)(3),75,70-72,Personnel doors,personnelOpening personnelHardware,Apply Table 1-E page 3 and confirm applicable OSSC installation and fire door requirements
+110.26(D),75,70-72,Indoor illumination,panelLighting panelControls,Verify the Oregon lighting outlet allowances and field operation
 110.26(E),75,70-72,Dedicated space,dedicatedHeight,Verify foreign-system protection and ceiling or outdoor exceptions
 110.26(F),75,70-72,Restricted access,,Confirm qualified personnel access
 480.10(D),436,70-433,Open-rack batteries,,Confirm manufacturer overhead clearance

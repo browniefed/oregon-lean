@@ -233,6 +233,15 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | panelDepth | 2026 OESC | Enclosed panel front depth, SI or US basis | um |
 | panelOpening | 2026 OESC | Minimum available opening across panel leaves | millidegrees |
 | personnelOpening | 2026 OESC | Minimum personnel door opening toward egress | millidegrees |
+| personnelHardware | 2026 OESC | Personnel door exit hardware category | determination |
+| exitListing | 2026 OESC | Conditional OSSC device listing record | determination |
+| exitActuator | 2026 OESC | Conditional OSSC active span relative to leaf | determination |
+| exitForce | 2026 OESC | Conditional OSSC peak unlatching force | mN or milli-lbf |
+| balancedPad | 2026 OESC | Conditional OSSC balanced door pad type and reach | determination |
+| electricalLocks | 2026 OESC | Enclosure lock and access record | determination |
+| panelControls | 2026 OESC | Ordinary workspace lighting controls | determination |
+| highVoltageControls | 2026 OESC | High voltage lighting controls | determination |
+| lightingService | 2026 OESC | High voltage maintenance hazard assessment | determination |
 | panelWidth | 2026 OESC | Clear working width spanning the entire front | um |
 | panelHeight | 2026 OESC | Clear working height above the standing surface | um |
 | replacementDepth | 2026 OESC | Pre-July 1978 retained-location service replacement depth | um |
@@ -573,6 +582,14 @@ For `panelOpening` supply the ordinary equipment classification and
 `excludedDwelling`, `entranceAndEgress`, `unitBasis`, `distanceUm` and
 `distanceErrorUm`. The measured angle and its uncertainty use thousandths of
 a degree. See [opening evidence](Oregon/Building/README.md#door-opening-travel).
+
+For the additional [electrical records](Oregon/Building/README.md#electrical-door-and-lighting-records)
+select the applicable `doorSection` and supply `exitDevice`, or provide
+`lightReview` for lighting checks. Use the exact fields of
+[Device and Lighting](Oregon/Building/Electrical.lean). Lean derives the
+comparison from these records. The four conditional checks refer to an
+informational note in the electrical amendment. They require an independent
+review of the applicable OSSC provision before yielding a decision.
 
 For `panelWidth` and `panelHeight`, include `equipmentWidthUm`,
 `equipmentHeightUm`, `surveyWidthUm`, `surveyHeightUm` and `surveyDepthUm`.
