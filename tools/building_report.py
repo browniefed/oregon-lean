@@ -4,6 +4,17 @@ import csv
 from pathlib import Path
 
 ADVICE = {
+    "energyDoorException": "Check the underlying door requirements and other exceptions with the reviewer. Preserve safe egress.",
+    "dataHVAC": "Reconcile the rooms and shared loads, then verify the applicable HVAC path with the mechanical engineer.",
+    "computerPath": "Revise the mechanical basis using the corrected Oregon adoption and repeat the system review.",
+    "dedicatedPower": "Review the shared distribution scope and apply the appropriate requirements without assuming the exception.",
+    "voltageDropBasis": "Correct the energy basis and review voltage drop under the applicable electrical and elevator rules.",
+    "outletException": "Check the control requirement and supporting schedule. Avoid interrupting safety or continuous loads.",
+    "outletControl": "Have the electrical designer verify the circuit and critical loads before providing and testing the required control.",
+    "electricMonitoring": "Verify the credit schedule or provide the required electrical monitoring and review other applicable exceptions.",
+    "powerAlternative": "Revise the compliance basis and evaluate the applicable data center requirements separately.",
+    "dataPower": "Verify the data center power delivery review and resolve the recorded deficiencies with the electrical engineer.",
+    "buildingMonitoring": "Verify the credit schedule or provide the required whole-building monitoring and review other applicable exceptions.",
     "packagedSupplemental": "Have the designer review the supplemental heat rating and equipment selection against the design load.",
     "packagedFirstStage": "Review heat pump selection and controls with the engineer and retest the first stage.",
     "packagedSelection": "Reselect the unit under the applicable heat pump table and verify the performance schedule.",
@@ -196,6 +207,17 @@ ADVICE = {
 # Written for a recipient who can consult the cited edition separately.
 # No interpolation of measurements, private reasons, limits or source excerpts.
 ISSUE = {
+    "energyDoorException": "Neither added door exception applies to the reviewed opening.",
+    "dataHVAC": "The mechanical review used the wrong path or found a system deficiency.",
+    "computerPath": "The submission relies on an excluded computer room path.",
+    "dedicatedPower": "The power system also serves loads outside the data center.",
+    "voltageDropBasis": "The energy submission treats an excluded voltage drop provision as mandatory.",
+    "outletException": "The evidence establishes no qualifying receptacle exception.",
+    "outletControl": "The reviewed receptacle lacks automatic operation and has no established exception.",
+    "electricMonitoring": "The credit margin is insufficient for the electrical monitoring exception.",
+    "powerAlternative": "The submission relies on an excluded general power alternative.",
+    "dataPower": "The power review used the wrong path or recorded a deficiency.",
+    "buildingMonitoring": "The credit margin is insufficient for the whole-building monitoring exception.",
     "packagedSupplemental": "Supplemental electric heat exceeds the allowed rating.",
     "packagedFirstStage": "The first heating stage lacks heat pump operation.",
     "packagedSelection": "The recorded selection uses an incompatible equipment table.",
@@ -567,6 +589,19 @@ INSTALLATION_CAUSES = {
 }
 
 
+ENERGY_SYSTEM_RULES = {
+    "energyDoorException",
+    "dataHVAC",
+    "computerPath",
+    "dedicatedPower",
+    "voltageDropBasis",
+    "outletException",
+    "outletControl",
+    "electricMonitoring",
+    "powerAlternative",
+    "dataPower",
+    "buildingMonitoring",
+}
 ENERGY_HVAC_RULES = {
     "packagedSupplemental",
     "packagedFirstStage",
@@ -596,6 +631,13 @@ GARAGE_CAUSES = {
 
 def failure_reason(rule, spec):
     # Never echo unknown codes or free-form review notes.
+    if rule in ("dataPower", "dataHVAC"):
+        if spec.get("pathMismatch") is True:
+            return "The review follows the wrong path for the loads this system serves."
+        if spec.get("pathMismatch") is False:
+            return "The applicable system review identified a deficiency."
+    if rule == "outletException" and spec.get("requiredCredits") is not None:
+        return "The credit margin is insufficient and neither the continuous use nor safety exception applies."
     if rule in GARAGE_RULES:
         issues = spec.get("garageIssues", [])
         if issues and all(issue in GARAGE_CAUSES for issue in issues):
@@ -732,6 +774,22 @@ def explain(finding, item, sources, facts):
             f"The proposed load of {value} ± {error} N stays within the 5% increase "
             "even at the lowest supported existing load. Capacity needs a separate check."
         )
+    elif rule in ENERGY_SYSTEM_RULES:
+        result["why"] = failure_reason(rule, spec) if failed else finding["reason"]
+        r = facts["energySystemReview"]
+        if (
+            spec.get("requiredCredits") is not None
+            and r.get("earnedCredits") is not None
+        ):
+            result["requiredCredits"] = spec["requiredCredits"]
+            result["earnedCredits"] = r["earnedCredits"]
+            result["shortfall"] = max(0, spec["requiredCredits"] - r["earnedCredits"])
+        if "itLoadW" in spec:
+            result["itLoadW"] = spec["itLoadW"]
+            result["conditionedUm2"] = spec["conditionedUm2"]
+            result["densityBasis"] = r["densityBasis"]
+            if "expectedPath" in spec:
+                result["expectedPath"] = spec["expectedPath"]
     elif rule in ENERGY_HVAC_RULES:
         result["why"] = failure_reason(rule, spec) if failed else finding["reason"]
         r = facts["energyHVACReview"]

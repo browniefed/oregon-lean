@@ -1266,6 +1266,280 @@ def distribution_system(space, system_id, kinds, expected, trace):
     return system, members, len(served)
 
 
+SYSTEM_PROFILES = {
+    "door": (
+        "IfcDoor",
+        "OregonDoorEnergy",
+        ("energyDoorException",),
+        dict.fromkeys(
+            ("Dwelling", "NormallyLocked", "BuildingEntry", "Approved"), "IfcBoolean"
+        ),
+    ),
+    "basis": (
+        "IfcBuilding",
+        "OregonEnergyBasis",
+        ("computerPath", "voltageDropBasis", "powerAlternative"),
+        dict.fromkeys(
+            ("UsesComputerPath", "UsesVoltageDrop", "UsesPowerAlternative"),
+            "IfcBoolean",
+        ),
+    ),
+    "outlet": (
+        "IfcOutlet",
+        "OregonOutletReview",
+        ("outletException", "outletControl"),
+        dict.fromkeys(
+            ("DesignatedContinuous", "ControlHazard", "Automatic", "CreditClaim"),
+            "IfcBoolean",
+        ),
+    ),
+    "monitoring": (
+        "IfcBuilding",
+        "OregonMonitoring",
+        ("electricMonitoring", "buildingMonitoring"),
+        {"AllocationConfirmed": "IfcBoolean"},
+    ),
+}
+DATA_KINDS = {
+    "hvac": {"AIRCONDITIONING", "CHILLEDWATER", "HEATING", "VENTILATION"},
+    "power": {"ELECTRICAL"},
+}
+
+
+def energy_building(element, a, trace):
+    """Restrict story and credit lookups to the actual containing building."""
+    (link,) = element.ContainedInStructure
+    storey = link.RelatingStructure
+    require(storey.is_a("IfcBuildingStorey"), "verify direct storey containment")
+    (parent,) = storey.Decomposes
+    building = parent.RelatingObject
+    require(
+        building.is_a("IfcBuilding") and building.GlobalId == a["building"],
+        "verify the associated building",
+    )
+    trace["building"] = building.GlobalId
+    trace["storey"] = storey.GlobalId
+    return building
+
+
+def energy_stories(building, a, trace):
+    levels = [s for link in building.IsDecomposedBy for s in link.RelatedObjects]
+    ids = [s.GlobalId for s in levels]
+    require(
+        ids
+        and len(set(ids)) == len(ids)
+        and isinstance(a["stories"], list)
+        and sorted(a["stories"]) == sorted(ids)
+        and a.get("storiesConfirmed") is True,
+        "verify the legal story inventory",
+    )
+    require(
+        all(
+            s.is_a("IfcBuildingStorey")
+            and s.CompositionType == "ELEMENT"
+            and not any(
+                z.is_a("IfcBuildingStorey")
+                for link in s.IsDecomposedBy
+                for z in link.RelatedObjects
+            )
+            for s in levels
+        ),
+        "verify one complete storey per legal story",
+    )
+    trace["stories"] = ids
+    return len(ids)
+
+
+def energy_schedule(building, a, trace):
+    classification = {}
+    value = credit_total(building, a, classification, trace.setdefault("schedule", {}))
+    return dict(classification, earnedCredits=value, scheduleConfirmed=True)
+
+
+def outlet_link(outlet, a, trace):
+    controls = [
+        c for rel in outlet.HasControlElements for c in rel.RelatedControlElements
+    ]
+    ids = [c.GlobalId for c in controls]
+    trace["devices"] = ids
+    require(
+        isinstance(a["devices"], list)
+        and sorted(ids) == sorted(a["devices"])
+        and len(ids) == len(set(ids))
+        and all(c.is_a("IfcController") or c.is_a("IfcActuator") for c in controls),
+        "reconcile all devices for the reviewed outlet",
+    )
+    return bool(ids)
+
+
+def computer_rooms(system, profile, a, products, scale, context, trace):
+    kinds = DATA_KINDS[profile]
+    require(system.PredefinedType in kinds, "check distribution system type")
+    anchor = products[a["anchor"]]
+    require(
+        anchor.is_a("IfcSpace") and a["anchor"] in a["rooms"],
+        "verify a served computer room",
+    )
+    selected, _, _ = distribution_system(anchor, system.GlobalId, kinds, a, trace)
+    require(selected == system, "reconcile service assignments")
+    entries = a["rooms"]
+    require(
+        isinstance(entries, dict)
+        and entries
+        and set(entries) <= set(a["sections"])
+        and a.get("groupConfirmed") is True,
+        "verify the complete shared computer room group",
+    )
+    fields = {
+        "ReviewedPath": "IfcLabel",
+        "Verified": "IfcBoolean",
+        "ComputerElection": "IfcBoolean",
+        "DensityBasis": "IfcLabel",
+    }
+    r, _ = inspection_record(
+        system,
+        "OregonDataSystem",
+        a["recordRef"],
+        fields,
+        trace.setdefault("review", {}),
+    )
+    require(r["densityBasis"] == a["densityBasis"], "verify the density units")
+    rooms = []
+    solids = []
+    for guid, entry in sorted(entries.items()):
+        obj = products[guid]
+        detail = trace.setdefault("rooms", {}).setdefault(guid, {})
+        record, _ = inspection_record(
+            obj,
+            "OregonComputerRoom",
+            entry["recordRef"],
+            {
+                "PrimaryIT": "IfcBoolean",
+                "Conditioned": "IfcBoolean",
+                "LoadW": "IfcInteger",
+            },
+            detail,
+        )
+        require(
+            record.get("primaryIT") is True and record.get("conditioned") is True,
+            "confirm computer room classification and conditioned area",
+        )
+        x, y, z, t, w, d, h = box(obj, scale, context)
+        if t % 2:
+            w, d = d, w
+        require(
+            all(
+                2 * abs(x - ox) >= w + ow
+                or 2 * abs(y - oy) >= d + od
+                or z >= oz + oh
+                or oz >= z + h
+                for ox, oy, oz, ow, od, oh in solids
+            ),
+            "reconcile overlapping conditioned spaces",
+        )
+        solids.append((x, y, z, w, d, h))
+        detail["areaUm2"] = str(w * d)
+        rooms.append(
+            {
+                "areaUm2": energy_point(w * d, entry["areaErrorUm2"]),
+                "loadW": energy_point(record["loadW"], entry["loadErrorW"]),
+            }
+        )
+    r.update(
+        rooms=rooms,
+        otherLoads=set(entries) != set(a["sections"]),
+        basisConfirmed=a.get("basisConfirmed"),
+    )
+    return r
+
+
+def energy_system_reviews(entries, model, products, scale, context, confirmed):
+    facts, details = [], {}
+    if not entries:
+        return facts, details
+    require(
+        isinstance(entries, dict)
+        and set(entries) <= SYSTEM_PROFILES.keys() | DATA_KINDS.keys(),
+        "unknown energy system profile",
+    )
+    systems = model.by_type("IfcDistributionSystem")
+    identified = {s.GlobalId: s for s in systems}
+    require(
+        all(identified)
+        and len(identified) == len(systems)
+        and not identified.keys() & products.keys(),
+        "verify unique system identifiers",
+    )
+    for profile in (*SYSTEM_PROFILES, *DATA_KINDS):
+        if profile not in entries:
+            continue
+        details[profile] = {}
+        group = entries[profile]
+        require(
+            isinstance(group, dict) and group, "identify the energy review subjects"
+        )
+        for guid, a in sorted(group.items()):
+            trace = details[profile][guid] = {}
+            if profile in DATA_KINDS:
+                rules = (
+                    ("dataHVAC",)
+                    if profile == "hvac"
+                    else ("dedicatedPower", "dataPower")
+                )
+                require(guid in identified, "verify the reviewed system")
+                try:
+                    r = computer_rooms(
+                        identified[guid], profile, a, products, scale, context, trace
+                    )
+                except VENTILATION_ERRORS as exc:
+                    trace["problem"] = str(exc)
+                    r = {}
+            else:
+                kind, pset, rules, fields = SYSTEM_PROFILES[profile]
+                obj = products.get(guid)
+                require(
+                    obj is not None and obj.is_a(kind),
+                    "verify the energy review subject",
+                )
+                try:
+                    r, _ = inspection_record(obj, pset, a["recordRef"], fields, trace)
+                    if profile == "door":
+                        building = energy_building(obj, a, trace)
+                        if r.get("dwelling") is not False:
+                            try:
+                                r["stories"] = energy_stories(building, a, trace)
+                            except VENTILATION_ERRORS as exc:
+                                trace["storyProblem"] = str(exc)
+                    elif profile == "monitoring":
+                        r.update(energy_schedule(obj, a, trace))
+                    elif profile == "outlet":
+                        require(
+                            obj.PredefinedType == "POWEROUTLET",
+                            "expected a power outlet",
+                        )
+                        building = energy_building(obj, a, trace)
+                        if r.get("creditClaim") is True:
+                            try:
+                                r.update(energy_schedule(building, a, trace))
+                                r["allocationConfirmed"] = a.get("allocationConfirmed")
+                            except VENTILATION_ERRORS as exc:
+                                trace["scheduleProblem"] = str(exc)
+                        r["linked"] = outlet_link(obj, a, trace)
+                except VENTILATION_ERRORS as exc:
+                    trace["problem"] = str(exc)
+                    r = {}
+            r.update(
+                recordRef=a.get("recordRef"),
+                recordConfirmed=a.get("recordConfirmed"),
+                inventoryConfirmed=a.get("inventoryConfirmed"),
+            )
+            for rule in rules:
+                fact = base_fact(a, guid, rule, "determination", confirmed)
+                fact["energySystemReview"] = r
+                facts.append(fact)
+    return facts, details
+
+
 ENERGY_PROFILES = {
     "packaged": (
         "IfcUnitaryEquipment",
@@ -6214,6 +6488,7 @@ def extract(path, assertions):
         or rooms
         or assertions.get("adaFacilities")
         or assertions.get("adaAisles")
+        or assertions.get("energySystemReviews")
         or assertions.get("energyHVACReviews")
         or assertions.get("garageReviews")
         or assertions.get("repairReviews")
@@ -6366,6 +6641,15 @@ def extract(path, assertions):
         assertions.get("energyHVACReviews", {}), model, by_id, scale, context, confirmed
     )
     facts.extend(energy)
+    energy_systems, energy_system_details = energy_system_reviews(
+        assertions.get("energySystemReviews", {}),
+        model,
+        by_id,
+        scale,
+        context,
+        confirmed,
+    )
+    facts.extend(energy_systems)
     repairs, repair_details = repair_reviews(
         assertions.get("repairReviews", {}), by_id, project, confirmed
     )
@@ -6546,6 +6830,7 @@ def extract(path, assertions):
         "sleepingLofts": loft_details,
         "mechanicalRecords": record_details,
         "equipmentReviews": inspection_details,
+        "energySystemReviews": energy_system_details,
         "energyHVACReviews": energy_details,
         "garageReviews": garage_details,
         "repairReviews": repair_details,

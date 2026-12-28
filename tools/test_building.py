@@ -102,6 +102,268 @@ class Building(unittest.TestCase):
                 expected.append(result)
         self.assertEqual(statuses(cases), expected)
 
+    def test_energy_locator_pages(self):
+        entries = query(
+            {"action": "buildingInventory", "discipline": "energy", "prefix": "E"}
+        )["locators"]
+        energy = {x["identifier"]: x for x in entries if x["source"] == "BCD 25oeesc"}
+        self.assertEqual(len(energy), 55)
+        self.assertEqual({x["page"] for x in energy.values()}, set(range(1, 6)))
+        self.assertEqual(len({x["sha256"] for x in energy.values()}), 1)
+        for key, page in (
+            ("E103.3.2", 1),
+            ("E103.3.2.1", 2),
+            ("E301.1.2", 3),
+            ("E301.5(a)", 4),
+            ("E301.5(b)", 5),
+        ):
+            self.assertEqual(energy[key]["page"], page)
+        for key in ("E301.2(b)", "E301.5(a)", "E301.6(a)", "E301.7(c)"):
+            self.assertEqual(energy[key]["scope"], "source-locator")
+            self.assertTrue(energy[key]["gap"])
+            self.assertEqual(energy[key]["rules"], [])
+
+    def test_data_center_intervals(self):
+        from fractions import Fraction
+        from itertools import product
+
+        cases, expected = [], []
+        # Enumerate every integer reading in small intervals independently of
+        # Lean's two endpoint comparisons. Probe both sides of each trigger.
+        for basis, unit, threshold in [("US", 304800**2, 20), ("SI", 10**12, 215)]:
+            for watts, delta, ew, ea in product(
+                [99999, 100000, 100001, 125000], [-1, 0, 1], range(3), range(3)
+            ):
+                area = watts * unit // threshold + delta
+                possible = {
+                    w > 100000 and Fraction(w * unit, a) > threshold
+                    for w in range(watts - ew, watts + ew + 1)
+                    for a in range(area - ea, area + ea + 1)
+                }
+                expected.append(
+                    REVIEW
+                    if len(possible) > 1
+                    else MET if True in possible else "inapplicable"
+                )
+                cases.append(
+                    {
+                        "rule": "dedicatedPower",
+                        "subject": "S",
+                        "unit": "determination",
+                        "edition": "2025 OEESC",
+                        "scopeConfirmed": True,
+                        "coverageConfirmed": True,
+                        "exceptionsCleared": True,
+                        "evidenceRef": "R",
+                        "energySystemReview": {
+                            "recordRef": "test",
+                            "recordConfirmed": True,
+                            "inventoryConfirmed": True,
+                            "basisConfirmed": True,
+                            "densityBasis": basis,
+                            "otherLoads": False,
+                            "rooms": [
+                                {
+                                    "loadW": {"value": watts, "error": ew},
+                                    "areaUm2": {"value": area, "error": ea},
+                                }
+                            ],
+                        },
+                    }
+                )
+        self.assertEqual(statuses(cases), expected)
+
+    def test_system_energy(self):
+        outside = "inapplicable"
+
+        def room(w, area=400 * 10**12, error=0, area_error=0):
+            return {
+                "loadW": {"value": w, "error": error, "extra": "PRIVATE"},
+                "areaUm2": {"value": area, "error": area_error},
+            }
+
+        base = {
+            "recordRef": "PRIVATE",
+            "recordConfirmed": True,
+            "inventoryConfirmed": True,
+            "dwelling": True,
+            "stories": 3,
+            "normallyLocked": False,
+            "buildingEntry": True,
+            "approved": False,
+            "rooms": [room(100001)],
+            "otherLoads": False,
+            "densityBasis": "SI",
+            "basisConfirmed": True,
+            "reviewedPath": "90.4",
+            "verified": True,
+            "useType": "Office",
+            "climateZone": "4C",
+            "scheduleConfirmed": True,
+            "allocationConfirmed": True,
+            "earnedCredits": 45,
+            "creditClaim": True,
+            "designatedContinuous": False,
+            "controlHazard": False,
+            "automatic": True,
+            "linked": True,
+        }
+        cases, expected = [], []
+
+        def add(rule, state, **overrides):
+            cases.append(
+                {
+                    "rule": rule,
+                    "subject": "PRIVATE",
+                    "evidenceRef": "PRIVATE",
+                    "scopeConfirmed": True,
+                    "exceptionsCleared": True,
+                    "coverageConfirmed": True,
+                    "edition": "2025 OEESC",
+                    "unit": "determination",
+                    "measured": 1,
+                    "uncertainty": 0,
+                    "energySystemReview": dict(base, **overrides),
+                }
+            )
+            expected.append(state)
+
+        rules = set()
+        for letter in (
+            "3(f)",
+            "3(g)",
+            "3(h)",
+            "4(a)",
+            "4(b)",
+            "4(c)",
+            "4(d)",
+            "4(e)",
+            "4(f)",
+            "6(b)",
+        ):
+            (item,) = query(
+                {
+                    "action": "buildingInventory",
+                    "discipline": "energy",
+                    "prefix": "E301." + letter,
+                }
+            )["locators"]
+            self.assertEqual(
+                (item["scope"], item["page"]), ("partial", 5 if letter == "6(b)" else 4)
+            )
+            rules.update(item["rules"])
+        self.assertEqual(len(rules), 11)
+        for rule in sorted(rules):
+            add(rule, MISSING, recordConfirmed=False)
+            add(rule, MISSING, inventoryConfirmed=False)
+            add(rule, MISSING, recordRef=" ")
+            add(rule, MISSING)
+            cases[-1]["coverageConfirmed"] = False
+            add(rule, REVIEW)
+            cases[-1]["exceptionsCleared"] = False
+        d = "energyDoorException"
+        add(d, MET)
+        add(d, MISSING, stories=0)
+        add(d, FAIL, stories=4)
+        add(
+            d,
+            MET,
+            stories=None,
+            normallyLocked=True,
+            buildingEntry=False,
+            approved=True,
+        )
+        add(
+            d,
+            MISSING,
+            dwelling=False,
+            normallyLocked=True,
+            buildingEntry=False,
+            approved=None,
+        )
+        add(
+            d,
+            FAIL,
+            dwelling=False,
+            normallyLocked=True,
+            buildingEntry=True,
+            approved=True,
+        )
+        for rule, key in [
+            ("voltageDropBasis", "usesVoltageDrop"),
+            ("computerPath", "usesComputerPath"),
+            ("powerAlternative", "usesPowerAlternative"),
+        ]:
+            for b, status in [(True, FAIL), (False, MET), (None, MISSING)]:
+                add(rule, status, **{key: b})
+        for rule in ("dataHVAC", "dedicatedPower", "dataPower"):
+            add(rule, MET)
+            add(rule, MISSING, basisConfirmed=False)
+            add(rule, MISSING, rooms=[])
+            add(rule, REVIEW, rooms=[room(100001, error=1)])
+            add(rule, outside, rooms=[room(100000)], computerElection=False)
+            add(rule, REVIEW, rooms=[room(107501, 500 * 10**12, area_error=10**12)])
+            add(
+                rule,
+                outside,
+                rooms=[room(107500, 500 * 10**12)],
+                computerElection=False,
+            )
+            add(rule, MET, rooms=[room(107501, 500 * 10**12)])
+            add(rule, MET, rooms=[room(60000, 200 * 10**12), room(40001, 200 * 10**12)])
+            add(
+                rule,
+                outside,
+                rooms=[room(120000, 6000 * 304800**2)],
+                densityBasis="US",
+                computerElection=False,
+            )
+            add(rule, MET, rooms=[room(120001, 6000 * 304800**2)], densityBasis="US")
+            add(rule, REVIEW, rooms=[room(100002, 0)])
+        add("dataHVAC", REVIEW, rooms=[room(10001, error=1)])
+        add("dataHVAC", outside, rooms=[room(10000)], computerElection=True)
+        add("dataHVAC", MISSING, rooms=[room(10001)])
+        add("dataHVAC", MET, rooms=[room(10001)], computerElection=True)
+        add("dataHVAC", FAIL, otherLoads=True)
+        add("dataHVAC", MET, otherLoads=True, reviewedPath="6.5")
+        add("dataHVAC", REVIEW, reviewedPath="PRIVATE")
+        add("dataPower", MET, otherLoads=True)
+        add("dataPower", FAIL, verified=False)
+        add("dataPower", MISSING, verified=None)
+        add("dedicatedPower", FAIL, otherLoads=True)
+        for rule, goal in [
+            ("outletException", 48),
+            ("electricMonitoring", 45),
+            ("buildingMonitoring", 45),
+        ]:
+            add(rule, FAIL, earnedCredits=goal - 1)
+            add(rule, MET, earnedCredits=goal)
+            add(rule, MET, earnedCredits=goal - 1, climateZone="5B")
+            add(rule, MISSING, allocationConfirmed=False)
+            add(rule, MISSING, scheduleConfirmed=False)
+            add(rule, MISSING, climateZone="PRIVATE")
+        for flag in ["controlHazard", "designatedContinuous"]:
+            add("outletException", MET, earnedCredits=None, **{flag: True})
+            add("outletControl", outside, automatic=False, **{flag: True})
+        add("outletControl", MISSING, linked=False)
+        add("outletControl", FAIL, automatic=False)
+        add("outletControl", MET)
+        add("outletControl", outside, earnedCredits=48)
+        add("outletControl", MISSING, controlHazard=None)
+        add("outletControl", MISSING, creditClaim=None)
+        add("outletControl", MET, creditClaim=False, scheduleConfirmed=None)
+        for action in ("buildingNotice", "buildingReport"):
+            result = query({"action": action, "facts": cases})
+            rows = result["findings"]
+            self.assertEqual([x["status"] for x in rows], expected)
+            self.assertNotIn("PRIVATE", json.dumps(result))
+            self.assertTrue(any("wrong path" in x["why"] for x in rows))
+            if action == "buildingNotice":
+                self.assertNotRegex(
+                    json.dumps(result),
+                    r"itLoadW|expectedPath|densityBasis|100001|earnedCredits|requiredCredits|shortfall",
+                )
+
     def test_heated_union(self):
         # Independently count cells on a small grid. Test every subset,
         # including disjoint, nested and multiply overlapping footprints.
@@ -192,15 +454,11 @@ class Building(unittest.TestCase):
             rules.extend(item["rules"])
         self.assertEqual(len(rules), 8)
         for letter in "fgh":
-            pending = next(
-                x for x in locators if x["identifier"] == f"E301.3({letter})"
-            )
-            self.assertEqual(
-                (pending["page"], pending["scope"], pending["rules"]),
-                (4, "source-locator", []),
-            )
+            item = next(x for x in locators if x["identifier"] == f"E301.3({letter})")
+            self.assertEqual((item["page"], item["scope"]), (4, "partial"))
+            self.assertTrue(item["rules"])
             if letter in "gh":
-                self.assertIn("March 4, 2025", pending["gap"])
+                self.assertIn("March 4, 2025", item["gap"])
         for rule in rules:
             add(rule, MISSING, recordConfirmed=False)
             add(rule, MISSING, inventoryConfirmed=None)
@@ -4711,7 +4969,7 @@ class Building(unittest.TestCase):
             registry = [
                 row for row in csv.DictReader(f) if row["status"] == "experimental"
             ]
-        self.assertEqual(len(registry), 187)
+        self.assertEqual(len(registry), 198)
         self.assertEqual(set(ADVICE), {r["rule"] for r in registry})
         examples = [{"rule": row["rule"], "subject": "inventory"} for row in registry]
         result = query({"action": "building", "facts": examples})
@@ -7460,6 +7718,101 @@ END-""",
         self.assertEqual(
             statuses(cases), [MET, REVIEW, FAIL, FAIL, MISSING, MISSING, MET, MISSING]
         )
+
+    def test_ifc_system_energy(self):
+        path = DATA / "energy-systems.ifc"
+        src = path.read_text()
+        self.manifest = json.loads(path.with_suffix(".json").read_text())
+        surveys = self.manifest["energySystemReviews"]
+        facts, trace = self.changed(src)
+        self.assertEqual(
+            len(trace["energySystemReviews"]["power"][str(110).zfill(22)]["sections"]),
+            3,
+        )
+        self.assertEqual(
+            facts[8]["energySystemReview"]["rooms"][1]["areaUm2"]["value"], 200 * 10**12
+        )
+        for qualitative in (True, False):
+            result = review(
+                path,
+                self.manifest,
+                qualitative=qualitative,
+                findings_only=not qualitative,
+            )
+            rows = result["findings"]
+            self.assertEqual(
+                [r["status"] for r in rows],
+                [MET, MET, FAIL, MET, FAIL, MET, MET, MET, MET, FAIL, FAIL],
+            )
+            self.assertNotIn("PRIVATE", json.dumps(result))
+            self.assertNotIn(HVAC, json.dumps(result))
+            self.assertIn("credit margin", rows[4]["why"])
+            self.assertIn("identified a deficiency", rows[10]["why"])
+            if qualitative:
+                self.assertNotRegex(
+                    json.dumps(result),
+                    r"itLoadW|100001|40001|densityBasis|90\.4|shortfall|requiredCredits",
+                )
+            else:
+                self.assertEqual(rows[4]["shortfall"], 3)
+                self.assertEqual(rows[6]["requiredCredits"], 45)
+                self.assertEqual(rows[7]["requiredCredits"], 45)
+                self.assertEqual(rows[8]["expectedPath"], "90.4")
+                self.assertEqual(rows[8]["itLoadW"]["value"], 100001)
+        cases, expected = [], []
+
+        def check(i, status, old=None, new=None):
+            if old:
+                self.assertIn(old, src)
+            qs, _ = self.changed(src.replace(old, new) if old else src)
+            cases.append(qs[i])
+            expected.append(status)
+            return qs[i]["energySystemReview"]
+
+        check(0, FAIL, "'Approved',$,IFCBOOLEAN(.T.)", "'Approved',$,IFCBOOLEAN(.F.)")
+        check(
+            1,
+            FAIL,
+            "'UsesComputerPath',$,IFCBOOLEAN(.F.)",
+            "'UsesComputerPath',$,IFCBOOLEAN(.T.)",
+        )
+        check(2, MISSING, "PRIVATE-BASIS", "OTHER")
+        check(4, MET, "IFCINTEGER(5)", "IFCINTEGER(8)")
+        check(5, "inapplicable", "IFCINTEGER(5)", "IFCINTEGER(8)")
+        check(5, FAIL, "'Automatic',$,IFCBOOLEAN(.T.)", "'Automatic',$,IFCBOOLEAN(.F.)")
+        check(5, MISSING, "(#70),#60", "(#70),#80")
+        check(6, FAIL, "IFCINTEGER(5)", "IFCINTEGER(4)")
+        check(7, MISSING, "Credit.B", "Credit.A")
+        check(8, MISSING, "#100,(#30,#40)", "#100,(#30)")
+        check(
+            8, MISSING, "'PrimaryIT',$,IFCBOOLEAN(.T.)", "'PrimaryIT',$,IFCBOOLEAN(.F.)"
+        )
+        check(
+            8, MISSING, "#47=IFCCARTESIANPOINT((12000.", "#47=IFCCARTESIANPOINT((9000."
+        )
+        check(8, MISSING, "'SI'", "'US'")
+        check(8, REVIEW, "IFCINTEGER(40001)", "IFCINTEGER(40000)")
+        check(9, "inapplicable", "IFCINTEGER(40001)", "IFCINTEGER(40000)")
+        check(10, MET, "'Verified',$,IFCBOOLEAN(.F.)", "'Verified',$,IFCBOOLEAN(.T.)")
+        raw = src.replace(
+            "'Dwelling',$,IFCBOOLEAN(.F.)", "'Dwelling',$,IFCBOOLEAN(.T.)"
+        ).replace("'Approved',$,IFCBOOLEAN(.T.)", "'Approved',$,IFCBOOLEAN(.F.)")
+        self.assertEqual(check(0, MET, src, raw)["stories"], 3)
+        surveys["door"][HVAC]["stories"].pop()
+        check(0, MISSING, src, raw)
+        surveys["power"][str(110).zfill(22)]["sections"].pop()
+        check(9, MET, "#110,(#30,#40,#50)", "#110,(#30,#40)")
+        surveys["hvac"][str(100).zfill(22)]["rooms"][DUCT]["loadErrorW"] = 1
+        check(8, REVIEW)
+        surveys["outlet"][str(60).zfill(22)]["creditScheduleConfirmed"] = False
+        check(4, MISSING)
+        check(
+            4,
+            MET,
+            "'ControlHazard',$,IFCBOOLEAN(.F.)",
+            "'ControlHazard',$,IFCBOOLEAN(.T.)",
+        )
+        self.assertEqual(statuses(cases), expected)
 
     def test_ifc_hvac_energy(self):
         path = DATA / "energy-hvac.ifc"

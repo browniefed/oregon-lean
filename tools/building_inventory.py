@@ -19,6 +19,14 @@ CORPUS = ROOT / "Portland/Corpus"
 
 
 ENERGY_TOPICS = {
+    "E301.2(a)": (
+        3,
+        "Verify official approval, the space classification and limited radiant heating conditions.",
+    ),
+    "E301.2(b)": (
+        3,
+        "Check conditioned building area, leakage measurement basis and testing evidence.",
+    ),
     "E301.3(a)": (
         3,
         "Review section boundaries, motor inventory, operation and OMSC 404 independently. The heating and cooling qualifier is struck out.",
@@ -50,6 +58,59 @@ ENERGY_TOPICS = {
     "E301.3(h)": (
         4,
         "March 4, 2025 correction retains 6.6 and excludes 6.6.1. Check the selected compliance path.",
+    ),
+    "E301.4(a)": (
+        4,
+        "Confirm exclusive data center service against the complete power inventory.",
+    ),
+    "E301.4(b)": (4, "Review the independent installation codes for voltage drop."),
+    "E301.4(c)": (
+        4,
+        "Verify outlet selection, timing, safety, credit allocation and commissioning.",
+    ),
+    "E301.4(d)": (
+        4,
+        "Check other exceptions and the underlying electrical monitoring design.",
+    ),
+    "E301.4(e)": (
+        4,
+        "Distinguish the excluded general alternative from the data center rule.",
+    ),
+    "E301.4(f)": (
+        4,
+        "Confirm scope of shared power and obtain a separate 90.4 determination.",
+    ),
+    "E301.5(a)": (
+        4,
+        "Continue onto page 5 for exterior lighting. Verify alteration scope, existing wattage, area allowances and controls.",
+    ),
+    "E301.5(b)": (
+        5,
+        "Verify the complete permanent luminaire inventory, efficacy basis and dwelling floor area treatment.",
+    ),
+    "E301.6(a)": (
+        5,
+        "Excluded compressed air provision. Check the applicable installation code separately.",
+    ),
+    "E301.6(b)": (
+        5,
+        "Check other exceptions and the underlying whole-building monitoring design.",
+    ),
+    "E301.6(c)": (
+        5,
+        "Excluded renewable provision. Check independent mandates separately.",
+    ),
+    "E301.6(d)": (
+        5,
+        "Excluded on-site provision. Distinguish the separate renewable credit.",
+    ),
+    "E301.7(a)": (
+        5,
+        "Verify applicable adjustments, alternate project scopes and the excluded option.",
+    ),
+    "E301.7(c)": (
+        5,
+        "Check the marked renewable rating definition, conditioned floor schedule, project area and applicable base credit.",
     ),
     "E301.7(b)": (
         5,
@@ -97,10 +158,12 @@ def locators(citation, body):
                     yield identifier, number
                     seen.add(identifier)
     elif citation == "BCD 25oeesc":
-        for section in dict.fromkeys(
-            re.findall(r"^(E\d{3}(?:\.\d+)+)\b", body, re.MULTILINE)
-        ):
-            yield section, None
+        seen = set()
+        for page, text in enumerate(body.split("\f"), 1):
+            for section in re.findall(r"^(E\d{3}(?:\.\d+)+)\b", text, re.MULTILINE):
+                if section not in seen:
+                    yield section, page
+                    seen.add(section)
         # Last top-level change letter for each E301 subsection, excluding nested lists.
         for section, last in [
             (2, "b"),
@@ -307,6 +370,8 @@ def inventory(request):
                     }
                     if matched:
                         scope = "partial"
+                elif name == "BCD 25oeesc":
+                    topics[len(index)] = {"sha256": energy_hash}
                 elif name == "BCD 25ossc-ch34-amendments":
                     # Page numbers refer to the effective April amendment.
                     # The errata for the same section have a separate entry.

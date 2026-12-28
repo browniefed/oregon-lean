@@ -76,6 +76,15 @@ authorized findings on the following questions.
 | E301.3(f) | Door provision, other exceptions, occupancy, building stories, use and approval evidence. |
 | E301.3(g) and (h) | The March 4, 2025 correction retains §6.6, excludes §6.6.1 and adopts §6.5.12. Verify the room classification, IT load, dedicated systems and governing edition of 90.4. |
 
+For the [power and monitoring checks](README.md#energy-systems-and-exceptions),
+confirm equipment and room service boundaries, the adopted 90.4 edition,
+system performance, control coverage and complete credit allocation
+independently. Record both system scope and exclusivity. Page 4 removes
+the exclusivity qualifier in E301.4(f) while retaining it in E301.4(a).
+The two monitoring exceptions permit shared credits, also discussed in
+[Oregon training, slide 40](https://www.oregon.gov/bcd/codes-stand/Documents/25oeesc-codeupdatetraining.pdf#page=40).
+Verify other credit combinations separately.
+
 ## NEC verification
 
 On December 28, 2026 a local Codex review identified an issued 2026 NFPA 70

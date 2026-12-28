@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 187 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 198 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and five additional checks on supplied facts. | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -2068,6 +2068,141 @@ minimum uses one per eight designated accessible stalls rounded up, with
 a floor of one. At five or more accessible stalls every van stall must
 be reserved for wheelchair users. Check the OSSC and federal rules separately.
 Count results establish neither dimensional compliance nor required signage.
+
+### Oregon energy inventory
+
+Query `buildingInventory` with `discipline` of `energy` and `prefix` of
+`E` for 55 indexed entries in the five-page Oregon amendment. The
+locator gives the starting page and the source hash from the corpus
+manifest. Follow continuations and check the marked PDF. For instance,
+E301.5(a) starts on page 4 and continues on page 5. Entries marked
+`partial` link to selected experimental rules. A `source-locator`
+is a reference for further review. Counts include parent headings and
+do not measure coverage of the underlying standards.
+
+### Energy systems and exceptions
+
+Run the [energy systems model](../../tools/fixtures/building/energy-systems.ifc)
+with its [review manifest](../../tools/fixtures/building/energy-systems.json).
+
+```sh
+dist/ifc-env/bin/python tools/building_ifc.py tools/fixtures/building/energy-systems.ifc tools/fixtures/building/energy-systems.json --qualitative
+```
+
+The office example earns enough credits for both monitoring exceptions.
+The same total falls short of the outlet exception. That outlet has a
+linked controller and a positive functional review, so its control check
+passes. The example also has a voltage drop citation error, shared power
+distribution that fails the dedicated service test, and an adverse
+electrical review. Replace `--qualitative` with `--findings-only` for
+credit shortfalls, aggregate loads, areas and applicable review paths.
+
+[EnergySystems.lean](EnergySystems.lean) evaluates individual conditions
+from the [Oregon definitions](https://www.oregon.gov/bcd/codes-stand/Documents/25oeesc.pdf#page=3),
+[HVAC and power amendments](https://www.oregon.gov/bcd/codes-stand/Documents/25oeesc.pdf#page=4)
+and [monitoring amendment](https://www.oregon.gov/bcd/codes-stand/Documents/25oeesc.pdf#page=5).
+An exception failure means the reviewer must consider the underlying
+requirement and any other available exception. It does not establish a
+building violation.
+
+**Inputs.** Group the subject GlobalIds under `energySystemReviews`
+using the profile names below. Use the example's top-level hash and
+`coverageConfirmed`. Each subject needs `source`, `edition` of
+`2025 OEESC`, `scopeConfirmed`, `exceptionsCleared`, `inventoryConfirmed`,
+`recordConfirmed` and `recordRef`. Clear alternate methods and exceptions
+outside each test separately. For each review property set, match
+`RecordRef` (IfcIdentifier) exactly to the private record reference.
+Use occurrence-level single values. Decisions are IfcBoolean, choices
+are IfcLabel and ratings and credits are IfcInteger. Omit unknown fields.
+The adapter verifies the declared inventory against exported relationships.
+An independent reviewer must confirm the export reflects the project.
+
+**Doors and adopted provisions**
+
+* `door` uses `OregonDoorEnergy` on IfcDoor. Match the manifest
+  `building` to the parent of the directly containing IfcBuildingStorey.
+  `energyDoorException` evaluates only Oregon's additions under E301.3(f).
+  For `Dwelling`, supply the complete list of storey GlobalIds in
+  `stories`. Set `storiesConfirmed` only after confirming one complete
+  storey per legal story, including the treatment of mezzanines and
+  basements. This branch covers buildings with at most three stories.
+  The other branch requires `NormallyLocked`, negative `BuildingEntry`
+  and explicit `Approved`. No lock or egress change follows from this test.
+* `basis` uses `OregonEnergyBasis` on IfcBuilding. `UsesComputerPath`
+  means reliance on §6.6.1, `UsesVoltageDrop` means treating §8.4.1 as
+  a mandatory energy provision, and `UsesPowerAlternative` means using
+  the general alternative removed by E301.4(e). Each is an independent
+  review of the submitted compliance basis. The March 4 correction retains
+  §6.6 and excludes §6.6.1. Distinguish the replacement data center power
+  rule from the excluded general alternative. Review voltage drop under
+  applicable installation codes independently.
+
+**Credit exceptions and outlet control**
+
+Use the building's `OregonEnergyCredits` schedule with `BuildingUse`,
+`ClimateZone`, and whole `Credit.<measure>` values. Confirm
+`creditScheduleConfirmed` only for an eligible single-use schedule
+with the table footnotes checked and no unresolved adjustments. Confirm
+credit allocation separately for the specific exception. An omitted
+schedule cannot establish a credit claim.
+
+* `monitoring` uses `OregonMonitoring.AllocationConfirmed` on the
+  IfcBuilding. `electricMonitoring` and `buildingMonitoring` compare
+  the schedule against the applicable minimum plus two credits.
+  E301.4(d) and E301.6(b) allow the same two additional credits for
+  both monitoring exceptions. Neither check verifies a metering design.
+* `outlet` uses `OregonOutletReview` on an IfcOutlet of type POWEROUTLET.
+  Match `building` via storey containment and list all linked controller
+  and actuator GlobalIds in `devices` from IfcRelFlowControlElements.
+  Use `DesignatedContinuous` only for a specifically designated load
+  requiring uninterrupted operation throughout the year. `ControlHazard`
+  records the independent safety or security determination. For
+  `CreditClaim`, confirm `allocationConfirmed` in the manifest. The
+  threshold is five credits above the applicable minimum. Confirm any
+  proposed reuse across different exception types independently.
+  `outletException` checks eligibility. For a receptacle independently
+  identified as requiring control when no exception applies,
+  `outletControl` requires both a device link and the reviewed
+  `Automatic` finding. A missing link alone cannot prove a violation.
+
+**Data center and computer room service**
+
+For `hvac` and `power`, use the IfcDistributionSystem GlobalId and
+`OregonDataSystem`. Specify `system`, an `anchor` computer room,
+all served `sections` from IfcRelServicesBuildings and all direct
+`members` from IfcRelAssignsToGroup. The anchor accepts one system
+in the selected family. The adapter supports AIRCONDITIONING,
+CHILLEDWATER, HEATING or VENTILATION for HVAC and ELECTRICAL for
+power. Resolve nested or ambiguous groups separately.
+
+Include all computer rooms sharing the relevant systems in `rooms`.
+Each IfcSpace needs `OregonComputerRoom` with `PrimaryIT`, `Conditioned`,
+and `LoadW` for the room's IT equipment load in watts. The entry carries
+`recordRef`, `loadErrorW` and `areaErrorUm2` for absolute uncertainty.
+The adapter sums nonoverlapping, cardinal rectangular room footprints.
+Confirm `groupConfirmed` only if the group is complete and other served
+spaces represent other loads. Reconcile off-model loads and independently
+check that each room's net conditioned area matches its modeled footprint.
+
+Lean compares the total load against 100 kW and the density against
+20 W/ft² or 215 W/m². Both comparisons are strict. Confirm the reviewed
+`DensityBasis` choice of `US` or `SI` with matching `densityBasis`
+and `basisConfirmed` in the manifest. Bounded readings that could change
+classification require review. The example combines two rooms, neither
+of which would reach the load trigger independently.
+
+* For a data center, `dataHVAC` checks the separate `ReviewedPath`
+  and `Verified` determination. Dedicated service requires `90.4`.
+  Service including other loads uses `6.5`. For one computer room
+  outside the data center definition and above 10 kW, explicitly record
+  `ComputerElection` for the optional path. Resolve a nonqualifying
+  group room by room.
+* `dedicatedPower` tests only the exclusive service exception in
+  E301.4(a). Under the marked replacement in E301.4(f), `dataPower`
+  checks the separate `90.4` review for distribution serving the data
+  center, including shared distribution. Verify the actual boundaries
+  of that review. These checks do not calculate underlying system
+  efficiencies or establish the adequacy of electrical equipment.
 
 ### HVAC energy amendments
 

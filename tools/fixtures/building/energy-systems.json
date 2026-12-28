@@ -1,0 +1,137 @@
+{
+  "schema": 1,
+  "sha256": "1d3f230a539e9ee7ee852880b42b70cb236a9ed34bc639e10ace71041dce7cbb",
+  "coverageConfirmed": true,
+  "energySystemReviews": {
+    "door": {
+      "0000000000000000000020": {
+        "source": "PRIVATE-DESIGN",
+        "edition": "2025 OEESC",
+        "recordRef": "PRIVATE-DOOR",
+        "scopeConfirmed": true,
+        "exceptionsCleared": true,
+        "inventoryConfirmed": true,
+        "recordConfirmed": true,
+        "building": "0000000000000000000010",
+        "storiesConfirmed": true,
+        "stories": [
+          "0000000000000000000011",
+          "0000000000000000000012",
+          "0000000000000000000013"
+        ]
+      }
+    },
+    "basis": {
+      "0000000000000000000010": {
+        "source": "PRIVATE-DESIGN",
+        "edition": "2025 OEESC",
+        "recordRef": "PRIVATE-BASIS",
+        "scopeConfirmed": true,
+        "exceptionsCleared": true,
+        "inventoryConfirmed": true,
+        "recordConfirmed": true
+      }
+    },
+    "monitoring": {
+      "0000000000000000000010": {
+        "source": "PRIVATE-DESIGN",
+        "edition": "2025 OEESC",
+        "recordRef": "PRIVATE-METER",
+        "scopeConfirmed": true,
+        "exceptionsCleared": true,
+        "inventoryConfirmed": true,
+        "recordConfirmed": true,
+        "creditScheduleConfirmed": true
+      }
+    },
+    "outlet": {
+      "0000000000000000000060": {
+        "source": "PRIVATE-DESIGN",
+        "edition": "2025 OEESC",
+        "recordRef": "PRIVATE-OUTLET",
+        "scopeConfirmed": true,
+        "exceptionsCleared": true,
+        "inventoryConfirmed": true,
+        "recordConfirmed": true,
+        "building": "0000000000000000000010",
+        "devices": [
+          "0000000000000000000070"
+        ],
+        "creditScheduleConfirmed": true,
+        "allocationConfirmed": true
+      }
+    },
+    "hvac": {
+      "0000000000000000000100": {
+        "source": "PRIVATE-DESIGN",
+        "edition": "2025 OEESC",
+        "recordRef": "PRIVATE-HVAC",
+        "scopeConfirmed": true,
+        "exceptionsCleared": true,
+        "inventoryConfirmed": true,
+        "recordConfirmed": true,
+        "system": "0000000000000000000100",
+        "members": [
+          "0000000000000000000080"
+        ],
+        "sections": [
+          "0000000000000000000030",
+          "0000000000000000000040"
+        ],
+        "anchor": "0000000000000000000030",
+        "groupConfirmed": true,
+        "densityBasis": "SI",
+        "basisConfirmed": true,
+        "rooms": {
+          "0000000000000000000030": {
+            "recordRef": "PRIVATE-ITE1",
+            "areaErrorUm2": 0,
+            "loadErrorW": 0
+          },
+          "0000000000000000000040": {
+            "recordRef": "PRIVATE-ITE2",
+            "areaErrorUm2": 0,
+            "loadErrorW": 0
+          }
+        }
+      }
+    },
+    "power": {
+      "0000000000000000000110": {
+        "source": "PRIVATE-DESIGN",
+        "edition": "2025 OEESC",
+        "recordRef": "PRIVATE-POWER",
+        "scopeConfirmed": true,
+        "exceptionsCleared": true,
+        "inventoryConfirmed": true,
+        "recordConfirmed": true,
+        "system": "0000000000000000000110",
+        "members": [
+          "0000000000000000000060",
+          "0000000000000000000090"
+        ],
+        "sections": [
+          "0000000000000000000030",
+          "0000000000000000000040",
+          "0000000000000000000050"
+        ],
+        "anchor": "0000000000000000000030",
+        "groupConfirmed": true,
+        "densityBasis": "SI",
+        "basisConfirmed": true,
+        "rooms": {
+          "0000000000000000000030": {
+            "recordRef": "PRIVATE-ITE1",
+            "areaErrorUm2": 0,
+            "loadErrorW": 0
+          },
+          "0000000000000000000040": {
+            "recordRef": "PRIVATE-ITE2",
+            "areaErrorUm2": 0,
+            "loadErrorW": 0
+          }
+        }
+      }
+    }
+  }
+}

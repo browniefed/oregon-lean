@@ -390,6 +390,17 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | parkingIntrusions | 2025 ORS | Count of intruding objects in one surveyed stall or aisle | objects |
 | parkingWidth | 2025 ORS | Accessible parking space width | um |
 | fireRoadWidth | 2025 OFC | Yamhill ordinary commercial access road width | um |
+| energyDoorException | 2025 OEESC | Eligibility for the added dwelling or restricted door exception | determination |
+| dataHVAC | 2025 OEESC | HVAC review path for a data center or qualifying computer room | determination |
+| computerPath | 2025 OEESC | Reliance on the excluded computer room path | determination |
+| dedicatedPower | 2025 OEESC | Exclusive data center service for the power exception | determination |
+| voltageDropBasis | 2025 OEESC | Use of the excluded energy provision as a mandatory voltage drop rule | determination |
+| outletException | 2025 OEESC | Eligibility for a receptacle control exception | determination |
+| outletControl | 2025 OEESC | Automatic control on a reviewed in-scope receptacle without an exception | determination |
+| electricMonitoring | 2025 OEESC | Credit exception for electrical energy monitoring | determination |
+| powerAlternative | 2025 OEESC | Reliance on the excluded general power alternative | determination |
+| dataPower | 2025 OEESC | Power review for distribution serving a data center | determination |
+| buildingMonitoring | 2025 OEESC | Credit exception for whole-building energy monitoring | determination |
 | packagedSupplemental | 2025 OEESC | Supplemental electric heat rating for new packaged equipment | determination |
 | packagedFirstStage | 2025 OEESC | First heating stage on packaged equipment with qualifying resistance heat | determination |
 | packagedSelection | 2025 OEESC | Equipment selection table for qualifying resistance heating | determination |
@@ -411,6 +422,18 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | alteredCapacity | 2025 OSSC (April 2026) | Remaining gravity capacity after an alteration reduces an existing member's capacity | determination |
 | gravityLoad | 2025 OSSC (April 2026) | Proposed design gravity force on one existing element | N |
 | roofLayerWeight | 2025 OSSC (April 2026) | Second covering weight, exception cap only | milli-lb/ft2 |
+
+For [energy systems and exceptions](Oregon/Building/README.md#energy-systems-and-exceptions)
+use `energySystemReview` from [EnergySystems.lean](Oregon/Building/EnergySystems.lean).
+For direct JSON, independently establish the linked outlets, building
+schedule, story inventory, IT loads and served areas relevant to the check.
+An exception can fail even when the physical installation is acceptable.
+The example tests only the electrical monitoring credit exception.
+Use `buildingReport` for the credit total, target and shortfall.
+
+```json
+{"action":"buildingNotice","facts":[{"rule":"electricMonitoring","subject":"Office","edition":"2025 OEESC","unit":"determination","evidenceRef":"Private design","scopeConfirmed":true,"exceptionsCleared":true,"coverageConfirmed":true,"energySystemReview":{"recordRef":"Private schedule","recordConfirmed":true,"inventoryConfirmed":true,"scheduleConfirmed":true,"allocationConfirmed":true,"useType":"Office","climateZone":"4C","earnedCredits":44}}]}
+```
 
 For [HVAC energy amendments](Oregon/Building/README.md#hvac-energy-amendments)
 use `energyHVACReview` as defined in [EnergyHVAC.lean](Oregon/Building/EnergyHVAC.lean).
