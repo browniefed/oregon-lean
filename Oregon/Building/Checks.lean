@@ -9,7 +9,7 @@ open Lean
 inductive Rule where
   | applianceOpeningShort | applianceOpeningLong | atticFloorWidth | underfloorLining
   | applianceRouteWidth | applianceRouteHeight | applianceRouteLength
-  | panelWidth | panelHeight | panelOpening | personnelOpening
+  | dedicatedHeight | panelWidth | panelHeight | panelOpening | personnelOpening
   | panelLighting | highVoltageLighting
   | panelDepth | replacementDepth | applianceDepth | cleanoutWidth | parkingWidth | fireRoadWidth
   | cleanoutHeight | fireRoadHeight | applianceWidth
@@ -33,6 +33,10 @@ def inches (n : Nat) := n * 25400
 /-- Each rule selects a single branch. Scope confirmation includes the entire
 printed scope below. A threshold is never supplied by the geometry adapter. -/
 def spec : Rule → Spec
+  | .dedicatedHeight => ⟨"2026 OESC", "110.26(E)",
+    "Vertical extent free of foreign systems over the entire covered panel footprint from floor or grade",
+    "Protection above the zone, sprinklers, removable ceilings, overhangs and special equipment",
+    "um", 0, false⟩
   | .panelLighting => ⟨"2026 OESC", "110.26(D)",
     "Indoor working space at covered equipment, average floor illuminance",
     "Lighting controls, extra outlets, equipment classification and service access",
@@ -209,6 +213,11 @@ structure Facts where
   existingLoadN : Option Nat := none
   existingErrorN : Option Nat := none
   loadBasisConfirmed : Option Bool := none
+  installation : Option String := none
+  equipmentTopUm : Option Nat := none
+  structuralCeilingUm : Option Nat := none
+  footprintConfirmed : Option Bool := none
+  systemsClassified : Option Bool := none
   probeUm : Option Nat := none
   applianceLocation : Option String := none
   directAccessException : Option Bool := none
@@ -359,12 +368,27 @@ def gravitySection (f : Facts) : Option String :=
   | some "3408.5.2" => some "3408.5.2"
   | _ => none
 
+def dedicatedLimit (top : Nat) (si : Bool) (ceiling : Option Nat) : Nat :=
+  let target := top + (if si then 1800000 else inches 72)
+  match ceiling with
+  | some c => min c target
+  | none => target
+
+theorem dedicated_ceiling_cap (top c : Nat) (si : Bool) :
+    dedicatedLimit top si (some c) ≤ c ∧
+    dedicatedLimit top si (some c) ≤ dedicatedLimit top si none :=
+  ⟨Nat.min_le_left _ _, Nat.min_le_right _ _⟩
+
 def selectedSpec (f : Facts) : Spec :=
   let s := spec f.rule
   if f.rule == Rule.gravityLoad then
     { s with
       citation := (gravitySection f).getD s.citation
       limit := gravityLimit (f.existingLoadN.getD 0 - f.existingErrorN.getD 0) }
+  else if f.rule == .dedicatedHeight then
+    { s with
+      limit := dedicatedLimit (f.equipmentTopUm.getD 0) (f.unitBasis == some "SI")
+        f.structuralCeilingUm }
   else if f.rule.accessCheck then routeSpec s f
   else if f.rule == .panelDepth then { s with limit := depthLimit f }
   else if f.rule == .panelWidth then { s with limit := widthLimit f }
@@ -397,7 +421,7 @@ def compareInterval (maximum : Bool) (limit value error : Nat) : Status :=
     if limit + error ≤ value then conditionMet
     else if value + error < limit then conditionFailed else requiresReview
 
-def needsProbe (r : Rule) := r == .panelDepth || r == .replacementDepth || r == .applianceDepth ||
+def needsProbe (r : Rule) := r == .dedicatedHeight || r == .panelDepth || r == .replacementDepth || r == .applianceDepth ||
   r == .cleanoutHeight || r == .fireRoadHeight
 
 inductive Stop where
@@ -441,17 +465,40 @@ def parkingStop (f : Facts) : Option (Stop × String) :=
       some (.review, "Verify rounding up partial hundreds above 1,000.")
     else none
 
+def supplyStop (f : Facts) : Option (Stop × String) :=
+  if f.unitBasis.isNone || f.systemVolts.isNone || f.currentKind.isNone then
+    some (.missing, "Document published unit basis, nominal system voltage and AC/DC.")
+  else if !f.unitBasis.any (fun b => b == "SI" || b == "US") then
+    some (.review, "Select SI or US published dimensions.")
+  else if !f.currentKind.any (fun k => k == "AC" || k == "DC") ||
+      !f.systemVolts.any (fun v => 1 ≤ v && v ≤ (if f.currentKind == some "AC" then 1000 else 1500)) then
+    some (.review, "Unsupported current classification or system voltage.")
+  else none
+
 def equipmentStop (f : Facts) : Option (Stop × String) :=
   if f.unitBasis.isNone || f.systemVolts.isNone || f.currentKind.isNone ||
       f.energizedService.isNone then
     some (.missing, "Document published unit basis, nominal system voltage, AC/DC and energized work.")
   else if f.energizedService == some false then
     some (.outside, "Energized servicing criterion does not apply.")
-  else if !f.unitBasis.any (fun b => b == "SI" || b == "US") then
-    some (.review, "Select SI or US published dimensions.")
-  else if !f.currentKind.any (fun k => k == "AC" || k == "DC") ||
-      !f.systemVolts.any (fun v => 1 ≤ v && v ≤ (if f.currentKind == some "AC" then 1000 else 1500)) then
-    some (.review, "Unsupported current classification or system voltage.")
+  else supplyStop f
+
+/-- The dedicated zone starts at the floor or grade, including below a wall-mounted panel.
+    It does not depend on the energized servicing trigger in paragraph (A). -/
+def dedicatedStop (f : Facts) : Option (Stop × String) :=
+  if f.rule != .dedicatedHeight then none
+  else if (supplyStop f).isSome then supplyStop f
+  else if f.footprintConfirmed != some true || f.systemsClassified != some true ||
+      f.equipmentTopUm.isNone || f.installation.isNone then
+    some (.missing, "Confirm footprint, equipment top, setting and classification of all intersecting systems.")
+  else if f.equipmentTopUm == some 0 then some (.review, "Verify equipment top above floor or grade.")
+  else if f.installation == some "indoor" then
+    match f.structuralCeilingUm with
+    | none => some (.missing, "Identify the structural ceiling above the full footprint.")
+    | some c => if c < f.equipmentTopUm.getD 0 then
+                  some (.review, "Ceiling conflicts with equipment top.") else none
+  else if f.installation != some "outdoor" || f.structuralCeilingUm.isSome then
+    some (.review, "Verify installation setting. An outdoor zone has no structural ceiling cap.")
   else none
 
 def surveyStop (f : Facts) : Option (Stop × String) :=
@@ -615,6 +662,7 @@ def preflight (f : Facts) : Option (Stop × String) :=
   else if f.exceptionsCleared != some true then
     some (.review, "Possible exception or alternate method.")
   else if (routeStop f).isSome then routeStop f
+  else if (dedicatedStop f).isSome then dedicatedStop f
   else if (panelStop f).isSome then panelStop f
   else if (openingStop f).isSome then openingStop f
   else if f.rule == Rule.energyCredits && (f.useType.isNone || f.climateZone.isNone) then
@@ -718,7 +766,8 @@ def report (facts : Array Facts) : Except String Json := do
     let (status, reason) := evaluate f
     let metadata := if f.rule.accessCheck && (routeStop f).isSome then
       toJson (spec f.rule) else toJson (selectedSpec f)
-    let metadata := if (f.rule == Rule.gravityLoad && (gate f).isSome) ||
+    let metadata := if (f.rule == Rule.dedicatedHeight && (dedicatedStop f).isSome) ||
+        (f.rule == Rule.gravityLoad && (gate f).isSome) ||
         (f.rule.accessCheck && (routeStop f).isSome) ||
         (f.rule == Rule.energyCredits && (energySelection f).isNone) ||
         ((f.rule == Rule.panelDepth || panelSurvey f.rule) && (panelStop f).isSome) ||

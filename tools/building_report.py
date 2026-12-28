@@ -4,6 +4,7 @@ import csv
 from pathlib import Path
 
 ADVICE = {
+    "dedicatedHeight": "Reroute the foreign system outside the panel footprint. Review protection above the zone and recheck front clearance.",
     "gravityLoad": "Have the structural engineer review the load comparison, applicable exceptions and element capacity.",
     "panelDepth": "Relocate the obstruction or revise the panel location. Recheck the full working volume.",
     "replacementDepth": "Increase clear depth or evaluate another location. Verify the replacement exception separately.",
@@ -82,7 +83,7 @@ def explain(finding, item, sources, facts):
             result["nextStep"] = ADVICE[rule]
         return result
     if (
-        rule in ("panelDepth", "panelHeight", "personnelOpening")
+        rule in ("panelDepth", "panelHeight", "personnelOpening", "dedicatedHeight")
         or rule.startswith(("applianceRoute", "applianceOpening"))
         or rule in ("atticFloorWidth", "underfloorLining")
     ):

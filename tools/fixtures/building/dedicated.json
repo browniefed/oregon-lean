@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "sha256": "2d3ed2b59f702e297a5de7a18125823c42e4a37dd114598a5283716608f5b3a5",
+  "coverageConfirmed": true,
+  "disciplines": [
+    "architecture",
+    "structure",
+    "electrical",
+    "mechanical",
+    "plumbing",
+    "fire"
+  ],
+  "equipment": {
+    "0000000000000000000010": {
+      "source": "Synthetic EP-03, ordinary new enclosed US customary service branch",
+      "edition": "2026 OESC",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "systemVolts": 208,
+      "currentKind": "AC",
+      "unitBasis": "US",
+      "energizedService": true,
+      "voltsToGround": 120,
+      "face": "+Y",
+      "stripConfirmed": true,
+      "probeUm": 2000000,
+      "uncertainty": 1000
+    }
+  },
+  "dedicatedSpaces": {
+    "0000000000000000000010": {
+      "installation": "indoor",
+      "datum": "0000000000000000000040",
+      "ceiling": "0000000000000000000050",
+      "systems": {
+        "0000000000000000000030": "foreign"
+      },
+      "source": "Synthetic EP-03 floor, structural ceiling and unrelated duct D-104",
+      "edition": "2026 OESC",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "systemsClassified": true,
+      "footprintConfirmed": true,
+      "uncertainty": 0
+    }
+  }
+}

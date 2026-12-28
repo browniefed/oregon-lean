@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | Thirty-two experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | Thirty-three experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and five additional checks on supplied facts. | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -237,6 +237,37 @@ panel. A duct touches that edge without crossing it. An intrusion in excess
 survey volume can fail a nominated rectangle even if a smaller or shifted
 one would work. Recheck the actual required footprint. Neither dimension
 checks door swings or establishes that every possible location fails.
+
+### Dedicated electrical space
+
+Use `dedicatedSpaces` keyed by panel GlobalId for the §110.26(E) footprint
+test. See the [model](../../tools/fixtures/building/dedicated.ifc) and
+[manifest](../../tools/fixtures/building/dedicated.json). The panel entry
+in `equipment` supplies the system voltage, current type and published
+units. Verify that the panel is covered and clear exceptions independently
+of front working space and energized servicing.
+
+* Identify a flat IfcSlab `datum` under the entire panel footprint. Its
+  upper surface represents the floor or grade. For `indoor`, identify the
+  `ceiling` as an IfcSlab or IfcRoof whose underside is the structural
+  ceiling across the entire footprint. For `outdoor`, supply the survey
+  height `probeUm` above grade. A ceiling cannot reduce the outdoor limit.
+* The adapter surveys the footprint from the datum, including the region
+  below wall-mounted equipment. For each intersecting object in that
+  survey, give its GlobalId in `systems` and a reviewed classification of
+  `electrical` or `foreign`. Confirm completeness with `systemsClassified`.
+  The private report records candidates, elevations and the first blocker.
+  Missing and stale classifications prevent a pass. Resolve ambiguous
+  objects, sprinklers and special protections separately before confirming
+  exceptions. The classifier relies on the reviewer.
+* Use `footprintConfirmed` only after resolving plan overlap and boundary
+  contact. Supply `uncertainty` covering relative vertical errors including
+  the datum, equipment top, ceiling and obstruction. Use whole micrometres
+  for the reference heights. Lean adds 1.8 m or 72 in to the equipment top
+  and caps the indoor result at the structural ceiling. In the example
+  the duct clears the front strip but its underside is 28.8 mm too low on
+  the customary basis. On the SI basis the footprint check is exactly at
+  the limit. Resolve the applicable basis before proposing a change.
 
 ### Door opening travel
 

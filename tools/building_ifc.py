@@ -875,6 +875,113 @@ def opening_facts(entries, products, boxes, scale, context, confirmed, items):
     return facts, details
 
 
+def spans_panel(plane, board):
+    x, y, _, t, w, d, _ = board
+    ox, oy, _, angle, width, depth, _ = plane
+    dx, dy = rotate(ox - x, oy - y, -t)
+    if (angle - t) % 2:
+        width, depth = depth, width
+    return 2 * abs(dx) + w <= width and 2 * abs(dy) + d <= depth
+
+
+def dedicated_facts(entries, products, boxes, surveyed, items):
+    """Classify the full vertical survey. Lean chooses the required extent."""
+    facts, details = [], {}
+    for guid, a in sorted(entries.items()):
+        require(
+            guid in products and products[guid].is_a("IfcElectricDistributionBoard"),
+            "identify the distribution board for dedicated space",
+        )
+        panel = items.get(guid, {})
+        fact = base_fact(a, guid, "dedicatedHeight", "um", surveyed)
+        for key in ("unitBasis", "systemVolts", "currentKind"):
+            fact[key] = panel.get(key)
+        fact.update(
+            installation=a.get("installation"),
+            footprintConfirmed=a.get("footprintConfirmed"),
+        )
+        detail = {"datum": a.get("datum"), "ceiling": a.get("ceiling")}
+        try:
+            require(
+                panel.get("edition") == fact["edition"]
+                and bool(str(panel.get("source") or "").strip()),
+                "confirm panel identity, supply and edition",
+            )
+            board = boxes[guid]
+            x, y, z, t, w, d, h = board
+            datum = a["datum"]
+            base = boxes[datum]
+            require(
+                products[datum].is_a("IfcSlab") and spans_panel(base, board),
+                "provide a floor or grade slab spanning the footprint",
+            )
+            bottom = base[2] + base[6]
+            top = z + h - bottom
+            require(
+                bottom <= z and top == int(top),
+                "verify datum and panel top in whole micrometres",
+            )
+            fact["equipmentTopUm"] = int(top)
+            if fact["installation"] == "indoor":
+                ceiling = a["ceiling"]
+                surface = boxes[ceiling]
+                require(
+                    (
+                        products[ceiling].is_a("IfcSlab")
+                        or products[ceiling].is_a("IfcRoof")
+                    )
+                    and spans_panel(surface, board)
+                    and ceiling != datum,
+                    "provide a structural ceiling spanning the footprint",
+                )
+                probe = surface[2] - bottom
+                require(
+                    probe == int(probe) and probe > 0,
+                    "verify structural ceiling elevation",
+                )
+                fact["structuralCeilingUm"] = int(probe)
+            else:
+                require(
+                    fact["installation"] == "outdoor" and a.get("ceiling") is None,
+                    "outdoor surveys cannot use a ceiling",
+                )
+                probe = a["probeUm"]
+                require(
+                    type(probe) is int and probe > 0,
+                    "confirm positive outdoor survey height",
+                )
+            fact["probeUm"] = int(probe)
+            region = (x, y, bottom, t, w, d, probe)
+            hits = {
+                other: gap
+                for _, _, other, gap in intrusions(region, boxes)
+                if other != guid
+            }
+            detail.update(
+                datumElevationUm=str(bottom),
+                candidatesUm={g: str(v) for g, v in hits.items()},
+            )
+            roles = a.get("systems", {})
+            require(
+                isinstance(roles, dict)
+                and set(roles) == set(hits)
+                and all(r in ("foreign", "electrical") for r in roles.values()),
+                "classify every intersecting system and remove stale assignments",
+            )
+            fact["systemsClassified"] = a.get("systemsClassified")
+            extent, blocker = min(
+                ((hits[g], g) for g in hits if roles[g] == "foreign"),
+                default=(probe, None),
+            )
+            detail.update(obstruction=blocker, roundingUm=record_value(fact, extent))
+        except (KeyError, ValueError, TypeError, AttributeError, IndexError) as exc:
+            detail["problem"] = str(exc)
+            fact["coverageConfirmed"] = False
+        facts.append(fact)
+        details[guid] = detail
+    return facts, details
+
+
 def panel_space_facts(entries, products, boxes, scale, context, surveyed, items):
     """Measure a nominated rectangular workspace, allowing lateral offsets."""
     facts, details = [], {}
@@ -1302,6 +1409,10 @@ def extract(path, assertions):
         items,
     )
     facts.extend(working)
+    zones, zone_details = dedicated_facts(
+        assertions.get("dedicatedSpaces", {}), by_id, boxes, surveyed, items
+    )
+    facts.extend(zones)
     angles, opening_details = opening_facts(
         openings, by_id, boxes, scale, context, confirmed, items
     )
@@ -1326,6 +1437,7 @@ def extract(path, assertions):
         "applianceRoutes": route_details,
         "applianceOpenings": aperture_details,
         "workingSpaces": working_details,
+        "dedicatedSpaces": zone_details,
         "openings": opening_details,
         "quantities": quantity_details,
         "parkingLots": lot_details,

@@ -209,6 +209,7 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 
 | Rule | Edition | Measurement | Unit |
 | --- | --- | --- | --- |
+| dedicatedHeight | 2026 OESC | Panel footprint free of foreign systems from floor or grade | um |
 | panelDepth | 2026 OESC | Enclosed panel front depth, SI or US basis | um |
 | panelOpening | 2026 OESC | Minimum available opening across panel leaves | millidegrees |
 | personnelOpening | 2026 OESC | Minimum personnel door opening toward egress | millidegrees |
@@ -241,6 +242,13 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | energyCredits | 2025 OEESC | Single-use table row selected by `useType` and `climateZone` | credits |
 | gravityLoad | 2025 OSSC (April 2026) | Proposed design gravity force on one existing element | N |
 | roofLayerWeight | 2025 OSSC (April 2026) | Second covering weight, exception cap only | milli-lb/ft2 |
+
+For [dedicated space](Oregon/Building/README.md#dedicated-electrical-space)
+provide `installation` (`indoor` or `outdoor`), `equipmentTopUm`, `probeUm`,
+`unitBasis`, `systemVolts`, `currentKind`, `footprintConfirmed` and
+`systemsClassified`. Supply `structuralCeilingUm` indoors only. Use a
+common floor or grade datum for all heights. `measured` is the lowest
+foreign intrusion into the footprint, bounded by the survey height.
 
 For [gravity loads](Oregon/Building/README.md#quantity-checks) supply
 `alterationSection` as one of `3405.3.3`, `3407.6.2` or `3408.5.2`.

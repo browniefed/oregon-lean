@@ -403,12 +403,69 @@ class Building(unittest.TestCase):
         self.assertIn("straddle", report[6]["why"])
         self.assertFalse(any("target" in f or "change" in f for f in report))
 
+    def test_dedicated_limits(self):
+        base = {
+            "rule": "dedicatedHeight",
+            "subject": "EP",
+            "evidenceRef": "survey",
+            "edition": "2026 OESC",
+            "scopeConfirmed": True,
+            "exceptionsCleared": True,
+            "coverageConfirmed": True,
+            "unit": "um",
+            "unitBasis": "US",
+            "currentKind": "AC",
+            "systemVolts": 480,
+            "footprintConfirmed": True,
+            "systemsClassified": True,
+            "installation": "indoor",
+            "equipmentTopUm": 1800000,
+            "structuralCeilingUm": 4000000,
+            "probeUm": 4000000,
+            "measured": 3628800,
+            "uncertainty": 0,
+        }
+        cases = [
+            ({}, MET),
+            ({"measured": 3628799}, FAIL),
+            ({"uncertainty": 1}, REVIEW),
+            ({"measured": 3600000, "unitBasis": "SI"}, MET),
+            ({"energizedService": False}, MET),
+            ({"systemVolts": 1001}, REVIEW),
+            ({"structuralCeilingUm": 3000000, "measured": 3000000}, MET),
+            ({"structuralCeilingUm": 1700000}, REVIEW),
+            ({"installation": "outdoor"}, REVIEW),
+            (
+                {
+                    "installation": "outdoor",
+                    "structuralCeilingUm": None,
+                    "measured": 3600000,
+                },
+                FAIL,
+            ),
+            ({"probeUm": 3628799}, MISSING),
+            ({"measured": 4000001}, REVIEW),
+            ({"systemsClassified": False}, MISSING),
+            ({"exceptionsCleared": False}, REVIEW),
+        ]
+        cases.extend(
+            ({field: None}, MISSING)
+            for field in base
+            if field not in ("subject", "rule")
+        )
+        results = query(
+            {"action": "building", "facts": [dict(base, **d) for d, _ in cases]}
+        )["findings"]
+        self.assertEqual([r["status"] for r in results], [s for _, s in cases])
+        self.assertEqual(results[6]["spec"]["limit"], 3000000)
+        self.assertIsNone(results[8]["spec"]["limit"])
+
     def test_register(self):
         with (DATA.parents[2] / "audit/building-checks.csv").open() as f:
             registry = [
                 row for row in csv.DictReader(f) if row["status"] == "experimental"
             ]
-        self.assertEqual(len(registry), 32)
+        self.assertEqual(len(registry), 33)
         self.assertEqual(set(ADVICE), {r["rule"] for r in registry})
         examples = [{"rule": row["rule"], "subject": "inventory"} for row in registry]
         result = query({"action": "building", "facts": examples})
@@ -1387,6 +1444,72 @@ END-ISO-10303-21;
         self.manifest["openings"][str(50).zfill(22)]["workspaceConfirmed"] = False
         cases.extend(self.changed(source)[0][-2:])
         self.assertEqual(statuses(cases), expected + [MISSING, MISSING])
+
+    def test_ifc_dedicated_spaces(self):
+        path = DATA / "dedicated.ifc"
+        src = path.read_text()
+        self.manifest = json.loads(path.with_suffix(".json").read_text())
+        facts, ev = extract(path, self.manifest)
+        self.assertEqual(ev["dedicatedSpaces"][PANEL]["obstruction"], DUCT)
+        self.assertEqual(facts[-1]["measured"], 3600000)
+        cases = list(facts)
+        a = self.manifest["dedicatedSpaces"][PANEL]
+
+        def add(model):
+            cases.append(self.changed(model)[0][-1])
+
+        add(src.replace("3600.", "3628.8"))
+        add(src.replace("3600.", "3628.7999"))
+        add(src.replace("5000.,5000.", "799.,5000."))
+        add(src.replace("#35,#31", "#35,$"))
+        add(src.replace("0.,0.,3600.", "0.,299.,3600."))
+        a["systems"] = {}
+        add(src)
+        add(src.replace("0.,0.,3600.", "0.,300.,3600."))
+        add(src.replace("4000.", "3000."))
+        a["systems"] = {DUCT: "unknown"}
+        add(src)
+        a["systems"][DUCT] = "foreign"
+        add(
+            src.replace("#14,#4,#7,1800.", "#14,#48,#7,1800.")
+            .replace("3600.", "0.")
+            .replace(
+                "ENDSEC;\nEND-",
+                """#48=IFCAXIS2PLACEMENT3D(#49,$,$);
+#49=IFCCARTESIANPOINT((0.,0.,500.));
+ENDSEC;
+END-""",
+            )
+        )
+        self.assertEqual(cases[-1]["measured"], 0)
+        self.assertEqual(cases[-1]["equipmentTopUm"], 2300000)
+        self.manifest["equipment"][PANEL]["unitBasis"] = "SI"
+        add(src)
+        a.update(installation="outdoor", probeUm=3900000)
+        del a["ceiling"]
+        add(src)
+        self.manifest["disciplines"] = ["electrical"]
+        add(src)
+        self.assertEqual(
+            statuses(cases),
+            [
+                MET,
+                FAIL,
+                MET,
+                REVIEW,
+                MISSING,
+                MISSING,
+                FAIL,
+                MISSING,
+                MET,
+                MET,
+                MISSING,
+                FAIL,
+                MET,
+                MET,
+                MISSING,
+            ],
+        )
 
     def test_ifc_gravity_loads(self):
         src = (DATA / "gravity.ifc").read_text()
