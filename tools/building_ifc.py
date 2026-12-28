@@ -463,6 +463,111 @@ def transverse_box(obj, axis, scale, context):
     return (x, y, z, (t + 1) % 4, d, w, h) if axis == "Y" else (x, y, z, t, w, d, h)
 
 
+def panel_space_facts(entries, products, boxes, scale, context, surveyed, items):
+    """Measure a nominated rectangular workspace, allowing lateral offsets."""
+    facts, details = [], {}
+    for guid, a in sorted(entries.items()):
+        panel = a.get("panel")
+        require(
+            guid in products
+            and products[guid].is_a("IfcSpace")
+            and panel in items
+            and products[panel].is_a("IfcElectricDistributionBoard"),
+            "identify the working space and panel",
+        )
+        obj, equipment = products[guid], items[panel]
+        covered = (
+            surveyed
+            and len(boxes) > 1
+            and a.get("standingSurfaceConfirmed") is True
+            and a.get("footprintConfirmed") is True
+            and equipment.get("scopeConfirmed") is True
+            and equipment.get("exceptionsCleared") is True
+            and bool(str(equipment.get("source") or "").strip())
+        )
+        detail = {"panel": panel, "widthAxis": a.get("widthAxis")}
+        pair = []
+        for rule in ("panelWidth", "panelHeight"):
+            f = base_fact(a, guid, rule, "um", covered)
+            for key in (
+                "edition",
+                "currentKind",
+                "systemVolts",
+                "unitBasis",
+                "energizedService",
+                "voltsToGround",
+                "facingCondition",
+            ):
+                f[key] = equipment.get(key)
+            pair.append(f)
+        try:
+            require(
+                equipment.get("rule", "panelDepth") == "panelDepth",
+                "replacement surveys need separate review",
+            )
+            require(
+                obj.PredefinedType == "USERDEFINED"
+                and obj.ObjectType == "PanelWorkingSpace",
+                "expected PanelWorkingSpace",
+            )
+            region = transverse_box(obj, a.get("widthAxis"), scale, context)
+            x, y, z, t, w, d, h = region
+            px, py, pz, pt, pw, pd, ph = boxes[panel]
+            face = equipment.get("face")
+            require(face in ("+Y", "-Y"), "identify the panel front")
+            normal = (pt + (2 if face == "-Y" else 0)) % 4
+            lateral, forward = rotate(x - px, y - py, -normal)
+            require(
+                (t - normal) % 2 == 0
+                and 2 * forward == pd + d
+                and 2 * abs(lateral) + pw <= w
+                and z <= pz
+                and z + h >= pz + ph,
+                "survey must abut and include the entire panel front",
+            )
+            dimensions = {
+                "equipmentWidthUm": pw,
+                "equipmentHeightUm": ph,
+                "surveyWidthUm": w,
+                "surveyHeightUm": h,
+                "surveyDepthUm": d,
+            }
+            require(
+                all(n.denominator == 1 for n in dimensions.values()),
+                "supply integral micrometre panel and survey dimensions",
+            )
+            for fact in pair:
+                fact.update({key: int(value) for key, value in dimensions.items()})
+            center = -lateral if t == normal else lateral
+            left, right = -w / 2, w / 2
+            obstacles = list(intrusions(region, boxes))
+            detail["obstructions"] = sorted(other for _, _, other, _ in obstacles)
+            detail["frameUmAndQuarterTurns"] = [str(v) for v in region[:4]]
+            for lo, hi, _, _ in obstacles:
+                if hi <= center - pw / 2:
+                    left = max(left, hi)
+                elif lo >= center + pw / 2:
+                    right = min(right, lo)
+                else:
+                    left = right = 0
+                    break
+            height, blocker = min(
+                ((gap, other) for _, _, other, gap in obstacles), default=(h, None)
+            )
+            detail.update(
+                heightBlocker=blocker,
+                widthRoundingUm=record_value(pair[0], right - left),
+                heightRoundingUm=record_value(pair[1], height),
+            )
+        except (KeyError, ValueError, TypeError, AttributeError, IndexError) as exc:
+            detail["problem"] = str(exc)
+            for fact in pair:
+                fact["coverageConfirmed"] = False
+        details[guid] = detail
+        facts.extend(pair)
+    return facts, details
+
+
 def aisle_layout(guid, entry, products, scale, context, detail):
     aisle = products[guid]
     require(
@@ -751,6 +856,16 @@ def extract(path, assertions):
         spaces, by_id, boxes, scale, context, confirmed, surveyed, items
     )
     facts.extend(widths)
+    working, working_details = panel_space_facts(
+        assertions.get("workingSpaces", {}),
+        by_id,
+        boxes,
+        scale,
+        context,
+        surveyed,
+        items,
+    )
+    facts.extend(working)
     amounts, quantity_details = quantity_facts(quantities, by_id, project, confirmed)
     facts.extend(amounts)
     parking, lot_details = parking_facts(lots, model, by_id, confirmed)
@@ -768,6 +883,7 @@ def extract(path, assertions):
         "problems": problems,
         "equipment": evidence,
         "spaces": space_details,
+        "workingSpaces": working_details,
         "quantities": quantity_details,
         "parkingLots": lot_details,
         "parkingAisles": aisle_details,

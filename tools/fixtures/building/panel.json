@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "sha256": "e0c01855fd4e3712a33d85b4d193940f44c199f94c7c98f9859230856013df3b",
+  "coverageConfirmed": true,
+  "disciplines": [
+    "architecture",
+    "structure",
+    "electrical",
+    "mechanical",
+    "plumbing",
+    "fire"
+  ],
+  "equipment": {
+    "0000000000000000000010": {
+      "source": "Synthetic EP-03, ordinary new enclosed US customary service branch",
+      "edition": "2026 OESC",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "systemVolts": 208,
+      "currentKind": "AC",
+      "unitBasis": "US",
+      "energizedService": true,
+      "voltsToGround": 120,
+      "face": "+Y",
+      "stripConfirmed": true,
+      "probeUm": 2000000,
+      "uncertainty": 0
+    },
+    "0000000000000000000020": {
+      "source": "Synthetic AHU-01, commercial appliance with level control-side floor",
+      "edition": "2025 OMSC",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "face": "+Y",
+      "stripConfirmed": true,
+      "probeUm": 2000000,
+      "uncertainty": 1000
+    }
+  },
+  "workingSpaces": {
+    "0000000000000000000040": {
+      "panel": "0000000000000000000010",
+      "widthAxis": "X",
+      "source": "Synthetic EP-03 front working space on floor, west edge against duct",
+      "standingSurfaceConfirmed": true,
+      "footprintConfirmed": true,
+      "exceptionsCleared": true,
+      "scopeConfirmed": true,
+      "uncertainty": 0
+    }
+  }
+}

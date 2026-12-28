@@ -296,7 +296,7 @@ class Building(unittest.TestCase):
             registry = [
                 row for row in csv.DictReader(f) if row["status"] == "experimental"
             ]
-        self.assertEqual(len(registry), 20)
+        self.assertEqual(len(registry), 22)
         examples = [{"rule": row["rule"], "subject": "inventory"} for row in registry]
         result = query({"action": "building", "facts": examples})
         for row, finding in zip(registry, result["findings"]):
@@ -944,3 +944,82 @@ END-ISO-10303-21;
             statuses(facts),
             [MET, FAIL, FAIL, REVIEW, MISSING, MISSING, MISSING, MISSING, MET, MISSING],
         )
+
+    def test_panel_working_space(self):
+        self.manifest = json.loads((DATA / "panel.json").read_text())
+        src = (DATA / "panel.ifc").read_text()
+        (g,) = self.manifest["workingSpaces"]
+        facts, ev = extract(DATA / "panel.ifc", self.manifest)
+        self.assertEqual(ev["workingSpaces"][g]["obstructions"], [])
+        w, h = facts[-2:]
+        self.assertEqual((w["measured"], h["measured"]), (762000, 2100000))
+        self.assertEqual(
+            (w["equipmentWidthUm"], h["equipmentHeightUm"]), (600000, 1800000)
+        )
+        examples = [w, h]
+        expected = [MET, MET]
+        for candidate, results in [
+            (src.replace("81.,657.2", "82.,657.2"), [MISSING, MISSING]),
+            (src.replace("81.,657.2", "81.,657.3"), [MISSING, MISSING]),
+            (
+                src.replace("914.4);", "914.2);").replace("657.2", "657.1"),
+                [MISSING, MISSING],
+            ),
+            (src.replace("-800.,1100.", "950.,1100."), [FAIL, FAIL]),
+            (src.replace("2100.", "1981.2"), [MET, MET]),
+            (src.replace("2100.", "1981.199"), [MISSING, FAIL]),
+            (src.replace("600.,400.", "600.0001,400."), [MISSING, MISSING]),
+            (src.replace("#35,#31", "#35,$"), [MISSING, MISSING]),
+            (src.replace("-800.,1100.", "0.,1100."), [FAIL, FAIL]),
+            (
+                src.replace("600.,400.", "800.,400.")
+                .replace("762.,914.", "800.,914.")
+                .replace("81.,657.", "0.,657.")
+                .replace("-800.,1100.", "-900.,1100."),
+                [MET, MET],
+            ),
+        ]:
+            examples.extend(self.changed(candidate)[0][-2:])
+            expected.extend(results)
+        # Raise the board 500 mm and insert an obstacle entirely below its bottom.
+        low = (
+            src.replace("#14,#4,#7,1800.", "#14,#48,#7,1400.")
+            .replace("-800.,1100.,900.", "0.,1100.,100.")
+            .replace(
+                "ENDSEC;\nEND-ISO",
+                "#48=IFCAXIS2PLACEMENT3D(#49,$,$);\n#49=IFCCARTESIANPOINT((0.,0.,500.));\nENDSEC;\nEND-ISO",
+            )
+        )
+        facts, ev = self.changed(low)
+        self.assertEqual(facts[0]["measured"], 2000000)
+        self.assertEqual(facts[-1]["measured"], 100000)
+        self.assertEqual(ev["workingSpaces"][g]["heightBlocker"], DUCT)
+        examples.extend(facts[-2:])
+        expected.extend([FAIL, FAIL])
+        self.manifest["workingSpaces"][g]["standingSurfaceConfirmed"] = False
+        examples.extend(self.changed(src)[0][-2:])
+        expected.extend([MISSING, MISSING])
+        for delta, result in [(0, MET), (-1, FAIL)]:
+            examples.extend(
+                [
+                    dict(h, unitBasis="SI", measured=2000000 + delta),
+                    dict(h, equipmentHeightUm=2100000, measured=2100000 + delta),
+                    dict(
+                        w,
+                        equipmentWidthUm=850000,
+                        surveyWidthUm=850000,
+                        measured=850000 + delta,
+                    ),
+                ]
+            )
+            expected.extend([result] * 3)
+        examples.extend(
+            [
+                dict(h, measured=2100001),
+                dict(w, uncertainty=1),
+                dict(w, surveyHeightUm=None),
+                dict(w, voltsToGround=480, systemVolts=480, facingCondition=2),
+            ]
+        )
+        expected.extend([REVIEW, REVIEW, MISSING, MISSING])
+        self.assertEqual(statuses(examples), expected)

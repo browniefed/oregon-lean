@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | Twenty experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | Twenty-two experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, plus documented floor illuminance, roof layer quantities and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and five additional checks on supplied facts. | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -145,6 +145,38 @@ IfcSpace volumes describe regions and never act as physical obstructions.
 * The JSON report includes the original assertions, product classes, model
   hash, measurement facts, face frames, geometry errors and nearest blocker IDs.
   Python extraction and caller assertions remain outside the Lean proof.
+
+### Panel working spaces
+
+Run the [off-center example](../../tools/fixtures/building/panel.json) with
+
+```sh
+dist/ifc-env/bin/python tools/building_ifc.py tools/fixtures/building/panel.ifc tools/fixtures/building/panel.json
+```
+
+A `workingSpaces` entry names an IfcSpace with USERDEFINED type and ObjectType
+`PanelWorkingSpace`. Supply its `panel` GlobalId and transverse `widthAxis`.
+The equipment entry supplies the edition, face and electrical classifications.
+Confirm the nominated working footprint (`footprintConfirmed`), standing
+surface (`standingSurfaceConfirmed`), source, scope and exceptions for the
+survey. Check for limited access, existing dwellings, batteries, associated
+equipment projections, supports and socket-mounted meters before confirming.
+Do not mark unresolved intrusions as ordinary obstructions.
+
+The volume must start on the standing surface, touch the panel front and
+span it laterally and vertically. Its location can be asymmetric. Use exact
+whole-micrometre equipment and survey dimensions. Include measurement errors
+in `uncertainty` and withhold confirmation if they affect survey coverage.
+Lean requires the full depth and the transverse dimension for each check.
+The adapter measures the contiguous free strip containing the entire front
+across the nominated depth and height. It measures headroom from the standing
+surface across the nominated footprint, including under a raised board.
+
+The example places 762 mm of working width against one edge of a 600 mm
+panel. A duct touches that edge without crossing it. An intrusion in excess
+survey volume can fail a nominated rectangle even if a smaller or shifted
+one would work. Recheck the actual required footprint. Neither dimension
+checks door swings or establishes that every possible location fails.
 
 ### Parking and straight paths
 

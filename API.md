@@ -194,6 +194,8 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | Rule | Edition | Measurement | Unit |
 | --- | --- | --- | --- |
 | panelDepth | 2026 OESC | Enclosed panel front depth, SI or US basis | um |
+| panelWidth | 2026 OESC | Clear working width spanning the entire front | um |
+| panelHeight | 2026 OESC | Clear working height above the standing surface | um |
 | replacementDepth | 2026 OESC | Pre-July 1978 retained-location service replacement depth | um |
 | panelLighting | 2026 OESC | §110.26(D) indoor working-space floor average | milli-fc |
 | highVoltageLighting | 2026 OESC | §110.34(D) indoor working-space floor average | milli-fc |
@@ -224,15 +226,19 @@ The three lot rules use `lot` with integer `total`, `accessible`, `van` and
 `uncertainty` to zero. See [parking evidence](Oregon/Building/README.md#accessible-parking-counts).
 
 Supply nonnegative integers in the listed units, including an explicit
-uncertainty of zero for exact evidence. `um` denotes micrometres. Depth and height
-rules require `probeUm`. For electrical depth supply nominal `voltsToGround`.
-For `panelDepth` supply `systemVolts`, `currentKind` (AC or DC),
+uncertainty of zero for exact evidence. `um` denotes micrometres. Depth and route height
+rules require `probeUm`. For panel depth, width and height supply nominal
+`voltsToGround`. For ordinary new panels supply `systemVolts`, `currentKind` (AC or DC),
 `energizedService`, `unitBasis` (SI or US) and, above 150 V to ground,
 `facingCondition` (1, 2 or 3). Earlier requests omitting these required
 fields now yield `missingEvidence`. For `replacementDepth` supply
 `installedYear`, `installedMonth`, `existingLocation`, `conductorsAdequate`
 or `conduitAdequate`, and `otherRequirementsMet`. See the
 [electrical scope](Oregon/Building/README.md#applicability-and-units).
+
+For `panelWidth` and `panelHeight`, include `equipmentWidthUm`,
+`equipmentHeightUm`, `surveyWidthUm`, `surveyHeightUm` and `surveyDepthUm`.
+See [panel working spaces](Oregon/Building/README.md#panel-working-spaces).
 Use `scopeConfirmed:false` only for confirmed inapplicability. Use null for
 unknown facts. `exceptionsCleared:true` means no unresolved exception or
 alternate method affects the comparison. The evidence reference should

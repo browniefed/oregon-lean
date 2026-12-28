@@ -6,6 +6,7 @@ namespace Oregon.Building
 open Lean
 
 inductive Rule where
+  | panelWidth | panelHeight
   | panelLighting | highVoltageLighting
   | panelDepth | replacementDepth | applianceDepth | cleanoutWidth | parkingWidth | fireRoadWidth
   | cleanoutHeight | fireRoadHeight | applianceWidth
@@ -37,6 +38,14 @@ def spec : Rule → Spec
     "Indoor working space within 110.34, average floor illuminance",
     "Lighting controls, safe access for repairs and remaining 110.34 conditions",
     "milli-fc", 10000, false⟩
+  | .panelWidth => ⟨"2026 OESC", "110.26(A)(2)",
+    "Ordinary new enclosed panel, width of the nominated front working space",
+    "Door opening angle, alternate footprints, limited access and special installations",
+    "um", inches 30, false⟩
+  | .panelHeight => ⟨"2026 OESC", "110.26(A)(3)",
+    "Ordinary new enclosed panel, unobstructed height from the standing surface",
+    "Permitted projections, meter and other exceptions, limited access and alternate footprints",
+    "um", inches 78, false⟩
   | .panelDepth => ⟨"2026 OESC", "110.26(A)(1), Table 110.26(A)(1)",
     "Ordinary new enclosed panel, energized service, selected published basis and voltage to ground",
     "Width, height, doors, dedicated space, replacements, elevators and special installations",
@@ -162,6 +171,11 @@ structure Facts where
   uncertainty : Option Nat := none
   probeUm : Option Nat := none
   voltsToGround : Option Nat := none
+  equipmentWidthUm : Option Nat := none
+  equipmentHeightUm : Option Nat := none
+  surveyWidthUm : Option Nat := none
+  surveyHeightUm : Option Nat := none
+  surveyDepthUm : Option Nat := none
   systemVolts : Option Nat := none
   unitBasis : Option String := none
   energizedService : Option Bool := none
@@ -221,11 +235,28 @@ theorem lowVoltageDepth (si : Bool) (volts a b : Nat) (h : volts ≤ 150) :
     panelLimit si volts a = panelLimit si volts b := by
   simp [panelLimit, h]
 
+def widthLimit (f : Facts) := max (inches 30) (f.equipmentWidthUm.getD 0)
+
+def heightLimit (f : Facts) :=
+  max (if f.unitBasis == some "SI" then 2000000 else inches 78) (f.equipmentHeightUm.getD 0)
+
+def depthLimit (f : Facts) :=
+  panelLimit (f.unitBasis == some "SI") (f.voltsToGround.getD 0) (f.facingCondition.getD 0)
+
+theorem widthCoversEquipment (f : Facts) :
+    inches 30 ≤ widthLimit f ∧ f.equipmentWidthUm.getD 0 ≤ widthLimit f :=
+  ⟨Nat.le_max_left _ _, Nat.le_max_right _ _⟩
+
+theorem heightCoversEquipment (f : Facts) :
+    f.equipmentHeightUm.getD 0 ≤ heightLimit f := Nat.le_max_right _ _
+
+def panelSurvey (r : Rule) := r == .panelWidth || r == .panelHeight
+
 def selectedSpec (f : Facts) : Spec :=
   let s := spec f.rule
-  if f.rule == .panelDepth then
-    let limit := panelLimit (f.unitBasis == some "SI") (f.voltsToGround.getD 0) (f.facingCondition.getD 0)
-    { s with limit }
+  if f.rule == .panelDepth then { s with limit := depthLimit f }
+  else if f.rule == .panelWidth then { s with limit := widthLimit f }
+  else if f.rule == .panelHeight then { s with limit := heightLimit f }
   else if f.rule == .parkingAisleWidth then
     { s with limit := inches (if f.vanAisle == some true then 96 else 72) }
   else if f.rule.lotCheck then
@@ -311,8 +342,25 @@ def equipmentStop (f : Facts) : Option (Stop × String) :=
     some (.review, "Unsupported current classification or system voltage.")
   else none
 
+def surveyStop (f : Facts) : Option (Stop × String) :=
+  if !panelSurvey f.rule then none
+  else if !f.equipmentWidthUm.any (· > 0) || !f.equipmentHeightUm.any (· > 0) ||
+      !f.surveyWidthUm.any (· > 0) || !f.surveyHeightUm.any (· > 0) ||
+      !f.surveyDepthUm.any (· ≥ depthLimit f) then
+    some (.missing, "Supply panel dimensions and survey through the full table depth.")
+  else if !f.surveyWidthUm.any (· ≥ f.equipmentWidthUm.getD 0) ||
+      !f.surveyHeightUm.any (· ≥ f.equipmentHeightUm.getD 0) then
+    some (.review, "Survey must include the full panel face.")
+  else if (f.rule == .panelWidth && !f.surveyHeightUm.any (· ≥ heightLimit f)) ||
+      (f.rule == .panelHeight && !f.surveyWidthUm.any (· ≥ widthLimit f)) then
+    some (.missing, "Confirm the required transverse extent of the survey.")
+  else if f.measured.any (fun m => m > (if f.rule == .panelWidth then
+      f.surveyWidthUm.getD 0 else f.surveyHeightUm.getD 0)) then
+    some (.review, "Clear extent exceeds the survey.")
+  else none
+
 def panelStop (f : Facts) : Option (Stop × String) :=
-  if f.rule != .panelDepth && f.rule != .replacementDepth then none
+  if !panelSurvey f.rule && f.rule != .panelDepth && f.rule != .replacementDepth then none
   else if f.voltsToGround.isNone then some (.missing, "Supply nominal voltage to ground.")
   else if f.currentKind.any (fun k => k != "AC" && k != "DC") then
     some (.review, "Unknown current classification.")
@@ -341,7 +389,7 @@ def panelStop (f : Facts) : Option (Stop × String) :=
       some (.review, "Outside the supported energized panel voltage range.")
     else if v > 150 && f.facingCondition.isNone then
       some (.missing, "Supply the facing condition from Table 110.26(A)(1).")
-    else none
+    else surveyStop f
 
 def gate (f : Facts) : Option (Stop × String) :=
   let s := selectedSpec f
@@ -438,7 +486,7 @@ def report (facts : Array Facts) : Except String Json := do
     let (status, reason) := evaluate f
     let metadata := toJson (selectedSpec f)
     let metadata := if (f.rule == Rule.energyCredits && (energySelection f).isNone) ||
-        (f.rule == Rule.panelDepth && (panelStop f).isSome) ||
+        ((f.rule == Rule.panelDepth || panelSurvey f.rule) && (panelStop f).isSome) ||
         (f.rule == Rule.parkingAisleWidth && f.vanAisle.isNone) ||
         (f.rule.lotCheck && (f.lot.isNone || (parkingStop f).isSome)) then
       metadata.setObjVal! "limit" Json.null else metadata
