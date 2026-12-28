@@ -1,0 +1,7 @@
+identifier,page,printedPage,topic,rules,gap
+1109.2.5,2,2,Refrigerant riser enclosure and documented structural review,shaftRated,Independent fire rating and shaft construction verification
+1109.2.5 exception 1,2,2,Water as the refrigerant on the selected shaft exception,shaftWater,Other fluids and other exceptions
+1109.2.5 exception 2,2,2,Direct system charge against the verified limit for the smallest occupied space traversed,shaftCharge,Independent Table 1103.1 lookup and occupied volume interpretation
+1109.2.5 exception 3,2,2,Exterior refrigerant pipe route and outdoor venting,shaftExterior,Independent inspection of the vent discharge and exterior boundaries
+1109.2.5 / SAM 25-01,2,2,Selected A2L alternate for a continuous tested run under ASHRAE 15-2024 Addendum a,shaftTested,Independent interpretation of sections 9.12 and 9.13 and acceptance of the alternate
+1101.1.1 / SAM 25-01,2,2,Design basis for the elected Oregon A2L alternate,a2lStandard,Full design compliance and other refrigerant classes

@@ -10,6 +10,7 @@ import Oregon.Building.ServiceAccess
 import Oregon.Building.Interfaces
 import Oregon.Building.Repair
 import Oregon.Building.EnergyHVAC
+import Oregon.Building.Refrigerant
 import Oregon.Building.Shower
 import Oregon.Building.EnergyForms
 import Oregon.Building.EnergyProject
@@ -72,6 +73,7 @@ inductive Rule where
   | parkingCount | parkingVanCount | parkingReservedCount
   | parkingAisleWidth | parkingAisleSide | parkingIntrusions
   | snowRepair | criticalRepair | gravityRetrofit | alteredCapacity
+  | shaftRated | shaftWater | shaftCharge | shaftExterior | shaftTested | a2lStandard
   | showerFlow | showerReduction | showerValve | showerCurb
   | showerOpening | showerFloodDepth | showerFloodTime | showerFloodBarrier
   | showerFloodPlug | showerWatertight
@@ -616,6 +618,24 @@ def spec : Rule → Spec
     "Vertical clearance over a straight Yamhill commercial fire access route, customary basis",
     "Width, local modifications, special apparatus, turns and alternative approvals",
     "um", inches 162, false⟩
+  | .shaftRated => ⟨"2025 OMSC", "1109.2.5",
+    "Refrigerant riser enclosure and documented structural review",
+    "Independent fire rating and shaft construction verification", "determination", 1, false⟩
+  | .shaftWater => ⟨"2025 OMSC", "1109.2.5 exception 1",
+    "Water as the refrigerant on the selected shaft exception",
+    "Other fluids and other exceptions", "determination", 1, false⟩
+  | .shaftCharge => ⟨"2025 OMSC", "1109.2.5 exception 2",
+    "Direct system charge against the verified limit for the smallest occupied space traversed",
+    "Independent Table 1103.1 lookup and occupied volume interpretation", "determination", 1, false⟩
+  | .shaftExterior => ⟨"2025 OMSC", "1109.2.5 exception 3",
+    "Exterior refrigerant pipe route and outdoor venting",
+    "Independent inspection of the vent discharge and exterior boundaries", "determination", 1, false⟩
+  | .shaftTested => ⟨"2025 OMSC", "1109.2.5 / SAM 25-01",
+    "Selected A2L alternate for a continuous tested run under ASHRAE 15-2024 Addendum a",
+    "Independent interpretation of sections 9.12 and 9.13 and acceptance of the alternate", "determination", 1, false⟩
+  | .a2lStandard => ⟨"2025 OMSC", "1101.1.1 / SAM 25-01",
+    "Design basis for the elected Oregon A2L alternate",
+    "Full design compliance and other refrigerant classes", "determination", 1, false⟩
   | .showerFlow => ⟨"2026 OPSC", "408.3",
     "Single showerhead or body spray flow at its rated test pressure",
     "Aggregate flow, field pressure and product listing", "determination", 1, false⟩
@@ -941,6 +961,7 @@ structure Facts where
   probeUm : Option Nat := none
   adaFacility : Option ADA.Facility := none
   adaBay : Option ADA.Bay := none
+  refrigerantReview : Option Refrigerant.Record := none
   showerReview : Option Shower.Record := none
   energyFormReview : Option EnergyForms.Record := none
   energyProjectReview : Option EnergyProject.Record := none
@@ -1346,6 +1367,22 @@ def adaFacts (f : Facts) : Facts :=
     | .adaSignHeight => b.signErrorUm
     | _ => some 0
   { f with measured := n, uncertainty := e }
+
+def Rule.refrigerantKind : Rule → Option Refrigerant.Check
+  | .shaftRated => some .rated
+  | .shaftWater => some .water
+  | .shaftCharge => some .charge
+  | .shaftExterior => some .exterior
+  | .shaftTested => some .tested
+  | .a2lStandard => some .standard
+  | _ => none
+
+def refrigerantResult (f : Facts) : Option Equipment.Finding := do
+  Refrigerant.evaluate (← f.rule.refrigerantKind) (← f.refrigerantReview)
+
+def refrigerantFacts (f : Facts) : Facts :=
+  if f.rule.refrigerantKind.isNone then f
+  else { f with measured := (refrigerantResult f).bind Equipment.Finding.value, uncertainty := some 0 }
 
 def Rule.showerKind : Rule → Option Shower.Check
   | .showerFlow => some .flow
@@ -2550,6 +2587,19 @@ def adaStop (f : Facts) : Option (Stop × String) := Id.run do
     return some (.review, "Use values derived from the federal survey.")
   return none
 
+def refrigerantStop (f : Facts) : Option (Stop × String) := Id.run do
+  if f.rule.refrigerantKind.isNone then return none
+  if f.coverageConfirmed != some true then
+    return some (.missing, "Verify the complete refrigerant inventory.")
+  match refrigerantResult f with
+  | none => return some (.missing, "Complete the refrigerant piping record for this check.")
+  | some (.outside reason) => return some (.outside, reason)
+  | some (.review reason) => return some (.review, reason)
+  | some result =>
+    if result.value != f.measured || f.uncertainty != some 0 then
+      return some (.review, "Use the determination derived from the refrigerant evidence.")
+    return none
+
 def showerStop (f : Facts) : Option (Stop × String) := Id.run do
   if f.rule.showerKind.isNone then return none
   if f.coverageConfirmed != some true then
@@ -3075,6 +3125,7 @@ def preflight (f : Facts) : Option (Stop × String) :=
   else if f.exceptionsCleared != some true then
     some (.review, "Possible exception or alternate method.")
   else if (adaStop f).isSome then adaStop f
+  else if (refrigerantStop f).isSome then refrigerantStop f
   else if (showerStop f).isSome then showerStop f
   else if (energyFormStop f).isSome then energyFormStop f
   else if (energyProjectStop f).isSome then energyProjectStop f
@@ -3218,6 +3269,7 @@ def report (facts : Array Facts) : Except String Json := do
     let f := interfaceFacts (accessFacts (installationFacts (locationFacts (structureFacts f))))
     let f := garageFacts (repairFacts (hydrogenFacts (guardFacts (pitFacts (elevationFacts f)))))
     let f := energyHVACFacts f
+    let f := refrigerantFacts f
     let f := showerFacts f
     let f := energyFormFacts f
     let f := energyProjectFacts f
@@ -3226,6 +3278,8 @@ def report (facts : Array Facts) : Except String Json := do
     let (status, reason) := evaluate f
     let reason := if f.rule.energySystemKind.isSome && (status == conditionMet || status == conditionFailed) then
       ((energySystemResult f).map Equipment.Finding.reason).getD reason
+    else if f.rule.refrigerantKind.isSome && (status == conditionMet || status == conditionFailed) then
+      ((refrigerantResult f).map Equipment.Finding.reason).getD reason
     else if f.rule.showerKind.isSome && (status == conditionMet || status == conditionFailed) then
       ((showerResult f).map Equipment.Finding.reason).getD reason
     else if f.rule.energyFormKind.isSome && (status == conditionMet || status == conditionFailed) then
@@ -3258,7 +3312,7 @@ def report (facts : Array Facts) : Except String Json := do
       toJson (spec f.rule) else toJson (selectedSpec f)
     let hideSurvey := (f.rule.pipeCheck || f.rule == Rule.applianceService || f.rule.elevation ||
       f.rule.pitCheck || f.rule.guardCheck || f.rule.hydrogenCheck || f.rule.recordCheck ||
-      f.rule.showerKind.isSome || f.rule.energyFormKind.isSome || f.rule.energyProjectKind.isSome || f.rule.lightingKind.isSome || f.rule.energySystemKind.isSome || f.rule.energyHVACKind.isSome || f.rule.garageKind.isSome || f.rule.repairCheck || f.rule.interfaceKind.isSome || f.rule.serviceAccess || f.rule.installationCheck || f.rule.locationCheck || f.rule.structureCheck || f.rule.equipmentCheck || f.rule.exitDevice || f.rule.lightRecord || f.rule.adaBay || f.rule.adaCountCheck) && (gate f).isSome
+      f.rule.refrigerantKind.isSome || f.rule.showerKind.isSome || f.rule.energyFormKind.isSome || f.rule.energyProjectKind.isSome || f.rule.lightingKind.isSome || f.rule.energySystemKind.isSome || f.rule.energyHVACKind.isSome || f.rule.garageKind.isSome || f.rule.repairCheck || f.rule.interfaceKind.isSome || f.rule.serviceAccess || f.rule.installationCheck || f.rule.locationCheck || f.rule.structureCheck || f.rule.equipmentCheck || f.rule.exitDevice || f.rule.lightRecord || f.rule.adaBay || f.rule.adaCountCheck) && (gate f).isSome
     let metadata := if hideSurvey || ((f.rule.protection || f.rule.loftCheck || f.rule.pdxFire || f.rule.grade || f.rule == Rule.escapeOpenings) && (gate f).isSome) ||
         (cleanoutStop f).isSome || (f.rule.limited && (specialSpaceStop f).isSome) ||
         (f.rule == Rule.dedicatedHeight && (dedicatedStop f).isSome) ||
@@ -3269,6 +3323,12 @@ def report (facts : Array Facts) : Except String Json := do
         (f.rule == Rule.parkingAisleWidth && f.vanAisle.isNone) ||
         (f.rule.lotCheck && (f.lot.isNone || (parkingStop f).isSome)) then
       metadata.setObjVal! "limit" Json.null else metadata
+    let metadata := match f.rule.refrigerantKind, f.refrigerantReview with
+      | some k, some r =>
+        if status == conditionMet || status == conditionFailed then
+          metadata.setObjVal! "refrigerant" (Refrigerant.metrics k r)
+        else metadata
+      | _, _ => metadata
     let metadata := match f.rule.showerKind, f.showerReview with
       | some k, some r =>
         if status == conditionMet || status == conditionFailed then

@@ -177,9 +177,16 @@ all the law applicable to an address.
 
 ```jsonl
 {"action":"buildingInventory","discipline":"plumbing","prefix":"707."}
+{"action":"buildingInventory","discipline":"mechanical","prefix":"1109.2.5"}
 {"action":"structLean"}
 {"action":"building","facts":[{"rule":"panelDepth","subject":"EP-03","edition":"2026 OESC","evidenceRef":"Synthetic survey A","scopeConfirmed":true,"exceptionsCleared":true,"coverageConfirmed":true,"systemVolts":208,"currentKind":"AC","voltsToGround":120,"unitBasis":"US","energizedService":true,"unit":"um","probeUm":2000000,"measured":800000,"uncertainty":1000},{"rule":"applianceDepth","subject":"AHU-01","edition":"2025 OMSC","evidenceRef":"Synthetic survey B","scopeConfirmed":true,"exceptionsCleared":true,"coverageConfirmed":true,"unit":"um","probeUm":2000000,"measured":1000000,"uncertainty":1000}]}
 ```
+
+The [refrigerant riser example](Oregon/Building/README.md#refrigerant-risers)
+uses `refrigerantReview` per fact. Its `crossings` object supplies the
+`definite` and `possible` counts. Mass and volume readings each contain
+`value` and absolute `error` in the indicated units. An elected A2L
+alternate gets a separate design standard finding.
 
 The offline `buildingInventory` action returns the [edition list](audit/building-editions.csv),
 source links, check register and counts of indexed provision identifiers. Omit
@@ -390,6 +397,12 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | parkingIntrusions | 2025 ORS | Count of intruding objects in one surveyed stall or aisle | objects |
 | parkingWidth | 2025 ORS | Accessible parking space width | um |
 | fireRoadWidth | 2025 OFC | Yamhill ordinary commercial access road width | um |
+| shaftRated | 2025 OMSC | Refrigerant riser enclosure and documented structural review | determination |
+| shaftWater | 2025 OMSC | Water as the refrigerant on the selected shaft exception | determination |
+| shaftCharge | 2025 OMSC | Direct system charge against the verified limit for the smallest occupied space traversed | determination |
+| shaftExterior | 2025 OMSC | Exterior refrigerant pipe route and outdoor venting | determination |
+| shaftTested | 2025 OMSC | Selected A2L alternate for a continuous tested run under ASHRAE 15-2024 Addendum a | determination |
+| a2lStandard | 2025 OMSC | Design basis for the elected Oregon A2L alternate | determination |
 | showerFlow | 2026 OPSC | Single showerhead or body spray flow at its rated test pressure | determination |
 | showerReduction | 2026 OPSC | Conformity of an installed temperature-actuated flow reduction device | determination |
 | showerValve | 2026 OPSC | Use of a flow reduction device as the sole shower temperature safeguard | determination |

@@ -192,6 +192,135 @@ class Building(unittest.TestCase):
                 )
         self.assertEqual(statuses(cases), expected)
 
+    def test_refrigerant(self):
+        cases, expected = [], []
+        shared = {
+            "recordRef": "PRIVATE",
+            "recordConfirmed": True,
+            "inventoryConfirmed": True,
+            "assembliesConfirmed": True,
+            "crossings": {"definite": 2, "possible": 2},
+        }
+
+        def check(rule, state, **fields):
+            cases.append(
+                {
+                    "rule": rule,
+                    "subject": "PRIVATE",
+                    "edition": "2025 OMSC",
+                    "evidenceRef": "PRIVATE",
+                    "unit": "determination",
+                    "coverageConfirmed": True,
+                    "scopeConfirmed": True,
+                    "exceptionsCleared": True,
+                    "measured": 1,
+                    "uncertainty": 0,
+                    "refrigerantReview": dict(shared, **fields),
+                }
+            )
+            expected.append(state)
+
+        for lo, hi, status in [
+            (0, 1, "inapplicable"),
+            (1, 2, REVIEW),
+            (2, 2, MET),
+            (2, 3, MET),
+            (3, 2, MISSING),
+        ]:
+            check(
+                "shaftWater",
+                status,
+                route="water",
+                waterRefrigerant=True,
+                crossings={"definite": lo, "possible": hi},
+            )
+        check(
+            "shaftWater",
+            MISSING,
+            route="water",
+            waterRefrigerant=True,
+            assembliesConfirmed=False,
+        )
+        check(
+            "shaftWater", MISSING, route="water", waterRefrigerant=True, recordRef=" "
+        )
+        check("shaftWater", FAIL, route="water", waterRefrigerant=False)
+        check("shaftWater", "inapplicable", route="rated")
+        check("shaftRated", FAIL, route="rated", enclosed=False)
+        check("shaftRated", MISSING, route="rated", enclosed=True)
+        check("shaftRated", MET, route="rated", enclosed=True, ratingVerified=True)
+        check("shaftExterior", MET, route="exterior", exterior=True, outdoorVent=True)
+        check("shaftExterior", FAIL, route="exterior", exterior=False, outdoorVent=True)
+        check("shaftCharge", FAIL, route="charge", directSystem=False)
+
+        def point(v, e=0):
+            return {"value": v, "error": e}
+
+        basis = {"selected": True, "volumeUm3": point(100, 1)}
+
+        def charge(status, **changes):
+            fields = {
+                "route": "charge",
+                "directSystem": True,
+                "spaceInventoryConfirmed": True,
+                "limitConfirmed": True,
+                "chargeMg": point(98, 1),
+                "limitMg": point(100, 1),
+                "spaces": [basis],
+            }
+            fields.update(changes)
+            check("shaftCharge", status, **fields)
+
+        charge(MET)
+        charge(REVIEW, chargeMg=point(102, 1))
+        charge(FAIL, chargeMg=point(103, 1))
+        charge(MISSING, limitConfirmed=False)
+        charge(MISSING, spaceInventoryConfirmed=False)
+        charge(MISSING, spaces=[])
+        charge(MISSING, spaces=[basis, basis])
+        for volume, state in [(98, FAIL), (99, REVIEW), (101, MET)]:
+            charge(
+                state, spaces=[basis, {"selected": False, "volumeUm3": point(volume)}]
+            )
+        alt = {
+            "route": "tested",
+            "a2l": True,
+            "methodConfirmed": True,
+            "elected": True,
+            "standardVerified": True,
+            "pipeOnly": True,
+            "continuous": True,
+            "allJoints": True,
+            "testVerified": True,
+        }
+        check("shaftTested", MET, **alt)
+        for field in alt:
+            if field != "route":
+                check(
+                    "shaftTested",
+                    MISSING,
+                    **{k: v for k, v in alt.items() if k != field},
+                )
+                state = (
+                    REVIEW if field in ("methodConfirmed", "a2l", "elected") else FAIL
+                )
+                check("shaftTested", state, **dict(alt, **{field: False}))
+        check("a2lStandard", "inapplicable", elected=False)
+        check("a2lStandard", FAIL, **dict(alt, standardVerified=False))
+        check("a2lStandard", MET, **dict(alt, crossings=None))
+        self.assertEqual(statuses(cases), expected)
+        rows = query(
+            {
+                "action": "buildingInventory",
+                "discipline": "mechanical",
+                "prefix": "1109.2.5",
+            }
+        )["locators"]
+        self.assertEqual(
+            {k for r in rows for k in r["rules"]},
+            {"shaftRated", "shaftCharge", "shaftExterior", "shaftWater", "shaftTested"},
+        )
+
     def test_shower(self):
         outside = "inapplicable"
         cases, expected = [], []
@@ -1702,6 +1831,18 @@ class Building(unittest.TestCase):
         )
         mechanical += corrections
         mechanical += earlier
+        refrigerant = find("mechanical", "1109.2.5") + find("mechanical", "1101.1.1")
+        self.assertEqual(len(refrigerant), 6)
+        self.assertTrue(
+            all(
+                r["source"] == "OMSC 2025 Oregon SAM 25-01"
+                and r["page"] == 2
+                and r["gap"]
+                and len(r["sha256"]) == 64
+                for r in refrigerant
+            )
+        )
+        mechanical += refrigerant
         self.assertEqual({r["scope"] for r in mechanical}, {"partial", "review"})
         expected = {
             r["rule"]
@@ -5729,7 +5870,7 @@ class Building(unittest.TestCase):
             registry = [
                 row for row in csv.DictReader(f) if row["status"] == "experimental"
             ]
-        self.assertEqual(len(registry), 242)
+        self.assertEqual(len(registry), 248)
         self.assertEqual(set(ADVICE), {r["rule"] for r in registry})
         examples = [{"rule": row["rule"], "subject": "inventory"} for row in registry]
         result = query({"action": "building", "facts": examples})
@@ -8485,6 +8626,72 @@ END-""",
         self.assertEqual(
             statuses(cases), [MET, REVIEW, FAIL, FAIL, MISSING, MISSING, MET, MISSING]
         )
+
+    def test_ifc_refrigerant(self):
+        path = DATA / "refrigerant.ifc"
+        src = path.read_text()
+        self.manifest = json.loads(path.with_suffix(".json").read_text())
+        for qualitative in (True, False):
+            result = review(
+                path,
+                self.manifest,
+                qualitative=qualitative,
+                findings_only=not qualitative,
+            )
+            rows = result["findings"]
+            self.assertEqual(
+                [r["status"] for r in rows], [FAIL, MET, MET, FAIL, MET, MET]
+            )
+            self.assertNotRegex(json.dumps(result), r"PRIVATE|00000000000000000003")
+            self.assertTrue(all(r["source"].endswith("shaft.pdf#page=2") for r in rows))
+            if qualitative:
+                self.assertNotRegex(
+                    json.dumps(result), r"2187000|2200000|volumesUm3|crossings"
+                )
+            else:
+                self.assertEqual(rows[2]["crossings"], {"definite": 2, "possible": 2})
+                self.assertEqual(rows[2]["volumesUm3"][1]["value"], 6720000000000000000)
+                self.assertEqual(rows[2]["chargeMg"]["error"], 1000)
+        cases, expected = [], []
+
+        def check(i, state, old="", new=""):
+            self.assertIn(old, src)
+            facts, _ = self.changed(src.replace(old, new) if old else src)
+            cases.append(facts[i])
+            expected.append(state)
+
+        check(
+            0,
+            MET,
+            "'RatingVerified',$,IFCBOOLEAN(.F.)",
+            "'RatingVerified',$,IFCBOOLEAN(.T.)",
+        )
+        check(1, REVIEW, "-2000.,0.,8000.", "-2000.,0.,6200.")
+        check(1, "inapplicable", "-2000.,0.,8000.", "-2000.,0.,5500.")
+        check(1, MISSING, "-2000.,0.,8000.", "-2001.,0.,8000.")
+        check(1, MISSING, "PRIVATE-REF-2", "OTHER")
+        check(1, MISSING, ".FLOOR.", ".ROOF.")
+        check(1, MISSING, "0.,0.,6000.", "0.,0.,3100.")
+        check(2, FAIL, "IFCINTEGER(2187000)", "IFCINTEGER(2300000)")
+        check(2, MISSING, "IFCINTEGER(2187000)", "IFCREAL(2187000.)")
+        check(2, MISSING, "0.,0.,3200.", "4000.,0.,3200.")
+        check(2, FAIL, "1200.,2000.", "2400.,2000.")
+        check(5, MISSING, "(#502),$,#500", "(#502,#402),$,#500")
+        check(5, FAIL, "'AllJoints',$,IFCBOOLEAN(.T.)", "'AllJoints',$,IFCBOOLEAN(.F.)")
+        check(5, REVIEW, "'Elected',$,IFCBOOLEAN(.T.)", "'Elected',$,IFCBOOLEAN(.F.)")
+        a = self.manifest["refrigerantReviews"]
+        charge = a["300".zfill(22)]
+        charge["limitSpace"] = "30".zfill(22)
+        check(2, FAIL)
+        charge["occupiedSpaceErrorsUm3"].pop("40".zfill(22))
+        check(2, MISSING)
+        charge["excludedSpaces"] = {"40".zfill(22): "PRIVATE-UNOCCUPIED"}
+        check(2, MET)
+        a["200".zfill(22)]["assemblies"].pop()
+        check(1, MISSING)
+        a["500".zfill(22)]["route"] = "water"
+        check(4, MISSING)
+        self.assertEqual(statuses(cases), expected)
 
     def test_ifc_showers(self):
         path = DATA / "showers.ifc"

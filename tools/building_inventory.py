@@ -508,6 +508,12 @@ def inventory(request):
         ),
         (
             "mechanical",
+            "OMSC 2025 Oregon SAM 25-01",
+            "omsc-2025-refrigerant.csv",
+            "shaftRated",
+        ),
+        (
+            "mechanical",
             "OMSC 2025 selected provisions",
             "omsc-2025-access.csv",
             "applianceDepth",

@@ -4,6 +4,12 @@ import csv
 from pathlib import Path
 
 ADVICE = {
+    "shaftRated": "Provide an appropriate enclosure and verify its construction under OSSC Section 713, or document an applicable exception.",
+    "shaftWater": "Check the fluid designation and choose a supported shaft route.",
+    "shaftCharge": "Confirm the direct system classification, recalculate for the smallest room and review charge or shaft protection with the designer.",
+    "shaftExterior": "Verify exterior routing and vent discharge or document another shaft route.",
+    "shaftTested": "Confirm the alternate design basis, exclude appurtenances and document the prescribed testing of all joints or use another route.",
+    "a2lStandard": "Reconcile the design record with ASHRAE 15-2024 including Addendum a or reassess the chosen method.",
     "showerFlow": "Select a lower-flow fitting and verify its rating at the required pressure.",
     "showerReduction": "Verify compliance with ASSE 1062 or replace the device.",
     "showerValve": "Provide a compliant independent shower valve and verify the installation.",
@@ -251,6 +257,12 @@ ADVICE = {
 # Written for a recipient who can consult the cited edition separately.
 # No interpolation of measurements, private reasons, limits or source excerpts.
 ISSUE = {
+    "shaftRated": "The selected enclosure is missing or the shaft review found a deficiency.",
+    "shaftWater": "The refrigerant identity does not support the water exception.",
+    "shaftCharge": "The system type, controlling room or charge fails the selected exception.",
+    "shaftExterior": "The route lacks exterior placement or outdoor venting.",
+    "shaftTested": "The selected alternate has a design, continuity, component or testing deficiency.",
+    "a2lStandard": "The reviewed design uses a different standard from the elected alternate.",
     "showerFlow": "The fitting exceeds the flow limit at the selected rating pressure.",
     "showerReduction": "The installed flow reducer does not meet the required device standard.",
     "showerValve": "Flow reduction alone replaces the required shower valve.",
@@ -677,6 +689,15 @@ INSTALLATION_CAUSES = {
 }
 
 
+REFRIGERANT_RULES = {
+    "shaftRated",
+    "shaftWater",
+    "shaftCharge",
+    "shaftExterior",
+    "shaftTested",
+    "a2lStandard",
+}
+
 SHOWER_RULES = {
     "showerFlow",
     "showerReduction",
@@ -950,6 +971,9 @@ def explain(finding, item, sources, facts):
             f"The proposed load of {value} ± {error} N stays within the 5% increase "
             "even at the lowest supported existing load. Capacity needs a separate check."
         )
+    elif rule in REFRIGERANT_RULES:
+        result["why"] = finding["reason"]
+        result.update(spec["refrigerant"])
     elif rule in SHOWER_RULES:
         result["why"] = failure_reason(rule, spec) if failed else finding["reason"]
         result.update(spec["shower"])

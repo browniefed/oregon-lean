@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "sha256": "2c93b789ab77497bbf9358b6488ac85513676221691aa2ad6a37e8c379c674bc",
+  "coverageConfirmed": true,
+  "refrigerantReviews": {
+    "0000000000000000000100": {
+      "source": "PRIVATE-REPORT",
+      "edition": "2025 OMSC",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordRef": "PRIVATE-REF-1",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "assembliesConfirmed": true,
+      "assemblies": [
+        "0000000000000000000010",
+        "0000000000000000000020"
+      ],
+      "segment": "0000000000000000000102",
+      "route": "rated",
+      "surveyErrorUm": 1000
+    },
+    "0000000000000000000200": {
+      "source": "PRIVATE-REPORT",
+      "edition": "2025 OMSC",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordRef": "PRIVATE-REF-2",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "assembliesConfirmed": true,
+      "assemblies": [
+        "0000000000000000000010",
+        "0000000000000000000020"
+      ],
+      "segment": "0000000000000000000202",
+      "route": "water",
+      "surveyErrorUm": 1000
+    },
+    "0000000000000000000300": {
+      "source": "PRIVATE-REPORT",
+      "edition": "2025 OMSC",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordRef": "PRIVATE-REF-3",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "assembliesConfirmed": true,
+      "assemblies": [
+        "0000000000000000000010",
+        "0000000000000000000020"
+      ],
+      "segment": "0000000000000000000302",
+      "route": "charge",
+      "surveyErrorUm": 1000,
+      "spaceInventoryConfirmed": true,
+      "limitConfirmed": true,
+      "limitSpace": "0000000000000000000040",
+      "occupiedSpaceErrorsUm3": {
+        "0000000000000000000030": 0,
+        "0000000000000000000040": 0
+      },
+      "errors": {
+        "chargeMg": 1000,
+        "limitMg": 0
+      }
+    },
+    "0000000000000000000400": {
+      "source": "PRIVATE-REPORT",
+      "edition": "2025 OMSC",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordRef": "PRIVATE-REF-4",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "assembliesConfirmed": true,
+      "assemblies": [
+        "0000000000000000000010",
+        "0000000000000000000020"
+      ],
+      "segment": "0000000000000000000402",
+      "route": "exterior",
+      "surveyErrorUm": 1000
+    },
+    "0000000000000000000500": {
+      "source": "PRIVATE-REPORT",
+      "edition": "2025 OMSC",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordRef": "PRIVATE-REF-5",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "assembliesConfirmed": true,
+      "assemblies": [
+        "0000000000000000000010",
+        "0000000000000000000020"
+      ],
+      "segment": "0000000000000000000502",
+      "route": "tested",
+      "surveyErrorUm": 1000,
+      "methodConfirmed": true
+    }
+  }
+}

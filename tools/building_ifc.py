@@ -1266,6 +1266,191 @@ def distribution_system(space, system_id, kinds, expected, trace):
     return system, members, len(served)
 
 
+SHAFT_ROUTES = {
+    "rated": "shaftRated",
+    "water": "shaftWater",
+    "charge": "shaftCharge",
+    "exterior": "shaftExterior",
+    "tested": "shaftTested",
+}
+
+
+def refrigerant_crossings(pipe, slabs, a, scale, context, trace):
+    """One vertical run against gross assembly envelopes, including the void locations."""
+    points, radius = pipe_axis(pipe, scale, context)
+    x, y, z = points[0]
+    require(points[1][:2] == (x, y), "verify vertical run")
+    start, end = sorted((z, points[1][2]))
+    tolerance = a["surveyErrorUm"]
+    require(
+        type(tolerance) is int and tolerance >= 0, "verify total relative survey error"
+    )
+    require(
+        sorted(a["assemblies"]) == sorted(s.GlobalId for s in slabs),
+        "reconcile all slabs",
+    )
+    definite, possible = [], []
+    spans = []
+    for slab in slabs:
+        require(slab.PredefinedType == "FLOOR", "verify every floor assembly")
+        cx, cy, base, angle, width, depth, height = box(slab, scale, context)
+        u, v = rotate(x - cx, y - cy, -angle)
+        # Ignore only wholly disjoint slabs. Partial contact can require review.
+        side = min(width / 2 - abs(u), depth / 2 - abs(v))
+        if (
+            side + radius < -tolerance
+            or end < base - tolerance
+            or start > base + height + tolerance
+        ):
+            continue
+        possible.append(slab.GlobalId)
+        if min(side - radius, base - start, end - base - height) > tolerance:
+            spans.append((base, base + height))
+            definite.append(slab.GlobalId)
+    spans.sort()
+    require(
+        all(spans[i - 1][1] + tolerance < spans[i][0] for i in range(1, len(spans))),
+        "resolve overlapping floor assemblies",
+    )
+    trace.update(definite=definite, possible=possible)
+    return {"definite": len(definite), "possible": len(possible)}
+
+
+def refrigerant_spaces(pipe, a, products, scale, context, trace):
+    """The reviewer identifies the complete occupied set and the room used for the lookup."""
+    points, radius = pipe_axis(pipe, scale, context)
+    x, y, z = points[0]
+    start, end = sorted((z, points[1][2]))
+    rooms = a["occupiedSpaceErrorsUm3"]
+    require(
+        isinstance(rooms, dict) and a["limitSpace"] in rooms,
+        "identify the controlling room",
+    )
+    excluded = a.get("excludedSpaces", {})
+    require(
+        isinstance(excluded, dict)
+        and not rooms.keys() & excluded.keys()
+        and all(
+            isinstance(reason, str) and reason.strip() for reason in excluded.values()
+        )
+        and rooms.keys() | excluded.keys()
+        == {g for g, v in products.items() if v.is_a("IfcSpace")},
+        "account for all occupied and excluded spaces",
+    )
+    trace["spaces"] = sorted(rooms)
+    trace["excludedSpaces"] = sorted(excluded)
+    result = []
+    for guid, error in sorted(rooms.items()):
+        room = products[guid]
+        require(room.is_a("IfcSpace"), "verify occupied space")
+        cx, cy, base, angle, width, depth, height = box(room, scale, context)
+        u, v = rotate(x - cx, y - cy, -angle)
+        require(
+            min(
+                width / 2 - abs(u) - radius,
+                depth / 2 - abs(v) - radius,
+                min(end, base + height) - max(start, base),
+            )
+            > a["surveyErrorUm"],
+            "resolve pipe and room overlap",
+        )
+        result.append(
+            {
+                "volumeUm3": energy_point(width * depth * height, error),
+                "selected": guid == a["limitSpace"],
+            }
+        )
+    return result
+
+
+def refrigerant_reviews(entries, model, products, scale, context, confirmed):
+    facts, details = [], {}
+    if not entries:
+        return facts, details
+    require(isinstance(entries, dict), "identify refrigerant systems")
+    systems = {}
+    for group in model.by_type("IfcGroup"):
+        if group.GlobalId in entries:
+            require(
+                group.GlobalId not in systems and group.GlobalId not in products,
+                "ambiguous system identifier",
+            )
+            systems[group.GlobalId] = group
+    require(entries.keys() == systems.keys(), "identify each refrigeration system")
+    types = dict.fromkeys(
+        (
+            "Enclosed",
+            "RatingVerified",
+            "WaterRefrigerant",
+            "DirectSystem",
+            "Exterior",
+            "OutdoorVent",
+            "Elected",
+            "A2l",
+            "StandardVerified",
+            "PipeOnly",
+            "Continuous",
+            "AllJoints",
+            "TestVerified",
+        ),
+        "IfcBoolean",
+    )
+    types.update(Route="IfcLabel", ChargeMg="IfcInteger", LimitMg="IfcInteger")
+    slabs = model.by_type("IfcSlab")
+    for guid, a in sorted(entries.items()):
+        system = systems[guid]
+        require(
+            system.is_a("IfcDistributionSystem")
+            and system.PredefinedType == "REFRIGERATION",
+            "verify refrigeration system",
+        )
+        route = a["route"]
+        require(route in SHAFT_ROUTES, "identify the selected shaft review")
+        trace = details[guid] = {}
+        r = {}
+        try:
+            members = [m for rel in system.IsGroupedBy for m in rel.RelatedObjects]
+            (pipe,) = members
+            require(
+                pipe.is_a("IfcPipeSegment") and pipe.GlobalId == a["segment"],
+                "identify a single surveyed pipe segment",
+            )
+            trace["segment"] = pipe.GlobalId
+            fields, _ = inspection_record(
+                system, "OregonRefrigerantReview", a["recordRef"], types, trace
+            )
+            require(fields.get("route") == route, "reconcile route and review record")
+            for key in ("chargeMg", "limitMg"):
+                if key in fields:
+                    fields[key] = energy_point(fields[key], a["errors"][key])
+            r = fields
+            r.update(
+                recordRef=a["recordRef"],
+                recordConfirmed=a.get("recordConfirmed"),
+                inventoryConfirmed=a.get("inventoryConfirmed"),
+                assembliesConfirmed=a.get("assembliesConfirmed"),
+                spaceInventoryConfirmed=a.get("spaceInventoryConfirmed"),
+                limitConfirmed=a.get("limitConfirmed"),
+                methodConfirmed=a.get("methodConfirmed"),
+            )
+            r["crossings"] = refrigerant_crossings(
+                pipe, slabs, a, scale, context, trace
+            )
+            if route == "charge" and r.get("directSystem") is True:
+                r["spaces"] = refrigerant_spaces(
+                    pipe, a, products, scale, context, trace
+                )
+        except VENTILATION_ERRORS as exc:
+            trace["problem"] = str(exc)
+        for rule in (["a2lStandard"] if route == "tested" else []) + [
+            SHAFT_ROUTES[route]
+        ]:
+            fact = base_fact(a, guid, rule, "determination", confirmed)
+            fact["refrigerantReview"] = r
+            facts.append(fact)
+    return facts, details
+
+
 SHOWER_RECORD = {
     "outlet": (
         ("showerFlow",),
@@ -7350,6 +7535,7 @@ def extract(path, assertions):
         or rooms
         or assertions.get("adaFacilities")
         or assertions.get("adaAisles")
+        or assertions.get("refrigerantReviews")
         or assertions.get("showerReviews")
         or assertions.get("energyFormReviews")
         or assertions.get("energyProjectReviews")
@@ -7507,6 +7693,15 @@ def extract(path, assertions):
         assertions.get("energyHVACReviews", {}), model, by_id, scale, context, confirmed
     )
     facts.extend(energy)
+    refrigerants, refrigerant_details = refrigerant_reviews(
+        assertions.get("refrigerantReviews", {}),
+        model,
+        by_id,
+        scale,
+        context,
+        confirmed,
+    )
+    facts.extend(refrigerants)
     showers, shower_details = shower_reviews(
         assertions.get("showerReviews", {}), project, by_id, confirmed
     )
@@ -7718,6 +7913,7 @@ def extract(path, assertions):
         "sleepingLofts": loft_details,
         "mechanicalRecords": record_details,
         "equipmentReviews": inspection_details,
+        "refrigerantReviews": refrigerant_details,
         "showerReviews": shower_details,
         "energyFormReviews": form_details,
         "energyProjectReviews": project_details,

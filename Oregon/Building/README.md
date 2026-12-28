@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 242 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 248 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and five additional checks on supplied facts. | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -114,8 +114,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-51 stored models with 57 manifests and 15 generated models. Each of the
-242 rules reaches at least one `conditionMet` or `conditionFailed`
+52 stored models with 58 manifests and 15 generated models. Each of the
+248 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Some examples rely on inspection records, product
 ratings and reviewer assertions. This audit measures execution of the
 registered rules. It cannot measure the percentage of each code covered,
@@ -1577,6 +1577,68 @@ combination. Lean requires the sum to fit the reserve and a positive
 engineering determination. Multiple load paths, independent combinations
 and cases without a valid scalar comparison need separate engineering
 review. Do not infer a design force from equipment mass alone.
+
+### Refrigerant risers
+
+[Oregon SAM 25-01](https://www.oregon.gov/bcd/codes-stand/Documents/sam-25-01-refrigerant-pipe-shaft.pdf#page=2)
+discusses 2025 OMSC §1109.2.5 and changes the §1101.1.1 design basis for an
+elected alternate. The [six checks](Refrigerant.lean) evaluate only the
+route named in the record. Failure of one route leaves the others open.
+The tested route uses the alternate's discussion of ASHRAE 15-2024
+Addendum a. Require independent confirmation of applicability and the
+actual design review before relying on it. The implementation does not
+add a general fourth exception to the Oregon code.
+
+Run the [synthetic review](../../tools/fixtures/building/refrigerant.json)
+to get six cited findings. Remove the flag to inspect the private geometry
+trace. The fixture uses invented quantities and a synthetic allowance.
+
+```sh
+dist/ifc-env/bin/python tools/building_ifc.py tools/fixtures/building/refrigerant.ifc tools/fixtures/building/refrigerant.json --qualitative
+```
+
+Key `refrigerantReviews` by the GlobalId of an `IfcDistributionSystem`
+classified as `REFRIGERATION`. Supply the standard evidence fields for
+`2025 OMSC`, plus `recordRef`, `recordConfirmed`, `inventoryConfirmed`,
+`route`, `segment`, `assemblies`, `assembliesConfirmed` and `surveyErrorUm`.
+The system's occurrence set `OregonRefrigerantReview` must match the
+`RecordRef` identifier and `Route` label. All other properties below are
+IFC booleans except the two integer masses. An absent property carries no
+affirmative evidence.
+
+| Route | Lean check | Additional occurrence properties |
+| --- | --- | --- |
+| rated | shaftRated | Enclosed, RatingVerified (including OSSC §713 review) |
+| water | shaftWater | WaterRefrigerant |
+| charge | shaftCharge | DirectSystem, ChargeMg, LimitMg |
+| exterior | shaftExterior | Exterior, OutdoorVent |
+| tested | a2lStandard | Elected, A2l, StandardVerified plus manifest methodConfirmed |
+| tested | shaftTested | Same evidence plus PipeOnly, Continuous, AllJoints, TestVerified for the §9.13 review |
+
+The system must contain exactly the identified straight vertical circular
+sweep. Each floor/ceiling assembly must be represented once as a rectangular
+`IfcSlab` of type `FLOOR`. Reconcile every slab ID against `assemblies`.
+These gross envelopes represent the assemblies even where a penetration
+uses a void. The reviewer confirms that geometry represents actual
+crossings. Include combined relative error in micrometres. Count only
+full crossings within the envelope as definite. Partial or marginal
+intersections contribute to the possible count. Lean screens the shaft
+route when at least two crossings are definite, returns review if the
+trigger is uncertain and treats a lower possible count as inapplicable.
+The elected design standard has a separate scope. This profile cannot
+resolve elbows, segmented floors, offsets, firestopping or shaft ratings.
+
+For `charge`, supply `occupiedSpaceErrorsUm3` keyed by every occupied
+space traversed. Account for all other model spaces in `excludedSpaces`
+with private reasons. Confirm the classification and completeness with
+`spaceInventoryConfirmed`. The adapter checks overlap and measures
+rectangular room volumes. Identify the room used for the independent
+Table 1103.1 lookup in `limitSpace` and confirm its allowance with
+`limitConfirmed`. Provide absolute errors in milligrams in `errors.chargeMg`
+and `errors.limitMg`. Lean compares the selected room against the other
+volumes, then compares the largest possible charge to the smallest
+supported allowance. Overlapping bounds that could affect either decision
+require review. The public notice omits the room list and quantities.
 
 ### Mechanical pipe supports
 
