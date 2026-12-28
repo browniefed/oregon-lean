@@ -4,6 +4,8 @@ import csv
 from pathlib import Path
 
 ADVICE = {
+    "pdxFireGrade": "Review regrading the affected segments or lengthening the horizontal run. Verify transitions and any sprinkler-based approval with Portland Fire & Rescue.",
+    "yamhillFireGrade": "Review a shallower route or longer run with the local fire official before construction.",
     "pdxHydrantWidth": "Widen the clear drivable strip near the hydrant, keeping shoulders separate. Confirm the layout with the fire official.",
     "pdxDeadEndWidth": "Widen the narrowest clear section. Recheck the turnaround and other access requirements.",
     "pdxGateWidth": "Move posts or adjust gate travel to restore the clear opening. Recheck the turning path from both directions.",
@@ -125,7 +127,15 @@ def explain(finding, item, sources, facts):
         or rule
         in ("nailThickness", "nailExtension", "shieldThickness", "shieldExtension")
         or rule in ("cleanoutPath", "cleanoutFront", "cleanoutExtension")
-        or rule.startswith(("pdx", "loft", "applianceRoute", "applianceOpening"))
+        or rule
+        in (
+            "pdxHydrantWidth",
+            "pdxDeadEndWidth",
+            "pdxLaneSigns",
+            "pdxGateWidth",
+            "pdxGateMotion",
+        )
+        or rule.startswith(("loft", "applianceRoute", "applianceOpening"))
         or rule in ("atticFloorWidth", "underfloorLining")
     ):
         result["basis"] = {"US": "US customary", "SI": "SI"}[facts["unitBasis"]]
@@ -137,6 +147,39 @@ def explain(finding, item, sources, facts):
             f"The proposed load of {value} ± {error} N stays within the 5% increase "
             "even at the lowest supported existing load. Capacity needs a separate check."
         )
+    elif unit == "steepSegments":
+        grade = spec["grade"]
+        cap = grade["maxPercent"]
+        if failed:
+            index = grade["failed"][0]
+            segment = grade["firstFailure"]
+            rise, run = (quantity(segment[k], "um") for k in ("riseUm", "runUm"))
+            result["why"] = (
+                f'The survey shows {value} of {grade["segmentCount"]} segments above {cap}% even with uncertainty. '
+                f"Segment {index} changes elevation by {rise} over a horizontal run of {run}."
+            )
+            if grade["uncertain"]:
+                result[
+                    "why"
+                ] += " Other segments have unresolved measurement uncertainty."
+            target = segment["targetRiseUm"]
+            if target is not None:
+                result["target"] = (
+                    f"Segment {index} elevation change at most {quantity(target,'um')} at the same horizontal run."
+                )
+                result["change"] = (
+                    f"Reduce that change by {quantity(segment['riseUm']-target,'um')} and recheck adjoining segments."
+                )
+            else:
+                result["change"] = (
+                    "Reduce survey uncertainty or re-evaluate the run before setting a target."
+                )
+            result["failedSegments"] = grade["failed"]
+            result["uncertainSegments"] = grade["uncertain"]
+        else:
+            result["why"] = (
+                f'All {grade["segmentCount"]} surveyed segments stay at or below {cap}% including uncertainty.'
+            )
     elif rule == "pdxGateMotion":
         result["why"] = (
             "The documented gate movement falls outside the horizontal swing and slide options."

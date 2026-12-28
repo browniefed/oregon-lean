@@ -1169,16 +1169,122 @@ class Building(unittest.TestCase):
         )["locators"]
         self.assertEqual(
             {r for row in records for r in row["rules"]},
-            {case["rule"] for case, _ in tests},
+            {case["rule"] for case, _ in tests} | {"pdxFireGrade", "yamhillFireGrade"},
         )
         self.assertTrue(all(row["gap"] and row["sha256"] for row in records))
+
+    def test_fire_grades(self):
+        base = {
+            "rule": "pdxFireGrade",
+            "edition": "2026 PFC",
+            "unit": "steepSegments",
+            "subject": "Survey A",
+            "evidenceRef": "Private source",
+            "coverageConfirmed": True,
+            "scopeConfirmed": True,
+            "exceptionsCleared": True,
+            "measured": 0,
+            "uncertainty": 0,
+        }
+        profile = {
+            "jurisdiction": "Portland, OR",
+            "kind": "road",
+            "modification": "none",
+            "adoptionConfirmed": True,
+            "profileConfirmed": True,
+            "gradeApproval": False,
+        }
+        county = dict(base, rule="yamhillFireGrade", edition="2025 OFC")
+        yamhill = dict(profile, jurisdiction="Yamhill County, OR")
+
+        def seg(rise, run=1000000, e=0, r=0):
+            return {"riseUm": rise, "runUm": run, "riseErrorUm": e, "runErrorUm": r}
+
+        cases = []
+        for facts, evidence, percent in [
+            (base, profile, 15),
+            (base, dict(profile, kind="intersection"), 6),
+            (base, dict(profile, kind="turnaround"), 6),
+            (base, dict(profile, gradeApproval=True, sprinklerApproved=True), 18),
+            (county, yamhill, 10),
+        ]:
+            bound = percent * 10000
+            for segments, expect in [
+                ([seg(bound)], MET),
+                ([seg(bound + 1)], FAIL),
+                ([seg(bound - 1, e=1)], MET),
+                ([seg(bound, e=1)], REVIEW),
+                ([seg(bound + 1, e=1)], REVIEW),
+                ([seg(bound + 2, e=1)], FAIL),
+                ([seg(bound, r=1)], REVIEW),
+                ([seg(0, 1, r=1)], REVIEW),
+                ([seg(1, 0)], REVIEW),
+                ([seg(bound + 1), seg(0, 0)], REVIEW),
+                ([seg(0), seg(bound, e=1), seg(bound + 1)], FAIL),
+                ([], MISSING),
+                (None, MISSING),
+            ]:
+                cases.append(
+                    (dict(facts, fireProfile=dict(evidence, segments=segments)), expect)
+                )
+        for facts, fields, expected in [
+            (base, dict(profile, adoptionConfirmed=False), REVIEW),
+            (base, dict(profile, modification=None), MISSING),
+            (base, dict(profile, kind="curve"), REVIEW),
+            (base, dict(profile, profileConfirmed=False), MISSING),
+            (base, dict(profile, gradeApproval=None), MISSING),
+            (base, dict(profile, gradeApproval=True), MISSING),
+            (base, dict(profile, gradeApproval=True, sprinklerApproved=False), REVIEW),
+            (
+                base,
+                dict(
+                    profile,
+                    kind="intersection",
+                    gradeApproval=True,
+                    sprinklerApproved=True,
+                ),
+                REVIEW,
+            ),
+            (county, dict(yamhill, gradeApproval=True, sprinklerApproved=True), REVIEW),
+            (county, dict(yamhill, kind="turnaround"), REVIEW),
+            (county, profile, "inapplicable"),
+            (base, yamhill, "inapplicable"),
+            (dict(base, edition="2025 OFC"), profile, REVIEW),
+            (dict(base, coverageConfirmed=False), profile, MISSING),
+        ]:
+            cases.append(
+                (dict(facts, fireProfile=dict(fields, segments=[seg(0)])), expected)
+            )
+        results = query({"action": "building", "facts": [f for f, _ in cases]})[
+            "findings"
+        ]
+        self.assertEqual(len(results), len(cases))
+        for finding, (f, expected) in zip(results, cases):
+            with self.subTest(case=f):
+                self.assertEqual(finding["status"], expected)
+                if expected in (MET, FAIL):
+                    grade = finding["spec"]["grade"]
+                    self.assertEqual(finding["measured"], len(grade["failed"]))
+                    if len(f["fireProfile"]["segments"]) == 3:
+                        self.assertEqual(grade["failed"], [3])
+                        self.assertEqual(grade["uncertain"], [2])
+                else:
+                    self.assertIsNone(finding["measured"])
+                    self.assertIsNone(finding["spec"]["limit"])
+        examples = [
+            dict(base, fireProfile=dict(profile, segments=[s]))
+            for s in [seg(150010, e=2, r=1), seg(400000, e=160000)]
+        ]
+        out = query({"action": "buildingReport", "facts": examples})["findings"]
+        self.assertIn("149.997 mm", out[0]["target"])
+        self.assertNotIn("target", out[1])
 
     def test_register(self):
         with (DATA.parents[2] / "audit/building-checks.csv").open() as f:
             registry = [
                 row for row in csv.DictReader(f) if row["status"] == "experimental"
             ]
-        self.assertEqual(len(registry), 61)
+        self.assertEqual(len(registry), 63)
         self.assertEqual(set(ADVICE), {r["rule"] for r in registry})
         examples = [{"rule": row["rule"], "subject": "inventory"} for row in registry]
         result = query({"action": "building", "facts": examples})
@@ -1541,6 +1647,65 @@ class IFC(unittest.TestCase):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
         self.path = Path(folder.name) / "example.ifc"
+
+    def test_ifc_grade_profile(self):
+        path = DATA / "grade.ifc"
+        src = path.read_text()
+        self.manifest = json.loads(path.with_suffix(".json").read_text())
+        entry = self.manifest["fireProfiles"][PANEL]
+        entry.update(source="SECRET", segments=[], measured=0)
+        report = review(path, self.manifest, findings_only=True)
+        self.assertNotIn("SECRET", json.dumps(report))
+        self.assertNotIn(PANEL, json.dumps(report))
+        failure = report["findings"][0]
+        self.assertEqual(failure["failedSegments"], [2])
+        self.assertIn("150 mm", failure["target"])
+        self.assertIn("10 mm", failure["change"])
+        facts, trace = extract(path, self.manifest)
+        self.assertEqual(
+            trace["fireProfiles"][PANEL][1], ["-3600000", "4000000", "5750000"]
+        )
+        segments = facts[0]["fireProfile"]["segments"]
+        self.assertEqual([s["runUm"] for s in segments], [5000000, 1000000, 10000000])
+        self.assertEqual([s["riseUm"] for s in segments], [750000, 160000, 590000])
+        metric = (
+            src.replace(".MILLI.", "$")
+            .replace("3000.,4000.,750.", "3.,4.,0.75")
+            .replace("3000.,5000.,590.", "3.,5.,0.59")
+            .replace("3000.,15000.,0.", "3.,15.,0.")
+        )
+        self.assertEqual(
+            self.changed(metric)[0][0]["fireProfile"]["segments"], segments
+        )
+        cases = []
+
+        def check(text, expected):
+            facts, _ = self.changed(text)
+            cases.append((facts[0], expected))
+            return facts[0]["fireProfile"].get("segments")
+
+        check(src.replace("590.", "600."), MET)
+        check(src.replace("590.", "599.999"), FAIL)
+        check(src.replace("590.", "600.0001"), MET)
+        check(src.replace("590.", "599.9999"), REVIEW)
+        rounded = check(src.replace("3000.,5000.,590.", "3001.,5000.,590."), FAIL)
+        self.assertEqual(rounded[1]["runErrorUm"], 1)
+        check(src.replace("5000.,590.", "4000.,590."), REVIEW)
+        check(src.replace("5000.,590.", "5000."), MISSING)
+        check(src.replace("Curve3D", "Curve2D"), MISSING)
+        check(src.replace("#16,#7,#8", "#16,#8,#7"), MISSING)
+        entry.update(gradeApproval=True, sprinklerApproved=True)
+        check(src, MET)
+        entry.update(
+            rule="yamhillFireGrade",
+            edition="2025 OFC",
+            jurisdiction="Yamhill County, OR",
+            gradeApproval=False,
+        )
+        check(src, FAIL)
+        del entry["riseErrorUm"]
+        check(src, MISSING)
+        self.assertEqual(statuses([f for f, _ in cases]), [s for _, s in cases])
 
     def test_portland_access_ifc(self):
         path = DATA / "fire.ifc"

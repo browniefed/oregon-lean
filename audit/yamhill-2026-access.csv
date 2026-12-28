@@ -1,0 +1,5 @@
+identifier,page,printedPage,topic,rules,gap
+503.2.1,1,1,Ordinary commercial road,fireRoadWidth fireRoadHeight,Confirm local modifications and vegetation plus hydrants and aerial apparatus
+D103.2,1,1,Ordinary access road slope,yamhillFireGrade,Reconfirm the May 2026 county form and local input for steep sites
+D103.4,1,1,Turnaround,,Confirm rural alternate approvals
+D103.5,1,1,Gate,,Verify any required locking and emergency devices

@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | Sixty-one experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | Sixty-three experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and five additional checks on supplied facts. | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -653,6 +653,50 @@ A plan projection alone cannot establish which road serves a hydrant or sign.
   need review. Confirm gate classification and any reduction independently.
   For a reduced single gate, verify no turn is required within 30 ft on
   either approach. Evaluate each divided-road gate separately.
+
+### Fire access grades
+
+```sh
+dist/ifc-env/bin/python tools/building_ifc.py tools/fixtures/building/grade.ifc tools/fixtures/building/grade.json --findings-only
+```
+
+Use one [fireProfiles entry](../../tools/fixtures/building/grade.json) per
+longitudinal survey. Key it by IfcAnnotation GlobalId with ObjectType
+`FireAccessProfile` and a single Axis / Curve3D IfcPolyline. The export must
+include every grade break in order as an XYZ station in the supported project
+context. Nested upright cardinal placements are supported. Segment headings
+can be diagonal. Split the survey when the road classification or approval
+changes. A reviewer must confirm that each straight segment follows the
+actual grade and that the requested profiles cover the intended road.
+An interpolated curve, endpoints alone on a varying grade, a cross slope or
+an elevation from a nearby model element cannot establish that fact.
+
+Set `profileConfirmed` and `coverageConfirmed` only after that review.
+This comparison depends on the nominated survey alone. Physical obstruction
+coverage is separate. Supply `riseErrorUm` and `runErrorUm` for differences
+between consecutive stations, including survey, modeling and coordinate
+precision. The reader takes the absolute vertical difference and horizontal
+plan distance. It adds one micrometre of uncertainty for each dimension
+truncated to whole micrometres. A vertical or duplicate pair needs review.
+
+For [Portland Exhibit B, page 29](https://efiles.portlandoregon.gov/record/18133808/file/document/#page=29)
+confirm the local adoption as above. Use separate profiles for intersections
+and turnarounds. An approved increase for an ordinary road also requires an
+approved automatic sprinkler installation. The
+[Yamhill branch](../../audit/yamhill-2026-access.csv) covers ordinary roads
+under the [May 2026 fire agencies form](https://www.yamhillcounty.gov/DocumentCenter/View/20312/Fire-Dept-Driveway-Inspection-Form-PDF).
+The December 28, 2026 download matched the registered hash. Verify the
+applicable revision with the local authority.
+Check site slope and any alternate design with that authority separately.
+
+[Lean](Fire.lean) compares each interval by integer cross multiplication.
+The whole profile meets the selected grade only if every upper bound fits.
+One definite failure suffices even if another segment needs remeasurement.
+Otherwise an interval spanning the threshold goes to review. The example
+ends at its starting elevation, yet segment 2 drops 160 mm over a 1,000 mm
+run. With the supplied Portland assumptions it needs a 10 mm reduction
+in absolute elevation change at the same run. Recheck adjacent grades,
+drainage, vertical curves and apparatus approach angles after any adjustment.
 
 ### Parking and straight paths
 

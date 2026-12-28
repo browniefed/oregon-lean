@@ -2241,6 +2241,83 @@ def fire_access_facts(entries, products, boxes, scale, context, surveyed):
     return facts, details
 
 
+def fire_stations(obj, scale, context):
+    """Ordered world XYZ in µm. Only the nominated survey curve is nonphysical."""
+    require(
+        obj.is_a("IfcAnnotation")
+        and obj.ObjectType == "FireAccessProfile"
+        and obj.ObjectPlacement
+        and obj.Representation,
+        "identify a placed grade profile",
+    )
+    (rep,) = obj.Representation.Representations
+    (curve,) = rep.Items
+    require(
+        rep.ContextOfItems == context
+        and rep.RepresentationIdentifier == "Axis"
+        and rep.RepresentationType == "Curve3D"
+        and curve.is_a("IfcPolyline"),
+        "supply one 3D axis polyline",
+    )
+    x, y, z, turns = placed_frame(obj.ObjectPlacement, scale, 0, 0, 0, 0)
+    stations = []
+    for point in curve.Points:
+        dx, dy, dz = (Fraction(str(n)) * scale for n in point.Coordinates)
+        dx, dy = rotate(dx, dy, turns)
+        stations.append((x + dx, y + dy, z + dz))
+    require(len(stations) >= 2, "profile requires at least two 3D stations")
+    return stations
+
+
+def fire_grade_facts(entries, profiles, confirmed):
+    facts = []
+    for guid, a in sorted(entries.items()):
+        rule = a.get("rule")
+        require(
+            rule in ("pdxFireGrade", "yamhillFireGrade"),
+            "select the fire grade jurisdiction",
+        )
+        profile = {
+            k: a.get(k)
+            for k in (
+                "jurisdiction",
+                "adoptionConfirmed",
+                "modification",
+                "kind",
+                "gradeApproval",
+                "sprinklerApproved",
+                "profileConfirmed",
+            )
+        }
+        fact = base_fact(a, guid, rule, "steepSegments", confirmed)
+        fact["fireProfile"] = profile
+        facts.append(fact)
+        if guid not in profiles:
+            fact["coverageConfirmed"] = False
+            continue
+        rise_error, run_error = a.get("riseErrorUm"), a.get("runErrorUm")
+        if not all(type(n) is int and n >= 0 for n in (rise_error, run_error)):
+            continue
+        segments = []
+        stations = profiles[guid]
+        for i in range(1, len(stations)):
+            x, y, z = stations[i - 1]
+            xx, yy, zz = stations[i]
+            rise = abs(zz - z)
+            squared = (xx - x) ** 2 + (yy - y) ** 2
+            run = isqrt(int(squared))
+            segments.append(
+                {
+                    "riseUm": int(rise),
+                    "runUm": run,
+                    "riseErrorUm": rise_error + int(rise != int(rise)),
+                    "runErrorUm": run_error + int(squared != run * run),
+                }
+            )
+        profile["segments"] = segments
+    return facts
+
+
 def extract(path, assertions):
     import ifcopenshell
 
@@ -2280,6 +2357,8 @@ def extract(path, assertions):
     lots = assertions.get("parkingLots", {})
     aisles = assertions.get("parkingAisles", {})
     fire = assertions.get("fireAccess", {})
+    grades = assertions.get("fireProfiles", {})
+    require(set(grades) <= by_id.keys(), "unknown fire profile ID")
     lofts = assertions.get("sleepingLofts", {})
     protections = assertions.get("pipeProtection", {})
     cleanouts = assertions.get("cleanouts", {})
@@ -2294,18 +2373,22 @@ def extract(path, assertions):
         or cleanouts
         or protections
         or fire
+        or grades
         or lofts,
         "no supported subjects",
     )
     items = assertions.get("equipment", {})
     require(set(items) <= subjects.keys(), "unknown equipment ID")
-    boxes, problems = {}, {}
+    boxes, problems, profiles = {}, {}, {}
     for product in products:
         if product.is_a("IfcSpace") or (
             product.is_a("IfcSpatialStructureElement") and not product.Representation
         ):
             continue
         try:
+            if product.GlobalId in grades and product.is_a("IfcAnnotation"):
+                profiles[product.GlobalId] = fire_stations(product, scale, context)
+                continue
             require(
                 product.is_a("IfcElement")
                 and not product.is_a("IfcFeatureElement")
@@ -2398,6 +2481,7 @@ def extract(path, assertions):
         fire, by_id, boxes, scale, context, surveyed
     )
     facts.extend(access)
+    facts.extend(fire_grade_facts(grades, profiles, confirmed))
     residential, loft_details = loft_facts(
         lofts, by_id, boxes, surveyed, scale, context
     )
@@ -2486,6 +2570,10 @@ def extract(path, assertions):
         "cleanouts": drain_details,
         "pipeProtection": plate_details,
         "fireAccess": fire_details,
+        "fireProfiles": {
+            guid: [[str(n) for n in station] for station in stations]
+            for guid, stations in profiles.items()
+        },
         "sleepingLofts": loft_details,
         "applianceRoutes": route_details,
         "applianceOpenings": aperture_details,

@@ -257,6 +257,8 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | cleanoutPath | 2026 OPSC | Joint width and height along one underfloor path | routes |
 | cleanoutExtension | 2026 OPSC | Length of a verified straight two-way fitting extension | um |
 | cleanoutHeight | 2026 OPSC | Vertical clearance on the cleanout route | um |
+| pdxFireGrade | 2026 PFC | Portland fire access profile | steepSegments |
+| yamhillFireGrade | 2025 OFC | Yamhill County ordinary fire road profile | steepSegments |
 | pdxHydrantWidth | 2026 PFC | Clear width at a hydrant | um |
 | pdxDeadEndWidth | 2026 PFC | Width for a verified dead-end length band | um |
 | pdxLaneSigns | 2026 PFC | Distinct sides with fire lane signs | sides |
@@ -276,6 +278,24 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | energyCredits | 2025 OEESC | Single-use table row selected by `useType` and `climateZone` | credits |
 | gravityLoad | 2025 OSSC (April 2026) | Proposed design gravity force on one existing element | N |
 | roofLayerWeight | 2025 OSSC (April 2026) | Second covering weight, exception cap only | milli-lb/ft2 |
+
+For [fire access grades](Oregon/Building/README.md#fire-access-grades)
+use a nested `fireProfile` object and the usual top-level evidence fields.
+Supply `jurisdiction` as `Portland, OR` or `Yamhill County, OR` matching
+the selected rule, `adoptionConfirmed`, `profileConfirmed` and
+`modification` of `none` for no separate modification. Set `kind` to
+`road` or, for Portland, `intersection` or `turnaround`. Explicitly supply
+`gradeApproval`. True selects an increased limit only for a Portland road
+with `sprinklerApproved` true. An unresolved approval requires review.
+
+Each entry of `fireProfile.segments` supplies four nonnegative integers in
+micrometres, `riseUm` (absolute change), `runUm` (horizontal distance),
+`riseErrorUm` and `runErrorUm`. Lean derives `measured` as the count of
+definite exceedances with limit zero. The measurement errors are applied
+inside each segment. The private `spec.grade` gives the selected
+`maxPercent`, segment count, one-based `failed` and `uncertain` indices and
+the first failing segment with its `targetRiseUm` when attainable at fixed run.
+Check `status` first. Unresolved profiles can return review without counts.
 
 For [Portland fire access](Oregon/Building/README.md#portland-fire-access)
 use `unitBasis` of `US` and a nested `fireAccess` object with `city` of

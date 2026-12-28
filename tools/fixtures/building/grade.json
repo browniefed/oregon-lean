@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "coverageConfirmed": true,
+  "sha256": "28182006d497021b51bb1f9934228f19e73ddf92749c818470874076641698df",
+  "fireProfiles": {
+    "0000000000000000000010": {
+      "rule": "pdxFireGrade",
+      "source": "Synthetic longitudinal survey",
+      "edition": "2026 PFC",
+      "jurisdiction": "Portland, OR",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "adoptionConfirmed": true,
+      "profileConfirmed": true,
+      "kind": "road",
+      "gradeApproval": false,
+      "modification": "none",
+      "riseErrorUm": 0,
+      "runErrorUm": 0
+    }
+  }
+}

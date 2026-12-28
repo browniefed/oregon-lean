@@ -192,6 +192,12 @@ def inventory(request):
     for area, name, filename, source_rule in [
         (
             "fire",
+            "Yamhill fire agencies May 2026",
+            "yamhill-2026-access.csv",
+            "fireRoadWidth",
+        ),
+        (
+            "fire",
             "Portland 2026 Exhibit B access",
             "pfc-2026-access.csv",
             "pdxHydrantWidth",

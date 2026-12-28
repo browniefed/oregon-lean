@@ -10,6 +10,7 @@ namespace Oregon.Building
 open Lean
 
 inductive Rule where
+  | pdxFireGrade | yamhillFireGrade
   | pdxHydrantWidth | pdxDeadEndWidth | pdxLaneSigns | pdxGateWidth | pdxGateMotion
   | loftRungWidth | loftPitchMin | loftPitchMax | loftPitchSpread | loftIncline | loftRungRating
   | loftFloorArea | loftHighArea | loftBelow | loftHeadroom | loftRoomShare
@@ -43,6 +44,14 @@ def inches (n : Nat) := n * 25400
 /-- Each rule selects a single branch. Scope confirmation includes the entire
 printed scope below. A threshold is never supplied by the geometry adapter. -/
 def spec : Rule → Spec
+  | .pdxFireGrade => ⟨"2026 PFC", "D103.2",
+    "Portland fire access profile, absolute longitudinal grade at every surveyed segment",
+    "Cross slope, transition angles, local modifications and unrecorded grade breaks",
+    "steepSegments", 0, true⟩
+  | .yamhillFireGrade => ⟨"2025 OFC", "D103.2, Yamhill County fire agencies inspection form",
+    "Ordinary road under the Yamhill County May 2026 form, absolute longitudinal grade",
+    "Site slope, approvals, cross slope, turnarounds, intersections and other authorities",
+    "steepSegments", 0, true⟩
   | .pdxHydrantWidth => ⟨"2026 PFC", "D103.1",
     "Clear width of a Portland hydrant road excluding shoulders, US basis",
     "Official modifications, grade, turns, parking and hydrant operation", "um", 0, false⟩
@@ -306,6 +315,7 @@ structure Facts where
   measured : Option Nat := none
   uncertainty : Option Nat := none
   fireAccess : Option Fire.Access := none
+  fireProfile : Option Fire.Profile := none
   ladder : Option Residential.Ladder := none
   loft : Option Residential.Loft := none
   amendmentConfirmed : Option Bool := none
@@ -656,7 +666,17 @@ def fireSelection (f : Facts) : Fire.Selection :=
       else if (a.motion.bind Fire.motionValue).isNone then .review else .limit 1
     | _ => .outside
 
+def Rule.grade (r : Rule) : Bool := r == .pdxFireGrade || r == .yamhillFireGrade
+
+def gradeFacts (f : Facts) : Facts :=
+  let count := do
+    let p ← f.fireProfile
+    let .limit percent := Fire.gradeLimit (f.rule == Rule.pdxFireGrade) p | none
+    return Fire.failures percent (← p.segments)
+  { f with measured := count, uncertainty := some 0 }
+
 def fireFacts (f : Facts) : Facts :=
+  if f.rule.grade then gradeFacts f else
   match f.rule, f.fireAccess with
   | .pdxGateMotion, some a =>
     { f with measured := a.motion.bind Fire.motionValue, uncertainty := some 0 }
@@ -823,7 +843,29 @@ def specialSpaceStop (f : Facts) : Option (Stop × String) :=
     some (.missing, "Verify the full rear service strip.")
   else none
 
+def gradeStop (f : Facts) : Option (Stop × String) := Id.run do
+  let some p := f.fireProfile | return some (.missing, "Supply the fire access grade profile.")
+  match Fire.gradeLimit (f.rule == Rule.pdxFireGrade) p with
+  | .missing => return some (.missing, "Confirm jurisdiction, adoption, road type and grade approvals.")
+  | .outside => return some (.outside, "The survey is outside the selected fire jurisdiction.")
+  | .review => return some (.review, "Resolve local adoption, road classification and any special grade approval.")
+  | .limit percent =>
+    let some xs := p.segments | return some (.missing, "Supply all grade breaks.")
+    if p.profileConfirmed != some true || xs.isEmpty then
+      return some (.missing, "Verify a complete longitudinal survey with every change of grade.")
+    if xs.any (fun s => s.runUm ≤ s.runErrorUm) then
+      return some (.review, "Each segment needs a positive horizontal run throughout its uncertainty interval.")
+    if f.coverageConfirmed != some true then
+      return some (.missing, "Confirm coverage of the full profile.")
+    if f.measured != some (Fire.failures percent xs) || f.uncertainty != some 0 then
+      return some (.review, "Use the violation count computed from the profile.")
+    if Fire.failures percent xs == 0 && Fire.unresolved percent xs then
+      let n := xs.findIdx (Fire.Segment.uncertain percent) + 1
+      return some (.review, s!"The survey uncertainty for segment {n} straddles the {percent}% grade limit.")
+    return none
+
 def fireStop (f : Facts) : Option (Stop × String) := Id.run do
+  if f.rule.grade then return gradeStop f
   if !f.rule.pdxFire then return none
   let some a := f.fireAccess | return some (.missing, "Supply local fire access evidence.")
   if a.city.isNone || a.adoptionConfirmed.isNone || a.modification.isNone || f.unitBasis.isNone then
@@ -1279,7 +1321,7 @@ def report (facts : Array Facts) : Except String Json := do
     let (status, reason) := evaluate f
     let metadata := if f.rule.accessCheck && (routeStop f).isSome then
       toJson (spec f.rule) else toJson (selectedSpec f)
-    let metadata := if ((f.rule.protection || f.rule.loftCheck || f.rule.pdxFire) && (gate f).isSome) ||
+    let metadata := if ((f.rule.protection || f.rule.loftCheck || f.rule.pdxFire || f.rule.grade) && (gate f).isSome) ||
         (cleanoutStop f).isSome || (f.rule.limited && (specialSpaceStop f).isSome) ||
         (f.rule == Rule.dedicatedHeight && (dedicatedStop f).isSome) ||
         (f.rule == Rule.gravityLoad && (gate f).isSome) ||
@@ -1294,7 +1336,21 @@ def report (facts : Array Facts) : Except String Json := do
       (metadata.setObjVal! "widthUm" (toJson required.widthUm)).setObjVal!
         "heightUm" (toJson required.heightUm)
       else metadata
-    let countHidden := f.rule.passage && (gate f).isSome
+    let metadata := if f.rule.grade && (gate f).isNone then
+      let p := f.fireProfile.getD {}
+      let xs := p.segments.getD []
+      match Fire.gradeLimit (f.rule == Rule.pdxFireGrade) p with
+      | .limit percent =>
+        let indices := fun test => xs.zipIdx.filterMap fun (s, i) =>
+          if (test : Fire.Segment → Bool) s then some (i+1) else none
+        metadata.setObjVal! "grade" (Json.mkObj [
+          ("maxPercent", toJson percent), ("segmentCount", toJson xs.length),
+          ("firstFailure", Fire.firstFailure percent xs),
+          ("failed", toJson (indices (Fire.Segment.steep percent))),
+          ("uncertain", toJson (indices (Fire.Segment.uncertain percent)))])
+      | _ => metadata
+      else metadata
+    let countHidden := (f.rule.passage || f.rule.grade) && (gate f).isSome
     Json.mkObj [("subject", toJson f.subject), ("rule", toJson f.rule),
       ("spec", metadata), ("status", toJson status), ("reason", toJson reason),
       ("measured", if countHidden then Json.null else toJson f.measured),

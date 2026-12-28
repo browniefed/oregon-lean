@@ -91,4 +91,112 @@ def motionValue (motion : String) : Option Nat :=
   else if ["lift", "pivotVertical", "rolling", "revolving", "folding"].contains motion then some 0
   else none
 
+
+/-- Absolute elevation change and horizontal distance between successive grade breaks.
+Errors bound the differences, not individual coordinates. -/
+structure Segment where
+  riseUm : Nat
+  runUm : Nat
+  riseErrorUm : Nat
+  runErrorUm : Nat
+  deriving FromJson, ToJson
+
+structure Profile where
+  jurisdiction : Option String := none
+  adoptionConfirmed : Option Bool := none
+  modification : Option String := none
+  kind : Option String := none
+  gradeApproval : Option Bool := none
+  sprinklerApproved : Option Bool := none
+  profileConfirmed : Option Bool := none
+  segments : Option (List Segment) := none
+  deriving FromJson, ToJson
+
+/-- Portland Exhibit B p29 and May 2026 Yamhill fire agencies form p1.
+The Yamhill branch is confined to ordinary roads. Neither source establishes a
+relaxation for intersections or turnarounds in this implementation. -/
+def gradeLimit (portland : Bool) (p : Profile) : Selection :=
+  if p.jurisdiction.isNone || p.adoptionConfirmed.isNone || p.modification.isNone then .missing
+  else if p.jurisdiction != some (if portland then "Portland, OR" else "Yamhill County, OR") then .outside
+  else if p.adoptionConfirmed != some true || p.modification != some "none" then .review
+  else if p.kind.isNone || p.gradeApproval.isNone then .missing
+  else if !portland then
+    if p.kind == some "road" && p.gradeApproval == some false then .limit 10 else .review
+  else if p.kind == some "intersection" || p.kind == some "turnaround" then
+    if p.gradeApproval == some false then .limit 6 else .review
+  else if p.kind != some "road" then .review
+  else if p.gradeApproval == some false then .limit 15
+  else if p.sprinklerApproved.isNone then .missing
+  else if p.gradeApproval == some true && p.sprinklerApproved == some true then .limit 18
+  else .review
+
+theorem higher_grade_approval (portland : Bool) (p : Profile)
+    (h : gradeLimit portland p = .limit 18) :
+    portland = true ∧ p.gradeApproval = some true ∧ p.sprinklerApproved = some true := by
+  unfold gradeLimit at h
+  repeat' first | contradiction | split at h
+  all_goals simp_all
+
+/-- Compare by cross multiplication. Never compare a rounded percent. -/
+def Segment.clear (percent : Nat) (s : Segment) : Bool :=
+  decide (100 * (s.riseUm + s.riseErrorUm) ≤ percent * (s.runUm - s.runErrorUm))
+
+def Segment.steep (percent : Nat) (s : Segment) : Bool :=
+  decide (percent * (s.runUm + s.runErrorUm) < 100 * (s.riseUm - s.riseErrorUm))
+
+def Segment.uncertain (percent : Nat) (s : Segment) : Bool :=
+  !s.clear percent && !s.steep percent
+
+theorem clear_sound (s : Segment) (percent rise run : Nat) (h : s.clear percent)
+    (hr : rise ≤ s.riseUm + s.riseErrorUm) (hd : s.runUm - s.runErrorUm ≤ run) :
+    100 * rise ≤ percent * run := by
+  simp [Segment.clear] at h
+  exact Nat.le_trans (Nat.mul_le_mul_left 100 hr) (Nat.le_trans h (Nat.mul_le_mul_left percent hd))
+
+theorem steep_sound (s : Segment) (percent rise run : Nat) (h : s.steep percent)
+    (hr : s.riseUm - s.riseErrorUm ≤ rise) (hd : run ≤ s.runUm + s.runErrorUm) :
+    percent * run < 100 * rise := by
+  simp [Segment.steep] at h
+  exact Nat.lt_of_le_of_lt (Nat.mul_le_mul_left percent hd)
+    (Nat.lt_of_lt_of_le h (Nat.mul_le_mul_left 100 hr))
+
+def failures (percent : Nat) (xs : List Segment) :=
+  xs.countP (Segment.steep percent)
+
+def unresolved (percent : Nat) (xs : List Segment) :=
+  xs.any (Segment.uncertain percent)
+
+/-- Passing a complete profile implies every segment passes, independent of
+the relative lengths or the net elevation change. -/
+theorem every_segment (percent : Nat) (xs : List Segment)
+    (hf : failures percent xs = 0) (hu : unresolved percent xs = false)
+    (s : Segment) (hs : s ∈ xs) : s.clear percent := by
+  simp [failures, List.countP_eq_zero] at hf
+  simp [unresolved] at hu
+  have h := hu s hs
+  simpa [Segment.uncertain, hf s hs] using h
+
+/-- Largest whole-micrometre elevation change at the same run and uncertainty.
+A negative allowance needs a new survey or a longer run. -/
+def Segment.target (percent : Nat) (s : Segment) : Option Nat :=
+  let allowance := percent * (s.runUm - s.runErrorUm) / 100
+  if s.riseErrorUm ≤ allowance then some (allowance - s.riseErrorUm) else none
+
+theorem target_clear (s : Segment) (percent rise : Nat)
+    (h : s.target percent = some rise) :
+    Segment.clear percent { s with riseUm := rise } := by
+  simp only [Segment.target] at h
+  split at h
+  · rename_i fits
+    cases h
+    simp only [Segment.clear, decide_eq_true_eq, Nat.sub_add_cancel fits]
+    rw [Nat.mul_comm]
+    exact Nat.div_mul_le_self _ _
+  · contradiction
+
+def firstFailure (percent : Nat) (xs : List Segment) : Json :=
+  match xs.find? (Segment.steep percent) with
+  | none => Json.null
+  | some s => (toJson s).setObjVal! "targetRiseUm" (toJson (s.target percent))
+
 end Oregon.Building.Fire
