@@ -202,6 +202,12 @@ use `climateReview`. Supply a separate determination for each HVAC
 system's inventory and for each device capability. A humidistat used
 only for moisture removal does not count toward `additionCount`.
 
+Use `splitReview` for the [2026 split-system checks](Oregon/Building/README.md#split-system-heating).
+For direct JSON use lower camel case and supply `heating` and `cooling`
+for the verified pair. For an exception use `dwellingMm2` with integer
+`value` and `error`. A failed exception identifies the specific outstanding
+conditions in the qualitative notice.
+
 The [refrigerant riser example](Oregon/Building/README.md#refrigerant-risers)
 uses `refrigerantReview` per fact. Its `crossings` object supplies the
 `definite` and `possible` counts. Mass and volume readings each contain
@@ -479,6 +485,10 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | humidistat26 | 2026 ORSC | Humidity controller for active moisture addition | determination |
 | humidityUpper26 | 2026 ORSC | Selectable upper humidity cutoff for moisture addition | determination |
 | humidityLower26 | 2026 ORSC | Selectable lower humidity cutoff for controlled moisture removal | determination |
+| splitOperation26 | 2026 ORSC | Heating and cooling capability of the matched split system | determination |
+| splitFirstStage26 | 2026 ORSC | First heating stage supplied by the split heat pump | determination |
+| splitBackup26 | 2026 ORSC | Design heating source and response when initial heating is insufficient | determination |
+| splitException26 | 2026 ORSC | Prescriptive exception to first-stage heat pump operation in a new dwelling | determination |
 | showerFlow | 2026 OPSC | Single showerhead or body spray flow at its rated test pressure | determination |
 | showerReduction | 2026 OPSC | Conformity of an installed temperature-actuated flow reduction device | determination |
 | showerValve | 2026 OPSC | Use of a flow reduction device as the sole shower temperature safeguard | determination |

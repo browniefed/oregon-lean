@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "sha256": "c8a7d9f1683a453d245f70b6f54f4a5147ca7c29075182651eec6122f784bfd4",
+  "coverageConfirmed": true,
+  "splitReviews": {
+    "0000000000000000000100": {
+      "source": "PRIVATE",
+      "edition": "2026 ORSC",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordRef": "PRIVATE-SPLIT-1",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "prescriptive": true,
+      "condenser": "0000000000000000000120",
+      "coil": "0000000000000000000140",
+      "pairConfirmed": true
+    },
+    "0000000000000000000200": {
+      "source": "PRIVATE",
+      "edition": "2026 ORSC",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordRef": "PRIVATE-SPLIT-2",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "prescriptive": true,
+      "condenser": "0000000000000000000220",
+      "coil": "0000000000000000000240",
+      "pairConfirmed": true
+    },
+    "0000000000000000000300": {
+      "source": "PRIVATE",
+      "edition": "2026 ORSC",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordRef": "PRIVATE-SPLIT-3",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "prescriptive": true,
+      "condenser": "0000000000000000000320",
+      "coil": "0000000000000000000340",
+      "pairConfirmed": true,
+      "basis": "US",
+      "dwellingConfirmed": true,
+      "dwellingSpaces": [
+        "0000000000000000000700"
+      ],
+      "areaErrorMm2": 0,
+      "measuresVerified": true
+    },
+    "0000000000000000000400": {
+      "source": "PRIVATE",
+      "edition": "2026 ORSC",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordRef": "PRIVATE-SPLIT-4",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "prescriptive": true,
+      "condenser": "0000000000000000000420",
+      "coil": "0000000000000000000440",
+      "pairConfirmed": true,
+      "basis": "US",
+      "dwellingConfirmed": true,
+      "dwellingSpaces": [
+        "0000000000000000000700",
+        "0000000000000000000710"
+      ],
+      "areaErrorMm2": 0,
+      "measuresVerified": true
+    }
+  }
+}

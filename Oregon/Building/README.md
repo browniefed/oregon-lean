@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 286 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 290 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and five additional checks on supplied facts. | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -114,8 +114,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-56 stored models with 62 manifests and 15 generated models. Each of the
-286 rules reaches at least one `conditionMet` or `conditionFailed`
+57 stored models with 63 manifests and 15 generated models. Each of the
+290 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Some examples rely on inspection records, product
 ratings and reviewer assertions. This audit measures execution of the
 registered rules. It cannot measure the percentage of each code covered,
@@ -1784,6 +1784,48 @@ Use lower camel case for absolute error keys. For direct JSON, use
 `value` and `error` pairs. Claimed smart or setback exceptions go to
 review. Check supplemental heat, zone and floor coverage, exceptions,
 product certifications and actual control sequences independently.
+
+### Split system heating
+
+The [2026 Chapter 11 checks](Split.lean) separate the [ordinary heating
+sequence](https://www.oregon.gov/bcd/codes-stand/Documents/26orsc-ch11.pdf#page=16)
+from the [elected envelope and measures route](https://www.oregon.gov/bcd/codes-stand/Documents/26orsc-ch11.pdf#page=1).
+The [example](../../tools/fixtures/building/split26.json) contains four
+independent scenarios. The last two claim the same measure count on
+different sides of the dwelling size boundary.
+
+```sh
+dist/ifc-env/bin/python tools/building_ifc.py tools/fixtures/building/split26.ifc tools/fixtures/building/split26.json --qualitative
+```
+
+Key `splitReviews` by the GlobalId of an AIRCONDITIONING
+IfcDistributionSystem with exactly one IfcCondenser and one DXCOOLINGCOIL
+IfcCoil. Nominate the IDs as `condenser` and `coil`, respectively.
+Verify the physical match, outdoor and indoor roles, applicable dwelling
+and installation before setting `pairConfirmed`. Include the common
+review fields, `prescriptive`, `inventoryConfirmed`, `recordRef` and
+`recordConfirmed`. Multi-split systems and indirect connections need
+separate review.
+
+On the system, `OregonSplitReview` supplies the matching `RecordRef`,
+`NewDwelling`, `SplitCooling` and `CoolingOptOut`.
+
+* For ordinary operation, use the system's `FirstStage`, `DesignSource`
+  and `RespondsToShortfall` to document heating priority, the design-day
+  heat source and changeover if the space cannot maintain temperature.
+  Each component's `OregonSplitCapability` supplies `RecordRef`, `Heating`
+  and `Cooling`. Confirm both capabilities for the matched pair.
+* For the exception, document `EnvelopeVerified`, `DuctsInside`,
+  `EquipmentInside`, `ExteriorRoute` and `Measures` on the system.
+  Check all new ductwork, air-handling equipment and appliances.
+  Reconcile any exterior duct election for the same dwelling across
+  separate reviews. Provide `basis` (`US` or `SI`), `dwellingSpaces`,
+  `dwellingConfirmed`, `areaErrorMm2` and `measuresVerified` in the
+  manifest. The adapter uses the same room geometry as the duct checks.
+
+Neither path determines the dwelling's load, the required heat source
+fuel or the eligibility of individual measures. A failed exception
+leaves ordinary operation open for review.
 
 ### Refrigerant risers
 

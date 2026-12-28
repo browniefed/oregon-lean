@@ -517,6 +517,98 @@ class Building(unittest.TestCase):
             )
         self.assertEqual(statuses(cases), expected)
 
+    def test_split(self):
+        cases, expected = [], []
+
+        def check(state, rule="splitException26", **changes):
+            cases.append(
+                {
+                    "rule": rule,
+                    "unit": "determination",
+                    "subject": "PRIVATE",
+                    "edition": "2026 ORSC",
+                    "evidenceRef": "PRIVATE",
+                    "scopeConfirmed": True,
+                    "exceptionsCleared": True,
+                    "coverageConfirmed": True,
+                    "splitReview": {
+                        "recordRef": "PRIVATE",
+                        "recordConfirmed": True,
+                        "inventoryConfirmed": True,
+                        "prescriptive": True,
+                        "newDwelling": True,
+                        "splitCooling": True,
+                        "pairConfirmed": True,
+                        "coolingOptOut": True,
+                        "basis": "US",
+                        "dwellingConfirmed": True,
+                        "dwellingMm2": {"value": 139354560, "error": 0},
+                        "measures": 3,
+                        "measuresVerified": True,
+                        "envelopeVerified": True,
+                        "ductsInside": True,
+                        "equipmentInside": True,
+                        "exteriorRoute": False,
+                        **changes,
+                    },
+                }
+            )
+            expected.append(state)
+
+        for basis, boundary in [("US", 139354560), ("SI", 139400000)]:
+            for delta, error, state in [
+                (0, 0, MET),
+                (1, 0, FAIL),
+                (0, 1, REVIEW),
+                (1, 1, REVIEW),
+                (-1, 1, MET),
+            ]:
+                check(
+                    state,
+                    basis=basis,
+                    dwellingMm2={"value": boundary + delta, "error": error},
+                )
+            check(
+                MET,
+                basis=basis,
+                dwellingMm2={"value": boundary + 1, "error": 0},
+                measures=4,
+            )
+        for key in (
+            "dwellingConfirmed",
+            "measuresVerified",
+            "inventoryConfirmed",
+            "pairConfirmed",
+        ):
+            check(MISSING, **{key: False})
+        for key in (
+            "envelopeVerified",
+            "ductsInside",
+            "equipmentInside",
+            "exteriorRoute",
+        ):
+            check(FAIL, **{key: key == "exteriorRoute"})
+            check(MISSING, **{key: None})
+        check(REVIEW, prescriptive=False)
+        check("inapplicable", newDwelling=False)
+        check("inapplicable", splitCooling=False)
+        check("inapplicable", coolingOptOut=False)
+        check(MISSING, "splitFirstStage26", coolingOptOut=None, firstStage=True)
+        check(REVIEW, "splitFirstStage26", firstStage=True)
+        check(MISSING, "splitBackup26", coolingOptOut=False, designSource=True)
+        check(
+            FAIL,
+            "splitBackup26",
+            coolingOptOut=False,
+            designSource=False,
+            respondsToShortfall=True,
+        )
+        check(MISSING, "splitOperation26", coolingOptOut=False, heating=True)
+        check(
+            FAIL, "splitOperation26", coolingOptOut=False, heating=True, cooling=False
+        )
+        self.assertEqual(statuses(cases), expected)
+
     def test_ducts26(self):
         cases, expected = [], []
 
@@ -6376,7 +6468,7 @@ class Building(unittest.TestCase):
             registry = [
                 row for row in csv.DictReader(f) if row["status"] == "experimental"
             ]
-        self.assertEqual(len(registry), 286)
+        self.assertEqual(len(registry), 290)
         self.assertEqual(set(ADVICE), {r["rule"] for r in registry})
         examples = [{"rule": row["rule"], "subject": "inventory"} for row in registry]
         result = query({"action": "building", "facts": examples})
@@ -9329,6 +9421,57 @@ END-""",
         a["members"].pop()
         check(0, MISSING)
         check(2, MISSING)
+        self.assertEqual(statuses(cases), expected)
+
+    def test_ifc_split(self):
+        path = DATA / "split26.ifc"
+        src = path.read_text()
+        self.manifest = json.loads(path.with_suffix(".json").read_text())
+        for qualitative in (True, False):
+            rows = review(
+                path,
+                self.manifest,
+                qualitative=qualitative,
+                findings_only=not qualitative,
+            )["findings"]
+            self.assertEqual(
+                [r["status"] for r in rows], [MET] * 3 + [FAIL] * 3 + [MET, FAIL]
+            )
+            self.assertIn("Too few", rows[7]["why"])
+            self.assertNotRegex(json.dumps(rows), r"PRIVATE|00000000000000000001")
+            self.assertTrue(rows[6]["source"].endswith("#page=1"))
+            self.assertTrue(rows[1]["source"].endswith("#page=16"))
+            if qualitative:
+                self.assertNotRegex(
+                    json.dumps(rows), r"139354560|requiredMeasures|issues"
+                )
+            else:
+                self.assertEqual(rows[6]["requiredMeasures"], 3)
+                self.assertEqual(rows[7]["requiredMeasures"], 4)
+        cases, expected = [], []
+
+        def check(i, state, old="", new=""):
+            self.assertIn(old, src)
+            facts, _ = self.changed(src.replace(old, new) if old else src)
+            cases.append(facts[i])
+            expected.append(state)
+
+        check(0, MISSING, ".DXCOOLINGCOIL.", ".HYDRONICCOIL.")
+        check(0, MISSING, "OregonSplitCapability", "Missing")
+        check(0, FAIL, "'Heating',$,IFCBOOLEAN(.T.)", "'Heating',$,IFCBOOLEAN(.F.)")
+        check(
+            6,
+            FAIL,
+            "'ExteriorRoute',$,IFCBOOLEAN(.F.)",
+            "'ExteriorRoute',$,IFCBOOLEAN(.T.)",
+        )
+        check(6, FAIL, "9144.,15240.", "9144.,15241.")
+        check(7, MISSING, "6000.,0.,0.", "0.,0.,0.")
+        a = self.manifest["splitReviews"]
+        a[str(300).zfill(22)]["areaErrorMm2"] = 1
+        check(6, REVIEW)
+        a[str(100).zfill(22)]["coil"] = str(240).zfill(22)
+        check(0, MISSING)
         self.assertEqual(statuses(cases), expected)
 
     def test_ifc_ducts26(self):

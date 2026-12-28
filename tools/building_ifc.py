@@ -1729,6 +1729,109 @@ def climate_reviews(entries, model, products, confirmed):
     return facts, details
 
 
+def split_reviews(entries, model, products, scale, context, confirmed):
+    facts, details = [], {}
+    if not entries:
+        return facts, details
+    systems = [
+        s for s in model.by_type("IfcDistributionSystem") if s.GlobalId in entries
+    ]
+    require(
+        len(systems) == len(entries)
+        and {s.GlobalId for s in systems} == entries.keys()
+        and not products.keys() & entries.keys(),
+        "verify split system identities",
+    )
+    fields = dict.fromkeys(
+        (
+            "NewDwelling",
+            "SplitCooling",
+            "CoolingOptOut",
+            "FirstStage",
+            "DesignSource",
+            "RespondsToShortfall",
+            "EnvelopeVerified",
+            "DuctsInside",
+            "EquipmentInside",
+            "ExteriorRoute",
+        ),
+        "IfcBoolean",
+    )
+    fields["Measures"] = "IfcInteger"
+    for system in sorted(systems, key=lambda s: s.GlobalId):
+        guid = system.GlobalId
+        a = entries[guid]
+        trace = details[guid] = {}
+        r = {}
+        try:
+            members = [m for rel in system.IsGroupedBy for m in rel.RelatedObjects]
+            outside = products[a["condenser"]]
+            inside = products[a["coil"]]
+            require(
+                system.PredefinedType == "AIRCONDITIONING"
+                and len(members) == 2
+                and set(members) == {outside, inside}
+                and outside.is_a("IfcCondenser")
+                and inside.is_a("IfcCoil")
+                and inside.PredefinedType == "DXCOOLINGCOIL",
+                "verify a single condenser and indoor DX coil pair",
+            )
+            for m in members:
+                linked = [
+                    rel.RelatingGroup
+                    for rel in m.HasAssignments
+                    if rel.is_a("IfcRelAssignsToGroup")
+                    and rel.RelatingGroup.is_a("IfcDistributionSystem")
+                    and rel.RelatingGroup.PredefinedType == "AIRCONDITIONING"
+                ]
+                require(linked == [system], "resolve multiple split system assignments")
+            info, _ = inspection_record(
+                system, "OregonSplitReview", a["recordRef"], fields, trace
+            )
+            r = dict(
+                info,
+                recordRef=a["recordRef"],
+                recordConfirmed=a.get("recordConfirmed"),
+                inventoryConfirmed=a.get("inventoryConfirmed"),
+                pairConfirmed=a.get("pairConfirmed"),
+                prescriptive=a.get("prescriptive"),
+                basis=a.get("basis"),
+                dwellingConfirmed=a.get("dwellingConfirmed"),
+                measuresVerified=a.get("measuresVerified"),
+            )
+            if r.get("coolingOptOut") is True:
+                areas = duct_spaces(
+                    a["dwellingSpaces"], products, scale, context, trace
+                )
+                r["dwellingMm2"] = energy_point(sum(areas.values()), a["areaErrorMm2"])
+            elif r.get("coolingOptOut") is False:
+                capabilities = []
+                for m in members:
+                    item, _ = inspection_record(
+                        m,
+                        "OregonSplitCapability",
+                        a["recordRef"],
+                        {"Heating": "IfcBoolean", "Cooling": "IfcBoolean"},
+                        trace.setdefault(m.GlobalId, {}),
+                    )
+                    capabilities.append(item)
+                for mode in ("heating", "cooling"):
+                    if all(mode in item for item in capabilities):
+                        r[mode] = all(item[mode] for item in capabilities)
+        except VENTILATION_ERRORS as exc:
+            trace["problem"] = str(exc)
+        rules = (
+            ("splitException26",)
+            if r.get("coolingOptOut") is True
+            else ("splitOperation26", "splitFirstStage26", "splitBackup26")
+        )
+        for rule in rules:
+            fact = base_fact(a, guid, rule, "determination", confirmed)
+            fact["splitReview"] = r
+            facts.append(fact)
+    return facts, details
+
+
 def duct_spaces(ids, products, scale, context, trace):
     require(
         isinstance(ids, list) and ids and len(ids) == len(set(ids)),
@@ -8034,6 +8137,7 @@ def extract(path, assertions):
         or assertions.get("refrigerantReviews")
         or assertions.get("residentialFanReviews")
         or assertions.get("climateReviews")
+        or assertions.get("splitReviews")
         or assertions.get("ductReviews")
         or assertions.get("showerReviews")
         or assertions.get("energyFormReviews")
@@ -8209,6 +8313,10 @@ def extract(path, assertions):
         assertions.get("climateReviews", {}), model, by_id, confirmed
     )
     facts.extend(controls)
+    pairs, split_details = split_reviews(
+        assertions.get("splitReviews", {}), model, by_id, scale, context, confirmed
+    )
+    facts.extend(pairs)
     ducts, duct_details = duct_reviews(
         assertions.get("ductReviews", {}), model, by_id, scale, context, confirmed
     )
@@ -8427,6 +8535,7 @@ def extract(path, assertions):
         "refrigerantReviews": refrigerant_details,
         "residentialFanReviews": fan_details,
         "climateReviews": climate_details,
+        "splitReviews": split_details,
         "ductReviews": duct_details,
         "showerReviews": shower_details,
         "energyFormReviews": form_details,

@@ -14,6 +14,7 @@ import Oregon.Building.Refrigerant
 import Oregon.Building.Duct
 import Oregon.Building.ResidentialFan
 import Oregon.Building.Climate
+import Oregon.Building.Split
 import Oregon.Building.Shower
 import Oregon.Building.EnergyForms
 import Oregon.Building.EnergyProject
@@ -83,6 +84,7 @@ inductive Rule where
   | ductTest26 | ductReport26 | ductLeakage26 | ductBlower26 | ductCooling26
   | fanEfficacy26 | fanSupply26
   | thermostat26 | temperatureLow26 | temperatureHigh26 | temperatureSequence26 | temperatureBand26 | temperatureSetback26 | temperatureReset26 | smartThermostat26 | humidistat26 | humidityUpper26 | humidityLower26
+  | splitOperation26 | splitFirstStage26 | splitBackup26 | splitException26
   | showerFlow | showerReduction | showerValve | showerCurb
   | showerOpening | showerFloodDepth | showerFloodTime | showerFloodBarrier
   | showerFloodPlug | showerWatertight
@@ -759,6 +761,18 @@ def spec : Rule → Spec
   | .humidityLower26 => ⟨"2026 ORSC", "N1105.4.2",
     "Selectable lower humidity cutoff for controlled moisture removal",
     "Control configuration and zone conditions", "determination", 1, false⟩
+  | .splitOperation26 => ⟨"2026 ORSC", "N1105.8",
+    "Heating and cooling capability of the matched split system",
+    "Load calculations and field performance", "determination", 1, false⟩
+  | .splitFirstStage26 => ⟨"2026 ORSC", "N1105.8",
+    "First heating stage supplied by the split heat pump",
+    "Commissioning and supplemental heat restrictions", "determination", 1, false⟩
+  | .splitBackup26 => ⟨"2026 ORSC", "N1105.8",
+    "Design heating source and response when initial heating is insufficient",
+    "Independent load calculation, sizing and supplemental control exceptions", "determination", 1, false⟩
+  | .splitException26 => ⟨"2026 ORSC", "N1102.3.1 and N1102.3.2",
+    "Prescriptive exception to first-stage heat pump operation in a new dwelling",
+    "Measure eligibility, envelope calculations and actual placement verification", "determination", 1, false⟩
   | .showerFlow => ⟨"2026 OPSC", "408.3",
     "Single showerhead or body spray flow at its rated test pressure",
     "Aggregate flow, field pressure and product listing", "determination", 1, false⟩
@@ -1088,6 +1102,7 @@ structure Facts where
   ductReview : Option Duct.Record := none
   residentialFanReview : Option ResidentialFan.Record := none
   climateReview : Option Climate.Record := none
+  splitReview : Option Split.Record := none
   showerReview : Option Shower.Record := none
   energyFormReview : Option EnergyForms.Record := none
   energyProjectReview : Option EnergyProject.Record := none
@@ -1579,6 +1594,20 @@ def climateResult (f : Facts) : Option Equipment.Finding := do
 def climateFacts (f : Facts) : Facts :=
   if f.rule.climateKind.isNone then f
   else { f with measured := (climateResult f).bind Equipment.Finding.value, uncertainty := some 0 }
+
+def Rule.splitKind : Rule → Option Split.Check
+  | .splitOperation26 => some .operation
+  | .splitFirstStage26 => some .stage
+  | .splitBackup26 => some .backup
+  | .splitException26 => some .exceptionPath
+  | _ => none
+
+def splitResult (f : Facts) : Option Equipment.Finding := do
+  Split.evaluate (← f.rule.splitKind) (← f.splitReview)
+
+def splitFacts (f : Facts) : Facts :=
+  if f.rule.splitKind.isNone then f
+  else { f with measured := (splitResult f).bind Equipment.Finding.value, uncertainty := some 0 }
 
 def Rule.showerKind : Rule → Option Shower.Check
   | .showerFlow => some .flow
@@ -2839,6 +2868,19 @@ def climateStop (f : Facts) : Option (Stop × String) := Id.run do
       return some (.review, "Use the determination derived from the climate evidence.")
     return none
 
+def splitStop (f : Facts) : Option (Stop × String) := Id.run do
+  if f.rule.splitKind.isNone then return none
+  if f.coverageConfirmed != some true then
+    return some (.missing, "Verify the complete split inventory.")
+  match splitResult f with
+  | none => return some (.missing, "Complete the split system record for this check.")
+  | some (.outside reason) => return some (.outside, reason)
+  | some (.review reason) => return some (.review, reason)
+  | some result =>
+    if result.value != f.measured || f.uncertainty != some 0 then
+      return some (.review, "Use the determination derived from the split evidence.")
+    return none
+
 def showerStop (f : Facts) : Option (Stop × String) := Id.run do
   if f.rule.showerKind.isNone then return none
   if f.coverageConfirmed != some true then
@@ -3368,6 +3410,7 @@ def preflight (f : Facts) : Option (Stop × String) :=
   else if (ductStop f).isSome then ductStop f
   else if (residentialFanStop f).isSome then residentialFanStop f
   else if (climateStop f).isSome then climateStop f
+  else if (splitStop f).isSome then splitStop f
   else if (showerStop f).isSome then showerStop f
   else if (energyFormStop f).isSome then energyFormStop f
   else if (energyProjectStop f).isSome then energyProjectStop f
@@ -3515,6 +3558,7 @@ def report (facts : Array Facts) : Except String Json := do
     let f := ductFacts f
     let f := residentialFanFacts f
     let f := climateFacts f
+    let f := splitFacts f
     let f := showerFacts f
     let f := energyFormFacts f
     let f := energyProjectFacts f
@@ -3531,6 +3575,8 @@ def report (facts : Array Facts) : Except String Json := do
       ((residentialFanResult f).map Equipment.Finding.reason).getD reason
     else if f.rule.climateKind.isSome && (status == conditionMet || status == conditionFailed) then
       ((climateResult f).map Equipment.Finding.reason).getD reason
+    else if f.rule.splitKind.isSome && (status == conditionMet || status == conditionFailed) then
+      ((splitResult f).map Equipment.Finding.reason).getD reason
     else if f.rule.showerKind.isSome && (status == conditionMet || status == conditionFailed) then
       ((showerResult f).map Equipment.Finding.reason).getD reason
     else if f.rule.energyFormKind.isSome && (status == conditionMet || status == conditionFailed) then
@@ -3563,7 +3609,7 @@ def report (facts : Array Facts) : Except String Json := do
       toJson (spec f.rule) else toJson (selectedSpec f)
     let hideSurvey := (f.rule.pipeCheck || f.rule == Rule.applianceService || f.rule.elevation ||
       f.rule.pitCheck || f.rule.guardCheck || f.rule.hydrogenCheck || f.rule.recordCheck ||
-      f.rule.refrigerantKind.isSome || f.rule.ductKind.isSome || f.rule.residentialFanKind.isSome || f.rule.climateKind.isSome || f.rule.showerKind.isSome || f.rule.energyFormKind.isSome || f.rule.energyProjectKind.isSome || f.rule.lightingKind.isSome || f.rule.energySystemKind.isSome || f.rule.energyHVACKind.isSome || f.rule.garageKind.isSome || f.rule.repairCheck || f.rule.interfaceKind.isSome || f.rule.serviceAccess || f.rule.installationCheck || f.rule.locationCheck || f.rule.structureCheck || f.rule.equipmentCheck || f.rule.exitDevice || f.rule.lightRecord || f.rule.adaBay || f.rule.adaCountCheck) && (gate f).isSome
+      f.rule.refrigerantKind.isSome || f.rule.ductKind.isSome || f.rule.residentialFanKind.isSome || f.rule.climateKind.isSome || f.rule.splitKind.isSome || f.rule.showerKind.isSome || f.rule.energyFormKind.isSome || f.rule.energyProjectKind.isSome || f.rule.lightingKind.isSome || f.rule.energySystemKind.isSome || f.rule.energyHVACKind.isSome || f.rule.garageKind.isSome || f.rule.repairCheck || f.rule.interfaceKind.isSome || f.rule.serviceAccess || f.rule.installationCheck || f.rule.locationCheck || f.rule.structureCheck || f.rule.equipmentCheck || f.rule.exitDevice || f.rule.lightRecord || f.rule.adaBay || f.rule.adaCountCheck) && (gate f).isSome
     let metadata := if hideSurvey || ((f.rule.protection || f.rule.loftCheck || f.rule.pdxFire || f.rule.grade || f.rule == Rule.escapeOpenings) && (gate f).isSome) ||
         (cleanoutStop f).isSome || (f.rule.limited && (specialSpaceStop f).isSome) ||
         (f.rule == Rule.dedicatedHeight && (dedicatedStop f).isSome) ||
@@ -3596,6 +3642,12 @@ def report (facts : Array Facts) : Except String Json := do
       | some k, some r =>
         if status == conditionMet || status == conditionFailed then
           metadata.setObjVal! "climate" (Climate.metrics k r)
+        else metadata
+      | _, _ => metadata
+    let metadata := match f.rule.splitKind, f.splitReview with
+      | some k, some r =>
+        if status == conditionMet || status == conditionFailed then
+          metadata.setObjVal! "split" (Split.metrics k r)
         else metadata
       | _, _ => metadata
     let metadata := match f.rule.showerKind, f.showerReview with

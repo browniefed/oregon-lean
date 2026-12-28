@@ -4,6 +4,10 @@ import csv
 from pathlib import Path
 
 ADVICE = {
+    "splitOperation26": "Specify a matched heat pump pair supporting both operating modes and verify its listing.",
+    "splitFirstStage26": "Correct the control sequence and verify the first call for heating.",
+    "splitBackup26": "Verify design load sizing and commission the response to an unmet space temperature requirement.",
+    "splitException26": "Review envelope compliance, all new duct and equipment locations and additional measures or provide first-stage heat pump operation.",
     "thermostat26": "Provide a thermostat for this system and document its control assignment.",
     "temperatureLow26": "Verify configured limits or select a thermostat with a lower available setpoint.",
     "temperatureHigh26": "Verify configured limits or select a thermostat with a higher available setpoint.",
@@ -295,6 +299,10 @@ ADVICE = {
 # Written for a recipient who can consult the cited edition separately.
 # No interpolation of measurements, private reasons, limits or source excerpts.
 ISSUE = {
+    "splitOperation26": "The condenser and coil combination lacks verified reversible operation.",
+    "splitFirstStage26": "The heat pump is not configured as the initial heating stage.",
+    "splitBackup26": "The heating source or changeover sequence cannot cover a shortfall in first-stage heating.",
+    "splitException26": "The claimed exception lacks sufficient measures or fails its envelope conditions.",
     "thermostat26": "The reviewed HVAC system has no assigned thermostat.",
     "temperatureLow26": "The thermostat cannot reach the required low setting.",
     "temperatureHigh26": "The thermostat cannot reach the required high setting.",
@@ -825,6 +833,13 @@ CLIMATE_RULES = {
     "humidityLower26",
 }
 
+SPLIT_RULES = {
+    "splitOperation26",
+    "splitFirstStage26",
+    "splitBackup26",
+    "splitException26",
+}
+
 SHOWER_RULES = {
     "showerFlow",
     "showerReduction",
@@ -939,6 +954,17 @@ FORM_CAUSES = {
 
 def failure_reason(rule, spec):
     # Never echo unknown codes or free-form review notes.
+    if rule == "splitException26":
+        issues = spec.get("split", {}).get("issues", [])
+        reasons = {
+            "envelope": "The dwelling envelope fails the prescriptive requirement.",
+            "ducts": "New ductwork is outside the thermal envelope.",
+            "equipment": "Air-handling equipment or appliances are outside the thermal envelope.",
+            "conflict": "An exterior duct exception conflicts with this election.",
+            "measures": "Too few qualifying efficiency measures are documented for this dwelling size.",
+        }
+        if issues and all(k in reasons for k in issues):
+            return " ".join(reasons[k] for k in issues)
     if rule in ("blowerRepairs", "blowerRecords", "barrierReview"):
         issues = spec.get("energyForm", {}).get("issues", [])
         if issues and all(key in FORM_CAUSES for key in issues):
@@ -1110,6 +1136,9 @@ def explain(finding, item, sources, facts):
     elif rule in CLIMATE_RULES:
         result["why"] = failure_reason(rule, spec) if failed else finding["reason"]
         result.update(spec["climate"])
+    elif rule in SPLIT_RULES:
+        result["why"] = failure_reason(rule, spec) if failed else finding["reason"]
+        result.update(spec["split"])
     elif rule in SHOWER_RULES:
         result["why"] = failure_reason(rule, spec) if failed else finding["reason"]
         result.update(spec["shower"])

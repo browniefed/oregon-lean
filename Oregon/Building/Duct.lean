@@ -91,16 +91,20 @@ def procedure (t : Survey) (basis : Option String) : Option Finding := do
     [(t.supplyReturn, "supply and return coverage"), (t.totalMeasured, "total leakage measurement"),
      (if stage == "final" then t.entireSystem else some true, "completed system coverage")]
 
-def measureCount (t : Survey) (basis : Option String) : Option Nat := do
-  let area ← t.dwellingMm2
-  guard (t.dwellingConfirmed == some true && area.low > 0)
+def largeDwelling (area : Reading) (basis : Option String) : Option Bool := do
+  guard (area.low > 0)
   let boundary ← match basis with
     | some "US" => some 139354560
     | some "SI" => some 139400000
     | _ => none
-  if area.high ≤ boundary then return 2
-  if boundary < area.low then return 3
+  if area.high ≤ boundary then return false
+  if boundary < area.low then return true
   none
+
+def measureCount (t : Survey) (basis : Option String) : Option Nat := do
+  guard (t.dwellingConfirmed == some true)
+  let large ← largeDwelling (← t.dwellingMm2) basis
+  return if large then 3 else 2
 
 structure Record where
   survey : Option Survey := none
