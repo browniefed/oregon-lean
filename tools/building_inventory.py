@@ -242,6 +242,25 @@ def inventory(request):
                             else "Verify section scope and egress. OSSC installation checks require independent confirmation of the controlling provision."
                         ),
                     }
+                elif name == "BCD 25oeesc" and identifier in ("E301.3(a)", "E301.7(b)"):
+                    garage = identifier == "E301.3(a)"
+                    scope, page = "partial", 3 if garage else 5
+                    matched = [
+                        r
+                        for r in checks
+                        if r["discipline"] == "energy"
+                        and r["provision"].startswith(identifier)
+                        and r["status"] == "experimental"
+                    ]
+                    topics[len(index)] = {
+                        "rules": [r["rule"] for r in matched],
+                        "sha256": matched[0]["sha256"],
+                        "gap": (
+                            "Review section boundaries, motor inventory, operation and OMSC 404 independently. The heating and cooling qualifier is struck out."
+                            if garage
+                            else "Verify the project adjustments, eligible measures and incorporated footnotes."
+                        ),
+                    }
                 elif name == "BCD 25ossc-ch34-amendments":
                     # Page numbers refer to the effective April amendment.
                     # The errata for the same section have a separate entry.

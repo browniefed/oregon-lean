@@ -102,6 +102,162 @@ class Building(unittest.TestCase):
                 expected.append(result)
         self.assertEqual(statuses(cases), expected)
 
+    def test_garage_energy(self):
+        cases, expected = [], []
+
+        def reading(value, error=0):
+            return {"value": value, "error": error}
+
+        def fan(hp, design, actual, error=0):
+            return {
+                "milliHp": hp,
+                "design": reading(design),
+                "halfFlow": reading(actual, error),
+            }
+
+        def add(rule, status, **changes):
+            r = {
+                "recordRef": "PRIVATE-E",
+                "recordConfirmed": True,
+                "inventoryConfirmed": True,
+                "airSections": 1,
+                "controlSections": 1,
+                "controlsLinked": True,
+                "sensorsLinked": True,
+                "automaticDetection": True,
+                "automaticControl": True,
+                "mechanicalEdition": "2025 OMSC",
+                "mechanicalVerified": True,
+                "flowBasisConfirmed": True,
+                "halfFlowConfirmed": True,
+                "fans": [fan(3000, 10000, 4000), fan(2001, 10000, 2000)],
+                "designFlow": reading(10000),
+                "capableFlow": reading(1950),
+                "configuredFlow": reading(2000),
+            }
+            r.update(changes)
+            cases.append(
+                {
+                    "rule": rule,
+                    "subject": "PRIVATE-F",
+                    "unit": "determination",
+                    "edition": "2025 OEESC",
+                    "scopeConfirmed": True,
+                    "coverageConfirmed": True,
+                    "exceptionsCleared": True,
+                    "evidenceRef": "PRIVATE-S",
+                    "measured": 1,
+                    "uncertainty": 0,
+                    "garageReview": r,
+                }
+            )
+            expected.append(status)
+
+        rows = query(
+            {
+                "action": "buildingInventory",
+                "discipline": "energy",
+                "prefix": "E301.3(a)",
+            }
+        )["locators"]
+        self.assertEqual(len(rows), 1)
+        self.assertEqual((rows[0]["scope"], rows[0]["page"]), ("partial", 3))
+        rules = rows[0]["rules"]
+        self.assertEqual(
+            rules,
+            [
+                "garageSystems",
+                "garageDetection",
+                "garageLowFlow",
+                "garageFanPower",
+                "garageMechanical",
+            ],
+        )
+        for rule in rules:
+            add(rule, MET)
+            add(
+                rule,
+                "inapplicable",
+                fans=[{"milliHp": 3000}, {"milliHp": 2000}],
+                controlSections=None,
+            )
+            add(rule, MISSING, fans=[{"milliHp": 4999}, {}])
+            add(rule, MISSING, fans=[])
+            add(rule, MISSING, fans=[{"milliHp": 0}])
+            add(rule, MISSING, airSections=0)
+            add(rule, MISSING, inventoryConfirmed=False)
+            add(rule, MISSING, recordRef=" ")
+            add(rule, MISSING, recordConfirmed=False)
+            add(
+                rule,
+                FAIL if rule == "garageSystems" else REVIEW,
+                airSections=2,
+                fans=[{"milliHp": 2000}],
+            )
+        add("garageSystems", FAIL, controlSections=2)
+        add("garageDetection", REVIEW, controlSections=2)
+        add("garageDetection", MISSING, controlsLinked=False)
+        add("garageDetection", MISSING, sensorsLinked=False)
+        add("garageDetection", FAIL, automaticDetection=False, automaticControl=False)
+        add("garageDetection", MISSING, automaticDetection=None)
+        add("garageMechanical", REVIEW, mechanicalEdition="PRIVATE")
+        add("garageMechanical", FAIL, mechanicalVerified=False)
+        add("garageMechanical", MISSING, mechanicalVerified=None)
+        for value, error, state in [
+            (1999, 1, MET),
+            (2000, 1, REVIEW),
+            (2001, 0, FAIL),
+            (2001, 1, REVIEW),
+            (2002, 1, FAIL),
+        ]:
+            add("garageLowFlow", state, configuredFlow=reading(value, error))
+        add(
+            "garageLowFlow",
+            FAIL,
+            capableFlow=reading(2100),
+            configuredFlow=reading(2200),
+        )
+        # A wide setting interval cannot reconcile a minimum above design.
+        add(
+            "garageLowFlow",
+            REVIEW,
+            capableFlow=reading(11000),
+            configuredFlow=reading(10500, 600),
+        )
+        add("garageLowFlow", REVIEW, capableFlow=reading(2200))
+        add("garageLowFlow", REVIEW, designFlow=reading(10000, 1))
+        add("garageLowFlow", REVIEW, designFlow=reading(10000, 10000))
+        add("garageLowFlow", MISSING, flowBasisConfirmed=False)
+        add("garageLowFlow", MISSING, configuredFlow=None)
+        add("garageFanPower", MISSING, halfFlowConfirmed=False)
+        add("garageFanPower", MISSING, fans=[{"milliHp": 5500}])
+        add("garageFanPower", REVIEW, fans=[fan(5500, 0, 0)])
+        for actual, error, state in [
+            (1999, 1, MET),
+            (2000, 1, REVIEW),
+            (2001, 0, FAIL),
+            (2001, 1, REVIEW),
+            (2002, 1, FAIL),
+        ]:
+            add(
+                "garageFanPower",
+                state,
+                fans=[fan(3000, 10000, 4000), fan(2500, 10000, actual, error)],
+            )
+        for action in ("buildingNotice", "buildingReport"):
+            result = query({"action": action, "facts": cases})
+            self.assertNotIn("PRIVATE", json.dumps(result))
+            rows = result["findings"]
+            self.assertEqual([r["status"] for r in rows], expected)
+            self.assertTrue(any("same ventilation" in r["why"] for r in rows))
+            self.assertTrue(
+                any("cannot reach" in r["why"] and "setting" in r["why"] for r in rows)
+            )
+            if action == "buildingNotice":
+                self.assertNotIn("10000", json.dumps(rows))
+            else:
+                self.assertEqual(rows[-1]["powerMilliW"]["halfFlow"], reading(6002, 1))
+
     def test_credit_table(self):
         base = {
             "rule": "energyCredits",
@@ -4344,7 +4500,7 @@ class Building(unittest.TestCase):
             registry = [
                 row for row in csv.DictReader(f) if row["status"] == "experimental"
             ]
-        self.assertEqual(len(registry), 174)
+        self.assertEqual(len(registry), 179)
         self.assertEqual(set(ADVICE), {r["rule"] for r in registry})
         examples = [{"rule": row["rule"], "subject": "inventory"} for row in registry]
         result = query({"action": "building", "facts": examples})
@@ -4413,6 +4569,7 @@ class Building(unittest.TestCase):
             finding["spec"]["accessIssues"] = ["PRIVATE_MARKER"]
             finding["spec"]["interfaceIssues"] = ["PRIVATE_MARKER"]
             finding["spec"]["retrofitIssue"] = "PRIVATE_MARKER"
+            finding["spec"]["garageIssues"] = ["PRIVATE_MARKER"]
         notices = notices_only(decision)
         self.assertNotIn("PRIVATE_MARKER", json.dumps(notices))
         self.assertNotIn("123456789", json.dumps(notices))
@@ -7092,6 +7249,75 @@ END-""",
         self.assertEqual(
             statuses(cases), [MET, REVIEW, FAIL, FAIL, MISSING, MISSING, MET, MISSING]
         )
+
+    def test_ifc_garage_energy(self):
+        path = DATA / "garage.ifc"
+        src = path.read_text()
+        self.manifest = json.loads(path.with_suffix(".json").read_text())
+        entry = self.manifest["garageReviews"][PANEL]
+        facts, trace = self.changed(src)
+        record = facts[0]["garageReview"]
+        self.assertEqual(record["fans"][0]["design"]["value"], 2000000)
+        self.assertEqual(record["designFlow"]["value"], 5000000)
+        self.assertEqual(len(trace["garageReviews"][PANEL]["links"]), 2)
+        for qualitative in (True, False):
+            rows = review(
+                path,
+                self.manifest,
+                findings_only=not qualitative,
+                qualitative=qualitative,
+            )["findings"]
+            self.assertEqual([r["status"] for r in rows], [MET, FAIL, MET, FAIL, MET])
+            self.assertEqual({r["citation"] for r in rows}, {"E301.3(a)"})
+            self.assertIn("automatically respond", rows[1]["why"])
+            self.assertNotIn("PRIVATE", json.dumps(rows))
+            self.assertNotIn(PANEL, json.dumps(rows))
+            if qualitative:
+                self.assertNotIn("1050001", json.dumps(rows))
+                self.assertNotIn("maximumUpper", json.dumps(rows))
+                self.assertNotIn("half design", json.dumps(rows))
+            else:
+                self.assertEqual(rows[2]["maximumUpperFlowMlps"], 1000000)
+                self.assertEqual(rows[3]["maximumUpperPowerMilliW"], 1050000)
+                self.assertEqual(rows[3]["powerMilliW"]["halfFlow"]["value"], 1050001)
+        cases, expected = [], []
+
+        def check(idx, state, old=None, new=None):
+            if old:
+                self.assertIn(old, src)
+            changed, _ = self.changed(src.replace(old, new) if old else src)
+            cases.append(changed[idx])
+            expected.append(state)
+            return changed[idx]["garageReview"]
+
+        check(0, "inapplicable", "IFCINTEGER(2500)", "IFCINTEGER(2000)")
+        check(0, MISSING, "PRIVATE-FAN-20", "WRONG")
+        check(0, MISSING, "IFCINTEGER(3000)", "IFCREAL(3000.)")
+        check(0, MISSING, "(#20,#30),$,#100", "(#20),$,#100")
+        check(0, MISSING, "#100,(#10)", "#100,(#10,#11)")
+        check(1, MISSING, "(#40,#60),#20", "(#40),#20")
+        check(1, MISSING, ".COSENSOR.", ".FIRESENSOR.")
+        check(2, FAIL, "(1.0),#19", "(1.000001),#19")
+        actual = check(2, REVIEW, "(1.0),#19", "(1.0000005),#19")
+        self.assertEqual(actual["configuredFlow"]["error"], 1)
+        check(2, MISSING, "(#15,3)", "(#15,2)")
+        check(2, MISSING, "IFCVOLUMETRICFLOWRATEMEASURE(5.0)", "IFCREAL(5.0)")
+        check(3, MET, "(450.001)", "(450.)")
+        check(3, REVIEW, "(450.001)", "(450.0001)")
+        check(3, MISSING, ".KILO.", ".MILLI.")
+        check(3, MISSING, "(450.001),#14", "(450.001),$")
+        check(4, MISSING, "PRIVATE-SECTION", "WRONG")
+        entry["controls"]["sections"].append(str(11).zfill(22))
+        check(0, FAIL, "#110,(#10)", "#110,(#10,#11)")
+        entry["controls"]["sections"].pop()
+        entry["air"]["sections"].append(str(11).zfill(22))
+        check(0, FAIL, "#100,(#10)", "#100,(#10,#11)")
+        entry["air"]["sections"].pop()
+        entry["fanRefs"][DUCT]["errorsMilliW"]["HalfFlow"] = 1
+        check(3, REVIEW)
+        entry["fanRefs"].pop(DUCT)
+        check(0, MISSING)
+        self.assertEqual(statuses(cases), expected)
 
     def test_ifc_repair(self):
         path = DATA / "repair.ifc"

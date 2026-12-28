@@ -9,6 +9,7 @@ import Oregon.Building.Mechanical
 import Oregon.Building.ServiceAccess
 import Oregon.Building.Interfaces
 import Oregon.Building.Repair
+import Oregon.Building.Garage
 import Oregon.Building.Guard
 import Oregon.Building.Parking
 import Oregon.Building.MechanicalRecord
@@ -66,6 +67,7 @@ inductive Rule where
   | parkingCount | parkingVanCount | parkingReservedCount
   | parkingAisleWidth | parkingAisleSide | parkingIntrusions
   | snowRepair | criticalRepair | gravityRetrofit | alteredCapacity
+  | garageSystems | garageDetection | garageLowFlow | garageFanPower | garageMechanical
   | officeCredits | energyCredits | roofLayerWeight | gravityLoad
   deriving FromJson, ToJson, DecidableEq, Repr
 
@@ -593,6 +595,21 @@ def spec : Rule → Spec
     "Vertical clearance over a straight Yamhill commercial fire access route, customary basis",
     "Width, local modifications, special apparatus, turns and alternative approvals",
     "um", inches 162, false⟩
+  | .garageSystems => ⟨"2025 OEESC", "E301.3(a)",
+    "Ventilation and control systems dedicated to each garage section",
+    "Boundary classification, shared equipment outside the export and other mechanical requirements", "determination", 1, false⟩
+  | .garageDetection => ⟨"2025 OEESC", "E301.3(a)",
+    "Automatic contaminant detection and control response",
+    "Sensor placement, calibration, contaminant thresholds and mechanical code calculations", "determination", 1, false⟩
+  | .garageLowFlow => ⟨"2025 OEESC", "E301.3(a)",
+    "Achievable and programmed airflow relative to design capacity",
+    "Outdoor air requirements, safety overrides and independent verification of ventilation rates", "determination", 1, false⟩
+  | .garageFanPower => ⟨"2025 OEESC", "E301.3(a)",
+    "Combined motor input at half design airflow",
+    "Other operating points and independent fan selection or performance testing", "determination", 1, false⟩
+  | .garageMechanical => ⟨"2025 OEESC", "E301.3(a)",
+    "Mechanical ventilation review for a garage section under OMSC §404",
+    "Independent mechanical calculations and enforcement outside the energy provision", "determination", 1, false⟩
   | .officeCredits => ⟨"2025 OEESC", "E301.7(b), Table 11.5.1-1",
     "Whole energy credits for a single office use in climate zone 4C without adjustments",
     "Credit eligibility, adjustments, alterations, mixed uses and other energy requirements",
@@ -714,6 +731,7 @@ structure Facts where
   probeUm : Option Nat := none
   adaFacility : Option ADA.Facility := none
   adaBay : Option ADA.Bay := none
+  garageReview : Option Garage.Record := none
   repairReview : Option Repair.Record := none
   interfaceReview : Option Interfaces.Record := none
   accessReview : Option ServiceAccess.Record := none
@@ -1112,6 +1130,21 @@ def adaFacts (f : Facts) : Facts :=
     | .adaSignHeight => b.signErrorUm
     | _ => some 0
   { f with measured := n, uncertainty := e }
+
+def Rule.garageKind : Rule → Option Garage.Check
+  | .garageSystems => some .separation
+  | .garageDetection => some .detection
+  | .garageLowFlow => some .airflow
+  | .garageFanPower => some .power
+  | .garageMechanical => some .mechanical
+  | _ => none
+
+def garageResult (f : Facts) : Option Equipment.Finding := do
+  Garage.evaluate (← f.rule.garageKind) (← f.garageReview)
+
+def garageFacts (f : Facts) : Facts :=
+  if f.rule.garageKind.isNone then f
+  else { f with measured := (garageResult f).bind Equipment.Finding.value, uncertainty := some 0 }
 
 def Rule.repairCheck : Rule → Bool
   | .snowRepair | .criticalRepair | .gravityRetrofit | .alteredCapacity => true
@@ -2178,6 +2211,19 @@ def adaStop (f : Facts) : Option (Stop × String) := Id.run do
     return some (.review, "Use values derived from the federal survey.")
   return none
 
+def garageStop (f : Facts) : Option (Stop × String) := Id.run do
+  if f.rule.garageKind.isNone then return none
+  if f.coverageConfirmed != some true then
+    return some (.missing, "Verify the complete garage section inventory.")
+  match garageResult f with
+  | none => return some (.missing, "Complete the section, fan, control and test evidence for this check.")
+  | some (.outside reason) => return some (.outside, reason)
+  | some (.review reason) => return some (.review, reason)
+  | some result =>
+    if result.value != f.measured || f.uncertainty != some 0 then
+      return some (.review, "Use the determination derived from the ventilation evidence.")
+    return none
+
 def repairStop (f : Facts) : Option (Stop × String) := Id.run do
   if !f.rule.repairCheck then return none
   let some r := f.repairReview | return some (.missing, "Identify the structural review.")
@@ -2612,6 +2658,7 @@ def preflight (f : Facts) : Option (Stop × String) :=
   else if f.exceptionsCleared != some true then
     some (.review, "Possible exception or alternate method.")
   else if (adaStop f).isSome then adaStop f
+  else if (garageStop f).isSome then garageStop f
   else if (repairStop f).isSome then repairStop f
   else if (interfaceStop f).isSome then interfaceStop f
   else if (accessReviewStop f).isSome then accessReviewStop f
@@ -2746,9 +2793,11 @@ def report (facts : Array Facts) : Except String Json := do
     let f := serviceFacts (escapeFacts (fireFacts (loftFacts (passageFacts f))))
     let f := pipeFacts (equipmentFacts (electricalFacts (adaFacts (recordFacts f))))
     let f := interfaceFacts (accessFacts (installationFacts (locationFacts (structureFacts f))))
-    let f := repairFacts (hydrogenFacts (guardFacts (pitFacts (elevationFacts f))))
+    let f := garageFacts (repairFacts (hydrogenFacts (guardFacts (pitFacts (elevationFacts f)))))
     let (status, reason) := evaluate f
-    let reason := if f.rule.repairCheck && (status == conditionMet || status == conditionFailed) then
+    let reason := if f.rule.garageKind.isSome && (status == conditionMet || status == conditionFailed) then
+      ((garageResult f).map Equipment.Finding.reason).getD reason
+    else if f.rule.repairCheck && (status == conditionMet || status == conditionFailed) then
       ((repairResult f).map Equipment.Finding.reason).getD reason
     else if f.rule.interfaceKind.isSome && (status == conditionMet || status == conditionFailed) then
       ((interfaceResult f).map Equipment.Finding.reason).getD reason
@@ -2768,7 +2817,7 @@ def report (facts : Array Facts) : Except String Json := do
       toJson (spec f.rule) else toJson (selectedSpec f)
     let hideSurvey := (f.rule.pipeCheck || f.rule == Rule.applianceService || f.rule.elevation ||
       f.rule.pitCheck || f.rule.guardCheck || f.rule.hydrogenCheck || f.rule.recordCheck ||
-      f.rule.repairCheck || f.rule.interfaceKind.isSome || f.rule.serviceAccess || f.rule.installationCheck || f.rule.locationCheck || f.rule.structureCheck || f.rule.equipmentCheck || f.rule.exitDevice || f.rule.lightRecord || f.rule.adaBay || f.rule.adaCountCheck) && (gate f).isSome
+      f.rule.garageKind.isSome || f.rule.repairCheck || f.rule.interfaceKind.isSome || f.rule.serviceAccess || f.rule.installationCheck || f.rule.locationCheck || f.rule.structureCheck || f.rule.equipmentCheck || f.rule.exitDevice || f.rule.lightRecord || f.rule.adaBay || f.rule.adaCountCheck) && (gate f).isSome
     let metadata := if hideSurvey || ((f.rule.protection || f.rule.loftCheck || f.rule.pdxFire || f.rule.grade || f.rule == Rule.escapeOpenings) && (gate f).isSome) ||
         (cleanoutStop f).isSome || (f.rule.limited && (specialSpaceStop f).isSome) ||
         (f.rule == Rule.dedicatedHeight && (dedicatedStop f).isSome) ||
@@ -2779,6 +2828,17 @@ def report (facts : Array Facts) : Except String Json := do
         (f.rule == Rule.parkingAisleWidth && f.vanAisle.isNone) ||
         (f.rule.lotCheck && (f.lot.isNone || (parkingStop f).isSome)) then
       metadata.setObjVal! "limit" Json.null else metadata
+    let metadata := match f.rule.garageKind, f.garageReview with
+      | some k, some r =>
+        let metadata := if status == conditionMet || status == conditionFailed then
+          match Garage.maximumHigh k r with
+          | some cap => metadata.setObjVal! "maximumHigh" (toJson cap)
+          | none => metadata
+        else metadata
+        if status == conditionFailed then
+          metadata.setObjVal! "garageIssues" (toJson (Garage.issues k r))
+        else metadata
+      | _, _ => metadata
     let metadata := if f.rule == Rule.gravityRetrofit && status == conditionFailed then
       let r := f.repairReview.getD {}
       let issue := if r.retrofit == some false then "absent"

@@ -1150,6 +1150,269 @@ EQUIPMENT_FLAGS = {
 }
 
 
+GARAGE_RULES = (
+    "garageSystems",
+    "garageDetection",
+    "garageLowFlow",
+    "garageFanPower",
+    "garageMechanical",
+)
+AIR_TYPES = {"VENTILATION", "EXHAUST"}
+GARAGE_ERRORS = (KeyError, ValueError, TypeError, AttributeError, IndexError)
+
+
+def garage_measurements(obj, project, errors, trace, flow=False):
+    """Read design and commissioning points in consistent SI units."""
+    name = "OregonGarageFlow" if flow else "OregonFanPower"
+    definition = occurrence_set(obj, name, "IfcPropertySet")
+    values = named_values(definition.HasProperties)
+    keys = (
+        {"DesignFlow", "CapableFlow", "ConfiguredFlow"}
+        if flow
+        else {"Design", "HalfFlow"}
+    )
+    kind = "VOLUMETRICFLOWRATEUNIT" if flow else "POWERUNIT"
+    measure = "IfcVolumetricFlowRateMeasure" if flow else "IfcPowerMeasure"
+    require(
+        isinstance(errors, dict) and set(errors) == set(values) == keys,
+        "verify measurement and error inventory",
+    )
+    trace[name] = definition.GlobalId
+    readings = {}
+    for key, prop in values.items():
+        error = errors[key]
+        require(type(error) is int and error >= 0, "supply absolute measurement errors")
+        require(
+            prop.is_a("IfcPropertySingleValue") and prop.NominalValue.is_a(measure),
+            "verify garage measurement type",
+        )
+        unit = prop.Unit
+        if unit is None:
+            (unit,) = [u for u in project.UnitsInContext.Units if u.UnitType == kind]
+        require(unit.UnitType == kind, "verify the garage measurement unit")
+        if flow:
+            require(
+                unit.is_a("IfcDerivedUnit")
+                and len(unit.Elements) == 2
+                and all(
+                    e.Unit.is_a("IfcSIUnit") and e.Unit.Prefix is None
+                    for e in unit.Elements
+                )
+                and {(e.Unit.UnitType, e.Unit.Name, e.Exponent) for e in unit.Elements}
+                == {("LENGTHUNIT", "METRE", 3), ("TIMEUNIT", "SECOND", -1)},
+                "expected cubic metres per second",
+            )
+            scale = 1000000
+        else:
+            require(
+                unit.is_a("IfcSIUnit")
+                and unit.Name == "WATT"
+                and unit.Prefix in (None, "KILO"),
+                "expected W or kW",
+            )
+            scale = 1000000 if unit.Prefix else 1000
+        exact = Fraction(str(prop.NominalValue.wrappedValue)) * scale
+        require(exact >= 0, "negative ventilation reading")
+        rounding = int(exact != int(exact))
+        trace[key] = {"step": prop.id(), "unit": unit.id(), "rounding": rounding}
+        readings[key[0].lower() + key[1:]] = {
+            "value": int(exact),
+            "error": error + rounding,
+        }
+    return readings
+
+
+def garage_system(space, system_id, kinds, expected, trace):
+    systems = [
+        rel.RelatingSystem
+        for rel in space.ServicedBySystems
+        if rel.RelatingSystem.is_a("IfcDistributionSystem")
+        and rel.RelatingSystem.PredefinedType in kinds
+    ]
+    require(
+        len(systems) == 1 and systems[0].GlobalId == system_id == expected["system"],
+        "verify the nominated garage system",
+    )
+    system = systems[0]
+    served = [s for rel in system.ServicesBuildings for s in rel.RelatedBuildings]
+    members = [m for rel in system.IsGroupedBy for m in rel.RelatedObjects]
+    for key, objects in [("sections", served), ("members", members)]:
+        ids = [o.GlobalId for o in objects]
+        trace[key] = ids
+        require(
+            ids
+            and len(set(ids)) == len(ids)
+            and isinstance(expected[key], list)
+            and sorted(ids) == sorted(expected[key]),
+            "reconcile all system members and served sections",
+        )
+    require(
+        all(s.is_a("IfcSpace") for s in served),
+        "use one space per reviewed garage section",
+    )
+    for member in members:
+        require(
+            member.is_a("IfcDistributionElement"),
+            "unsupported nested system membership",
+        )
+        memberships = [
+            r.RelatingGroup
+            for r in member.HasAssignments
+            if r.is_a("IfcRelAssignsToGroup")
+            and r.RelatingGroup.is_a("IfcDistributionSystem")
+            and r.RelatingGroup.PredefinedType in kinds
+        ]
+        require(memberships == [system], "resolve overlapping equipment assignments")
+    return system, members, len(served)
+
+
+def garage_fans(members, refs, project, trace):
+    fans = {m.GlobalId: m for m in members if m.is_a("IfcFan")}
+    require(
+        all(
+            m.is_a("IfcFan")
+            or m.is_a("IfcDuctSegment")
+            or m.is_a("IfcDuctFitting")
+            or m.is_a("IfcAirTerminal")
+            or m.is_a("IfcDamper")
+            for m in members
+        ),
+        "verify all fan motors and passive air components",
+    )
+    require(
+        fans and isinstance(refs, dict) and set(fans) == set(refs),
+        "match every fan to its motor record",
+    )
+    ratings = []
+    for guid, fan in sorted(fans.items()):
+        detail = trace[guid] = {}
+        a = refs[guid]
+        item, _ = inspection_record(
+            fan, "OregonFanRating", a["recordRef"], {"MilliHp": "IfcInteger"}, detail
+        )
+        try:
+            item.update(garage_measurements(fan, project, a["errorsMilliW"], detail))
+        except GARAGE_ERRORS as exc:
+            detail["powerProblem"] = str(exc)
+        ratings.append(item)
+    return fans, ratings
+
+
+def garage_links(fans, devices, trace):
+    controllers = {m for m in devices if m.is_a("IfcController")}
+    sensors = {
+        m
+        for m in devices
+        if m.is_a("IfcSensor") and m.PredefinedType in ("COSENSOR", "GASSENSOR")
+    }
+    require(
+        controllers and controllers | sensors == set(devices),
+        "resolve the garage controls and contaminant sensors",
+    )
+    linked = set()
+    for guid, fan in fans.items():
+        links = [
+            c for rel in fan.HasControlElements for c in rel.RelatedControlElements
+        ]
+        require(
+            len(links) == len(set(links))
+            and set(links) <= set(devices)
+            and set(links) & controllers,
+            "verify every fan controller assignment",
+        )
+        trace[guid] = sorted(c.GlobalId for c in links)
+        linked.update(links)
+    require(linked == set(devices), "verify controls and sensors against the fan links")
+    require(
+        all(
+            rel.RelatingFlowElement.GlobalId in fans
+            for c in linked
+            for rel in c.AssignedToFlowElement
+        ),
+        "resolve devices assigned outside this ventilation system",
+    )
+    return bool(sensors)
+
+
+def garage_reviews(entries, model, products, project, confirmed):
+    if not entries:
+        return [], {}
+    systems = model.by_type("IfcDistributionSystem")
+    ids = {s.GlobalId for s in systems}
+    require(
+        all(ids) and len(ids) == len(systems) and not ids.intersection(products),
+        "verify unique system identifiers",
+    )
+    fields = {
+        "AirSystemId": "IfcIdentifier",
+        "ControlSystemId": "IfcIdentifier",
+        "AutomaticDetection": "IfcBoolean",
+        "AutomaticControl": "IfcBoolean",
+        "MechanicalEdition": "IfcLabel",
+        "MechanicalVerified": "IfcBoolean",
+        "FlowBasisConfirmed": "IfcBoolean",
+        "HalfFlowConfirmed": "IfcBoolean",
+    }
+    facts, details = [], {}
+    for guid, a in sorted(entries.items()):
+        space = products.get(guid)
+        require(
+            space is not None and space.is_a("IfcSpace"),
+            "identify a parking garage section",
+        )
+        trace = details[guid] = {}
+        record = {}
+        try:
+            record, _ = inspection_record(
+                space, "OregonGarageReview", a.get("recordRef"), fields, trace
+            )
+            air, parts, record["airSections"] = garage_system(
+                space,
+                record.pop("airSystemId"),
+                AIR_TYPES,
+                a["air"],
+                trace.setdefault("air", {}),
+            )
+            fans, record["fans"] = garage_fans(
+                parts, a["fanRefs"], project, trace.setdefault("fans", {})
+            )
+            try:
+                record.update(
+                    garage_measurements(
+                        air, project, a["errorsMlps"], trace["air"], flow=True
+                    )
+                )
+            except GARAGE_ERRORS as exc:
+                trace["flowProblem"] = str(exc)
+            try:
+                _, devices, record["controlSections"] = garage_system(
+                    space,
+                    record.pop("controlSystemId"),
+                    {"CONTROL"},
+                    a["controls"],
+                    trace.setdefault("controls", {}),
+                )
+                record["sensorsLinked"] = garage_links(
+                    fans, devices, trace.setdefault("links", {})
+                )
+                record["controlsLinked"] = True
+            except GARAGE_ERRORS as exc:
+                trace["controlProblem"] = str(exc)
+        except GARAGE_ERRORS as exc:
+            trace["problem"] = str(exc)
+            record = {}
+        record.update(
+            recordRef=a.get("recordRef"),
+            recordConfirmed=a.get("recordConfirmed"),
+            inventoryConfirmed=a.get("inventoryConfirmed"),
+        )
+        for rule in GARAGE_RULES:
+            fact = base_fact(a, guid, rule, "determination", confirmed)
+            fact["garageReview"] = record
+            facts.append(fact)
+    return facts, details
+
+
 REPAIR_RULES = {"criticalRepair", "snowRepair", "gravityRetrofit", "alteredCapacity"}
 GRAVITY_ELEMENTS = {
     "IfcBeam",
@@ -5703,6 +5966,7 @@ def extract(path, assertions):
         or rooms
         or assertions.get("adaFacilities")
         or assertions.get("adaAisles")
+        or assertions.get("garageReviews")
         or assertions.get("repairReviews")
         or assertions.get("interfaceReviews")
         or assertions.get("accessReviews")
@@ -5845,6 +6109,10 @@ def extract(path, assertions):
         assertions.get("mechanicalRecords", {}), model, by_id, surveyed
     )
     facts.extend(records)
+    garage, garage_details = garage_reviews(
+        assertions.get("garageReviews", {}), model, by_id, project, confirmed
+    )
+    facts.extend(garage)
     repairs, repair_details = repair_reviews(
         assertions.get("repairReviews", {}), by_id, project, confirmed
     )
@@ -6025,6 +6293,7 @@ def extract(path, assertions):
         "sleepingLofts": loft_details,
         "mechanicalRecords": record_details,
         "equipmentReviews": inspection_details,
+        "garageReviews": garage_details,
         "repairReviews": repair_details,
         "interfaceReviews": interface_details,
         "accessReviews": access_details,

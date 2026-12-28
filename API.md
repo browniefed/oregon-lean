@@ -390,6 +390,11 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | parkingIntrusions | 2025 ORS | Count of intruding objects in one surveyed stall or aisle | objects |
 | parkingWidth | 2025 ORS | Accessible parking space width | um |
 | fireRoadWidth | 2025 OFC | Yamhill ordinary commercial access road width | um |
+| garageSystems | 2025 OEESC | Ventilation and control systems dedicated to each garage section | determination |
+| garageDetection | 2025 OEESC | Automatic contaminant detection and control response | determination |
+| garageLowFlow | 2025 OEESC | Achievable and programmed airflow relative to design capacity | determination |
+| garageFanPower | 2025 OEESC | Combined motor input at half design airflow | determination |
+| garageMechanical | 2025 OEESC | Mechanical ventilation review for a garage section under OMSC §404 | determination |
 | officeCredits | 2025 OEESC | Unadjusted zone 4C office credits | credits |
 | energyCredits | 2025 OEESC | Single-use table row selected by `useType` and `climateZone` | credits |
 | snowRepair | 2025 OSSC (April 2026) | Snow design review for lesser structural damage related to snow | determination |
@@ -398,6 +403,19 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | alteredCapacity | 2025 OSSC (April 2026) | Remaining gravity capacity after an alteration reduces an existing member's capacity | determination |
 | gravityLoad | 2025 OSSC (April 2026) | Proposed design gravity force on one existing element | N |
 | roofLayerWeight | 2025 OSSC (April 2026) | Second covering weight, exception cap only | milli-lb/ft2 |
+
+For [garage ventilation](Oregon/Building/README.md#garage-ventilation-and-fan-power)
+supply `garageReview` from [Garage.lean](Oregon/Building/Garage.lean).
+With direct JSON, verify system membership, controller and sensor
+links and the complete motor inventory independently. Fan nameplates
+are in thousandths of horsepower. Each power reading is an integer
+value and absolute error in mW. The example flags excessive combined
+power at the verified operating point. The qualitative notice excludes
+values, targets, names and reviewer references.
+
+```json
+{"action":"buildingNotice","facts":[{"rule":"garageFanPower","subject":"Garage A","edition":"2025 OEESC","unit":"determination","evidenceRef":"Private functional test","scopeConfirmed":true,"exceptionsCleared":true,"coverageConfirmed":true,"garageReview":{"recordRef":"Private schedule","recordConfirmed":true,"inventoryConfirmed":true,"airSections":1,"controlSections":1,"controlsLinked":true,"halfFlowConfirmed":true,"fans":[{"milliHp":3000,"design":{"value":2000000,"error":0},"halfFlow":{"value":600000,"error":0}},{"milliHp":2500,"design":{"value":1500000,"error":0},"halfFlow":{"value":450001,"error":0}}]}}]}
+```
 
 For [structural repairs and capacity changes](Oregon/Building/README.md#structural-repairs-and-capacity-changes)
 use `repairReview` as defined in [Repair.lean](Oregon/Building/Repair.lean).

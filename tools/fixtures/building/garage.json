@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "sha256": "29b08160b22ab967b173e5c8cc815dc3cd0ee1813807104cdfa419a38316b1b9",
+  "coverageConfirmed": true,
+  "garageReviews": {
+    "0000000000000000000010": {
+      "source": "PRIVATE-SURVEY",
+      "edition": "2025 OEESC",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "recordRef": "PRIVATE-SECTION",
+      "air": {
+        "system": "0000000000000000000100",
+        "sections": [
+          "0000000000000000000010"
+        ],
+        "members": [
+          "0000000000000000000020",
+          "0000000000000000000030"
+        ]
+      },
+      "controls": {
+        "system": "0000000000000000000110",
+        "sections": [
+          "0000000000000000000010"
+        ],
+        "members": [
+          "0000000000000000000040",
+          "0000000000000000000050",
+          "0000000000000000000060",
+          "0000000000000000000070"
+        ]
+      },
+      "errorsMlps": {
+        "DesignFlow": 0,
+        "CapableFlow": 0,
+        "ConfiguredFlow": 0
+      },
+      "fanRefs": {
+        "0000000000000000000020": {
+          "recordRef": "PRIVATE-FAN-20",
+          "errorsMilliW": {
+            "Design": 0,
+            "HalfFlow": 0
+          }
+        },
+        "0000000000000000000030": {
+          "recordRef": "PRIVATE-FAN-30",
+          "errorsMilliW": {
+            "Design": 0,
+            "HalfFlow": 0
+          }
+        }
+      }
+    }
+  }
+}

@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 174 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 179 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and five additional checks on supplied facts. | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -2068,6 +2068,91 @@ minimum uses one per eight designated accessible stalls rounded up, with
 a floor of one. At five or more accessible stalls every van stall must
 be reserved for wheelchair users. Check the OSSC and federal rules separately.
 Count results establish neither dimensional compliance nor required signage.
+
+### Garage ventilation and fan power
+
+Run the [garage model](../../tools/fixtures/building/garage.ifc) with
+its [manifest](../../tools/fixtures/building/garage.json).
+
+```sh
+dist/ifc-env/bin/python tools/building_ifc.py tools/fixtures/building/garage.ifc tools/fixtures/building/garage.json --qualitative
+```
+
+The example has separate air and control systems for the reviewed
+section. Its automatic response fails review. The programmed airflow is
+exactly at the limit. Combined motor input exceeds the part-load limit
+by one milliwatt at zero uncertainty. The mechanical reviewer recorded
+an affirmative finding. Replace `--qualitative` with `--findings-only`
+to inspect the engineering values and maximum upper bounds.
+
+[Oregon E301.3(a)](https://www.oregon.gov/bcd/codes-stand/Documents/25oeesc.pdf#page=3)
+amends garage ventilation requirements. Check the exception's strikeout
+against the [state training notes](https://www.oregon.gov/bcd/codes-stand/Documents/25oeesc-codeupdatetraining.pdf#page=59).
+The deleted heating and cooling qualifier does not enter the calculation.
+The energy exception applies to a system serving a single section whose
+combined motor nameplate ratings at design conditions total at most 5 hp.
+Each of the five energy checks returns `inapplicable` in that case.
+Evaluate independent mechanical requirements separately even when
+the energy exception applies.
+
+| Check | Evidence |
+| --- | --- |
+| `garageSystems` | Count the sections served by the ventilation and control systems and verify the controls linked to the fans. |
+| `garageDetection` | Check contaminant sensor links and reviewed automatic detection and response. |
+| `garageLowFlow` | Compare both the lowest achievable and the programmed flow with 20% of design capacity. |
+| `garageFanPower` | At half the section design airflow, compare total motor demand with 30% of combined design wattage. |
+| `garageMechanical` | Check the reviewer's separate 2025 OMSC §404 determination. This requires the applicable mechanical code and an independent review. |
+
+**IFC setup.** Use one IfcSpace for each verified garage section. Have the
+reviewer identify section boundaries, including walls restricting airflow.
+An entry in `garageReviews` is keyed by the space GlobalId. Supply `source`,
+`edition` of `2025 OEESC`, `recordRef`, `recordConfirmed`, `scopeConfirmed`,
+`exceptionsCleared` and `inventoryConfirmed`. Set `coverageConfirmed`
+on the manifest. Clear unrelated exceptions separately. Confirm inventory
+only after checking all spaces served, motors at the design condition,
+controls and relevant systems against the actual design. Unresolved
+grouping or an omitted supply or exhaust system needs review.
+
+* Use one IfcDistributionSystem of type EXHAUST or VENTILATION and one of
+  type CONTROL. Supply the complete `air` and `controls` inventories, each
+  with a `system` GlobalId, a `sections` list from IfcRelServicesBuildings and
+  a `members` list from IfcRelAssignsToGroup. The adapter checks actual
+  membership in both directions. It cannot establish what was left out
+  of the export. Systems spanning multiple sections fail the separation
+  check. Resolve shared systems before using section performance data.
+* The air system supports IfcFan and passive duct segments, fittings,
+  dampers and air terminals. Associate each IfcFan with its IfcController
+  through IfcRelFlowControlElements. Include IfcSensor occurrences of
+  type COSENSOR or GASSENSOR in the control group and link them to fans.
+  Other layouts need separate analysis. Equipment links alone cannot
+  establish calibration, automatic operation or contaminant coverage.
+* Attach `OregonGarageReview` to the space. Use IfcIdentifier for
+  `RecordRef`, `AirSystemId` and `ControlSystemId`. Use IfcLabel for
+  `MechanicalEdition`. Document `MechanicalVerified`, `AutomaticDetection`,
+  `AutomaticControl`, `FlowBasisConfirmed` and `HalfFlowConfirmed` as
+  IfcBoolean. The last two attest to comparable section airflow data
+  and a simultaneous motor test at half design airflow. Omit unknown
+  fields. A negative determination records a deficiency.
+* Match every fan GlobalId to a `fanRefs` entry. Its `recordRef` must
+  match `OregonFanRating.RecordRef` on the fan. Use `MilliHp` as an
+  IfcInteger giving the exact rating in thousandths of horsepower.
+  An incomplete motor schedule cannot establish an exception. This
+  profile represents all motors through their fans.
+* On each fan, `OregonFanPower` gives `Design` and `HalfFlow` as
+  IfcPowerMeasure in W or kW. Give their absolute errors in mW in the
+  fan's `errorsMilliW` object. On the air system, `OregonGarageFlow`
+  gives `DesignFlow`, `CapableFlow` and `ConfiguredFlow` as
+  IfcVolumetricFlowRateMeasure with a derived m³/s unit. Give their
+  absolute errors in mL/s under `errorsMlps` on the section entry.
+  Property units take priority over project defaults. The adapter
+  adds one unit of rounding error for each fractional mW or mL/s.
+
+[Lean](Garage.lean) compares opposite interval endpoints using integer
+products. The designer report's `maximumUpperFlowMlps` applies to
+each tested low-flow point and `maximumUpperPowerMilliW` applies to
+total demand. Both cap the upper endpoint including uncertainty.
+The program requests review if uncertainty leaves the result unresolved.
+Safety overrides and required ventilation remain independent constraints.
 
 ### Structural repairs and capacity changes
 

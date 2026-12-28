@@ -4,6 +4,11 @@ import csv
 from pathlib import Path
 
 ADVICE = {
+    "garageSystems": "Separate the affected systems and verify the section assignments and control wiring.",
+    "garageDetection": "Have the controls engineer correct the detection and response sequence and repeat functional testing.",
+    "garageLowFlow": "Verify fan turndown and control settings with the mechanical engineer. Preserve required ventilation and safety overrides during testing.",
+    "garageFanPower": "Review fan selection, drives and staging, then retest combined power at the specified airflow.",
+    "garageMechanical": "Resolve the mechanical ventilation findings and verify the revised design with the mechanical reviewer.",
     "snowRepair": "Have the structural engineer revise the repair for snow effects and verify the revised design.",
     "criticalRepair": "Revise the repair to meet the applicable new construction criteria and have the engineer verify it.",
     "gravityRetrofit": "Have the engineer verify the retrofit and strengthen affected members and foundations as needed.",
@@ -183,6 +188,11 @@ ADVICE = {
 # Written for a recipient who can consult the cited edition separately.
 # No interpolation of measurements, private reasons, limits or source excerpts.
 ISSUE = {
+    "garageSystems": "The garage section shares ventilation or controls with another section.",
+    "garageDetection": "The garage lacks verified automatic detection or response.",
+    "garageLowFlow": "The minimum achievable or programmed airflow is too high.",
+    "garageFanPower": "Combined fan motor demand is too high at the reviewed operating point.",
+    "garageMechanical": "The mechanical review identified a garage ventilation deficiency.",
     "snowRepair": "The repair failed review against the current snow design requirements.",
     "criticalRepair": "The repair triggered a new construction review and failed that review.",
     "gravityRetrofit": "The required gravity retrofit or receiving capacity is deficient.",
@@ -360,6 +370,7 @@ ISSUE = {
 }
 
 NOTICE_SCOPE = {
+    "garageFanPower": "Combined garage fan demand at the reviewed operating point",
     "loftIncline": "Inclination of the sleeping loft ladder",
     "loftHighArea": "Share of the sleeping loft beneath higher ceilings",
     "replacementDepth": "Working depth for a qualifying in-place service replacement",
@@ -540,8 +551,29 @@ INSTALLATION_CAUSES = {
 }
 
 
+GARAGE_RULES = {
+    "garageSystems",
+    "garageDetection",
+    "garageLowFlow",
+    "garageFanPower",
+    "garageMechanical",
+}
+GARAGE_CAUSES = {
+    "ventilation": "The same ventilation system serves multiple garage sections.",
+    "controls": "The same control system serves multiple garage sections.",
+    "detection": "Contaminant detection is not automatic.",
+    "response": "The controls do not automatically respond to contaminants.",
+    "minimum": "The fan system cannot reach a low enough airflow.",
+    "setting": "The programmed airflow setting is too high.",
+}
+
+
 def failure_reason(rule, spec):
     # Never echo unknown codes or free-form review notes.
+    if rule in GARAGE_RULES:
+        issues = spec.get("garageIssues", [])
+        if issues and all(issue in GARAGE_CAUSES for issue in issues):
+            return " ".join(GARAGE_CAUSES[issue] for issue in issues)
     if rule == "gravityRetrofit":
         return {
             "absent": "The review records no retrofit for the damaged gravity member.",
@@ -674,6 +706,21 @@ def explain(finding, item, sources, facts):
             f"The proposed load of {value} ± {error} N stays within the 5% increase "
             "even at the lowest supported existing load. Capacity needs a separate check."
         )
+    elif rule in GARAGE_RULES:
+        result["why"] = failure_reason(rule, spec) if failed else finding["reason"]
+        r = facts["garageReview"]
+        if rule == "garageLowFlow":
+            result["maximumUpperFlowMlps"] = spec["maximumHigh"]
+            result["flowMlps"] = {
+                k: {t: r[k][t] for t in ("value", "error")}
+                for k in ("designFlow", "capableFlow", "configuredFlow")
+            }
+        if rule == "garageFanPower":
+            result["maximumUpperPowerMilliW"] = spec["maximumHigh"]
+            result["powerMilliW"] = {
+                k: {t: sum(fan[k][t] for fan in r["fans"]) for t in ("value", "error")}
+                for k in ("design", "halfFlow")
+            }
     elif rule in ("snowRepair", "criticalRepair", "gravityRetrofit", "alteredCapacity"):
         result["why"] = failure_reason(rule, spec) if failed else finding["reason"]
         if rule == "alteredCapacity":
