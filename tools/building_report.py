@@ -47,6 +47,7 @@ ADVICE = {
     "highVoltageLighting": "Review lighting coverage and safe maintenance access. Verify the floor average again.",
     "applianceOpeningShort": "Increase the smaller clear opening dimension and check the complete removal path.",
     "applianceOpeningLong": "Increase the larger clear opening dimension and verify removal fit.",
+    "applianceService": "Clear or extend the same level footprint in both directions at the service point. Verify the usable floor and recheck the working volume.",
     "atticFloorWidth": "Review the continuous deck width and its support along the attic passage.",
     "underfloorLining": "Review both wall tops against adjoining grade and verify lateral support with the designer.",
     "applianceRouteWidth": "Widen the clear appliance route or reroute the intrusion. Confirm removal fit separately.",
@@ -148,6 +149,13 @@ def explain(finding, item, sources, facts):
             f"The proposed load of {value} ± {error} N stays within the 5% increase "
             "even at the lowest supported existing load. Capacity needs a separate check."
         )
+    elif rule == "applianceService":
+        result["why"] = (
+            f"The largest clear square at the verified service point has sides of {quantity(value,unit)} ± {quantity(error,unit)}. "
+            f"Width and depth must both reach {quantity(limit,unit)} in one footprint."
+        )
+        if failed:
+            result["target"] = quantity(limit + error, unit) + " in both directions"
     elif rule == "escapeOpenings":
         result["why"] = (
             finding["reason"]

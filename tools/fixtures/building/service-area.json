@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "sha256": "737a594cb738cb0cc62090696111abacf595ba9c487a4b09c7d5fec854a4ede5",
+  "coverageConfirmed": true,
+  "disciplines": [
+    "architecture",
+    "structure",
+    "electrical",
+    "mechanical",
+    "plumbing",
+    "fire"
+  ],
+  "equipment": {
+    "0000000000000000000020": {
+      "source": "Synthetic AHU-01, commercial appliance with level control-side floor",
+      "edition": "2025 OMSC",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "face": "+Y",
+      "stripConfirmed": true,
+      "probeUm": 2000000,
+      "uncertainty": 1000
+    }
+  },
+  "applianceService": {
+    "0000000000000000000050": {
+      "appliance": "0000000000000000000020",
+      "floor": "0000000000000000000070",
+      "edition": "2025 OMSC",
+      "source": "Synthetic control-side survey",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "applianceLocation": "control",
+      "serviceFace": "+Y",
+      "serviceSideConfirmed": true,
+      "levelConfirmed": true,
+      "footprintConfirmed": true,
+      "profileErrorUm": 1000
+    }
+  }
+}

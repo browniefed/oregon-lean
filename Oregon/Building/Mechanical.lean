@@ -1,3 +1,5 @@
+import Lean
+
 /-! 2025 OMSC §§306.2–306.4. Length is the complete passage centerline.
 The two dimensions for a longer passage must hold over the same clear volume. -/
 namespace Oregon.Building.Access
@@ -61,5 +63,39 @@ theorem liningStrict (si : Bool) (d e : Nat) :
   cases si <;> simp [lining]
   all_goals repeat' split
   all_goals simp_all
+
+/-! OMSC §§306.1, 306.3, 306.4. Each pair is a single rectangle on a
+verified level floor, starting at the relevant appliance face. -/
+open Lean
+
+structure Footprint where
+  widthUm : Nat
+  depthUm : Nat
+  deriving FromJson, ToJson
+
+def square : List Footprint → Nat
+  | [] => 0
+  | r :: rs => max (min r.widthUm r.depthUm) (square rs)
+
+theorem fits_one_footprint (rs : List Footprint) (side : Nat) (hs : 0 < side) :
+    side ≤ square rs ↔ ∃ r ∈ rs, side ≤ r.widthUm ∧ side ≤ r.depthUm := by
+  induction rs with
+  | nil => simp [square, Nat.not_le.mpr hs]
+  | cons r rs ih =>
+    simp [square, ← ih]
+    omega
+
+theorem no_footprint (rs : List Footprint) (side error : Nat)
+    (fail : square rs + error < side) :
+    ∀ r ∈ rs, r.widthUm + error < side ∨ r.depthUm + error < side := by
+  intro r hr
+  by_cases hw : r.widthUm + error < side
+  · exact Or.inl hw
+  right
+  apply Classical.byContradiction
+  intro hd
+  have : side - error ≤ square rs :=
+    (fits_one_footprint rs _ (by omega)).mpr ⟨r, hr, by omega, by omega⟩
+  omega
 
 end Oregon.Building.Access

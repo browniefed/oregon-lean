@@ -813,6 +813,78 @@ class Building(unittest.TestCase):
         )["findings"][0]
         self.assertEqual(report["change"], "Increase by 0.01412 mm")
 
+    def test_appliance_service(self):
+        rect = {"widthUm": 762000, "depthUm": 762000}
+        base = {
+            "rule": "applianceService",
+            "edition": "2025 OMSC",
+            "unit": "um",
+            "subject": "servicing",
+            "evidenceRef": "survey",
+            "scopeConfirmed": True,
+            "coverageConfirmed": True,
+            "exceptionsCleared": True,
+            "applianceLocation": "control",
+            "levelConfirmed": True,
+            "footprintConfirmed": True,
+            "serviceSideConfirmed": True,
+            "profileErrorUm": 0,
+            "serviceRects": [rect],
+            "measured": 9999999,
+            "uncertainty": 9000000,
+        }
+        attic = dict(base, applianceLocation="attic")
+        under = dict(base, applianceLocation="underfloor", directAccessException=True)
+        split = [dict(rect, widthUm=761999), dict(rect, depthUm=761999)]
+        examples = [
+            (base, MET),
+            (dict(base, serviceRects=split), FAIL),
+            (dict(base, serviceRects=split, profileErrorUm=1), REVIEW),
+            (dict(base, profileErrorUm=1), REVIEW),
+            (
+                dict(
+                    base,
+                    profileErrorUm=1,
+                    serviceRects=[{"widthUm": 762001, "depthUm": 762001}],
+                ),
+                MET,
+            ),
+            (dict(base, serviceRects=[]), MISSING),
+            (dict(base, applianceLocation="room"), REVIEW),
+            (dict(base, directAccessException=True), REVIEW),
+            (attic, MISSING),
+            (dict(attic, directAccessException=True), "inapplicable"),
+            (dict(attic, directAccessException=False), MET),
+            (under, MISSING),
+            (dict(under, accessOpen=True), MET),
+            (dict(under, accessOpen=True, serviceRects=split), FAIL),
+            (dict(under, directAccessException=False), MET),
+        ]
+        examples.extend(
+            (dict(base, **{key: None}), MISSING)
+            for key in (
+                "serviceSideConfirmed",
+                "footprintConfirmed",
+                "levelConfirmed",
+                "coverageConfirmed",
+                "profileErrorUm",
+                "serviceRects",
+                "applianceLocation",
+            )
+        )
+        findings = query({"action": "building", "facts": [f for f, _ in examples]})[
+            "findings"
+        ]
+        self.assertEqual([f["status"] for f in findings], [s for _, s in examples])
+        self.assertEqual(findings[1]["measured"], 761999)
+        self.assertEqual(findings[0]["uncertainty"], 0)
+        self.assertEqual(
+            [findings[i]["spec"]["citation"] for i in [0, 10, 12]],
+            ["306.1", "306.3", "306.4"],
+        )
+        self.assertIsNone(findings[9]["spec"]["limit"])
+        self.assertIsNone(findings[11]["measured"])
+
     def test_escape_openings(self):
         window = {
             "operable": True,
@@ -1440,7 +1512,7 @@ class Building(unittest.TestCase):
             registry = [
                 row for row in csv.DictReader(f) if row["status"] == "experimental"
             ]
-        self.assertEqual(len(registry), 64)
+        self.assertEqual(len(registry), 65)
         self.assertEqual(set(ADVICE), {r["rule"] for r in registry})
         examples = [{"rule": row["rule"], "subject": "inventory"} for row in registry]
         result = query({"action": "building", "facts": examples})
@@ -1803,6 +1875,66 @@ class IFC(unittest.TestCase):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
         self.path = Path(folder.name) / "example.ifc"
+
+    def test_ifc_service_profile(self):
+        path = DATA / "service-area.ifc"
+        src = path.read_text()
+        self.manifest = json.loads(path.with_suffix(".json").read_text())
+        guid = str(50).zfill(22)
+        a = self.manifest["applianceService"][guid]
+        a.update(source="PRIVATE_SENTINEL", measured=9000000, serviceRects=[])
+        facts, ev = extract(path, self.manifest)
+        self.assertEqual(ev["applianceService"][guid]["obstructions"], [DUCT])
+        self.assertEqual(
+            facts[-1]["serviceRects"],
+            [
+                {"widthUm": 1400000, "depthUm": 700000},
+                {"widthUm": 740000, "depthUm": 1200000},
+            ],
+        )
+        report = review(path, self.manifest, findings_only=True)
+        for token in ("PRIVATE_SENTINEL", HVAC, DUCT, guid, "serviceRects"):
+            self.assertNotIn(token, json.dumps(report))
+        finding = report["findings"][-1]
+        self.assertEqual(finding["status"], FAIL)
+        self.assertIn("740 mm", finding["why"])
+        self.assertIn("763 mm", finding["target"])
+        tests = []
+
+        def check(model, status):
+            f = self.changed(model)[0][-1]
+            tests.append((f, status))
+            return f
+
+        check(src.replace("340.,900.", "362.,900."), REVIEW)
+        check(src.replace("340.,900.", "363.,900."), MET)
+        check(src.replace("2900.,340.", "2837.,340."), MET)
+        check(src.replace("2900.,340.", "2839.001,340."), FAIL)
+        f = check(src.replace("2900.,340.", "2837.0001,340."), REVIEW)
+        self.assertEqual(f["profileErrorUm"], 1001)
+        check(src.replace("340.,900.", "0.,900."), FAIL)
+        check(src.replace("3100.0,0.0,-100.0", "3100.0,0.0,-101.0"), MISSING)
+        check(
+            src.replace(
+                "#74=IFCRECTANGLEPROFILEDEF(.AREA.,$,$,1200.0",
+                "#74=IFCRECTANGLEPROFILEDEF(.AREA.,$,$,1199.9",
+            ),
+            MISSING,
+        )
+        check(src.replace("3100.0,0.0,0.0", "3099.0,0.0,0.0"), MISSING)
+        check(src.replace("2000.0);", "1799.0);"), MISSING)
+        check(src.replace("#35,#31", "$,$"), MISSING)
+        a.update(serviceFace="-Y")
+        check(src, MISSING)
+        a.update(
+            serviceFace="+Y", applianceLocation="underfloor", directAccessException=True
+        )
+        check(src, MISSING)
+        a.update(accessOpen=True)
+        check(src, FAIL)
+        self.manifest["disciplines"] = ["mechanical"]
+        check(src, MISSING)
+        self.assertEqual(statuses([f for f, _ in tests]), [s for _, s in tests])
 
     def test_ifc_escape(self):
         path = DATA / "escape.ifc"

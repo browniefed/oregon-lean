@@ -507,6 +507,111 @@ def appliance_openings(entries, products, boxes, scale, context, surveyed, items
     return facts, details
 
 
+def service_profile(region, boxes, appliance, face, floor, detail):
+    """Rotate the survey into the appliance frame, with +Y away from its face."""
+    x, y, z, t, w, d, h = region
+    ax, ay, az, at, _, ad, ah = boxes[appliance]
+    require(face in ("+Y", "-Y"), "identify the service side")
+    normal = (at + (2 if face == "-Y" else 0)) % 4
+    if (t - normal) % 2:
+        w, d = d, w
+    lateral, forward = rotate(x - ax, y - ay, -normal)
+    require(
+        2 * forward == ad + d and 2 * abs(lateral) < w and z <= az and z + h >= az + ah,
+        "survey must abut the service face at its midpoint and span the appliance height",
+    )
+    sx, sy, sz, st, sw, sd, sh = boxes[floor]
+    across, along = rotate(sx - x, sy - y, -normal)
+    if (st - normal) % 2:
+        sw, sd = sd, sw
+    require(
+        sz + sh == z and 2 * abs(across) + w <= sw and 2 * abs(along) + d <= sd,
+        "one slab must support the entire region at its base",
+    )
+    spans = []
+    for lo, hi, guid, _ in intrusions((x, y, z, normal, w, d, h), boxes):
+        ox, oy, _, ot, ow, od, _ = boxes[guid]
+        _, offset = rotate(ox - x, oy - y, -normal)
+        length = ow if (ot - normal) % 2 else od
+        near = max(0, offset + (d - length) / 2)
+        spans.append((lo, hi, guid, near))
+    detail.update(
+        obstructions=sorted(g for _, _, g, _ in spans),
+        serviceFace=face,
+        extentUm=[str(w), str(d), str(h)],
+        floorTopUm=str(z),
+    )
+    # Width is piecewise constant between blocker fronts. At each front
+    # use the strip just reaching it, including all earlier obstructions.
+    pairs = []
+    rounded = False
+    for depth in sorted({d} | {gap for _, _, _, gap in spans if gap > 0}):
+        width = strip_containing(w, (row for row in spans if row[3] < depth), -lateral)
+        rounded |= width != int(width) or depth != int(depth)
+        pairs.append({"widthUm": int(width), "depthUm": int(depth)})
+    return pairs, int(rounded)
+
+
+def appliance_service(entries, products, boxes, scale, context, surveyed, items):
+    facts, details = [], {}
+    for guid, a in sorted(entries.items()):
+        appliance = a.get("appliance")
+        floor = a.get("floor")
+        require(
+            guid in products
+            and products[guid].is_a("IfcSpace")
+            and appliance in items
+            and products[appliance].is_a("IfcUnitaryEquipment"),
+            "identify service space and appliance",
+        )
+        space, equipment = products[guid], items[appliance]
+        covered = (
+            surveyed
+            and a.get("edition") == equipment.get("edition")
+            and equipment.get("scopeConfirmed") is True
+            and bool(str(equipment.get("source") or "").strip())
+        )
+        detail = {"appliance": appliance, "floor": floor}
+        f = base_fact(a, guid, "applianceService", "um", covered)
+        for field in (
+            "applianceLocation",
+            "directAccessException",
+            "accessOpen",
+            "serviceSideConfirmed",
+            "levelConfirmed",
+            "footprintConfirmed",
+        ):
+            f[field] = a.get(field)
+        try:
+            require(
+                space.PredefinedType == "USERDEFINED"
+                and space.ObjectType == "ApplianceWorkingSpace",
+                "identify an ApplianceWorkingSpace",
+            )
+            require(
+                floor in boxes and products[floor].is_a("IfcSlab"),
+                "identify the supporting slab",
+            )
+            face = a.get("serviceFace")
+            if f["applianceLocation"] == "control":
+                require(
+                    face == equipment.get("face"), "control and survey faces differ"
+                )
+            error = a.get("profileErrorUm")
+            require(type(error) is int and error >= 0, "confirm footprint uncertainty")
+            pairs, rounding = service_profile(
+                box(space, scale, context), boxes, appliance, face, floor, detail
+            )
+            detail["roundingUm"] = rounding
+            f.update(serviceRects=pairs, profileErrorUm=error + rounding)
+        except (KeyError, ValueError, TypeError, AttributeError, IndexError) as exc:
+            detail["problem"] = str(exc)
+            f["coverageConfirmed"] = False
+        facts.append(f)
+        details[guid] = detail
+    return facts, details
+
+
 def appliance_routes(entries, products, boxes, scale, context, surveyed, items):
     """Complete straight survey ending at the appliance, measured along its local axis."""
     facts, details = [], {}
@@ -2557,6 +2662,16 @@ def extract(path, assertions):
     )
     facts.extend(residential)
     facts.extend(loft_ladder_facts(lofts, residential, by_id, boxes, loft_details))
+    service, service_details = appliance_service(
+        assertions.get("applianceService", {}),
+        by_id,
+        boxes,
+        scale,
+        context,
+        surveyed,
+        items,
+    )
+    facts.extend(service)
     routes, route_details = appliance_routes(
         assertions.get("applianceRoutes", {}),
         by_id,
@@ -2646,6 +2761,7 @@ def extract(path, assertions):
         },
         "escapeRooms": escape_details,
         "sleepingLofts": loft_details,
+        "applianceService": service_details,
         "applianceRoutes": route_details,
         "applianceOpenings": aperture_details,
         "workingSpaces": working_details,

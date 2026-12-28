@@ -232,6 +232,7 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | applianceDepth | 2025 OMSC | Control-side service depth | um |
 | applianceWidth | 2025 OMSC | Control-side service width | um |
 | applianceRouteWidth | 2025 OMSC | Continuous clear passage width | um |
+| applianceService | 2025 OMSC | Largest clear square at one verified service point | um |
 | applianceRouteHeight | 2025 OMSC | Headroom over the surveyed passage | um |
 | applianceRouteLength | 2025 OMSC | Centerline length for attics and underfloor passages | um |
 | applianceOpeningShort | 2025 OMSC | Smaller clear dimension of attic or underfloor opening | um |
@@ -279,6 +280,15 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | energyCredits | 2025 OEESC | Single-use table row selected by `useType` and `climateZone` | credits |
 | gravityLoad | 2025 OSSC (April 2026) | Proposed design gravity force on one existing element | N |
 | roofLayerWeight | 2025 OSSC (April 2026) | Second covering weight, exception cap only | milli-lb/ft2 |
+
+For [appliance service footprints](Oregon/Building/README.md#appliance-service-footprints)
+supply `serviceRects` as a nonempty list of paired `widthUm` and `depthUm`
+values and `profileErrorUm` as their common error bound. Lean calculates
+the maximum of the smaller dimension in each pair. Set `applianceLocation`
+to `control`, `attic` or `underfloor`. Confirm `serviceSideConfirmed`,
+`levelConfirmed` and `footprintConfirmed`. For the latter two locations
+include `directAccessException` and document `accessOpen` for underfloor
+service through an opening.
 
 For [fire access grades](Oregon/Building/README.md#fire-access-grades)
 use a nested `fireProfile` object and the usual top-level evidence fields.

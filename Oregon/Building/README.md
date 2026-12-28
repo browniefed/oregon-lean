@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | Sixty-four experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | Sixty-five experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and five additional checks on supplied facts. | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -406,6 +406,47 @@ between their rectangular projections. Supply `distanceErrorUm` separately
 from angle uncertainty. Test each door and applicable workspace pairing
 separately. The example has a 7,610 mm gap, inside 25 ft but outside 7.6 m.
 The opening check excludes exit hardware and other means-of-egress rules.
+
+### Appliance service footprints
+
+Use [the service-area example](../../tools/fixtures/building/service-area.json)
+to check both dimensions together. The individual depth and width checks
+remain useful for diagnosis. Passing them separately cannot establish that a
+single clear rectangle fits.
+
+```sh
+dist/ifc-env/bin/python tools/building_ifc.py tools/fixtures/building/service-area.ifc tools/fixtures/building/service-area.json --findings-only
+```
+
+In the example a duct leaves 1,400 mm of width for the first 700 mm of
+depth. A narrower strip of 740 mm continues to 1,200 mm. The largest
+usable square therefore has side 740 mm. With ±1 mm uncertainty, a new
+layout needs 763 mm measured in both directions within one rectangle.
+
+Use one `applianceService` entry per USERDEFINED IfcSpace with ObjectType
+`ApplianceWorkingSpace`. Link the `appliance` to its equipment record and
+`floor` to one IfcSlab covering the survey with its top at the survey base.
+The adapter checks full-height intrusion across that region. It measures the
+strip containing the verified face midpoint at each obstacle front and the
+survey end. Contact at the far boundary is allowed. Fractional micrometres
+add one to the supplied `profileErrorUm` bound on both dimensions.
+
+* Set `serviceSideConfirmed` only if the midpoint of `serviceFace` (+Y or
+  -Y in the appliance frame) is the correct service point. Use
+  `applianceLocation` of `control` for §306.1 with the equipment's control
+  face. Check `attic` (§306.3) or `underfloor` (§306.4) separately at the
+  relevant front or service face.
+* Set `levelConfirmed` after verifying the surface and `footprintConfirmed`
+  only for a complete survey of usable extent and relevant vertical range.
+  The method assumes stable overlap and contact classifications. Leave these
+  unconfirmed for incomplete surveys, uncertain contacts or unsupported
+  shapes. A rectangular solid alone cannot verify field conditions.
+* For both special locations, document `directAccessException` for service
+  and removal through the opening. True excludes this attic footprint
+  branch only. Underfloor service space still needs verification with
+  `accessOpen` true. The footprint check never establishes the exception
+  by itself. Check removal, general access and manufacturer instructions
+  separately against the [integrated Oregon source](https://shop.iccsafe.org/media/wysiwyg/material/5130L25-Sample.pdf#page=6).
 
 ### Appliance access routes
 

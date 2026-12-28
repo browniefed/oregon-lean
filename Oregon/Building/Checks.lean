@@ -15,6 +15,7 @@ inductive Rule where
   | pdxHydrantWidth | pdxDeadEndWidth | pdxLaneSigns | pdxGateWidth | pdxGateMotion
   | loftRungWidth | loftPitchMin | loftPitchMax | loftPitchSpread | loftIncline | loftRungRating
   | loftFloorArea | loftHighArea | loftBelow | loftHeadroom | loftRoomShare
+  | applianceService
   | applianceOpeningShort | applianceOpeningLong | atticFloorWidth | underfloorLining
   | applianceRouteWidth | applianceRouteHeight | applianceRouteLength
   | limitedShort | limitedLong | rearDepth
@@ -179,6 +180,10 @@ def spec : Rule → Spec
   | .applianceRouteLength => ⟨"2025 OMSC", "306.3–306.4",
     "Attic or underfloor passage centerline from opening to appliance",
     "Removal fit, access opening, service space and other installation rules", "um", 0, true⟩
+  | .applianceService => ⟨"2025 OMSC", "306.1, 306.3 or 306.4",
+    "Largest clear square at the verified service point on one level working surface",
+    "Other sides, passage and removal, manufacturer clearances, floor loading and ORSC installations",
+    "um", inches 30, false⟩
   | .applianceDepth => ⟨"2025 OMSC", "306.1",
     "Depth of level service space at the controls of a commercial appliance outside ORSC",
     "Width, removal path, listing, manufacturer instructions and location-specific rules",
@@ -361,6 +366,10 @@ structure Facts where
   footprintConfirmed : Option Bool := none
   systemsClassified : Option Bool := none
   probeUm : Option Nat := none
+  serviceRects : Option (List Access.Footprint) := none
+  serviceSideConfirmed : Option Bool := none
+  levelConfirmed : Option Bool := none
+  accessOpen : Option Bool := none
   applianceLocation : Option String := none
   directAccessException : Option Bool := none
   clearWidthUm : Option Nat := none
@@ -715,6 +724,12 @@ def selectedSpec (f : Facts) : Spec :=
     { s with
       limit := dedicatedLimit (f.equipmentTopUm.getD 0) (f.unitBasis == some "SI")
         f.structuralCeilingUm }
+  else if f.rule == .applianceService then
+    match f.applianceLocation with
+    | some "control" => { s with citation := "306.1" }
+    | some "attic" => { s with citation := "306.3" }
+    | some "underfloor" => { s with citation := "306.4" }
+    | _ => s
   else if f.rule.accessCheck then routeSpec s f
   else if f.rule == .panelDepth then { s with limit := depthLimit f }
   else if f.rule == .panelWidth then { s with limit := widthLimit f }
@@ -1175,6 +1190,33 @@ def openingStop (f : Facts) : Option (Stop × String) :=
       else some (.review, "Confirm published proximity basis.")
     | _, _, _ => some (.missing, "Supply unit basis, nearest distance and distance error.")
 
+def serviceFacts (f : Facts) : Facts :=
+  if f.rule != .applianceService then f else
+  { f with measured := f.serviceRects.map Access.square, uncertainty := f.profileErrorUm }
+
+def serviceStop (f : Facts) : Option (Stop × String) := Id.run do
+  if f.rule != .applianceService then return none
+  let some loc := f.applianceLocation | return some (.missing, "Identify the control, attic or underfloor survey.")
+  if !["control", "attic", "underfloor"].contains loc then
+    return some (.review, "Identify the applicable service-space branch.")
+  if loc != "control" && f.directAccessException.isNone then
+    return some (.missing, "Verify service and removal through the access opening.")
+  if f.directAccessException == some true then
+    if loc == "attic" then
+      return some (.outside, "Attic service-through-opening exception established. Check general access separately.")
+    if loc == "control" then
+      return some (.review, "Resolve the general control-side obligation separately from any passage exception.")
+    if f.accessOpen != some true then
+      return some (.missing, "Verify the service footprint with underfloor access open.")
+  if f.levelConfirmed != some true || f.serviceSideConfirmed != some true ||
+      f.footprintConfirmed != some true || f.coverageConfirmed != some true then
+    return some (.missing, "Verify the level floor, service point and complete working volume.")
+  if !(f.serviceRects.any (fun rs => !rs.isEmpty)) || f.profileErrorUm.isNone then
+    return some (.missing, "Supply paired clear widths and depths with their common uncertainty bound.")
+  if f.measured != (serviceFacts f).measured || f.uncertainty != f.profileErrorUm then
+    return some (.review, "Use the common footprint derived from paired measurements.")
+  return none
+
 def routeStop (f : Facts) : Option (Stop × String) :=
   if !f.rule.accessCheck then none
   else if f.applianceLocation.isNone || f.unitBasis.isNone then
@@ -1252,6 +1294,7 @@ def preflight (f : Facts) : Option (Stop × String) :=
     some (.missing, "Check exceptions and alternate methods.")
   else if f.exceptionsCleared != some true then
     some (.review, "Possible exception or alternate method.")
+  else if (serviceStop f).isSome then serviceStop f
   else if (routeStop f).isSome then routeStop f
   else if (specialSpaceStop f).isSome then specialSpaceStop f
   else if (escapeStop f).isSome then escapeStop f
@@ -1368,13 +1411,14 @@ def escapeReason (cs : List Residential.Candidate) : String :=
 def report (facts : Array Facts) : Except String Json := do
   if facts.isEmpty then throw "Supply at least one building check"
   let findings := facts.map fun f =>
-    let f := escapeFacts (fireFacts (loftFacts (passageFacts f)))
+    let f := serviceFacts (escapeFacts (fireFacts (loftFacts (passageFacts f))))
     let (status, reason) := evaluate f
     let reason := if f.rule == Rule.escapeOpenings && status == conditionFailed then
       escapeReason ((f.escape.bind (·.candidates)).getD []) else reason
     let metadata := if f.rule.accessCheck && (routeStop f).isSome then
       toJson (spec f.rule) else toJson (selectedSpec f)
-    let metadata := if ((f.rule.protection || f.rule.loftCheck || f.rule.pdxFire || f.rule.grade || f.rule == Rule.escapeOpenings) && (gate f).isSome) ||
+    let hideService := f.rule == Rule.applianceService && (gate f).isSome
+    let metadata := if hideService || ((f.rule.protection || f.rule.loftCheck || f.rule.pdxFire || f.rule.grade || f.rule == Rule.escapeOpenings) && (gate f).isSome) ||
         (cleanoutStop f).isSome || (f.rule.limited && (specialSpaceStop f).isSome) ||
         (f.rule == Rule.dedicatedHeight && (dedicatedStop f).isSome) ||
         (f.rule == Rule.gravityLoad && (gate f).isSome) ||
@@ -1403,7 +1447,7 @@ def report (facts : Array Facts) : Except String Json := do
           ("uncertain", toJson (indices (Fire.Segment.uncertain percent)))])
       | _ => metadata
       else metadata
-    let countHidden := (f.rule.passage || f.rule.grade || f.rule == Rule.escapeOpenings) && (gate f).isSome
+    let countHidden := hideService || (f.rule.passage || f.rule.grade || f.rule == Rule.escapeOpenings) && (gate f).isSome
     Json.mkObj [("subject", toJson f.subject), ("rule", toJson f.rule),
       ("spec", metadata), ("status", toJson status), ("reason", toJson reason),
       ("measured", if countHidden then Json.null else toJson f.measured),
