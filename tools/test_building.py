@@ -365,6 +365,52 @@ class Building(unittest.TestCase):
             self.assertEqual(finding["status"], MISSING)
             self.assertEqual(len(bytes.fromhex(row["sha256"])), 32)
 
+    def test_export_boundaries_across_rules(self):
+        secret = "PRIVATE_SENTINEL"
+        private = dict.fromkeys(
+            [
+                "subject",
+                "evidenceRef",
+                "notes",
+                "edition",
+                "unit",
+                "applianceLocation",
+                "unitBasis",
+                "useType",
+                "climateZone",
+                "currentKind",
+                "scope",
+                "excluded",
+                "citation",
+                "source",
+                "reason",
+            ],
+            secret,
+        )
+        examples = [dict(private, rule=rule, scopeConfirmed=True) for rule in ADVICE]
+        report = query({"action": "buildingReport", "facts": examples})
+        self.assertNotIn(secret, json.dumps(report))
+        self.assertEqual(set(report), {"findings", "warning"})
+        self.assertEqual([r["rule"] for r in report["findings"]], list(ADVICE))
+        for result in report["findings"]:
+            self.assertEqual(
+                set(result),
+                {
+                    "item",
+                    "rule",
+                    "status",
+                    "edition",
+                    "citation",
+                    "source",
+                    "why",
+                    "checkScope",
+                    "outsideCheck",
+                    "nextStep",
+                },
+            )
+            self.assertTrue(result["checkScope"] and result["outsideCheck"])
+            self.assertIn(result["status"], (MISSING, REVIEW))
+
     def test_findings_only(self):
         panel, hvac = json.loads((DATA / "facts.json").read_text())["facts"]
         secret = "PRIVATE_SENTINEL"
@@ -399,6 +445,10 @@ class Building(unittest.TestCase):
             [FAIL, MET, FAIL, REVIEW, MISSING, "inapplicable", REVIEW, FAIL, FAIL],
         )
         self.assertIn("800 mm ± 1 mm", results[0]["why"])
+        self.assertIn("Clear depth", results[0]["checkScope"])
+        self.assertIn("dedicated space", results[0]["outsideCheck"])
+        self.assertIn("below the minimum", results[0]["why"])
+        self.assertIn("above the maximum", results[2]["why"])
         self.assertEqual(results[0]["target"], "915.4 mm")
         self.assertEqual(results[0]["change"], "Increase by 115.4 mm")
         self.assertEqual(results[0]["basis"], "US customary")
@@ -1307,7 +1357,10 @@ END-ISO-10303-21;
         )
         door = result["findings"][-1]
         self.assertEqual(door["change"], "Increase by 1°")
-        self.assertEqual(door["why"], "Measured 89°. The selected minimum is 90°.")
+        self.assertEqual(
+            door["why"],
+            "Measured 89°. The selected minimum is 90°. The measurement is below the minimum.",
+        )
         self.assertIn("110.26(C)(3)", door["citation"])
 
     def test_appliance_routes(self):

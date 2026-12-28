@@ -58,11 +58,11 @@ def spec : Rule → Spec
     "Permitted projections, meter and other exceptions, limited access and alternate footprints",
     "um", inches 78, false⟩
   | .panelDepth => ⟨"2026 OESC", "110.26(A)(1), Table 110.26(A)(1)",
-    "Ordinary new enclosed panel, energized service, selected published basis and voltage to ground",
+    "Clear depth in front of an ordinary new enclosed panel requiring energized service",
     "Width, height, doors, dedicated space, replacements, elevators and special installations",
     "um", inches 36, false⟩
   | .replacementDepth => ⟨"2026 OESC", "230.70(A) exception (1), (2)(a)",
-    "Existing service panel or meter base replacement at the existing location, before July 1978 installation",
+    "Clear depth for an in-place service panel or meter base replacement, pre-July 1978 installation",
     "Other 110.26 and 240.24 requirements, later installation dates and replacement permission",
     "um", inches 30, false⟩
   | .applianceOpeningShort => ⟨"2025 OMSC", "306.3–306.4",
@@ -87,15 +87,15 @@ def spec : Rule → Spec
     "Attic or underfloor passage centerline from opening to appliance",
     "Removal fit, access opening, service space and other installation rules", "um", 0, true⟩
   | .applianceDepth => ⟨"2025 OMSC", "306.1",
-    "Commercial appliance, level working space in front of control side, outside ORSC",
+    "Depth of level service space at the controls of a commercial appliance outside ORSC",
     "Width, removal path, listing, manufacturer instructions and location-specific rules",
     "um", inches 30, false⟩
   | .cleanoutWidth => ⟨"2026 OPSC", "707.9",
-    "Unobstructed path from access to underfloor cleanout",
+    "Clear width of the access path to an underfloor cleanout",
     "Height, front clearance, extension alternatives and other cleanout requirements",
     "um", inches 30, false⟩
   | .parkingWidth => ⟨"2025 ORS", "447.233(2)(c)",
-    "Accessible parking stall at an affected building",
+    "Width of an accessible parking stall at an affected building",
     "Access aisle, count, signs, obstructions and federal accessibility requirements",
     "um", inches 108, false⟩
   | .parkingAisleWidth => ⟨"2025 ORS", "447.233(2)(b)–(c), ODOT 2023 §1.0",
@@ -119,7 +119,7 @@ def spec : Rule → Spec
     "Wheelchair-only count including every van stall at five or more accessible stalls",
     "Signs, dimensions and stricter requirements under other codes", "stalls", 0, false⟩
   | .fireRoadWidth => ⟨"2025 OFC", "503.2.1, Yamhill County fire agencies inspection form",
-    "Yamhill commercial fire access road, ordinary straight segment, no hydrant or aerial requirement",
+    "Yamhill commercial fire access road width on an ordinary straight segment without hydrant or aerial requirements",
     "Local changes, gates, turns, vertical clearance and alternative approvals",
     "um", inches 240, false⟩
   | .applianceWidth => ⟨"2025 OMSC", "306.1",
@@ -131,15 +131,15 @@ def spec : Rule → Spec
     "Horizontal path, front clearance and extension alternatives",
     "um", inches 18, false⟩
   | .fireRoadHeight => ⟨"2025 OFC", "503.2.1, Yamhill County fire agencies inspection form",
-    "Yamhill commercial fire access road, approved straight footprint, customary basis",
+    "Vertical clearance over a straight Yamhill commercial fire access route, customary basis",
     "Width, local modifications, special apparatus, turns and alternative approvals",
     "um", inches 162, false⟩
   | .officeCredits => ⟨"2025 OEESC", "E301.7(b), Table 11.5.1-1",
-    "Unadjusted office row, climate zone 4C, single use, whole credits",
+    "Whole energy credits for a single office use in climate zone 4C without adjustments",
     "Credit eligibility, adjustments, alterations, mixed uses and other energy requirements",
     "credits", 43, false⟩
   | .energyCredits => ⟨"2025 OEESC", "E301.7(b), Table 11.5.1-1",
-    "Confirmed single use and climate zone, table footnotes checked, whole credits",
+    "Whole energy credits for one use and climate zone with applicable footnotes confirmed",
     "Credit eligibility, adjustments, alterations, mixed uses and other energy requirements",
     "credits", 0, false⟩
   | .roofLayerWeight => ⟨"2025 OSSC (April 2026)", "3407.6.2 exception 2",

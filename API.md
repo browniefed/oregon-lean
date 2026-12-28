@@ -194,8 +194,11 @@ A missing locator means the index is incomplete or the reference differs.
 The `structLean` action returns structural code identifiers and relationships.
 Use `buildingReport` with the same `facts` array for a
 [findings-only export](Oregon/Building/README.md#sharing-findings-without-sharing-the-source-book).
-It returns one-based item numbers without subjects, evidence references,
-IFC metadata or input assumptions. Only a failed comparison includes
+Each item has a one-based number. `checkScope` describes the selected test
+and `outsideCheck` names related issues the test leaves open. Both use
+original descriptions from the rule definition, even when project evidence
+is missing. The report omits subjects, evidence references, IFC metadata
+and free-form input. Only a failed comparison includes
 remediation guidance. For numeric failures the target allows for unchanged
 measurement uncertainty. An outcome requiring review has no correction
 target. Keep the full review privately to trace each item.

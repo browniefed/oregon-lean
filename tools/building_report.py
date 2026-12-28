@@ -64,6 +64,10 @@ def explain(finding, item, sources, facts):
         "status": status,
         "edition": spec["edition"],
         "citation": spec["citation"],
+        # These descriptions are fixed by the rule author. Never merge the
+        # private input, evidence, or entire decision into this export.
+        "checkScope": spec["scope"],
+        "outsideCheck": spec["excluded"],
         "source": sources[rule],
     }
     if status not in ("conditionMet", "conditionFailed"):
@@ -98,6 +102,12 @@ def explain(finding, item, sources, facts):
             f"Measured {measured}. The selected {direction} is {quantity(limit, unit)}."
         )
         if failed:
+            side = "above the maximum" if maximum else "below the minimum"
+            result["why"] += (
+                f" The full measurement interval is {side}."
+                if error
+                else f" The measurement is {side}."
+            )
             # Change in the central measurement needed to meet the same bound
             # with unchanged uncertainty. This is not a construction tolerance.
             target = limit - error if maximum else limit + error

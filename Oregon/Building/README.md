@@ -91,7 +91,11 @@ Keep three outputs separate.
    source hash and interpretation gaps. Keep scans, OCR, diagrams, publisher
    examples and reproductions of tables out of rule code and messages.
 3. **The findings export** contains the selected result, edition, citation,
-   source link, explanation and suggested next step. The command below
+   source link, scope, exclusions, explanation and suggested next step.
+   A failed condition can rule out an exception without establishing a
+   violation. For example, a heavy roof layer may need another structural
+   analysis. Read `checkScope` and `outsideCheck` before acting on a finding.
+   The command below
    requires no local copy of a code book or language model at runtime.
 
 ```sh
