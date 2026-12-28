@@ -1,0 +1,139 @@
+{
+  "schema": 1,
+  "sha256": "423486fd775d80023cd08a9f8ad37bcceaa81db09b0c738bc2f198cb637feb6d",
+  "coverageConfirmed": true,
+  "ductReviews": {
+    "0000000000000000000100": {
+      "source": "PRIVATE-INSPECTION",
+      "edition": "2023 ORSC",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordRef": "PRIVATE-DUCT-1",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "segments": [
+        "0000000000000000000120",
+        "0000000000000000000140"
+      ],
+      "route": "short",
+      "errors": {
+        "ductMilliR": 0,
+        "lengthUm": 0
+      },
+      "prescriptive": true,
+      "singleRoute": true
+    },
+    "0000000000000000000200": {
+      "source": "PRIVATE-INSPECTION",
+      "edition": "2023 ORSC",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordRef": "PRIVATE-DUCT-2",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "segments": [
+        "0000000000000000000220"
+      ],
+      "route": "attic",
+      "errors": {
+        "ductMilliR": 0,
+        "coverMilliR": 0,
+        "markerGapUm": 0
+      },
+      "measuresVerified": true,
+      "markers": [
+        "0000000000000000000260",
+        "0000000000000000000265",
+        "0000000000000000000270"
+      ],
+      "newBuilding": true,
+      "prescriptive": true,
+      "singleRoute": true
+    },
+    "0000000000000000000300": {
+      "source": "PRIVATE-INSPECTION",
+      "edition": "2023 ORSC",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordRef": "PRIVATE-DUCT-3",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "segments": [
+        "0000000000000000000320"
+      ],
+      "route": "vented",
+      "errors": {
+        "ductMilliR": 0,
+        "coverMilliR": 0,
+        "floorMilliR": 0
+      },
+      "measuresVerified": true,
+      "newBuilding": true,
+      "prescriptive": true,
+      "singleRoute": true
+    },
+    "0000000000000000000400": {
+      "source": "PRIVATE-INSPECTION",
+      "edition": "2023 ORSC",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordRef": "PRIVATE-DUCT-4",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "segments": [
+        "0000000000000000000420"
+      ],
+      "route": "unvented",
+      "errors": {
+        "ductMilliR": 0,
+        "floorMilliR": 0,
+        "seamUm": 0
+      },
+      "measuresVerified": true,
+      "basis": "US",
+      "newBuilding": true,
+      "prescriptive": true,
+      "singleRoute": true
+    },
+    "0000000000000000000500": {
+      "source": "PRIVATE-INSPECTION",
+      "edition": "2023 ORSC",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordRef": "PRIVATE-DUCT-5",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "segments": [
+        "0000000000000000000520"
+      ],
+      "route": "atticWrap",
+      "errors": {
+        "ductMilliR": 0
+      },
+      "measuresVerified": true,
+      "newBuilding": true,
+      "prescriptive": true,
+      "singleRoute": true
+    },
+    "0000000000000000000600": {
+      "source": "PRIVATE-INSPECTION",
+      "edition": "2023 ORSC",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordRef": "PRIVATE-DUCT-6",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "segments": [
+        "0000000000000000000620"
+      ],
+      "route": "ventedWrap",
+      "errors": {
+        "ductMilliR": 0
+      },
+      "measuresVerified": true,
+      "newBuilding": true,
+      "prescriptive": true,
+      "singleRoute": true
+    }
+  }
+}

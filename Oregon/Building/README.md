@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 248 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 258 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and five additional checks on supplied facts. | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -114,8 +114,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-52 stored models with 58 manifests and 15 generated models. Each of the
-248 rules reaches at least one `conditionMet` or `conditionFailed`
+53 stored models with 59 manifests and 15 generated models. Each of the
+258 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Some examples rely on inspection records, product
 ratings and reviewer assertions. This audit measures execution of the
 registered rules. It cannot measure the percentage of each code covered,
@@ -1577,6 +1577,87 @@ combination. Lean requires the sum to fit the reserve and a positive
 engineering determination. Multiple load paths, independent combinations
 and cases without a valid scalar comparison need separate engineering
 review. Do not infer a design force from equipment mass alone.
+
+### Residential HVAC ducts
+
+The [Oregon HVAC bulletin](https://www.oregon.gov/bcd/codes-stand/Documents/techb-res-hvac-ducts.pdf)
+and [2023 ORSC corrections](https://www.oregon.gov/bcd/codes-stand/Documents/23orsc-errata.pdf#page=3)
+support these [partial screens](Duct.lean). Confirm the 2023 construction
+edition for the project. The [Oregon transition notice](https://www.oregon.gov/bcd/codes-stand/Pages/residential-structures.aspx)
+allows either construction edition during the phase-in through March 2027.
+These screens do not evaluate 2026 construction requirements.
+
+Run the [duct survey](../../tools/fixtures/building/ducts.json) to see the
+individual findings and proposed fixes. The first example meets the length
+condition but has an underinsulated segment. One finding never establishes
+eligibility for the entire route.
+
+```sh
+dist/ifc-env/bin/python tools/building_ifc.py tools/fixtures/building/ducts.ifc tools/fixtures/building/ducts.json --qualitative
+```
+
+**IFC profile.** Each `ductReviews` entry identifies an `IfcGroup` of
+type `ExteriorDuctReview` with a complete inventory of rigid rectangular
+`IfcDuctSegment` members and optional `IfcDiscreteAccessory` markers.
+Include the common scope, exception, edition and evidence fields, the
+`segments` list, `recordRef`, `recordConfirmed`, `inventoryConfirmed`,
+`route` and `errors`. The reviewer must identify the entire exterior
+scope and the applicable route. For the short option, include every
+exterior portion in the aggregate and split at the thermal boundary.
+Exclude unsupported layouts from automatic review. Treat any unmeasured
+fitting or partial export as incomplete evidence.
+
+Every segment must have an occurrence set `OregonDuctInsulation` with
+`DuctMilliR` in thousandths of a US R-value and the matching `RecordRef`
+identifier. The segment's solid X dimension follows its axis. The adapter
+sums lengths and finds the lowest reported insulation rating. The
+group's `OregonDuctReview` set must carry the same identifier, `Route`
+and `Service` labels and the booleans `NewWork` and `OutsideEnvelope`.
+The reviewer classifies new work, the thermal envelope and service.
+Supply `prescriptive` and `singleRoute` only after confirming the energy
+path and complete single-route scope. Use `supplyReturn` when both
+services occur. Separate `supply` or `return` groups are appropriate
+only when the group covers the whole reviewed scope. Ventilation `intake` and
+`exhaust` are outside these checks.
+
+| Route | Additional record and survey inputs | Checks beyond segment insulation |
+| --- | --- | --- |
+| short | Aggregate length error | ductOutsideLength |
+| attic | CoverMilliR, GapsFilled, MarkersApproved, marker survey | ductCover, ductFill, ductDepthMarkers |
+| vented | CoverMilliR, GapsFilled, FloorMilliR | ductCover, ductFill, ductCrawlFloor |
+| unvented | FloorMilliR, SeamUm, AllSealed, CrawlVerified, manifest basis of US or SI | ductCrawlFloor, ductSeamOverlap, ductSeamSeal |
+| atticWrap or ventedWrap | VaporClass label and higher wrap rating | ductVapor |
+
+For buried routes, `CoverMilliR` describes insulation on the unconditioned
+side and `GapsFilled` covers the opposite cavity. `CrawlVerified` records
+the R408.3 review. `SeamUm` is the smallest inspected lap. Confirm both
+the separate sealing requirement and the unit basis. The higher wrap
+alternative accepts labels `I`, `II`, `III` or `absent` for the vapor
+retarder. Confirm exception applicability independently.
+
+The ordinary attic marker profile requires a single straight duct.
+Identify each `DuctDepthMarker` in `markers`. Place the survey reference
+points on the duct axis, including both ends. These endpoints establish
+survey coverage. The check uses the largest interval. An approved
+alternative layout requires separate review. In `errors`, specify
+nonnegative absolute bounds on each applicable quantity using
+`ductMilliR`, `coverMilliR`, `floorMilliR`, `seamUm`, `lengthUm` and
+`markerGapUm`. Include measurement and location uncertainty. Length
+errors apply to the total or largest interval, as appropriate.
+
+Review equipment and appliance placement inside the envelope separately.
+The exterior duct exceptions cannot establish an exemption for that
+equipment. Review floor insulation independently for `ventedWrap`.
+Also verify batt placement, markings and compression, mechanical sealing
+and material rules, building cavities and air barriers separately.
+Mixed routes, alterations and other compliance paths require review.
+
+**Efficiency measures.** For each route except `short`, the
+`ductMeasures` screen requires an explicit `newBuilding` determination.
+Use the `Measures` integer for the number of distinct qualifying measures
+supported by compliance records. Set `measuresVerified` only after checking
+those records and their eligibility. A list of proposed measures alone
+is insufficient. Additions need separate review under N1101.3.
 
 ### Refrigerant risers
 

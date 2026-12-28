@@ -11,6 +11,7 @@ import Oregon.Building.Interfaces
 import Oregon.Building.Repair
 import Oregon.Building.EnergyHVAC
 import Oregon.Building.Refrigerant
+import Oregon.Building.Duct
 import Oregon.Building.Shower
 import Oregon.Building.EnergyForms
 import Oregon.Building.EnergyProject
@@ -74,6 +75,7 @@ inductive Rule where
   | parkingAisleWidth | parkingAisleSide | parkingIntrusions
   | snowRepair | criticalRepair | gravityRetrofit | alteredCapacity
   | shaftRated | shaftWater | shaftCharge | shaftExterior | shaftTested | a2lStandard
+  | ductWrap | ductOutsideLength | ductCover | ductFill | ductDepthMarkers | ductCrawlFloor | ductSeamOverlap | ductSeamSeal | ductMeasures | ductVapor
   | showerFlow | showerReduction | showerValve | showerCurb
   | showerOpening | showerFloodDepth | showerFloodTime | showerFloodBarrier
   | showerFloodPlug | showerWatertight
@@ -636,6 +638,36 @@ def spec : Rule → Spec
   | .a2lStandard => ⟨"2025 OMSC", "1101.1.1 / SAM 25-01",
     "Design basis for the elected Oregon A2L alternate",
     "Full design compliance and other refrigerant classes", "determination", 1, false⟩
+  | .ductWrap => ⟨"2023 ORSC", "N1105.2 and N1105.3",
+    "Minimum insulation rating across exterior supply or return segments",
+    "Equipment and appliance placement, installation and exception scope", "determination", 1, false⟩
+  | .ductOutsideLength => ⟨"2023 ORSC", "N1105.3 exception 2",
+    "Aggregate exterior duct length under the short run option",
+    "Fittings and validity of the selected length basis", "determination", 1, false⟩
+  | .ductCover => ⟨"2023 ORSC", "N1105.3.1 or N1105.3.3",
+    "Insulation between the buried duct and unconditioned space",
+    "Wrap, cavity gaps and placement of insulation", "determination", 1, false⟩
+  | .ductFill => ⟨"2023 ORSC", "N1105.3.1 or N1105.3.3",
+    "Filled cavity between duct and ceiling or floor",
+    "Insulation performance and thermal envelope continuity", "determination", 1, false⟩
+  | .ductDepthMarkers => ⟨"2023 ORSC", "N1105.3.1",
+    "Spacing of attic duct insulation depth flags on a documented layout",
+    "Alternative approvals, marker height and visibility", "determination", 1, false⟩
+  | .ductCrawlFloor => ⟨"2023 ORSC", "N1105.3.2 or N1105.3.3",
+    "Floor insulation separating dwelling from crawlspace",
+    "Assembly performance and installation quality", "determination", 1, false⟩
+  | .ductSeamOverlap => ⟨"2023 ORSC", "N1105.3.2",
+    "Smallest verified overlap of unvented crawlspace vapor barrier seams",
+    "Independent vapor barrier and sealing review", "determination", 1, false⟩
+  | .ductSeamSeal => ⟨"2023 ORSC", "N1105.3.2",
+    "Sealed seams and documented crawlspace review",
+    "Independent review of R408.3 and approval of sealing methods", "determination", 1, false⟩
+  | .ductMeasures => ⟨"2023 ORSC", "N1101.1 and N1105.3, Table N1101.1(2)",
+    "Count of compliant additional measures for a new building on the selected duct route",
+    "Measure eligibility and full project energy compliance", "determination", 1, false⟩
+  | .ductVapor => ⟨"2023 ORSC", "N1105.3.1 or N1105.3.3 exception",
+    "Vapor retarder classification for the higher insulation alternative",
+    "Floor insulation, wrap rating and applicability of the alternate detail", "determination", 1, false⟩
   | .showerFlow => ⟨"2026 OPSC", "408.3",
     "Single showerhead or body spray flow at its rated test pressure",
     "Aggregate flow, field pressure and product listing", "determination", 1, false⟩
@@ -962,6 +994,7 @@ structure Facts where
   adaFacility : Option ADA.Facility := none
   adaBay : Option ADA.Bay := none
   refrigerantReview : Option Refrigerant.Record := none
+  ductReview : Option Duct.Record := none
   showerReview : Option Shower.Record := none
   energyFormReview : Option EnergyForms.Record := none
   energyProjectReview : Option EnergyProject.Record := none
@@ -1383,6 +1416,26 @@ def refrigerantResult (f : Facts) : Option Equipment.Finding := do
 def refrigerantFacts (f : Facts) : Facts :=
   if f.rule.refrigerantKind.isNone then f
   else { f with measured := (refrigerantResult f).bind Equipment.Finding.value, uncertainty := some 0 }
+
+def Rule.ductKind : Rule → Option Duct.Check
+  | .ductWrap => some .wrap
+  | .ductOutsideLength => some .length
+  | .ductCover => some .cover
+  | .ductFill => some .fill
+  | .ductDepthMarkers => some .markers
+  | .ductCrawlFloor => some .floor
+  | .ductSeamOverlap => some .overlap
+  | .ductSeamSeal => some .seal
+  | .ductMeasures => some .measures
+  | .ductVapor => some .vapor
+  | _ => none
+
+def ductResult (f : Facts) : Option Equipment.Finding := do
+  Duct.evaluate (← f.rule.ductKind) (← f.ductReview)
+
+def ductFacts (f : Facts) : Facts :=
+  if f.rule.ductKind.isNone then f
+  else { f with measured := (ductResult f).bind Equipment.Finding.value, uncertainty := some 0 }
 
 def Rule.showerKind : Rule → Option Shower.Check
   | .showerFlow => some .flow
@@ -1921,6 +1974,10 @@ def selectedSpec (f : Facts) : Spec :=
     { s with
       citation := (gravitySection f).getD s.citation
       limit := gravityLimit (f.existingLoadN.getD 0 - f.existingErrorN.getD 0) }
+  else if f.rule.ductKind.isSome then
+    match f.rule.ductKind, f.ductReview with
+    | some k, some r => { s with citation := Duct.citation k r s.citation }
+    | _, _ => s
   else if f.rule.pdxFire then
     match fireSelection f with
     | .limit n => { s with limit := n }
@@ -2600,6 +2657,19 @@ def refrigerantStop (f : Facts) : Option (Stop × String) := Id.run do
       return some (.review, "Use the determination derived from the refrigerant evidence.")
     return none
 
+def ductStop (f : Facts) : Option (Stop × String) := Id.run do
+  if f.rule.ductKind.isNone then return none
+  if f.coverageConfirmed != some true then
+    return some (.missing, "Verify the complete duct inventory.")
+  match ductResult f with
+  | none => return some (.missing, "Complete the duct record for this check.")
+  | some (.outside reason) => return some (.outside, reason)
+  | some (.review reason) => return some (.review, reason)
+  | some result =>
+    if result.value != f.measured || f.uncertainty != some 0 then
+      return some (.review, "Use the determination derived from the duct evidence.")
+    return none
+
 def showerStop (f : Facts) : Option (Stop × String) := Id.run do
   if f.rule.showerKind.isNone then return none
   if f.coverageConfirmed != some true then
@@ -3126,6 +3196,7 @@ def preflight (f : Facts) : Option (Stop × String) :=
     some (.review, "Possible exception or alternate method.")
   else if (adaStop f).isSome then adaStop f
   else if (refrigerantStop f).isSome then refrigerantStop f
+  else if (ductStop f).isSome then ductStop f
   else if (showerStop f).isSome then showerStop f
   else if (energyFormStop f).isSome then energyFormStop f
   else if (energyProjectStop f).isSome then energyProjectStop f
@@ -3270,6 +3341,7 @@ def report (facts : Array Facts) : Except String Json := do
     let f := garageFacts (repairFacts (hydrogenFacts (guardFacts (pitFacts (elevationFacts f)))))
     let f := energyHVACFacts f
     let f := refrigerantFacts f
+    let f := ductFacts f
     let f := showerFacts f
     let f := energyFormFacts f
     let f := energyProjectFacts f
@@ -3280,6 +3352,8 @@ def report (facts : Array Facts) : Except String Json := do
       ((energySystemResult f).map Equipment.Finding.reason).getD reason
     else if f.rule.refrigerantKind.isSome && (status == conditionMet || status == conditionFailed) then
       ((refrigerantResult f).map Equipment.Finding.reason).getD reason
+    else if f.rule.ductKind.isSome && (status == conditionMet || status == conditionFailed) then
+      ((ductResult f).map Equipment.Finding.reason).getD reason
     else if f.rule.showerKind.isSome && (status == conditionMet || status == conditionFailed) then
       ((showerResult f).map Equipment.Finding.reason).getD reason
     else if f.rule.energyFormKind.isSome && (status == conditionMet || status == conditionFailed) then
@@ -3312,7 +3386,7 @@ def report (facts : Array Facts) : Except String Json := do
       toJson (spec f.rule) else toJson (selectedSpec f)
     let hideSurvey := (f.rule.pipeCheck || f.rule == Rule.applianceService || f.rule.elevation ||
       f.rule.pitCheck || f.rule.guardCheck || f.rule.hydrogenCheck || f.rule.recordCheck ||
-      f.rule.refrigerantKind.isSome || f.rule.showerKind.isSome || f.rule.energyFormKind.isSome || f.rule.energyProjectKind.isSome || f.rule.lightingKind.isSome || f.rule.energySystemKind.isSome || f.rule.energyHVACKind.isSome || f.rule.garageKind.isSome || f.rule.repairCheck || f.rule.interfaceKind.isSome || f.rule.serviceAccess || f.rule.installationCheck || f.rule.locationCheck || f.rule.structureCheck || f.rule.equipmentCheck || f.rule.exitDevice || f.rule.lightRecord || f.rule.adaBay || f.rule.adaCountCheck) && (gate f).isSome
+      f.rule.refrigerantKind.isSome || f.rule.ductKind.isSome || f.rule.showerKind.isSome || f.rule.energyFormKind.isSome || f.rule.energyProjectKind.isSome || f.rule.lightingKind.isSome || f.rule.energySystemKind.isSome || f.rule.energyHVACKind.isSome || f.rule.garageKind.isSome || f.rule.repairCheck || f.rule.interfaceKind.isSome || f.rule.serviceAccess || f.rule.installationCheck || f.rule.locationCheck || f.rule.structureCheck || f.rule.equipmentCheck || f.rule.exitDevice || f.rule.lightRecord || f.rule.adaBay || f.rule.adaCountCheck) && (gate f).isSome
     let metadata := if hideSurvey || ((f.rule.protection || f.rule.loftCheck || f.rule.pdxFire || f.rule.grade || f.rule == Rule.escapeOpenings) && (gate f).isSome) ||
         (cleanoutStop f).isSome || (f.rule.limited && (specialSpaceStop f).isSome) ||
         (f.rule == Rule.dedicatedHeight && (dedicatedStop f).isSome) ||
@@ -3327,6 +3401,12 @@ def report (facts : Array Facts) : Except String Json := do
       | some k, some r =>
         if status == conditionMet || status == conditionFailed then
           metadata.setObjVal! "refrigerant" (Refrigerant.metrics k r)
+        else metadata
+      | _, _ => metadata
+    let metadata := match f.rule.ductKind, f.ductReview with
+      | some k, some r =>
+        if status == conditionMet || status == conditionFailed then
+          metadata.setObjVal! "duct" (Duct.metrics k r)
         else metadata
       | _, _ => metadata
     let metadata := match f.rule.showerKind, f.showerReview with

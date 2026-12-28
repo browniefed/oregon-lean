@@ -1451,6 +1451,160 @@ def refrigerant_reviews(entries, model, products, scale, context, confirmed):
     return facts, details
 
 
+DUCT_ROUTES = {
+    "short": ("ductOutsideLength",),
+    "attic": ("ductMeasures", "ductCover", "ductFill", "ductDepthMarkers"),
+    "vented": ("ductMeasures", "ductCover", "ductFill", "ductCrawlFloor"),
+    "unvented": ("ductMeasures", "ductCrawlFloor", "ductSeamOverlap", "ductSeamSeal"),
+    "atticWrap": ("ductMeasures", "ductVapor"),
+    "ventedWrap": ("ductMeasures", "ductVapor"),
+}
+
+
+def duct_stations(segment, flags, a, scale, context, trace):
+    """Stations at both ends are required to establish complete marker coverage."""
+    x, y, z, turn, length, _, height = box(segment, scale, context)
+    stations = []
+    for obj in flags:
+        require(obj.ObjectPlacement, "locate each depth marker")
+        fx, fy, fz = placed_frame(obj.ObjectPlacement, scale, 0, 0, 0, 0)[:3]
+        offset, transverse = rotate(fx - x, fy - y, -turn)
+        require(
+            transverse == 0 and fz == z + height / 2 and abs(offset) <= length / 2,
+            "marker reference must be on the duct axis",
+        )
+        stations.append(offset + length / 2)
+    stations.sort()
+    require(
+        stations
+        and stations[0] == 0
+        and stations[-1] == length
+        and len(set(stations)) == len(flags),
+        "confirm both ends and resolve duplicate markers",
+    )
+    trace["stationsUm"] = [str(n) for n in stations]
+    return energy_point(
+        max(stations[i] - stations[i - 1] for i in range(1, len(stations))),
+        a["errors"]["markerGapUm"],
+    )
+
+
+def duct_reviews(entries, model, products, scale, context, confirmed):
+    """Extract straight rectangular segments and reviewed records for a single exterior route."""
+    facts, details = [], {}
+    if not entries:
+        return facts, details
+    require(isinstance(entries, dict), "identify exterior duct groups")
+    groups = [g for g in model.by_type("IfcGroup") if g.GlobalId in entries]
+    require(
+        len(groups) == len(entries)
+        and {g.GlobalId for g in groups} == entries.keys()
+        and not products.keys() & entries.keys(),
+        "resolve missing or ambiguous duct group identifiers",
+    )
+    fields = dict.fromkeys(
+        (
+            "NewWork",
+            "OutsideEnvelope",
+            "GapsFilled",
+            "MarkersApproved",
+            "AllSealed",
+            "CrawlVerified",
+        ),
+        "IfcBoolean",
+    )
+    fields.update(dict.fromkeys(("Service", "Route", "VaporClass"), "IfcLabel"))
+    fields.update(
+        dict.fromkeys(
+            ("CoverMilliR", "FloorMilliR", "SeamUm", "Measures"), "IfcInteger"
+        )
+    )
+    for group in sorted(groups, key=lambda g: g.GlobalId):
+        guid = group.GlobalId
+        a = entries[guid]
+        route = a["route"]
+        require(
+            group.is_a() == "IfcGroup"
+            and group.ObjectType == "ExteriorDuctReview"
+            and route in DUCT_ROUTES,
+            "verify the exterior duct review profile",
+        )
+        trace = details[guid] = {}
+        r = {}
+        try:
+            members = [m for rel in group.IsGroupedBy for m in rel.RelatedObjects]
+            ducts = [
+                m
+                for m in members
+                if m.is_a("IfcDuctSegment") and m.PredefinedType == "RIGIDSEGMENT"
+            ]
+            flags = [
+                m
+                for m in members
+                if m.is_a("IfcDiscreteAccessory") and m.ObjectType == "DuctDepthMarker"
+            ]
+            require(
+                ducts
+                and len(ducts) + len(flags)
+                == len(members)
+                == len({m.GlobalId for m in members})
+                and sorted(a["segments"]) == sorted(m.GlobalId for m in ducts)
+                and sorted(a.get("markers", [])) == sorted(m.GlobalId for m in flags),
+                "reconcile duct and depth marker membership",
+            )
+            record, _ = inspection_record(
+                group, "OregonDuctReview", a["recordRef"], fields, trace
+            )
+            require(record.pop("route") == route, "reconcile duct route")
+            errors = a.get("errors", {})
+            for key in ("coverMilliR", "floorMilliR", "seamUm"):
+                if key in record:
+                    record[key] = energy_point(record[key], errors[key])
+            lengths = []
+            ratings = []
+            trace["segments"] = {}
+            for obj in ducts:
+                step = trace["segments"][obj.GlobalId] = {}
+                length = box(obj, scale, context)[4]
+                lengths.append(length)
+                step["lengthUm"] = str(length)
+                data, _ = inspection_record(
+                    obj,
+                    "OregonDuctInsulation",
+                    a["recordRef"],
+                    {"DuctMilliR": "IfcInteger"},
+                    step,
+                )
+                ratings.append(data["ductMilliR"])
+            record["ductMilliR"] = energy_point(min(ratings), errors["ductMilliR"])
+            if route == "short":
+                record["lengthUm"] = energy_point(sum(lengths), errors["lengthUm"])
+            r = record
+            r.update(
+                route=route,
+                recordRef=a["recordRef"],
+                recordConfirmed=a.get("recordConfirmed"),
+                inventoryConfirmed=a.get("inventoryConfirmed"),
+                basis=a.get("basis"),
+                prescriptive=a.get("prescriptive"),
+                singleRoute=a.get("singleRoute"),
+                newBuilding=a.get("newBuilding"),
+                measuresVerified=a.get("measuresVerified"),
+            )
+            if route == "attic" and r.get("markersApproved") is False:
+                (segment,) = ducts
+                r["markerGapUm"] = duct_stations(
+                    segment, flags, a, scale, context, trace
+                )
+        except VENTILATION_ERRORS as exc:
+            trace["problem"] = str(exc)
+        for rule in ("ductWrap", *DUCT_ROUTES[route]):
+            fact = base_fact(a, guid, rule, "determination", confirmed)
+            fact["ductReview"] = r
+            facts.append(fact)
+    return facts, details
+
+
 SHOWER_RECORD = {
     "outlet": (
         ("showerFlow",),
@@ -7536,6 +7690,7 @@ def extract(path, assertions):
         or assertions.get("adaFacilities")
         or assertions.get("adaAisles")
         or assertions.get("refrigerantReviews")
+        or assertions.get("ductReviews")
         or assertions.get("showerReviews")
         or assertions.get("energyFormReviews")
         or assertions.get("energyProjectReviews")
@@ -7702,6 +7857,10 @@ def extract(path, assertions):
         confirmed,
     )
     facts.extend(refrigerants)
+    ducts, duct_details = duct_reviews(
+        assertions.get("ductReviews", {}), model, by_id, scale, context, confirmed
+    )
+    facts.extend(ducts)
     showers, shower_details = shower_reviews(
         assertions.get("showerReviews", {}), project, by_id, confirmed
     )
@@ -7914,6 +8073,7 @@ def extract(path, assertions):
         "mechanicalRecords": record_details,
         "equipmentReviews": inspection_details,
         "refrigerantReviews": refrigerant_details,
+        "ductReviews": duct_details,
         "showerReviews": shower_details,
         "energyFormReviews": form_details,
         "energyProjectReviews": project_details,

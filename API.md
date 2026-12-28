@@ -182,6 +182,11 @@ all the law applicable to an address.
 {"action":"building","facts":[{"rule":"panelDepth","subject":"EP-03","edition":"2026 OESC","evidenceRef":"Synthetic survey A","scopeConfirmed":true,"exceptionsCleared":true,"coverageConfirmed":true,"systemVolts":208,"currentKind":"AC","voltsToGround":120,"unitBasis":"US","energizedService":true,"unit":"um","probeUm":2000000,"measured":800000,"uncertainty":1000},{"rule":"applianceDepth","subject":"AHU-01","edition":"2025 OMSC","evidenceRef":"Synthetic survey B","scopeConfirmed":true,"exceptionsCleared":true,"coverageConfirmed":true,"unit":"um","probeUm":2000000,"measured":1000000,"uncertainty":1000}]}
 ```
 
+The [residential duct survey](Oregon/Building/README.md#residential-hvac-ducts)
+uses `ductReview` for each determination. Search for `N1105.` using
+`buildingInventory` with discipline `residential` to see the Oregon
+bulletin and separate errata locators.
+
 The [refrigerant riser example](Oregon/Building/README.md#refrigerant-risers)
 uses `refrigerantReview` per fact. Its `crossings` object supplies the
 `definite` and `possible` counts. Mass and volume readings each contain
@@ -421,6 +426,16 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | shaftExterior | 2025 OMSC | Exterior refrigerant pipe route and outdoor venting | determination |
 | shaftTested | 2025 OMSC | Selected A2L alternate for a continuous tested run under ASHRAE 15-2024 Addendum a | determination |
 | a2lStandard | 2025 OMSC | Design basis for the elected Oregon A2L alternate | determination |
+| ductWrap | 2023 ORSC | Minimum insulation rating across exterior supply or return segments | determination |
+| ductOutsideLength | 2023 ORSC | Aggregate exterior duct length under the short run option | determination |
+| ductCover | 2023 ORSC | Insulation between the buried duct and unconditioned space | determination |
+| ductFill | 2023 ORSC | Filled cavity between duct and ceiling or floor | determination |
+| ductDepthMarkers | 2023 ORSC | Spacing of attic duct insulation depth flags on a documented layout | determination |
+| ductCrawlFloor | 2023 ORSC | Floor insulation separating dwelling from crawlspace | determination |
+| ductSeamOverlap | 2023 ORSC | Smallest verified overlap of unvented crawlspace vapor barrier seams | determination |
+| ductSeamSeal | 2023 ORSC | Sealed seams and documented crawlspace review | determination |
+| ductMeasures | 2023 ORSC | Count of compliant additional measures for a new building on the selected duct route | determination |
+| ductVapor | 2023 ORSC | Vapor retarder classification for the higher insulation alternative | determination |
 | showerFlow | 2026 OPSC | Single showerhead or body spray flow at its rated test pressure | determination |
 | showerReduction | 2026 OPSC | Conformity of an installed temperature-actuated flow reduction device | determination |
 | showerValve | 2026 OPSC | Use of a flow reduction device as the sole shower temperature safeguard | determination |

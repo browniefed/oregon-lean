@@ -1,0 +1,18 @@
+identifier,page,printedPage,topic,rules,gap
+N1105.2,1,1,Minimum insulation rating across exterior supply or return segments,ductWrap,"Product suitability, installation and exception scope"
+N1105.3.1 exception,6,6,Minimum insulation rating across exterior supply or return segments,ductWrap,"Product suitability, installation and exception scope"
+N1105.3.3 exception,7,7,Minimum insulation rating across exterior supply or return segments,ductWrap,"Product suitability, installation and exception scope"
+N1105.3,1,1,Minimum insulation rating across exterior supply or return segments,ductWrap,"Product suitability, installation and exception scope"
+N1105.3 exception 2,1,1,Aggregate exterior duct length under the short run option,ductOutsideLength,Fittings and validity of the selected length basis
+N1105.3.1,6,6,Insulation between the buried duct and unconditioned space,ductCover,"Wrap, cavity gaps and placement of insulation"
+N1105.3.3,7,7,Insulation between the buried duct and unconditioned space,ductCover,"Wrap, cavity gaps and placement of insulation"
+N1105.3.1,6,6,Filled cavity between duct and ceiling or floor,ductFill,Insulation performance and thermal envelope continuity
+N1105.3.3,7,7,Filled cavity between duct and ceiling or floor,ductFill,Insulation performance and thermal envelope continuity
+N1105.3.1,6,6,Spacing of attic duct insulation depth flags on a documented layout,ductDepthMarkers,"Alternative approvals, marker height and visibility"
+N1105.3.2,8,8,Floor insulation separating dwelling from crawlspace,ductCrawlFloor,Assembly performance and installation quality
+N1105.3.3,7,7,Floor insulation separating dwelling from crawlspace,ductCrawlFloor,Assembly performance and installation quality
+N1105.3.2,8,8,Smallest verified overlap of unvented crawlspace vapor barrier seams,ductSeamOverlap,Independent vapor barrier and sealing review
+N1105.3.2,8,8,Sealed seams and documented crawlspace review,ductSeamSeal,Independent review of R408.3 and approval of sealing methods
+N1105.3,1,1,Count of compliant additional measures for a new building on the selected duct route,ductMeasures,Measure eligibility and full project energy compliance
+N1105.3.1 exception,6,6,Vapor retarder classification for the higher insulation alternative,ductVapor,Insulation rating and applicability of the alternate detail
+N1105.3.3 exception,7,7,Vapor retarder classification for the higher insulation alternative,ductVapor,Insulation rating and applicability of the alternate detail

@@ -160,7 +160,7 @@ def locators(citation, body):
         # Restrict matches to headings and amendment labels. Wrapped references
         # such as "R110 for certificate ..." are not a new section.
         pattern = (
-            r"^(?:Table |Section )([RM]\d{3,4}(?:\.\d+)*(?:\(\d+\))?)(?= |$)"
+            r"^(?:Table |Section )([RMN]\d{3,4}(?:\.\d+)*(?:\(\d+\))?)(?= |$)"
             if citation.endswith("errata")
             else r"^(?:SECTION |TABLE )?([RM]\d{3,4}(?:\.\d+)*)(?=—| [A-Z])"
         )
@@ -314,6 +314,15 @@ def inventory(request):
         )
         if area in selected:
             sources[name] = r["source"]
+            if name == "BCD 23orsc-errata":
+                manifest = CORPUS / "BuildingStandards" / "manifest.json"
+                orsc_hash = json.loads(manifest.read_text())["sources"][r["source"]]
+                if orsc_hash != next(
+                    row["sha256"] for row in checks if row["rule"] == "ductMeasures"
+                ):
+                    raise ValueError(
+                        "Review changed ORSC errata before applying duct checks"
+                    )
             if name == "BCD 25oeesc":
                 manifest = CORPUS / "BuildingStandards" / "manifest.json"
                 energy_hash = json.loads(manifest.read_text(encoding="utf8"))[
@@ -443,6 +452,35 @@ def inventory(request):
                             else "Verify Appendix C scope, test procedure, unresolved service pressure boundary and LP-gas alternatives."
                         ),
                     }
+                elif name == "BCD 23orsc-errata" and identifier.startswith("N"):
+                    rules = {
+                        "N1101.1": ["ductMeasures"],
+                        "N1101.1(2)": ["ductMeasures"],
+                        "N1105.3": ["ductMeasures"],
+                        "N1105.3.2": [
+                            "ductWrap",
+                            "ductSeamOverlap",
+                            "ductSeamSeal",
+                            "ductCrawlFloor",
+                        ],
+                        "N1105.3.3": [
+                            "ductWrap",
+                            "ductFill",
+                            "ductCover",
+                            "ductCrawlFloor",
+                            "ductVapor",
+                        ],
+                    }.get(identifier, [])
+                    scope = "partial" if rules else "review"
+                    topics[len(index)] = {
+                        "sha256": orsc_hash,
+                        "rules": rules,
+                        "gap": (
+                            "Verify actual compliance with additional measures and project eligibility."
+                            if "ductMeasures" in rules
+                            else "Compare the corrected provision with the integrated residential edition."
+                        ),
+                    }
                 elif name == "BCD 23orsc-errata" and identifier == "R310.1":
                     topics[len(index)] = {
                         "review": "Compare the May correction with the later October 2024 amendment."
@@ -487,6 +525,12 @@ def inventory(request):
             "Portland 2026 Exhibit B access",
             "pfc-2026-access.csv",
             "pdxHydrantWidth",
+        ),
+        (
+            "residential",
+            "ORSC 2023 HVAC bulletin",
+            "orsc-2023-ducts.csv",
+            "ductWrap",
         ),
         (
             "residential",

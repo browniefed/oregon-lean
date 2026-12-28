@@ -60,6 +60,17 @@ book text. Include the page, printing, date, assumptions and applicable
 corrections. Keep each question open until the referenced provision is
 available and verified.
 
+## Residential duct sources
+
+The [residential duct checks](README.md#residential-hvac-ducts) refer to
+the [2023 ORSC HVAC bulletin](https://www.oregon.gov/bcd/codes-stand/Documents/techb-res-hvac-ducts.pdf)
+and [errata, pp. 3–4](https://www.oregon.gov/bcd/codes-stand/Documents/23orsc-errata.pdf#page=3).
+The [bulletin locators](../../audit/orsc-2023-ducts.csv) and errata entries
+use their own page numbers. Verify N1101.1, Table N1101.1(2) and its notes,
+N1101.3, N1105.2–3, R408.3 and M1601 in the integrated edition. Check
+the corresponding 2026 text independently. The missing February 2022
+duct bulletin in the BCD supplement list remains a separate source gap.
+
 ## HVAC energy review
 
 Use the [2025 Oregon amendment](https://www.oregon.gov/bcd/codes-stand/Documents/25oeesc.pdf#page=3)

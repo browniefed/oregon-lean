@@ -321,6 +321,151 @@ class Building(unittest.TestCase):
             {"shaftRated", "shaftCharge", "shaftExterior", "shaftWater", "shaftTested"},
         )
 
+    def test_ducts(self):
+        cases, expected = [], []
+        base = {
+            "recordRef": "PRIVATE",
+            "recordConfirmed": True,
+            "inventoryConfirmed": True,
+            "prescriptive": True,
+            "singleRoute": True,
+            "newWork": True,
+            "outsideEnvelope": True,
+            "service": "return",
+        }
+        outside = "inapplicable"
+
+        def check(rule, state, route="short", **fields):
+            cases.append(
+                {
+                    "rule": rule,
+                    "edition": "2023 ORSC",
+                    "subject": "PRIVATE",
+                    "unit": "determination",
+                    "evidenceRef": "PRIVATE",
+                    "coverageConfirmed": True,
+                    "exceptionsCleared": True,
+                    "scopeConfirmed": True,
+                    "measured": 1,
+                    "uncertainty": 0,
+                    "ductReview": dict(base, route=route, **fields),
+                }
+            )
+            expected.append(state)
+
+        for rule, route, key, limit, maximum, extra in [
+            ("ductWrap", "short", "ductMilliR", 8000, False, {}),
+            ("ductWrap", "atticWrap", "ductMilliR", 27000, False, {}),
+            ("ductOutsideLength", "short", "lengthUm", 3048000, True, {}),
+            (
+                "ductDepthMarkers",
+                "attic",
+                "markerGapUm",
+                3048000,
+                True,
+                {"markersApproved": False},
+            ),
+            ("ductCover", "attic", "coverMilliR", 19000, False, {}),
+            ("ductCrawlFloor", "vented", "floorMilliR", 30000, False, {}),
+            ("ductSeamOverlap", "unvented", "seamUm", 304800, False, {"basis": "US"}),
+            ("ductSeamOverlap", "unvented", "seamUm", 305000, False, {"basis": "SI"}),
+        ]:
+            direction = -1 if maximum else 1
+            for delta, err, state in [
+                (0, 0, MET),
+                (0, 1, REVIEW),
+                (1, 1, MET),
+                (-1, 0, FAIL),
+                (-1, 1, REVIEW),
+            ]:
+                check(
+                    rule,
+                    state,
+                    route,
+                    **extra,
+                    **{key: {"value": limit + direction * delta, "error": err}},
+                )
+            check(rule, MISSING, route, **extra)
+        for service in ("exhaust", "intake"):
+            check("ductWrap", outside, service=service)
+        check("ductWrap", REVIEW, service="unknown")
+        check("ductWrap", outside, outsideEnvelope=False)
+        check("ductWrap", REVIEW, newWork=False)
+        check("ductWrap", REVIEW, prescriptive=False)
+        check("ductWrap", REVIEW, singleRoute=False)
+        check("ductWrap", MISSING, singleRoute=None)
+        check(
+            "ductOutsideLength",
+            MET,
+            service="supplyReturn",
+            lengthUm={"value": 50, "error": 50},
+        )
+        check("ductOutsideLength", MISSING, lengthUm={"value": 0, "error": 0})
+        check("ductWrap", REVIEW, "other")
+        check("ductFill", outside, "unvented", gapsFilled=True)
+        check("ductFill", MISSING, "vented", gapsFilled=True, inventoryConfirmed=False)
+        check("ductDepthMarkers", outside, "attic", markersApproved=True)
+        check(
+            "ductDepthMarkers", MISSING, "attic", markerGapUm={"value": 100, "error": 0}
+        )
+        check("ductMeasures", MISSING, "vented", measures=2, newBuilding=True)
+        check("ductMeasures", MISSING, "vented", measures=2, measuresVerified=True)
+        check(
+            "ductMeasures",
+            REVIEW,
+            "vented",
+            measures=2,
+            measuresVerified=True,
+            newBuilding=False,
+        )
+        check(
+            "ductMeasures",
+            FAIL,
+            "vented",
+            measures=1,
+            measuresVerified=True,
+            newBuilding=True,
+        )
+        check(
+            "ductMeasures",
+            MET,
+            "vented",
+            measures=2,
+            measuresVerified=True,
+            newBuilding=True,
+        )
+        check("ductSeamSeal", FAIL, "unvented", allSealed=False, crawlVerified=True)
+        check("ductSeamSeal", MISSING, "unvented", allSealed=True)
+        for label, state in [
+            ("I", FAIL),
+            ("II", MET),
+            ("III", MET),
+            ("absent", FAIL),
+            ("X", MISSING),
+        ]:
+            check("ductVapor", state, "ventedWrap", vaporClass=label)
+        self.assertEqual(statuses(cases), expected)
+        locators = query(
+            {
+                "action": "buildingInventory",
+                "discipline": "residential",
+                "prefix": "N1105.",
+            }
+        )["locators"]
+        self.assertEqual({r["page"] for r in locators}, {1, 4, 6, 7, 8})
+        corrections = [r for r in locators if r["source"] == "BCD 23orsc-errata"]
+        self.assertEqual(
+            [r["identifier"] for r in corrections],
+            ["N1105.3", "N1105.3.2", "N1105.3.3"],
+        )
+        self.assertTrue(
+            all(r["page"] == 4 and len(r["sha256"]) == 64 for r in corrections)
+        )
+        self.assertEqual(
+            {rule for r in locators for rule in r["rules"]},
+            {case["rule"] for case in cases},
+        )
+
     def test_shower(self):
         outside = "inapplicable"
         cases, expected = [], []
@@ -5870,7 +6015,7 @@ class Building(unittest.TestCase):
             registry = [
                 row for row in csv.DictReader(f) if row["status"] == "experimental"
             ]
-        self.assertEqual(len(registry), 248)
+        self.assertEqual(len(registry), 258)
         self.assertEqual(set(ADVICE), {r["rule"] for r in registry})
         examples = [{"rule": row["rule"], "subject": "inventory"} for row in registry]
         result = query({"action": "building", "facts": examples})
@@ -8691,6 +8836,100 @@ END-""",
         check(1, MISSING)
         a["500".zfill(22)]["route"] = "water"
         check(4, MISSING)
+        self.assertEqual(statuses(cases), expected)
+
+    def test_ifc_ducts(self):
+        path = DATA / "ducts.ifc"
+        src = path.read_text()
+        self.manifest = json.loads(path.with_suffix(".json").read_text())
+        for qualitative in (True, False):
+            rows = review(
+                path,
+                self.manifest,
+                qualitative=qualitative,
+                findings_only=not qualitative,
+            )["findings"]
+            self.assertEqual(
+                [r["status"] for r in rows],
+                [
+                    FAIL,
+                    MET,
+                    MET,
+                    MET,
+                    MET,
+                    MET,
+                    FAIL,
+                    MET,
+                    FAIL,
+                    FAIL,
+                    FAIL,
+                    MET,
+                    MET,
+                    MET,
+                    FAIL,
+                    MET,
+                    MET,
+                    MET,
+                    MET,
+                    MET,
+                    FAIL,
+                    MET,
+                    FAIL,
+                ],
+            )
+            self.assertNotRegex(json.dumps(rows), r"PRIVATE|00000000000000000001")
+            self.assertTrue(rows[3]["source"].endswith("23orsc-errata.pdf#page=3"))
+            self.assertTrue(rows[14]["source"].endswith("#page=8"))
+            self.assertTrue(rows[20]["source"].endswith("#page=7"))
+            self.assertTrue(rows[17]["source"].endswith("#page=6"))
+            if qualitative:
+                self.assertNotRegex(json.dumps(rows), r"7900|3048000|27000|comparison")
+            else:
+                self.assertEqual(rows[0]["comparison"]["reading"]["value"], 7900)
+                self.assertEqual(rows[1]["comparison"]["reading"]["value"], 3048000)
+                self.assertEqual(rows[6]["comparison"]["reading"]["value"], 3052000)
+        cases, expected = [], []
+
+        def check(i, state, old="", new=""):
+            self.assertIn(old, src)
+            facts, _ = self.changed(src.replace(old, new) if old else src)
+            cases.append(facts[i])
+            expected.append(state)
+
+        check(1, FAIL, "1548.,250.", "1548.001,250.")
+        check(1, REVIEW, "1548.,250.", "1548.0001,250.")
+        check(0, MET, "IFCINTEGER(7900)", "IFCINTEGER(8000)")
+        check(6, MISSING, "6100.,2000.,100.", "6099.,2000.,100.")
+        check(6, MISSING, "3048.,2000.,100.", "3048.,2001.,100.")
+        centered = (
+            src.replace("6100.,250.", "6096.,250.")
+            .replace("3050.,2000.,0.", "3048.,2000.,0.")
+            .replace("6100.,2000.,100.", "6096.,2000.,100.")
+        )
+        check(6, MET, src, centered)
+        check(
+            6,
+            "inapplicable",
+            "'MarkersApproved',$,IFCBOOLEAN(.F.)",
+            "'MarkersApproved',$,IFCBOOLEAN(.T.)",
+        )
+        check(2, MISSING, "PRIVATE-DUCT-2", "WRONG")
+        check(2, MISSING, "IFCLABEL('attic')", "IFCLABEL('vented')")
+        check(2, "inapplicable", "IFCLABEL('supply')", "IFCLABEL('exhaust')")
+        check(20, MISSING, "IFCINTEGER(26900)", "IFCREAL(26900.)")
+        groups = self.manifest["ductReviews"]
+        groups["100".zfill(22)]["segments"].pop()
+        check(1, MISSING)
+        groups["200".zfill(22)]["markers"].pop()
+        check(6, MISSING)
+        groups["300".zfill(22)]["newBuilding"] = False
+        check(8, REVIEW)
+        groups["300".zfill(22)].pop("newBuilding")
+        check(8, MISSING)
+        groups["400".zfill(22)]["basis"] = "SI"
+        check(15, FAIL)
+        groups["400".zfill(22)]["errors"]["seamUm"] = 200
+        check(15, REVIEW)
         self.assertEqual(statuses(cases), expected)
 
     def test_ifc_showers(self):

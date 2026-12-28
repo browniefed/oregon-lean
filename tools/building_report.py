@@ -4,6 +4,16 @@ import csv
 from pathlib import Path
 
 ADVICE = {
+    "ductWrap": "Select a suitable insulation system for the chosen route and check every segment.",
+    "ductOutsideLength": "Shorten the exterior run, relocate it inside the thermal envelope or substantiate another exception.",
+    "ductCover": "Increase insulation above the attic duct or below the vented crawlspace duct and verify coverage.",
+    "ductFill": "Fill the gaps toward the ceiling or floor and inspect the full run.",
+    "ductDepthMarkers": "Add markers along the duct or obtain approval for the alternate layout.",
+    "ductCrawlFloor": "Improve floor insulation and verify the assembly above the crawlspace.",
+    "ductSeamOverlap": "Increase the lap at deficient seams and inspect the complete barrier.",
+    "ductSeamSeal": "Verify R408.3 and seal every joint with tape or an approved method.",
+    "ductMeasures": "Document additional qualifying measures in the project energy schedule.",
+    "ductVapor": "Confirm an eligible vapor retarder and the higher insulation rating or reassess the route.",
     "shaftRated": "Provide an appropriate enclosure and verify its construction under OSSC Section 713, or document an applicable exception.",
     "shaftWater": "Check the fluid designation and choose a supported shaft route.",
     "shaftCharge": "Confirm the direct system classification, recalculate for the smallest room and review charge or shaft protection with the designer.",
@@ -257,6 +267,16 @@ ADVICE = {
 # Written for a recipient who can consult the cited edition separately.
 # No interpolation of measurements, private reasons, limits or source excerpts.
 ISSUE = {
+    "ductWrap": "The lowest verified segment insulation falls short for this route.",
+    "ductOutsideLength": "The combined exterior length exceeds the selected exception.",
+    "ductCover": "Insulation on the unconditioned side falls below the selected minimum.",
+    "ductFill": "The inspection found voids next to the buried duct.",
+    "ductDepthMarkers": "The largest surveyed marker interval is too long.",
+    "ductCrawlFloor": "The verified floor insulation is below the crawlspace route minimum.",
+    "ductSeamOverlap": "The minimum inspected overlap is too short.",
+    "ductSeamSeal": "The seam closure or crawlspace review identified a deficiency.",
+    "ductMeasures": "The project has too few verified efficiency measures.",
+    "ductVapor": "The selected retarder class does not support the insulation exception.",
     "shaftRated": "The selected enclosure is missing or the shaft review found a deficiency.",
     "shaftWater": "The refrigerant identity does not support the water exception.",
     "shaftCharge": "The system type, controlling room or charge fails the selected exception.",
@@ -589,6 +609,11 @@ def header(finding, item, sources):
         "citation"
     ].startswith("110.33(A)(3)"):
         result["source"] = sources[rule].split("#")[0] + "#page=4"
+    if rule in DUCT_RULES:
+        section = spec["citation"].split()[0]
+        pages = {"N1105.3.1": 6, "N1105.3.2": 8, "N1105.3.3": 7}
+        if section in pages:
+            result["source"] = sources[rule].split("#")[0] + f"#page={pages[section]}"
     if rule == "h2Ignition" and spec["citation"] == "304.5.2":
         result["source"] = sources[rule].split("#")[0] + "#page=4"
     return result
@@ -696,6 +721,19 @@ REFRIGERANT_RULES = {
     "shaftExterior",
     "shaftTested",
     "a2lStandard",
+}
+
+DUCT_RULES = {
+    "ductWrap",
+    "ductOutsideLength",
+    "ductCover",
+    "ductFill",
+    "ductDepthMarkers",
+    "ductCrawlFloor",
+    "ductSeamOverlap",
+    "ductSeamSeal",
+    "ductMeasures",
+    "ductVapor",
 }
 
 SHOWER_RULES = {
@@ -974,6 +1012,9 @@ def explain(finding, item, sources, facts):
     elif rule in REFRIGERANT_RULES:
         result["why"] = finding["reason"]
         result.update(spec["refrigerant"])
+    elif rule in DUCT_RULES:
+        result["why"] = failure_reason(rule, spec) if failed else finding["reason"]
+        result.update(spec["duct"])
     elif rule in SHOWER_RULES:
         result["why"] = failure_reason(rule, spec) if failed else finding["reason"]
         result.update(spec["shower"])
