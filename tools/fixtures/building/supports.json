@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "sha256": "7a0a48deedffd804d0036631d413643295171e10c10addcb5c4f7cef4f920340",
+  "coverageConfirmed": true,
+  "pipeRuns": {
+    "0000000000000000000080": {
+      "edition": "2025 OMSC",
+      "source": "Synthetic support survey",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "inventoryConfirmed": true,
+      "recordConfirmed": true,
+      "recordRef": "PRIVATE-R1",
+      "segments": [
+        "0000000000000000000010",
+        "0000000000000000000020"
+      ],
+      "supportRefs": {
+        "0000000000000000000030": "PRIVATE-H30",
+        "0000000000000000000040": "PRIVATE-H40",
+        "0000000000000000000050": "PRIVATE-H50"
+      },
+      "stationsConfirmed": true,
+      "stationErrorUm": 1000
+    }
+  }
+}

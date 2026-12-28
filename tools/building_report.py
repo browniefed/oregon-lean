@@ -4,6 +4,13 @@ import csv
 from pathlib import Path
 
 ADVICE = {
+    "pipeSpacing": "Have the designer add or reposition supports and recheck all neighboring spans.",
+    "pipeContinuous": "Have the designer restore continuous support and verify the full run.",
+    "pipeGuides": "Review guide placement at each affected story and recheck the riser.",
+    "pipeLoads": "Have the engineer verify the loads and revise the support or load distribution.",
+    "pipeContact": "Select an approved compatible contact assembly and have the designer verify galvanic protection.",
+    "pipeAttachment": "Have the designer detail an approved connection to the building and verify installation.",
+    "pipeSeismic": "Have the structural engineer review the support and anchorage and resolve the seismic deficiency.",
     "applianceListing": "Check the exact application with the supplier and resolve the approval path before installation.",
     "labelTesting": "Obtain the complete agency test file and have the representative sample and standards reviewed.",
     "labelInspection": "Have the agency verify production consistency and complete any required factory inspection.",
@@ -139,6 +146,13 @@ ADVICE = {
 # Written for a recipient who can consult the cited edition separately.
 # No interpolation of measurements, private reasons, limits or source excerpts.
 ISSUE = {
+    "pipeSpacing": "A span between supports exceeds the applicable limit.",
+    "pipeContinuous": "The reviewed run has an interruption in continuous support.",
+    "pipeGuides": "A required mid-story guide is missing or misplaced.",
+    "pipeLoads": "The support fails a load capacity or combined loading check.",
+    "pipeContact": "The contact material fails an approval, compatibility or galvanic protection check.",
+    "pipeAttachment": "The hanger or anchor lacks an approved structural attachment.",
+    "pipeSeismic": "The support or anchorage has a seismic design or installation deficiency.",
     "applianceListing": "The appliance lacks a listing or label for this use.",
     "labelTesting": "The test program has a documented deficiency.",
     "labelInspection": "Production inspection or product correspondence is deficient.",
@@ -357,6 +371,27 @@ def header(finding, item, sources):
     return result
 
 
+SUPPORT_CAUSES = {
+    "staticLoad": "Static demand exceeds the support rating.",
+    "dynamicLoad": "Dynamic demand exceeds the support rating.",
+    "combination": "The engineer identified an unacceptable load combination.",
+    "approval": "The contact material lacks approval.",
+    "compatibility": "The support material is incompatible with the pipe.",
+    "galvanic": "The contact assembly lacks adequate protection against galvanic corrosion.",
+    "seismicDesign": "The seismic design review found a deficiency.",
+    "seismicInstallation": "The installed seismic restraint failed inspection.",
+}
+
+
+def failure_reason(rule, spec):
+    # Never echo unknown codes or free-form review notes.
+    if rule in ("pipeLoads", "pipeContact", "pipeSeismic"):
+        issues = spec.get("supportIssues", [])
+        if issues and all(issue in SUPPORT_CAUSES for issue in issues):
+            return " ".join(SUPPORT_CAUSES[issue] for issue in issues)
+    return ISSUE[rule]
+
+
 def notice(finding, item, sources):
     """Build a fresh notice without touching the raw facts or quantitative report."""
     result = header(finding, item, sources)
@@ -364,7 +399,7 @@ def notice(finding, item, sources):
     if rule in NOTICE_SCOPE:
         result["checkScope"] = NOTICE_SCOPE[rule]
     if status == "conditionFailed":
-        result["why"] = ISSUE[rule]
+        result["why"] = failure_reason(rule, finding["spec"])
         result["nextStep"] = ADVICE[rule]
         if rule == "adaLength":
             result["nextStep"] = (
@@ -447,6 +482,53 @@ def explain(finding, item, sources, facts):
             f"The proposed load of {value} ± {error} N stays within the 5% increase "
             "even at the lowest supported existing load. Capacity needs a separate check."
         )
+    elif rule == "pipeSpacing":
+        run = facts["pipeRun"]
+        direction = "vertical" if run["vertical"] else "horizontal"
+        result["why"] = (
+            f"The longest {direction} interval is {quantity(value,unit)} ± {quantity(error,unit)}. "
+            f"The selected maximum is {quantity(limit,unit)}."
+        )
+        if failed:
+            result["failedSpans"] = spec["failedSpans"]
+            if limit >= error:
+                result["target"] = (
+                    quantity(limit - error, unit) + " maximum measured interval"
+                )
+    elif rule == "pipeLoads":
+        s = facts["pipeSupport"]
+        result["why"] = (
+            f"Static demand {s['staticDemandN']} N against {s['staticCapacityN']} N capacity."
+        )
+        if s["dynamicRequired"]:
+            result[
+                "why"
+            ] += f" Dynamic demand {s['dynamicDemandN']} N against {s['dynamicCapacityN']} N capacity."
+            result["why"] += (
+                " Load combinations confirmed."
+                if s["combinationsOK"]
+                else " A combined loading check failed."
+            )
+    elif rule in (
+        "pipeGuides",
+        "pipeContinuous",
+        "pipeAttachment",
+        "pipeContact",
+        "pipeSeismic",
+    ):
+        result["why"] = (
+            failure_reason(rule, spec)
+            if failed
+            else {
+                "pipeGuides": "The record confirms a mid-story guide for each surveyed story.",
+                "pipeContinuous": "The installation record confirms uninterrupted support.",
+                "pipeAttachment": "The attachment review confirms an approved connection to the structure.",
+                "pipeContact": "The reviewed contact materials satisfy the approval and compatibility checks.",
+                "pipeSeismic": "The reviewed record confirms seismic design and installation.",
+            }[rule]
+        )
+        if failed and rule == "pipeGuides":
+            result["failedStories"] = spec["failedStories"]
     elif rule in [
         "applianceListing",
         "labelTesting",

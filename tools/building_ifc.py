@@ -1556,6 +1556,180 @@ def pipe_axis(product, scale, context):
     return points, Fraction(str(solid.Radius)) * scale
 
 
+def pipe_run_geometry(pipes, supports, scale, context, detail):
+    """Project actual hanger reference points onto one connected, straight pipe run."""
+    spans = []
+    line = None
+    for pipe in pipes:
+        points, radius = pipe_axis(pipe, scale, context)
+        first, last = points
+        axis = next(i for i in range(3) if first[i] != last[i])
+        cross = tuple(first[i] for i in range(3) if i != axis)
+        current = (axis, cross, radius)
+        require(
+            line is None or line == current, "verify a collinear constant-radius run"
+        )
+        line = current
+        lo, hi = sorted((first[axis], last[axis]))
+        spans.append((lo, hi, pipe.GlobalId))
+    require(spans, "missing pipe geometry")
+    spans.sort()
+    require(
+        all(spans[i - 1][1] == spans[i][0] for i in range(1, len(spans))),
+        "resolve disconnected or overlapping segments",
+    )
+    start, end = spans[0][0], spans[-1][1]
+    detail.update(
+        axis="XYZ"[axis], radiusUm=str(radius), segments=[guid for _, _, guid in spans]
+    )
+    run = {"vertical": axis == 2, "lengthUm": int(end - start)}
+    stations = []
+    for item in supports:
+        require(item.ObjectPlacement, "locate every support reference point")
+        pt = placed_frame(item.ObjectPlacement, scale, 0, 0, 0, 0)[:3]
+        require(
+            tuple(pt[i] for i in range(3) if i != axis) == cross
+            and start <= pt[axis] <= end,
+            "support reference must lie on the surveyed pipe axis",
+        )
+        stations.append((pt[axis] - start, item.GlobalId))
+    stations.sort()
+    detail["stations"] = [{"id": guid, "um": str(z)} for z, guid in stations]
+    if stations and stations[0][0] == 0 and stations[-1][0] == end - start:
+        run["stationsUm"] = [int(z) for z, _ in stations]
+        detail["stationRoundingUm"] = int(any(int(z) != z for z, _ in stations))
+    else:
+        detail["stationProblem"] = (
+            "verify actual end supports before measuring intervals"
+        )
+    return run
+
+
+def pipe_run_facts(entries, model, products, scale, context, confirmed):
+    """Group membership links segments to inspected supports, never to inferred joints."""
+    facts, details = [], {}
+    groups = {}
+    for group in model.by_type("IfcGroup"):
+        if group.GlobalId in entries:
+            require(
+                group.GlobalId not in groups and group.GlobalId not in products,
+                "ambiguous pipe run identifier",
+            )
+            groups[group.GlobalId] = group
+    require(entries.keys() == groups.keys(), "identify each pipe run group")
+    fields = dict.fromkeys(
+        ("StaticDemandN", "StaticCapacityN", "DynamicDemandN", "DynamicCapacityN"),
+        "IfcInteger",
+    )
+    fields.update(
+        dict.fromkeys(
+            (
+                "DynamicRequired",
+                "CombinationsOK",
+                "DirectContact",
+                "MaterialApproved",
+                "Compatible",
+                "GalvanicSafe",
+                "HangerOrAnchor",
+                "AttachmentApproved",
+                "SeismicRequired",
+                "SeismicDesign",
+                "SeismicInstalled",
+            ),
+            "IfcBoolean",
+        )
+    )
+    for guid, a in sorted(entries.items()):
+        group = groups[guid]
+        detail = details[guid] = {}
+        supports = []
+        run = {}
+        complete = False
+        try:
+            require(
+                group.is_a() == "IfcGroup" and group.ObjectType == "MechanicalPipeRun",
+                "verify mechanical run group",
+            )
+            members = [m for rel in group.IsGroupedBy for m in rel.RelatedObjects]
+            actual = [m.GlobalId for m in members]
+            pipes = [p for p in members if p.is_a("IfcPipeSegment")]
+            hardware = [
+                p
+                for p in members
+                if p.is_a("IfcDiscreteAccessory") and p.ObjectType == "PipeSupport"
+            ]
+            refs = a["supportRefs"]
+            require(
+                pipes
+                and len(pipes) + len(hardware) == len(members)
+                and len(set(actual)) == len(actual)
+                and isinstance(refs, dict)
+                and sorted(a["segments"]) == sorted(p.GlobalId for p in pipes)
+                and sorted(refs) == sorted(p.GlobalId for p in hardware),
+                "reconcile the complete pipe and support inventory",
+            )
+            supports = sorted(hardware, key=lambda p: p.GlobalId)
+            complete = confirmed and a.get("inventoryConfirmed") is True
+            types = {
+                "Method": "IfcLabel",
+                "Material": "IfcLabel",
+                "NominalMilliInch": "IfcInteger",
+                "TenFootLengths": "IfcBoolean",
+                "Continuous": "IfcBoolean",
+            }
+            stories = a.get("stories", [])
+            require(
+                isinstance(stories, list)
+                and all(
+                    isinstance(k, str) and k.strip() and k == k.strip() for k in stories
+                )
+                and len(stories) == len({k.casefold() for k in stories}),
+                "verify unique story identifiers",
+            )
+            types.update({"MidStory." + k: "IfcBoolean" for k in stories})
+            run, _ = inspection_record(
+                group, "OregonPipeRun", a.get("recordRef"), types, detail
+            )
+            run["recordConfirmed"] = a.get("recordConfirmed")
+            if stories and all("midStory." + k in run for k in stories):
+                run["guides"] = [run.pop("midStory." + k) for k in stories]
+                run["storyInventoryConfirmed"] = a.get("storyInventoryConfirmed")
+            run.update(pipe_run_geometry(pipes, supports, scale, context, detail))
+            error = a.get("stationErrorUm")
+            if type(error) is int and error >= 0 and a.get("stationsConfirmed") is True:
+                run["stationErrorUm"] = error + detail.get("stationRoundingUm", 0)
+        except (KeyError, ValueError, TypeError, AttributeError, IndexError) as exc:
+            detail["problem"] = str(exc)
+            run = {}
+        for rule in ("pipeSpacing", "pipeContinuous", "pipeGuides"):
+            f = base_fact(
+                a,
+                guid,
+                rule,
+                "um" if rule == "pipeSpacing" else "determination",
+                complete,
+            )
+            f["pipeRun"] = run
+            facts.append(f)
+        detail["supports"] = {}
+        for support in supports:
+            key = support.GlobalId
+            trace = detail["supports"][key] = {}
+            try:
+                record, _ = inspection_record(
+                    support, "OregonSupportReview", refs[key], fields, trace
+                )
+                record["recordConfirmed"] = a.get("recordConfirmed")
+            except (KeyError, ValueError, TypeError, AttributeError, IndexError) as exc:
+                trace["problem"] = str(exc)
+                record = {}
+            for rule in ("pipeLoads", "pipeContact", "pipeAttachment", "pipeSeismic"):
+                f = base_fact(a, key, rule, "determination", complete)
+                f["pipeSupport"] = record
+                facts.append(f)
+    return facts, details
+
+
 def protection_facts(entries, products, boxes, scale, context, confirmed):
     """Measure one asserted vertical bore through a gross rectangular member."""
     facts, details = [], {}
@@ -4283,6 +4457,7 @@ def extract(path, assertions):
         or openings
         or cleanouts
         or protections
+        or assertions.get("pipeRuns")
         or fire
         or grades
         or rooms
@@ -4400,6 +4575,10 @@ def extract(path, assertions):
         protections, by_id, boxes, scale, context, confirmed
     )
     facts.extend(plates)
+    runs, run_details = pipe_run_facts(
+        assertions.get("pipeRuns", {}), model, by_id, scale, context, confirmed
+    )
+    facts.extend(runs)
     access, fire_details = fire_access_facts(
         fire, by_id, boxes, scale, context, surveyed
     )
@@ -4556,6 +4735,7 @@ def extract(path, assertions):
         "spaces": space_details,
         "cleanouts": drain_details,
         "pipeProtection": plate_details,
+        "pipeRuns": run_details,
         "fireAccess": fire_details,
         "fireProfiles": {
             guid: [[str(n) for n in station] for station in stations]

@@ -1,4 +1,5 @@
 import Lean
+import Oregon.Building.PipeSupport
 import Oregon.Building.Equipment
 import Oregon.Building.Electrical
 import Oregon.Building.Mechanical
@@ -41,6 +42,7 @@ inductive Rule where
   | panelControls | highVoltageControls | lightingService
   | panelLighting | highVoltageLighting
   | panelDepth | replacementDepth | applianceDepth | cleanoutWidth | parkingWidth | fireRoadWidth
+  | pipeSpacing | pipeContinuous | pipeGuides | pipeLoads | pipeContact | pipeAttachment | pipeSeismic
   | nailThickness | nailExtension | shieldThickness | shieldExtension
   | cleanoutPath | cleanoutFront | cleanoutExtension
   | cleanoutHeight | fireRoadHeight | applianceWidth
@@ -349,6 +351,27 @@ def spec : Rule → Spec
     "Depth of level service space at the controls of a commercial appliance outside ORSC",
     "Width, removal path, listing, manufacturer instructions and location-specific rules",
     "um", inches 30, false⟩
+  | .pipeSpacing => ⟨"2025 OMSC", "305.4 and Table 305.4",
+    "Largest interval between consecutive supports on a straight surveyed run",
+    "End overhangs, fittings, guide locations, continuous support and alternative designs", "um", 0, true⟩
+  | .pipeContinuous => ⟨"2025 OMSC", "Table 305.4",
+    "Continuity of support for a horizontal lead pipe",
+    "Load capacity, joints and independently designed alternative supports", "determination", 1, false⟩
+  | .pipeGuides => ⟨"2025 OMSC", "Table 305.4 note c",
+    "Mid-story guide observations across a vertical run",
+    "Independent verification of story boundaries, guide design and spacing", "determination", 1, false⟩
+  | .pipeLoads => ⟨"2025 OMSC", "305.2",
+    "Support strength against documented static and applicable dynamic demands",
+    "Load derivation, connection design and independent engineering analysis", "determination", 1, false⟩
+  | .pipeContact => ⟨"2025 OMSC", "305.2",
+    "Approved contact material, compatibility and galvanic protection",
+    "Noncontact hardware and independent product evaluation", "determination", 1, false⟩
+  | .pipeAttachment => ⟨"2025 OMSC", "305.3",
+    "Approved structural attachment of the reviewed hanger or anchor",
+    "Host capacity, load paths and independent field verification", "determination", 1, false⟩
+  | .pipeSeismic => ⟨"2025 OMSC", "301.18 and Table 305.4 note a",
+    "Seismic design and installation of the support and anchorage",
+    "Determining seismic demand and independent building code calculations", "determination", 1, false⟩
   | .nailThickness => ⟨"2026 OPSC", "312.9",
     "Steel plate thickness at one exposed framing face for a qualifying plumbing penetration",
     "Extension, other faces, fuel gas and alternative protection", "nm", 0, false⟩
@@ -529,6 +552,8 @@ structure Facts where
   existingLoadN : Option Nat := none
   existingErrorN : Option Nat := none
   loadBasisConfirmed : Option Bool := none
+  pipeRun : Option PipeSupport.Run := none
+  pipeSupport : Option PipeSupport.Support := none
   pipeMaterial : Option String := none
   memberKind : Option String := none
   penetrationConfirmed : Option Bool := none
@@ -1180,6 +1205,36 @@ def electricalFacts (f : Facts) : Facts :=
       | _ => l.control
     { f with measured := ok.map Bool.toNat, uncertainty := some 0 }
 
+def Rule.pipeRunCheck : Rule → Bool
+  | .pipeSpacing | .pipeContinuous | .pipeGuides => true
+  | _ => false
+
+def Rule.pipeCheck : Rule → Bool
+  | .pipeLoads | .pipeContact | .pipeAttachment | .pipeSeismic => true
+  | r => r.pipeRunCheck
+
+def supportIssues (f : Facts) : Option (List PipeSupport.Issue) :=
+  let s := f.pipeSupport.getD {}
+  match f.rule with
+  | .pipeLoads => s.loads
+  | .pipeContact => s.contact
+  | .pipeSeismic => s.seismic
+  | _ => none
+
+def pipeFacts (f : Facts) : Facts :=
+  let r := f.pipeRun.getD {}
+  let s := f.pipeSupport.getD {}
+  if f.rule == .pipeSpacing then
+    { f with measured := r.worst, uncertainty := r.stationErrorUm.map (2 * ·) }
+  else if !f.rule.pipeCheck then f
+  else
+    let ok := match f.rule with
+      | .pipeContinuous => r.continuous
+      | .pipeGuides => r.guided
+      | .pipeAttachment => s.attachmentApproved
+      | _ => (supportIssues f).map List.isEmpty
+    { f with measured := ok.map Bool.toNat, uncertainty := some 0 }
+
 def selectedSpec (f : Facts) : Spec :=
   let s := spec f.rule
   if f.rule == Rule.gravityLoad then
@@ -1193,6 +1248,7 @@ def selectedSpec (f : Facts) : Spec :=
   else if f.rule == .loftRungRating then
     { s with limit := loftLimit f, unit := if f.unitBasis == some "US" then "milli-lb" else "g" }
   else if f.rule.loftCheck then { s with limit := loftLimit f }
+  else if f.rule == .pipeSpacing then { s with limit := (f.pipeRun.getD {}).maximum }
   else if f.rule.protection then
     { s with limit := plateLimit f.rule (f.unitBasis == some "SI") }
   else if f.rule == .cleanoutFront then
@@ -1485,6 +1541,57 @@ def loftStop (f : Facts) : Option (Stop × String) := Id.run do
   let computed := loftFacts f
   if f.measured != computed.measured || f.uncertainty != computed.uncertainty then
     return some (.review, "Use dimensions computed from the loft survey.")
+  return none
+
+def pipeStop (f : Facts) : Option (Stop × String) := Id.run do
+  if !f.rule.pipeCheck then return none
+  if f.coverageConfirmed != some true then return some (.missing, "Verify coverage of the pipe and its supports.")
+  if f.rule.pipeRunCheck then
+    let some r := f.pipeRun | return some (.missing, "Supply a pipe run survey.")
+    if r.recordConfirmed != some true || r.method.isNone then
+      return some (.missing, "Confirm the complete run and support design basis.")
+    if r.method != some "table" then
+      return some (.review, "Review the selected design independently, including any ANSI/MSS SP-58 path.")
+    match r.selection with
+    | .missing => return some (.missing, "Confirm material, orientation and any size or cast-iron length classification.")
+    | .review => return some (.review, "Resolve the material or nominal size with the designer.")
+    | .continuous =>
+      if f.rule != .pipeContinuous then return some (.outside, "Check continuous support on the horizontal lead run.")
+    | .spacing _ =>
+      if f.rule == .pipeContinuous then return some (.outside, "This run uses an interval limit.")
+      if f.rule == .pipeGuides then
+        if r.vertical != some true || !r.material.any PipeSupport.needsGuides then
+          return some (.outside, "The selected interval has no mid-story guide note.")
+      else
+        let some len := r.lengthUm | return some (.missing, "Survey the full run length.")
+        let some xs := r.stationsUm | return some (.missing, "Survey all support locations.")
+        let some e := r.stationErrorUm | return some (.missing, "Bound each support location error.")
+        if len == 0 || xs.length < 2 || xs.head? != some 0 || xs.getLast? != some len then
+          return some (.missing, "Bound the run with verified supports at both ends.")
+        if (PipeSupport.gaps xs).any (· ≤ 2 * e) then
+          return some (.review, "Verify distinct support stations in unambiguous order.")
+  else
+    let some s := f.pipeSupport | return some (.missing, "Supply a hanger or support inspection.")
+    if s.recordConfirmed != some true then return some (.missing, "Verify the support record and its engineering basis.")
+    if f.rule == .pipeLoads then
+      if s.staticDemandN == some 0 || s.staticCapacityN == some 0 then
+        return some (.review, "Confirm positive static demand and rating.")
+      if s.dynamicRequired == some false && (s.dynamicDemandN.any (· > 0) || s.combinationsOK == some false) then
+        return some (.review, "Resolve contradictory dynamic loading information.")
+      if s.dynamicRequired == some true && (s.dynamicDemandN == some 0 || s.dynamicCapacityN == some 0) then
+        return some (.review, "Verify specified dynamic demand and rating.")
+    else
+      let trigger := match f.rule with
+        | .pipeContact => s.directContact
+        | .pipeAttachment => s.hangerOrAnchor
+        | _ => s.seismicRequired
+      if trigger.isNone then return some (.missing, "Classify the support for the selected check.")
+      if trigger == some false then return some (.outside, "Outside this support requirement.")
+  let actual := pipeFacts f
+  if actual.measured.isNone || actual.uncertainty.isNone then
+    return some (.missing, "Complete the support survey and applicable observations.")
+  if actual.measured != f.measured || actual.uncertainty != f.uncertainty then
+    return some (.review, "Use the result derived from the pipe evidence.")
   return none
 
 def plateStop (f : Facts) : Option (Stop × String) := Id.run do
@@ -2131,6 +2238,7 @@ def preflight (f : Facts) : Option (Stop × String) :=
   else if (escapeStop f).isSome then escapeStop f
   else if (fireStop f).isSome then fireStop f
   else if (loftStop f).isSome then loftStop f
+  else if (pipeStop f).isSome then pipeStop f
   else if (plateStop f).isSome then plateStop f
   else if (cleanoutStop f).isSome then cleanoutStop f
   else if (passageStop f).isSome then passageStop f
@@ -2244,7 +2352,7 @@ def report (facts : Array Facts) : Except String Json := do
   if facts.isEmpty then throw "Supply at least one building check"
   let findings := facts.map fun f =>
     let f := serviceFacts (escapeFacts (fireFacts (loftFacts (passageFacts f))))
-    let f := equipmentFacts (electricalFacts (adaFacts (recordFacts f)))
+    let f := pipeFacts (equipmentFacts (electricalFacts (adaFacts (recordFacts f))))
     let f := hydrogenFacts (guardFacts (pitFacts (elevationFacts f)))
     let (status, reason) := evaluate f
     let reason := if f.rule.equipmentCheck && (status == conditionMet || status == conditionFailed) then
@@ -2253,7 +2361,7 @@ def report (facts : Array Facts) : Except String Json := do
       escapeReason ((f.escape.bind (·.candidates)).getD []) else reason
     let metadata := if f.rule.accessCheck && (routeStop f).isSome then
       toJson (spec f.rule) else toJson (selectedSpec f)
-    let hideSurvey := (f.rule == Rule.applianceService || f.rule.elevation ||
+    let hideSurvey := (f.rule.pipeCheck || f.rule == Rule.applianceService || f.rule.elevation ||
       f.rule.pitCheck || f.rule.guardCheck || f.rule.hydrogenCheck || f.rule.recordCheck ||
       f.rule.equipmentCheck || f.rule.exitDevice || f.rule.lightRecord || f.rule.adaBay || f.rule.adaCountCheck) && (gate f).isSome
     let metadata := if hideSurvey || ((f.rule.protection || f.rule.loftCheck || f.rule.pdxFire || f.rule.grade || f.rule == Rule.escapeOpenings) && (gate f).isSome) ||
@@ -2266,6 +2374,22 @@ def report (facts : Array Facts) : Except String Json := do
         (f.rule == Rule.parkingAisleWidth && f.vanAisle.isNone) ||
         (f.rule.lotCheck && (f.lot.isNone || (parkingStop f).isSome)) then
       metadata.setObjVal! "limit" Json.null else metadata
+    let metadata := if f.rule == Rule.pipeSpacing && status == conditionFailed then
+      let r := f.pipeRun.getD {}
+      let spans := PipeSupport.gaps (r.stationsUm.getD [])
+      let failed := spans.zipIdx.filterMap fun (d, i) =>
+        if compareInterval true r.maximum d (f.uncertainty.getD 0) == conditionFailed
+        then some (i + 1) else none
+      metadata.setObjVal! "failedSpans" (toJson failed)
+    else if f.rule == Rule.pipeGuides && status == conditionFailed then
+      let guides := (f.pipeRun.getD {}).guides.getD []
+      let failed := guides.zipIdx.filterMap fun (ok, i) => if ok == true then none else some (i + 1)
+      metadata.setObjVal! "failedStories" (toJson failed)
+    else if f.rule.pipeCheck && status == conditionFailed then
+      match supportIssues f with
+      | some issues => metadata.setObjVal! "supportIssues" (toJson issues)
+      | none => metadata
+    else metadata
     let metadata := if f.rule.adaCountCheck && (gate f).isNone then
       let a := f.adaFacility.getD default
       let m := metadata.setObjVal! "requiredByUse" (toJson (ADA.requirements a))

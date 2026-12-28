@@ -301,7 +301,12 @@ class Building(unittest.TestCase):
             all(int(r["printedPage"]) == r["page"] + 28 and r["gap"] for r in earlier)
         )
         self.assertEqual(find("mechanical", "Figure 304.6")[0]["page"], 4)
-        self.assertEqual(find("mechanical", "Table 305.4")[0]["page"], 5)
+        table = find("mechanical", "Table 305.4")[0]
+        self.assertEqual(table["page"], 5)
+        self.assertEqual(
+            set(table["rules"]),
+            {"pipeSpacing", "pipeContinuous", "pipeGuides", "pipeSeismic"},
+        )
         corrections = find("mechanical", "507.2.11") + find("mechanical", "C406.4.1")
         self.assertEqual(len(corrections), 2)
         self.assertTrue(
@@ -1269,6 +1274,243 @@ class Building(unittest.TestCase):
             {"action": "buildingReport", "facts": [dict(nail, measured=1200000)]}
         )["findings"][0]
         self.assertEqual(report["change"], "Increase by 0.01412 mm")
+
+    def test_pipe_supports(self):
+        examples, expected = [], []
+        outside = "inapplicable"
+
+        def add(status, rule="pipeSpacing", **data):
+            run = rule in ("pipeSpacing", "pipeGuides", "pipeContinuous")
+            item = {
+                "rule": rule,
+                "subject": "PRIVATE-ID",
+                "edition": "2025 OMSC",
+                "evidenceRef": "PRIVATE-REF",
+                "scopeConfirmed": True,
+                "coverageConfirmed": True,
+                "exceptionsCleared": True,
+                "unit": "um" if rule == "pipeSpacing" else "determination",
+                "measured": 0,
+                "uncertainty": 0,
+            }
+            record = {"recordConfirmed": True}
+            if run:
+                record.update(
+                    method="table",
+                    material="steelPipe",
+                    vertical=False,
+                    lengthUm=100000,
+                    stationsUm=[0, 100000],
+                    stationErrorUm=0,
+                )
+            record.update(data)
+            item["pipeRun" if run else "pipeSupport"] = record
+            examples.append(item)
+            expected.append(status)
+
+        # Exercise each material, both orientations and exact transitions in the size branches.
+        for material in (
+            "abs",
+            "pvc",
+            "aluminum",
+            "lead",
+            "castIron",
+            "copperPipe",
+            "steelPipe",
+            "copperTube",
+            "steelTube",
+            "cpvc",
+            "pex",
+            "peRt",
+            "pp",
+        ):
+            for vertical in (False, True):
+                data = {
+                    "material": material,
+                    "vertical": vertical,
+                    "tenFootLengths": False,
+                    "nominalMilliInch": 1000,
+                }
+                if material == "lead" and not vertical:
+                    add(outside, **data)
+                    continue
+                if vertical:
+                    inches = (
+                        48
+                        if material == "lead"
+                        else (
+                            180
+                            if material in ("aluminum", "steelPipe", "castIron")
+                            else 120
+                        )
+                    )
+                elif material in ("steelPipe", "copperPipe"):
+                    inches = 144
+                elif material in ("steelTube", "copperTube"):
+                    inches = 96
+                else:
+                    inches = {
+                        "abs": 48,
+                        "pvc": 48,
+                        "cpvc": 36,
+                        "aluminum": 120,
+                        "castIron": 60,
+                    }.get(material, 32)
+                limit = inches * 25400
+                for delta, status in [(0, MET), (1, FAIL)]:
+                    add(
+                        status,
+                        **data,
+                        lengthUm=limit + delta,
+                        stationsUm=[0, limit + delta],
+                    )
+        for material in ("cpvc", "pex", "pp", "peRt"):
+            for size, status in [
+                (None, MISSING),
+                (0, REVIEW),
+                (1000, FAIL),
+                (1001, REVIEW),
+                (1249, REVIEW),
+                (1250, MET),
+            ]:
+                add(
+                    status,
+                    material=material,
+                    nominalMilliInch=size,
+                    lengthUm=1219200,
+                    stationsUm=[0, 1219200],
+                )
+        add(MISSING, material="castIron")
+        for length, status in [(3048000, MET), (3048001, FAIL)]:
+            add(
+                status,
+                material="castIron",
+                tenFootLengths=True,
+                lengthUm=length,
+                stationsUm=[0, length],
+            )
+        for delta, status in [
+            (-2, MET),
+            (-1, REVIEW),
+            (0, REVIEW),
+            (2, REVIEW),
+            (3, FAIL),
+        ]:
+            last = 3657600 + delta
+            add(
+                status,
+                stationErrorUm=1,
+                lengthUm=last + 5000,
+                stationsUm=[0, 5000, 5000 + last],
+            )
+        add(MISSING, recordConfirmed=False)
+        add(REVIEW, method="sp58")
+        add(MISSING, method=None)
+        add(REVIEW, material="synthetic")
+        add(MISSING, vertical=None)
+        add(MISSING, stationErrorUm=None)
+        for xs, status in [
+            ([], MISSING),
+            ([0], MISSING),
+            ([1000, 100000], MISSING),
+            ([0, 90000], MISSING),
+            ([0, 100, 100, 100000], REVIEW),
+            ([0, 2, 100000], REVIEW),
+            ([0, 90000, 89000, 100000], REVIEW),
+        ]:
+            add(status, stationsUm=xs, stationErrorUm=1)
+        for continuous, status in [(None, MISSING), (True, MET), (False, FAIL)]:
+            add(
+                status,
+                "pipeContinuous",
+                material="lead",
+                continuous=continuous,
+                stationsUm=None,
+            )
+        add(outside, "pipeContinuous", material="lead", vertical=True)
+        for guides, status in [
+            ([], MISSING),
+            ([True, False], FAIL),
+            ([True, True], MET),
+        ]:
+            add(
+                status,
+                "pipeGuides",
+                material="abs",
+                vertical=True,
+                storyInventoryConfirmed=True,
+                guides=guides,
+            )
+        add(MISSING, "pipeGuides", material="pvc", vertical=True, guides=[True])
+        add(outside, "pipeGuides", material="steelPipe", vertical=True)
+        add(outside, "pipeGuides", material="abs", vertical=False)
+        for rule, trigger, fields in [
+            ("pipeSeismic", "seismicRequired", ["seismicDesign", "seismicInstalled"]),
+            ("pipeAttachment", "hangerOrAnchor", ["attachmentApproved"]),
+            (
+                "pipeContact",
+                "directContact",
+                ["materialApproved", "compatible", "galvanicSafe"],
+            ),
+        ]:
+            add(outside, rule, **{trigger: False})
+            add(MISSING, rule, **dict.fromkeys(fields, True))
+            record = dict.fromkeys(fields + [trigger], True)
+            add(MET, rule, **record)
+            for field in fields:
+                add(MISSING, rule, **{**record, field: None})
+                add(FAIL, rule, **{**record, field: False})
+        loads = {
+            "staticDemandN": 1100,
+            "staticCapacityN": 1100,
+            "dynamicRequired": True,
+            "dynamicDemandN": 500,
+            "dynamicCapacityN": 500,
+            "combinationsOK": True,
+        }
+        for patch, status in [
+            ({}, MET),
+            ({"dynamicDemandN": 501}, FAIL),
+            ({"staticCapacityN": 1099}, FAIL),
+            ({"dynamicRequired": False}, REVIEW),
+            ({"dynamicCapacityN": None}, MISSING),
+            ({"combinationsOK": False}, FAIL),
+            ({"staticDemandN": 0}, REVIEW),
+            ({"recordConfirmed": False}, MISSING),
+        ]:
+            add(status, "pipeLoads", **{**loads, **patch})
+        add(
+            MET,
+            "pipeLoads",
+            staticDemandN=400,
+            staticCapacityN=400,
+            dynamicRequired=False,
+        )
+        for action in ("buildingReport", "buildingNotice"):
+            report = query({"action": action, "facts": examples})
+            self.assertEqual([r["status"] for r in report["findings"]], expected)
+            raw = json.dumps(report)
+            self.assertNotIn("PRIVATE", raw)
+            if action == "buildingNotice":
+                self.assertNotRegex(
+                    raw,
+                    r"812\.8|1100|stationsUm|failedSpans|failedStories|supportIssues",
+                )
+                for phrase in (
+                    "Static demand exceeds",
+                    "Dynamic demand exceeds",
+                    "unacceptable load combination",
+                    "contact material lacks approval",
+                    "incompatible with the pipe",
+                    "galvanic corrosion",
+                    "seismic design review",
+                    "installed seismic restraint",
+                ):
+                    self.assertIn(phrase, raw)
+            else:
+                self.assertIn('"failedStories": [2]', raw)
+                self.assertIn('"failedSpans": [2]', raw)
+                self.assertIn("812.8 mm", raw)
 
     def test_equipment_review(self):
         cases, expected = [], []
@@ -3008,7 +3250,7 @@ class Building(unittest.TestCase):
             registry = [
                 row for row in csv.DictReader(f) if row["status"] == "experimental"
             ]
-        self.assertEqual(len(registry), 130)
+        self.assertEqual(len(registry), 137)
         self.assertEqual(set(ADVICE), {r["rule"] for r in registry})
         examples = [{"rule": row["rule"], "subject": "inventory"} for row in registry]
         result = query({"action": "building", "facts": examples})
@@ -3072,6 +3314,7 @@ class Building(unittest.TestCase):
         for finding in decision["findings"]:
             finding.update(status=FAIL, reason="PRIVATE_MARKER", measured=123456789)
             finding["spec"]["limit"] = 123456789
+            finding["spec"]["supportIssues"] = ["PRIVATE_MARKER"]
         notices = notices_only(decision)
         self.assertNotIn("PRIVATE_MARKER", json.dumps(notices))
         self.assertNotIn("123456789", json.dumps(notices))
@@ -3451,6 +3694,138 @@ class IFC(unittest.TestCase):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
         self.path = Path(folder.name) / "example.ifc"
+
+    def test_ifc_pipe_supports(self):
+        path = DATA / "supports.ifc"
+        self.manifest = json.loads(path.with_suffix(".json").read_text())
+        group, a = next(iter(self.manifest["pipeRuns"].items()))
+        src = path.read_text()
+        facts, ev = self.changed(src)
+        self.assertEqual(len(facts), 15)
+        self.assertEqual(facts[0]["pipeRun"]["stationsUm"], [0, 800000, 1640000])
+        trace = ev["pipeRuns"][group]
+        self.assertEqual(trace["axis"], "Y")
+        self.assertEqual(trace["segments"], a["segments"])
+        self.assertEqual(trace["stations"][1]["id"], str(40).zfill(22))
+        expected = [
+            FAIL,
+            "inapplicable",
+            "inapplicable",
+            MET,
+            MET,
+            MET,
+            MET,
+            FAIL,
+            MET,
+            MET,
+            MET,
+            MET,
+            FAIL,
+            MET,
+            MET,
+        ]
+        report = review(path, self.manifest, findings_only=True)
+        self.assertNotIn("PRIVATE", json.dumps(report))
+        spacing = report["findings"][0]
+        self.assertEqual(spacing["target"], "810.8 mm maximum measured interval")
+        self.assertEqual(spacing["failedSpans"], [2])
+        notices = review(path, self.manifest, qualitative=True)["findings"]
+        self.assertEqual([item["status"] for item in notices], expected)
+        self.assertIn("Dynamic demand", notices[7]["why"])
+        self.assertIn("galvanic corrosion", notices[12]["why"])
+        self.assertNotIn("compatibility", notices[12]["why"])
+        encoded = json.dumps(notices)
+        for hidden in (
+            group,
+            "PRIVATE",
+            "840",
+            "812.8",
+            "810.8",
+            "failedSpans",
+            "supportIssues",
+            "450 N",
+            "400 N",
+            a["source"],
+        ):
+            self.assertNotIn(hidden, encoded)
+
+        def check(text, status, index=0):
+            facts.append(self.changed(text)[0][index])
+            expected.append(status)
+
+        check(src.replace("IFCINTEGER(1000)", "IFCINTEGER(1250)"), MET)
+        check(src.replace("IFCINTEGER(1000)", "IFCINTEGER(1100)"), REVIEW)
+        check(src.replace("IFCLABEL('table')", "IFCLABEL('sp58')"), REVIEW)
+        check(src.replace("IFCLABEL('pex')", "IFCLABEL('lead')"), "inapplicable")
+        check(
+            src.replace("IFCLABEL('pex')", "IFCLABEL('lead')")
+            .replace(
+                "#100=IFCPROPERTYSET",
+                """#106=IFCPROPERTYSINGLEVALUE('Continuous',$,IFCBOOLEAN(.F.),$);
+#100=IFCPROPERTYSET""",
+            )
+            .replace("#104,#105)", "#104,#105,#106)"),
+            FAIL,
+            1,
+        )
+        check(src.replace("PRIVATE-R1", "PRIVATE-R2"), MISSING)
+        check(src.replace("PRIVATE-H30", "PRIVATE-H60"), MISSING, 3)
+        check(src.replace("IFCINTEGER(1100)", "IFCINTEGER(-1)"), MISSING, 3)
+        check(src.replace("IFCINTEGER(1100)", "IFCREAL(1100.)"), MISSING, 3)
+        check(src.replace("(800.,0.,0.)", "(800.,1.,0.)"), MISSING)
+        check(src.replace("(800.,0.,0.)", "(0.,0.,0.)"), REVIEW)
+        check(src.replace("#50,#10),$,#80", "#10),$,#80"), MISSING)
+        check(
+            src.replace("#26=IFCCARTESIANPOINT((820.", "#26=IFCCARTESIANPOINT((821."),
+            MISSING,
+        )
+        check(
+            src.replace("#26=IFCCARTESIANPOINT((820.", "#26=IFCCARTESIANPOINT((819."),
+            MISSING,
+        )
+        check(
+            src.replace(
+                "#53=IFCCARTESIANPOINT((1640.", "#53=IFCCARTESIANPOINT((1639.9999"
+            ),
+            MISSING,
+        )
+        check(
+            src.replace(
+                "#23=IFCSWEPTDISKSOLID(#24,15.0", "#23=IFCSWEPTDISKSOLID(#24,16.0"
+            ),
+            MISSING,
+        )
+        check(src.replace("((800.,0.,0.))", "((800.0005,0.,0.))"), FAIL)
+        self.assertEqual(facts[-1]["pipeRun"]["stationErrorUm"], 1001)
+        meter = (
+            src.replace(".MILLI.", "$")
+            .replace("#14,15.0", "#14,0.015")
+            .replace("#24,15.0", "#24,0.015")
+        )
+        for x in (800, 820, 1640):
+            meter = meter.replace(f"(({x}.,0.,0.))", f"(({x/1000},0.,0.))")
+        check(meter, FAIL)
+        self.assertEqual(facts[-1]["pipeRun"]["stationsUm"], [0, 800000, 1640000])
+        vertical = src
+        for x in (800, 820, 1640):
+            vertical = vertical.replace(f"(({x}.,0.,0.))", f"((0.,0.,{x}.))")
+        check(vertical, MET)
+        check(vertical, MISSING, 2)
+        vertical = vertical.replace(
+            "#100=IFCPROPERTYSET",
+            """#106=IFCPROPERTYSINGLEVALUE('MidStory.Main',$,IFCBOOLEAN(.F.),$);
+#100=IFCPROPERTYSET""",
+        ).replace("#104,#105)", "#104,#105,#106)")
+        a.update(stories=["Main"], storyInventoryConfirmed=True)
+        check(vertical, FAIL, 2)
+        a.update(stories=["Main", "Other"])
+        check(vertical, MISSING, 2)
+        a.update(stationsConfirmed=False)
+        check(src, MISSING)
+        a.update(inventoryConfirmed=False, stationsConfirmed=True)
+        check(src, MISSING)
+        check(src, MISSING, 3)
+        self.assertEqual(statuses(facts), expected)
 
     def test_ifc_equipment_review(self):
         path = DATA / "equipment.ifc"

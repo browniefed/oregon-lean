@@ -311,6 +311,13 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | loftHeadroom | 2023 ORSC | Least finished height above the sleeping loft | um |
 | loftBelow | 2023 ORSC | Least clear height below the loft floor assembly | um |
 | loftRoomShare | 2023 ORSC | Single-loft room area exception | um2 |
+| pipeSpacing | 2025 OMSC | Largest interval between consecutive supports on a straight surveyed run | um |
+| pipeContinuous | 2025 OMSC | Continuity of support for a horizontal lead pipe | determination |
+| pipeGuides | 2025 OMSC | Mid-story guide observations across a vertical run | determination |
+| pipeLoads | 2025 OMSC | Support strength against documented static and applicable dynamic demands | determination |
+| pipeContact | 2025 OMSC | Approved contact material, compatibility and galvanic protection | determination |
+| pipeAttachment | 2025 OMSC | Approved structural attachment of the reviewed hanger or anchor | determination |
+| pipeSeismic | 2025 OMSC | Seismic design and installation of the support and anchorage | determination |
 | shieldThickness | 2025 OMSC | Steel shield thickness at the nearest edge | nm |
 | shieldExtension | 2025 OMSC | Vertical shield extension at sole or top member | um |
 | nailThickness | 2026 OPSC | Steel nail plate thickness on an exposed face | nm |
@@ -523,6 +530,18 @@ the same loft scope and a top-level `ladder` object with `complete`,
 `angleErrorMilliDegrees`. For load capacity add `ratings` in the same rung
 order, `ratingUnit` (`g` or `milli-lb`) and `ratingsConfirmed`. Lean derives
 the comparison values from the survey.
+
+For [mechanical pipe supports](Oregon/Building/README.md#mechanical-pipe-supports)
+use `pipeRun` for spacing, continuous support and guide checks.
+Use `pipeSupport` for individual hardware checks. The
+[record definitions](Oregon/Building/PipeSupport.lean) use optional fields.
+For spacing, provide ordered stations including both end supports. Lean derives the
+largest interval and the combined endpoint error. For example, this
+survey has an excessive second span.
+
+```json
+{"action":"buildingReport","facts":[{"rule":"pipeSpacing","subject":"Run A","edition":"2025 OMSC","evidenceRef":"Synthetic support survey","scopeConfirmed":true,"exceptionsCleared":true,"coverageConfirmed":true,"unit":"um","pipeRun":{"recordConfirmed":true,"method":"table","material":"pex","nominalMilliInch":1000,"vertical":false,"lengthUm":1640000,"stationsUm":[0,800000,1640000],"stationErrorUm":1000}}]}
+```
 
 For [pipe protection](Oregon/Building/README.md#pipe-protection) supply
 `unitBasis`, `pipeMaterial` (`plastic`, `copper`, `copperAlloy`, `steel` or

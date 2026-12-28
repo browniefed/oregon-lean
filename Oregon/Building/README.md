@@ -10,8 +10,8 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 130 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
-| 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
+| 2. Rules | 137 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and five additional checks on supplied facts. | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
 The plan reviews by Claude Fable 5.2 and Gemini Neon led to separate source,
@@ -177,7 +177,8 @@ endpoint. A separate service should expose only the intended action and
 restrict queries and logging. Repeated probes can reveal numerical rules.
 
 For a customer-facing deployment, keep the detailed evaluator and corpus
-private. Expose the findings response through a dedicated endpoint, map
+private. For qualitative notices, expose only `buildingNotice` through a
+dedicated endpoint. Set the action on the server, map
 validation errors to fixed messages, and limit repeated queries. The wider
 repository includes source publications under [separate terms](../../LICENSING.md).
 Publishing the full Lean source also reveals the encoded conditions and
@@ -1066,6 +1067,107 @@ Set `ratingsConfirmed` only with evidence covering every rung as installed.
 The software compares declared load ratings and performs no capacity analysis.
 Missing ratings leave the geometric comparisons available. Review handholds,
 supports, approach, landing and general egress requirements separately.
+
+### Mechanical pipe supports
+
+The [Oregon mechanical sample](https://shop.iccsafe.org/media/wysiwyg/material/5130L25-Sample.pdf#page=5)
+covers support loading, contact materials, attachment and spacing. Follow
+Table 305.4 through [its continuation and notes](https://shop.iccsafe.org/media/wysiwyg/material/5130L25-Sample.pdf#page=6)
+and check §301.18 separately. The [Lean implementation](PipeSupport.lean)
+selects the table branch for the reviewed pipe. An ANSI/MSS SP-58 design
+requires a separate review. Do not apply this profile to plumbing or
+fuel gas piping without establishing the governing provisions.
+
+To generate a notice for the [synthetic survey](../../tools/fixtures/building/supports.json), run
+
+```sh
+dist/ifc-env/bin/python tools/building_ifc.py tools/fixtures/building/supports.ifc tools/fixtures/building/supports.json --qualitative
+```
+
+For example, item 8 identifies a dynamic load that exceeds the support
+rating, cites 2025 OMSC §305.2 and asks the engineer to check the loads
+and revise the support or load distribution. Lean selects a reason from
+a fixed list of failure types. The notice uses original messages and
+omits the force values, inspection notes, IFC identifiers and record IDs.
+Use `--findings-only` in place of `--qualitative` for the designer's
+numerical report. Match the item number to the private run to locate
+the actual support.
+
+The [two segments](../../tools/fixtures/building/supports.ifc) share a
+rotated placement and have opposite drawing directions. Their joint
+is 820 mm along the run. The middle hanger is at 800 mm, leaving a
+second span of 840 mm. Lean flags that span. It also finds a dynamic
+capacity shortfall at one hanger and a galvanic issue at another.
+The example tests different types of evidence. It does not establish
+actual loads or validate a support design.
+
+#### Run geometry and review
+
+* Key `pipeRuns` by an IfcGroup with ObjectType `MechanicalPipeRun`.
+  Use IfcRelAssignsToGroup to join its IfcPipeSegment occurrences and
+  IfcDiscreteAccessory occurrences with ObjectType `PipeSupport`. Match
+  the segment IDs to `segments` and the support IDs to the keys of
+  `supportRefs`. Set `inventoryConfirmed` only after checking the full
+  run and all actual supports. The model hash and general coverage
+  confirmation still apply.
+* Each pipe has one untrimmed IfcSweptDiskSolid on a two-point polyline.
+  Segments must meet end to end with a common axis and radius. The
+  profile accepts straight runs along world X, Y or Z in metres or
+  millimetres with upright cardinal placements. Evaluate turns,
+  offsets, fittings, transitions, overhangs and unsupported ends separately.
+* Locate each support's placement origin on the pipe centerline at the
+  actual support station. Confirm this convention in `stationsConfirmed`.
+  Physical supports must bound both ends for the numerical spacing check.
+  The adapter orders stations along the increasing world coordinate.
+  Neither a joint nor a guide automatically contributes a support.
+  These point references cannot establish clearance from other objects.
+* Set `stationErrorUm` to a nonnegative integer bounding each station's
+  location error in micrometres. The adapter allows another micrometre
+  for fractional coordinates. Lean includes both endpoint errors, routes
+  uncertain station ordering to review and compares the largest interval.
+  The detailed report numbers failing spans from one at the low coordinate
+  end. Its target assumes unchanged uncertainty.
+* Attach an occurrence IfcPropertySet `OregonPipeRun` to the group.
+  Match the IfcIdentifier `RecordRef` against the private manifest
+  `recordRef`. Confirm `recordConfirmed` only with the applicable
+  classification, survey and engineering records. All fields in these
+  property sets use IfcPropertySingleValue without unit overrides.
+  Use IfcLabel for `Method` (`table` for this comparison) and `Material`.
+  Values are `abs`, `aluminum`, `castIron`, `copperPipe`, `copperTube`,
+  `cpvc`, `lead`, `peRt`, `pex`, `pp`, `pvc`, `steelPipe` or `steelTube`.
+  Copper includes the corresponding copper alloy classification.
+* For CPVC, PE-RT, PEX and PP supply IfcInteger `NominalMilliInch`
+  in thousandths of a nominal inch. Confirm the trade designation
+  from the product schedule. Outside diameter alone cannot establish it.
+  Intermediate sizes without a table entry require review. For horizontal
+  cast iron supply IfcBoolean `TenFootLengths` from the installation
+  record. A modeling segment can differ from the installed stock length.
+* Horizontal lead uses a separate IfcBoolean `Continuous` observation.
+  Where the vertical guide note applies, provide the ordered `stories`
+  identifiers and `storyInventoryConfirmed` in the manifest. Record one
+  IfcBoolean `MidStory.<id>` for each reviewed guide location. The
+  reviewer confirms placement. The detailed report uses one-based story
+  positions in the supplied order. Guide and spacing outcomes are independent.
+
+#### Individual support records
+
+Attach `OregonSupportReview` directly to each support. Match its
+IfcIdentifier `RecordRef` against the corresponding value in
+`supportRefs`. Use conservative engineering demand bounds and verified
+capacities on the same basis. The four load quantities below are positive
+IfcInteger newtons. The other observations use IfcBoolean. Omit unknown
+observations. False represents a documented negative observation.
+
+| Check | Evidence |
+| --- | --- |
+| `pipeLoads` | `StaticDemandN`, `StaticCapacityN`, `DynamicRequired` and, where applicable, `DynamicDemandN`, `DynamicCapacityN` and the engineer's `CombinationsOK` finding |
+| `pipeContact` | `DirectContact` and, where applicable, `MaterialApproved`, `Compatible` and `GalvanicSafe` |
+| `pipeAttachment` | `HangerOrAnchor` and the applicable `AttachmentApproved` determination |
+| `pipeSeismic` | `SeismicRequired` and, where applicable, `SeismicDesign` and `SeismicInstalled` |
+
+A verified station can still participate in the spacing comparison when
+a capacity record is missing. Review the other findings and the private
+evidence trace before accepting an installation.
 
 ### Pipe protection
 

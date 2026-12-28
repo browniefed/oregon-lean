@@ -20,7 +20,7 @@ identifier,page,printedPage,topic,rules,gap
 301.16,2,30,Flood,floodProtection,Establish flood map and elevations plus exceptions
 301.16.1,2,30,Coastal zones,coastalWalls,Resolve hazard classification and service routing
 301.17,2,30,Pests,,Verify entry prevention and protection
-301.18,2,30,Earthquake,seismicSupport,Resolve seismic loads and restraint
+301.18,2,30,Earthquake,seismicSupport pipeSeismic,Resolve seismic loads and restraint
 302.1,2,30,Structure,,Assess load path and structural adequacy
 302.2,2,30,Rated openings,,Check penetrations against assembly and firestop listings
 302.3,2,30,Wood,,Identify framing type and structural limits
@@ -56,11 +56,11 @@ identifier,page,printedPage,topic,rules,gap
 304.11,5,33,Edge protection,guardPresent guardHeight guardEnds guardGap,Review loading and complex openings plus boundary interpretation and exceptions
 304.12,5,33,Multiple areas,,Reconcile equipment location and service limitations
 305.1,5,33,Piping,,Verify structural support and alignment
-305.2,5,33,Support material,,Check design load and compatibility
-305.3,5,33,Attachment,,Verify connections to structure
-305.4,5,33,Spacing,,Reconcile material class direction and exceptions
+305.2,5,33,Support material,pipeLoads pipeContact,Check design load and compatibility
+305.3,5,33,Attachment,pipeAttachment,Verify connections to structure
+305.4,5,33,Spacing,pipeSpacing pipeContinuous pipeGuides,Verify the alternative standard and unsupported layouts
 Figure 304.6,4,32,Traffic paths,,Review impact protection layout with the illustrated conditions
-Table 305.4,5,33,Support intervals,,Follow continuation on printed page 34 and check all notes
+Table 305.4,5,33,Support intervals,pipeSpacing pipeContinuous pipeGuides pipeSeismic,Continuation and notes on p34. Confirm cast-iron stock lengths and mid-story guide locations
 305.5,6,34,Concealed piping at a sole or top member,shieldExtension,Verify remaining faces and other member types
 305.5.1,6,34,Protective steel thickness,shieldThickness,Confirm material and physical coverage
 306.1,6,34,Servicing volume,applianceDepth applianceWidth applianceService,Verify field level and control location
