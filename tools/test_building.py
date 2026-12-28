@@ -236,6 +236,8 @@ class Building(unittest.TestCase):
 
         mechanical = find("mechanical", "306.")
         self.assertEqual(len(mechanical), 15)
+        mechanical += find("mechanical", "305.5")
+        self.assertEqual(len(mechanical), 17)
         self.assertTrue(
             all(row["page"] == 6 and row["printedPage"] == "34" for row in mechanical)
         )
@@ -681,18 +683,92 @@ class Building(unittest.TestCase):
                 MISSING,
                 FAIL,
                 REVIEW,
-                MET,
+                FAIL,
                 MISSING,
             ],
         )
+        self.assertEqual(result[14]["spec"]["heightUm"], 457200)
+        self.assertEqual(result[4]["spec"]["limit"], 457000)
         self.assertIsNone(result[2]["spec"]["limit"])
+
+    def test_plate_limits(self):
+        shield = {
+            "rule": "shieldThickness",
+            "edition": "2025 OMSC",
+            "unitBasis": "SI",
+            "unit": "nm",
+            "scopeConfirmed": True,
+            "coverageConfirmed": True,
+            "exceptionsCleared": True,
+            "subject": "pipe",
+            "evidenceRef": "site",
+            "uncertainty": 0,
+            "pipeMaterial": "plastic",
+            "penetrationConfirmed": True,
+            "concealed": True,
+            "nearestEdgeConfirmed": True,
+            "edgeDistanceUm": 31999,
+            "edgeErrorUm": 0,
+            "steelConfirmed": True,
+            "projectionConfirmed": True,
+            "measured": 1460500,
+        }
+        nail = dict(
+            shield,
+            rule="nailThickness",
+            edition="2026 OPSC",
+            unitBasis="US",
+            edgeDistanceUm=25399,
+            exposedFace=True,
+            measured=1214120,
+        )
+        ext = dict(
+            shield, rule="shieldExtension", memberKind="top", unit="um", measured=50800
+        )
+        outside = "inapplicable"
+        tests = [
+            (shield, MET),
+            (dict(shield, edgeDistanceUm=32000), outside),
+            (dict(shield, edgeErrorUm=1), REVIEW),
+            (dict(shield, edgeDistanceUm=32001, edgeErrorUm=1), outside),
+            (dict(shield, unitBasis="US", edgeDistanceUm=31750), outside),
+            (dict(shield, pipeMaterial="castIron"), outside),
+            (dict(shield, concealed=False), outside),
+            (dict(shield, pipeMaterial="unclassified"), REVIEW),
+            (dict(shield, nearestEdgeConfirmed=False), MISSING),
+            (dict(shield, measured=1460499), FAIL),
+            (dict(shield, uncertainty=1), REVIEW),
+            (ext, FAIL),
+            (dict(ext, memberKind=None), MISSING),
+            (dict(ext, unitBasis="US", edgeDistanceUm=31749), MET),
+            (nail, MET),
+            (dict(nail, edgeDistanceUm=25400), REVIEW),
+            (dict(nail, edgeDistanceUm=25401), outside),
+            (dict(nail, edgeDistanceUm=25401, edgeErrorUm=1), REVIEW),
+            (dict(nail, measured=1214119), FAIL),
+            (dict(nail, unitBasis="SI", measured=1200000), MET),
+            (dict(nail, exposedFace=None), MISSING),
+            (dict(nail, steelConfirmed=None), MISSING),
+            (dict(nail, rule="nailExtension", unit="um", measured=38099), FAIL),
+        ]
+        results = query({"action": "building", "facts": [f for f, _ in tests]})[
+            "findings"
+        ]
+        for r, (case, status) in zip(results, tests):
+            self.assertEqual(r["status"], status, case)
+            if status in (outside, MISSING):
+                self.assertIsNone(r["spec"]["limit"])
+        report = query(
+            {"action": "buildingReport", "facts": [dict(nail, measured=1200000)]}
+        )["findings"][0]
+        self.assertEqual(report["change"], "Increase by 0.01412 mm")
 
     def test_register(self):
         with (DATA.parents[2] / "audit/building-checks.csv").open() as f:
             registry = [
                 row for row in csv.DictReader(f) if row["status"] == "experimental"
             ]
-        self.assertEqual(len(registry), 41)
+        self.assertEqual(len(registry), 45)
         self.assertEqual(set(ADVICE), {r["rule"] for r in registry})
         examples = [{"rule": row["rule"], "subject": "inventory"} for row in registry]
         result = query({"action": "building", "facts": examples})
@@ -1781,12 +1857,59 @@ END-""",
         a.update(face="-Y")
         self.assertEqual(statuses(self.changed(src)[0]), [MISSING, MISSING])
         a.update(face="+Y", unitBasis="SI")
+        self.assertEqual(statuses(self.changed(src)[0]), [MET, REVIEW])
+        a["uncertainty"] = 0
         self.assertEqual(
             statuses(self.changed(src.replace("NominalMillimetres", "Unknown"))[0]),
             [MISSING, MET],
         )
         self.manifest["disciplines"] = ["plumbing"]
         self.assertEqual(statuses(self.changed(src)[0]), [MISSING, MISSING])
+
+    def test_pipe_protection(self):
+        path = DATA / "shield.ifc"
+        self.manifest = json.loads(path.with_suffix(".json").read_text())
+        a = self.manifest["pipeProtection"][PANEL]
+        src = path.read_text()
+        facts, _ev = extract(path, self.manifest)
+        self.assertEqual([f["measured"] for f in facts], [1500000, 51000])
+        self.assertEqual(facts[0]["edgeDistanceUm"], 15000)
+        self.assertEqual(statuses(facts), [MET, MET])
+        cases = []
+        for key, value in [
+            ("face", "-Y"),
+            ("plate", PANEL),
+            ("member", DUCT),
+            ("edgeErrorUm", None),
+            ("projectionConfirmed", False),
+        ]:
+            prev = a[key]
+            a[key] = value
+            cases.extend(self.changed(src)[0])
+            a[key] = prev
+        for edited in [
+            src.replace("70.75", "70.76"),
+            src.replace("40.0,-150.0", "40.0,1.0"),
+            src.replace("40.0,150.0", "39.0,150.0"),
+        ]:
+            cases.extend(self.changed(edited)[0])
+        self.assertEqual(statuses(cases), [MISSING] * len(cases))
+        a.update(memberKind="top")
+        self.assertEqual(statuses(self.changed(src)[0]), [MET, FAIL])
+        self.assertEqual(
+            statuses(self.changed(src.replace("70.75,0.0", "70.75,-51.0"))[0]),
+            [MET, MET],
+        )
+        a.update(discipline="plumbing", edition="2026 OPSC", exposedFace=True)
+        self.changed(src)
+        r = review(self.path, self.manifest, findings_only=True)["findings"]
+        self.assertEqual([row["status"] for row in r], [MET, FAIL])
+        self.assertEqual(r[1]["change"], "Increase by 3 mm")
+        self.assertNotIn("Synthetic", json.dumps(r))
+        self.assertNotIn(PANEL, json.dumps(r))
+        self.assertEqual(
+            statuses(self.changed(src.replace("100.0,1.5", "106.0,1.5"))[0]), [MET, MET]
+        )
 
     def test_extension_ifc(self):
         path = DATA / "extension.ifc"

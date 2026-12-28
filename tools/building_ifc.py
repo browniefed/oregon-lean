@@ -1027,6 +1027,110 @@ def pipe_axis(product, scale, context):
     return points, Fraction(str(solid.Radius)) * scale
 
 
+def protection_facts(entries, products, boxes, scale, context, confirmed):
+    """Measure one asserted vertical bore through a gross rectangular member."""
+    facts, details = [], {}
+    for guid, a in sorted(entries.items()):
+        require(
+            guid in products and products[guid].is_a("IfcPipeSegment"),
+            "identify the protected pipe",
+        )
+        detail = {}
+        details[guid] = detail
+        require(
+            a.get("discipline") in ("plumbing", "mechanical"),
+            "specify protection discipline",
+        )
+        plumbing = a["discipline"] == "plumbing"
+        prefix = "nail" if plumbing else "shield"
+        common = {
+            k: a.get(k)
+            for k in (
+                "pipeMaterial",
+                "unitBasis",
+                "penetrationConfirmed",
+                "steelConfirmed",
+                "exposedFace",
+                "concealed",
+                "memberKind",
+            )
+        }
+        thickness = base_fact(a, guid, prefix + "Thickness", "nm", confirmed)
+        extension = base_fact(a, guid, prefix + "Extension", "um", confirmed)
+        thickness["uncertainty"] = a.get("thicknessErrorNm")
+        extension["uncertainty"] = a.get("extensionErrorUm")
+        try:
+            points, r = pipe_axis(products[guid], scale, context)
+            (px, py, za), (qx, qy, zb) = points
+            member = a["member"]
+            require(
+                products[member].is_a("IfcMember")
+                and a.get("memberKind") in ("sole", "top"),
+                "identify a horizontal sole or top member",
+            )
+            x, y, z, t, w, d, h = boxes[member]
+            require(
+                (px, py) == (qx, qy)
+                and min(za, zb) < z
+                and max(za, zb) > z + h
+                and w > d,
+                "verify a vertical bore through the full depth, with member length along local X",
+            )
+            u, v = rotate(px - x, py - y, -t)
+            side = {"+Y": 1, "-Y": -1}[a["face"]]
+            gap = d / 2 - side * v - r
+            opposite = d / 2 + side * v - r
+            end = w / 2 - abs(u) - r
+            require(min(gap, opposite, end) >= 0, "hole crosses a member edge")
+            error = a["edgeErrorUm"]
+            require(type(error) is int and error >= 0, "supply bounded distance error")
+            err = error + int(gap != int(gap))
+            common.update(
+                edgeDistanceUm=int(gap),
+                edgeErrorUm=err,
+                nearestEdgeConfirmed=gap + 2 * err <= min(opposite, end),
+            )
+            detail.update(
+                outerRadiusUm=str(r),
+                faceGapUm=str(gap),
+                oppositeGapUm=str(opposite),
+                endGapUm=str(end),
+            )
+            plate = a["plate"]
+            require(products[plate].is_a("IfcPlate"), "identify the steel plate")
+            ax, ay, az, angle, aw, ad, ah = boxes[plate]
+            if (angle - t) % 2:
+                aw, ad = ad, aw
+            lateral, offset = rotate(ax - x, ay - y, -t)
+            margin = aw / 2 - abs(lateral - u) - r
+            above = az + ah - (z + h)
+            below = z - az
+            require(
+                2 * side * offset == d + ad
+                and min(above, below, margin) >= 0
+                and ad < min(aw, ah),
+                "confirm flush mounting over the full bore projection",
+            )
+            common["projectionConfirmed"] = a.get("projectionConfirmed")
+            projection = (
+                margin if plumbing else (above if a["memberKind"] == "sole" else below)
+            )
+            detail.update(
+                alongMemberUm=str(margin),
+                aboveUm=str(above),
+                belowUm=str(below),
+                thicknessRoundingNm=record_value(thickness, ad * 1000),
+                extensionRoundingUm=record_value(extension, projection),
+            )
+        except (KeyError, ValueError, TypeError, AttributeError, IndexError) as exc:
+            detail["problem"] = str(exc)
+            thickness["coverageConfirmed"] = extension["coverageConfirmed"] = False
+        for fact in (thickness, extension):
+            fact.update(common)
+            facts.append(fact)
+    return facts, details
+
+
 def cleanout_facts(entries, products, boxes, scale, context, confirmed, surveyed):
     facts, details = [], {}
     for guid, a in sorted(entries.items()):
@@ -1712,10 +1816,18 @@ def extract(path, assertions):
     quantities = assertions.get("quantities", {})
     lots = assertions.get("parkingLots", {})
     aisles = assertions.get("parkingAisles", {})
+    protections = assertions.get("pipeProtection", {})
     cleanouts = assertions.get("cleanouts", {})
     openings = assertions.get("openings", {})
     require(
-        subjects or spaces or quantities or lots or aisles or openings or cleanouts,
+        subjects
+        or spaces
+        or quantities
+        or lots
+        or aisles
+        or openings
+        or cleanouts
+        or protections,
         "no supported subjects",
     )
     items = assertions.get("equipment", {})
@@ -1811,6 +1923,10 @@ def extract(path, assertions):
         cleanouts, by_id, boxes, scale, context, confirmed, surveyed
     )
     facts.extend(drains)
+    plates, plate_details = protection_facts(
+        protections, by_id, boxes, scale, context, confirmed
+    )
+    facts.extend(plates)
     routes, route_details = appliance_routes(
         assertions.get("applianceRoutes", {}),
         by_id,
@@ -1892,6 +2008,7 @@ def extract(path, assertions):
         "equipment": evidence,
         "spaces": space_details,
         "cleanouts": drain_details,
+        "pipeProtection": plate_details,
         "applianceRoutes": route_details,
         "applianceOpenings": aperture_details,
         "workingSpaces": working_details,

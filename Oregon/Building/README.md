@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | Forty-one experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | Forty-five experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and five additional checks on supplied facts. | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -41,7 +41,7 @@ Follow the source through any page breaks and read both amendment and
 base-code references.
 
 The [mechanical access inventory](../../audit/omsc-2025-access.csv)
-records separate topics under §§306.1–306.4. Search for `306.` in the
+records separate topics under §§305.5–305.5.1 and §§306.1–306.4. Search for `305.5` or `306.` in the
 mechanical discipline to find both executable dimensions and outstanding
 review items. For residential codes the index includes headings in the
 2026 Chapter 1 change document and selected 2023 amendments and errata.
@@ -447,12 +447,50 @@ service space controls. Grade error is also added to the uncertainty in
 the wall extension. Check lining material and lateral strength separately.
 A wall ending below grade requires signed elevation review.
 
+### Pipe protection
+
+Use the [IFC4 model](../../tools/fixtures/building/shield.ifc) and
+[assertions](../../tools/fixtures/building/shield.json) to test a single
+vertical pipe through a horizontal sole or top member. The sample uses
+[OMSC §§305.5 and 305.5.1](https://shop.iccsafe.org/media/wysiwyg/material/5130L25-Sample.pdf#page=6).
+For [OPSC §312.9](https://www.oregon.gov/bcd/codes-stand/Documents/26opsc-change-summary.pdf#page=24),
+use `discipline` of `plumbing`, `edition` of `2026 OPSC` and confirm the
+exposed face. Do not apply the plumbing check to fuel gas.
+
+Key `pipeProtection` by IfcPipeSegment. Its single untrimmed circular disk
+sweep must cross the entire gross IfcMember. Use a rectangular member with
+its length along local X. Identify the mounted IfcPlate, member and face
+(`+Y` or `-Y` relative to the member). The adapter checks flush mounting
+and full coverage of the pipe projection. Verify the bore, placement,
+material and coverage separately using `penetrationConfirmed`,
+`steelConfirmed` and `projectionConfirmed`. Confirm that the modeled pipe
+radius is the actual outside radius. This local measurement uses only the
+three named elements. It cannot establish protection at every penetration
+or assess structural adequacy. Cut solids and angled penetrations require
+separate review.
+
+Use `edgeErrorUm`, `extensionErrorUm` and `thicknessErrorNm` for the
+combined uncertainties, including model precision. Nanometres preserve
+fractional micrometres in the published conversions. The chosen US or SI
+basis must apply to the whole check. At the exact plumbing trigger the
+result is review. The mechanical trigger is strict and the nominated face
+must remain nearest across the error range. An inconclusive result never
+confirms protection.
+
+For plumbing, the smaller projection past either side of the pipe along
+the framing controls. Mechanical projection is measured above a sole member
+or below a top member. With the same geometry as in the example, a plumbing
+review on the SI basis would report a 3 mm shortfall on each side. A centered
+plate would need 6 mm more total length to address this dimension.
+
 ### Plumbing cleanouts
 
 The [plumbing inventory](../../audit/opsc-2026-selected.csv) tracks partial
 checks from the [BCD summary, p. 43](https://www.oregon.gov/bcd/codes-stand/Documents/26opsc-change-summary.pdf#page=43).
 Confirm the integrated edition and the project’s published unit basis. The
-deleted five-foot limit is excluded.
+deleted five-foot limit is excluded. The amendment strikes the rounded
+metric height for the path. Both unit settings therefore use exactly 457.2 mm
+for path height. The front survey retains its own published SI dimensions.
 
 See the [cleanout manifest](../../tools/fixtures/building/cleanout.json).
 Key `cleanouts` by USERDEFINED IfcPipeFitting of ObjectType `Cleanout`.

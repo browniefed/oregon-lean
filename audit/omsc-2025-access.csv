@@ -14,3 +14,5 @@ identifier,page,printedPage,topic,rules,gap
 306.4,6,34,Service area,,Verify level service footprint with access open
 306.4,6,34,Lining projection,underfloorLining,Confirm concrete or masonry and adequate lateral strength
 306.4,6,34,Exceptional access,applianceRouteLength,Verify service through opening and disputed height conversion
+305.5,6,34,Concealed piping at a sole or top member,shieldExtension,Verify remaining faces and other member types
+305.5.1,6,34,Protective steel thickness,shieldThickness,Confirm material and physical coverage

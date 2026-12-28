@@ -4,6 +4,10 @@ import csv
 from pathlib import Path
 
 ADVICE = {
+    "shieldThickness": "Select a thicker steel shield and recheck its installed coverage.",
+    "shieldExtension": "Extend the shield above the sole plate or below the top plate and recheck the protected area.",
+    "nailThickness": "Select a thicker steel nail plate and verify the installed thickness.",
+    "nailExtension": "Check both margins along the framing. Lengthen or reposition the plate so each margin meets the target.",
     "cleanoutFront": "Restore both clear dimensions in front of the fitting or review a more accessible location.",
     "cleanoutPath": "Clear the full access strip or evaluate extending the cleanout above the floor or outside.",
     "cleanoutExtension": "Review a shorter straight extension or an alternative cleanout arrangement with the plumbing designer.",
@@ -56,6 +60,9 @@ DISPLAY = {
 
 
 def quantity(n, unit):
+    if unit == "nm":
+        whole, fraction = divmod(n, 1000000)
+        return f"{whole}.{fraction:06d}".rstrip("0").rstrip(".") + " mm"
     if unit not in DISPLAY:
         return f"{n} {unit}"
     whole, fraction = divmod(n, 1000)
@@ -94,6 +101,8 @@ def explain(finding, item, sources, facts):
         rule in ("panelDepth", "panelHeight", "personnelOpening", "dedicatedHeight")
         or rule
         in ("openPassage", "largeAccess", "limitedShort", "limitedLong", "rearDepth")
+        or rule
+        in ("nailThickness", "nailExtension", "shieldThickness", "shieldExtension")
         or rule in ("cleanoutPath", "cleanoutFront", "cleanoutExtension")
         or rule.startswith(("applianceRoute", "applianceOpening"))
         or rule in ("atticFloorWidth", "underfloorLining")

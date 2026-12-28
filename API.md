@@ -232,6 +232,10 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | applianceOpeningLong | 2025 OMSC | Larger clear dimension of attic or underfloor opening | um |
 | atticFloorWidth | 2025 OMSC | Continuous deck width beneath the passage | um |
 | underfloorLining | 2025 OMSC | Lowest lining top above adjoining grade | um |
+| shieldThickness | 2025 OMSC | Steel shield thickness at the nearest edge | nm |
+| shieldExtension | 2025 OMSC | Vertical shield extension at sole or top member | um |
+| nailThickness | 2026 OPSC | Steel nail plate thickness on an exposed face | nm |
+| nailExtension | 2026 OPSC | Lesser extension along framing past outside pipe edges | um |
 | cleanoutFront | 2026 OPSC | Smaller dimension of the front survey rectangle | um |
 | cleanoutPath | 2026 OPSC | Joint width and height along one underfloor path | routes |
 | cleanoutExtension | 2026 OPSC | Length of a verified straight two-way fitting extension | um |
@@ -250,6 +254,14 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | energyCredits | 2025 OEESC | Single-use table row selected by `useType` and `climateZone` | credits |
 | gravityLoad | 2025 OSSC (April 2026) | Proposed design gravity force on one existing element | N |
 | roofLayerWeight | 2025 OSSC (April 2026) | Second covering weight, exception cap only | milli-lb/ft2 |
+
+For [pipe protection](Oregon/Building/README.md#pipe-protection) supply
+`unitBasis`, `pipeMaterial` (`plastic`, `copper`, `copperAlloy`, `steel` or
+`castIron`), `penetrationConfirmed`, `edgeDistanceUm` from the outside pipe
+surface, `edgeErrorUm`, `steelConfirmed` and `projectionConfirmed`. For plumbing,
+supply `exposedFace`. For mechanical, supply `concealed`, `nearestEdgeConfirmed`
+and, for extension, `memberKind` (`sole` or `top`). Supply thickness and its
+uncertainty in nanometres and extension and its uncertainty in micrometres.
 
 For [plumbing cleanouts](Oregon/Building/README.md#plumbing-cleanouts) supply
 `unitBasis` (US or SI). Front surveys need `nominalSizeUm` and `footprintConfirmed`.

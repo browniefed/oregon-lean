@@ -15,6 +15,7 @@ inductive Rule where
   | dedicatedHeight | panelWidth | panelHeight | panelOpening | personnelOpening
   | panelLighting | highVoltageLighting
   | panelDepth | replacementDepth | applianceDepth | cleanoutWidth | parkingWidth | fireRoadWidth
+  | nailThickness | nailExtension | shieldThickness | shieldExtension
   | cleanoutPath | cleanoutFront | cleanoutExtension
   | cleanoutHeight | fireRoadHeight | applianceWidth
   | parkingCount | parkingVanCount | parkingReservedCount
@@ -115,6 +116,18 @@ def spec : Rule → Spec
     "Depth of level service space at the controls of a commercial appliance outside ORSC",
     "Width, removal path, listing, manufacturer instructions and location-specific rules",
     "um", inches 30, false⟩
+  | .nailThickness => ⟨"2026 OPSC", "312.9",
+    "Steel plate thickness at one exposed framing face for a qualifying plumbing penetration",
+    "Extension, other faces, fuel gas and alternative protection", "nm", 0, false⟩
+  | .nailExtension => ⟨"2026 OPSC", "312.9",
+    "Lesser plate projection along framing past the two outer pipe edges",
+    "Thickness, other faces, fuel gas and alternative protection", "um", 0, false⟩
+  | .shieldThickness => ⟨"2025 OMSC", "305.5.1",
+    "Steel shield thickness at one qualifying concealed mechanical pipe penetration",
+    "Extension, other penetrations and alternative protection", "nm", 0, false⟩
+  | .shieldExtension => ⟨"2025 OMSC", "305.5",
+    "Steel shield projection above a sole plate or below a top plate",
+    "Thickness, other edges, other penetrations and alternative protection", "um", 0, false⟩
   | .cleanoutPath => ⟨"2026 OPSC", "707.9",
     "Continuous clear route from the access point to one underfloor cleanout",
     "Other paths, front clearance, extension alternatives and location", "routes", 1, false⟩
@@ -243,6 +256,16 @@ structure Facts where
   existingLoadN : Option Nat := none
   existingErrorN : Option Nat := none
   loadBasisConfirmed : Option Bool := none
+  pipeMaterial : Option String := none
+  memberKind : Option String := none
+  penetrationConfirmed : Option Bool := none
+  concealed : Option Bool := none
+  exposedFace : Option Bool := none
+  nearestEdgeConfirmed : Option Bool := none
+  edgeDistanceUm : Option Nat := none
+  edgeErrorUm : Option Nat := none
+  steelConfirmed : Option Bool := none
+  projectionConfirmed : Option Bool := none
   nominalSizeUm : Option Nat := none
   twoWayConfirmed : Option Bool := none
   straightConfirmed : Option Bool := none
@@ -434,6 +457,51 @@ theorem limited_order (crawl si : Bool) :
     limitedSide false crawl si ≤ limitedSide true crawl si := by
   cases crawl <;> cases si <;> decide
 
+def Rule.plumbingPlate (r : Rule) := r == .nailThickness || r == .nailExtension
+def Rule.protection (r : Rule) := r.plumbingPlate || r == .shieldThickness || r == .shieldExtension
+
+/-- The plumbing threshold is ambiguous at equality. The mechanical limit is strict. -/
+def edgeCutoff (plumbing si : Bool) :=
+  if plumbing then inches 1 else if si then 32000 else 31750
+
+def plateLimit (r : Rule) (si : Bool) : Nat :=
+  match r with
+  | .shieldThickness => 1460500
+  | .shieldExtension => if si then 51000 else inches 2
+  | .nailThickness => if si then 1200000 else 1214120
+  | .nailExtension => if si then 38000 else 38100
+  | _ => 0
+
+inductive EdgeBand where
+  | inside | outside | uncertain
+  deriving DecidableEq
+
+def edgeBand (plumbing si : Bool) (gap error : Nat) : EdgeBand :=
+  let cutoff := edgeCutoff plumbing si
+  if gap + error < cutoff then .inside
+  else if cutoff + error < gap || (!plumbing && cutoff + error == gap) then .outside
+  else .uncertain
+
+theorem inside_edge (plumbing si : Bool) (gap error : Nat) :
+    edgeBand plumbing si gap error = .inside ↔ gap + error < edgeCutoff plumbing si := by
+  unfold edgeBand
+  dsimp
+  split
+  · simp_all
+  · split <;> simp_all
+
+theorem outside_edge (plumbing si : Bool) (gap error : Nat)
+    (h : edgeBand plumbing si gap error = .outside) :
+    edgeCutoff plumbing si + error ≤ gap ∧
+      (plumbing → edgeCutoff plumbing si + error < gap) := by
+  unfold edgeBand at h
+  dsimp at h
+  split at h
+  · contradiction
+  · split at h
+    · cases plumbing <;> simp_all <;> omega
+    · contradiction
+
 /-- Nominal pipe designation on the chosen published basis, never measured outside diameter. -/
 def cleanoutMinimum (si : Bool) (size : Nat) : Nat :=
   if si then (if size ≤ 50000 then 457000 else 610000)
@@ -452,6 +520,8 @@ def selectedSpec (f : Facts) : Spec :=
     { s with
       citation := (gravitySection f).getD s.citation
       limit := gravityLimit (f.existingLoadN.getD 0 - f.existingErrorN.getD 0) }
+  else if f.rule.protection then
+    { s with limit := plateLimit f.rule (f.unitBasis == some "SI") }
   else if f.rule == .cleanoutFront then
     { s with limit := cleanoutMinimum (f.unitBasis == some "SI") (f.nominalSizeUm.getD 0) }
   else if f.rule == .cleanoutExtension then
@@ -597,6 +667,36 @@ def specialSpaceStop (f : Facts) : Option (Stop × String) :=
     some (.missing, "Verify the full rear service strip.")
   else none
 
+def plateStop (f : Facts) : Option (Stop × String) := Id.run do
+  if !f.rule.protection then return none
+  let plumbing := f.rule.plumbingPlate
+  if f.penetrationConfirmed != some true || f.pipeMaterial.isNone then
+    return some (.missing, "Identify the pipe material and verify the framing penetration.")
+  if !plumbing && f.concealed.isNone then
+    return some (.missing, "Establish whether the mechanical pipe is concealed.")
+  let material := f.pipeMaterial.getD ""
+  if (!plumbing && f.concealed == some false) || ["steel", "castIron"].contains material then
+    return some (.outside, "The confirmed material or location falls outside this protection check.")
+  if !["plastic", "copper", "copperAlloy"].contains material then
+    return some (.review, "Classify the pipe material before assessing plate protection.")
+  if f.unitBasis.isNone || f.edgeDistanceUm.isNone || f.edgeErrorUm.isNone then
+    return some (.missing, "Provide the unit basis, pipe edge gap and its uncertainty.")
+  if !f.unitBasis.any (fun b => b == "US" || b == "SI") then
+    return some (.review, "Verify the published dimensional basis.")
+  if plumbing && f.exposedFace != some true then
+    return some (.missing, "Identify an exposed framing face.")
+  if !plumbing && f.nearestEdgeConfirmed != some true then
+    return some (.missing, "Verify the nearest framing edge.")
+  match edgeBand plumbing (f.unitBasis == some "SI") (f.edgeDistanceUm.getD 0) (f.edgeErrorUm.getD 0) with
+  | .outside => return some (.outside, "The pipe is outside the selected edge-distance trigger.")
+  | .uncertain => return some (.review, "Resolve the edge-distance boundary before sizing the plate.")
+  | .inside => pure ()
+  if f.rule == .shieldExtension && !f.memberKind.any (fun m => m == "sole" || m == "top") then
+    return some (.missing, "Identify a sole or top plate and the direction of projection.")
+  if f.steelConfirmed != some true || f.projectionConfirmed != some true then
+    return some (.missing, "Verify steel material, plate location and coverage of the penetration.")
+  return none
+
 def cleanoutStop (f : Facts) : Option (Stop × String) :=
   if f.rule != .cleanoutFront && f.rule != .cleanoutPath && f.rule != .cleanoutExtension then none
   else if f.unitBasis.isNone then some (.missing, "Document the published plumbing unit basis.")
@@ -623,7 +723,8 @@ def Rule.passage : Rule → Bool
 
 def passageRequired (f : Facts) : Passage.Rectangle :=
   let si := f.unitBasis == some "SI"
-  if f.rule == .cleanoutPath then ⟨inches 30, if si then 457000 else inches 18⟩
+  -- OPSC p. 43 deletes the rounded metric route height. The front survey retains it.
+  if f.rule == .cleanoutPath then ⟨inches 30, inches 18⟩
   else ⟨Passage.width si, Passage.height si⟩
 
 def passageCount (f : Facts) (optimistic : Bool) : Nat :=
@@ -837,6 +938,7 @@ def preflight (f : Facts) : Option (Stop × String) :=
     some (.review, "Possible exception or alternate method.")
   else if (routeStop f).isSome then routeStop f
   else if (specialSpaceStop f).isSome then specialSpaceStop f
+  else if (plateStop f).isSome then plateStop f
   else if (cleanoutStop f).isSome then cleanoutStop f
   else if (passageStop f).isSome then passageStop f
   else if (dedicatedStop f).isSome then dedicatedStop f
@@ -944,7 +1046,8 @@ def report (facts : Array Facts) : Except String Json := do
     let (status, reason) := evaluate f
     let metadata := if f.rule.accessCheck && (routeStop f).isSome then
       toJson (spec f.rule) else toJson (selectedSpec f)
-    let metadata := if (cleanoutStop f).isSome || (f.rule.limited && (specialSpaceStop f).isSome) ||
+    let metadata := if (f.rule.protection && (gate f).isSome) ||
+        (cleanoutStop f).isSome || (f.rule.limited && (specialSpaceStop f).isSome) ||
         (f.rule == Rule.dedicatedHeight && (dedicatedStop f).isSome) ||
         (f.rule == Rule.gravityLoad && (gate f).isSome) ||
         (f.rule.accessCheck && (routeStop f).isSome) ||
