@@ -213,6 +213,12 @@ For direct JSON, provide lower camel case fields with `value` and
 `error` pairs for `lowMilli`, `highMilli`, `milliR` and `startUm` where
 applicable. Only fluid temperatures accept negative values.
 
+Use `homeLightReview` for the [2026 residential lighting checks](Oregon/Building/README.md#residential-lighting).
+Supply lower camel case fields. For numeric comparisons use `input` in
+milliwatts, `flux` in millilumens and `elapsedSeconds` in seconds as
+integer `value` and `error` pairs. Lamp `kind` is `LED`, `COMPACTFLUORESCENT`,
+`FLUORESCENT` or a verified `other`.
+
 The [refrigerant riser example](Oregon/Building/README.md#refrigerant-risers)
 uses `refrigerantReview` per fact. Its `crossings` object supplies the
 `definite` and `possible` counts. Mass and volume readings each contain
@@ -499,6 +505,11 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | heaterPipeR26 | 2026 ORSC | Insulation on the initial length into or out of a water heater | determination |
 | pipeShield26 | 2026 ORSC | Weather protection and solar shielding of exposed pipe insulation | determination |
 | pipeTape26 | 2026 ORSC | Adhesive tape in a weather protection system | determination |
+| homeInterior26 | 2026 ORSC | High efficiency source for a permanent interior fixture | determination |
+| homeExterior26 | 2026 ORSC | High efficiency source on an exterior building fixture | determination |
+| homeNotice26 | 2026 ORSC | Written lighting compliance notification to the official at final inspection | determination |
+| homeVacancy26 | 2026 ORSC | Manual dimmer or timed automatic shutoff in a designated room | determination |
+| homeManual26 | 2026 ORSC | Manual on and off capability in a designated room | determination |
 | showerFlow | 2026 OPSC | Single showerhead or body spray flow at its rated test pressure | determination |
 | showerReduction | 2026 OPSC | Conformity of an installed temperature-actuated flow reduction device | determination |
 | showerValve | 2026 OPSC | Use of a flow reduction device as the sole shower temperature safeguard | determination |

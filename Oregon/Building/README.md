@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 295 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 300 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and five additional checks on supplied facts. | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -114,8 +114,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-58 stored models with 64 manifests and 15 generated models. Each of the
-295 rules reaches at least one `conditionMet` or `conditionFailed`
+59 stored models with 65 manifests and 15 generated models. Each of the
+300 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Some examples rely on inspection records, product
 ratings and reviewer assertions. This audit measures execution of the
 registered rules. It cannot measure the percentage of each code covered,
@@ -1871,6 +1871,51 @@ of the insulation and inspect all relevant damage mechanisms. Include
 changes of insulation rating or location before assessing the initial
 heater length. A segment that starts exactly at the distance boundary
 has no positive length within it. Other insulation triggers still apply.
+
+### Residential lighting
+
+The [residential lighting checks](HomeLight.lean) use the
+[2026 ORSC source definition](https://www.oregon.gov/bcd/codes-stand/Documents/26orsc-ch11.pdf#page=7)
+and [N1107](https://www.oregon.gov/bcd/codes-stand/Documents/26orsc-ch11.pdf#page=16).
+The [fixture examples](../../tools/fixtures/building/home-light26.json)
+have separate findings for light sources, manual operation and vacancy
+controls. The building examples check the final written notification.
+
+```sh
+dist/ifc-env/bin/python tools/building_ifc.py tools/fixtures/building/home-light26.ifc tools/fixtures/building/home-light26.json --qualitative
+```
+
+Use `homeLightReviews` with the common scope fields, `prescriptive`,
+`recordRef`, `recordConfirmed` and `inventoryConfirmed`. Match the
+`RecordRef` in each occurrence property set to its manifest entry.
+
+* On IfcBuilding, `OregonHomeLighting` records `FinalInspection` and
+  `WrittenNotice`. Verify delivery to the official at that inspection.
+* On IfcLightFixture, the same set records `Exterior`, `Permanent`,
+  `Attached`, `Integrated` and `Room`. Use `garage`, `unfinishedBasement`,
+  `laundry`, `utility` or a verified `other` room. Review classification,
+  fixture-integrated sources and building attachment independently.
+* Identify every aggregated or nested IfcLamp by GlobalId in `lamps`.
+  The IFC predefined type identifies LED and compact fluorescent lamps.
+  A fluorescent lamp's `OregonLinearLamp.LinearT8OrSmaller` records
+  confirmation of the eligible linear form and diameter.
+  For numeric alternatives use occurrence `OregonLightingRatings`
+  with `Input` in watts and `Flux` in lumens, both with explicit SI units.
+  Supply `errors` keyed by those names on the corresponding lamp or fixture
+  in milliwatts and millilumens. Rate each lamp independently or check the
+  whole luminaire. One deficient lamp alone cannot rule out the latter.
+* For an interior fixture, list `controls` by GlobalId. Each connection
+  must be an IfcRelConnectsElements named `ControlsLuminaire` from
+  IfcSwitchingDevice or IfcController to the fixture. Use
+  `OregonHomeControl` with `Dimmer`, `ManualSwitch` and `Automatic`.
+  A manual dimmer uses DIMMERSWITCH. For automatic operation supply
+  `ElapsedSeconds` from final vacancy to full shutoff and manifest
+  `errorSeconds`. Review interacting timers separately.
+
+Only confirm a complete installation inventory after checking the export,
+source types, linked controls and actual functions. Control wiring alone
+cannot demonstrate the vacancy sequence. The written notice check
+does not verify the truth of a certification.
 
 ### Refrigerant risers
 

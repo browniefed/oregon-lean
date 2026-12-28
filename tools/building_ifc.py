@@ -1955,6 +1955,166 @@ def pipe_insulation_reviews(entries, model, products, scale, context, confirmed)
     return facts, details
 
 
+def home_light_reviews(entries, products, confirmed):
+    facts, details = [], {}
+    for guid, a in sorted(entries.items()):
+        obj = products.get(guid)
+        require(
+            obj is not None and obj.is_a() in ("IfcBuilding", "IfcLightFixture"),
+            "identify residential lighting subject",
+        )
+        notice = obj.is_a("IfcBuilding")
+        trace = details[guid] = {}
+        record = {}
+        try:
+            ref = a["recordRef"]
+            fields = (
+                {"FinalInspection": "IfcBoolean", "WrittenNotice": "IfcBoolean"}
+                if notice
+                else {
+                    "Exterior": "IfcBoolean",
+                    "Permanent": "IfcBoolean",
+                    "Attached": "IfcBoolean",
+                    "Integrated": "IfcBoolean",
+                    "Room": "IfcLabel",
+                }
+            )
+            info, _ = inspection_record(obj, "OregonHomeLighting", ref, fields, trace)
+            record = dict(
+                info,
+                recordRef=ref,
+                recordConfirmed=a.get("recordConfirmed"),
+                inventoryConfirmed=a.get("inventoryConfirmed"),
+                prescriptive=a.get("prescriptive"),
+            )
+        except VENTILATION_ERRORS as exc:
+            trace["problem"] = str(exc)
+        if notice:
+            rules = ("homeNotice26",)
+        else:
+            rules = (
+                ("homeExterior26",)
+                if record.get("exterior") is True
+                else ("homeInterior26", "homeVacancy26", "homeManual26")
+            )
+            try:
+                lamps = [
+                    m
+                    for rel in (*obj.IsDecomposedBy, *obj.IsNestedBy)
+                    for m in rel.RelatedObjects
+                ]
+                require(
+                    len(lamps) == len(a["lamps"])
+                    and {m.GlobalId for m in lamps} == a["lamps"].keys()
+                    and all(
+                        m.is_a("IfcLamp") and len(m.Decomposes) + len(m.Nests) == 1
+                        for m in lamps
+                    ),
+                    "verify every installed lamp",
+                )
+                sources = []
+                for lamp in sorted(lamps, key=lambda m: m.GlobalId):
+                    part = a["lamps"][lamp.GlobalId]
+                    detail = trace[lamp.GlobalId] = {}
+                    kind = lamp.PredefinedType
+                    if kind in (
+                        "TUNGSTENFILAMENT",
+                        "HALOGEN",
+                        "HIGHPRESSUREMERCURY",
+                        "HIGHPRESSURESODIUM",
+                        "METALHALIDE",
+                    ):
+                        kind = "other"
+                    data = {"kind": kind}
+                    if kind == "FLUORESCENT":
+                        extra, _ = inspection_record(
+                            lamp,
+                            "OregonLinearLamp",
+                            ref,
+                            {"LinearT8OrSmaller": "IfcBoolean"},
+                            detail,
+                        )
+                        data.update(extra)
+                    if "errors" in part:
+                        data.update(
+                            lighting_ratings(lamp, part, {"Input", "Flux"}, detail)
+                        )
+                    sources.append(data)
+                if "errors" in a:
+                    record.update(lighting_ratings(obj, a, {"Input", "Flux"}, trace))
+                record["lamps"] = sources
+            except VENTILATION_ERRORS as exc:
+                trace["ratingProblem"] = str(exc)
+                record.pop("integrated", None)
+            if record.get("exterior") is False:
+                try:
+                    links = [
+                        rel.RelatingElement
+                        for rel in obj.ConnectedFrom
+                        if rel.Name == "ControlsLuminaire"
+                    ]
+                    require(
+                        not any(
+                            rel.Name == "ControlsLuminaire" for rel in obj.ConnectedTo
+                        )
+                        and len(links) == len(a["controls"])
+                        and {m.GlobalId for m in links} == a["controls"].keys(),
+                        "verify all lighting control edges",
+                    )
+                    dimmers = []
+                    switches = []
+                    automatic = []
+                    for device in links:
+                        require(
+                            device.is_a() in ("IfcSwitchingDevice", "IfcController"),
+                            "unsupported lighting control",
+                        )
+                        data, _ = inspection_record(
+                            device,
+                            "OregonHomeControl",
+                            ref,
+                            {
+                                "ManualSwitch": "IfcBoolean",
+                                "Dimmer": "IfcBoolean",
+                                "Automatic": "IfcBoolean",
+                                "ElapsedSeconds": "IfcInteger",
+                            },
+                            trace.setdefault(device.GlobalId, {}),
+                        )
+                        if data["dimmer"]:
+                            require(
+                                device.is_a("IfcSwitchingDevice")
+                                and device.PredefinedType == "DIMMERSWITCH",
+                                "verify manual dimmer",
+                            )
+                        dimmers.append(data["dimmer"])
+                        switches.append(data["manualSwitch"])
+                        if data["automatic"]:
+                            automatic.append(
+                                energy_point(
+                                    data["elapsedSeconds"],
+                                    a["controls"][device.GlobalId]["errorSeconds"],
+                                )
+                            )
+                    require(
+                        len(automatic) <= 1,
+                        "verify combined automatic control sequence",
+                    )
+                    record.update(
+                        dimmer=any(dimmers),
+                        manualSwitch=any(switches),
+                        automatic=bool(automatic),
+                        elapsedSeconds=automatic[0] if automatic else None,
+                    )
+                except VENTILATION_ERRORS as exc:
+                    trace["controlProblem"] = str(exc)
+        for rule in rules:
+            fact = base_fact(a, guid, rule, "determination", confirmed)
+            fact["homeLightReview"] = record
+            facts.append(fact)
+    return facts, details
+
+
 def duct_spaces(ids, products, scale, context, trace):
     require(
         isinstance(ids, list) and ids and len(ids) == len(set(ids)),
@@ -8267,6 +8427,7 @@ def extract(path, assertions):
         or assertions.get("climateReviews")
         or assertions.get("splitReviews")
         or assertions.get("pipeInsulationReviews")
+        or assertions.get("homeLightReviews")
         or assertions.get("ductReviews")
         or assertions.get("showerReviews")
         or assertions.get("energyFormReviews")
@@ -8455,6 +8616,10 @@ def extract(path, assertions):
         confirmed,
     )
     facts.extend(insulation)
+    home_lights, home_light_details = home_light_reviews(
+        assertions.get("homeLightReviews", {}), by_id, confirmed
+    )
+    facts.extend(home_lights)
     ducts, duct_details = duct_reviews(
         assertions.get("ductReviews", {}), model, by_id, scale, context, confirmed
     )
@@ -8675,6 +8840,7 @@ def extract(path, assertions):
         "climateReviews": climate_details,
         "splitReviews": split_details,
         "pipeInsulationReviews": insulation_details,
+        "homeLightReviews": home_light_details,
         "ductReviews": duct_details,
         "showerReviews": shower_details,
         "energyFormReviews": form_details,

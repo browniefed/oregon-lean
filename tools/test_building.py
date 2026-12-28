@@ -711,6 +711,98 @@ class Building(unittest.TestCase):
         check("pipeTape", FAIL, weatherExposed=True, adhesiveTape=True)
         self.assertEqual(statuses(cases), expected)
 
+    def test_home_light(self):
+        cases, expected = [], []
+
+        def point(n, e=0):
+            return {"value": n, "error": e}
+
+        def check(state, rule="homeInterior26", **changes):
+            cases.append(
+                {
+                    "rule": rule,
+                    "unit": "determination",
+                    "subject": "PRIVATE",
+                    "edition": "2026 ORSC",
+                    "evidenceRef": "PRIVATE",
+                    "scopeConfirmed": True,
+                    "exceptionsCleared": True,
+                    "coverageConfirmed": True,
+                    "homeLightReview": {
+                        "recordRef": "PRIVATE",
+                        "recordConfirmed": True,
+                        "inventoryConfirmed": True,
+                        "prescriptive": True,
+                        "permanent": True,
+                        "exterior": False,
+                        "room": "garage",
+                        "integrated": False,
+                        **changes,
+                    },
+                }
+            )
+            expected.append(state)
+
+        led = {"kind": "LED"}
+
+        def lamp(n, e=0):
+            return {"kind": "other", "flux": point(n, e), "input": point(1000)}
+
+        for change, error, state in [
+            (0, 0, MET),
+            (1, 1, MET),
+            (0, 1, REVIEW),
+            (-1, 0, FAIL),
+            (-1, 1, REVIEW),
+        ]:
+            check(
+                state,
+                input=point(1000),
+                flux=point(45000 + change, error),
+                lamps=[lamp(64999)],
+            )
+            check(
+                state,
+                input=point(1000),
+                flux=point(44999),
+                lamps=[led, lamp(65000 + change, error)],
+            )
+            check(
+                state,
+                "homeVacancy26",
+                automatic=True,
+                dimmer=False,
+                elapsedSeconds=point(1200 - change, error),
+            )
+        check(MET, integrated=True)
+        check(
+            MET,
+            lamps=[
+                led,
+                {"kind": "COMPACTFLUORESCENT"},
+                {"kind": "FLUORESCENT", "linearT8OrSmaller": True},
+            ],
+        )
+        check(MISSING, lamps=[lamp(64999)])
+        check(MISSING, lamps=[], input=point(1000), flux=point(44999))
+        check(
+            MISSING,
+            lamps=[{"kind": "FLUORESCENT", "input": point(1000), "flux": point(1)}],
+            input=point(1000),
+            flux=point(1),
+        )
+        check(MISSING, lamps=[led], inventoryConfirmed=False)
+        check("inapplicable", permanent=False)
+        check("inapplicable", "homeExterior26", exterior=True, attached=False)
+        check(REVIEW, "homeNotice26", finalInspection=False)
+        check(MISSING, "homeNotice26", finalInspection=True)
+        check(MET, "homeVacancy26", dimmer=True)
+        check(MISSING, "homeVacancy26", dimmer=False, automatic=True)
+        check("inapplicable", "homeManual26", room="other")
+        check(REVIEW, "homeVacancy26", room="unknown")
+        check(FAIL, "homeManual26", manualSwitch=False, dimmer=True)
+        self.assertEqual(statuses(cases), expected)
+
     def test_ducts26(self):
         cases, expected = [], []
 
@@ -6570,7 +6662,7 @@ class Building(unittest.TestCase):
             registry = [
                 row for row in csv.DictReader(f) if row["status"] == "experimental"
             ]
-        self.assertEqual(len(registry), 295)
+        self.assertEqual(len(registry), 300)
         self.assertEqual(set(ADVICE), {r["rule"] for r in registry})
         examples = [{"rule": row["rule"], "subject": "inventory"} for row in registry]
         result = query({"action": "building", "facts": examples})
@@ -9633,6 +9725,50 @@ END-""",
         check(15, FAIL)
         a[str(100).zfill(22)]["inventoryConfirmed"] = False
         check(0, MISSING)
+        self.assertEqual(statuses(cases), expected)
+
+    def test_ifc_home_light(self):
+        path = DATA / "home-light26.ifc"
+        src = path.read_text()
+        self.manifest = json.loads(path.with_suffix(".json").read_text())
+        for qualitative in (True, False):
+            rows = review(
+                path,
+                self.manifest,
+                qualitative=qualitative,
+                findings_only=not qualitative,
+            )["findings"]
+            self.assertEqual(
+                [r["status"] for r in rows],
+                [MET, FAIL] + [MET] * 3 + [FAIL] * 3 + [MET] * 4 + [FAIL],
+            )
+            self.assertNotRegex(json.dumps(rows), r"PRIVATE|00000000000000000001")
+            self.assertTrue(rows[9]["source"].endswith("#page=17"))
+            if qualitative:
+                self.assertNotRegex(
+                    json.dumps(rows), r"lampResults|elapsedSeconds|1201|65000"
+                )
+            else:
+                self.assertEqual(rows[8]["lampResults"], [True])
+                self.assertTrue(rows[11]["luminaireQualifies"])
+        cases, expected = [], []
+
+        def check(i, state, old="", new=""):
+            self.assertIn(old, src)
+            facts, _ = self.changed(src.replace(old, new) if old else src)
+            cases.append(facts[i])
+            expected.append(state)
+
+        check(5, MET, "IFCLUMINOUSFLUXMEASURE(449.0)", "IFCLUMINOUSFLUXMEASURE(450.0)")
+        check(5, MISSING, "IFCPOWERMEASURE(10.0)", "IFCREAL(10.0)")
+        check(3, MISSING, ".DIMMERSWITCH.", ".TOGGLESWITCH.")
+        check(6, MET, "IFCINTEGER(1201)", "IFCINTEGER(1200)")
+        check(9, MISSING, "ControlsLuminaire", "Unrelated")
+        a = self.manifest["homeLightReviews"]
+        a[str(500).zfill(22)]["controls"][str(550).zfill(22)]["errorSeconds"] = 1
+        check(9, REVIEW)
+        a[str(300).zfill(22)]["lamps"].clear()
+        check(2, MISSING)
         self.assertEqual(statuses(cases), expected)
 
     def test_ifc_ducts26(self):

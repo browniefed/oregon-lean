@@ -1,0 +1,145 @@
+{
+  "schema": 1,
+  "sha256": "d1b3d57c18dfa5597206b40ee56ae8aac3bb49d5d5ae821d6180938c6cf13d0d",
+  "coverageConfirmed": true,
+  "homeLightReviews": {
+    "0000000000000000000100": {
+      "source": "PRIVATE",
+      "edition": "2026 ORSC",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordRef": "PRIVATE-LIGHT-1",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "prescriptive": true
+    },
+    "0000000000000000000200": {
+      "source": "PRIVATE",
+      "edition": "2026 ORSC",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordRef": "PRIVATE-LIGHT-2",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "prescriptive": true
+    },
+    "0000000000000000000300": {
+      "source": "PRIVATE",
+      "edition": "2026 ORSC",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordRef": "PRIVATE-LIGHT-3",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "prescriptive": true,
+      "lamps": {
+        "0000000000000000000320": {}
+      },
+      "controls": {
+        "0000000000000000000350": {
+          "errorSeconds": 0
+        }
+      }
+    },
+    "0000000000000000000400": {
+      "source": "PRIVATE",
+      "edition": "2026 ORSC",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordRef": "PRIVATE-LIGHT-4",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "prescriptive": true,
+      "lamps": {
+        "0000000000000000000420": {
+          "errors": {
+            "Input": 0,
+            "Flux": 0
+          }
+        }
+      },
+      "controls": {
+        "0000000000000000000450": {
+          "errorSeconds": 0
+        }
+      },
+      "errors": {
+        "Input": 0,
+        "Flux": 0
+      }
+    },
+    "0000000000000000000500": {
+      "source": "PRIVATE",
+      "edition": "2026 ORSC",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordRef": "PRIVATE-LIGHT-5",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "prescriptive": true,
+      "lamps": {
+        "0000000000000000000520": {
+          "errors": {
+            "Input": 0,
+            "Flux": 0
+          }
+        }
+      },
+      "controls": {
+        "0000000000000000000550": {
+          "errorSeconds": 0
+        }
+      },
+      "errors": {
+        "Input": 0,
+        "Flux": 0
+      }
+    },
+    "0000000000000000000600": {
+      "source": "PRIVATE",
+      "edition": "2026 ORSC",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordRef": "PRIVATE-LIGHT-6",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "prescriptive": true,
+      "lamps": {
+        "0000000000000000000620": {
+          "errors": {
+            "Input": 0,
+            "Flux": 0
+          }
+        }
+      },
+      "controls": {},
+      "errors": {
+        "Input": 0,
+        "Flux": 0
+      }
+    },
+    "0000000000000000000700": {
+      "source": "PRIVATE",
+      "edition": "2026 ORSC",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordRef": "PRIVATE-LIGHT-7",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "prescriptive": true,
+      "lamps": {
+        "0000000000000000000720": {
+          "errors": {
+            "Input": 0,
+            "Flux": 0
+          }
+        }
+      },
+      "controls": {},
+      "errors": {
+        "Input": 0,
+        "Flux": 0
+      }
+    }
+  }
+}

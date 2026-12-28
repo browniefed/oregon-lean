@@ -258,6 +258,11 @@ residential,escapeOpenings,,escape.json,,,
 residential,fanEfficacy26,fans26.json,fans26.json,fans26.json,,
 residential,fanSupply26,fans26.json,fans26.json,,,fans26.json
 residential,heaterPipeR26,pipe-r26.json,pipe-r26.json,,,pipe-r26.json
+residential,homeExterior26,home-light26.json,home-light26.json,,,
+residential,homeInterior26,home-light26.json,home-light26.json,,,
+residential,homeManual26,home-light26.json,home-light26.json,,,
+residential,homeNotice26,home-light26.json,home-light26.json,,,
+residential,homeVacancy26,home-light26.json,home-light26.json,,,
 residential,humidistat26,controls26.json,controls26.json,,,controls26.json
 residential,humidityLower26,controls26.json,controls26.json,,,
 residential,humidityUpper26,controls26.json,controls26.json,,,

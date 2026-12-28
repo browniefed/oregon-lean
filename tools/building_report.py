@@ -4,6 +4,11 @@ import csv
 from pathlib import Path
 
 ADVICE = {
+    "homeInterior26": "Select qualifying lamps or a qualifying luminaire and verify the installed ratings.",
+    "homeExterior26": "Specify qualifying sources or replace the fixture and verify the exterior installation.",
+    "homeNotice26": "Provide written confirmation of fixture compliance to the building official and document delivery.",
+    "homeVacancy26": "Provide manual dimming or configure and test automatic shutoff after everyone leaves.",
+    "homeManual26": "Provide an occupant-operated control that can turn the luminaire on and off.",
     "mechanicalPipeR26": "Increase the insulation rating and verify the full exposed run against its design temperature limits.",
     "waterPipeR26": "Upgrade the insulation along the affected section and verify continuous coverage.",
     "heaterPipeR26": "Insulate the affected length from the heater and inspect both inlet and outlet runs.",
@@ -304,6 +309,11 @@ ADVICE = {
 # Written for a recipient who can consult the cited edition separately.
 # No interpolation of measurements, private reasons, limits or source excerpts.
 ISSUE = {
+    "homeInterior26": "Neither the installed sources nor the fixture qualify for the interior lighting requirement.",
+    "homeExterior26": "The building-mounted exterior fixture and its sources fall short.",
+    "homeNotice26": "The final inspection record lacks the required written lighting notification.",
+    "homeVacancy26": "The fixture lacks a qualifying dimmer or timely automatic shutoff.",
+    "homeManual26": "The room control does not provide manual switching of this fixture.",
     "mechanicalPipeR26": "The insulation rating falls short for the mechanical pipe temperature range.",
     "waterPipeR26": "The insulation rating falls short on a recirculating or unconditioned section.",
     "heaterPipeR26": "The initial section at the water heater lacks adequate insulation.",
@@ -858,6 +868,14 @@ PIPE_INSULATION_RULES = {
     "pipeTape26",
 }
 
+HOME_LIGHT_RULES = {
+    "homeInterior26",
+    "homeExterior26",
+    "homeNotice26",
+    "homeVacancy26",
+    "homeManual26",
+}
+
 SHOWER_RULES = {
     "showerFlow",
     "showerReduction",
@@ -1160,6 +1178,9 @@ def explain(finding, item, sources, facts):
     elif rule in PIPE_INSULATION_RULES:
         result["why"] = failure_reason(rule, spec) if failed else finding["reason"]
         result.update(spec["pipeInsulation"])
+    elif rule in HOME_LIGHT_RULES:
+        result["why"] = failure_reason(rule, spec) if failed else finding["reason"]
+        result.update(spec["homeLight"])
     elif rule in SHOWER_RULES:
         result["why"] = failure_reason(rule, spec) if failed else finding["reason"]
         result.update(spec["shower"])
