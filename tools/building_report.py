@@ -4,6 +4,9 @@ import csv
 from pathlib import Path
 
 ADVICE = {
+    "cleanoutFront": "Restore both clear dimensions in front of the fitting or review a more accessible location.",
+    "cleanoutPath": "Clear the full access strip or evaluate extending the cleanout above the floor or outside.",
+    "cleanoutExtension": "Review a shorter straight extension or an alternative cleanout arrangement with the plumbing designer.",
     "rearDepth": "Review the rear obstruction or equipment placement and confirm all electrical work is accessible elsewhere.",
     "limitedShort": "Increase the shorter clear side of the access opening. Verify framing and the longer side.",
     "limitedLong": "Enlarge the longer clear side. Confirm orientation and the full access path.",
@@ -91,6 +94,7 @@ def explain(finding, item, sources, facts):
         rule in ("panelDepth", "panelHeight", "personnelOpening", "dedicatedHeight")
         or rule
         in ("openPassage", "largeAccess", "limitedShort", "limitedLong", "rearDepth")
+        or rule in ("cleanoutPath", "cleanoutFront", "cleanoutExtension")
         or rule.startswith(("applianceRoute", "applianceOpening"))
         or rule in ("atticFloorWidth", "underfloorLining")
     ):

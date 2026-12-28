@@ -1,0 +1,5 @@
+identifier,page,printedPage,topic,rules,gap
+707.4,43,43,Two-way substitution extension,cleanoutExtension,Confirm fitting eligibility and connection alignment
+707.4,43,43,Location and spacing,,Check drainage topology and unchanged exceptions
+707.9,43,43,Front clear rectangle,cleanoutFront,Verify orientation and nominal size designation
+707.9,43,43,Underfloor approach,cleanoutWidth cleanoutHeight cleanoutPath,Review alternate extensions and nonstraight paths

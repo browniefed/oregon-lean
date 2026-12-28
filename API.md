@@ -232,6 +232,9 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | applianceOpeningLong | 2025 OMSC | Larger clear dimension of attic or underfloor opening | um |
 | atticFloorWidth | 2025 OMSC | Continuous deck width beneath the passage | um |
 | underfloorLining | 2025 OMSC | Lowest lining top above adjoining grade | um |
+| cleanoutFront | 2026 OPSC | Smaller dimension of the front survey rectangle | um |
+| cleanoutPath | 2026 OPSC | Joint width and height along one underfloor path | routes |
+| cleanoutExtension | 2026 OPSC | Length of a verified straight two-way fitting extension | um |
 | cleanoutHeight | 2026 OPSC | Vertical clearance on the cleanout route | um |
 | fireRoadHeight | 2025 OFC | Yamhill commercial access road vertical clearance | um |
 | cleanoutWidth | 2026 OPSC | Minimum unobstructed underfloor path width | um |
@@ -247,6 +250,12 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | energyCredits | 2025 OEESC | Single-use table row selected by `useType` and `climateZone` | credits |
 | gravityLoad | 2025 OSSC (April 2026) | Proposed design gravity force on one existing element | N |
 | roofLayerWeight | 2025 OSSC (April 2026) | Second covering weight, exception cap only | milli-lb/ft2 |
+
+For [plumbing cleanouts](Oregon/Building/README.md#plumbing-cleanouts) supply
+`unitBasis` (US or SI). Front surveys need `nominalSizeUm` and `footprintConfirmed`.
+For a path supply `footprintConfirmed`, `profileErrorUm` and one route with
+paired dimensions as for electrical passages below. For a straight extension
+supply `straightConfirmed` and `twoWayConfirmed`.
 
 For [limited access and rear service](Oregon/Building/README.md#limited-access-and-rear-service)
 supply `unitBasis`, `systemVolts`, `currentKind` and `energizedService`.

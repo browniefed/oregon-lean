@@ -15,6 +15,7 @@ inductive Rule where
   | dedicatedHeight | panelWidth | panelHeight | panelOpening | personnelOpening
   | panelLighting | highVoltageLighting
   | panelDepth | replacementDepth | applianceDepth | cleanoutWidth | parkingWidth | fireRoadWidth
+  | cleanoutPath | cleanoutFront | cleanoutExtension
   | cleanoutHeight | fireRoadHeight | applianceWidth
   | parkingCount | parkingVanCount | parkingReservedCount
   | parkingAisleWidth | parkingAisleSide | parkingIntrusions
@@ -114,6 +115,15 @@ def spec : Rule → Spec
     "Depth of level service space at the controls of a commercial appliance outside ORSC",
     "Width, removal path, listing, manufacturer instructions and location-specific rules",
     "um", inches 30, false⟩
+  | .cleanoutPath => ⟨"2026 OPSC", "707.9",
+    "Continuous clear route from the access point to one underfloor cleanout",
+    "Other paths, front clearance, extension alternatives and location", "routes", 1, false⟩
+  | .cleanoutFront => ⟨"2026 OPSC", "707.9",
+    "Smaller dimension of a clear rectangle directly in front of the cleanout",
+    "Approach route, orientation, other cleanouts and required extensions", "um", 0, false⟩
+  | .cleanoutExtension => ⟨"2026 OPSC", "707.4 exception 4",
+    "Length of a straight extension on an approved two-way cleanout under the substitution exception",
+    "Approval, required locations, other exceptions and cleanout accessibility", "um", 0, true⟩
   | .cleanoutWidth => ⟨"2026 OPSC", "707.9",
     "Clear width of the access path to an underfloor cleanout",
     "Height, front clearance, extension alternatives and other cleanout requirements",
@@ -233,6 +243,9 @@ structure Facts where
   existingLoadN : Option Nat := none
   existingErrorN : Option Nat := none
   loadBasisConfirmed : Option Bool := none
+  nominalSizeUm : Option Nat := none
+  twoWayConfirmed : Option Bool := none
+  straightConfirmed : Option Bool := none
   limitedLocation : Option String := none
   locationRequired : Option Bool := none
   openingConfirmed : Option Bool := none
@@ -421,12 +434,28 @@ theorem limited_order (crawl si : Bool) :
     limitedSide false crawl si ≤ limitedSide true crawl si := by
   cases crawl <;> cases si <;> decide
 
+/-- Nominal pipe designation on the chosen published basis, never measured outside diameter. -/
+def cleanoutMinimum (si : Bool) (size : Nat) : Nat :=
+  if si then (if size ≤ 50000 then 457000 else 610000)
+  else if size ≤ inches 2 then inches 18 else inches 24
+
+theorem cleanout_inclusive (si : Bool) (n : Nat) :
+    cleanoutMinimum si n = (if si then 457000 else 457200) ↔
+      n ≤ (if si then 50000 else 50800) := by
+  cases si
+  · by_cases h : n ≤ 50800 <;> simp [cleanoutMinimum, inches, h]
+  · by_cases h : n ≤ 50000 <;> simp [cleanoutMinimum, h]
+
 def selectedSpec (f : Facts) : Spec :=
   let s := spec f.rule
   if f.rule == Rule.gravityLoad then
     { s with
       citation := (gravitySection f).getD s.citation
       limit := gravityLimit (f.existingLoadN.getD 0 - f.existingErrorN.getD 0) }
+  else if f.rule == .cleanoutFront then
+    { s with limit := cleanoutMinimum (f.unitBasis == some "SI") (f.nominalSizeUm.getD 0) }
+  else if f.rule == .cleanoutExtension then
+    { s with limit := if f.unitBasis == some "SI" then 914000 else inches 36 }
   else if f.rule.limited then
     { s with
       limit := limitedSide (f.rule == .limitedLong) (f.limitedLocation == some "crawl") (f.unitBasis == some "SI") }
@@ -568,13 +597,38 @@ def specialSpaceStop (f : Facts) : Option (Stop × String) :=
     some (.missing, "Verify the full rear service strip.")
   else none
 
+def cleanoutStop (f : Facts) : Option (Stop × String) :=
+  if f.rule != .cleanoutFront && f.rule != .cleanoutPath && f.rule != .cleanoutExtension then none
+  else if f.unitBasis.isNone then some (.missing, "Document the published plumbing unit basis.")
+  else if !f.unitBasis.any (fun b => b == "US" || b == "SI") then
+    some (.review, "Verify the plumbing dimensions on the selected basis.")
+  else if f.rule == .cleanoutExtension then
+    if f.twoWayConfirmed.isNone || f.straightConfirmed.isNone then
+      some (.missing, "Confirm fitting approval, location and straight extension geometry.")
+    else if f.twoWayConfirmed != some true || f.straightConfirmed != some true then
+      some (.review, "Resolve the substitution conditions and any offset or direction change.")
+    else if f.measured == some 0 then some (.review, "Confirm the installed extension length.")
+    else none
+  else if f.footprintConfirmed != some true then
+    some (.missing, "Confirm the cleanout, clear footprint and access orientation.")
+  else if f.rule == .cleanoutFront && f.nominalSizeUm.isNone then
+    some (.missing, "Supply the nominal pipe designation on the selected basis.")
+  else if f.rule == .cleanoutFront && f.nominalSizeUm == some 0 then
+    some (.review, "Verify positive nominal pipe size.")
+  else none
+
 def Rule.passage : Rule → Bool
-  | .openPassage | .largeAccess => true
+  | .openPassage | .largeAccess | .cleanoutPath => true
   | _ => false
+
+def passageRequired (f : Facts) : Passage.Rectangle :=
+  let si := f.unitBasis == some "SI"
+  if f.rule == .cleanoutPath then ⟨inches 30, if si then 457000 else inches 18⟩
+  else ⟨Passage.width si, Passage.height si⟩
 
 def passageCount (f : Facts) (optimistic : Bool) : Nat :=
   let test := if optimistic then Passage.possible else Passage.fits
-  Passage.count (test (f.unitBasis == some "SI") (f.profileErrorUm.getD 0)) (f.routes.getD [])
+  Passage.count (test (passageRequired f) (f.profileErrorUm.getD 0)) (f.routes.getD [])
 
 /-- Count qualifying routes only from paired dimensions, never an asserted total. -/
 def passageFacts (f : Facts) : Facts :=
@@ -610,8 +664,8 @@ def accessTrigger (f : Facts) : Option (Stop × String) :=
 
 def passageStop (f : Facts) : Option (Stop × String) :=
   if !f.rule.passage then none
-  else if (supplyStop f).isSome then supplyStop f
-  else if (accessTrigger f).isSome then accessTrigger f
+  else if f.rule != .cleanoutPath && (supplyStop f).isSome then supplyStop f
+  else if f.rule != .cleanoutPath && (accessTrigger f).isSome then accessTrigger f
   else if f.footprintConfirmed != some true || f.profileErrorUm.isNone ||
       !(f.routes.any fun rs => rs.length == (spec f.rule).limit && rs.all (!·.isEmpty)) then
     some (.missing, "Supply complete straight route profiles, floor confirmation and uncertainty.")
@@ -783,6 +837,7 @@ def preflight (f : Facts) : Option (Stop × String) :=
     some (.review, "Possible exception or alternate method.")
   else if (routeStop f).isSome then routeStop f
   else if (specialSpaceStop f).isSome then specialSpaceStop f
+  else if (cleanoutStop f).isSome then cleanoutStop f
   else if (passageStop f).isSome then passageStop f
   else if (dedicatedStop f).isSome then dedicatedStop f
   else if (panelStop f).isSome then panelStop f
@@ -889,7 +944,7 @@ def report (facts : Array Facts) : Except String Json := do
     let (status, reason) := evaluate f
     let metadata := if f.rule.accessCheck && (routeStop f).isSome then
       toJson (spec f.rule) else toJson (selectedSpec f)
-    let metadata := if (f.rule.limited && (specialSpaceStop f).isSome) ||
+    let metadata := if (cleanoutStop f).isSome || (f.rule.limited && (specialSpaceStop f).isSome) ||
         (f.rule == Rule.dedicatedHeight && (dedicatedStop f).isSome) ||
         (f.rule == Rule.gravityLoad && (gate f).isSome) ||
         (f.rule.accessCheck && (routeStop f).isSome) ||
@@ -899,9 +954,9 @@ def report (facts : Array Facts) : Except String Json := do
         (f.rule.lotCheck && (f.lot.isNone || (parkingStop f).isSome)) then
       metadata.setObjVal! "limit" Json.null else metadata
     let metadata := if f.rule.passage && (gate f).isNone then
-      let si := f.unitBasis == some "SI"
-      (metadata.setObjVal! "widthUm" (toJson (Passage.width si))).setObjVal!
-        "heightUm" (toJson (Passage.height si))
+      let required := passageRequired f
+      (metadata.setObjVal! "widthUm" (toJson required.widthUm)).setObjVal!
+        "heightUm" (toJson required.heightUm)
       else metadata
     let countHidden := f.rule.passage && (gate f).isSome
     Json.mkObj [("subject", toJson f.subject), ("rule", toJson f.rule),

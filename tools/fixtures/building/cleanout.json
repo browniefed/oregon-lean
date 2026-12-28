@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "coverageConfirmed": true,
+  "disciplines": [
+    "architecture",
+    "structure",
+    "electrical",
+    "mechanical",
+    "plumbing",
+    "fire"
+  ],
+  "sha256": "c7afbe6e9007480964159233da0c7cb69897faaf2e8c820f8af5fd54d7920d3c",
+  "cleanouts": {
+    "0000000000000000000010": {
+      "source": "Synthetic cleanout survey",
+      "edition": "2026 OPSC",
+      "unitBasis": "US",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "uncertainty": 0,
+      "face": "+Y",
+      "front": {
+        "space": "0000000000000000000020",
+        "widthAxis": "X",
+        "footprintConfirmed": true,
+        "plane": "plan"
+      },
+      "path": {
+        "space": "0000000000000000000040",
+        "widthAxis": "X",
+        "footprintConfirmed": true
+      }
+    }
+  }
+}

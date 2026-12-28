@@ -191,6 +191,17 @@ class Building(unittest.TestCase):
             matches = query(dict(base, discipline="plumbing", prefix=prefix))[
                 "locators"
             ]
+            if prefix == "707.9":
+                self.assertEqual(
+                    {rule for r in matches for rule in r.get("rules", [])},
+                    {
+                        "cleanoutFront",
+                        "cleanoutWidth",
+                        "cleanoutHeight",
+                        "cleanoutPath",
+                    },
+                )
+            matches = [r for r in matches if r["source"] == "OPSC 2026 TOC"]
             self.assertTrue(matches)
             self.assertEqual({r["scope"] for r in matches}, {scope})
         rows = query(dict(base, discipline="electrical", prefix="110.26"))["locators"]
@@ -594,12 +605,94 @@ class Building(unittest.TestCase):
         ]
         self.assertEqual(statuses([f for f, _ in cases]), [s for _, s in cases])
 
+    def test_cleanout_limits(self):
+        common = {
+            "edition": "2026 OPSC",
+            "unitBasis": "US",
+            "scopeConfirmed": True,
+            "coverageConfirmed": True,
+            "exceptionsCleared": True,
+            "subject": "CO",
+            "evidenceRef": "survey",
+            "uncertainty": 0,
+            "unit": "um",
+        }
+        front = dict(
+            common,
+            rule="cleanoutFront",
+            nominalSizeUm=50800,
+            footprintConfirmed=True,
+            measured=457200,
+        )
+        si = dict(front, unitBasis="SI", nominalSizeUm=50000, measured=457000)
+        ext = dict(
+            common,
+            rule="cleanoutExtension",
+            straightConfirmed=True,
+            twoWayConfirmed=True,
+            measured=914400,
+        )
+        route = dict(
+            common,
+            rule="cleanoutPath",
+            footprintConfirmed=True,
+            routes=[
+                [
+                    {"widthUm": 762000, "heightUm": 457199},
+                    {"widthUm": 761999, "heightUm": 457200},
+                ]
+            ],
+            profileErrorUm=0,
+        )
+        route["unit"] = "routes"
+        cases = [
+            front,
+            dict(front, nominalSizeUm=50801),
+            dict(front, nominalSizeUm=None),
+            dict(front, uncertainty=1),
+            si,
+            dict(si, nominalSizeUm=50001),
+            dict(si, nominalSizeUm=51000, measured=610000),
+            ext,
+            dict(ext, measured=914401),
+            dict(ext, unitBasis="SI"),
+            dict(ext, twoWayConfirmed=False),
+            dict(ext, straightConfirmed=None),
+            route,
+            dict(route, profileErrorUm=1),
+            dict(route, unitBasis="SI"),
+            dict(route, unitBasis=None),
+        ]
+        result = query({"action": "building", "facts": cases})["findings"]
+        self.assertEqual(
+            [r["status"] for r in result],
+            [
+                MET,
+                FAIL,
+                MISSING,
+                REVIEW,
+                MET,
+                FAIL,
+                MET,
+                MET,
+                FAIL,
+                FAIL,
+                REVIEW,
+                MISSING,
+                FAIL,
+                REVIEW,
+                MET,
+                MISSING,
+            ],
+        )
+        self.assertIsNone(result[2]["spec"]["limit"])
+
     def test_register(self):
         with (DATA.parents[2] / "audit/building-checks.csv").open() as f:
             registry = [
                 row for row in csv.DictReader(f) if row["status"] == "experimental"
             ]
-        self.assertEqual(len(registry), 38)
+        self.assertEqual(len(registry), 41)
         self.assertEqual(set(ADVICE), {r["rule"] for r in registry})
         examples = [{"rule": row["rule"], "subject": "inventory"} for row in registry]
         result = query({"action": "building", "facts": examples})
@@ -1663,6 +1756,51 @@ END-""",
                 MISSING,
             ],
         )
+
+    def test_cleanout_ifc(self):
+        path = DATA / "cleanout.ifc"
+        self.manifest = json.loads(path.with_suffix(".json").read_text())
+        src = path.read_text()
+        facts, ev = extract(path, self.manifest)
+        self.assertEqual(ev["cleanouts"][PANEL]["path"]["lengthUm"], "2000000")
+        self.assertEqual(statuses(facts), [MET, MET])
+        low = src.replace("1600.0,457.2", "1600.0,457.199").replace(
+            "IFCINTEGER(2000)", "IFCINTEGER(2500)"
+        )
+        wide = low.replace("900.0,2000.0", "2400.0,2000.0")
+        self.assertEqual(statuses(self.changed(wide)[0]), [FAIL, FAIL])
+        facts, _ = self.changed(low)
+        self.assertEqual(statuses(facts), [FAIL, FAIL])
+        report = review(self.path, self.manifest, findings_only=True)["findings"]
+        self.assertIn("109.6 mm", report[0]["change"])
+        self.assertNotIn(PANEL, json.dumps(report))
+        self.assertNotIn("Synthetic", json.dumps(report))
+        a = self.manifest["cleanouts"][PANEL]
+        a["uncertainty"] = 1
+        self.assertEqual(statuses(self.changed(low)[0]), [FAIL, REVIEW])
+        a.update(face="-Y")
+        self.assertEqual(statuses(self.changed(src)[0]), [MISSING, MISSING])
+        a.update(face="+Y", unitBasis="SI")
+        self.assertEqual(
+            statuses(self.changed(src.replace("NominalMillimetres", "Unknown"))[0]),
+            [MISSING, MET],
+        )
+        self.manifest["disciplines"] = ["plumbing"]
+        self.assertEqual(statuses(self.changed(src)[0]), [MISSING, MISSING])
+
+    def test_extension_ifc(self):
+        path = DATA / "extension.ifc"
+        self.manifest = json.loads(path.with_suffix(".json").read_text())
+        src = path.read_text()
+        facts, _ev = extract(path, self.manifest)
+        self.assertEqual(facts[0]["measured"], 914400)
+        self.assertEqual(statuses(facts), [MET])
+        cases = []
+        for end in ["0.0,0.0,914.401", "1.0,0.0,914.4", "0.0,0.0,0.0"]:
+            cases.extend(self.changed(src.replace("0.0,0.0,914.4", end))[0])
+        self.manifest["cleanouts"][PANEL]["alignmentConfirmed"] = False
+        cases.extend(self.changed(src)[0])
+        self.assertEqual(statuses(cases), [FAIL, MISSING, MISSING, REVIEW])
 
     def test_ifc_passages(self):
         path = DATA / "passages.ifc"

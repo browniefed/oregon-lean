@@ -1,6 +1,6 @@
 import Lean
 
-/-! Electrical passage surveys. A candidate describes one continuous, floor-based
+/-! Electrical and plumbing passage surveys. A candidate describes one continuous, floor-based
 rectangle available along a straight route. Never combine separate maxima. -/
 namespace Oregon.Building.Passage
 open Lean
@@ -13,26 +13,26 @@ structure Rectangle where
 def width (si : Bool) := if si then 610000 else 609600
 def height (si : Bool) := if si then 2000000 else 1981200
 
-def fits (si : Bool) (err : Nat) (r : Rectangle) : Bool :=
-  width si + err ≤ r.widthUm && height si + err ≤ r.heightUm
+def fits (required : Rectangle) (err : Nat) (r : Rectangle) : Bool :=
+  required.widthUm + err ≤ r.widthUm && required.heightUm + err ≤ r.heightUm
 
-def possible (si : Bool) (err : Nat) (r : Rectangle) : Bool :=
-  width si ≤ r.widthUm + err && height si ≤ r.heightUm + err
+def possible (required : Rectangle) (err : Nat) (r : Rectangle) : Bool :=
+  required.widthUm ≤ r.widthUm + err && required.heightUm ≤ r.heightUm + err
 
 def count (test : Rectangle → Bool) (routes : List (List Rectangle)) : Nat :=
   (routes.filter (·.any test)).length
 
-theorem common_strip (si : Bool) (err : Nat) (route : List Rectangle)
-    (ok : route.any (fits si err)) :
-    ∃ r ∈ route, width si + err ≤ r.widthUm ∧ height si + err ≤ r.heightUm := by
+theorem common_strip (required : Rectangle) (err : Nat) (route : List Rectangle)
+    (ok : route.any (fits required err)) :
+    ∃ r ∈ route, required.widthUm + err ≤ r.widthUm ∧ required.heightUm + err ≤ r.heightUm := by
   simpa [List.any_eq_true, fits] using ok
 
-theorem all_routes (si : Bool) (err : Nat) (routes : List (List Rectangle))
-    (ok : routes.length ≤ count (fits si err) routes) :
-    ∀ route ∈ routes, ∃ r ∈ route, width si + err ≤ r.widthUm ∧ height si + err ≤ r.heightUm := by
+theorem all_routes (required : Rectangle) (err : Nat) (routes : List (List Rectangle))
+    (ok : routes.length ≤ count (fits required err) routes) :
+    ∀ route ∈ routes, ∃ r ∈ route, required.widthUm + err ≤ r.widthUm ∧ required.heightUm + err ≤ r.heightUm := by
   intro route hr
   apply common_strip
-  have eq := Nat.le_antisymm (List.length_filter_le (fun r : List Rectangle => r.any (fits si err)) routes) ok
+  have eq := Nat.le_antisymm (List.length_filter_le (fun r : List Rectangle => r.any (fits required err)) routes) ok
   exact List.length_filter_eq_length_iff.mp eq route hr
 
 inductive Size where

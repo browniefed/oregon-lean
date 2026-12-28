@@ -70,7 +70,11 @@ def box(product, scale, context):
         Fraction(str(n)) * scale for n in (profile.XDim, profile.YDim, solid.Depth)
     )
     require(min(width, depth, height) > 0, "nonpositive dimension")
-    x, y, z, turns = position(solid.Position, scale)
+    frame = placed_frame(placement, scale, *position(solid.Position, scale))
+    return (*frame, width, depth, height)
+
+
+def placed_frame(placement, scale, x, y, z, turns):
     seen = set()
     while placement is not None:
         require(
@@ -82,7 +86,7 @@ def box(product, scale, context):
         x, y = rotate(x, y, angle)
         x, y, z, turns = x + dx, y + dy, z + dz, (turns + angle) % 4
         placement = placement.PlacementRelTo
-    return x, y, z, turns, width, depth, height
+    return x, y, z, turns
 
 
 def measure(boxes, guid, face, probe):
@@ -185,9 +189,14 @@ def control_strip(region, boxes, appliance, face, detail):
         "survey must span the appliance face midpoint at full height",
     )
     midpoint = -lateral if t == normal else lateral
-    left, right = -w / 2, w / 2
     spans = list(intrusions(region, boxes))
     detail["obstructions"] = sorted(guid for _, _, guid, _ in spans)
+    return strip_containing(w, spans, midpoint)
+
+
+def strip_containing(w, spans, midpoint):
+    """Contiguous strip at the service point, excluding disconnected side lanes."""
+    left, right = -w / 2, w / 2
     for lo, hi, _, _ in spans:
         if lo <= midpoint <= hi:
             return 0
@@ -968,17 +977,186 @@ def opening_facts(entries, products, boxes, scale, context, confirmed, items):
     return facts, details
 
 
-def passage_profile(region, boxes):
+def passage_profile(region, boxes, centered_access=False):
     """At each obstruction underside, find the widest strip along the full route."""
     spans = list(intrusions(region, boxes))
     heights = {region[-1]} | {gap for _, _, _, gap in spans if gap > 0}
     candidates = []
     rounded = False
     for height in sorted(heights):
-        width, _ = lane_width((*region[:-1], height), boxes)
+        if centered_access:
+            width = strip_containing(
+                region[4], (span for span in spans if span[3] < height), 0
+            )
+        else:
+            width, _ = lane_width((*region[:-1], height), boxes)
         rounded |= height != int(height) or width != int(width)
         candidates.append({"widthUm": int(width), "heightUm": int(height)})
     return candidates, int(rounded), sorted(g for _, _, g, _ in spans)
+
+
+def pipe_axis(product, scale, context):
+    """A cardinal, untrimmed sweep. Keep the round profile out of box-only obstruction tests."""
+    require(
+        product.is_a("IfcPipeSegment") and product.ObjectPlacement,
+        "expected a located pipe segment",
+    )
+    (rep,) = product.Representation.Representations
+    (solid,) = rep.Items
+    require(
+        rep.ContextOfItems == context
+        and rep.RepresentationIdentifier == "Body"
+        and rep.RepresentationType == "AdvancedSweptSolid"
+        and solid.is_a() == "IfcSweptDiskSolid"
+        and solid.Directrix.is_a("IfcPolyline")
+        and solid.StartParam is None
+        and solid.EndParam is None
+        and solid.Radius > 0
+        and (solid.InnerRadius is None or 0 < solid.InnerRadius < solid.Radius),
+        "expected one untrimmed circular polyline sweep",
+    )
+    first, last = solid.Directrix.Points
+    points = []
+    for point in (first, last):
+        x, y, z = (Fraction(str(n)) * scale for n in point.Coordinates)
+        points.append(placed_frame(product.ObjectPlacement, scale, x, y, z, 0)[:3])
+    delta = [abs(b - a) for a, b in zip(*points)]
+    require(
+        sum(n > 0 for n in delta) == 1, "verify a single nonzero cardinal pipe axis"
+    )
+    return points, Fraction(str(solid.Radius)) * scale
+
+
+def cleanout_facts(entries, products, boxes, scale, context, confirmed, surveyed):
+    facts, details = [], {}
+    for guid, a in sorted(entries.items()):
+        require(guid in products, "unknown cleanout or extension")
+        item = products[guid]
+        detail = {}
+        details[guid] = detail
+        if item.is_a("IfcPipeSegment"):
+            fact = base_fact(
+                a,
+                guid,
+                "cleanoutExtension",
+                "um",
+                confirmed and a.get("fullLengthConfirmed") is True,
+            )
+            fact.update(
+                unitBasis=a.get("unitBasis"), twoWayConfirmed=a.get("twoWayConfirmed")
+            )
+            try:
+                points, radius = pipe_axis(item, scale, context)
+                detail.update(
+                    axisUm=[[str(n) for n in pt] for pt in points], radiusUm=str(radius)
+                )
+                length = sum(abs(b - a) for a, b in zip(*points))
+                detail["roundingUm"] = record_value(fact, length)
+                fact["straightConfirmed"] = a.get("alignmentConfirmed")
+            except (KeyError, ValueError, TypeError, AttributeError, IndexError) as exc:
+                detail["problem"] = str(exc)
+                fact["coverageConfirmed"] = False
+            facts.append(fact)
+            continue
+        require(
+            item.is_a("IfcPipeFitting")
+            and item.ObjectType == "Cleanout"
+            and item.PredefinedType == "USERDEFINED",
+            "identify a cleanout fitting",
+        )
+        require("front" in a or "path" in a, "provide a cleanout survey")
+        for key, role, rule in [
+            ("front", "CleanoutFront", "cleanoutFront"),
+            ("path", "CleanoutAccess", "cleanoutPath"),
+        ]:
+            if key not in a:
+                continue
+            survey = a[key]
+            fact = base_fact(
+                a,
+                guid,
+                rule,
+                "um" if key == "front" else "routes",
+                surveyed and len(boxes) > 1,
+            )
+            fact.update(
+                unitBasis=a.get("unitBasis"),
+                footprintConfirmed=survey.get("footprintConfirmed"),
+            )
+            facts.append(fact)
+            info = {"space": survey.get("space")}
+            detail[key] = info
+            try:
+                space = products[survey["space"]]
+                require(
+                    space.is_a("IfcSpace")
+                    and space.ObjectType == role
+                    and space.PredefinedType == "USERDEFINED",
+                    "confirm the cleanout survey role",
+                )
+                region = transverse_box(space, survey.get("widthAxis"), scale, context)
+                x, y, z, t, w, d, h = region
+                cx, cy, cz, ct, _, cd, ch = boxes[guid]
+                normal = (ct + {"+Y": 0, "-Y": 2}[a["face"]]) % 4
+                across, forward = rotate(x - cx, y - cy, -normal)
+                require(
+                    (t - normal) % 2 == 0
+                    and across == 0
+                    and 2 * forward == cd + d
+                    and z <= cz + ch / 2 <= z + h,
+                    "survey must start at the cleanout, with the opening centered across it",
+                )
+                if key == "front":
+                    definition = occurrence_set(
+                        item, "OregonCleanout", "IfcPropertySet"
+                    )
+                    name = (
+                        "NominalMillimetres"
+                        if a.get("unitBasis") == "SI"
+                        else "NominalInchThousandths"
+                    )
+                    prop = named_values(definition.HasProperties)[name]
+                    require(
+                        prop.is_a("IfcPropertySingleValue")
+                        and prop.Unit is None
+                        and prop.NominalValue.is_a("IfcInteger")
+                        and prop.NominalValue.wrappedValue > 0,
+                        "verify nominal designation on the selected basis",
+                    )
+                    size = prop.NominalValue.wrappedValue * (
+                        1000 if name == "NominalMillimetres" else Fraction(127, 5)
+                    )
+                    require(
+                        size == int(size), "nominal size requires whole micrometres"
+                    )
+                    fact["nominalSizeUm"] = int(size)
+                    info.update(
+                        propertyStepId=prop.id(), definition=definition.GlobalId
+                    )
+                    info["obstructions"] = sorted(
+                        g for _, _, g, _ in intrusions(region, boxes)
+                    )
+                    require(not info["obstructions"], "verify a clear front rectangle")
+                    other = {"plan": d, "vertical": h}[survey["plane"]]
+                    info["sidesUm"] = [str(w), str(other)]
+                    info["roundingUm"] = record_value(fact, min(w, other))
+                else:
+                    error = a.get("uncertainty")
+                    require(
+                        type(error) is int and error >= 0,
+                        "supply bounded profile error",
+                    )
+                    profile, rounding, blockers = passage_profile(
+                        region, boxes, centered_access=True
+                    )
+                    info.update(
+                        lengthUm=str(d), obstructions=blockers, roundingUm=rounding
+                    )
+                    fact.update(routes=[profile], profileErrorUm=error + rounding)
+            except (KeyError, ValueError, TypeError, AttributeError, IndexError) as exc:
+                info["problem"] = str(exc)
+                fact["coverageConfirmed"] = False
+    return facts, details
 
 
 def passage_facts(
@@ -1534,9 +1712,10 @@ def extract(path, assertions):
     quantities = assertions.get("quantities", {})
     lots = assertions.get("parkingLots", {})
     aisles = assertions.get("parkingAisles", {})
+    cleanouts = assertions.get("cleanouts", {})
     openings = assertions.get("openings", {})
     require(
-        subjects or spaces or quantities or lots or aisles or openings,
+        subjects or spaces or quantities or lots or aisles or openings or cleanouts,
         "no supported subjects",
     )
     items = assertions.get("equipment", {})
@@ -1628,6 +1807,10 @@ def extract(path, assertions):
         spaces, by_id, boxes, scale, context, confirmed, surveyed, items
     )
     facts.extend(widths)
+    drains, drain_details = cleanout_facts(
+        cleanouts, by_id, boxes, scale, context, confirmed, surveyed
+    )
+    facts.extend(drains)
     routes, route_details = appliance_routes(
         assertions.get("applianceRoutes", {}),
         by_id,
@@ -1708,6 +1891,7 @@ def extract(path, assertions):
         "problems": problems,
         "equipment": evidence,
         "spaces": space_details,
+        "cleanouts": drain_details,
         "applianceRoutes": route_details,
         "applianceOpenings": aperture_details,
         "workingSpaces": working_details,

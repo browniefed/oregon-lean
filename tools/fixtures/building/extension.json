@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "coverageConfirmed": true,
+  "disciplines": [
+    "architecture",
+    "structure",
+    "electrical",
+    "mechanical",
+    "plumbing",
+    "fire"
+  ],
+  "sha256": "c7a369e69c94b66c2060bc1fe44429cd2fc06d6e76ec63fe22350a0eb20218aa",
+  "cleanouts": {
+    "0000000000000000000010": {
+      "source": "Synthetic two-way fitting substitution",
+      "edition": "2026 OPSC",
+      "unitBasis": "US",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "uncertainty": 0,
+      "fullLengthConfirmed": true,
+      "twoWayConfirmed": true,
+      "alignmentConfirmed": true
+    }
+  }
+}

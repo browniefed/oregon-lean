@@ -137,6 +137,12 @@ def inventory(request):
     topics = {}
     for area, name, filename, source_rule in [
         (
+            "plumbing",
+            "OPSC 2026 selected provisions",
+            "opsc-2026-selected.csv",
+            "cleanoutFront",
+        ),
+        (
             "electrical",
             "NFPA 70 2026 selected provisions",
             "nec-2026-working-space.csv",
@@ -157,7 +163,7 @@ def inventory(request):
             if r["discipline"] == area and r["status"] == "experimental"
         }
         source = register[source_rule]
-        sources[name] = source["source"]
+        sources[name] = source["source"].split("#page=")[0]
         for r in rows(filename):
             rules = r["rules"].split()
             if set(rules) - register.keys() or not r["gap"]:

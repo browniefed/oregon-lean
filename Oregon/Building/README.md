@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | Thirty-eight experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | Forty-one experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and five additional checks on supplied facts. | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -446,6 +446,37 @@ elevations and this constant grade apply. The deeper of the passage and
 service space controls. Grade error is also added to the uncertainty in
 the wall extension. Check lining material and lateral strength separately.
 A wall ending below grade requires signed elevation review.
+
+### Plumbing cleanouts
+
+The [plumbing inventory](../../audit/opsc-2026-selected.csv) tracks partial
+checks from the [BCD summary, p. 43](https://www.oregon.gov/bcd/codes-stand/Documents/26opsc-change-summary.pdf#page=43).
+Confirm the integrated edition and the project’s published unit basis. The
+deleted five-foot limit is excluded.
+
+See the [cleanout manifest](../../tools/fixtures/building/cleanout.json).
+Key `cleanouts` by USERDEFINED IfcPipeFitting of ObjectType `Cleanout`.
+Select the opening face with `+Y` or `-Y`. Confirm the entire available
+survey, datum, orientation and endpoints via `footprintConfirmed` for each
+requested space. Both survey prisms start at the fitting face and must be
+centered across the opening. A failure applies only to the nominated strip.
+
+* `front` uses a clear USERDEFINED IfcSpace of ObjectType `CleanoutFront`.
+  The reviewer selects `plane` as `plan` or `vertical` and validates the
+  remaining dimension. The fitting's occurrence property set `OregonCleanout`
+  supplies an IfcInteger, either `NominalMillimetres` on the SI basis or
+  `NominalInchThousandths` on the US basis. Supply the nominal designation
+  from the applicable schedule. Outside diameter is unsuitable.
+* `path` uses `CleanoutAccess` and checks a continuous floor-based rectangle
+  reaching the opening midpoint. Width and headroom must coexist along the
+  entire path. Review bends and alternative approaches separately.
+
+For [extensions](../../tools/fixtures/building/extension.json) key the entry
+by IfcPipeSegment. Confirm eligibility, location and approval using
+`twoWayConfirmed`, the complete run using `fullLengthConfirmed`, and absence
+of offsets at its connections using `alignmentConfirmed`. Only a single
+untrimmed IfcSweptDiskSolid on a cardinal two-point polyline is supported.
+Round pipes still block general box-only obstruction surveys.
 
 ### Parking and straight paths
 
