@@ -281,3 +281,51 @@ END-ISO-10303-21;
             del a["widthAxis"]
             examples.extend(self.changed(text)[0])
         self.assertEqual(statuses(examples), [MET, FAIL, MISSING] * 3)
+
+    def test_roof_layer(self):
+        # 3 lb on exactly one square foot, with project SI units.
+        source = (
+            MODEL.read_text().split("#10=")[0].replace("((#5))", "((#5,#15,#16))")
+            + """
+#10=IFCCOVERING('0000000000000000000010',$,'Added layer',$,$,#9,$,$,.ROOFING.);
+#11=IFCRELDEFINESBYPROPERTIES('0000000000000000000011',$,$,$,(#10),#12);
+#12=IFCELEMENTQUANTITY('0000000000000000000012',$,'OregonRoofLayer',$,$,(#13,#14));
+#13=IFCQUANTITYWEIGHT('NetWeight',$,$,1.36077711,$);
+#14=IFCQUANTITYAREA('NetArea',$,$,0.09290304,$);
+#15=IFCSIUNIT(*,.MASSUNIT.,.KILO.,.GRAM.);
+#16=IFCSIUNIT(*,.AREAUNIT.,$,.SQUARE_METRE.);
+ENDSEC;
+END-ISO-10303-21;
+"""
+        )
+        self.manifest["equipment"] = {}
+        a = {
+            "rule": "roofLayerWeight",
+            "source": "synthetic quantity survey",
+            "scopeConfirmed": True,
+            "edition": "2025 OSSC (April 2026)",
+            "exceptionsCleared": True,
+            "layerBasisConfirmed": True,
+            "uncertainty": 0,
+        }
+        self.manifest["quantities"] = {PANEL: a}
+        facts, ev = self.changed(source)
+        self.assertEqual(facts[0]["measured"], 3000)
+        self.assertEqual(ev["quantities"][PANEL]["weightStepId"], 13)
+        for before, after in [
+            ("1.36077711", "1.4"),
+            ("1.36077711", "1.36077712"),
+            ("$,$,1.36077711", "$,#16,1.36077711"),
+            ("0.09290304", "0."),
+            ("NetWeight", "NetArea"),
+            ("ROOFING", "CEILING"),
+            (".KILO.", "$"),
+            ("$,.SQUARE_METRE.", ".MILLI.,.SQUARE_METRE."),
+        ]:
+            facts.extend(self.changed(source.replace(before, after))[0])
+        del a["layerBasisConfirmed"]
+        facts.extend(self.changed(source)[0])
+        self.assertEqual(
+            statuses(facts),
+            [MET, FAIL, REVIEW, MISSING, MISSING, MISSING, MISSING, MET, FAIL, MISSING],
+        )

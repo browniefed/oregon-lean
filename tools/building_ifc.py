@@ -201,6 +201,99 @@ def space_facts(spaces, products, boxes, scale, context, confirmed, surveyed):
     return facts, details
 
 
+def occurrence_set(product, name, kind):
+    """Require a single named occurrence definition. Never fall back to type defaults."""
+    matches = []
+    for relation in product.IsDefinedBy:
+        definition = relation.RelatingPropertyDefinition
+        definitions = (
+            definition.wrappedValue
+            if definition.is_a("IfcPropertySetDefinitionSet")
+            else (definition,)
+        )
+        matches.extend(d for d in definitions if d.Name == name)
+    require(len(matches) == 1 and matches[0].is_a(kind), f"expected one {name} {kind}")
+    return matches[0]
+
+
+def named_values(items):
+    result = {i.Name: i for i in items}
+    require(
+        len(items) == len(result) and all(result), "duplicate or missing entry name"
+    )
+    return result
+
+
+def si_quantity(q, project, kind, name, scales):
+    unit = q.Unit
+    if unit is None:
+        (unit,) = [u for u in project.UnitsInContext.Units if u.UnitType == kind]
+    require(
+        unit.is_a("IfcSIUnit")
+        and unit.UnitType == kind
+        and unit.Name == name
+        and unit.Prefix in scales,
+        "unsupported quantity unit",
+    )
+    raw = Fraction(str(q[3]))
+    require(raw > 0, "expected positive quantity")
+    return raw * scales[unit.Prefix]
+
+
+def roof_weight(obj, project, a, detail):
+    require(
+        obj.is_a("IfcCovering") and obj.PredefinedType == "ROOFING",
+        "expected a roofing covering",
+    )
+    require(
+        a.get("layerBasisConfirmed") is True,
+        "confirm the isolated layer, uniform loading and area basis",
+    )
+    definition = occurrence_set(obj, "OregonRoofLayer", "IfcElementQuantity")
+    detail["definition"] = definition.GlobalId
+    values = named_values(definition.Quantities)
+    mass, area = values["NetWeight"], values["NetArea"]
+    require(
+        mass.is_a("IfcQuantityWeight") and area.is_a("IfcQuantityArea"),
+        "expected NetWeight and NetArea quantities",
+    )
+    kg = si_quantity(
+        mass, project, "MASSUNIT", "GRAM", {"KILO": 1, None: Fraction(1, 1000)}
+    )
+    m2 = si_quantity(
+        area,
+        project,
+        "AREAUNIT",
+        "SQUARE_METRE",
+        {None: 1, "MILLI": Fraction(1, 1000000)},
+    )
+    detail.update(
+        kilograms=str(kg),
+        squareMetres=str(m2),
+        weightStepId=mass.id(),
+        areaStepId=area.id(),
+    )
+    return 1000 * kg * Fraction(3048, 10000) ** 2 / (m2 * Fraction(45359237, 100000000))
+
+
+def quantity_facts(entries, products, project, confirmed):
+    facts, details = [], {}
+    for guid, a in sorted(entries.items()):
+        require(guid in products, "unknown quantity subject ID")
+        rule = a.get("rule")
+        require(rule == "roofLayerWeight", "unsupported quantity check")
+        fact = base_fact(a, guid, rule, "milli-lb/ft2", confirmed)
+        detail = {}
+        try:
+            measurement = roof_weight(products[guid], project, a, detail)
+            detail["rounding"] = record_value(fact, measurement)
+        except (KeyError, ValueError, TypeError, AttributeError, IndexError) as exc:
+            detail["problem"] = str(exc)
+        facts.append(fact)
+        details[guid] = detail
+    return facts, details
+
+
 def extract(path, assertions):
     import ifcopenshell
 
@@ -236,7 +329,8 @@ def extract(path, assertions):
     subjects = {p.GlobalId: RULES[p.is_a()] for p in products if p.is_a() in RULES}
     spaces = assertions.get("spaces", {})
     by_id = {p.GlobalId: p for p in products}
-    require(subjects or spaces, "no supported subjects")
+    quantities = assertions.get("quantities", {})
+    require(subjects or spaces or quantities, "no supported subjects")
     items = assertions.get("equipment", {})
     require(set(items) <= subjects.keys(), "unknown equipment ID")
     boxes, problems = {}, {}
@@ -294,6 +388,8 @@ def extract(path, assertions):
         spaces, by_id, boxes, scale, context, confirmed, surveyed
     )
     facts.extend(widths)
+    amounts, quantity_details = quantity_facts(quantities, by_id, project, confirmed)
+    facts.extend(amounts)
     require(not ifcopenshell.get_log(), "IFC entity decoding reported errors")
     return facts, {
         "sha256": digest,
@@ -303,6 +399,7 @@ def extract(path, assertions):
         "problems": problems,
         "equipment": evidence,
         "spaces": space_details,
+        "quantities": quantity_details,
     }
 
 

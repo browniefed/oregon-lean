@@ -183,7 +183,7 @@ all the law applicable to an address.
 The first action returns StructLean structural code identifiers and relationships.
 The second evaluates a nonempty array in order. Each finding includes the
 supported edition, citation, numerical limit, scope and exclusions. The input
-facts are echoed in `assumptions.facts`. The first five rules support the [IFC profile](Oregon/Building/README.md#evidence-contract-for-the-ifc-adapter).
+facts are echoed in `assumptions.facts`. All rules except officeCredits support the [IFC profile](Oregon/Building/README.md#evidence-contract-for-the-ifc-adapter).
 
 | Rule | Edition | Measurement | Unit |
 | --- | --- | --- | --- |

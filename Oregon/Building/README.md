@@ -11,7 +11,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
 | 2. Rules | Seven experimental conditions, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
-| 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions. | Verify a coordinated real export against independently measured clearances. |
+| 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, plus roof layer quantities. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and five additional checks on supplied facts. | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
 The plan reviews by Claude Fable 5.2 and Gemini Neon led to separate source,
@@ -125,6 +125,23 @@ construct examples at and below the limits.
   continuous straight strip. It reports intersecting IDs. This requires
   coordinated discipline coverage and physical context. Bends, alternative
   paths and validation of the survey height are outside these checks.
+
+### Quantity checks
+
+Use `quantities` keyed by GlobalId, with the same source, scope, exception,
+uncertainty and edition fields as spaces. Only direct occurrence definitions
+are read. The following names are project conventions. The report identifies
+the definition and contributing STEP entities. Missing physical geometry
+still blocks obstruction checks when both kinds of evidence are in one file.
+
+* `roofLayerWeight` expects an IfcCovering of type ROOFING with one
+  IfcElementQuantity named `OregonRoofLayer`. Provide `NetWeight` as
+  IfcQuantityWeight (g or kg) and `NetArea` as IfcQuantityArea (m² or mm²).
+  Quantity units override project units. Confirm a uniform second layer
+  isolated from the existing covering and a matching area basis with
+  `layerBasisConfirmed`. An average across dissimilar assemblies is unsafe.
+  The adapter converts to thousandths of a pound per square foot and adds
+  one unit of uncertainty if conversion requires rounding.
 
 ## Related work
 
