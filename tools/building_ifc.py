@@ -105,6 +105,102 @@ def measure(boxes, guid, face, probe):
     return int(nearest), int(nearest != int(nearest)), blocker
 
 
+SPACE_RULES = {
+    "parkingWidth": ("PARKING", None),
+    "cleanoutWidth": ("USERDEFINED", "CleanoutAccess"),
+    "fireRoadWidth": ("USERDEFINED", "FireApparatusAccess"),
+}
+
+
+def base_fact(a, guid, rule, unit, covered):
+    """Only assertions about context cross the manifest boundary. Measurements come from IFC."""
+    return {
+        "rule": rule,
+        "subject": guid,
+        "unit": unit,
+        "evidenceRef": a.get("source"),
+        "edition": a.get("edition"),
+        "scopeConfirmed": a.get("scopeConfirmed"),
+        "exceptionsCleared": a.get("exceptionsCleared"),
+        "coverageConfirmed": covered,
+        "uncertainty": a.get("uncertainty"),
+    }
+
+
+def record_value(fact, value):
+    require(value >= 0, "negative measurement")
+    fact["measured"] = int(value)
+    rounding = int(value != int(value))
+    if type(fact["uncertainty"]) is int and fact["uncertainty"] >= 0:
+        fact["uncertainty"] += rounding
+    return rounding
+
+
+def lane_width(region, boxes):
+    """Project all intrusions onto the transverse axis, then merge blocked intervals."""
+    x, y, z, turns, w, d, h = region
+    left, right = -w / 2, w / 2
+    spans = []
+    for guid, (ox, oy, oz, angle, ow, od, oh) in boxes.items():
+        if oz >= z + h or oz + oh <= z:
+            continue
+        across, along = rotate(ox - x, oy - y, -turns)
+        if (angle - turns) % 2:
+            ow, od = od, ow
+        if abs(along) * 2 >= d + od or abs(across) * 2 >= w + ow:
+            continue
+        spans.append((max(left, across - ow / 2), min(right, across + ow / 2), guid))
+    best = 0
+    for start, end, _ in sorted(spans):
+        best = max(best, start - left)
+        left = max(left, end)
+    return max(best, right - left), sorted(guid for _, _, guid in spans)
+
+
+def space_facts(spaces, products, boxes, scale, context, confirmed, surveyed):
+    facts, details = [], {}
+    for guid, a in sorted(spaces.items()):
+        require(
+            guid in products and products[guid].is_a("IfcSpace"), "unknown space ID"
+        )
+        obj = products[guid]
+        rule = a.get("rule")
+        require(rule in SPACE_RULES, "unsupported space check")
+        parking = rule == "parkingWidth"
+        fact = base_fact(
+            a, guid, rule, "um", confirmed if parking else surveyed and bool(boxes)
+        )
+        detail = {}
+        try:
+            kind, label = SPACE_RULES[rule]
+            require(
+                obj.PredefinedType == kind and (not label or obj.ObjectType == label),
+                "space role mismatch",
+            )
+            region = box(obj, scale, context)
+            axis = a.get("widthAxis")
+            require(axis in ("X", "Y"), "supply widthAxis in the extrusion frame")
+            x, y, z, t, w, d, h = region
+            if axis == "Y":
+                region = x, y, z, (t + 1) % 4, d, w, h
+            detail["widthAxis"] = axis
+            if parking:
+                width = region[4]
+            else:
+                require(
+                    a.get("straightSurveyConfirmed") is True,
+                    "confirm full straight path and surveyed vertical range",
+                )
+                width, blockers = lane_width(region, boxes)
+                detail.update(obstructions=blockers, surveyHeightUm=str(h))
+            detail["roundingUm"] = record_value(fact, width)
+        except (ValueError, TypeError, AttributeError, IndexError) as exc:
+            detail["problem"] = str(exc)
+        facts.append(fact)
+        details[guid] = detail
+    return facts, details
+
+
 def extract(path, assertions):
     import ifcopenshell
 
@@ -138,12 +234,16 @@ def extract(path, assertions):
         all(ids) and len(set(ids)) == len(ids), "missing or duplicate product GlobalId"
     )
     subjects = {p.GlobalId: RULES[p.is_a()] for p in products if p.is_a() in RULES}
-    require(subjects, "no supported equipment")
+    spaces = assertions.get("spaces", {})
+    by_id = {p.GlobalId: p for p in products}
+    require(subjects or spaces, "no supported subjects")
     items = assertions.get("equipment", {})
     require(set(items) <= subjects.keys(), "unknown equipment ID")
     boxes, problems = {}, {}
     for product in products:
-        if product.is_a("IfcSpatialStructureElement") and not product.Representation:
+        if product.is_a("IfcSpace") or (
+            product.is_a("IfcSpatialStructureElement") and not product.Representation
+        ):
             continue
         try:
             require(
@@ -155,33 +255,23 @@ def extract(path, assertions):
             boxes[product.GlobalId] = box(product, scale, context)
         except (ValueError, TypeError, AttributeError, IndexError) as exc:
             problems[product.GlobalId] = str(exc)
-    covered = (
-        assertions.get("coverageConfirmed") is True
+    confirmed = assertions.get("coverageConfirmed") is True
+    surveyed = (
+        confirmed
         and DISCIPLINES <= set(assertions.get("disciplines", []))
-        and len(boxes) > 1
         and not problems
     )
     facts, evidence = [], {}
     for guid, rule in sorted(subjects.items()):
         a = items.get(guid, {})
-        fact = {
-            key: a.get(key)
-            for key in (
-                "edition",
-                "scopeConfirmed",
-                "exceptionsCleared",
-                "voltsToGround",
-                "probeUm",
-                "uncertainty",
-            )
-        }
-        fact.update(
-            rule=rule,
-            subject=guid,
-            evidenceRef=a.get("source"),
-            unit="um",
-            coverageConfirmed=covered and a.get("stripConfirmed") is True,
+        fact = base_fact(
+            a,
+            guid,
+            rule,
+            "um",
+            surveyed and len(boxes) > 1 and a.get("stripConfirmed") is True,
         )
+        fact.update(voltsToGround=a.get("voltsToGround"), probeUm=a.get("probeUm"))
         detail = {}
         if guid in boxes and not problems:
             try:
@@ -200,6 +290,10 @@ def extract(path, assertions):
                 detail["problem"] = str(exc)
         evidence[guid] = detail
         facts.append(fact)
+    widths, space_details = space_facts(
+        spaces, by_id, boxes, scale, context, confirmed, surveyed
+    )
+    facts.extend(widths)
     require(not ifcopenshell.get_log(), "IFC entity decoding reported errors")
     return facts, {
         "sha256": digest,
@@ -208,6 +302,7 @@ def extract(path, assertions):
         "products": {p.GlobalId: p.is_a() for p in products},
         "problems": problems,
         "equipment": evidence,
+        "spaces": space_details,
     }
 
 

@@ -11,7 +11,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
 | 2. Rules | Seven experimental conditions, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
-| 3. IFC | Electrical and HVAC depth from single-file IFC4 rectangular extrusions. | Verify a coordinated real export against independently measured clearances. |
+| 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and five additional checks on supplied facts. | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
 The plan reviews by Claude Fable 5.2 and Gemini Neon led to separate source,
@@ -82,10 +82,10 @@ schema 1 template. Supply the SHA-256 of the exact IFC bytes and GlobalIds from
 that file. Confirm every listed discipline is accounted for in a single
 coordinated export, including disciplines with no objects in the surveyed area.
 Multiple separate models are unsupported. An empty file, unknown ID or hash
-mismatch is an input error. An unsupported product blocks findings across the
-file. Spatial containers without a representation are ignored.
+mismatch is an input error. Unsupported physical geometry blocks all obstruction-dependent checks.
+IfcSpace volumes describe regions and never act as physical obstructions.
 
-* Supported subjects are IfcElectricDistributionBoard and IfcUnitaryEquipment.
+* Automatically selected subjects are IfcElectricDistributionBoard and IfcUnitaryEquipment.
   Account for every physical obstruction as an IfcElement. Use one model
   context with an identity world frame and metre or millimetre SI length units.
   Each body must be one vertical rectangular extrusion with a centered profile,
@@ -105,6 +105,26 @@ file. Spatial containers without a representation are ignored.
 * The JSON report includes the original assertions, product classes, model
   hash, measurement facts, face frames, geometry errors and nearest blocker IDs.
   Python extraction and caller assertions remain outside the Lean proof.
+
+### Parking and straight paths
+
+Add a `spaces` object indexed by IfcSpace GlobalId to the same manifest.
+Each entry has `source`, `edition`, `scopeConfirmed`, `exceptionsCleared`,
+`uncertainty`, the `rule` below and `widthAxis` of X or Y in the solid frame.
+The adapter only checks nominated spaces. The [tests](../../tools/test_building.py)
+construct examples at and below the limits.
+
+* `parkingWidth` reads the marked width of a PARKING space. Eligibility as
+  accessible must be established separately. This dimension does not account
+  for obstructions, aisle width or signs.
+* `cleanoutWidth` and `fireRoadWidth` use USERDEFINED survey spaces with
+  ObjectType `CleanoutAccess` and `FireApparatusAccess` respectively.
+  Confirm the volume spans the complete straight route at the correct
+  vertical range using `straightSurveyConfirmed`. The adapter projects
+  intersecting physical boxes across the width and finds the widest
+  continuous straight strip. It reports intersecting IDs. This requires
+  coordinated discipline coverage and physical context. Bends, alternative
+  paths and validation of the survey height are outside these checks.
 
 ## Related work
 

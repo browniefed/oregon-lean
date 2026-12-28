@@ -59,7 +59,7 @@ jobs:
         run: |
           python tools/index_law.py
           python -m unittest discover -s tools -p 'test_*.py'
-      - name: Verify IFC depth checks in an isolated environment
+      - name: Verify IFC building checks in an isolated environment
         run: |
           python -m venv dist/ifc-env
           dist/ifc-env/bin/python -m pip install -r tools/requirements-ifc.txt

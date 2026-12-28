@@ -217,3 +217,67 @@ class IFC(unittest.TestCase):
         self.assertEqual(
             statuses(self.changed(MODEL.read_text())[0]), [MISSING, MISSING]
         )
+
+    def test_space_widths(self):
+        # Preserve the duct. Its projection at y=1100 occupies the central 1000 mm.
+        source = MODEL.read_text()
+        base = (
+            source.split("#10=")[0]
+            + "#30="
+            + source.split("#30=")[1].split("ENDSEC;")[0]
+        )
+        self.manifest["equipment"] = {}
+        g = str(40).zfill(22)
+        cases = [
+            ("parkingWidth", "2025 ORS", "PARKING", "", 2743.2, 2743200),
+            (
+                "cleanoutWidth",
+                "2026 OPSC",
+                "USERDEFINED",
+                "CleanoutAccess",
+                2524,
+                762000,
+            ),
+            (
+                "fireRoadWidth",
+                "2025 OFC",
+                "USERDEFINED",
+                "FireApparatusAccess",
+                13192,
+                6096000,
+            ),
+        ]
+        examples = []
+        for rule, edition, kind, label, width, expected in cases:
+            a = {
+                "rule": rule,
+                "edition": edition,
+                "source": "fixture",
+                "widthAxis": "X",
+                "straightSurveyConfirmed": True,
+                "scopeConfirmed": True,
+                "exceptionsCleared": True,
+                "uncertainty": 0,
+            }
+            self.manifest["spaces"] = {g: a}
+            for delta in (0, -1):
+                text = (
+                    base
+                    + f"""#40=IFCSPACE('{g}',$,'Survey',$,'{label}',#9,#41,$,.ELEMENT.,.{kind}.,$);
+#41=IFCPRODUCTDEFINITIONSHAPE($,$,(#42));
+#42=IFCSHAPEREPRESENTATION(#2,'Body','SweptSolid',(#43));
+#43=IFCEXTRUDEDAREASOLID(#44,#4,#7,4500.);
+#44=IFCRECTANGLEPROFILEDEF(.AREA.,$,$,{float(width+delta)},6000.);
+ENDSEC;
+END-ISO-10303-21;
+"""
+                )
+                facts, ev = self.changed(text)
+                examples.extend(facts)
+                if delta == 0:
+                    self.assertEqual(facts[0]["measured"], expected)
+                if label:
+                    self.assertEqual(ev["spaces"][g]["obstructions"], [DUCT])
+            del a["widthAxis"]
+            examples.extend(self.changed(text)[0])
+        self.assertEqual(statuses(examples), [MET, FAIL, MISSING] * 3)
