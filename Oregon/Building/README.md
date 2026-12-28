@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 179 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 187 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and five additional checks on supplied facts. | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -2068,6 +2068,106 @@ minimum uses one per eight designated accessible stalls rounded up, with
 a floor of one. At five or more accessible stalls every van stall must
 be reserved for wheelchair users. Check the OSSC and federal rules separately.
 Count results establish neither dimensional compliance nor required signage.
+
+### HVAC energy amendments
+
+Run [the energy survey](../../tools/fixtures/building/energy-hvac.ifc)
+with its [review manifest](../../tools/fixtures/building/energy-hvac.json).
+
+```sh
+dist/ifc-env/bin/python tools/building_ifc.py tools/fixtures/building/energy-hvac.ifc tools/fixtures/building/energy-hvac.json --qualitative
+```
+
+The first item records missing evidence for the separate appliance access
+check. The eight energy findings follow. Three fail in this example.
+The packaged unit lacks heat pump operation on its first stage and has
+the wrong selection table. One of two supply outlets is still delivering
+air at the test point. Two overlapping heating footprints cover 60 m²
+together, exactly at this room's limit. Use `--findings-only` to see
+the designer's values, including upper bounds where applicable.
+
+[EnergyHVAC.lean](EnergyHVAC.lean) implements individual conditions in
+the [marked Oregon amendment, page 3](https://www.oregon.gov/bcd/codes-stand/Documents/25oeesc.pdf#page=3)
+and [page 4](https://www.oregon.gov/bcd/codes-stand/Documents/25oeesc.pdf#page=4).
+Confirm the 2025 OEESC, scope of the parent provision, compliance path,
+exceptions and referenced documents with the reviewer. The checks rely
+on the engineering records for system function and applicable categories.
+
+**Common inputs.** In `energyHVACReviews`, key the entries under
+`packaged`, `zone`, `dwelling` and `radiant` by subject GlobalId.
+Use the fixture's `source`, `edition`, `scopeConfirmed`, `exceptionsCleared`,
+`recordConfirmed`, `inventoryConfirmed` and top-level `coverageConfirmed`
+fields. Confirm inventory only after reconciling every relevant system,
+outlet, served unit or heated area with the actual project. Match each
+entry's `recordRef` to the occurrence property set's `RecordRef`
+(IfcIdentifier). The occurrence fields below use IfcBoolean for decisions,
+IfcLabel for choices and IfcInteger for explicitly scaled readings.
+Do not add unit overrides. Supply nonnegative absolute bounds under
+`errors`, keyed by each reading's property name in the same units.
+Include error from rounding. Omit unknowns. Invalid records cannot pass.
+
+**E301.3(b) — Packaged equipment.** Use `OregonPackagedHeat` on
+IfcUnitaryEquipment. Record `NewBuilding`, `CoolingBtuH`, `HeatBasis`,
+`PumpFirst` and `SelectionTable`. Confirm the table independently.
+This profile covers new construction below 241,000 Btu/h cooling.
+Existing building cases require review. Evaluate the two heating
+ratings separately. The published alternatives differ when converted,
+so the reviewer must set a matching `heatBasis` and `basisConfirmed`
+on the manifest. Never infer a common basis from project units.
+
+| Heating basis | Supplemental rating | Resistance rating | Upper boundary |
+| --- | --- | --- | --- |
+| `Btu/h` | `SupplementalBtuH` | `ResistanceBtuH` | 21,500 Btu/h |
+| `W` | `SupplementalW` | `ResistanceW` | 6,000 W |
+
+For selection under `6.8.1-1`, `packagedSupplemental` checks the upper
+bound. Above the resistance boundary, `packagedFirstStage` examines
+the first heating stage and `packagedSelection` checks for `6.8.1-2`.
+An interval crossing a decisive boundary requires review. No equipment
+performance table or selection calculation is included.
+
+**Zone and dwelling systems.** In both profiles, `SystemId` is an
+IfcIdentifier pointing to one VENTILATION IfcDistributionSystem.
+Reconcile the manifest's `air.system`, `air.sections` and `air.members`
+against IfcRelServicesBuildings and IfcRelAssignsToGroup. Only direct
+membership of fans, ducts, fittings, dampers, terminals and
+IfcAirToAirHeatRecovery is supported.
+
+* **E301.3(c)** uses `OregonZoneTest` on the one served IfcSpace.
+  `Uses621` confirms the ventilation design basis. Give active
+  `HeatingMK`, `CoolingMK` and `SpaceMK` in millikelvin. Each supply
+  IfcAirTerminal must carry `OregonSupplySample` with the same
+  `RecordRef` and `FlowMlps` in mL/s. Supply absolute errors by terminal
+  GlobalId under `outletErrorsMlps`. Verify a simultaneous sample and
+  a complete supply-only inventory. `zoneShutoff` checks each outlet
+  when temperature is strictly between the set points. Endpoint cases
+  need review. A single sample cannot verify continuous operation.
+* **E301.3(d)** uses `OregonDwellingVentilation` on a served IfcSpace.
+  Confirm one space per dwelling and `Nontransient`. For a single unit,
+  use the design requirement `RequiredMilliCfm` in thousandths of cfm.
+  Above 60 cfm, `dwellingRecovery` checks for recovery equipment and
+  the reviewed `OutdoorRecovery` finding. Represent even integrated
+  recovery devices individually. The marked Oregon text deletes the
+  cooling ratio sentence. Verify the unchanged provisions separately.
+  For multiple dwellings, `sharedRecovery` uses the reviewer's
+  `SharedVerified` result under §6.5.6.1.2 independently of the single
+  dwelling trigger.
+
+**E301.3(e) — Radiant spot heating.** Apply `OregonRadiantReview` to
+the enclosed unconditioned IfcSpace with overhead heating. Confirm
+`OccupiedSpot`. Use IfcRelAggregates for all heated subspaces and
+list their GlobalIds under `spots`. Use USERDEFINED IfcSpace with
+ObjectType `RadiantSpot` and a common floor datum. The adapter accepts
+upright cardinal rectangular extrusions and measures the union of
+the heated rectangles in the room frame. Confirm these footprints
+against the heat distribution study. Supply `FloorUm2` and `HeatedUm2`
+in `errors` as aggregate uncertainties in square micrometres. The
+adapter adds one square micrometre for any fractional truncation.
+`radiantFootprint` compares the combined area with the larger of
+500 ft² and one tenth of the floor area. `radiantControls` checks
+`Automatic` and the separate `ControlVerified` review of `ControlPath`
+(`6.4.3.3.1(b)` or `6.4.3.3.1(c)`). Geometry cannot establish this
+control behavior.
 
 ### Garage ventilation and fan power
 

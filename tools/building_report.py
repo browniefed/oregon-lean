@@ -4,6 +4,14 @@ import csv
 from pathlib import Path
 
 ADVICE = {
+    "packagedSupplemental": "Have the designer review the supplemental heat rating and equipment selection against the design load.",
+    "packagedFirstStage": "Review heat pump selection and controls with the engineer and retest the first stage.",
+    "packagedSelection": "Reselect the unit under the applicable heat pump table and verify the performance schedule.",
+    "zoneShutoff": "Have the controls engineer reconcile ventilation safeguards and correct the control sequence, then retest every supply outlet.",
+    "dwellingRecovery": "Review the outdoor air path and specify a suitable recovery system with the mechanical engineer.",
+    "sharedRecovery": "Resolve the shared system findings and repeat the ventilation review for all served units.",
+    "radiantFootprint": "Reduce or reposition the heated zones and verify their combined footprint against the room survey.",
+    "radiantControls": "Verify automatic control, correct the selected sequence and have the controls engineer repeat the functional test.",
     "garageSystems": "Separate the affected systems and verify the section assignments and control wiring.",
     "garageDetection": "Have the controls engineer correct the detection and response sequence and repeat functional testing.",
     "garageLowFlow": "Verify fan turndown and control settings with the mechanical engineer. Preserve required ventilation and safety overrides during testing.",
@@ -188,6 +196,14 @@ ADVICE = {
 # Written for a recipient who can consult the cited edition separately.
 # No interpolation of measurements, private reasons, limits or source excerpts.
 ISSUE = {
+    "packagedSupplemental": "Supplemental electric heat exceeds the allowed rating.",
+    "packagedFirstStage": "The first heating stage lacks heat pump operation.",
+    "packagedSelection": "The recorded selection uses an incompatible equipment table.",
+    "zoneShutoff": "Supply air still flows within the reviewed temperature band.",
+    "dwellingRecovery": "The reviewed dwelling lacks qualifying outdoor air energy recovery.",
+    "sharedRecovery": "The shared ventilation system failed its separate review.",
+    "radiantFootprint": "The heated footprint exceeds the area allowance.",
+    "radiantControls": "Automatic control is absent or the selected control path failed review.",
     "garageSystems": "The garage section shares ventilation or controls with another section.",
     "garageDetection": "The garage lacks verified automatic detection or response.",
     "garageLowFlow": "The minimum achievable or programmed airflow is too high.",
@@ -551,6 +567,16 @@ INSTALLATION_CAUSES = {
 }
 
 
+ENERGY_HVAC_RULES = {
+    "packagedSupplemental",
+    "packagedFirstStage",
+    "packagedSelection",
+    "zoneShutoff",
+    "dwellingRecovery",
+    "sharedRecovery",
+    "radiantFootprint",
+    "radiantControls",
+}
 GARAGE_RULES = {
     "garageSystems",
     "garageDetection",
@@ -706,6 +732,32 @@ def explain(finding, item, sources, facts):
             f"The proposed load of {value} ± {error} N stays within the 5% increase "
             "even at the lowest supported existing load. Capacity needs a separate check."
         )
+    elif rule in ENERGY_HVAC_RULES:
+        result["why"] = failure_reason(rule, spec) if failed else finding["reason"]
+        r = facts["energyHVACReview"]
+
+        # Only include numeric leaves, never pass through a user-provided record.
+        def point(value):
+            return {name: value[name] for name in ("value", "error")}
+
+        if rule == "radiantFootprint":
+            result["maximumUpperUm2"] = spec["maximumUpperUm2"]
+            result["heatedUm2"] = point(r["heatedUm2"])
+            result["floorUm2"] = point(r["floorUm2"])
+        elif rule.startswith("packaged"):
+            result["heatBasis"] = r["heatBasis"]
+            result["coolingBtuH"] = point(r["coolingBtuH"])
+            if rule == "packagedSupplemental":
+                result["maximumUpperHeat"] = spec["maximumUpperHeat"]
+                result["supplemental"] = point(r["supplemental"])
+            else:
+                result["resistance"] = point(r["resistance"])
+        elif rule == "zoneShutoff":
+            result["supplyMlps"] = [point(q) for q in r["supplyMlps"]]
+            for k in ("heatingMK", "spaceMK", "coolingMK"):
+                result[k] = point(r[k])
+        elif rule == "dwellingRecovery":
+            result["requiredMilliCfm"] = point(r["requiredMilliCfm"])
     elif rule in GARAGE_RULES:
         result["why"] = failure_reason(rule, spec) if failed else finding["reason"]
         r = facts["garageReview"]

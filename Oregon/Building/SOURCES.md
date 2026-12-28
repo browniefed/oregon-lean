@@ -59,6 +59,23 @@ book text. Include the page, printing, date, assumptions and applicable
 corrections. Keep each question open until the referenced provision is
 available and verified.
 
+## HVAC energy review
+
+Use the [2025 Oregon amendment](https://www.oregon.gov/bcd/codes-stand/Documents/25oeesc.pdf#page=3)
+with the original change marks and the correction on page 4. In particular,
+text extraction can retain deleted conditions in E301.3(a) and (d).
+The [energy checks](README.md#hvac-energy-amendments) require separate
+authorized findings on the following questions.
+
+| Amendment | Independent evidence needed |
+| --- | --- |
+| E301.3(b) | Equipment classification and eligibility for Tables 6.8.1-1 and 6.8.1-2, heating capacity basis and existing building scope. |
+| E301.3(c) | Scope of §6.5.3.9, applicability of the ventilation design basis and operation across all active set points. |
+| E301.3(d) | Unchanged requirements of §6.5.6.1.1, required ventilation calculation and separate shared system review under §6.5.6.1.2. |
+| E301.3(e) | Actual heat distribution and the selected automatic control option under §6.4.3.3.1. |
+| E301.3(f) | Door provision, other exceptions, occupancy, building stories, use and approval evidence. |
+| E301.3(g) and (h) | The March 4, 2025 correction retains §6.6, excludes §6.6.1 and adopts §6.5.12. Verify the room classification, IT load, dedicated systems and governing edition of 90.4. |
+
 ## NEC verification
 
 On December 28, 2026 a local Codex review identified an issued 2026 NFPA 70

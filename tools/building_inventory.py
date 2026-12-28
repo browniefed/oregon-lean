@@ -18,6 +18,46 @@ AUDIT = ROOT / "audit"
 CORPUS = ROOT / "Portland/Corpus"
 
 
+ENERGY_TOPICS = {
+    "E301.3(a)": (
+        3,
+        "Review section boundaries, motor inventory, operation and OMSC 404 independently. The heating and cooling qualifier is struck out.",
+    ),
+    "E301.3(b)": (
+        3,
+        "Confirm the heating rating basis, referenced tables, existing building scope and design load.",
+    ),
+    "E301.3(c)": (
+        3,
+        "Verify parent scope and the complete sequence across all operating points.",
+    ),
+    "E301.3(d)": (
+        3,
+        "The cooling ratio sentence is struck out. Verify unchanged requirements and shared system provisions separately.",
+    ),
+    "E301.3(e)": (
+        4,
+        "Verify occupied heating footprints and the selected control path independently.",
+    ),
+    "E301.3(f)": (
+        4,
+        "Verify the base door provision and its unchanged exceptions, dwelling classification, story count, access restrictions and approval.",
+    ),
+    "E301.3(g)": (
+        4,
+        "March 4, 2025 correction adopts 6.5.12. Confirm data center classification, IT load, system scope and the applicable 90.4 review.",
+    ),
+    "E301.3(h)": (
+        4,
+        "March 4, 2025 correction retains 6.6 and excludes 6.6.1. Check the selected compliance path.",
+    ),
+    "E301.7(b)": (
+        5,
+        "Verify the project adjustments, eligible measures and incorporated footnotes.",
+    ),
+}
+
+
 def rows(name):
     with (AUDIT / name).open(encoding="utf8") as source:
         return list(csv.DictReader(source))
@@ -199,6 +239,11 @@ def inventory(request):
         )
         if area in selected:
             sources[name] = r["source"]
+            if name == "BCD 25oeesc":
+                manifest = CORPUS / "BuildingStandards" / "manifest.json"
+                energy_hash = json.loads(manifest.read_text(encoding="utf8"))[
+                    "sources"
+                ][r["source"]]
             for identifier, page in locators(name, r["text"]):
                 scope = "source-locator"
                 if name == "BCD 26oesc-table1-E" and identifier in (
@@ -242,9 +287,8 @@ def inventory(request):
                             else "Verify section scope and egress. OSSC installation checks require independent confirmation of the controlling provision."
                         ),
                     }
-                elif name == "BCD 25oeesc" and identifier in ("E301.3(a)", "E301.7(b)"):
-                    garage = identifier == "E301.3(a)"
-                    scope, page = "partial", 3 if garage else 5
+                elif name == "BCD 25oeesc" and identifier in ENERGY_TOPICS:
+                    page, gap = ENERGY_TOPICS[identifier]
                     matched = [
                         r
                         for r in checks
@@ -252,15 +296,17 @@ def inventory(request):
                         and r["provision"].startswith(identifier)
                         and r["status"] == "experimental"
                     ]
+                    if any(row["sha256"] != energy_hash for row in matched):
+                        raise ValueError(
+                            "Check OEESC source version against the rule register"
+                        )
                     topics[len(index)] = {
                         "rules": [r["rule"] for r in matched],
-                        "sha256": matched[0]["sha256"],
-                        "gap": (
-                            "Review section boundaries, motor inventory, operation and OMSC 404 independently. The heating and cooling qualifier is struck out."
-                            if garage
-                            else "Verify the project adjustments, eligible measures and incorporated footnotes."
-                        ),
+                        "sha256": energy_hash,
+                        "gap": gap,
                     }
+                    if matched:
+                        scope = "partial"
                 elif name == "BCD 25ossc-ch34-amendments":
                     # Page numbers refer to the effective April amendment.
                     # The errata for the same section have a separate entry.

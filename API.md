@@ -390,6 +390,14 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | parkingIntrusions | 2025 ORS | Count of intruding objects in one surveyed stall or aisle | objects |
 | parkingWidth | 2025 ORS | Accessible parking space width | um |
 | fireRoadWidth | 2025 OFC | Yamhill ordinary commercial access road width | um |
+| packagedSupplemental | 2025 OEESC | Supplemental electric heat rating for new packaged equipment | determination |
+| packagedFirstStage | 2025 OEESC | First heating stage on packaged equipment with qualifying resistance heat | determination |
+| packagedSelection | 2025 OEESC | Equipment selection table for qualifying resistance heating | determination |
+| zoneShutoff | 2025 OEESC | Zone supply shutoff at a reviewed operating point | determination |
+| dwellingRecovery | 2025 OEESC | Outdoor air recovery for a single nontransient dwelling | determination |
+| sharedRecovery | 2025 OEESC | Separate ventilation review of a system serving multiple dwellings | determination |
+| radiantFootprint | 2025 OEESC | Combined occupied spot heating footprint in an enclosed unconditioned space | determination |
+| radiantControls | 2025 OEESC | Automatic controls for overhead radiant spot heating | determination |
 | garageSystems | 2025 OEESC | Ventilation and control systems dedicated to each garage section | determination |
 | garageDetection | 2025 OEESC | Automatic contaminant detection and control response | determination |
 | garageLowFlow | 2025 OEESC | Achievable and programmed airflow relative to design capacity | determination |
@@ -403,6 +411,19 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | alteredCapacity | 2025 OSSC (April 2026) | Remaining gravity capacity after an alteration reduces an existing member's capacity | determination |
 | gravityLoad | 2025 OSSC (April 2026) | Proposed design gravity force on one existing element | N |
 | roofLayerWeight | 2025 OSSC (April 2026) | Second covering weight, exception cap only | milli-lb/ft2 |
+
+For [HVAC energy amendments](Oregon/Building/README.md#hvac-energy-amendments)
+use `energyHVACReview` as defined in [EnergyHVAC.lean](Oregon/Building/EnergyHVAC.lean).
+A reading has an integer `value` and absolute `error`. Direct JSON callers
+must establish the same facts as the IFC adapter, including the full
+inventory and union of occupied heating footprints. The example checks
+an area in square micrometres. The owner receives a cited correction
+without survey dimensions. Use `buildingReport` to see the maximum
+upper endpoint in `maximumUpperUm2`.
+
+```json
+{"action":"buildingNotice","facts":[{"rule":"radiantFootprint","subject":"Workshop","edition":"2025 OEESC","unit":"determination","evidenceRef":"Private survey","scopeConfirmed":true,"exceptionsCleared":true,"coverageConfirmed":true,"energyHVACReview":{"recordRef":"Private heating plan","recordConfirmed":true,"inventoryConfirmed":true,"occupiedSpot":true,"floorUm2":{"value":600000000000000,"error":0},"heatedUm2":{"value":62000000000000,"error":1000000}}}]}
+```
 
 For [garage ventilation](Oregon/Building/README.md#garage-ventilation-and-fan-power)
 supply `garageReview` from [Garage.lean](Oregon/Building/Garage.lean).

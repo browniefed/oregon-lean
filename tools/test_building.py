@@ -9,7 +9,7 @@ import unittest
 from pathlib import Path
 
 import opsc_locators
-from building_ifc import extract, review
+from building_ifc import extract, rectangle_union, review
 from building_report import ADVICE, ISSUE, notices_only
 from law import query
 
@@ -101,6 +101,217 @@ class Building(unittest.TestCase):
                 )
                 expected.append(result)
         self.assertEqual(statuses(cases), expected)
+
+    def test_heated_union(self):
+        # Independently count cells on a small grid. Test every subset,
+        # including disjoint, nested and multiply overlapping footprints.
+        from fractions import Fraction
+
+        rects = [
+            (-3, 2, -2, 2),
+            (0, 4, -1, 5),
+            (1, 2, 0, 1),
+            (-3, 2, 2, 3),
+            (0, 1, -5, -4),
+            (2, 5, 1, 4),
+            (-3, 2, -2, 2),
+        ]
+        for mask in range(1 << len(rects)):
+            cells, spans = set(), []
+            for index, rect in enumerate(rects):
+                if mask & (1 << index):
+                    x0, x1, y0, y1 = rect
+                    cells.update((x, y) for x in range(x0, x1) for y in range(y0, y1))
+                    spans.append(tuple(Fraction(v, 3) for v in rect))
+            self.assertEqual(rectangle_union(spans), Fraction(len(cells), 9))
+
+    def test_hvac_energy(self):
+        outside = "inapplicable"
+
+        def reading(v, e=0):
+            return {"value": v, "error": e, "extra": "PRIVATE"}
+
+        area = 500 * 304800**2
+        common = {
+            "recordRef": "PRIVATE",
+            "recordConfirmed": True,
+            "inventoryConfirmed": True,
+            "newBuilding": True,
+            "coolingBtuH": reading(240999),
+            "basisConfirmed": True,
+            "heatBasis": "Btu/h",
+            "supplemental": reading(21500),
+            "resistance": reading(21501),
+            "pumpFirst": True,
+            "selectionTable": "6.8.1-1",
+            "uses621": True,
+            "heatingMK": reading(292150),
+            "coolingMK": reading(296150),
+            "spaceMK": reading(294150),
+            "supplyMlps": [reading(0), reading(0)],
+            "nontransient": True,
+            "dwellings": 1,
+            "requiredMilliCfm": reading(60001),
+            "recoveryUnits": 1,
+            "outdoorRecovery": True,
+            "occupiedSpot": True,
+            "heatedUm2": reading(area),
+            "floorUm2": reading(10 * area),
+            "automatic": True,
+            "controlPath": "6.4.3.3.1(c)",
+            "controlVerified": True,
+        }
+        cases, expected = [], []
+
+        def add(rule, state, **updates):
+            cases.append(
+                {
+                    "rule": rule,
+                    "subject": "PRIVATE",
+                    "unit": "determination",
+                    "edition": "2025 OEESC",
+                    "evidenceRef": "PRIVATE",
+                    "measured": 1,
+                    "uncertainty": 0,
+                    "scopeConfirmed": True,
+                    "coverageConfirmed": True,
+                    "exceptionsCleared": True,
+                    "energyHVACReview": dict(common, **updates),
+                }
+            )
+            expected.append(state)
+
+        locators = query(
+            {"action": "buildingInventory", "discipline": "energy", "prefix": "E301.3"}
+        )["locators"]
+        rules = []
+        for letter in "bcde":
+            item = next(x for x in locators if x["identifier"] == f"E301.3({letter})")
+            self.assertEqual(item["page"], 4 if letter == "e" else 3)
+            self.assertEqual(item["scope"], "partial")
+            rules.extend(item["rules"])
+        self.assertEqual(len(rules), 8)
+        for letter in "fgh":
+            pending = next(
+                x for x in locators if x["identifier"] == f"E301.3({letter})"
+            )
+            self.assertEqual(
+                (pending["page"], pending["scope"], pending["rules"]),
+                (4, "source-locator", []),
+            )
+            if letter in "gh":
+                self.assertIn("March 4, 2025", pending["gap"])
+        for rule in rules:
+            add(rule, MISSING, recordConfirmed=False)
+            add(rule, MISSING, inventoryConfirmed=None)
+            add(rule, MISSING, recordRef=" ")
+            add(rule, MISSING)
+            cases[-1]["coverageConfirmed"] = False
+            add(rule, REVIEW)
+            cases[-1]["edition"] = "PRIVATE"
+        for r in ("packagedSupplemental", "packagedFirstStage", "packagedSelection"):
+            add(r, outside, coolingBtuH=reading(241000))
+            add(r, REVIEW, coolingBtuH=reading(240999, 1))
+            add(r, REVIEW, newBuilding=False)
+            add(r, MISSING, basisConfirmed=False)
+            add(r, REVIEW, heatBasis="PRIVATE")
+        for basis, limit in (("W", 6000), ("Btu/h", 21500)):
+            for delta, err, sup, stage in (
+                (0, 0, MET, outside),
+                (1, 1, REVIEW, REVIEW),
+                (1, 0, FAIL, MET),
+                (-1, 1, MET, outside),
+            ):
+                add(
+                    "packagedSupplemental",
+                    sup,
+                    heatBasis=basis,
+                    supplemental=reading(limit + delta, err),
+                )
+                add(
+                    "packagedFirstStage",
+                    stage,
+                    heatBasis=basis,
+                    resistance=reading(limit + delta, err),
+                )
+        add("packagedFirstStage", FAIL, pumpFirst=False)
+        add("packagedFirstStage", MISSING, pumpFirst=None)
+        add("packagedSupplemental", outside, selectionTable="6.8.1-2")
+        add("packagedSelection", MET, selectionTable="6.8.1-2")
+        add("packagedSelection", FAIL)
+        add("packagedSelection", REVIEW, selectionTable="PRIVATE")
+        z = "zoneShutoff"
+        add(z, MET)
+        add(z, outside, uses621=False)
+        add(z, MISSING, supplyMlps=[])
+        add(z, REVIEW, supplyMlps=[reading(0, 1)])
+        add(z, FAIL, supplyMlps=[reading(0), reading(2, 1)])
+        for t, e, s in [
+            (292149, 0, outside),
+            (292150, 0, REVIEW),
+            (292151, 1, REVIEW),
+            (296149, 0, MET),
+            (296150, 0, REVIEW),
+            (296151, 0, outside),
+        ]:
+            add(z, s, spaceMK=reading(t, e))
+        add(z, REVIEW, heatingMK=reading(296151))
+        d = "dwellingRecovery"
+        add(d, MET)
+        add(d, FAIL, outdoorRecovery=False)
+        add(d, FAIL, outdoorRecovery=None, recoveryUnits=0)
+        add(d, REVIEW, recoveryUnits=0)
+        add(d, REVIEW, requiredMilliCfm=reading(60001, 1))
+        add(d, outside, requiredMilliCfm=reading(60000))
+        add(d, outside, nontransient=False)
+        add(d, outside, dwellings=2)
+        add("sharedRecovery", outside)
+        add("sharedRecovery", MISSING, dwellings=2)
+        add("sharedRecovery", FAIL, dwellings=2, sharedVerified=False)
+        add(
+            "sharedRecovery",
+            MET,
+            dwellings=2,
+            sharedVerified=True,
+            requiredMilliCfm=None,
+        )
+        for f, limit in (
+            (area * 3, area),
+            (area * 10, area),
+            (area * 20 + 9, area * 2),
+        ):
+            for delta, error, s in (
+                (0, 0, MET),
+                (0, 1, REVIEW),
+                (1, 0, FAIL),
+                (1, 1, REVIEW),
+            ):
+                add(
+                    "radiantFootprint",
+                    s,
+                    floorUm2=reading(f),
+                    heatedUm2=reading(limit + delta, error),
+                )
+        add(
+            "radiantFootprint",
+            REVIEW,
+            floorUm2=reading(area * 20, 1),
+            heatedUm2=reading(area * 2),
+        )
+        add("radiantControls", MET)
+        add("radiantControls", FAIL, automatic=False, controlVerified=None)
+        add("radiantControls", REVIEW, controlPath="PRIVATE")
+        add("radiantControls", MISSING, controlVerified=None)
+        add("radiantControls", FAIL, controlVerified=False)
+        for action in ("buildingReport", "buildingNotice"):
+            result = query({"action": action, "facts": cases})
+            self.assertNotIn("PRIVATE", json.dumps(result))
+            self.assertEqual([x["status"] for x in result["findings"]], expected)
+            if action == "buildingNotice":
+                self.assertNotRegex(
+                    json.dumps(result),
+                    r"6000|21500|maximumUpper|294150|heatedUm2|heatBasis",
+                )
 
     def test_garage_energy(self):
         cases, expected = [], []
@@ -4500,7 +4711,7 @@ class Building(unittest.TestCase):
             registry = [
                 row for row in csv.DictReader(f) if row["status"] == "experimental"
             ]
-        self.assertEqual(len(registry), 179)
+        self.assertEqual(len(registry), 187)
         self.assertEqual(set(ADVICE), {r["rule"] for r in registry})
         examples = [{"rule": row["rule"], "subject": "inventory"} for row in registry]
         result = query({"action": "building", "facts": examples})
@@ -7249,6 +7460,85 @@ END-""",
         self.assertEqual(
             statuses(cases), [MET, REVIEW, FAIL, FAIL, MISSING, MISSING, MET, MISSING]
         )
+
+    def test_ifc_hvac_energy(self):
+        path = DATA / "energy-hvac.ifc"
+        src = path.read_text()
+        self.manifest = json.loads(path.with_suffix(".json").read_text())
+        surveys = self.manifest["energyHVACReviews"]
+        facts, detail = self.changed(src)
+        self.assertEqual(len(detail["energyHVACReviews"]["zone"][DUCT]["outlets"]), 2)
+        self.assertEqual(
+            facts[7]["energyHVACReview"]["heatedUm2"]["value"], 60000000000000
+        )
+        for qualitative in (True, False):
+            result = review(
+                path,
+                self.manifest,
+                qualitative=qualitative,
+                findings_only=not qualitative,
+            )
+            rows = result["findings"]
+            self.assertEqual(
+                [r["status"] for r in rows],
+                [MISSING, MET, FAIL, FAIL, FAIL, MET, "inapplicable", MET, MET],
+            )
+            self.assertNotIn("PRIVATE", json.dumps(result))
+            self.assertNotIn(HVAC, json.dumps(result))
+            if not qualitative:
+                self.assertEqual(rows[7]["maximumUpperUm2"], 60000000000000)
+                self.assertEqual(rows[1]["maximumUpperHeat"], 6000)
+                self.assertEqual(rows[4]["supplyMlps"][1]["value"], 15)
+            else:
+                self.assertNotRegex(
+                    json.dumps(result), r"6000|240999|60001|maximumUpper"
+                )
+        cases, expected = [], []
+
+        def check(idx, state, old=None, new=None):
+            if old:
+                self.assertIn(old, src)
+            qs, _ = self.changed(src.replace(old, new) if old else src)
+            cases.append(qs[idx])
+            expected.append(state)
+
+        check(1, FAIL, "IFCINTEGER(6000)", "IFCINTEGER(6001)")
+        check(1, MISSING, "SupplementalW", "SupplementalBtuH")
+        check(1, MISSING, "IFCINTEGER(6000)", "IFCREAL(6000.)")
+        check(1, MISSING, "PRIVATE-HEAT", "UNVERIFIED")
+        check(2, "inapplicable", "IFCINTEGER(6001)", "IFCINTEGER(6000)")
+        check(3, MET, "6.8.1-1", "6.8.1-2")
+        check(4, MISSING, "(#40,#50),$,#130", "(#40),$,#130")
+        check(4, MISSING, "#130,(#30)", "#130,(#30,#70)")
+        check(4, REVIEW, "IFCINTEGER(15)", "IFCINTEGER(0)")
+        surveys["zone"][DUCT]["outletErrorsMlps"][str(50).zfill(22)] = 0
+        check(4, MET, "IFCINTEGER(15)", "IFCINTEGER(0)")
+        check(
+            4,
+            MISSING,
+            "#242=IFCPROPERTYSINGLEVALUE('RecordRef',$,IFCIDENTIFIER('PRIVATE-ZONE')",
+            "#242=IFCPROPERTYSINGLEVALUE('RecordRef',$,IFCIDENTIFIER('WRONG')",
+        )
+        check(5, "inapplicable", "IFCINTEGER(60001)", "IFCINTEGER(60000)")
+        check(
+            5,
+            FAIL,
+            "'OutdoorRecovery',$,IFCBOOLEAN(.T.)",
+            "'OutdoorRecovery',$,IFCBOOLEAN(.F.)",
+        )
+        check(5, MISSING, "#140,(#60)", "#140,(#60,#70)")
+        surveys["dwelling"][str(60).zfill(22)]["air"]["sections"].append(
+            str(70).zfill(22)
+        )
+        check(5, "inapplicable", "#140,(#60)", "#140,(#60,#70)")
+        check(6, MISSING, "#140,(#60)", "#140,(#60,#70)")
+        check(7, FAIL, "4000.,0.,0.", "4001.,0.,0.")
+        check(7, MISSING, "4000.,0.,0.", "7000.,0.,0.")
+        check(7, MISSING, "(#100,#110)", "(#100)")
+        check(7, MET, "4000.,0.,0.", "0.,0.,0.")
+        check(8, FAIL, "'Automatic',$,IFCBOOLEAN(.T.)", "'Automatic',$,IFCBOOLEAN(.F.)")
+        check(8, REVIEW, "6.4.3.3.1(b)", "unknown")
+        self.assertEqual(statuses(cases), expected)
 
     def test_ifc_garage_energy(self):
         path = DATA / "garage.ifc"

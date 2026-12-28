@@ -9,7 +9,7 @@ import Oregon.Building.Mechanical
 import Oregon.Building.ServiceAccess
 import Oregon.Building.Interfaces
 import Oregon.Building.Repair
-import Oregon.Building.Garage
+import Oregon.Building.EnergyHVAC
 import Oregon.Building.Guard
 import Oregon.Building.Parking
 import Oregon.Building.MechanicalRecord
@@ -67,6 +67,7 @@ inductive Rule where
   | parkingCount | parkingVanCount | parkingReservedCount
   | parkingAisleWidth | parkingAisleSide | parkingIntrusions
   | snowRepair | criticalRepair | gravityRetrofit | alteredCapacity
+  | packagedSupplemental | packagedFirstStage | packagedSelection | zoneShutoff | dwellingRecovery | sharedRecovery | radiantFootprint | radiantControls
   | garageSystems | garageDetection | garageLowFlow | garageFanPower | garageMechanical
   | officeCredits | energyCredits | roofLayerWeight | gravityLoad
   deriving FromJson, ToJson, DecidableEq, Repr
@@ -595,6 +596,30 @@ def spec : Rule → Spec
     "Vertical clearance over a straight Yamhill commercial fire access route, customary basis",
     "Width, local modifications, special apparatus, turns and alternative approvals",
     "um", inches 162, false⟩
+  | .packagedSupplemental => ⟨"2025 OEESC", "E301.3(b)",
+    "Supplemental electric heat rating for new packaged equipment",
+    "Table eligibility, existing buildings and equipment efficiency", "determination", 1, false⟩
+  | .packagedFirstStage => ⟨"2025 OEESC", "E301.3(b)",
+    "First heating stage on packaged equipment with qualifying resistance heat",
+    "Field performance, other stages and existing buildings", "determination", 1, false⟩
+  | .packagedSelection => ⟨"2025 OEESC", "E301.3(b)",
+    "Equipment selection table for qualifying resistance heating",
+    "Contents of referenced tables, efficiency and existing buildings", "determination", 1, false⟩
+  | .zoneShutoff => ⟨"2025 OEESC", "E301.3(c)",
+    "Zone supply shutoff at a reviewed operating point",
+    "Other operating conditions, control sequence coverage and applicable ventilation safeguards", "determination", 1, false⟩
+  | .dwellingRecovery => ⟨"2025 OEESC", "E301.3(d)",
+    "Outdoor air recovery for a single nontransient dwelling",
+    "Recovery efficiency, other ventilation requirements and shared systems", "determination", 1, false⟩
+  | .sharedRecovery => ⟨"2025 OEESC", "E301.3(d)",
+    "Separate ventilation review of a system serving multiple dwellings",
+    "Independent calculations under the referenced shared system provision", "determination", 1, false⟩
+  | .radiantFootprint => ⟨"2025 OEESC", "E301.3(e)",
+    "Combined occupied spot heating footprint in an enclosed unconditioned space",
+    "Field heat distribution, comfort and independent occupancy classification", "determination", 1, false⟩
+  | .radiantControls => ⟨"2025 OEESC", "E301.3(e)",
+    "Automatic controls for overhead radiant spot heating",
+    "Independent verification of the referenced automatic control options", "determination", 1, false⟩
   | .garageSystems => ⟨"2025 OEESC", "E301.3(a)",
     "Ventilation and control systems dedicated to each garage section",
     "Boundary classification, shared equipment outside the export and other mechanical requirements", "determination", 1, false⟩
@@ -731,6 +756,7 @@ structure Facts where
   probeUm : Option Nat := none
   adaFacility : Option ADA.Facility := none
   adaBay : Option ADA.Bay := none
+  energyHVACReview : Option EnergyHVAC.Record := none
   garageReview : Option Garage.Record := none
   repairReview : Option Repair.Record := none
   interfaceReview : Option Interfaces.Record := none
@@ -1130,6 +1156,24 @@ def adaFacts (f : Facts) : Facts :=
     | .adaSignHeight => b.signErrorUm
     | _ => some 0
   { f with measured := n, uncertainty := e }
+
+def Rule.energyHVACKind : Rule → Option EnergyHVAC.Check
+  | .packagedSupplemental => some .supplemental
+  | .packagedFirstStage => some .firstStage
+  | .packagedSelection => some .selection
+  | .zoneShutoff => some .shutoff
+  | .dwellingRecovery => some .recovery
+  | .sharedRecovery => some .shared
+  | .radiantFootprint => some .spotArea
+  | .radiantControls => some .spotControl
+  | _ => none
+
+def energyHVACResult (f : Facts) : Option Equipment.Finding := do
+  EnergyHVAC.evaluate (← f.rule.energyHVACKind) (← f.energyHVACReview)
+
+def energyHVACFacts (f : Facts) : Facts :=
+  if f.rule.energyHVACKind.isNone then f
+  else { f with measured := (energyHVACResult f).bind Equipment.Finding.value, uncertainty := some 0 }
 
 def Rule.garageKind : Rule → Option Garage.Check
   | .garageSystems => some .separation
@@ -2211,6 +2255,19 @@ def adaStop (f : Facts) : Option (Stop × String) := Id.run do
     return some (.review, "Use values derived from the federal survey.")
   return none
 
+def energyHVACStop (f : Facts) : Option (Stop × String) := Id.run do
+  if f.rule.energyHVACKind.isNone then return none
+  if f.coverageConfirmed != some true then
+    return some (.missing, "Verify the complete HVAC inventory.")
+  match energyHVACResult f with
+  | none => return some (.missing, "Complete the equipment, system and review evidence for this check.")
+  | some (.outside reason) => return some (.outside, reason)
+  | some (.review reason) => return some (.review, reason)
+  | some result =>
+    if result.value != f.measured || f.uncertainty != some 0 then
+      return some (.review, "Use the determination derived from the HVAC evidence.")
+    return none
+
 def garageStop (f : Facts) : Option (Stop × String) := Id.run do
   if f.rule.garageKind.isNone then return none
   if f.coverageConfirmed != some true then
@@ -2658,6 +2715,7 @@ def preflight (f : Facts) : Option (Stop × String) :=
   else if f.exceptionsCleared != some true then
     some (.review, "Possible exception or alternate method.")
   else if (adaStop f).isSome then adaStop f
+  else if (energyHVACStop f).isSome then energyHVACStop f
   else if (garageStop f).isSome then garageStop f
   else if (repairStop f).isSome then repairStop f
   else if (interfaceStop f).isSome then interfaceStop f
@@ -2794,8 +2852,11 @@ def report (facts : Array Facts) : Except String Json := do
     let f := pipeFacts (equipmentFacts (electricalFacts (adaFacts (recordFacts f))))
     let f := interfaceFacts (accessFacts (installationFacts (locationFacts (structureFacts f))))
     let f := garageFacts (repairFacts (hydrogenFacts (guardFacts (pitFacts (elevationFacts f)))))
+    let f := energyHVACFacts f
     let (status, reason) := evaluate f
-    let reason := if f.rule.garageKind.isSome && (status == conditionMet || status == conditionFailed) then
+    let reason := if f.rule.energyHVACKind.isSome && (status == conditionMet || status == conditionFailed) then
+      ((energyHVACResult f).map Equipment.Finding.reason).getD reason
+    else if f.rule.garageKind.isSome && (status == conditionMet || status == conditionFailed) then
       ((garageResult f).map Equipment.Finding.reason).getD reason
     else if f.rule.repairCheck && (status == conditionMet || status == conditionFailed) then
       ((repairResult f).map Equipment.Finding.reason).getD reason
@@ -2817,7 +2878,7 @@ def report (facts : Array Facts) : Except String Json := do
       toJson (spec f.rule) else toJson (selectedSpec f)
     let hideSurvey := (f.rule.pipeCheck || f.rule == Rule.applianceService || f.rule.elevation ||
       f.rule.pitCheck || f.rule.guardCheck || f.rule.hydrogenCheck || f.rule.recordCheck ||
-      f.rule.garageKind.isSome || f.rule.repairCheck || f.rule.interfaceKind.isSome || f.rule.serviceAccess || f.rule.installationCheck || f.rule.locationCheck || f.rule.structureCheck || f.rule.equipmentCheck || f.rule.exitDevice || f.rule.lightRecord || f.rule.adaBay || f.rule.adaCountCheck) && (gate f).isSome
+      f.rule.energyHVACKind.isSome || f.rule.garageKind.isSome || f.rule.repairCheck || f.rule.interfaceKind.isSome || f.rule.serviceAccess || f.rule.installationCheck || f.rule.locationCheck || f.rule.structureCheck || f.rule.equipmentCheck || f.rule.exitDevice || f.rule.lightRecord || f.rule.adaBay || f.rule.adaCountCheck) && (gate f).isSome
     let metadata := if hideSurvey || ((f.rule.protection || f.rule.loftCheck || f.rule.pdxFire || f.rule.grade || f.rule == Rule.escapeOpenings) && (gate f).isSome) ||
         (cleanoutStop f).isSome || (f.rule.limited && (specialSpaceStop f).isSome) ||
         (f.rule == Rule.dedicatedHeight && (dedicatedStop f).isSome) ||
@@ -2828,6 +2889,17 @@ def report (facts : Array Facts) : Except String Json := do
         (f.rule == Rule.parkingAisleWidth && f.vanAisle.isNone) ||
         (f.rule.lotCheck && (f.lot.isNone || (parkingStop f).isSome)) then
       metadata.setObjVal! "limit" Json.null else metadata
+    let metadata := match f.rule.energyHVACKind, f.energyHVACReview with
+      | some k, some r =>
+        if status == conditionMet || status == conditionFailed then
+          match k with
+          | .spotArea => metadata.setObjVal! "maximumUpperUm2"
+              (toJson (r.floorUm2.map fun (x : Garage.Reading) => EnergyHVAC.spotLimit x.low))
+          | .supplemental => metadata.setObjVal! "maximumUpperHeat"
+              (toJson (r.heatBasis.bind EnergyHVAC.heatLimit))
+          | _ => metadata
+        else metadata
+      | _, _ => metadata
     let metadata := match f.rule.garageKind, f.garageReview with
       | some k, some r =>
         let metadata := if status == conditionMet || status == conditionFailed then

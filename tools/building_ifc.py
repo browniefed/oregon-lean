@@ -1158,7 +1158,7 @@ GARAGE_RULES = (
     "garageMechanical",
 )
 AIR_TYPES = {"VENTILATION", "EXHAUST"}
-GARAGE_ERRORS = (KeyError, ValueError, TypeError, AttributeError, IndexError)
+VENTILATION_ERRORS = (KeyError, ValueError, TypeError, AttributeError, IndexError)
 
 
 def garage_measurements(obj, project, errors, trace, flow=False):
@@ -1222,7 +1222,7 @@ def garage_measurements(obj, project, errors, trace, flow=False):
     return readings
 
 
-def garage_system(space, system_id, kinds, expected, trace):
+def distribution_system(space, system_id, kinds, expected, trace):
     systems = [
         rel.RelatingSystem
         for rel in space.ServicedBySystems
@@ -1231,7 +1231,7 @@ def garage_system(space, system_id, kinds, expected, trace):
     ]
     require(
         len(systems) == 1 and systems[0].GlobalId == system_id == expected["system"],
-        "verify the nominated garage system",
+        "verify the nominated distribution system",
     )
     system = systems[0]
     served = [s for rel in system.ServicesBuildings for s in rel.RelatedBuildings]
@@ -1248,7 +1248,7 @@ def garage_system(space, system_id, kinds, expected, trace):
         )
     require(
         all(s.is_a("IfcSpace") for s in served),
-        "use one space per reviewed garage section",
+        "use one space per reviewed section or unit",
     )
     for member in members:
         require(
@@ -1264,6 +1264,254 @@ def garage_system(space, system_id, kinds, expected, trace):
         ]
         require(memberships == [system], "resolve overlapping equipment assignments")
     return system, members, len(served)
+
+
+ENERGY_PROFILES = {
+    "packaged": (
+        "IfcUnitaryEquipment",
+        "OregonPackagedHeat",
+        ("packagedSupplemental", "packagedFirstStage", "packagedSelection"),
+        {
+            "NewBuilding": "IfcBoolean",
+            "HeatBasis": "IfcLabel",
+            "SelectionTable": "IfcLabel",
+            "PumpFirst": "IfcBoolean",
+        },
+        (
+            "CoolingBtuH",
+            "SupplementalBtuH",
+            "ResistanceBtuH",
+            "SupplementalW",
+            "ResistanceW",
+        ),
+    ),
+    "zone": (
+        "IfcSpace",
+        "OregonZoneTest",
+        ("zoneShutoff",),
+        {"Uses621": "IfcBoolean", "SystemId": "IfcIdentifier"},
+        ("HeatingMK", "CoolingMK", "SpaceMK"),
+    ),
+    "dwelling": (
+        "IfcSpace",
+        "OregonDwellingVentilation",
+        ("dwellingRecovery", "sharedRecovery"),
+        {
+            "Nontransient": "IfcBoolean",
+            "SystemId": "IfcIdentifier",
+            "OutdoorRecovery": "IfcBoolean",
+            "SharedVerified": "IfcBoolean",
+        },
+        ("RequiredMilliCfm",),
+    ),
+    "radiant": (
+        "IfcSpace",
+        "OregonRadiantReview",
+        ("radiantFootprint", "radiantControls"),
+        {
+            "OccupiedSpot": "IfcBoolean",
+            "Automatic": "IfcBoolean",
+            "ControlPath": "IfcLabel",
+            "ControlVerified": "IfcBoolean",
+        },
+        (),
+    ),
+}
+
+
+def energy_point(value, error):
+    require(
+        type(error) is int and error >= 0,
+        "confirm absolute error for each rating or measurement",
+    )
+    return {"value": int(value), "error": error + int(value != int(value))}
+
+
+def rectangle_union(rects):
+    """Exact area of a union of axis-aligned rectangles in the space frame."""
+    xs = sorted({edge for x0, x1, _, _ in rects for edge in (x0, x1)})
+    area = 0
+    for index, left in enumerate(xs[:-1]):
+        right = xs[index + 1]
+        intervals = sorted(
+            (a, b) for x0, x1, a, b in rects if x0 <= left and x1 >= right
+        )
+        top = None
+        for a, b in intervals:
+            start = a if top is None else max(a, top)
+            if b > start:
+                area += (right - left) * (b - start)
+                top = b
+    return area
+
+
+def radiant_survey(space, a, scale, context, trace):
+    floor = box(space, scale, context)
+    w, d = floor[4:6]
+    zones = [z for rel in space.IsDecomposedBy for z in rel.RelatedObjects]
+    ids = [z.GlobalId for z in zones]
+    require(
+        ids
+        and len(set(ids)) == len(ids)
+        and isinstance(a["spots"], list)
+        and sorted(ids) == sorted(a["spots"]),
+        "confirm all occupied spot footprints",
+    )
+    rects = []
+    for z in zones:
+        require(
+            z.is_a("IfcSpace")
+            and z.PredefinedType == "USERDEFINED"
+            and z.ObjectType == "RadiantSpot"
+            and not z.IsDecomposedBy,
+            "expected leaf radiant spot spaces",
+        )
+        x, y, dz, width, depth, height = local_box(floor, box(z, scale, context))
+        require(
+            dz == 0
+            and height <= floor[6]
+            and 2 * abs(x) + width <= w
+            and 2 * abs(y) + depth <= d,
+            "verify heating footprint within the common floor",
+        )
+        rects.append((x - width / 2, x + width / 2, y - depth / 2, y + depth / 2))
+    trace["rectanglesUm"] = {
+        guid: list(map(str, rect)) for guid, rect in zip(ids, rects)
+    }
+    return {
+        "floorUm2": energy_point(w * d, a["errors"]["FloorUm2"]),
+        "heatedUm2": energy_point(rectangle_union(rects), a["errors"]["HeatedUm2"]),
+    }
+
+
+def ventilation_sample(parts, count, a, trace):
+    require(count == 1, "use a dedicated zone supply system for the sample")
+    terminals = {q.GlobalId: q for q in parts if q.is_a("IfcAirTerminal")}
+    errors = a["outletErrorsMlps"]
+    require(
+        terminals and isinstance(errors, dict) and set(terminals) == set(errors),
+        "confirm every supply outlet",
+    )
+    flows = []
+    for guid, outlet in sorted(terminals.items()):
+        reading, _ = inspection_record(
+            outlet,
+            "OregonSupplySample",
+            a["recordRef"],
+            {"FlowMlps": "IfcInteger"},
+            trace.setdefault(guid, {}),
+        )
+        flows.append(energy_point(reading["flowMlps"], errors[guid]))
+    return flows
+
+
+def energy_hvac_reviews(entries, model, products, scale, context, confirmed):
+    facts, details = [], {}
+    if not entries:
+        return facts, details
+    require(
+        isinstance(entries, dict) and set(entries) <= ENERGY_PROFILES.keys(),
+        "unknown energy review",
+    )
+    systems = model.by_type("IfcDistributionSystem")
+    ids = {s.GlobalId for s in systems}
+    require(
+        all(ids) and len(ids) == len(systems) and not ids.intersection(products),
+        "verify unique distribution system identifiers",
+    )
+    for profile, (kind, pset, rules, fields, points) in ENERGY_PROFILES.items():
+        if profile not in entries:
+            continue
+        group = entries[profile]
+        require(
+            isinstance(group, dict) and group,
+            "identify the subjects of the energy review",
+        )
+        details[profile] = {}
+        for guid, a in sorted(group.items()):
+            obj = products.get(guid)
+            require(
+                obj is not None and obj.is_a(kind), "verify energy subject and IFC type"
+            )
+            trace = details[profile][guid] = {}
+            try:
+                r, _ = inspection_record(
+                    obj,
+                    pset,
+                    a["recordRef"],
+                    dict(fields, **dict.fromkeys(points, "IfcInteger")),
+                    trace,
+                )
+                for name in points:
+                    key = name[0].lower() + name[1:]
+                    if key not in r:
+                        continue
+                    v = r.pop(key)
+                    if name.startswith(("Supplemental", "Resistance")):
+                        suffix = {"Btu/h": "BtuH", "W": "W"}[r["heatBasis"]]
+                        require(
+                            name.endswith(suffix), "inconsistent heating rating units"
+                        )
+                        key = key[: -len(suffix)]
+                    r[key] = energy_point(v, a["errors"][name])
+                if profile == "packaged":
+                    require(
+                        a["heatBasis"] == r["heatBasis"],
+                        "reconcile the heating rating basis",
+                    )
+                    r["basisConfirmed"] = a.get("basisConfirmed")
+                elif profile == "radiant":
+                    try:
+                        r.update(radiant_survey(obj, a, scale, context, trace))
+                    except VENTILATION_ERRORS as exc:
+                        trace["surveyProblem"] = str(exc)
+                else:
+                    _, parts, count = distribution_system(
+                        obj,
+                        r.pop("systemId"),
+                        {"VENTILATION"},
+                        a["air"],
+                        trace.setdefault("air", {}),
+                    )
+                    require(
+                        all(
+                            m.is_a()
+                            in {
+                                "IfcFan",
+                                "IfcDuctSegment",
+                                "IfcDuctFitting",
+                                "IfcDamper",
+                                "IfcAirTerminal",
+                                "IfcAirToAirHeatRecovery",
+                            }
+                            for m in parts
+                        ),
+                        "resolve unsupported ventilation equipment",
+                    )
+                    if profile == "zone":
+                        r["supplyMlps"] = ventilation_sample(
+                            parts, count, a, trace.setdefault("outlets", {})
+                        )
+                    else:
+                        # Reviewer confirms one complete space per dwelling and all
+                        # recovery devices are individually represented.
+                        r["dwellings"] = count
+                        r["recoveryUnits"] = sum(
+                            1 for m in parts if m.is_a("IfcAirToAirHeatRecovery")
+                        )
+            except VENTILATION_ERRORS as exc:
+                trace["problem"] = str(exc)
+                r = {}
+            r.update(
+                recordConfirmed=a.get("recordConfirmed"),
+                inventoryConfirmed=a.get("inventoryConfirmed"),
+                recordRef=a.get("recordRef"),
+            )
+            for rule in rules:
+                fact = base_fact(a, guid, rule, "determination", confirmed)
+                fact["energyHVACReview"] = r
+                facts.append(fact)
+    return facts, details
 
 
 def garage_fans(members, refs, project, trace):
@@ -1292,7 +1540,7 @@ def garage_fans(members, refs, project, trace):
         )
         try:
             item.update(garage_measurements(fan, project, a["errorsMilliW"], detail))
-        except GARAGE_ERRORS as exc:
+        except VENTILATION_ERRORS as exc:
             detail["powerProblem"] = str(exc)
         ratings.append(item)
     return fans, ratings
@@ -1366,7 +1614,7 @@ def garage_reviews(entries, model, products, project, confirmed):
             record, _ = inspection_record(
                 space, "OregonGarageReview", a.get("recordRef"), fields, trace
             )
-            air, parts, record["airSections"] = garage_system(
+            air, parts, record["airSections"] = distribution_system(
                 space,
                 record.pop("airSystemId"),
                 AIR_TYPES,
@@ -1382,10 +1630,10 @@ def garage_reviews(entries, model, products, project, confirmed):
                         air, project, a["errorsMlps"], trace["air"], flow=True
                     )
                 )
-            except GARAGE_ERRORS as exc:
+            except VENTILATION_ERRORS as exc:
                 trace["flowProblem"] = str(exc)
             try:
-                _, devices, record["controlSections"] = garage_system(
+                _, devices, record["controlSections"] = distribution_system(
                     space,
                     record.pop("controlSystemId"),
                     {"CONTROL"},
@@ -1396,9 +1644,9 @@ def garage_reviews(entries, model, products, project, confirmed):
                     fans, devices, trace.setdefault("links", {})
                 )
                 record["controlsLinked"] = True
-            except GARAGE_ERRORS as exc:
+            except VENTILATION_ERRORS as exc:
                 trace["controlProblem"] = str(exc)
-        except GARAGE_ERRORS as exc:
+        except VENTILATION_ERRORS as exc:
             trace["problem"] = str(exc)
             record = {}
         record.update(
@@ -5966,6 +6214,7 @@ def extract(path, assertions):
         or rooms
         or assertions.get("adaFacilities")
         or assertions.get("adaAisles")
+        or assertions.get("energyHVACReviews")
         or assertions.get("garageReviews")
         or assertions.get("repairReviews")
         or assertions.get("interfaceReviews")
@@ -6113,6 +6362,10 @@ def extract(path, assertions):
         assertions.get("garageReviews", {}), model, by_id, project, confirmed
     )
     facts.extend(garage)
+    energy, energy_details = energy_hvac_reviews(
+        assertions.get("energyHVACReviews", {}), model, by_id, scale, context, confirmed
+    )
+    facts.extend(energy)
     repairs, repair_details = repair_reviews(
         assertions.get("repairReviews", {}), by_id, project, confirmed
     )
@@ -6293,6 +6546,7 @@ def extract(path, assertions):
         "sleepingLofts": loft_details,
         "mechanicalRecords": record_details,
         "equipmentReviews": inspection_details,
+        "energyHVACReviews": energy_details,
         "garageReviews": garage_details,
         "repairReviews": repair_details,
         "interfaceReviews": interface_details,
