@@ -21,6 +21,7 @@ independently approved.
 
 ## Finding provisions and source gaps
 
+See the [offline source checklist](SOURCES.md) for the files needed next.
 Use the [edition inventory](../../audit/building-editions.csv) and the
 `buildingInventory` action in the [API](../../API.md#building-checks).
 The December 28, 2026 inventory references the checked-in October OAR

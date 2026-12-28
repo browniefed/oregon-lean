@@ -131,6 +131,35 @@ class Building(unittest.TestCase):
         )
         self.assertEqual([r["spec"]["limit"] for r in result[-4:]], [None] * 4)
 
+    @unittest.skipUnless(importlib.util.find_spec("fitz"), "optional PDF dependency")
+    def test_local_intake(self):
+        import fitz
+        from building_intake import extract_pdf
+
+        with tempfile.TemporaryDirectory() as folder:
+            out = Path(folder)
+            path = out / "fixture.pdf"
+            with fitz.open() as book:
+                book.new_page().insert_text((50, 50), "Test heading")
+                book.new_page()
+                book.save(path)
+                book.save(
+                    out / "locked.pdf",
+                    encryption=fitz.PDF_ENCRYPT_AES_256,
+                    owner_pw="fixture",
+                    permissions=fitz.PDF_PERM_PRINT,
+                )
+            result = extract_pdf(path, out)
+            self.assertEqual(result["sparsePages"], [1, 2])
+            target = out / (hashlib.sha256(path.read_bytes()).hexdigest() + ".jsonl")
+            first, second = map(json.loads, target.read_text().splitlines())
+            self.assertEqual(first["blocks"][0]["text"].strip(), "Test heading")
+            self.assertEqual(second["blocks"], [])
+            self.assertEqual(extract_pdf(path, out)["status"], "already extracted")
+            with self.assertRaises(ValueError):
+                extract_pdf(out / "locked.pdf", out)
+            self.assertEqual(len(list(out.glob("*.jsonl"))), 1)
+
     def test_inventory(self):
         base = {"action": "buildingInventory"}
         report = query(base)
