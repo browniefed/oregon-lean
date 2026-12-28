@@ -242,13 +242,14 @@ def publish():
 
 
 def archive():
-    files = {
-        p.relative_to(OUT).as_posix(): p
-        for p in OUT.rglob("*")
-        if p.is_file() and ".lake" not in p.parts and not p.name.startswith(".")
-    }
-    files["LICENSE-MIT.txt"] = Path("LICENSE")
-    bundle("oregon-locus-noncommercial", "oregon-locus", files)
+    def release_path(path):
+        if path == Path("LICENSE"):
+            return "LICENSE-MIT.txt"
+        if path.is_relative_to(OUT) and ".lake" not in path.parts and not path.name.startswith("."):
+            return path.relative_to(OUT).as_posix()
+        return None
+
+    bundle("oregon-locus-noncommercial", "oregon-locus", release_path)
 
 
 if __name__ == "__main__":

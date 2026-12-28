@@ -4,23 +4,19 @@ from pathlib import Path
 
 from bundle import bundle
 
-files = [
-    Path(s)
-    for s in (
-        "LICENSE",
-        "LICENSING.md",
-        "README.md",
-        "TODO.md",
-        "CHANGELOG.md",
-        "API.md",
-        "lean-toolchain",
-        "lakefile.toml",
-        "lake-manifest.json",
-        ".gitignore",
-    )
-]
-files.extend(Path(".").glob("*.lean"))
-for folder in [
+ROOT_FILES = {
+    "LICENSE",
+    "LICENSING.md",
+    "README.md",
+    "TODO.md",
+    "CHANGELOG.md",
+    "API.md",
+    "lean-toolchain",
+    "lakefile.toml",
+    "lake-manifest.json",
+    ".gitignore",
+}
+FOLDERS = (
     ".github/workflows",
     "Portland",
     "Oregon",
@@ -30,12 +26,18 @@ for folder in [
     "audit",
     "vendor",
     "supplements/locus",
-]:
-    files.extend(
-        p
-        for p in Path(folder).rglob("*")
-        if p.is_file()
-        and not {"__pycache__", ".lake"}.intersection(p.parts)
-        and not p.name.startswith(".")
-    )
-bundle("oregon-lean", "oregon-lean", {p.as_posix(): p for p in files})
+)
+
+
+def release_path(path):
+    if path.parent == Path(".") and (path.name in ROOT_FILES or path.suffix == ".lean"):
+        return path.name
+    if {"__pycache__", ".lake"}.intersection(path.parts) or path.name.startswith("."):
+        return None
+    if any(path.is_relative_to(folder) for folder in FOLDERS):
+        return path.as_posix()
+    return None
+
+
+if __name__ == "__main__":
+    bundle("oregon-lean", "oregon-lean", release_path)

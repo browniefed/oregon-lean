@@ -28,6 +28,18 @@ python tools/report.py
 python tools/package.py
 ```
 
+Run `python tools/package.py` and `python tools/locus.py --archive` from the
+root of a Git checkout. Both package the selected files and version from
+`HEAD`. Commit reviewed changes before building a release. Local edits,
+staged changes and untracked files are omitted. Selected symlinks and
+files with PDF, EPUB, MOBI or DjVu extensions stop packaging.
+
+Keep private code books, reviewer notes, scans and customer models outside
+Git. Review the actual diff before committing. The packaging checks cannot
+detect book excerpts in source code or ordinary text files. They only
+protect the ZIP creation step. See the [building source checklist](../Oregon/Building/SOURCES.md#restricted-sources)
+for intake and licensing guidance.
+
 The offline verifier recomputes chunk hashes, reproduces each local unmatched
 occurrence and checks imported IDs, jurisdiction isolation, the session
 inventory and selected regression cases. Check.lean validates record decoding,
