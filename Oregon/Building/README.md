@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | Seventy-seven experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | Eighty-five experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and five additional checks on supplied facts. | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -409,6 +409,67 @@ between their rectangular projections. Supply `distanceErrorUm` separately
 from angle uncertainty. Test each door and applicable workspace pairing
 separately. The example has a 7,610 mm gap, inside 25 ft but outside 7.6 m.
 The opening check excludes exit hardware and other means-of-egress rules.
+
+### Hydrogen ventilation
+
+The [2025 OMSC sample, pp. 31–32](https://shop.iccsafe.org/media/wysiwyg/material/5130L25-Sample.pdf#page=3)
+supports selected checks under §§304.5–304.5.3. The [example](../../tools/fixtures/building/hydrogen.json)
+models a rotated garage survey. The lower opening has 0.14 m² of estimated
+free area against 0.15 m² required for its surveyed volume. A change to the
+covering can change that result even if the framed opening stays the same.
+
+```sh
+dist/ifc-env/bin/python tools/building_ifc.py tools/fixtures/building/hydrogen.ifc tools/fixtures/building/hydrogen.json --findings-only
+```
+
+Use `hydrogenRooms` keyed by USERDEFINED IfcSpace with ObjectType
+`HydrogenRoom`. Confirm that its single rectangular solid spans the entire
+applicable floor and volume with `roomConfirmed`. Include the usual six
+disciplines, scope, edition, exception and source evidence. The reviewer
+identifies the indoor operation (`generation`, `refueling` or `both`) and
+facility (`private`, `public`, `parking`, `repair`, `fuel` or
+`communicating`). Use the last only for a nonliving space opening directly
+into a private garage. Verify the combined extent separately. Refer
+irregular spaces or incomplete surveys to review.
+
+- **Natural.** Set `method` to `natural`. For generation, verify
+  `generatorsConfirmed`, a private `ratingsRef` and `generatorRatings`
+  mapping each HydrogenGenerator marker ID to a positive integer rating.
+  This implementation sums installed ratings. Verify that interpretation
+  before relying on it. Select the printed SI or US comparison explicitly
+  and use the corresponding rating units in the [API](../../API.md#building-checks).
+  Volume and floor area come from geometry. Provide `volumeErrorUm3`,
+  `floorErrorUm2` and total `outputError` in the same units as their values.
+- **Natural openings.** Confirm a single `unducted` pair with
+  `pairConfirmed`. Each of `high` and `low` names a surveyed `opening`
+  (USERDEFINED IfcSpace, ObjectType `HydrogenAirOpening`) across an entire
+  rectangular `wall` (IfcWall) thickness. Verify `exteriorConfirmed`,
+  `permanent`, `outdoors` and any `fixedOpen` covering. These survey volumes
+  describe the apertures in an uncut wall envelope. The model cannot
+  establish actual unobstructed outdoor communication. Verify this on site.
+  Supply `dimensionErrorUm` and `areaErrorUm2` bounding each derived
+  dimension and area. Review ducts, multiple pairs and nonrectangular walls
+  separately.
+- **Coverings.** Use a documented `netUm2` and private `ratingRef` when
+  known. Otherwise use `screen` equal to `bare` for an unobstructed opening.
+  Only use `designAndAreaUnknown` with `woodLouver`, `metalLouver` or
+  `metalGrille` after verifying the fallback applies. [Lean](Hydrogen.lean)
+  uses the smaller available area. It rounds the required area up and
+  includes uncertainty from volume and rounding in the comparison.
+- **Ignition.** For `natural` and `mechanical`, list `ignitionSources`,
+  confirm completeness with `ignitionConfirmed` and bound the combined
+  elevation difference with `ignitionErrorUm`. Use USERDEFINED
+  IfcBuildingElementProxy solids tagged by ObjectType `IgnitionSource`
+  and `HydrogenGenerator` for ignition and generation markers respectively.
+  The highest ignition marker top governs. The natural ceiling setback
+  boundary goes to review on equality. For mechanical ventilation confirm
+  `outletsConfirmed` and identify all `outlets` as IfcAirTerminal grilles,
+  louvres or registers with ObjectType `Exhaust`. The lowest bottom governs.
+  Mechanical airflow under §502.16 remains unverified.
+- **Engineered.** For `engineered` supply the actual `approved` decision
+  and a private `approvalRef`. The check only records the disposition.
+  Verify engineering adequacy, listing, manufacturer instructions and
+  field performance independently for every method.
 
 ### Roof edges and open walking surfaces
 

@@ -825,6 +825,190 @@ class Building(unittest.TestCase):
         )["findings"][0]
         self.assertEqual(report["change"], "Increase by 0.01412 mm")
 
+    def test_hydrogen_rules(self):
+        base = {
+            "subject": "PRIVATE_SUBJECT",
+            "edition": "2025 OMSC",
+            "scopeConfirmed": True,
+            "coverageConfirmed": True,
+            "exceptionsCleared": True,
+            "evidenceRef": "PRIVATE_SOURCE",
+            "measured": 123,
+            "uncertainty": 456,
+        }
+        o = {
+            "shortUm": 76200,
+            "extentUm": 304800,
+            "permanent": True,
+            "outdoors": True,
+            "screen": "bare",
+            "grossUm2": 10**12,
+        }
+        h = {
+            "method": "natural",
+            "facility": "repair",
+            "operation": "both",
+            "floorUm2": 23 * 10**12,
+            "floorErrorUm2": 0,
+            "outputError": 0,
+            "ratingsRef": "PRIVATE_RATING",
+            "ratings": [1890000],
+            "volumeUm3": 610 * 10**18,
+            "volumeErrorUm3": 0,
+            "areaErrorUm2": 0,
+            "dimensionErrorUm": 0,
+            "high": o,
+            "low": o,
+            "sameExteriorWall": True,
+            "ignitionTopsUm": [1000000, 2694999],
+            "ceilingUm": 3000000,
+            "ignitionErrorUm": 0,
+        }
+        cases = []
+
+        def add(rule, status, basis="SI", **kw):
+            unit = {
+                "h2Engineered": "approval",
+                "h2Pair": "pair",
+                "h2Output": "uL/s" if basis == "SI" else "micro-scfm",
+                "h2Floor": "um2",
+                "h2FreeArea": "um2",
+            }.get(rule, "um")
+            cases.append(
+                (
+                    dict(
+                        base,
+                        rule=rule,
+                        unitBasis=basis,
+                        unit=unit,
+                        hydrogen=dict(h, **kw),
+                    ),
+                    status,
+                )
+            )
+
+        ft = 304800
+        for basis, floor, area, rate, short, band, volume in [
+            ("SI", 79 * 10**12, 23 * 10**12, 1890000, 76000, 305000, 610 * 10**18),
+            ("US", 850 * ft**2, 250 * ft**2, 4000000, 76200, ft, 2000 * ft * 10**12),
+        ]:
+            for delta, e, status in [
+                (-1, 0, MET),
+                (0, 0, MET),
+                (0, 1, REVIEW),
+                (1, 0, FAIL),
+            ]:
+                add("h2Floor", status, basis, floorUm2=floor + delta, floorErrorUm2=e)
+                add(
+                    "h2Output",
+                    status,
+                    basis,
+                    floorUm2=area,
+                    ratings=[rate - 1, 1 + delta] if delta >= 0 else [rate - 1],
+                    outputError=e,
+                )
+                add(
+                    "h2Short",
+                    status,
+                    basis,
+                    high=dict(o, shortUm=short - delta),
+                    dimensionErrorUm=e,
+                )
+                add(
+                    "h2Band",
+                    status,
+                    basis,
+                    low=dict(o, extentUm=band + delta),
+                    dimensionErrorUm=e,
+                )
+                add(
+                    "h2FreeArea",
+                    status,
+                    basis,
+                    volumeUm3=volume + delta,
+                    volumeErrorUm3=e,
+                )
+            add(
+                "h2Output",
+                REVIEW,
+                basis,
+                floorUm2=area,
+                ratings=[rate],
+                floorErrorUm2=1,
+            )
+            add("h2Output", FAIL, basis, floorUm2=area - 1, ratings=[rate])
+        add("h2Output", "inapplicable", operation="refueling")
+        add("h2Output", MISSING, ratings=[])
+        add("h2Output", MISSING, ratingsRef=" ")
+        add("h2Output", MISSING, ratings=[0])
+        add("h2Floor", MISSING, floorUm2=0)
+        add("h2Floor", REVIEW, facility="unknown")
+        add("h2FreeArea", MISSING, volumeErrorUm3=None)
+        wood = dict(
+            o,
+            screen="woodLouver",
+            grossUm2=4 * 10**12,
+            designAndAreaUnknown=True,
+            fixedOpen=True,
+        )
+        metal = dict(wood, screen="metalGrille", grossUm2=2 * 10**12)
+        add("h2FreeArea", MET, high=wood, low=metal)
+        add("h2FreeArea", MISSING, high=dict(wood, designAndAreaUnknown=False))
+        add("h2FreeArea", MISSING, high=dict(wood, screen="plastic"))
+        add("h2FreeArea", MISSING, low=dict(metal, netUm2=1))
+        known = dict(
+            metal,
+            netUm2=10**12 - 1,
+            designAndAreaUnknown=False,
+            ratingRef="PRIVATE_NET",
+        )
+        add("h2FreeArea", FAIL, low=known)
+        add("h2FreeArea", MISSING, low=dict(known, ratingRef=""))
+        add("h2FreeArea", MISSING, low=dict(known, netUm2=3 * 10**12))
+        add("h2Pair", MET, high=wood)
+        add("h2Pair", MISSING, high=dict(wood, fixedOpen=None))
+        add("h2Pair", FAIL, low=dict(wood, fixedOpen=False))
+        add("h2Pair", FAIL, sameExteriorWall=False)
+        add("h2Pair", FAIL, high=dict(o, outdoors=False))
+        add("h2Pair", FAIL, high=dict(o, permanent=False))
+        add("h2Ignition", MET)
+        add("h2Ignition", REVIEW, ignitionTopsUm=[2695000])
+        add("h2Ignition", FAIL, ignitionTopsUm=[2695001])
+        add("h2Ignition", MISSING, ignitionTopsUm=[])
+        add("h2Ignition", MISSING, method="mechanical", outletBottomsUm=[])
+        add("h2Ignition", MET, method="mechanical", outletBottomsUm=[2800000, 2695000])
+        add(
+            "h2Ignition",
+            REVIEW,
+            method="mechanical",
+            outletBottomsUm=[2695000],
+            ignitionErrorUm=1,
+        )
+        add("h2Ignition", FAIL, method="mechanical", outletBottomsUm=[2800000, 2694999])
+        add("h2Floor", "inapplicable", method="engineered")
+        add("h2Engineered", MISSING, method="engineered", approved=True)
+        add(
+            "h2Engineered",
+            MET,
+            method="engineered",
+            approved=True,
+            approvalRef="PRIVATE_DECISION",
+        )
+        add(
+            "h2Engineered",
+            FAIL,
+            method="engineered",
+            approved=False,
+            approvalRef="PRIVATE_DECISION",
+        )
+        report = query({"action": "buildingReport", "facts": [f for f, _ in cases]})
+        self.assertNotIn("PRIVATE_", json.dumps(report))
+        self.assertEqual(len(report["findings"]), len(cases))
+        for (f, status), r in zip(cases, report["findings"]):
+            self.assertEqual(r["status"], status, (f, r))
+        self.assertEqual(report["findings"][-5]["citation"], "304.5.2")
+        self.assertTrue(report["findings"][-5]["source"].endswith("#page=4"))
+
     def test_guard_rules(self):
         base = {
             "subject": "PRIVATE_SUBJECT",
@@ -1843,7 +2027,7 @@ class Building(unittest.TestCase):
             registry = [
                 row for row in csv.DictReader(f) if row["status"] == "experimental"
             ]
-        self.assertEqual(len(registry), 77)
+        self.assertEqual(len(registry), 85)
         self.assertEqual(set(ADVICE), {r["rule"] for r in registry})
         examples = [{"rule": row["rule"], "subject": "inventory"} for row in registry]
         result = query({"action": "building", "facts": examples})
@@ -2206,6 +2390,59 @@ class IFC(unittest.TestCase):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
         self.path = Path(folder.name) / "example.ifc"
+
+    def test_ifc_hydrogen(self):
+        path = DATA / "hydrogen.ifc"
+        src = path.read_text()
+        self.manifest = json.loads(path.with_suffix(".json").read_text())
+        a = self.manifest["hydrogenRooms"][HVAC]
+        a.update(ratingsRef="PRIVATE_SCHEDULE", floorUm2=10, volumeUm3=10)
+        a["low"]["grossUm2"] = 10**13
+        facts, trace = extract(path, self.manifest)
+        h = facts[0]["hydrogen"]
+        self.assertEqual(h["volumeUm3"], 915 * 10**17)
+        self.assertEqual(h["high"]["extentUm"], 300000)
+        self.assertEqual(h["low"]["grossUm2"], 560000000000)
+        self.assertEqual(trace["hydrogenRooms"][HVAC]["floorUm2"], "30500000000000")
+        report = review(path, self.manifest, findings_only=True)
+        self.assertNotIn("PRIVATE_", json.dumps(report))
+        self.assertNotIn(HVAC, json.dumps(report))
+        r = report["findings"]
+        self.assertEqual([f["status"] for f in r], [MET] * 5 + [FAIL, MET])
+        self.assertEqual(r[5]["target"], "0.15 m² per opening")
+        self.assertIn("0.01 m²", r[5]["change"])
+        self.assertIn("2.4 L/s", r[2]["why"])
+        cases = []
+
+        def check(text, rule, status):
+            result = self.changed(text)[0]
+            f = next(f for f in result if f["rule"] == rule)
+            cases.append((f, status))
+
+        check(src.replace("2800.,200.", "3000.,200."), "h2FreeArea", MET)
+        check(src.replace("2600.,2700.", "2600.,2694."), "h2Band", FAIL)
+        check(src.replace("2600.,100.", "2600.,106."), "h2Band", FAIL)
+        check(src.replace("2800.,200.", "75.,200."), "h2Short", FAIL)
+        check(src.replace("2600.,100.", "2601.,100."), "h2Pair", MISSING)
+        check(src.replace("2600.,100.", "2600.,2700."), "h2Pair", MISSING)
+        check(src.replace("0.,2500.", "0.,2600."), "h2Ignition", FAIL)
+        check(src.replace("0.,2500.", "0.,2594.9999"), "h2Ignition", REVIEW)
+        check(src.replace("HydrogenGenerator", "IgnitionSource"), "h2Ignition", MISSING)
+        check(src.replace("HydrogenGenerator", "Other"), "h2Output", MISSING)
+        a["unducted"] = False
+        check(src, "h2Pair", MISSING)
+        a.update(method="mechanical", outlets=["80".zfill(22)], outletsConfirmed=True)
+        check(src, "h2Ignition", MET)
+        check(src.replace("0.,2750.", "0.,2600."), "h2Ignition", FAIL)
+        check(src.replace("Exhaust", "Intake"), "h2Ignition", MISSING)
+        a["outletsConfirmed"] = False
+        check(src, "h2Ignition", MISSING)
+        a.update(method="engineered", approved=True, approvalRef="PRIVATE_DECISION")
+        check(src, "h2Engineered", MET)
+        self.manifest["disciplines"] = ["mechanical"]
+        check(src, "h2Engineered", MISSING)
+        for (f, status), got in zip(cases, statuses([f for f, _ in cases])):
+            self.assertEqual(got, status, f)
 
     def test_ifc_guard(self):
         path = DATA / "guard.ifc"

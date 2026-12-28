@@ -232,6 +232,14 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | applianceDepth | 2025 OMSC | Control-side service depth | um |
 | applianceWidth | 2025 OMSC | Control-side service width | um |
 | applianceRouteWidth | 2025 OMSC | Continuous clear passage width | um |
+| h2Floor | 2025 OMSC | Natural ventilation floor area | um2 |
+| h2Output | 2025 OMSC | Combined rated hydrogen generation | uL/s or micro-scfm |
+| h2Short | 2025 OMSC | Smallest opening dimension | um |
+| h2Band | 2025 OMSC | Greatest opening reach from the applicable room boundary | um |
+| h2FreeArea | 2025 OMSC | Smaller net air opening against garage volume | um2 |
+| h2Pair | 2025 OMSC | One permanently open exterior pair | pair |
+| h2Ignition | 2025 OMSC | Highest ignition point relative to ceiling or exhaust | um |
+| h2Engineered | 2025 OMSC | Recorded approval of engineered alternative | approval |
 | guardPresent | 2025 OMSC | Guard at a surveyed edge | guard |
 | guardHeight | 2025 OMSC | Guard top above the walking surface | um |
 | guardEnds | 2025 OMSC | Shorter of both end extensions | um |
@@ -292,6 +300,20 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | energyCredits | 2025 OEESC | Single-use table row selected by `useType` and `climateZone` | credits |
 | gravityLoad | 2025 OSSC (April 2026) | Proposed design gravity force on one existing element | N |
 | roofLayerWeight | 2025 OSSC (April 2026) | Second covering weight, exception cap only | milli-lb/ft2 |
+
+Use a [hydrogen](Oregon/Building/README.md#hydrogen-ventilation) object
+with `method`, `operation` and `facility`. For natural ventilation use
+`floorUm2`, `floorErrorUm2`, `volumeUm3`, `volumeErrorUm3`, `ratings`
+(an array), `ratingsRef` and `outputError`. Set top-level `unitBasis` to
+SI for microlitres per second or US for millionths of a standard cubic
+foot per minute. Preserve integer precision for volumes above 2⁵³.
+Each of `high` and `low` contains `shortUm`, `extentUm` (farthest edge
+from ceiling or floor respectively), `grossUm2` and covering and outdoor
+evidence. Include `sameExteriorWall`, `dimensionErrorUm` and `areaErrorUm2`.
+Ignition uses `ignitionTopsUm` and either `ceilingUm` or `outletBottomsUm`,
+all from the same floor, plus `ignitionErrorUm`. Engineered ventilation
+uses `approved` and `approvalRef`. The adapter and direct JSON route
+share the [survey definitions](Oregon/Building/Hydrogen.lean).
 
 For [edge guards](Oregon/Building/README.md#roof-edges-and-open-walking-surfaces)
 use an `edgeGuard` object per subject and exposed edge. Provide `kind`

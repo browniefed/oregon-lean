@@ -1511,6 +1511,234 @@ def spans_panel(plane, board):
     return 2 * abs(dx) + w <= width and 2 * abs(dy) + d <= depth
 
 
+def hydrogen_local(region, solid):
+    x, y, z, t, _, _, _ = region
+    ox, oy, oz, ot, w, d, h = solid
+    cx, cy = rotate(ox - x, oy - y, -t)
+    if (ot - t) % 2:
+        w, d = d, w
+    return cx, cy, oz - z, w, d, h
+
+
+def hydrogen_markers(region, products, boxes, ids, role):
+    """All named markers must be wholly inside the measured room."""
+    require(
+        isinstance(ids, list) and ids and len(set(ids)) == len(ids),
+        "identify each relevant marker once",
+    )
+    label = "Exhaust" if role == "exhaust" else role
+    for key, solid in boxes.items():
+        if key not in ids and products[key].ObjectType == label:
+            x, y, z, w, d, h = hydrogen_local(region, solid)
+            require(
+                2 * abs(x) >= region[4] + w
+                or 2 * abs(y) >= region[5] + d
+                or z + h <= 0
+                or z >= region[6],
+                "unlisted marker in room",
+            )
+    levels = []
+    for guid in ids:
+        obj = products[guid]
+        if role == "exhaust":
+            require(
+                obj.is_a("IfcAirTerminal")
+                and obj.PredefinedType in ("GRILLE", "LOUVRE", "REGISTER")
+                and obj.ObjectType == "Exhaust",
+                "verify the exhaust terminal",
+            )
+        else:
+            require(
+                obj.is_a("IfcBuildingElementProxy")
+                and obj.PredefinedType == "USERDEFINED"
+                and obj.ObjectType == role,
+                "verify the surveyed role",
+            )
+        solid = boxes[guid]
+        z = solid[2] - region[2]
+        require(
+            spans_panel(region, solid) and z >= 0 and z + solid[6] <= region[6],
+            "marker outside garage",
+        )
+        levels.append(z if role == "exhaust" else z + solid[6])
+    return levels
+
+
+def hydrogen_aperture(region, entry, products, boxes, scale, context, upper):
+    guid = entry["opening"]
+    obj = products[guid]
+    require(
+        obj.is_a("IfcSpace")
+        and obj.PredefinedType == "USERDEFINED"
+        and obj.ObjectType == "HydrogenAirOpening",
+        "identify a surveyed opening",
+    )
+    wall = entry["wall"]
+    require(
+        products[wall].is_a("IfcWall") and entry.get("exteriorConfirmed") is True,
+        "verify exterior wall",
+    )
+    x, y, z, w, d, h = hydrogen_local(region, box(obj, scale, context))
+    wx, wy, wz, ww, wd, wh = hydrogen_local(region, boxes[wall])
+    rw, rd, rh = region[4:]
+    if wd > ww:
+        x, y, w, d, wx, wy, ww, wd, rw, rd = y, x, d, w, wy, wx, wd, ww, rd, rw
+    require(
+        ww > wd
+        and 2 * abs(wy) == rd + wd
+        and y == wy
+        and d == wd
+        and 2 * abs(x - wx) + w <= ww
+        and 2 * abs(x) + w <= rw
+        and max(wz, 0) <= z
+        and z + h <= min(wz + wh, rh),
+        "opening must cross the full adjoining wall inside the room limits",
+    )
+    o = {
+        k: entry.get(k)
+        for k in (
+            "screen",
+            "fixedOpen",
+            "permanent",
+            "outdoors",
+            "designAndAreaUnknown",
+            "netUm2",
+            "ratingRef",
+        )
+    }
+    extent = rh - z if upper else z + h
+    o.update(shortUm=int(min(w, h)), extentUm=int(extent), grossUm2=int(w * h))
+    return o, z, z + h, [min(w, h), extent], w * h
+
+
+def hydrogen_facts(entries, products, boxes, scale, context, surveyed):
+    facts, details = [], {}
+    for guid, a in sorted(entries.items()):
+        require(
+            guid in products and products[guid].is_a("IfcSpace"),
+            "identify the hydrogen room",
+        )
+        detail = details[guid] = {}
+        h = {
+            k: a.get(k)
+            for k in ("facility", "operation", "method", "approved", "approvalRef")
+        }
+        method = h["method"]
+        covered = surveyed and a.get("roomConfirmed") is True
+        rules = (
+            {"h2Engineered": "approval"}
+            if method == "engineered"
+            else {"h2Ignition": "um"}
+        )
+        if method == "natural":
+            rules.update(
+                h2Floor="um2",
+                h2Output="uL/s" if a.get("unitBasis") == "SI" else "micro-scfm",
+                h2Short="um",
+                h2Band="um",
+                h2FreeArea="um2",
+                h2Pair="pair",
+            )
+
+        def bound(name, values, a=a, h=h):
+            error = a.get(name)
+            if type(error) is int and error >= 0:
+                h[name] = error + int(any(v != int(v) for v in values))
+
+        try:
+            obj = products[guid]
+            require(
+                obj.PredefinedType == "USERDEFINED"
+                and obj.ObjectType == "HydrogenRoom",
+                "confirm the surveyed room",
+            )
+            region = box(obj, scale, context)
+            w, d, rh = region[4:]
+            area = w * d
+            volume = area * rh
+            h.update(floorUm2=int(area), volumeUm3=int(volume), ceilingUm=int(rh))
+            bound("floorErrorUm2", [area])
+            bound("volumeErrorUm3", [volume])
+            detail.update(floorUm2=str(area), volumeUm3=str(volume))
+        except (KeyError, ValueError, TypeError, AttributeError, IndexError) as exc:
+            detail["problem"] = str(exc)
+            covered = False
+        if covered and method == "natural":
+            try:
+                require(
+                    a.get("unducted") is True and a.get("pairConfirmed") is True,
+                    "verify one unducted pair",
+                )
+                upper, lower = a["high"], a["low"]
+                high, bottom, _, ds, ga = hydrogen_aperture(
+                    region, upper, products, boxes, scale, context, True
+                )
+                low, _, top, es, gb = hydrogen_aperture(
+                    region, lower, products, boxes, scale, context, False
+                )
+                require(
+                    upper["opening"] != lower["opening"] and bottom >= top,
+                    "verify distinct high and low openings",
+                )
+                h.update(
+                    high=high, low=low, sameExteriorWall=upper["wall"] == lower["wall"]
+                )
+                bound("dimensionErrorUm", ds + es)
+                bound("areaErrorUm2", [ga, gb])
+            except (KeyError, ValueError, TypeError, AttributeError, IndexError) as exc:
+                detail["pairProblem"] = str(exc)
+            if h["operation"] in ("generation", "both"):
+                try:
+                    ratings = a["generatorRatings"]
+                    require(
+                        isinstance(ratings, dict)
+                        and a.get("generatorsConfirmed") is True,
+                        "verify full generator schedule",
+                    )
+                    hydrogen_markers(
+                        region, products, boxes, list(ratings), "HydrogenGenerator"
+                    )
+                    h.update(
+                        ratings=list(ratings.values()), ratingsRef=a.get("ratingsRef")
+                    )
+                    bound("outputError", [])
+                except (
+                    KeyError,
+                    ValueError,
+                    TypeError,
+                    AttributeError,
+                    IndexError,
+                ) as exc:
+                    detail["ratingProblem"] = str(exc)
+        if covered and method in ("mechanical", "natural"):
+            try:
+                require(
+                    a.get("ignitionConfirmed") is True, "verify all ignition sources"
+                )
+                tops = hydrogen_markers(
+                    region, products, boxes, a["ignitionSources"], "IgnitionSource"
+                )
+                levels = [rh]
+                if method == "mechanical":
+                    require(
+                        a.get("outletsConfirmed") is True,
+                        "verify all ventilation outlets",
+                    )
+                    levels = hydrogen_markers(
+                        region, products, boxes, a["outlets"], "exhaust"
+                    )
+                    h["outletBottomsUm"] = list(map(int, levels))
+                h["ignitionTopsUm"] = list(map(int, tops))
+                bound("ignitionErrorUm", tops + levels)
+            except (KeyError, ValueError, TypeError, AttributeError, IndexError) as exc:
+                detail["ignitionProblem"] = str(exc)
+        for rule, unit in rules.items():
+            f = base_fact(a, guid, rule, unit, covered)
+            f.update(unitBasis=a.get("unitBasis"), hydrogen=h)
+            facts.append(f)
+    return facts, details
+
+
 def guard_run(a, g, local, products, boxes, floor, width, depth, center, span):
     """One flush, uniform run of horizontal strips with no intervening posts."""
     ids = a.get("rails")
@@ -3011,6 +3239,7 @@ def extract(path, assertions):
         or fire
         or grades
         or rooms
+        or assertions.get("hydrogenRooms")
         or assertions.get("guardSurveys")
         or lofts,
         "no supported subjects",
@@ -3127,6 +3356,10 @@ def extract(path, assertions):
     )
     facts.extend(residential)
     facts.extend(loft_ladder_facts(lofts, residential, by_id, boxes, loft_details))
+    hydrogen, hydrogen_details = hydrogen_facts(
+        assertions.get("hydrogenRooms", {}), by_id, boxes, scale, context, surveyed
+    )
+    facts.extend(hydrogen)
     guards, guard_details = guard_surveys(
         assertions.get("guardSurveys", []), by_id, boxes, scale, context, surveyed
     )
@@ -3250,6 +3483,7 @@ def extract(path, assertions):
         },
         "escapeRooms": escape_details,
         "sleepingLofts": loft_details,
+        "hydrogenRooms": hydrogen_details,
         "guardSurveys": guard_details,
         "appliancePits": pit_details,
         "applianceElevations": elevation_details,

@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "sha256": "663d4c9401539940d2a4409a52b00cc3116d2c9a0eefda077347eb99b3ee9eb4",
+  "coverageConfirmed": true,
+  "disciplines": [
+    "architecture",
+    "structure",
+    "electrical",
+    "mechanical",
+    "plumbing",
+    "fire"
+  ],
+  "hydrogenRooms": {
+    "0000000000000000000020": {
+      "edition": "2025 OMSC",
+      "unitBasis": "SI",
+      "source": "Synthetic room and opening survey",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "roomConfirmed": true,
+      "facility": "repair",
+      "operation": "generation",
+      "method": "natural",
+      "unducted": true,
+      "pairConfirmed": true,
+      "high": {
+        "wall": "0000000000000000000030",
+        "exteriorConfirmed": true,
+        "designAndAreaUnknown": true,
+        "outdoors": true,
+        "permanent": true,
+        "fixedOpen": true,
+        "screen": "metalLouver",
+        "opening": "0000000000000000000040"
+      },
+      "low": {
+        "wall": "0000000000000000000030",
+        "exteriorConfirmed": true,
+        "designAndAreaUnknown": true,
+        "outdoors": true,
+        "permanent": true,
+        "fixedOpen": true,
+        "screen": "woodLouver",
+        "opening": "0000000000000000000050"
+      },
+      "ignitionSources": [
+        "0000000000000000000060"
+      ],
+      "ignitionConfirmed": true,
+      "generatorsConfirmed": true,
+      "generatorRatings": {
+        "0000000000000000000070": 2400000
+      },
+      "ratingsRef": "Synthetic nameplate schedule",
+      "floorErrorUm2": 0,
+      "volumeErrorUm3": 0,
+      "outputError": 0,
+      "dimensionErrorUm": 0,
+      "areaErrorUm2": 0,
+      "ignitionErrorUm": 0
+    }
+  }
+}

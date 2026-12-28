@@ -4,6 +4,14 @@ import csv
 from pathlib import Path
 
 ADVICE = {
+    "h2Floor": "Review the extent of the ventilated space or evaluate a different approved ventilation method.",
+    "h2Output": "Review generator selection against the total rated capacity or evaluate another ventilation method.",
+    "h2Short": "Increase the narrow dimension of each deficient air opening and recheck free area.",
+    "h2Band": "Review moving the upper opening toward the ceiling or the lower one toward the floor. Keep both openings fully inside their zones.",
+    "h2FreeArea": "Review larger openings or higher free-area coverings. Verify actual ratings and recheck the opening dimensions.",
+    "h2Pair": "Review a permanent outdoor pair in one exterior wall and secure all coverings open.",
+    "h2Ignition": "Review relocating the ignition sources with the equipment designer and verify the ventilation layout.",
+    "h2Engineered": "Resolve the approval decision with the designer and authority before using this alternative.",
     "guardPresent": "Review adding a guard along the exposed edge and verify its anchorage and loading.",
     "guardHeight": "Review raising the guard top and recheck the openings and structural loads.",
     "guardEnds": "Extend each deficient end along the edge and verify the revised supports.",
@@ -94,6 +102,10 @@ DISPLAY = {
 
 
 def quantity(n, unit):
+    if unit in ("uL/s", "micro-scfm"):
+        whole, fraction = divmod(n, 10**6)
+        label = "L/s" if unit == "uL/s" else "scfm"
+        return f"{whole}.{fraction:06d}".rstrip("0").rstrip(".") + " " + label
     if unit == "um2":
         whole, fraction = divmod(n, 10**12)
         return f"{whole}.{fraction:012d}".rstrip("0").rstrip(".") + " m²"
@@ -124,6 +136,8 @@ def explain(finding, item, sources, facts):
         "outsideCheck": spec["excluded"],
         "source": sources[rule],
     }
+    if rule == "h2Ignition" and spec["citation"] == "304.5.2":
+        result["source"] = sources[rule].split("#")[0] + "#page=4"
     if status not in ("conditionMet", "conditionFailed"):
         result["why"] = finding["reason"]
         result["nextStep"] = {
@@ -152,6 +166,12 @@ def explain(finding, item, sources, facts):
         or rule.startswith(("loft", "applianceRoute", "applianceOpening"))
         or rule
         in (
+            "h2Floor",
+            "h2Output",
+            "h2Short",
+            "h2Band",
+            "h2FreeArea",
+            "h2Ignition",
             "guardHeight",
             "guardEnds",
             "guardGap",
@@ -175,6 +195,74 @@ def explain(finding, item, sources, facts):
             f"The proposed load of {value} ± {error} N stays within the 5% increase "
             "even at the lowest supported existing load. Capacity needs a separate check."
         )
+    elif rule == "h2Pair":
+        h = facts["hydrogen"]
+        issues = []
+        if not h["sameExteriorWall"]:
+            issues.append("the openings use different exterior walls")
+        for label in ("high", "low"):
+            o = h[label]
+            if not o["permanent"]:
+                issues.append(f"the {label} opening is temporary")
+            if not o["outdoors"]:
+                issues.append(f"the {label} opening lacks direct outdoor communication")
+            if o.get("screen") != "bare" and not o["fixedOpen"]:
+                issues.append(f"the {label} covering can close")
+        result["why"] = (
+            "The survey indicates that " + " and ".join(issues) + "."
+            if failed
+            else "The surveyed pair shares an exterior wall and satisfies the permanent outdoor opening and covering checks."
+        )
+    elif rule == "h2Engineered":
+        result["why"] = (
+            "The recorded decision denies approval for this engineered alternative."
+            if failed
+            else "The reviewer recorded approval of the engineered alternative."
+        )
+    elif rule == "h2FreeArea":
+        high, low = spec["netAreasUm2"]
+        result["why"] = (
+            f"The upper and lower net areas are {quantity(high,unit)} and {quantity(low,unit)}. "
+            f"Each needs at least {quantity(limit,unit)} for the measured volume."
+        )
+        if error:
+            result[
+                "why"
+            ] += f" Combined comparison uncertainty is ±{quantity(error,unit)}."
+        if failed:
+            result["target"] = quantity(limit + error, unit) + " per opening"
+            result["change"] = (
+                "Increase upper and lower net areas by "
+                + " and ".join(
+                    quantity(max(0, limit + error - n), unit) for n in (high, low)
+                )
+                + ", respectively."
+            )
+    elif rule == "h2Ignition":
+        datum = (
+            "the ceiling separation boundary"
+            if spec["citation"] == "304.5.1"
+            else "the lowest exhaust outlet"
+        )
+        result["why"] = (
+            f"The highest ignition source is {quantity(value,unit)} above the floor. "
+            f"This check requires it below {quantity(limit+1,unit)}, {datum}. "
+            f"Combined comparison uncertainty is ±{quantity(error,unit)}."
+        )
+        if failed and limit >= error:
+            result["target"] = (
+                quantity(limit - error, unit) + " or lower above the floor"
+            )
+    elif rule == "h2Output":
+        result["why"] = (
+            f"Total rated generation is {quantity(value,unit)}. "
+            f"The surveyed floor area allows at most {quantity(limit,unit)} on this path. "
+            f"Combined comparison uncertainty is ±{quantity(error,unit)}."
+        )
+        if failed and limit >= error:
+            result["target"] = (
+                quantity(limit - error, unit) + " maximum for this floor area"
+            )
     elif rule == "guardPresent":
         result["why"] = "The setback and drop trigger protection at this edge. " + (
             "The survey confirms no guard is present."
@@ -298,7 +386,7 @@ def explain(finding, item, sources, facts):
             f"The ladder angle differs from 75° by {quantity(value,unit)} ± {quantity(error,unit)}. "
             "The allowed range is 70° through 80° above horizontal."
         )
-    elif unit == "um2":
+    elif unit == "um2" and rule != "h2Floor":
         measured = quantity(value, unit)
         if rule == "loftFloorArea":
             boundary = "strictly below " + quantity(limit + 1, unit)

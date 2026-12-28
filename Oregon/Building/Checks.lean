@@ -1,6 +1,7 @@
 import Lean
 import Oregon.Building.Mechanical
 import Oregon.Building.Guard
+import Oregon.Building.Hydrogen
 import Oregon.Building.Passage
 import Oregon.Building.Residential
 import Oregon.Building.Fire
@@ -16,6 +17,7 @@ inductive Rule where
   | pdxHydrantWidth | pdxDeadEndWidth | pdxLaneSigns | pdxGateWidth | pdxGateMotion
   | loftRungWidth | loftPitchMin | loftPitchMax | loftPitchSpread | loftIncline | loftRungRating
   | loftFloorArea | loftHighArea | loftBelow | loftHeadroom | loftRoomShare
+  | h2Floor | h2Output | h2Short | h2Band | h2FreeArea | h2Pair | h2Ignition | h2Engineered
   | guardPresent | guardHeight | guardEnds | guardGap
   | pitFloor | pitSides | pitControl | pitLining | pitSafeguards
   | applianceService | ignitionHeight | garageHeight | applianceGrade
@@ -183,6 +185,22 @@ def spec : Rule → Spec
   | .applianceRouteLength => ⟨"2025 OMSC", "306.3–306.4",
     "Attic or underfloor passage centerline from opening to appliance",
     "Removal fit, access opening, service space and other installation rules", "um", 0, true⟩
+  | .h2Floor => ⟨"2025 OMSC", "304.5.1", "Floor area eligible for natural hydrogen ventilation",
+    "Airflow, generation rate and alternative designs", "um2", 0, true⟩
+  | .h2Output => ⟨"2025 OMSC", "304.5.1", "Total rated hydrogen generation for the surveyed floor area",
+    "Rating verification, ventilation performance and alternative designs", "uL/s", 0, true⟩
+  | .h2Short => ⟨"2025 OMSC", "304.5.1", "Smallest cross-sectional dimension across both openings",
+    "Duct matching, obstructions and net free area", "um", 0, false⟩
+  | .h2Band => ⟨"2025 OMSC", "304.5.1.1", "Greater of upper opening reach from ceiling and lower reach from floor",
+    "Permanent communication, duct matching and net free area", "um", 0, true⟩
+  | .h2FreeArea => ⟨"2025 OMSC", "304.5.1.1–304.5.1.2", "Smaller net opening area against surveyed garage volume",
+    "Duct matching, permanent communication and field verification of ratings", "um2", 0, false⟩
+  | .h2Pair => ⟨"2025 OMSC", "304.5.1.1–304.5.1.2", "One permanent outdoor pair on the same exterior wall with fixed-open coverings",
+    "Opening dimensions, duct matching and independent verification of exterior conditions", "pair", 1, false⟩
+  | .h2Ignition => ⟨"2025 OMSC", "304.5.1–304.5.2", "Highest ignition point relative to the ceiling or lowest exhaust outlet",
+    "Mechanical airflow under 502.16, other ignition rules and appliance listing", "um", 0, true⟩
+  | .h2Engineered => ⟨"2025 OMSC", "304.5.3", "Documented approval of the engineered ventilation alternative",
+    "Design adequacy, air supply and independent approval verification", "approval", 1, false⟩
   | .guardPresent => ⟨"2025 OMSC", "304.11",
     "Guard documented at one exposed edge near a service component or roof hatch",
     "Other edges, guard dimensions, loading and independent exception verification", "guard", 1, false⟩
@@ -400,6 +418,7 @@ structure Facts where
   footprintConfirmed : Option Bool := none
   systemsClassified : Option Bool := none
   probeUm : Option Nat := none
+  hydrogen : Option Hydrogen.Survey := none
   edgeGuard : Option Guard.Survey := none
   pit : Option Access.Pit := none
   mounting : Option Access.Mounting := none
@@ -735,6 +754,53 @@ def fireFacts (f : Facts) : Facts :=
   | .pdxLaneSigns, some a => { f with measured := a.signedSides, uncertainty := some 0 }
   | _, _ => f
 
+def Rule.hydrogenCheck : Rule → Bool
+  | .h2Floor | .h2Output | .h2Short | .h2Band | .h2FreeArea | .h2Pair
+  | .h2Ignition | .h2Engineered => true
+  | _ => false
+
+def hydrogenSpec (s : Spec) (f : Facts) : Spec :=
+  let si := f.unitBasis == some "SI"
+  let h := f.hydrogen.getD {}
+  match f.rule with
+  | .h2Floor => { s with limit := Hydrogen.maxFloor si }
+  | .h2Output => { s with
+    limit := Hydrogen.output si (h.floorUm2.getD 0)
+    unit := if si then "uL/s" else "micro-scfm" }
+  | .h2Short => { s with limit := Hydrogen.shortest si }
+  | .h2Band => { s with limit := Hydrogen.band si }
+  | .h2FreeArea => { s with limit := Hydrogen.required si (h.volumeUm3.getD 0) }
+  | .h2Ignition => { s with
+    limit := Hydrogen.ignitionLimit h si
+    citation := if h.method == some "mechanical" then "304.5.2" else "304.5.1" }
+  | _ => s
+
+def hydrogenFacts (f : Facts) : Facts :=
+  if !f.rule.hydrogenCheck then f else
+  let h := f.hydrogen.getD {}
+  let si := f.unitBasis == some "SI"
+  let value : Option Nat := match f.rule with
+    | .h2Floor => h.floorUm2
+    | .h2Output => h.ratings.map List.sum
+    | .h2Short => do return min (← (← h.high).shortUm) (← (← h.low).shortUm)
+    | .h2Band => do return max (← (← h.high).extentUm) (← (← h.low).extentUm)
+    | .h2FreeArea => Hydrogen.limitingArea h
+    | .h2Pair => Hydrogen.pair h
+    | .h2Ignition => h.ignitionTopsUm.bind List.max?
+    | _ => h.approved.map Bool.toNat
+  let error := match f.rule with
+    | .h2Floor => h.floorErrorUm2
+    | .h2Output => do
+      return (← h.outputError) + Hydrogen.spread (Hydrogen.output si) (← h.floorUm2) (← h.floorErrorUm2)
+    | .h2Short | .h2Band => h.dimensionErrorUm
+    | .h2FreeArea => do
+      let rounding := max (Hydrogen.fractional (← h.high)) (Hydrogen.fractional (← h.low))
+      return (← h.areaErrorUm2) + rounding +
+        Hydrogen.spread (Hydrogen.required si) (← h.volumeUm3) (← h.volumeErrorUm3)
+    | .h2Ignition => h.ignitionErrorUm
+    | _ => some 0
+  { f with measured := value, uncertainty := error }
+
 def Rule.guardCheck : Rule → Bool
   | .guardPresent | .guardHeight | .guardEnds | .guardGap => true
   | _ => false
@@ -852,6 +918,7 @@ def selectedSpec (f : Facts) : Spec :=
     | some "attic" => { s with citation := "306.3" }
     | some "underfloor" => { s with citation := "306.4" }
     | _ => s
+  else if f.rule.hydrogenCheck then hydrogenSpec s f
   else if f.rule.guardCheck then guardSpec s f
   else if f.rule.pitCheck then pitSpec s f
   else if f.rule.elevation then elevationSpec s f
@@ -1319,6 +1386,51 @@ def serviceFacts (f : Facts) : Facts :=
   if f.rule != .applianceService then f else
   { f with measured := f.serviceRects.map Access.square, uncertainty := f.profileErrorUm }
 
+def hydrogenStop (f : Facts) : Option (Stop × String) := Id.run do
+  if !f.rule.hydrogenCheck then return none
+  let some h := f.hydrogen | return some (.missing, "Supply the hydrogen installation survey.")
+  if f.coverageConfirmed != some true || h.method.isNone || h.operation.isNone || h.facility.isNone then
+    return some (.missing, "Confirm the complete installation, facility, operation and ventilation method.")
+  if !h.facility.any (["public", "private", "repair", "fuel", "parking", "communicating"].contains ·) ||
+      !h.operation.any (["generation", "refueling", "both"].contains ·) ||
+      !h.method.any (["natural", "mechanical", "engineered"].contains ·) then
+    return some (.review, "Resolve the facility, hydrogen operation and ventilation branch.")
+  if f.rule == .h2Engineered then
+    if h.method != some "engineered" then return some (.outside, "A different ventilation method was selected.")
+    if !Hydrogen.documented h.approvalRef then
+      return some (.missing, "Identify the engineered system approval determination.")
+  else
+    if h.method == some "engineered" || (h.method == some "mechanical" && f.rule != .h2Ignition) then
+      return some (.outside, "Review the selected ventilation alternative separately.")
+    if f.unitBasis.isNone then return some (.missing, "Select the published measurement basis.")
+    if f.unitBasis != some "SI" && f.unitBasis != some "US" then
+      return some (.review, "Resolve the published measurement basis.")
+  if f.rule == .h2Output && h.operation == some "refueling" then
+    return some (.outside, "The survey identifies no hydrogen generation.")
+  if f.rule == .h2Floor || f.rule == .h2Output then
+    if !h.floorUm2.any (fun a => a > h.floorErrorUm2.getD a) then
+      return some (.missing, "Establish a positive floor area and bound its uncertainty.")
+  if f.rule == .h2Output && (!Hydrogen.documented h.ratingsRef ||
+      !h.ratings.any (fun xs => !xs.isEmpty && xs.all (· > 0))) then
+    return some (.missing, "Document every generator nameplate rating in the selected units.")
+  if f.rule == .h2FreeArea && !h.volumeUm3.any (fun v => v > h.volumeErrorUm3.getD v) then
+    return some (.missing, "Establish the full positive garage volume and its uncertainty.")
+  if f.rule == .h2Ignition then
+    let some datum := Hydrogen.ignitionDatum h | return some (.missing, "Verify ceiling or outlet elevations.")
+    let setback := if h.method == some "natural" then Hydrogen.band (f.unitBasis == some "SI") else 0
+    if datum ≤ setback then return some (.review, "Review the available elevation and reference datum.")
+    if h.method == some "natural" then
+      if let some m := h.ignitionTopsUm.bind List.max? then
+        if let some e := h.ignitionErrorUm then
+          if m + e + setback ≥ datum && m + setback ≤ datum + e then
+            return some (.review, "Resolve the ceiling separation boundary before evaluating ignition sources.")
+  if f.measured.isNone || f.uncertainty.isNone then
+    return some (.missing, "Supply the complete measurements, classifications and error bounds for this check.")
+  let actual := hydrogenFacts f
+  if f.measured != actual.measured || f.uncertainty != actual.uncertainty then
+    return some (.review, "Use the values derived from the hydrogen survey.")
+  return none
+
 def guardStop (f : Facts) : Option (Stop × String) := Id.run do
   if !f.rule.guardCheck then return none
   let some g := f.edgeGuard | return some (.missing, "Supply an edge and guard survey.")
@@ -1542,6 +1654,7 @@ def preflight (f : Facts) : Option (Stop × String) :=
     some (.missing, "Check exceptions and alternate methods.")
   else if f.exceptionsCleared != some true then
     some (.review, "Possible exception or alternate method.")
+  else if (hydrogenStop f).isSome then hydrogenStop f
   else if (guardStop f).isSome then guardStop f
   else if (pitStop f).isSome then pitStop f
   else if (elevationStop f).isSome then elevationStop f
@@ -1663,14 +1776,14 @@ def report (facts : Array Facts) : Except String Json := do
   if facts.isEmpty then throw "Supply at least one building check"
   let findings := facts.map fun f =>
     let f := serviceFacts (escapeFacts (fireFacts (loftFacts (passageFacts f))))
-    let f := guardFacts (pitFacts (elevationFacts f))
+    let f := hydrogenFacts (guardFacts (pitFacts (elevationFacts f)))
     let (status, reason) := evaluate f
     let reason := if f.rule == Rule.escapeOpenings && status == conditionFailed then
       escapeReason ((f.escape.bind (·.candidates)).getD []) else reason
     let metadata := if f.rule.accessCheck && (routeStop f).isSome then
       toJson (spec f.rule) else toJson (selectedSpec f)
     let hideSurvey := (f.rule == Rule.applianceService || f.rule.elevation ||
-      f.rule.pitCheck || f.rule.guardCheck) && (gate f).isSome
+      f.rule.pitCheck || f.rule.guardCheck || f.rule.hydrogenCheck) && (gate f).isSome
     let metadata := if hideSurvey || ((f.rule.protection || f.rule.loftCheck || f.rule.pdxFire || f.rule.grade || f.rule == Rule.escapeOpenings) && (gate f).isSome) ||
         (cleanoutStop f).isSome || (f.rule.limited && (specialSpaceStop f).isSome) ||
         (f.rule == Rule.dedicatedHeight && (dedicatedStop f).isSome) ||
@@ -1681,6 +1794,10 @@ def report (facts : Array Facts) : Except String Json := do
         (f.rule == Rule.parkingAisleWidth && f.vanAisle.isNone) ||
         (f.rule.lotCheck && (f.lot.isNone || (parkingStop f).isSome)) then
       metadata.setObjVal! "limit" Json.null else metadata
+    let metadata := if f.rule == Rule.h2FreeArea && (gate f).isNone then
+      let survey := f.hydrogen.getD {}
+      metadata.setObjVal! "netAreasUm2" (toJson [survey.high.bind Hydrogen.net, survey.low.bind Hydrogen.net])
+      else metadata
     let metadata := if f.rule == Rule.garageHeight && (gate f).isNone then
       let someMount := f.mounting.getD {}
       if vehicleOverhead f someMount then

@@ -43,11 +43,11 @@ identifier,page,printedPage,topic,rules,gap
 304.3.1,3,31,Separation,,Review vestibule and door alternatives
 304.4,3,31,Prohibited zones,,Verify vapor and ignition exposure
 304.5,3,31,Hydrogen,,Classify facility and selected ventilation method
-304.5.1,3,31,Passive air,,Review direct communication and opening position
-304.5.1.1,3,31,Openings,,Calculate net area and vertical separation
-304.5.1.2,3,31,Screens,,Confirm free area and rating
-304.5.2,4,32,Powered ventilation,,Verify flow and system operation
-304.5.3,4,32,Engineered solution,,Review approved design
+304.5.1,3,31,Passive air,h2Floor h2Output h2Short h2Ignition,Check ducts and room aggregation
+304.5.1.1,3,31,Openings,h2Band h2Pair h2FreeArea,Calculate net area and vertical separation
+304.5.1.2,3,31,Screens,h2Pair h2FreeArea,Confirm free area and rating
+304.5.2,4,32,Powered ventilation,h2Ignition,Obtain 502.16 and verify airflow and system operation
+304.5.3,4,32,Engineered solution,h2Engineered,Review approved design
 304.6,4,32,Vehicle areas,garageHeight,Confirm clearance and impact exception plus equipment instructions
 304.7,5,33,Private garages,garageHeight,Verify use including carports and review impact protection
 304.8,5,33,Plant rooms,,Check construction and protective ratings
