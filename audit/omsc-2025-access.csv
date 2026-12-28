@@ -1,4 +1,68 @@
 identifier,page,printedPage,topic,rules,gap
+301.1,1,29,Scope,,Verify installation type and Oregon specialty code
+301.2,1,29,Energy,,Resolve OEESC edition and applicable path
+301.3–301.5,1,29,Reserved range,,301.3 through 301.5 reserved in this edition
+301.6,1,29,Fuel,,Check fuel-gas appendix and exclusions
+301.7,1,29,Listing,,Review appliance marking and exceptions
+301.8,1,29,Label,,Review test and agency evidence
+301.8.1,1,29,Test program,,Verify representative testing and procedure
+301.8.2,1,29,Factory checks,,Verify identification and inspection program
+301.8.2.1,1,29,Independence,,Document third-party relationship
+301.8.2.2,1,29,Laboratory,,Verify equipment and calibration
+301.8.2.3,1,29,Competence,,Verify inspection team qualifications
+301.9,1,29,Nameplate,,Check equipment-specific fields and permanence
+301.10,1,29,Electrical interfaces,,Cross-check adopted OESC
+301.11,1,29,Water connections,,Cross-check plumbing and supply protection
+301.12,1,29,Fuel conversion,,Verify equipment suitability and approved modifications
+301.13,1,29,Isolation,,Review movement accommodation and anchorage
+301.14,1,29,Repair,,Verify part suitability and final condition
+301.15,2,30,Wind,,Verify anchorage and OSSC design
+301.16,2,30,Flood,,Establish flood map and elevations plus exceptions
+301.16.1,2,30,Coastal zones,,Resolve hazard classification and service routing
+301.17,2,30,Pests,,Verify entry prevention and protection
+301.18,2,30,Earthquake,,Resolve seismic loads and restraint
+302.1,2,30,Structure,,Assess load path and structural adequacy
+302.2,2,30,Rated openings,,Check penetrations against assembly and firestop listings
+302.3,2,30,Wood,,Identify framing type and structural limits
+302.3.1,2,30,Engineered lumber,,Verify approved holes and supporting calculations
+302.4,2,30,Trusses,,Require design and alteration evidence
+302.5,2,30,Steel framing,,Check member cuts and reinforcement
+302.5.1,2,30,Steel members,,Verify structural design approval
+303.1,2,30,Location,,Resolve placement and cross-references
+303.2,2,30,Hazards,,Check classification and equipment suitability
+303.3,2,30,Fuel appliances,,Review room connectivity and combustion exceptions
+303.4,2,30,Damage,,Review physical protection for equipment location
+303.5,3,31,Indoor,,Confirm enclosure and use
+303.6,3,31,Weather,,Verify outdoor listing and protection
+303.7,3,31,Pit,,Survey grade and lining plus control excavation and flood protection
+303.8,3,31,Shaft,,Verify elevator function and applicable exceptions
+303.9,3,31,Care occupancy,,Check group and fireplace conditions
+304.1,3,31,Instructions,,Record listing and applicable installation directions
+304.2,3,31,Conflicts,,Resolve stricter equipment and code constraints
+304.3,3,31,Ignition,,Confirm hazard or garage use and connected spaces plus listing
+304.3.1,3,31,Separation,,Review vestibule and door alternatives
+304.4,3,31,Prohibited zones,,Verify vapor and ignition exposure
+304.5,3,31,Hydrogen,,Classify facility and selected ventilation method
+304.5.1,3,31,Passive air,,Review direct communication and opening position
+304.5.1.1,3,31,Openings,,Calculate net area and vertical separation
+304.5.1.2,3,31,Screens,,Confirm free area and rating
+304.5.2,4,32,Powered ventilation,,Verify flow and system operation
+304.5.3,4,32,Engineered solution,,Review approved design
+304.6,4,32,Vehicle areas,,Confirm clearance and impact exception plus equipment instructions
+304.7,5,33,Private garages,,Verify use including carports and review impact protection
+304.8,5,33,Plant rooms,,Check construction and protective ratings
+304.9,5,33,Combustibles,,Verify clearances including projections
+304.10,5,33,Grade,,Check support configuration and manufacturer requirements
+304.11,5,33,Edge protection,,Check height and distance triggers plus anchor exceptions
+304.12,5,33,Multiple areas,,Reconcile equipment location and service limitations
+305.1,5,33,Piping,,Verify structural support and alignment
+305.2,5,33,Support material,,Check design load and compatibility
+305.3,5,33,Attachment,,Verify connections to structure
+305.4,5,33,Spacing,,Reconcile material class direction and exceptions
+Figure 304.6,4,32,Traffic paths,,Review impact protection layout with the illustrated conditions
+Table 305.4,5,33,Support intervals,,Follow continuation on printed page 34 and check all notes
+305.5,6,34,Concealed piping at a sole or top member,shieldExtension,Verify remaining faces and other member types
+305.5.1,6,34,Protective steel thickness,shieldThickness,Confirm material and physical coverage
 306.1,6,34,Servicing volume,applianceDepth applianceWidth applianceService,Verify field level and control location
 306.1,6,34,Maintenance and removal,,Verify fire resistance and what must be dismantled
 306.2,6,34,Appliance room passage,applianceRouteWidth applianceRouteHeight,Verify door and route continuity
@@ -14,5 +78,3 @@ identifier,page,printedPage,topic,rules,gap
 306.4,6,34,Service area,applianceService,Verify level service footprint with access open
 306.4,6,34,Lining projection,underfloorLining,Confirm concrete or masonry and adequate lateral strength
 306.4,6,34,Exceptional access,applianceRouteLength,Verify service through opening and disputed height conversion
-305.5,6,34,Concealed piping at a sole or top member,shieldExtension,Verify remaining faces and other member types
-305.5.1,6,34,Protective steel thickness,shieldThickness,Confirm material and physical coverage

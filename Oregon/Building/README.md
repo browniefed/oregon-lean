@@ -40,8 +40,11 @@ can share a citation. A partial check never closes the entire section.
 Follow the source through any page breaks and read both amendment and
 base-code references.
 
-The [mechanical access inventory](../../audit/omsc-2025-access.csv)
-records separate topics under §§305.5–305.5.1 and §§306.1–306.4. Search for `305.5` or `306.` in the
+The [mechanical inventory](../../audit/omsc-2025-access.csv) covers the
+numbered provisions, figure and table located on printed pages 29–34 of the
+[2025 Oregon sample](https://shop.iccsafe.org/media/wysiwyg/material/5130L25-Sample.pdf).
+It stops within §306.4. Check continuations, separate cross-references,
+exceptions and the adopted full edition. Search for `30`, `Figure` or `Table` in the
 mechanical discipline to find both executable dimensions and outstanding
 review items. For residential codes the index includes headings in the
 2026 Chapter 1 change document and selected 2023 amendments and errata.

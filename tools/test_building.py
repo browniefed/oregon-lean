@@ -291,6 +291,18 @@ class Building(unittest.TestCase):
         self.assertTrue(
             all(row["page"] == 6 and row["printedPage"] == "34" for row in mechanical)
         )
+        earlier = [
+            r
+            for r in find("mechanical", "30")
+            if r.get("printedPage") and r["page"] < 6
+        ]
+        self.assertEqual(len(earlier), 60)
+        self.assertTrue(
+            all(int(r["printedPage"]) == r["page"] + 28 and r["gap"] for r in earlier)
+        )
+        self.assertEqual(find("mechanical", "Figure 304.6")[0]["page"], 4)
+        self.assertEqual(find("mechanical", "Table 305.4")[0]["page"], 5)
+        mechanical += earlier
         self.assertEqual({r["scope"] for r in mechanical}, {"partial", "review"})
         expected = {
             r["rule"]
