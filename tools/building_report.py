@@ -12,6 +12,9 @@ ADVICE = {
     "personnelOpening": "Review the swing direction, stops and obstructions with the door designer. Recheck exit hardware.",
     "panelLighting": "Review the lighting layout and verify a new measured floor average.",
     "highVoltageLighting": "Review lighting coverage and safe maintenance access. Verify the floor average again.",
+    "applianceRouteWidth": "Widen the clear appliance route or reroute the intrusion. Confirm removal fit separately.",
+    "applianceRouteHeight": "Restore headroom across the passage or review a different route.",
+    "applianceRouteLength": "Shorten the access path or verify an eligible taller passage along its entire length.",
     "applianceDepth": "Reposition the unit or conflicting element and recheck manufacturer service clearances.",
     "applianceWidth": "Widen the unobstructed strip at the control side and verify service access.",
     "cleanoutWidth": "Widen the narrowest portion of the access route or review an alternate cleanout location.",
@@ -67,7 +70,9 @@ def explain(finding, item, sources, facts):
             "inapplicable": "Determine whether a different provision applies.",
         }[status]
         return result
-    if rule in ("panelDepth", "panelHeight", "personnelOpening"):
+    if rule in ("panelDepth", "panelHeight", "personnelOpening") or rule.startswith(
+        "applianceRoute"
+    ):
         result["basis"] = {"US": "US customary", "SI": "SI"}[facts["unitBasis"]]
     value, error = finding["measured"], finding["uncertainty"]
     unit, limit, maximum = spec["unit"], spec["limit"], spec["maximum"]

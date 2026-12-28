@@ -1,4 +1,5 @@
 import Lean
+import Oregon.Building.Mechanical
 
 /-! Experimental, single-condition checks. See Oregon/Building/README.md for
 scope, source verification and the limits of the evidence supplied by callers. -/
@@ -6,6 +7,7 @@ namespace Oregon.Building
 open Lean
 
 inductive Rule where
+  | applianceRouteWidth | applianceRouteHeight | applianceRouteLength
   | panelWidth | panelHeight | panelOpening | personnelOpening
   | panelLighting | highVoltageLighting
   | panelDepth | replacementDepth | applianceDepth | cleanoutWidth | parkingWidth | fireRoadWidth
@@ -62,6 +64,15 @@ def spec : Rule → Spec
     "Existing service panel or meter base replacement at the existing location, before July 1978 installation",
     "Other 110.26 and 240.24 requirements, later installation dates and replacement permission",
     "um", inches 30, false⟩
+  | .applianceRouteWidth => ⟨"2025 OMSC", "306.2–306.4",
+    "Straight appliance access passage, clear width over nominated height",
+    "Door, removal fit, flooring, dwelling exception and level service space", "um", 0, false⟩
+  | .applianceRouteHeight => ⟨"2025 OMSC", "306.2–306.4",
+    "Straight appliance access passage, headroom across nominated width",
+    "Door, removal fit, dwelling exception and level service space", "um", 0, false⟩
+  | .applianceRouteLength => ⟨"2025 OMSC", "306.3–306.4",
+    "Attic or underfloor passage centerline from opening to appliance",
+    "Removal fit, access opening, service space and other installation rules", "um", 0, true⟩
   | .applianceDepth => ⟨"2025 OMSC", "306.1",
     "Commercial appliance, level working space in front of control side, outside ORSC",
     "Width, removal path, listing, manufacturer instructions and location-specific rules",
@@ -178,6 +189,11 @@ structure Facts where
   measured : Option Nat := none
   uncertainty : Option Nat := none
   probeUm : Option Nat := none
+  applianceLocation : Option String := none
+  directAccessException : Option Bool := none
+  clearWidthUm : Option Nat := none
+  clearHeightUm : Option Nat := none
+  profileErrorUm : Option Nat := none
   voltsToGround : Option Nat := none
   ratedAmps : Option Nat := none
   distanceUm : Option Nat := none
@@ -266,9 +282,28 @@ theorem heightCoversEquipment (f : Facts) :
 
 def panelSurvey (r : Rule) := r == .panelWidth || r == .panelHeight
 
+def Rule.applianceRoute : Rule → Bool
+  | .applianceRouteWidth | .applianceRouteHeight | .applianceRouteLength => true
+  | _ => false
+
+def routeClass (f : Facts) : Access.Length :=
+  Access.lengthClass (f.applianceLocation == some "attic") (f.unitBasis == some "SI")
+    (f.clearWidthUm.getD 0) (f.clearHeightUm.getD 0) (f.profileErrorUm.getD 0)
+
+def routeSpec (s : Spec) (f : Facts) : Spec :=
+  let room := f.applianceLocation == some "room"
+  let si := f.unitBasis == some "SI"
+  let citation := if room then "306.2" else if f.applianceLocation == some "attic" then "306.3" else "306.4"
+  if f.rule == .applianceRouteWidth then { s with citation, limit := Access.width room si }
+  else if f.rule == .applianceRouteHeight then { s with citation, limit := Access.height room }
+  else if routeClass f == .extended then
+    { s with citation := citation ++ " exception 2", limit := if si then 15250000 else 15240000 }
+  else { s with citation, limit := 6096000 }
+
 def selectedSpec (f : Facts) : Spec :=
   let s := spec f.rule
-  if f.rule == .panelDepth then { s with limit := depthLimit f }
+  if f.rule.applianceRoute then routeSpec s f
+  else if f.rule == .panelDepth then { s with limit := depthLimit f }
   else if f.rule == .panelWidth then { s with limit := widthLimit f }
   else if f.rule == .panelHeight then { s with limit := heightLimit f }
   else if f.rule == .parkingAisleWidth then
@@ -439,6 +474,39 @@ def openingStop (f : Facts) : Option (Stop × String) :=
       else some (.review, "Confirm published proximity basis.")
     | _, _, _ => some (.missing, "Supply unit basis, nearest distance and distance error.")
 
+def routeStop (f : Facts) : Option (Stop × String) :=
+  if !f.rule.applianceRoute then none
+  else if f.applianceLocation.isNone || f.unitBasis.isNone then
+    some (.missing, "Identify room, attic or underfloor location and the published unit basis.")
+  else if !f.applianceLocation.any (fun x => x == "room" || x == "attic" || x == "underfloor") ||
+      !f.unitBasis.any (fun u => u == "US" || u == "SI") then
+    some (.review, "Unsupported appliance location or unit basis.")
+  else
+    let room := f.applianceLocation == some "room"
+    if !room && f.directAccessException.isNone then
+      some (.missing, "Resolve the service-through-opening exception, including the underfloor service space.")
+    else if f.directAccessException == some true then
+      if room then some (.review, "Check the separate dwelling-unit exception.")
+      else some (.outside, "Passage exception established. Check the opening and remaining service obligations.")
+    else if f.coverageConfirmed != some true then
+      some (.missing, "Confirm the entire access route and its end points.")
+    else if f.rule == .applianceRouteLength then
+      if room then some (.outside, "This passage length rule does not cover appliance rooms.")
+      else if f.clearWidthUm.isNone || f.clearHeightUm.isNone || f.profileErrorUm.isNone then
+        some (.missing, "Provide the clear passage profile and its uncertainty.")
+      else match routeClass f with
+        | .unlimited => some (.outside, "Underfloor exception 2 removes the length cap only.")
+        | .review =>
+          if f.measured.getD 0 + f.uncertainty.getD 0 ≤ 6096000 then none
+          else some (.review, "Resolve the tall-passage exception, including conflicting underfloor height units.")
+        | _ => none
+    else if f.rule == .applianceRouteWidth && !f.surveyHeightUm.any (· ≥ Access.height room) then
+      some (.missing, "Verify the full passage height in the width survey.")
+    else if f.rule == .applianceRouteHeight &&
+        !f.surveyWidthUm.any (· ≥ Access.width room (f.unitBasis == some "SI")) then
+      some (.missing, "Verify the full passage width in the height survey.")
+    else none
+
 def gate (f : Facts) : Option (Stop × String) :=
   let s := selectedSpec f
   if f.subject.trimAscii.isEmpty || !f.evidenceRef.any (fun e => !e.trimAscii.isEmpty) then
@@ -454,6 +522,7 @@ def gate (f : Facts) : Option (Stop × String) :=
     some (.missing, "Check exceptions and alternate methods.")
   else if f.exceptionsCleared != some true then
     some (.review, "Possible exception or alternate method.")
+  else if (routeStop f).isSome then routeStop f
   else if (panelStop f).isSome then panelStop f
   else if (openingStop f).isSome then openingStop f
   else if f.rule == Rule.energyCredits && (f.useType.isNone || f.climateZone.isNone) then
@@ -533,8 +602,10 @@ def report (facts : Array Facts) : Except String Json := do
   if facts.isEmpty then throw "Supply at least one building check"
   let findings := facts.map fun f =>
     let (status, reason) := evaluate f
-    let metadata := toJson (selectedSpec f)
-    let metadata := if (f.rule == Rule.energyCredits && (energySelection f).isNone) ||
+    let metadata := if f.rule.applianceRoute && (routeStop f).isSome then
+      toJson (spec f.rule) else toJson (selectedSpec f)
+    let metadata := if (f.rule.applianceRoute && (routeStop f).isSome) ||
+        (f.rule == Rule.energyCredits && (energySelection f).isNone) ||
         ((f.rule == Rule.panelDepth || panelSurvey f.rule) && (panelStop f).isSome) ||
         (f.rule == Rule.parkingAisleWidth && f.vanAisle.isNone) ||
         (f.rule.lotCheck && (f.lot.isNone || (parkingStop f).isSome)) then

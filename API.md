@@ -216,6 +216,9 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | highVoltageLighting | 2026 OESC | §110.34(D) indoor working-space floor average | milli-fc |
 | applianceDepth | 2025 OMSC | Control-side service depth | um |
 | applianceWidth | 2025 OMSC | Control-side service width | um |
+| applianceRouteWidth | 2025 OMSC | Continuous clear passage width | um |
+| applianceRouteHeight | 2025 OMSC | Headroom over the surveyed passage | um |
+| applianceRouteLength | 2025 OMSC | Centerline length for attics and underfloor passages | um |
 | cleanoutHeight | 2026 OPSC | Vertical clearance on the cleanout route | um |
 | fireRoadHeight | 2025 OFC | Yamhill commercial access road vertical clearance | um |
 | cleanoutWidth | 2026 OPSC | Minimum unobstructed underfloor path width | um |
@@ -231,6 +234,12 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | energyCredits | 2025 OEESC | Single-use table row selected by `useType` and `climateZone` | credits |
 | roofLayerWeight | 2025 OSSC (April 2026) | Second covering weight, exception cap only | milli-lb/ft2 |
 
+For [appliance routes](Oregon/Building/README.md#appliance-access-routes)
+supply `applianceLocation`, `unitBasis` and, outside rooms,
+`directAccessException`. Width checks need `surveyHeightUm`. Height checks need
+`surveyWidthUm`. Length checks need `clearWidthUm`, `clearHeightUm` and
+`profileErrorUm` for one continuous clear profile.
+
 All parking rules require `pdxLongTerm` to resolve the airport exclusion.
 Use zero uncertainty for exact side and intrusion classifications. See
 [aisle evidence](Oregon/Building/README.md#accessible-aisles-and-obstructions).
@@ -241,7 +250,7 @@ The three lot rules use `lot` with integer `total`, `accessible`, `van` and
 `uncertainty` to zero. See [parking evidence](Oregon/Building/README.md#accessible-parking-counts).
 
 Supply nonnegative integers in the listed units, including an explicit
-uncertainty of zero for exact evidence. `um` denotes micrometres. Depth and route height
+uncertainty of zero for exact evidence. `um` denotes micrometres. Depth, cleanout height and fire road height
 rules require `probeUm`. For panel depth, width and height supply nominal
 `voltsToGround`. For ordinary new panels supply `systemVolts`, `currentKind` (AC or DC),
 `energizedService`, `unitBasis` (SI or US) and, above 150 V to ground,

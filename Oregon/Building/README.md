@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | Twenty-four experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | Twenty-seven experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, plus documented floor illuminance, roof layer quantities and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and five additional checks on supplied facts. | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -153,8 +153,8 @@ Check local authority, approved modifications and alternate methods separately.
   110.33(A)(3), 450.43(C), 480.10(E) and 646.41 are outside this depth test.
 * **Mechanical.** [OAR 918-440-0010](https://secure.sos.state.or.us/oard/viewSingleRule.action?ruleVrsnRsn=328094)
   allowed 2022 and 2025 editions from October 1, 2025 through March 31, 2026.
-  Only [2025 OMSC §306.1](https://shop.iccsafe.org/media/wysiwyg/material/5130L25-Sample.pdf#page=6)
-  is modeled. Confirm a commercial appliance outside residential-code scope,
+  Selected conditions in [2025 OMSC §§306.1–306.4](https://shop.iccsafe.org/media/wysiwyg/material/5130L25-Sample.pdf#page=6)
+  are modeled. Confirm a commercial appliance outside residential-code scope,
   the control side and a level surface. The depth is 762,000 µm. Independently
   verify access for removal, listing, manufacturer and location rules.
 * **Other disciplines.** See the register and the returned scope for the
@@ -250,6 +250,50 @@ between their rectangular projections. Supply `distanceErrorUm` separately
 from angle uncertainty. Test each door and applicable workspace pairing
 separately. The example has a 7,610 mm gap, inside 25 ft but outside 7.6 m.
 The opening check excludes exit hardware and other means-of-egress rules.
+
+### Appliance access routes
+
+The [attic example](../../tools/fixtures/building/attic.ifc) and
+[manifest](../../tools/fixtures/building/attic.json) exercise a rotated,
+8 m straight route. The survey includes enough headroom and width for the
+extended attic branch. Lowering the ceiling to 1,800 mm returns it to the
+ordinary branch. Run with
+
+```sh
+dist/ifc-env/bin/python tools/building_ifc.py tools/fixtures/building/attic.ifc tools/fixtures/building/attic.json --findings-only
+```
+
+In `applianceRoutes`, key each survey by its IfcSpace GlobalId. Use
+USERDEFINED spaces with ObjectType `ApplianceRoomAccess`, `ApplianceAtticAccess`
+or `ApplianceUnderfloorAccess` and matching `applianceLocation` of `room`,
+`attic` or `underfloor`. Use a nominated straight centerline, a `widthAxis`
+in the solid frame, an `appliance` ID and a documented `unitBasis` (US or SI).
+Confirm the entire span from the opening to the appliance, its usable surface,
+orientation, extent and unobstructed endpoints with `routeConfirmed`. The
+adapter checks that one end meets the appliance. It cannot infer the other
+endpoint from a hatch or establish suitability for moving equipment.
+
+Width is the widest continuous clear strip across the surveyed height.
+Height is the lowest obstruction across the surveyed width. Each describes
+the selected rectangle only. A failure on an oversized survey warrants
+checking alternative strips. For length the adapter requires an unobstructed
+rectangle and `profileConfirmed` covering the full available passage profile.
+Do not combine maxima measured at different locations. Include survey and
+model precision in the uncertainty. Leave uncertain contacts unconfirmed.
+
+Use `directAccessException` only for a confirmed determination on exception 1
+in §§306.3 or 306.4. This includes service and removal through the opening
+and, for underfloor installations, the required service space with access
+open. True exempts the passage checks only. False selects the passage rules.
+Exclude dwelling exceptions and residential-code projects from these checks.
+
+The [printed §306.4 exception 2](https://shop.iccsafe.org/media/wysiwyg/material/5130L25-Sample.pdf#page=6)
+pairs six feet with 1,929 mm. The [state errata](https://www.oregon.gov/bcd/codes-stand/Documents/25omsc-errata.pdf)
+does not address this discrepancy. The [Lean selector](Mechanical.lean)
+requires agreement before removing the underfloor length cap and routes
+disputed heights to review when they affect the result. An inapplicable
+length cap leaves the other checks in place. Check opening size, removal
+fit, service space, flooring, lighting, lining and structural support separately.
 
 ### Parking and straight paths
 

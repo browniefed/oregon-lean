@@ -313,7 +313,7 @@ class Building(unittest.TestCase):
             registry = [
                 row for row in csv.DictReader(f) if row["status"] == "experimental"
             ]
-        self.assertEqual(len(registry), 24)
+        self.assertEqual(len(registry), 27)
         self.assertEqual(set(ADVICE), {r["rule"] for r in registry})
         examples = [{"rule": row["rule"], "subject": "inventory"} for row in registry]
         result = query({"action": "building", "facts": examples})
@@ -370,6 +370,108 @@ class Building(unittest.TestCase):
         with self.assertRaises(ValueError) as ctx:
             query({"action": "buildingReport", "facts": [dict(panel, rule=secret)]})
         self.assertNotIn(secret, str(ctx.exception))
+
+    def test_passage_limits(self):
+        base = {
+            "subject": "route",
+            "edition": "2025 OMSC",
+            "scopeConfirmed": True,
+            "exceptionsCleared": True,
+            "coverageConfirmed": True,
+            "unit": "um",
+            "unitBasis": "US",
+            "uncertainty": 0,
+            "evidenceRef": "fixture",
+            "surveyHeightUm": 2100000,
+            "surveyWidthUm": 1000000,
+            "directAccessException": False,
+        }
+        cases, expected = [], []
+        for location, unit, width, height in [
+            ("room", "US", 914400, 2032000),
+            ("room", "SI", 914000, 2032000),
+            ("attic", "US", 558800, 762000),
+            ("underfloor", "SI", 559000, 762000),
+        ]:
+            for suffix, minimum in [("Width", width), ("Height", height)]:
+                f = dict(
+                    base,
+                    rule="applianceRoute" + suffix,
+                    applianceLocation=location,
+                    unitBasis=unit,
+                    measured=minimum,
+                )
+                cases.extend(
+                    [
+                        f,
+                        dict(f, measured=minimum - 1),
+                        dict(f, uncertainty=1),
+                        dict(f, unitBasis=None),
+                    ]
+                )
+                expected.extend([MET, FAIL, REVIEW, MISSING])
+        f = dict(
+            base,
+            applianceLocation="attic",
+            rule="applianceRouteLength",
+            measured=6096000,
+            clearWidthUm=558800,
+            clearHeightUm=1828799,
+            profileErrorUm=0,
+        )
+        for change, status in [
+            ({}, MET),
+            ({"measured": 6096001}, FAIL),
+            ({"uncertainty": 1}, REVIEW),
+            ({"directAccessException": None}, MISSING),
+            ({"directAccessException": True}, "inapplicable"),
+            ({"clearHeightUm": None}, MISSING),
+            ({"applianceLocation": "unknown"}, REVIEW),
+            ({"measured": 15240000, "clearHeightUm": 1828800}, MET),
+            ({"measured": 15240001, "clearHeightUm": 1828800}, FAIL),
+            (
+                {"measured": 15240000, "clearHeightUm": 1828800, "profileErrorUm": 1},
+                REVIEW,
+            ),
+            (
+                {
+                    "measured": 15250000,
+                    "clearHeightUm": 1829000,
+                    "clearWidthUm": 559000,
+                    "unitBasis": "SI",
+                },
+                MET,
+            ),
+            (
+                {
+                    "measured": 15250001,
+                    "clearHeightUm": 1829000,
+                    "clearWidthUm": 559000,
+                    "unitBasis": "SI",
+                },
+                FAIL,
+            ),
+            (
+                {"measured": 7000000, "clearHeightUm": 2000000, "clearWidthUm": 558799},
+                FAIL,
+            ),
+        ]:
+            cases.append(dict(f, **change))
+            expected.append(status)
+        f.update(applianceLocation="underfloor", measured=20000000)
+        for h, e, result in [
+            (1828799, 0, FAIL),
+            (1828800, 0, REVIEW),
+            (1928999, 0, REVIEW),
+            (1929000, 0, "inapplicable"),
+            (1929000, 1, REVIEW),
+            (1929001, 1, "inapplicable"),
+        ]:
+            cases.append(
+                dict(f, clearHeightUm=h, profileErrorUm=e, clearWidthUm=600000)
+            )
+            expected.append(result)
+        self.assertEqual(statuses(cases), expected)
 
     def test_voltage_rows(self):
         base = json.loads((DATA / "facts.json").read_text())["facts"][0]
@@ -1164,3 +1266,48 @@ END-ISO-10303-21;
         self.assertEqual(door["change"], "Increase by 1°")
         self.assertEqual(door["why"], "Measured 89°. The selected minimum is 90°.")
         self.assertIn("110.26(C)(3)", door["citation"])
+
+    def test_appliance_routes(self):
+        src = (DATA / "attic.ifc").read_text()
+        self.manifest = json.loads((DATA / "attic.json").read_text())
+        (guid,) = self.manifest["applianceRoutes"]
+        a = self.manifest["applianceRoutes"][guid]
+        facts, ev = extract(DATA / "attic.ifc", self.manifest)
+        self.assertEqual(ev["applianceRoutes"][guid]["appliance"], HVAC)
+        self.assertEqual([f["measured"] for f in facts[1:]], [650000, 1830000, 8000000])
+        examples = facts[1:]
+        expected = [MET, MET, MET]
+        for model, results in [
+            (src.replace("1830.", "1828.799"), [MET, MET, FAIL]),
+            (src.replace("-300.,0.,0.", "-301.,0.,0."), [MISSING] * 3),
+            (src.replace("650.,8000.", "558.799,8000."), [FAIL, MISSING, FAIL]),
+            (src.replace("1830.", "1830.0001"), [MET, MET, MET]),
+            (src.replace("#35,#31", "#35,$"), [MISSING] * 3),
+        ]:
+            examples.extend(self.changed(model)[0][1:])
+            expected.extend(results)
+        blocked = src.replace("0.,1100.,900.", "0.,0.,700.")
+        facts, ev = self.changed(blocked)
+        self.assertEqual(ev["applianceRoutes"][guid]["heightBlocker"], DUCT)
+        self.assertEqual(facts[2]["measured"], 700000)
+        examples.extend(facts[1:])
+        expected.extend([FAIL, FAIL, MISSING])
+        a["profileConfirmed"] = False
+        examples.extend(self.changed(src)[0][1:])
+        expected.extend([MET, MET, MISSING])
+        a.update(applianceLocation="underfloor", profileConfirmed=True)
+        under = src.replace("ApplianceAtticAccess", "ApplianceUnderfloorAccess")
+        examples.extend(self.changed(under)[0][1:])
+        expected.extend([MET, MET, REVIEW])
+        a["directAccessException"] = True
+        examples.extend(self.changed(under)[0][1:])
+        expected.extend(["inapplicable"] * 3)
+        a.update(applianceLocation="room", directAccessException=False)
+        room = (
+            src.replace("ApplianceAtticAccess", "ApplianceRoomAccess")
+            .replace("650.,8000.", "914.4,8000.")
+            .replace("1830.", "2032.")
+        )
+        examples.extend(self.changed(room)[0][1:])
+        expected.extend([MET, MET])
+        self.assertEqual(statuses(examples), expected)

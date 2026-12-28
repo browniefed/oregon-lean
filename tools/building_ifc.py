@@ -269,6 +269,103 @@ def space_facts(spaces, products, boxes, scale, context, confirmed, surveyed, it
     return facts, details
 
 
+ROUTE_TYPES = {
+    "room": "ApplianceRoomAccess",
+    "attic": "ApplianceAtticAccess",
+    "underfloor": "ApplianceUnderfloorAccess",
+}
+
+
+def appliance_routes(entries, products, boxes, scale, context, surveyed, items):
+    """Complete straight survey ending at the appliance, measured along its local axis."""
+    facts, details = [], {}
+    for guid, a in sorted(entries.items()):
+        appliance = a.get("appliance")
+        location = a.get("applianceLocation")
+        require(
+            guid in products
+            and products[guid].is_a("IfcSpace")
+            and appliance in items
+            and products[appliance].is_a("IfcUnitaryEquipment"),
+            "identify route space and appliance",
+        )
+        obj, equipment = products[guid], items[appliance]
+        confirmed = (
+            surveyed
+            and len(boxes) > 1
+            and a.get("routeConfirmed") is True
+            and equipment.get("edition") == a.get("edition")
+            and equipment.get("scopeConfirmed") is True
+            and bool(str(equipment.get("source") or "").strip())
+        )
+        detail = {"appliance": appliance, "widthAxis": a.get("widthAxis")}
+        rules = ["applianceRouteWidth", "applianceRouteHeight"]
+        if location != "room":
+            rules.append("applianceRouteLength")
+        checks = [base_fact(a, guid, r, "um", confirmed) for r in rules]
+        for fact in checks:
+            for key in ("unitBasis", "applianceLocation", "directAccessException"):
+                fact[key] = a.get(key)
+        try:
+            require(
+                location in ROUTE_TYPES
+                and obj.PredefinedType == "USERDEFINED"
+                and obj.ObjectType == ROUTE_TYPES[location],
+                "confirm the route location and IFC space role",
+            )
+            region = transverse_box(obj, a.get("widthAxis"), scale, context)
+            x, y, z, t, w, d, h = region
+            ax, ay, az, at, aw, ad, ah = boxes[appliance]
+            across, along = rotate(ax - x, ay - y, -t)
+            if (at - t) % 2:
+                aw, ad = ad, aw
+            require(
+                2 * abs(along) == d + ad
+                and 2 * abs(across) < aw
+                and az < z + h
+                and az + ah > z,
+                "the route centerline must end at the appliance",
+            )
+            spans = list(intrusions(region, boxes))
+            clear, blockers = lane_width(region, boxes)
+            ceiling, above = min(
+                ((gap, other) for _, _, other, gap in spans), default=(h, None)
+            )
+            detail.update(
+                frameUmAndQuarterTurns=[str(v) for v in region[:4]],
+                obstructions=blockers,
+                heightBlocker=above,
+            )
+            checks[0]["surveyHeightUm"] = int(h)
+            checks[1]["surveyWidthUm"] = int(w)
+            detail["widthRoundingUm"] = record_value(checks[0], clear)
+            detail["heightRoundingUm"] = record_value(checks[1], ceiling)
+            if len(checks) == 3:
+                length = checks[2]
+                detail["lengthRoundingUm"] = record_value(length, d)
+                # A separate width and headroom around a blocker need not coexist.
+                # Only an unobstructed, confirmed full profile selects a length exception.
+                if not spans and a.get("profileConfirmed") is True:
+                    length.update(
+                        clearWidthUm=int(w),
+                        clearHeightUm=int(h),
+                        profileErrorUm=checks[0]["uncertainty"],
+                    )
+                    if h != int(h) and w == int(w):
+                        length["profileErrorUm"] = checks[1]["uncertainty"]
+                else:
+                    detail["lengthProblem"] = (
+                        "Verify a single clear profile along the full centerline."
+                    )
+        except (KeyError, ValueError, TypeError, AttributeError, IndexError) as exc:
+            detail["problem"] = str(exc)
+            for fact in checks:
+                fact["coverageConfirmed"] = False
+        details[guid] = detail
+        facts.extend(checks)
+    return facts, details
+
+
 def occurrence_set(product, name, kind):
     """Require a single named occurrence definition. Never fall back to type defaults."""
     matches = []
@@ -972,6 +1069,16 @@ def extract(path, assertions):
         spaces, by_id, boxes, scale, context, confirmed, surveyed, items
     )
     facts.extend(widths)
+    routes, route_details = appliance_routes(
+        assertions.get("applianceRoutes", {}),
+        by_id,
+        boxes,
+        scale,
+        context,
+        surveyed,
+        items,
+    )
+    facts.extend(routes)
     working, working_details = panel_space_facts(
         assertions.get("workingSpaces", {}),
         by_id,
@@ -1003,6 +1110,7 @@ def extract(path, assertions):
         "problems": problems,
         "equipment": evidence,
         "spaces": space_details,
+        "applianceRoutes": route_details,
         "workingSpaces": working_details,
         "openings": opening_details,
         "quantities": quantity_details,
