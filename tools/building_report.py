@@ -4,6 +4,7 @@ import csv
 from pathlib import Path
 
 ADVICE = {
+    "gravityLoad": "Have the structural engineer review the load comparison, applicable exceptions and element capacity.",
     "panelDepth": "Relocate the obstruction or revise the panel location. Recheck the full working volume.",
     "replacementDepth": "Increase clear depth or evaluate another location. Verify the replacement exception separately.",
     "panelWidth": "Widen or shift the clear strip while keeping the entire panel front inside it.",
@@ -77,6 +78,8 @@ def explain(finding, item, sources, facts):
             "requiresReview": "Resolve the uncertainty or scope question before drawing a conclusion.",
             "inapplicable": "Determine whether a different provision applies.",
         }[status]
+        if rule == "gravityLoad" and status == "requiresReview":
+            result["nextStep"] = ADVICE[rule]
         return result
     if (
         rule in ("panelDepth", "panelHeight", "personnelOpening")
@@ -87,7 +90,12 @@ def explain(finding, item, sources, facts):
     value, error = finding["measured"], finding["uncertainty"]
     unit, limit, maximum = spec["unit"], spec["limit"], spec["maximum"]
     failed = status == "conditionFailed"
-    if unit == "match":
+    if rule == "gravityLoad" and status == "conditionMet":
+        result["why"] = (
+            f"The proposed load of {value} ± {error} N stays within the 5% increase "
+            "even at the lowest supported existing load. Capacity needs a separate check."
+        )
+    elif unit == "match":
         result["why"] = (
             "The aisle is on the opposite side from the passenger side."
             if failed

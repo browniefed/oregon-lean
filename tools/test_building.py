@@ -351,12 +351,64 @@ class Building(unittest.TestCase):
             [MET, MET, MET, FAIL, MET, MET, FAIL, FAIL, MET, MET, MET, FAIL],
         )
 
+    def test_gravity_trigger(self):
+        base = {
+            "rule": "gravityLoad",
+            "edition": "2025 OSSC (April 2026)",
+            "subject": "beam",
+            "evidenceRef": "engineer",
+            "unit": "N",
+            "alterationSection": "3405.3.3",
+            "scopeConfirmed": True,
+            "exceptionsCleared": True,
+            "coverageConfirmed": True,
+            "existingLoadN": 20000,
+            "existingErrorN": 0,
+            "measured": 21000,
+            "uncertainty": 0,
+            "loadBasisConfirmed": True,
+        }
+        variants = [
+            ({}, MET),
+            ({"alterationSection": "3407.6.2"}, MET),
+            ({"alterationSection": "3408.5.2"}, MET),
+            ({"measured": 21001}, REVIEW),
+            ({"measured": 21002, "uncertainty": 1}, REVIEW),
+            ({"measured": 21001, "uncertainty": 1}, REVIEW),
+            ({"existingErrorN": 1}, REVIEW),
+            ({"existingErrorN": 1, "measured": 20998}, MET),
+            ({"existingLoadN": 20001, "measured": 21001}, MET),
+            ({"existingLoadN": 20001, "measured": 21002}, REVIEW),
+            ({"existingLoadN": 0}, REVIEW),
+            ({"measured": 0}, REVIEW),
+            ({"existingErrorN": 20000}, REVIEW),
+            ({"existingErrorN": None}, MISSING),
+            ({"existingLoadN": None}, MISSING),
+            ({"alterationSection": None}, MISSING),
+            ({"alterationSection": "PRIVATE_SENTINEL"}, REVIEW),
+            ({"loadBasisConfirmed": False}, MISSING),
+            ({"exceptionsCleared": False}, REVIEW),
+            ({"coverageConfirmed": False}, MISSING),
+            ({"unit": "kg"}, REVIEW),
+        ]
+        facts = [dict(base, **changes) for changes, _ in variants]
+        report = query({"action": "buildingReport", "facts": facts})["findings"]
+        self.assertNotIn("PRIVATE_SENTINEL", json.dumps(report))
+        self.assertEqual([f["status"] for f in report], [s for _, s in variants])
+        self.assertEqual(
+            [f["citation"] for f in report[:3]], ["3405.3.3", "3407.6.2", "3408.5.2"]
+        )
+        self.assertIn("exceeds", report[3]["why"])
+        self.assertIn("straddle", report[5]["why"])
+        self.assertIn("straddle", report[6]["why"])
+        self.assertFalse(any("target" in f or "change" in f for f in report))
+
     def test_register(self):
         with (DATA.parents[2] / "audit/building-checks.csv").open() as f:
             registry = [
                 row for row in csv.DictReader(f) if row["status"] == "experimental"
             ]
-        self.assertEqual(len(registry), 31)
+        self.assertEqual(len(registry), 32)
         self.assertEqual(set(ADVICE), {r["rule"] for r in registry})
         examples = [{"rule": row["rule"], "subject": "inventory"} for row in registry]
         result = query({"action": "building", "facts": examples})
@@ -375,6 +427,7 @@ class Building(unittest.TestCase):
                 "edition",
                 "unit",
                 "applianceLocation",
+                "alterationSection",
                 "unitBasis",
                 "useType",
                 "climateZone",
@@ -1334,6 +1387,34 @@ END-ISO-10303-21;
         self.manifest["openings"][str(50).zfill(22)]["workspaceConfirmed"] = False
         cases.extend(self.changed(source)[0][-2:])
         self.assertEqual(statuses(cases), expected + [MISSING, MISSING])
+
+    def test_ifc_gravity_loads(self):
+        src = (DATA / "gravity.ifc").read_text()
+        self.manifest = json.loads((DATA / "gravity.json").read_text())
+        (guid,) = self.manifest["quantities"]
+        facts, ev = extract(DATA / "gravity.ifc", self.manifest)
+        self.assertEqual(facts[0]["existingLoadN"], 20000)
+        self.assertEqual(facts[0]["measured"], 21001)
+        self.assertEqual(ev["quantities"][guid]["ExistingLoad"]["propertyStepId"], 42)
+        self.assertEqual(ev["quantities"][guid]["ProposedLoad"]["unitStepId"], 46)
+        checks = [facts[0]]
+        for source in (
+            src.replace("21001.", "21000."),
+            src.replace("21001.", "21000.1"),
+            src.replace("(20.)", "(20.0001)"),
+            src.replace("IFCFORCEMEASURE(20.)", "IFCREAL(20.)"),
+            src.replace(".KILO.", ".MILLI."),
+            src.replace("ProposedLoad", "ExistingLoad"),
+            src.replace("),#46);", "),$);"),
+            src.replace("),#46);", "),$);").replace("((#5))", "((#5,#46))"),
+        ):
+            checks.append(self.changed(source)[0][0])
+        self.assertEqual(checks[2]["uncertainty"], 1)
+        self.assertEqual(checks[3]["existingErrorN"], 1)
+        self.assertEqual(
+            statuses(checks),
+            [REVIEW, MET, REVIEW, REVIEW, MISSING, MISSING, MISSING, MISSING, REVIEW],
+        )
 
     def test_ifc_report_omits_private_fields(self):
         self.manifest["equipment"][PANEL]["source"] = "PRIVATE_SENTINEL"

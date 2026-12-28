@@ -666,6 +666,61 @@ def floor_light(obj, project, a, detail):
     return 1000 * lux * Fraction(3048, 10000) ** 2
 
 
+def gravity_loads(obj, project, a, fact, detail):
+    """Read comparable engineer-supplied forces from a single occurrence."""
+    require(
+        obj.is_a() in ("IfcBeam", "IfcColumn", "IfcMember", "IfcSlab", "IfcWall"),
+        "unsupported existing structural element",
+    )
+    definition = occurrence_set(obj, "OregonDesignGravity", "IfcPropertySet")
+    detail["definition"] = definition.GlobalId
+    values = named_values(definition.HasProperties)
+
+    def newtons(name):
+        prop = values[name]
+        require(
+            prop.is_a("IfcPropertySingleValue")
+            and prop.NominalValue is not None
+            and prop.NominalValue.is_a("IfcForceMeasure"),
+            "expected a single force measure",
+        )
+        unit = prop.Unit
+        if unit is None:
+            (unit,) = [
+                u for u in project.UnitsInContext.Units if u.UnitType == "FORCEUNIT"
+            ]
+        require(
+            unit.is_a("IfcSIUnit")
+            and unit.UnitType == "FORCEUNIT"
+            and unit.Name == "NEWTON"
+            and unit.Prefix in (None, "KILO"),
+            "expected N or kN",
+        )
+        n = Fraction(str(prop.NominalValue.wrappedValue)) * (1000 if unit.Prefix else 1)
+        require(n > 0, "positive design gravity load required")
+        detail[name] = {
+            "propertyStepId": prop.id(),
+            "unitStepId": unit.id(),
+            "newtons": str(n),
+        }
+        return n
+
+    before, after = newtons("ExistingLoad"), newtons("ProposedLoad")
+    existing_error = a.get("existingErrorN")
+    require(
+        type(existing_error) is int and existing_error >= 0,
+        "supply existing load uncertainty",
+    )
+    detail["existingRoundingN"] = int(before != int(before))
+    fact.update(
+        existingLoadN=int(before),
+        existingErrorN=existing_error + detail["existingRoundingN"],
+        alterationSection=a.get("alterationSection"),
+        loadBasisConfirmed=a.get("loadBasisConfirmed"),
+    )
+    return after
+
+
 def quantity_facts(entries, products, project, confirmed):
     facts, details = [], {}
     for guid, a in sorted(entries.items()):
@@ -675,6 +730,8 @@ def quantity_facts(entries, products, project, confirmed):
             unit = "credits"
         elif rule in ("panelLighting", "highVoltageLighting"):
             unit = "milli-fc"
+        elif rule == "gravityLoad":
+            unit = "N"
         else:
             require(rule == "roofLayerWeight", "unsupported quantity check")
             unit = "milli-lb/ft2"
@@ -685,6 +742,8 @@ def quantity_facts(entries, products, project, confirmed):
                 measurement = credit_total(products[guid], a, fact, detail)
             elif unit == "milli-fc":
                 measurement = floor_light(products[guid], project, a, detail)
+            elif unit == "N":
+                measurement = gravity_loads(products[guid], project, a, fact, detail)
             else:
                 measurement = roof_weight(products[guid], project, a, detail)
             detail["rounding"] = record_value(fact, measurement)

@@ -239,7 +239,17 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | fireRoadWidth | 2025 OFC | Yamhill ordinary commercial access road width | um |
 | officeCredits | 2025 OEESC | Unadjusted zone 4C office credits | credits |
 | energyCredits | 2025 OEESC | Single-use table row selected by `useType` and `climateZone` | credits |
+| gravityLoad | 2025 OSSC (April 2026) | Proposed design gravity force on one existing element | N |
 | roofLayerWeight | 2025 OSSC (April 2026) | Second covering weight, exception cap only | milli-lb/ft2 |
+
+For [gravity loads](Oregon/Building/README.md#quantity-checks) supply
+`alterationSection` as one of `3405.3.3`, `3407.6.2` or `3408.5.2`.
+Confirm the same existing element and comparable engineering calculations
+with `loadBasisConfirmed`. Use whole newtons for `existingLoadN`,
+`existingErrorN`, `measured` (proposed load) and `uncertainty` (proposed
+error). Both intervals must stay positive. Only an increase conclusively
+within 5% yields `conditionMet`. A larger or uncertain increase goes to
+review. The checker never declares a structural violation from this trigger.
 
 For [appliance routes](Oregon/Building/README.md#appliance-access-routes)
 supply `applianceLocation`, `unitBasis` and, outside rooms,

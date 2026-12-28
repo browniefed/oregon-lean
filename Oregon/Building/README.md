@@ -10,8 +10,8 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | Thirty-one experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
-| 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, plus documented floor illuminance, roof layer quantities and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
+| 2. Rules | Thirty-two experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and five additional checks on supplied facts. | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
 The plan reviews by Claude Fable 5.2 and Gemini Neon led to separate source,
@@ -452,6 +452,27 @@ still blocks obstruction checks when both kinds of evidence are in one file.
   for fractional results. Lean compares against 10,000 milli-fc. Verify
   controls, lighting outlets and maintenance safety separately. Fixture
   locations alone cannot establish floor illuminance.
+
+* `gravityLoad` screens the increase in design gravity load for one existing
+  element under [OSSC §§3405.3.3, 3407.6.2 or 3408.5.2](https://www.oregon.gov/bcd/codes-stand/Documents/25ossc-ch34-amendments.pdf#page=2).
+  Have the engineer choose the applicable section, verify the load
+  combinations, snow basis and exceptions, and confirm the two forces
+  refer to the same element on a comparable basis. Use an IfcBeam,
+  IfcColumn, IfcMember, IfcSlab or IfcWall with one `OregonDesignGravity`
+  occurrence property set. Both `ExistingLoad` and `ProposedLoad` must be
+  IfcPropertySingleValue entries of type IfcForceMeasure with N or kN
+  specified on the property or inherited from the project.
+  The [example IFC](../../tools/fixtures/building/gravity.ifc) and
+  [manifest](../../tools/fixtures/building/gravity.json) use 20 kN before
+  and 21,001 N after. This calls for engineering review. With zero error,
+  21,000 N is exactly at the threshold. The adapter adds 1 N to each
+  affected error bound when truncating fractional newtons. Lean compares
+  the highest proposed load with 105% of the lowest existing load, and
+  distinguishes a definite increase above the trigger from overlap.
+  `gravity_never_failed` proves the trigger alone cannot return
+  `conditionFailed`. Separately verify capacity reductions, applicable
+  new-structure loads and all affected elements. IFC geometry alone
+  cannot establish the design loads.
 
 * `roofLayerWeight` expects an IfcCovering of type ROOFING with one
   IfcElementQuantity named `OregonRoofLayer`. Provide `NetWeight` as

@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "sha256": "c00bd84af4f0e5ebfc4a4dbc042ea1045ccd8ae15645d73ba02e8bb5cd45d59e",
+  "coverageConfirmed": true,
+  "quantities": {
+    "0000000000000000000040": {
+      "rule": "gravityLoad",
+      "edition": "2025 OSSC (April 2026)",
+      "alterationSection": "3407.6.2",
+      "source": "Synthetic engineer comparison S-03. Existing beam supporting replaced equipment.",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "loadBasisConfirmed": true,
+      "existingErrorN": 0,
+      "uncertainty": 0
+    }
+  }
+}

@@ -15,7 +15,7 @@ inductive Rule where
   | cleanoutHeight | fireRoadHeight | applianceWidth
   | parkingCount | parkingVanCount | parkingReservedCount
   | parkingAisleWidth | parkingAisleSide | parkingIntrusions
-  | officeCredits | energyCredits | roofLayerWeight
+  | officeCredits | energyCredits | roofLayerWeight | gravityLoad
   deriving FromJson, ToJson, DecidableEq, Repr
 
 structure Spec where
@@ -142,6 +142,10 @@ def spec : Rule → Spec
     "Whole energy credits for one use and climate zone with applicable footnotes confirmed",
     "Credit eligibility, adjustments, alterations, mixed uses and other energy requirements",
     "credits", 0, false⟩
+  | Rule.gravityLoad => ⟨"2025 OSSC (April 2026)", "3405.3.3, 3407.6.2 or 3408.5.2",
+    "Design gravity load increase on one existing element under the selected alteration provision",
+    "Reduced capacity, load combinations, snow basis, exceptions and structural adequacy",
+    "N", 0, true⟩
   | .roofLayerWeight => ⟨"2025 OSSC (April 2026)", "3407.6.2 exception 2",
     "Sole increase from adding a second covering over a single layer, exception weight test only",
     "Load trigger, structural capacity, other exceptions and permission to reroof",
@@ -201,6 +205,10 @@ structure Facts where
   unit : Option String := none
   measured : Option Nat := none
   uncertainty : Option Nat := none
+  alterationSection : Option String := none
+  existingLoadN : Option Nat := none
+  existingErrorN : Option Nat := none
+  loadBasisConfirmed : Option Bool := none
   probeUm : Option Nat := none
   applianceLocation : Option String := none
   directAccessException : Option Bool := none
@@ -328,9 +336,36 @@ def routeSpec (s : Spec) (f : Facts) : Spec :=
     { s with citation := citation ++ " exception 2", limit := if si then 15250000 else 15240000 }
   else { s with citation, limit := 6096000 }
 
+/-- The greatest whole-newton value that does not exceed a 5% increase.
+    The two load bounds are independent. Use the smallest plausible baseline. -/
+def gravityLimit (baseline : Nat) : Nat := 105 * baseline / 100
+
+theorem gravity_limit_exact (b proposed : Nat) :
+    proposed ≤ gravityLimit b ↔ 100 * proposed ≤ 105 * b := by
+  unfold gravityLimit
+  omega
+
+theorem gravity_bound (b eb proposed ep actualBefore actualAfter : Nat)
+    (hb : b ≤ actualBefore + eb) (hp : actualAfter ≤ proposed + ep)
+    (h : proposed + ep ≤ gravityLimit (b - eb)) :
+    100 * actualAfter ≤ 105 * actualBefore := by
+  rw [gravity_limit_exact] at h
+  omega
+
+def gravitySection (f : Facts) : Option String :=
+  match f.alterationSection with
+  | some "3405.3.3" => some "3405.3.3"
+  | some "3407.6.2" => some "3407.6.2"
+  | some "3408.5.2" => some "3408.5.2"
+  | _ => none
+
 def selectedSpec (f : Facts) : Spec :=
   let s := spec f.rule
-  if f.rule.accessCheck then routeSpec s f
+  if f.rule == Rule.gravityLoad then
+    { s with
+      citation := (gravitySection f).getD s.citation
+      limit := gravityLimit (f.existingLoadN.getD 0 - f.existingErrorN.getD 0) }
+  else if f.rule.accessCheck then routeSpec s f
   else if f.rule == .panelDepth then { s with limit := depthLimit f }
   else if f.rule == .panelWidth then { s with limit := widthLimit f }
   else if f.rule == .panelHeight then { s with limit := heightLimit f }
@@ -548,7 +583,23 @@ def routeStop (f : Facts) : Option (Stop × String) :=
       some (.missing, "Verify the full passage width in the height survey.")
     else none
 
-def gate (f : Facts) : Option (Stop × String) :=
+/-- Exceeding the trigger requires engineering review. It does not show
+    that a strengthened element is inadequate. -/
+def gravityStop (f : Facts) : Option (Stop × String) :=
+  if f.rule != Rule.gravityLoad then none
+  else if f.alterationSection.isNone || f.loadBasisConfirmed != some true then
+    some (.missing, "Confirm the alteration provision and comparable design load calculations.")
+  else if (gravitySection f).isNone then some (.review, "Unsupported alteration provision.")
+  else match f.existingLoadN, f.existingErrorN, f.measured, f.uncertainty with
+    | some b, some eb, some p, some ep =>
+      if b ≤ eb || p ≤ ep then some (.review, "Confirm positive gravity loads throughout both intervals.")
+      else if p + ep ≤ gravityLimit (b - eb) then none
+      else if gravityLimit (b + eb) + ep < p then
+        some (.review, "The increase exceeds 5% throughout both load intervals. Verify the design for the applicable new-structure loads.")
+      else some (.review, "The load intervals straddle the 5% trigger. Resolve both load estimates.")
+    | _, _, _, _ => some (.missing, "Supply both gravity loads and their uncertainties in newtons.")
+
+def preflight (f : Facts) : Option (Stop × String) :=
   let s := selectedSpec f
   if f.subject.trimAscii.isEmpty || !f.evidenceRef.any (fun e => !e.trimAscii.isEmpty) then
     some (.missing, "Identify the subject and evidence source.")
@@ -581,6 +632,11 @@ def gate (f : Facts) : Option (Stop × String) :=
   else if needsProbe f.rule && f.measured.any (fun m => m > f.probeUm.getD 0) then
     some (.review, "Measurement exceeds probe.")
   else none
+
+def gate (f : Facts) : Option (Stop × String) :=
+  match preflight f with
+  | some stop => some stop
+  | none => gravityStop f
 
 def evaluate (f : Facts) : Status × String :=
   match gate f with
@@ -631,6 +687,23 @@ theorem failure_outside_interval (f : Facts) (h : (evaluate f).1 = conditionFail
       all_goals split at h <;> simp_all
     · contradiction
 
+/-- A trigger cannot by itself establish a structural violation. -/
+theorem gravity_never_failed (f : Facts) (hr : f.rule = Rule.gravityLoad) :
+    (evaluate f).1 ≠ conditionFailed := by
+  intro failed
+  obtain ⟨hg, p, ep, hp, he, h⟩ := failure_outside_interval f failed
+  have hs : gravityStop f = none := by
+    unfold gate at hg
+    split at hg
+    · contradiction
+    · exact hg
+  simp [gravityStop, hr, hp, he] at hs
+  simp [selectedSpec, hr, spec] at h
+  cases hb : f.existingLoadN <;> cases heb : f.existingErrorN <;>
+    simp [hb, heb] at hs h
+  all_goals repeat' split at hs
+  all_goals first | contradiction | omega
+
 theorem minimum_monotone (limit a b e : Nat) (hab : a ≤ b)
     (h : compareInterval false limit a e = conditionMet) :
     compareInterval false limit b e = conditionMet := by
@@ -645,7 +718,8 @@ def report (facts : Array Facts) : Except String Json := do
     let (status, reason) := evaluate f
     let metadata := if f.rule.accessCheck && (routeStop f).isSome then
       toJson (spec f.rule) else toJson (selectedSpec f)
-    let metadata := if (f.rule.accessCheck && (routeStop f).isSome) ||
+    let metadata := if (f.rule == Rule.gravityLoad && (gate f).isSome) ||
+        (f.rule.accessCheck && (routeStop f).isSome) ||
         (f.rule == Rule.energyCredits && (energySelection f).isNone) ||
         ((f.rule == Rule.panelDepth || panelSurvey f.rule) && (panelStop f).isSome) ||
         (f.rule == Rule.parkingAisleWidth && f.vanAisle.isNone) ||
