@@ -178,7 +178,7 @@ all the law applicable to an address.
 ```jsonl
 {"action":"buildingInventory","discipline":"plumbing","prefix":"707."}
 {"action":"structLean"}
-{"action":"building","facts":[{"rule":"panelDepth","subject":"EP-03","edition":"2026 OESC","evidenceRef":"Synthetic survey A","scopeConfirmed":true,"exceptionsCleared":true,"coverageConfirmed":true,"voltsToGround":120,"unit":"um","probeUm":2000000,"measured":800000,"uncertainty":1000},{"rule":"applianceDepth","subject":"AHU-01","edition":"2025 OMSC","evidenceRef":"Synthetic survey B","scopeConfirmed":true,"exceptionsCleared":true,"coverageConfirmed":true,"unit":"um","probeUm":2000000,"measured":1000000,"uncertainty":1000}]}
+{"action":"building","facts":[{"rule":"panelDepth","subject":"EP-03","edition":"2026 OESC","evidenceRef":"Synthetic survey A","scopeConfirmed":true,"exceptionsCleared":true,"coverageConfirmed":true,"systemVolts":208,"currentKind":"AC","voltsToGround":120,"unitBasis":"US","energizedService":true,"unit":"um","probeUm":2000000,"measured":800000,"uncertainty":1000},{"rule":"applianceDepth","subject":"AHU-01","edition":"2025 OMSC","evidenceRef":"Synthetic survey B","scopeConfirmed":true,"exceptionsCleared":true,"coverageConfirmed":true,"unit":"um","probeUm":2000000,"measured":1000000,"uncertainty":1000}]}
 ```
 
 The offline `buildingInventory` action returns the [edition list](audit/building-editions.csv),
@@ -193,7 +193,8 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 
 | Rule | Edition | Measurement | Unit |
 | --- | --- | --- | --- |
-| panelDepth | 2026 OESC | Enclosed panel front depth, customary basis | um |
+| panelDepth | 2026 OESC | Enclosed panel front depth, SI or US basis | um |
+| replacementDepth | 2026 OESC | Pre-July 1978 retained-location service replacement depth | um |
 | panelLighting | 2026 OESC | §110.26(D) indoor working-space floor average | milli-fc |
 | highVoltageLighting | 2026 OESC | §110.34(D) indoor working-space floor average | milli-fc |
 | applianceDepth | 2025 OMSC | Control-side service depth | um |
@@ -224,7 +225,14 @@ The three lot rules use `lot` with integer `total`, `accessible`, `van` and
 
 Supply nonnegative integers in the listed units, including an explicit
 uncertainty of zero for exact evidence. `um` denotes micrometres. Depth and height
-rules require `probeUm`. Supply `voltsToGround` for the electrical rule.
+rules require `probeUm`. For electrical depth supply nominal `voltsToGround`.
+For `panelDepth` supply `systemVolts`, `currentKind` (AC or DC),
+`energizedService`, `unitBasis` (SI or US) and, above 150 V to ground,
+`facingCondition` (1, 2 or 3). Earlier requests omitting these required
+fields now yield `missingEvidence`. For `replacementDepth` supply
+`installedYear`, `installedMonth`, `existingLocation`, `conductorsAdequate`
+or `conduitAdequate`, and `otherRequirementsMet`. See the
+[electrical scope](Oregon/Building/README.md#applicability-and-units).
 Use `scopeConfirmed:false` only for confirmed inapplicability. Use null for
 unknown facts. `exceptionsCleared:true` means no unresolved exception or
 alternate method affects the comparison. The evidence reference should

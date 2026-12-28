@@ -698,6 +698,13 @@ def extract(path, assertions):
     facts, evidence = [], {}
     for guid, rule in sorted(subjects.items()):
         a = items.get(guid, {})
+        requested = a.get("rule", rule)
+        require(
+            requested == rule
+            or (rule == "panelDepth" and requested == "replacementDepth"),
+            "equipment rule and class mismatch",
+        )
+        rule = requested
         fact = base_fact(
             a,
             guid,
@@ -706,6 +713,22 @@ def extract(path, assertions):
             surveyed and len(boxes) > 1 and a.get("stripConfirmed") is True,
         )
         fact.update(voltsToGround=a.get("voltsToGround"), probeUm=a.get("probeUm"))
+        if rule in ("panelDepth", "replacementDepth"):
+            for field in (
+                "systemVolts",
+                "unitBasis",
+                "energizedService",
+                "facingCondition",
+                "currentKind",
+                "installedYear",
+                "installedMonth",
+                "conductorsAdequate",
+                "conduitAdequate",
+                "existingLocation",
+                "otherRequirementsMet",
+            ):
+                if field in a:
+                    fact[field] = a[field]
         detail = {}
         if guid in boxes and not problems:
             try:

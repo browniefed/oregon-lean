@@ -7,7 +7,7 @@ open Lean
 
 inductive Rule where
   | panelLighting | highVoltageLighting
-  | panelDepth | applianceDepth | cleanoutWidth | parkingWidth | fireRoadWidth
+  | panelDepth | replacementDepth | applianceDepth | cleanoutWidth | parkingWidth | fireRoadWidth
   | cleanoutHeight | fireRoadHeight | applianceWidth
   | parkingCount | parkingVanCount | parkingReservedCount
   | parkingAisleWidth | parkingAisleSide | parkingIntrusions
@@ -38,9 +38,13 @@ def spec : Rule → Spec
     "Lighting controls, safe access for repairs and remaining 110.34 conditions",
     "milli-fc", 10000, false⟩
   | .panelDepth => ⟨"2026 OESC", "110.26(A)(1), Table 110.26(A)(1)",
-    "Ordinary new enclosed panel, energized service, US customary basis, 1–150 V to ground",
+    "Ordinary new enclosed panel, energized service, selected published basis and voltage to ground",
     "Width, height, doors, dedicated space, replacements, elevators and special installations",
     "um", inches 36, false⟩
+  | .replacementDepth => ⟨"2026 OESC", "230.70(A) exception (1), (2)(a)",
+    "Existing service panel or meter base replacement at the existing location, before July 1978 installation",
+    "Other 110.26 and 240.24 requirements, later installation dates and replacement permission",
+    "um", inches 30, false⟩
   | .applianceDepth => ⟨"2025 OMSC", "306.1",
     "Commercial appliance, level working space in front of control side, outside ORSC",
     "Width, removal path, listing, manufacturer instructions and location-specific rules",
@@ -158,6 +162,17 @@ structure Facts where
   uncertainty : Option Nat := none
   probeUm : Option Nat := none
   voltsToGround : Option Nat := none
+  systemVolts : Option Nat := none
+  unitBasis : Option String := none
+  energizedService : Option Bool := none
+  facingCondition : Option Nat := none
+  currentKind : Option String := none
+  installedYear : Option Nat := none
+  installedMonth : Option Nat := none
+  conductorsAdequate : Option Bool := none
+  conduitAdequate : Option Bool := none
+  existingLocation : Option Bool := none
+  otherRequirementsMet : Option Bool := none
   useType : Option String := none
   climateZone : Option String := none
   lot : Option LotCounts := none
@@ -188,9 +203,30 @@ def energyCredits (useType zone : String) : Option Nat := do
 def energySelection (f : Facts) : Option Nat := do
   energyCredits (← f.useType) (← f.climateZone)
 
+/-- 90.9 and Table 110.26(A)(1). Compare with one published basis.
+The SI dimensions are not conversions of the customary dimensions. -/
+def panelLimit (si : Bool) (volts cond : Nat) : Nat :=
+  if volts ≤ 150 || cond == 1 then (if si then 900000 else inches 36)
+  else if volts ≤ 600 && cond == 2 then (if si then 1000000 else inches 42)
+  else if volts ≤ 600 || cond == 2 then (if si then 1200000 else inches 48)
+  else if si then 1500000 else inches 60
+
+theorem panelDepthBounds (si : Bool) (volts cond : Nat) :
+    900000 ≤ panelLimit si volts cond ∧ panelLimit si volts cond ≤ 1524000 := by
+  unfold panelLimit inches
+  repeat' split
+  all_goals omega
+
+theorem lowVoltageDepth (si : Bool) (volts a b : Nat) (h : volts ≤ 150) :
+    panelLimit si volts a = panelLimit si volts b := by
+  simp [panelLimit, h]
+
 def selectedSpec (f : Facts) : Spec :=
   let s := spec f.rule
-  if f.rule == .parkingAisleWidth then
+  if f.rule == .panelDepth then
+    let limit := panelLimit (f.unitBasis == some "SI") (f.voltsToGround.getD 0) (f.facingCondition.getD 0)
+    { s with limit }
+  else if f.rule == .parkingAisleWidth then
     { s with limit := inches (if f.vanAisle == some true then 96 else 72) }
   else if f.rule.lotCheck then
     let limit := match f.rule, f.lot with
@@ -218,7 +254,7 @@ def compareInterval (maximum : Bool) (limit value error : Nat) : Status :=
     if limit + error ≤ value then conditionMet
     else if value + error < limit then conditionFailed else requiresReview
 
-def needsProbe (r : Rule) := r == .panelDepth || r == .applianceDepth ||
+def needsProbe (r : Rule) := r == .panelDepth || r == .replacementDepth || r == .applianceDepth ||
   r == .cleanoutHeight || r == .fireRoadHeight
 
 inductive Stop where
@@ -262,6 +298,51 @@ def parkingStop (f : Facts) : Option (Stop × String) :=
       some (.review, "Verify rounding up partial hundreds above 1,000.")
     else none
 
+def equipmentStop (f : Facts) : Option (Stop × String) :=
+  if f.unitBasis.isNone || f.systemVolts.isNone || f.currentKind.isNone ||
+      f.energizedService.isNone then
+    some (.missing, "Document published unit basis, nominal system voltage, AC/DC and energized work.")
+  else if f.energizedService == some false then
+    some (.outside, "Energized servicing criterion does not apply.")
+  else if !f.unitBasis.any (fun b => b == "SI" || b == "US") then
+    some (.review, "Select SI or US published dimensions.")
+  else if !f.currentKind.any (fun k => k == "AC" || k == "DC") ||
+      !f.systemVolts.any (fun v => 1 ≤ v && v ≤ (if f.currentKind == some "AC" then 1000 else 1500)) then
+    some (.review, "Unsupported current classification or system voltage.")
+  else none
+
+def panelStop (f : Facts) : Option (Stop × String) :=
+  if f.rule != .panelDepth && f.rule != .replacementDepth then none
+  else if f.voltsToGround.isNone then some (.missing, "Supply nominal voltage to ground.")
+  else if f.currentKind.any (fun k => k != "AC" && k != "DC") then
+    some (.review, "Unknown current classification.")
+  else if f.facingCondition.any (fun c => c < 1 || c > 3) then
+    some (.review, "Confirm table condition 1, 2 or 3.")
+  else
+    let v := f.voltsToGround.getD 0
+    if f.rule == .replacementDepth then
+      if v > 150 || f.existingLocation == some false then
+        some (.outside, "Outside the retained-location low-voltage branch.")
+      else if f.installedYear.isNone || f.installedMonth.isNone || f.existingLocation.isNone then
+        some (.missing, "Establish original installation year, month and retained location.")
+      else if f.installedYear == some 0 || !f.installedMonth.any (fun m => 1 ≤ m && m ≤ 12) then
+        some (.review, "Invalid original installation date.")
+      else if (f.installedYear.getD 0) * 100 + (f.installedMonth.getD 0) ≥ 197807 then
+        some (.outside, "Original installation is not before July 1978.")
+      else if f.conductorsAdequate == some false && f.conduitAdequate == some false ||
+          f.otherRequirementsMet == some false then
+        some (.review, "Replacement exception prerequisites unresolved.")
+      else if (f.conductorsAdequate != some true && f.conduitAdequate != some true) ||
+          f.otherRequirementsMet.isNone then
+        some (.missing, "Confirm conductor ampacity or conduit capacity and remaining obligations.")
+      else none
+    else if (equipmentStop f).isSome then equipmentStop f
+    else if v == 0 || v > f.systemVolts.getD 0 then
+      some (.review, "Outside the supported energized panel voltage range.")
+    else if v > 150 && f.facingCondition.isNone then
+      some (.missing, "Supply the facing condition from Table 110.26(A)(1).")
+    else none
+
 def gate (f : Facts) : Option (Stop × String) :=
   let s := selectedSpec f
   if f.subject.trimAscii.isEmpty || !f.evidenceRef.any (fun e => !e.trimAscii.isEmpty) then
@@ -277,10 +358,7 @@ def gate (f : Facts) : Option (Stop × String) :=
     some (.missing, "Check exceptions and alternate methods.")
   else if f.exceptionsCleared != some true then
     some (.review, "Possible exception or alternate method.")
-  else if f.rule == .panelDepth && f.voltsToGround.isNone then
-    some (.missing, "Supply nominal voltage to ground.")
-  else if f.rule == .panelDepth && !f.voltsToGround.any (fun v => 1 ≤ v && v ≤ 150) then
-    some (.review, "Unsupported voltage range.")
+  else if (panelStop f).isSome then panelStop f
   else if f.rule == Rule.energyCredits && (f.useType.isNone || f.climateZone.isNone) then
     some (.missing, "Supply the building use and climate zone.")
   else if f.rule == Rule.energyCredits && (energySelection f).isNone then
@@ -360,6 +438,7 @@ def report (facts : Array Facts) : Except String Json := do
     let (status, reason) := evaluate f
     let metadata := toJson (selectedSpec f)
     let metadata := if (f.rule == Rule.energyCredits && (energySelection f).isNone) ||
+        (f.rule == Rule.panelDepth && (panelStop f).isSome) ||
         (f.rule == Rule.parkingAisleWidth && f.vanAisle.isNone) ||
         (f.rule.lotCheck && (f.lot.isNone || (parkingStop f).isSome)) then
       metadata.setObjVal! "limit" Json.null else metadata

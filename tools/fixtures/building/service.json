@@ -7,7 +7,8 @@
     "0000000000000000000010": {
       "source": "Synthetic EP-03, ordinary new enclosed US customary service branch",
       "edition": "2026 OESC", "scopeConfirmed": true, "exceptionsCleared": true,
-      "voltsToGround": 120, "face": "+Y", "stripConfirmed": true,
+      "systemVolts": 208, "currentKind": "AC", "unitBasis": "US",
+      "energizedService": true, "voltsToGround": 120, "face": "+Y", "stripConfirmed": true,
       "probeUm": 2000000, "uncertainty": 1000
     },
     "0000000000000000000020": {

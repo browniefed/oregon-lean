@@ -87,6 +87,10 @@ class Building(unittest.TestCase):
                         "scopeConfirmed": True,
                         "exceptionsCleared": True,
                         "coverageConfirmed": True,
+                        "unitBasis": "US",
+                        "systemVolts": 208,
+                        "currentKind": "AC",
+                        "energizedService": True,
                         "voltsToGround": 150,
                         "probeUm": 5000000,
                         "measured": limit + sign * delta,
@@ -292,13 +296,119 @@ class Building(unittest.TestCase):
             registry = [
                 row for row in csv.DictReader(f) if row["status"] == "experimental"
             ]
-        self.assertEqual(len(registry), 19)
+        self.assertEqual(len(registry), 20)
         examples = [{"rule": row["rule"], "subject": "inventory"} for row in registry]
         result = query({"action": "building", "facts": examples})
         for row, finding in zip(registry, result["findings"]):
             self.assertEqual(finding["spec"]["edition"], row["edition"])
             self.assertEqual(finding["status"], MISSING)
             self.assertEqual(len(bytes.fromhex(row["sha256"])), 32)
+
+    def test_voltage_rows(self):
+        base = json.loads((DATA / "facts.json").read_text())["facts"][0]
+        cases, expected = [], []
+        for volts, kind, depths in [
+            (1, "AC", [36, 36, 36]),
+            (150, "DC", [36, 36, 36]),
+            (151, "AC", [36, 42, 48]),
+            (600, "DC", [36, 42, 48]),
+            (601, "AC", [36, 48, 60]),
+            (1000, "AC", [36, 48, 60]),
+            (1001, "DC", [36, 48, 60]),
+            (1500, "DC", [36, 48, 60]),
+        ]:
+            for condition, depth in enumerate(depths, 1):
+                exact = depth * 25400
+                f = dict(
+                    base,
+                    currentKind=kind,
+                    voltsToGround=volts,
+                    systemVolts=volts,
+                    facingCondition=condition,
+                    measured=exact,
+                    uncertainty=0,
+                )
+                cases.extend(
+                    [
+                        f,
+                        dict(f, measured=exact - 1),
+                        dict(f, uncertainty=1),
+                        dict(f, probeUm=exact - 1),
+                    ]
+                )
+                expected.extend([MET, FAIL, REVIEW, MISSING])
+                metric = {36: 900000, 42: 1000000, 48: 1200000, 60: 1500000}[depth]
+                si = dict(f, unitBasis="SI", measured=metric)
+                cases.extend(
+                    [si, dict(si, measured=metric - 1), dict(si, unitBasis="US")]
+                )
+                expected.extend([MET, FAIL, FAIL])
+        for key in ["unitBasis", "systemVolts", "energizedService", "currentKind"]:
+            cases.append(dict(base, **{key: None}))
+            expected.append(MISSING)
+        cases.extend(
+            [
+                dict(base, systemVolts=1100),
+                dict(base, energizedService=False),
+                dict(base, unitBasis="mm"),
+                dict(base, systemVolts=60),
+            ]
+        )
+        expected.extend([REVIEW, "inapplicable", REVIEW, REVIEW])
+        for volts, kind, condition, status in [
+            (0, "AC", 1, REVIEW),
+            (1001, "AC", 1, REVIEW),
+            (1501, "DC", 2, REVIEW),
+            (1001, None, 1, MISSING),
+            (480, "AC", None, MISSING),
+            (480, "AC", 0, REVIEW),
+            (480, "AC", 4, REVIEW),
+            (120, "unknown", 1, REVIEW),
+        ]:
+            cases.append(
+                dict(
+                    base,
+                    voltsToGround=volts,
+                    systemVolts=volts,
+                    currentKind=kind,
+                    facingCondition=condition,
+                )
+            )
+            expected.append(status)
+        self.assertEqual(statuses(cases), expected)
+
+    def test_retained_location(self):
+        f = json.loads((DATA / "facts.json").read_text())["facts"][0]
+        f.update(
+            rule="replacementDepth",
+            installedYear=1978,
+            installedMonth=6,
+            conductorsAdequate=True,
+            existingLocation=True,
+            otherRequirementsMet=True,
+            measured=762000,
+            uncertainty=0,
+        )
+        cases, expected = [], []
+        for update, status in [
+            ({}, MET),
+            ({"measured": 761999}, FAIL),
+            ({"installedMonth": 7}, "inapplicable"),
+            ({"installedYear": 1977, "installedMonth": 12}, MET),
+            ({"installedYear": 0}, REVIEW),
+            ({"installedMonth": 13}, REVIEW),
+            ({"installedMonth": None}, MISSING),
+            ({"existingLocation": False}, "inapplicable"),
+            ({"voltsToGround": 151}, "inapplicable"),
+            ({"otherRequirementsMet": False}, REVIEW),
+            ({"otherRequirementsMet": None}, MISSING),
+            ({"conductorsAdequate": False}, MISSING),
+            ({"conductorsAdequate": False, "conduitAdequate": True}, MET),
+            ({"conductorsAdequate": False, "conduitAdequate": False}, REVIEW),
+        ]:
+            cases.append(dict(f, **update))
+            expected.append(status)
+        self.assertEqual(statuses(cases), expected)
 
     def test_scope(self):
         panel, hvac = json.loads((DATA / "facts.json").read_text())["facts"]
@@ -327,7 +437,7 @@ class Building(unittest.TestCase):
                 REVIEW,
                 REVIEW,
                 MISSING,
-                REVIEW,
+                MISSING,
                 "inapplicable",
                 REVIEW,
                 MISSING,
@@ -778,6 +888,34 @@ END-ISO-10303-21;
         del a["pdxLongTerm"]
         check(single, *([MISSING] * 4))
         self.assertEqual(statuses(cases), results)
+
+    def test_panel_branches(self):
+        a = self.manifest["equipment"][PANEL]
+        a.update(
+            systemVolts=480,
+            voltsToGround=480,
+            currentKind="AC",
+            facingCondition=2,
+            uncertainty=0,
+        )
+        source = MODEL.read_text().replace("1100.,900.", "1366.8,900.")
+        examples = [self.changed(source)[0][0]]
+        a["facingCondition"] = 3
+        examples.append(self.changed(source)[0][0])
+        a.update(
+            rule="replacementDepth",
+            installedYear=1978,
+            installedMonth=6,
+            existingLocation=True,
+            conduitAdequate=True,
+            otherRequirementsMet=True,
+            voltsToGround=120,
+        )
+        examples.append(self.changed(MODEL.read_text())[0][0])
+        self.assertEqual(statuses(examples), [MET, FAIL, MET])
+        self.manifest["equipment"][HVAC]["rule"] = "replacementDepth"
+        with self.assertRaises(ValueError):
+            self.changed(source)
 
     def test_lighting_schedule(self):
         src = (DATA / "lighting.ifc").read_text()

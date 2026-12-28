@@ -1,6 +1,6 @@
 # Oregon building source checklist
 
-Start with NFPA 70. A searchable PDF with the original layout is ideal when the
+The next priority is the 2025 Oregon Mechanical Specialty Code. A searchable PDF with the original layout is ideal when the
 license permits local extraction and AI-assisted review. One book per file is
 fine. There is no need to OCR, split or manually transcribe searchable PDFs.
 For scanned books, include a searchable text layer if available. Preserve the
@@ -15,7 +15,7 @@ An ISBN identifies a publication. Check adoption, errata and access rights separ
 
 | Priority | Source | First items needed |
 | --- | --- | --- |
-| 1 | NFPA 70, 2026 NEC | §§90.4, 90.9, Article 100, §110.26 in full with Table 110.26(A)(1), its notes, exceptions, diagrams and related provisions. Include TIAs 26-1 through 26-5, 26-7 and 26-9 as identified by Oregon Table 1-E. |
+| 1 | NFPA 70, 2026 NEC | Copy located. Verify the printing, corrections and TIAs 26-1 through 26-5, 26-7 and 26-9 as identified by Oregon Table 1-E. |
 | 2 | 2025 Oregon Mechanical Specialty Code | Chapters 1–3 including §§304 and 306, chapters 4–6, fuel gas appendix and referenced standards. |
 | 3 | 2025 Oregon Structural Specialty Code | Chapters 1–3, 10–11, 16–23, 34 and 35. Chapter 35 is especially useful for identifying the exact editions of other standards. |
 | 4 | 2026 Oregon Plumbing Specialty Code | Chapters 1–2 and 7 including §707, all tables and adopted appendices. Preserve local-option appendices separately. |
@@ -32,6 +32,26 @@ For referenced structural standards start with ASCE/SEI 7-22 and check
 the [OSSC errata](https://www.oregon.gov/bcd/codes-stand/Documents/25ossc-errata.pdf)
 before selecting editions for existing buildings. Record the title, edition,
 printing or revision date, source, and scope of authorized use alongside each file.
+
+## NEC verification
+
+On December 28, 2026 a local Codex review identified an issued 2026 NFPA 70
+PDF (297,814,191 bytes, 1,004 pages). The [check register](../../audit/building-checks.csv)
+records its SHA-256. The file remains private. PDF permissions allowed reading
+and copying. No independent publisher authentication, printing number or
+permission to redistribute is inferred. The copy has OCR errors. The local
+review cross-checked ambiguous dimensions against the page images.
+
+| Topic | PDF ordinal | Printed page |
+| --- | --- | --- |
+| Edition and publication record | 1, 4 | Front matter |
+| §90.9 unit selection | 29 | 70-26 |
+| Article 100 voltage definitions | 64, 68 | 70-61, 70-65 |
+| Part II, §110.26(A) and depth table | 73–74 | 70-70–71 |
+| §110.26(C)–(F) | 74–75 | 70-71–72 |
+
+Only these selected topics were checked. Apply Oregon's Table 1-E separately.
+Full article inventory, independent review, errata and TIA reconciliation remain open.
 
 ## Restricted sources
 

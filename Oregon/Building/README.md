@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | Nineteen experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | Twenty experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, plus documented floor illuminance, roof layer quantities and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and five additional checks on supplied facts. | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -73,15 +73,35 @@ Check local authority, approved modifications and alternate methods separately.
   adopts the 2026 edition effective October 1, 2026. Check the earlier plan
   review request or permit application and any election of the current code
   under [918-305-0020](https://secure.sos.state.or.us/oard/viewSingleRule.action?ruleVrsnRsn=227589).
-  Use only the new enclosed-panel branch with likely energized servicing,
-  1–150 nominal volts **to ground** and customary units. All three facing
-  conditions have the same depth in the [secondary table](https://www.mikeholt.com/files/PDF/26CC_SMPLE_PAGES.pdf#page=7).
-  Verify the final NFPA edition before relying on this interpretation.
-  Three feet converts exactly to 914,400 µm. Do not apply this profile to
-  projects using printed SI equivalents.
-* **Oregon electrical amendments.** [Table 1-E](https://www.oregon.gov/bcd/codes-stand/Documents/26oesc-table1-E.pdf)
-  is an amendment list. Route service replacements (§230.70(A)) and elevator
-  equipment (§620.6) to separate review. Personnel doors and lighting in
+  Use `panelDepth` for the front of a new enclosed panel. Document whether
+  service, examination, adjustment or maintenance is likely while energized
+  (`energizedService`). Use nominal `systemVolts` and `currentKind` to check
+  the Part II range (through 1,000 V AC or 1,500 V DC). Separately supply
+  nominal `voltsToGround` under Article 100. Use whole volts only and refer
+  fractional or uncertain classifications to review. Above 150 V to ground
+  document the `facingCondition` in Table 110.26(A)(1). Consider effective
+  insulation, grounded surfaces including masonry, and opposing equipment
+  even when enclosed. Never derive this condition from a wall class alone.
+  Resolve written permissions, rear access and existing-building replacements
+  separately. See [the private edition record](SOURCES.md#nec-verification).
+* **Printed dimensions.** Per §90.9 select `unitBasis` as `SI` or `US`.
+  The IFC export unit cannot determine this choice. For example, 900 mm
+  meets the printed SI minimum for the first voltage range. The corresponding
+  customary check requires 914,400 µm. A negative result is specific to
+  the selected comparison. It cannot rule out satisfaction on the other basis.
+* **Oregon electrical amendments.** [Table 1-E, p. 7](https://www.oregon.gov/bcd/codes-stand/Documents/26oesc-table1-E.pdf#page=7)
+  gives a separate service replacement exception in §230.70(A). Select
+  `rule: "replacementDepth"` explicitly in the equipment entry for replacement
+  of an existing service panel at its retained location. The IFC profile accepts
+  distribution boards only. The facts API can also screen a meter base.
+  Supply the original installation year and month, confirm the location is
+  unchanged and document adequate conductor ampacity or conduit capacity for
+  suitable new conductors. `otherRequirementsMet` requires separate verification
+  of remaining §§110.26 and 240.24 obligations, including any applicable relief.
+  Only the depth interpretation of the 30-inch provision is tested, for
+  installations before July 1978 at 0–150 V to ground. An inapplicable
+  exception leaves the underlying obligations unresolved.
+  Route elevator equipment (§620.6) to separate review. Personnel doors and lighting in
   §110.26(C)(3) and (D) and related references in §§110.31(A)(4),
   110.33(A)(3), 450.43(C), 480.10(E) and 646.41 are outside this depth test.
 * **Mechanical.** [OAR 918-440-0010](https://secure.sos.state.or.us/oard/viewSingleRule.action?ruleVrsnRsn=328094)
