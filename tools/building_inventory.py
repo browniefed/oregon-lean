@@ -32,6 +32,24 @@ def locators(citation, body):
                 page = int(line.split()[1])
             elif re.fullmatch(r"TIAs|100|700|\d{2,3}\.\d+(?:\(\w+\))*", line):
                 yield line, page
+    elif citation == "OSFM 6-2025":
+        for number, page in enumerate(body.split("\f"), 1):
+            for section in re.findall(r"^AMEND: (837-040-\d{4})$", page, re.MULTILINE):
+                yield section, number
+    elif citation.startswith(("BCD 26orsc-", "BCD 23orsc-")):
+        seen = set()
+        # Restrict matches to headings and amendment labels. Wrapped references
+        # such as "R110 for certificate ..." are not a new section.
+        pattern = (
+            r"^(?:Table |Section )([RM]\d{3,4}(?:\.\d+)*(?:\(\d+\))?)(?= |$)"
+            if citation.endswith("errata")
+            else r"^(?:SECTION |TABLE )?([RM]\d{3,4}(?:\.\d+)*)(?=—| [A-Z])"
+        )
+        for number, page in enumerate(body.split("\f"), 1):
+            for identifier in re.findall(pattern, page, re.MULTILINE):
+                if identifier not in seen:
+                    yield identifier, number
+                    seen.add(identifier)
     elif citation == "BCD 25oeesc":
         for section in dict.fromkeys(
             re.findall(r"^(E\d{3}(?:\.\d+)+)\b", body, re.MULTILINE)
@@ -116,29 +134,43 @@ def inventory(request):
             sources[name] = r["source"]
             for identifier, page in locators(name, r["text"]):
                 index.append((area, name, identifier, "source-locator", page))
-    nec = {}
-    if "electrical" in selected:
-        name = "NFPA 70 2026 selected provisions"
+    topics = {}
+    for area, name, filename, source_rule in [
+        (
+            "electrical",
+            "NFPA 70 2026 selected provisions",
+            "nec-2026-working-space.csv",
+            "panelDepth",
+        ),
+        (
+            "mechanical",
+            "OMSC 2025 selected provisions",
+            "omsc-2025-access.csv",
+            "applianceDepth",
+        ),
+    ]:
+        if area not in selected:
+            continue
         register = {
             r["rule"]: r
             for r in checks
-            if r["discipline"] == "electrical" and r["status"] == "experimental"
+            if r["discipline"] == area and r["status"] == "experimental"
         }
-        source = register["panelDepth"]
+        source = register[source_rule]
         sources[name] = source["source"]
-        for r in rows("nec-2026-working-space.csv"):
+        for r in rows(filename):
             rules = r["rules"].split()
             if set(rules) - register.keys() or not r["gap"]:
-                raise ValueError("Invalid NEC coverage entry")
+                raise ValueError(f"Invalid coverage entry in {filename}")
             item = (
-                "electrical",
+                area,
                 name,
                 r["identifier"],
                 "partial" if rules else "review",
                 int(r["page"]),
             )
             index.append(item)
-            nec[len(index) - 1] = {
+            topics[len(index) - 1] = {
                 "printedPage": r["printedPage"],
                 "topic": r["topic"],
                 "sha256": source["sha256"],
@@ -182,7 +214,7 @@ def inventory(request):
                 **dict(
                     zip(("discipline", "source", "identifier", "scope", "page"), item)
                 ),
-                **nec.get(i, {}),
+                **topics.get(i, {}),
             }
             for i, item in enumerate(index)
             if item[2].startswith(prefix)

@@ -186,7 +186,7 @@ source links, check register and counts of indexed provision identifiers. Omit
 `discipline` for all entries. Include a nonempty `prefix` for matching source
 locators. For example, query
 `{"action":"buildingInventory","discipline":"electrical","prefix":"110.26(A)(2)"}`
-to see separate width and door-motion topics. Selected NEC locators include
+to see separate width and door-motion topics. Selected NEC and OMSC locators include
 `printedPage`, `sha256`, `topic`, `rules` and `gap`. Their `scope` is
 `partial` for a related experimental check or `review` for unimplemented topics.
 Counts include unimplemented provisions and repeated amendment rows.

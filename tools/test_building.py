@@ -217,6 +217,49 @@ class Building(unittest.TestCase):
         with self.assertRaises(ValueError):
             query(dict(base, discipline="unknown"))
 
+    def test_mechanical_and_state_locators(self):
+        def find(area, prefix):
+            return query(
+                {"action": "buildingInventory", "discipline": area, "prefix": prefix}
+            )["locators"]
+
+        mechanical = find("mechanical", "306.")
+        self.assertEqual(len(mechanical), 15)
+        self.assertTrue(
+            all(row["page"] == 6 and row["printedPage"] == "34" for row in mechanical)
+        )
+        self.assertEqual({r["scope"] for r in mechanical}, {"partial", "review"})
+        expected = {
+            r["rule"]
+            for r in query({"action": "buildingInventory", "discipline": "mechanical"})[
+                "checks"
+            ]
+            if r["status"] == "experimental"
+        }
+        self.assertEqual(
+            {rule for row in mechanical for rule in row["rules"]}, expected
+        )
+        self.assertEqual(
+            [(r["identifier"], r["page"]) for r in find("fire", "837-040-")],
+            [
+                ("837-040-0010", 1),
+                ("837-040-0015", 2),
+                ("837-040-0020", 3),
+                ("837-040-0140", 4),
+            ],
+        )
+        self.assertEqual(
+            [
+                r["page"]
+                for r in find("residential", "R110")
+                if r["identifier"] == "R110"
+            ],
+            [14],
+        )
+        self.assertEqual([r["page"] for r in find("residential", "M1502.6")], [4])
+        self.assertFalse(find("residential", "R905.6"))
+        self.assertEqual(find("fire", "306."), [])
+
     def test_lot_table(self):
         base = {
             "rule": "parkingCount",

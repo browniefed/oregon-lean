@@ -40,6 +40,15 @@ can share a citation. A partial check never closes the entire section.
 Follow the source through any page breaks and read both amendment and
 base-code references.
 
+The [mechanical access inventory](../../audit/omsc-2025-access.csv)
+records separate topics under §§306.1–306.4. Search for `306.` in the
+mechanical discipline to find both executable dimensions and outstanding
+review items. For residential codes the index includes headings in the
+2026 Chapter 1 change document and selected 2023 amendments and errata.
+An identifier may be reserved, deleted or amended. Always consult the
+original change marks. Fire entries from OSFM 6-2025 locate administrative
+rule changes only. Search for `837-040-` within the fire discipline.
+
 The [OPSC identifier list](../../audit/opsc-2026-identifiers.txt) records
 numbered entries from the [2026 reader's contents](https://epubs.iapmo.org/2026/OPSC/)
 in order, without chapter prose. Check the identifiers against the printed
