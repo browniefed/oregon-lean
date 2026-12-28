@@ -188,6 +188,7 @@ def inventory(request):
         "23orsc": "residential",
         "6-2025": "fire",
     }
+    topics = {}
     for r in records("BuildingStandards", "000"):
         name = r["citation"]
         area = books.get(
@@ -196,8 +197,21 @@ def inventory(request):
         if area in selected:
             sources[name] = r["source"]
             for identifier, page in locators(name, r["text"]):
-                index.append((area, name, identifier, "source-locator", page))
-    topics = {}
+                scope = "source-locator"
+                if name == "BCD 23orsc-R310-amend" and identifier == "R310.1":
+                    scope = "partial"
+                    topics[len(index)] = {
+                        "rules": ["escapeOpenings"],
+                        "gap": "October 2024 redline deletes the 36-inch width and exception 3. Verify special uses and opening eligibility independently.",
+                        "sha256": next(
+                            r["sha256"] for r in checks if r["rule"] == "escapeOpenings"
+                        ),
+                    }
+                elif name == "BCD 23orsc-errata" and identifier == "R310.1":
+                    topics[len(index)] = {
+                        "review": "Compare the May correction with the later October 2024 amendment."
+                    }
+                index.append((area, name, identifier, scope, page))
     for area, name, filename, source_rule in [
         (
             "fire",

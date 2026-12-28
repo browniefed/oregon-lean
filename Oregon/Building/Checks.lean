@@ -10,6 +10,7 @@ namespace Oregon.Building
 open Lean
 
 inductive Rule where
+  | escapeOpenings
   | pdxFireGrade | yamhillFireGrade
   | pdxHydrantWidth | pdxDeadEndWidth | pdxLaneSigns | pdxGateWidth | pdxGateMotion
   | loftRungWidth | loftPitchMin | loftPitchMax | loftPitchSpread | loftIncline | loftRungRating
@@ -44,6 +45,10 @@ def inches (n : Nat) := n * 25400
 /-- Each rule selects a single branch. Scope confirmation includes the entire
 printed scope below. A threshold is never supplied by the geometry adapter. -/
 def spec : Rule → Spec
+  | .escapeOpenings => ⟨"2023 ORSC", "R310.1 (October 2024 amendment)",
+    "Qualifying escape openings for one sleeping room, habitable attic or ordinary basement without sleeping rooms",
+    "Other rooms, mechanical-only basements, storm shelters and independent verification of dimensions or route eligibility",
+    "openings", 1, false⟩
   | .pdxFireGrade => ⟨"2026 PFC", "D103.2",
     "Portland fire access profile, absolute longitudinal grade at every surveyed segment",
     "Cross slope, transition angles, local modifications and unrecorded grade breaks",
@@ -317,6 +322,7 @@ structure Facts where
   fireAccess : Option Fire.Access := none
   fireProfile : Option Fire.Profile := none
   ladder : Option Residential.Ladder := none
+  escape : Option Residential.Escape := none
   loft : Option Residential.Loft := none
   amendmentConfirmed : Option Bool := none
   alterationSection : Option String := none
@@ -843,6 +849,41 @@ def specialSpaceStop (f : Facts) : Option (Stop × String) :=
     some (.missing, "Verify the full rear service strip.")
   else none
 
+def escapeFacts (f : Facts) : Facts :=
+  if f.rule != .escapeOpenings then f else
+  let count := do
+    let room ← f.escape
+    let cs ← room.candidates
+    return (cs.filter Residential.Candidate.qualifies).length
+  { f with measured := count, uncertainty := some 0 }
+
+def escapeStop (f : Facts) : Option (Stop × String) := Id.run do
+  if f.rule != .escapeOpenings then return none
+  let some r := f.escape | return some (.missing, "Document the room and its openings.")
+  if f.amendmentConfirmed != some true then
+    return some (.missing, "Verify the October 2024 R310.1 amendment applies.")
+  let some k := r.kind | return some (.missing, "Identify the room use and basement status.")
+  if !["sleeping", "basementSleeping", "habitableAttic", "ordinaryBasement"].contains k then
+    return some (.review, "Review special occupancy, basement use and exceptions separately.")
+  if r.scheduleConfirmed != some true || f.coverageConfirmed != some true then
+    return some (.missing, "Reconcile all room boundaries with a complete opening schedule.")
+  if k == "basementSleeping" then
+    let some sprinkler := r.dwelling13D | return some (.missing, "Verify NFPA 13D protection.")
+    if sprinkler then
+      let some n := r.r311Routes | return some (.missing, "Verify the number of distinct R311 basement routes.")
+      if n == 1 && r.basementOpening.isNone then
+        return some (.missing, "Check for a qualifying opening anywhere in the basement.")
+      if Residential.alternative sprinkler n (r.basementOpening.getD false) then
+        return some (.outside, "The documented basement alternative removes this individual room check.")
+  let some cs := r.candidates | return some (.missing, "Supply the opening schedule.")
+  if !cs.all Residential.Candidate.complete then
+    return some (.missing, "Verify operability, outdoor destination and eligibility for each opening.")
+  if k == "basementSleeping" && r.basementOpening == some false && cs.any Residential.Candidate.qualifies then
+    return some (.review, "Resolve inconsistent room and basement opening evidence.")
+  if f.measured != (escapeFacts f).measured || f.uncertainty != some 0 then
+    return some (.review, "Use the count computed from the verified schedule.")
+  return none
+
 def gradeStop (f : Facts) : Option (Stop × String) := Id.run do
   let some p := f.fireProfile | return some (.missing, "Supply the fire access grade profile.")
   if p.roadStandardsCleared == some false then
@@ -1213,6 +1254,7 @@ def preflight (f : Facts) : Option (Stop × String) :=
     some (.review, "Possible exception or alternate method.")
   else if (routeStop f).isSome then routeStop f
   else if (specialSpaceStop f).isSome then specialSpaceStop f
+  else if (escapeStop f).isSome then escapeStop f
   else if (fireStop f).isSome then fireStop f
   else if (loftStop f).isSome then loftStop f
   else if (plateStop f).isSome then plateStop f
@@ -1316,14 +1358,23 @@ theorem minimum_monotone (limit a b e : Nat) (hab : a ≤ b)
   · rw [ite_eq_left (by omega)]
   · split at h <;> contradiction
 
+def escapeReason (cs : List Residential.Candidate) : String :=
+  if cs.isEmpty then "The verified schedule contains no openings for this space."
+  else if !cs.any (·.operable == some true) then "None of the scheduled openings can be operated."
+  else if !cs.any (fun c => c.operable == some true && c.destination != some "other") then
+    "No operable opening leads directly to an eligible outdoor destination."
+  else "The operable openings with eligible destinations failed the separate opening criteria review."
+
 def report (facts : Array Facts) : Except String Json := do
   if facts.isEmpty then throw "Supply at least one building check"
   let findings := facts.map fun f =>
-    let f := fireFacts (loftFacts (passageFacts f))
+    let f := escapeFacts (fireFacts (loftFacts (passageFacts f)))
     let (status, reason) := evaluate f
+    let reason := if f.rule == Rule.escapeOpenings && status == conditionFailed then
+      escapeReason ((f.escape.bind (·.candidates)).getD []) else reason
     let metadata := if f.rule.accessCheck && (routeStop f).isSome then
       toJson (spec f.rule) else toJson (selectedSpec f)
-    let metadata := if ((f.rule.protection || f.rule.loftCheck || f.rule.pdxFire || f.rule.grade) && (gate f).isSome) ||
+    let metadata := if ((f.rule.protection || f.rule.loftCheck || f.rule.pdxFire || f.rule.grade || f.rule == Rule.escapeOpenings) && (gate f).isSome) ||
         (cleanoutStop f).isSome || (f.rule.limited && (specialSpaceStop f).isSome) ||
         (f.rule == Rule.dedicatedHeight && (dedicatedStop f).isSome) ||
         (f.rule == Rule.gravityLoad && (gate f).isSome) ||
@@ -1352,7 +1403,7 @@ def report (facts : Array Facts) : Except String Json := do
           ("uncertain", toJson (indices (Fire.Segment.uncertain percent)))])
       | _ => metadata
       else metadata
-    let countHidden := (f.rule.passage || f.rule.grade) && (gate f).isSome
+    let countHidden := (f.rule.passage || f.rule.grade || f.rule == Rule.escapeOpenings) && (gate f).isSome
     Json.mkObj [("subject", toJson f.subject), ("rule", toJson f.rule),
       ("spec", metadata), ("status", toJson status), ("reason", toJson reason),
       ("measured", if countHidden then Json.null else toJson f.measured),

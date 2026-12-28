@@ -813,6 +813,81 @@ class Building(unittest.TestCase):
         )["findings"][0]
         self.assertEqual(report["change"], "Increase by 0.01412 mm")
 
+    def test_escape_openings(self):
+        window = {
+            "operable": True,
+            "destination": "connectedCourt",
+            "otherCriteriaMet": True,
+        }
+        room = {"kind": "sleeping", "scheduleConfirmed": True, "candidates": [window]}
+        facts = {
+            "rule": "escapeOpenings",
+            "subject": "room",
+            "evidenceRef": "inspection",
+            "unit": "openings",
+            "edition": "2023 ORSC",
+            "scopeConfirmed": True,
+            "amendmentConfirmed": True,
+            "exceptionsCleared": True,
+            "coverageConfirmed": True,
+            "measured": 100,
+            "uncertainty": 100,
+        }
+        basement = dict(
+            room, kind="basementSleeping", dwelling13D=True, r311Routes=1, candidates=[]
+        )
+        checks = [
+            (room, MET),
+            (dict(room, kind="habitableAttic"), MET),
+            (dict(room, kind="ordinaryBasement"), MET),
+            (dict(room, kind="stormShelter"), REVIEW),
+            (dict(room, kind="mechanicalOnly"), REVIEW),
+            (dict(room, scheduleConfirmed=False), MISSING),
+            (dict(room, candidates=None), MISSING),
+            (dict(room, candidates=[]), FAIL),
+            (dict(room, candidates=[dict(window, operable=False)]), FAIL),
+            (dict(room, candidates=[dict(window, otherCriteriaMet=False)]), FAIL),
+            (dict(room, candidates=[dict(window, destination="other")]), FAIL),
+            (dict(room, candidates=[dict(window, destination="publicWay")]), MET),
+            (dict(room, candidates=[dict(window, destination="unverified")]), MISSING),
+            (dict(room, candidates=[window, {}]), MISSING),
+            (basement, MISSING),
+            (dict(basement, dwelling13D=None), MISSING),
+            (dict(basement, r311Routes=2, dwelling13D=False), FAIL),
+            (dict(basement, r311Routes=2), "inapplicable"),
+            (dict(basement, basementOpening=True), "inapplicable"),
+            (dict(basement, basementOpening=False), FAIL),
+            (dict(basement, basementOpening=True, r311Routes=0), FAIL),
+            (dict(basement, basementOpening=False, candidates=[window]), REVIEW),
+        ]
+        examples = [dict(facts, escape=r) for r, _ in checks]
+        examples.extend(
+            [
+                dict(facts, escape=room, amendmentConfirmed=False),
+                dict(facts, escape=room, edition="2026 ORSC"),
+            ]
+        )
+        results = query({"action": "building", "facts": examples})["findings"]
+        self.assertEqual(
+            [f["status"] for f in results], [s for _, s in checks] + [MISSING, REVIEW]
+        )
+        for f in results:
+            if f["status"] not in (MET, FAIL):
+                self.assertIsNone(f["measured"])
+                self.assertIsNone(f["spec"]["limit"])
+            else:
+                self.assertEqual(f["measured"], int(f["status"] == MET))
+        rows = query(
+            {
+                "action": "buildingInventory",
+                "discipline": "residential",
+                "prefix": "R310.1",
+            }
+        )["locators"]
+        amendment = next(r for r in rows if r["scope"] == "partial")
+        self.assertIn("deletes", amendment["gap"])
+        self.assertEqual(amendment["rules"], ["escapeOpenings"])
+
     def test_loft_scope_and_limits(self):
         outside = "inapplicable"
         base = {
@@ -1365,7 +1440,7 @@ class Building(unittest.TestCase):
             registry = [
                 row for row in csv.DictReader(f) if row["status"] == "experimental"
             ]
-        self.assertEqual(len(registry), 63)
+        self.assertEqual(len(registry), 64)
         self.assertEqual(set(ADVICE), {r["rule"] for r in registry})
         examples = [{"rule": row["rule"], "subject": "inventory"} for row in registry]
         result = query({"action": "building", "facts": examples})
@@ -1728,6 +1803,38 @@ class IFC(unittest.TestCase):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
         self.path = Path(folder.name) / "example.ifc"
+
+    def test_ifc_escape(self):
+        path = DATA / "escape.ifc"
+        manifest = json.loads(path.with_suffix(".json").read_text())
+        space, window, door = [str(n).zfill(22) for n in (10, 20, 30)]
+        entry = manifest["escapeRooms"][space]
+        schedule = entry["schedule"]
+        entry.update(source="PRIVATE_SENTINEL", measured=12, candidates=[])
+        report = review(path, manifest, findings_only=True)
+        for token in (
+            "PRIVATE_SENTINEL",
+            space,
+            window,
+            door,
+            "Bedroom",
+            "scheduleConfirmed",
+        ):
+            self.assertNotIn(token, json.dumps(report))
+        finding = report["findings"][0]
+        self.assertEqual(finding["status"], FAIL)
+        self.assertIn("outdoor destination", finding["why"])
+        self.assertIn("R310.1", finding["citation"])
+        self.assertIn("operable", finding["nextStep"])
+        schedule[window]["operable"] = True
+        facts, trace = extract(path, manifest)
+        self.assertTrue(trace["escapeRooms"][space]["matched"])
+        self.assertEqual(len(facts[0]["escape"]["candidates"]), 2)
+        schedule[door]["destination"] = "publicWay"
+        facts += extract(path, manifest)[0]
+        del schedule[door]
+        facts += extract(path, manifest)[0]
+        self.assertEqual(statuses(facts), [MET, MISSING, MISSING])
 
     def test_ifc_grade_profile(self):
         path = DATA / "grade.ifc"

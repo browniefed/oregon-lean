@@ -4,6 +4,7 @@ import csv
 from pathlib import Path
 
 ADVICE = {
+    "escapeOpenings": "Review adding or adapting one operable opening. Verify its clear dimensions, sill and direct connection to a public way or a yard or court opening to one.",
     "pdxFireGrade": "Review regrading the affected segments or lengthening the horizontal run. Verify transitions and any sprinkler-based approval with Portland Fire & Rescue.",
     "yamhillFireGrade": "Review a shallower route or longer run with the local fire official before construction.",
     "pdxHydrantWidth": "Widen the clear drivable strip near the hydrant, keeping shoulders separate. Confirm the layout with the fire official.",
@@ -147,6 +148,14 @@ def explain(finding, item, sources, facts):
             f"The proposed load of {value} ± {error} N stays within the 5% increase "
             "even at the lowest supported existing load. Capacity needs a separate check."
         )
+    elif rule == "escapeOpenings":
+        result["why"] = (
+            finding["reason"]
+            if failed
+            else f"At least one opening qualifies. The verified count is {value}."
+        )
+        if failed:
+            result["target"] = "1 qualifying opening"
     elif unit == "steepSegments":
         grade = spec["grade"]
         cap = grade["maxPercent"]

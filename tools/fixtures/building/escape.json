@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "sha256": "6540a7676837604576f8051642a7844fa5bd2026f056ba0d06356a2e804b07b8",
+  "coverageConfirmed": true,
+  "escapeRooms": {
+    "0000000000000000000010": {
+      "source": "Synthetic room survey 1",
+      "edition": "2023 ORSC",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "amendmentConfirmed": true,
+      "kind": "sleeping",
+      "scheduleConfirmed": true,
+      "schedule": {
+        "0000000000000000000020": {
+          "operable": false,
+          "destination": "connectedYard",
+          "otherCriteriaMet": true
+        },
+        "0000000000000000000030": {
+          "operable": true,
+          "destination": "other",
+          "otherCriteriaMet": false
+        }
+      }
+    }
+  }
+}

@@ -2323,6 +2323,67 @@ def fire_grade_facts(entries, profiles, confirmed):
     return facts
 
 
+def escape_facts(entries, products, confirmed):
+    """Match a complete reviewer schedule to direct physical room boundaries."""
+    facts, trace = [], {}
+    for guid, a in sorted(entries.items()):
+        space = products.get(guid)
+        require(
+            space is not None and space.is_a("IfcSpace"),
+            "expected an escape room IfcSpace",
+        )
+        schedule = a.get("schedule")
+        links = {}
+        valid = bool(space.BoundedBy)
+        for boundary in space.BoundedBy:
+            element = boundary.RelatedBuildingElement
+            if element is None:
+                valid = False
+                continue
+            if element.is_a("IfcOpeningElement"):
+                valid = False
+                continue
+            if not (element.is_a("IfcWindow") or element.is_a("IfcDoor")):
+                continue
+            key = element.GlobalId
+            if key in links or boundary.PhysicalOrVirtualBoundary != "PHYSICAL":
+                valid = False
+            links[key] = boundary.InternalOrExternalBoundary
+        matched = valid and isinstance(schedule, dict) and set(links) == set(schedule)
+        escape = {
+            k: a.get(k)
+            for k in (
+                "kind",
+                "scheduleConfirmed",
+                "dwelling13D",
+                "r311Routes",
+                "basementOpening",
+            )
+        }
+        if matched:
+            candidates = []
+            for key, side in sorted(links.items()):
+                entry = schedule[key]
+                if not isinstance(entry, dict) or (
+                    side != "EXTERNAL" and entry.get("destination") != "other"
+                ):
+                    matched = False
+                    break
+                candidates.append(
+                    {
+                        k: entry.get(k)
+                        for k in ("operable", "destination", "otherCriteriaMet")
+                    }
+                )
+            if matched:
+                escape["candidates"] = candidates
+        trace[guid] = {"boundaries": links, "matched": matched}
+        fact = base_fact(a, guid, "escapeOpenings", "openings", confirmed and matched)
+        fact.update(escape=escape, amendmentConfirmed=a.get("amendmentConfirmed"))
+        facts.append(fact)
+    return facts, trace
+
+
 def extract(path, assertions):
     import ifcopenshell
 
@@ -2364,6 +2425,7 @@ def extract(path, assertions):
     fire = assertions.get("fireAccess", {})
     grades = assertions.get("fireProfiles", {})
     require(set(grades) <= by_id.keys(), "unknown fire profile ID")
+    rooms = assertions.get("escapeRooms", {})
     lofts = assertions.get("sleepingLofts", {})
     protections = assertions.get("pipeProtection", {})
     cleanouts = assertions.get("cleanouts", {})
@@ -2379,6 +2441,7 @@ def extract(path, assertions):
         or protections
         or fire
         or grades
+        or rooms
         or lofts,
         "no supported subjects",
     )
@@ -2487,6 +2550,8 @@ def extract(path, assertions):
     )
     facts.extend(access)
     facts.extend(fire_grade_facts(grades, profiles, confirmed))
+    escape_checks, escape_details = escape_facts(rooms, by_id, confirmed)
+    facts.extend(escape_checks)
     residential, loft_details = loft_facts(
         lofts, by_id, boxes, surveyed, scale, context
     )
@@ -2579,6 +2644,7 @@ def extract(path, assertions):
             guid: [[str(n) for n in station] for station in stations]
             for guid, stations in profiles.items()
         },
+        "escapeRooms": escape_details,
         "sleepingLofts": loft_details,
         "applianceRoutes": route_details,
         "applianceOpenings": aperture_details,

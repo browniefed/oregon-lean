@@ -244,6 +244,7 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | loftPitchSpread | 2023 ORSC | Rung spacing variation | um |
 | loftIncline | 2023 ORSC | Deviation from 75° above horizontal | millidegrees |
 | loftRungRating | 2023 ORSC | Minimum individual rung rating | g or milli-lb |
+| escapeOpenings | 2023 ORSC | Qualifying escape openings in one verified space under amended R310.1 | openings |
 | loftFloorArea | 2023 ORSC | Strict cap for one sleeping loft | um2 |
 | loftHighArea | 2023 ORSC | Portion of floor under higher ceiling zones | um2 |
 | loftHeadroom | 2023 ORSC | Least finished height above the sleeping loft | um |
@@ -322,6 +323,14 @@ and `uncertainty`. Supply the following inside the API's `fireAccess` object.
   `slide` (horizontal), `lift`, `pivotVertical`, `rolling`, `revolving` or
   `folding`. Lean computes both the motion result and the sign count
   comparison from the nested fields, ignoring any top-level score.
+
+For [escape openings](Oregon/Building/README.md#residential-escape-openings)
+supply `amendmentConfirmed` and an `escape` object with `kind`,
+`scheduleConfirmed`, `candidates` and any required basement evidence.
+Lean computes the count from the candidates. Each requires `operable`,
+`destination` and `otherCriteriaMet`. The IFC adapter builds this array
+from the [room schedule](tools/fixtures/building/escape.json) and matching
+physical boundaries. Keep the room and opening identifiers in the private run.
 
 For [residential sleeping lofts](Oregon/Building/README.md#residential-sleeping-lofts)
 use `amendmentConfirmed`, `unitBasis` and a `loft` object with `depthUm`,

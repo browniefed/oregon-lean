@@ -115,4 +115,50 @@ theorem spread_bounds (lo hi a b e limit : Nat)
     (ok : hi - lo + 2 * e ≤ limit) : a ≤ b + limit := by
   omega
 
+/-! ORSC 2023, October 2024 R310.1 amendment. The reviewer verifies
+operability, destination and other opening criteria for each candidate. -/
+structure Candidate where
+  operable : Option Bool := none
+  destination : Option String := none
+  otherCriteriaMet : Option Bool := none
+  deriving FromJson, ToJson
+
+def Candidate.complete (c : Candidate) : Bool :=
+  c.operable.isSome && c.otherCriteriaMet.isSome &&
+  c.destination.any (["publicWay", "connectedYard", "connectedCourt", "other"].contains ·)
+
+def Candidate.qualifies (c : Candidate) : Bool :=
+  c.complete && c.operable == some true && c.otherCriteriaMet == some true &&
+  c.destination != some "other"
+
+structure Escape where
+  kind : Option String := none
+  scheduleConfirmed : Option Bool := none
+  candidates : Option (List Candidate) := none
+  dwelling13D : Option Bool := none
+  r311Routes : Option Nat := none
+  basementOpening : Option Bool := none
+  deriving FromJson, ToJson
+
+def alternative (sprinkler : Bool) (routes : Nat) (opening : Bool) : Bool :=
+  sprinkler && (routes ≥ 2 || (routes == 1 && opening))
+
+theorem alternative_requires_protection (s : Bool) (n : Nat) (b : Bool)
+    (h : alternative s n b = true) : s = true ∧ 1 ≤ n ∧ (n = 1 → b = true) := by
+  simp [alternative] at h
+  rcases h with ⟨hs, hn | ⟨hn, hb⟩⟩
+  · exact ⟨hs, by omega, by omega⟩
+  · exact ⟨hs, by omega, fun _ => hb⟩
+
+theorem qualifying_witness (cs : List Candidate) (h : 1 ≤ (cs.filter Candidate.qualifies).length) :
+    ∃ c ∈ cs, c.operable = some true ∧ c.otherCriteriaMet = some true ∧
+      c.destination ≠ some "other" := by
+  have hn : (cs.filter Candidate.qualifies) ≠ [] := by
+    intro he
+    simp [he] at h
+  obtain ⟨c, hc⟩ := List.exists_mem_of_ne_nil _ hn
+  have ⟨hm, hq⟩ := List.mem_filter.mp hc
+  simp [Candidate.qualifies] at hq
+  exact ⟨c, hm, hq.1.1.2, hq.1.2, hq.2⟩
+
 end Oregon.Building.Residential

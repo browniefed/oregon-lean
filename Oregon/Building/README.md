@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | Sixty-three experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | Sixty-four experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and five additional checks on supplied facts. | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -148,6 +148,13 @@ the pattern of findings can still be sensitive. Review before sharing.
 Neither the detailed API nor the inventory is an access-controlled public
 endpoint. A separate service should expose only the intended action and
 restrict queries and logging. Repeated probes can reveal numerical rules.
+
+For a customer-facing deployment, keep the detailed evaluator and corpus
+private. Expose the findings response through a dedicated endpoint, map
+validation errors to fixed messages, and limit repeated queries. The wider
+repository includes source publications under [separate terms](../../LICENSING.md).
+Publishing the full Lean source also reveals the encoded conditions and
+constants. Review the combined set of rules and outputs for each edition.
 
 An original implementation and a limited report reduce exposure. They do
 not establish blanket permission to process, publish or commercialize a
@@ -473,6 +480,50 @@ elevations and this constant grade apply. The deeper of the passage and
 service space controls. Grade error is also added to the uncertainty in
 the wall extension. Check lining material and lateral strength separately.
 A wall ending below grade requires signed elevation review.
+
+### Residential escape openings
+
+The [October 2024 Oregon amendment](https://www.oregon.gov/bcd/codes-stand/Documents/23orsc-R310-amend.pdf)
+controls this R310.1 branch of the **2023 ORSC**. Confirm that edition and
+amendment for the project. Read the redline with the earlier
+[May errata](https://www.oregon.gov/bcd/codes-stand/Documents/23orsc-errata.pdf).
+The amendment deletes the 36-inch width language and exception 3. Plain text
+extraction retains both deletions. Neither is used here.
+
+```sh
+dist/ifc-env/bin/python tools/building_ifc.py tools/fixtures/building/escape.ifc tools/fixtures/building/escape.json --findings-only
+```
+
+The [sample schedule](../../tools/fixtures/building/escape.json) documents
+a fixed window and an operable door to a hallway. No opening qualifies.
+Changing the window to an operable design is one option to investigate.
+Recheck the actual clear dimensions, sill, discharge point and any other
+applicable conditions before accepting a change.
+
+* Supply one `escapeRooms` entry per reviewed IfcSpace. Use `sleeping`
+  outside basements, `basementSleeping` per basement sleeping room,
+  `ordinaryBasement` for the entire basement without sleeping rooms or
+  special uses, or `habitableAttic`. Assess each applicable space independently.
+  Refer shelters, mechanical-only basements, ambiguous boundaries and
+  combinations outside these classifications to review.
+* Confirm `amendmentConfirmed`, `scheduleConfirmed` and coverage only after
+  reconciling the model with a complete survey. The adapter compares the
+  supplied schedule keys with unique physical IfcRelSpaceBoundary links to
+  IfcWindow and IfcDoor objects. Include internal doors. Missing boundaries,
+  duplicate links, unfilled opening references and schedule mismatches block
+  a numerical finding. A wall without a direct opening link cannot prove a
+  wall has no windows. A verified empty schedule needs actual room boundaries.
+* Document `operable`, `otherCriteriaMet` and `destination` for every
+  candidate. Use `publicWay`, `connectedYard` or `connectedCourt` for
+  an exterior opening with a verified direct destination and connection
+  to a public way. Use `other` for a known disqualifying destination.
+  Leave unknowns unset. This check uses room relationships and reviewer
+  evidence. It does not measure opening geometry or survey outdoor routes.
+* For basement bedrooms verify `dwelling13D`. With confirmed protection,
+  provide the number of distinct qualifying basement routes in `r311Routes`.
+  Two routes, or one with a separate basement-wide confirmation of an
+  eligible opening (`basementOpening`), take the individual room check out
+  of scope. Review sprinkler installation and route eligibility separately.
 
 ### Residential sleeping lofts
 
