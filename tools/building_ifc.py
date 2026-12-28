@@ -1022,7 +1022,10 @@ def inspection_record(obj, name, record_ref, types, detail, groups=False):
         )
         value = prop.NominalValue.wrappedValue
         require(
-            type(value) is not int or value >= 0, "negative inspection record value"
+            type(value) is not int
+            or value >= 0
+            or (name == "OregonInsulationRun" and key in ("LowMilli", "HighMilli")),
+            "negative inspection record value",
         )
         if circuit:
             label = key.split(".", 1)[1]
@@ -1829,6 +1832,126 @@ def split_reviews(entries, model, products, scale, context, confirmed):
             fact = base_fact(a, guid, rule, "determination", confirmed)
             fact["splitReview"] = r
             facts.append(fact)
+    return facts, details
+
+
+def pipe_insulation_reviews(entries, model, products, scale, context, confirmed):
+    facts, details = [], {}
+    if not entries:
+        return facts, details
+    groups = [g for g in model.by_type("IfcGroup") if g.GlobalId in entries]
+    require(
+        len(groups) == len(entries)
+        and {g.GlobalId for g in groups} == entries.keys()
+        and not products.keys() & entries.keys(),
+        "verify unique pipe insulation group IDs",
+    )
+    fields = {
+        "Service": "IfcLabel",
+        "Connection": "IfcLabel",
+        "Recirculating": "IfcBoolean",
+        "LowMilli": "IfcInteger",
+        "HighMilli": "IfcInteger",
+    }
+    ratings = {
+        "MilliR": "IfcInteger",
+        **dict.fromkeys(
+            (
+                "OutsideConditioned",
+                "WeatherExposed",
+                "DamageProtected",
+                "SolarShield",
+                "AdhesiveTape",
+            ),
+            "IfcBoolean",
+        ),
+    }
+    seen = set()
+    for group in sorted(groups, key=lambda g: g.GlobalId):
+        guid = group.GlobalId
+        a = entries[guid]
+        segments = a["segments"]
+        require(
+            isinstance(segments, dict) and segments and not seen.intersection(segments),
+            "identify each reviewed pipe once",
+        )
+        seen.update(segments)
+        trace = details[guid] = {}
+        common = {}
+        offsets = {}
+        try:
+            pipes = [m for rel in group.IsGroupedBy for m in rel.RelatedObjects]
+            require(
+                group.is_a() == "IfcGroup"
+                and group.ObjectType == "InsulationRun"
+                and len(pipes) == len(segments)
+                and {m.GlobalId for m in pipes} == segments.keys()
+                and all(
+                    m.is_a("IfcPipeSegment") and m.PredefinedType == "RIGIDSEGMENT"
+                    for m in pipes
+                ),
+                "reconcile insulated pipe run",
+            )
+            spans, _, _ = straight_pipe_spans(pipes, scale, context, trace)
+            info, _ = inspection_record(
+                group, "OregonInsulationRun", a["recordRef"], fields, trace
+            )
+            require(info["service"] == a["service"], "reconcile piping service")
+            for key in ("lowMilli", "highMilli"):
+                if key in info:
+                    info[key] = energy_point(info[key], a["errors"][key])
+            if info.get("connection") in ("inlet", "outlet"):
+                end = a["heaterEnd"]
+                require(
+                    end in ("min", "max"), "verify the pipe end connected to the heater"
+                )
+                for low, high, key in spans:
+                    offset = low - spans[0][0] if end == "min" else spans[-1][1] - high
+                    offsets[key] = energy_point(offset, a["startErrorUm"])
+            common = dict(
+                info,
+                recordRef=a["recordRef"],
+                recordConfirmed=a.get("recordConfirmed"),
+                inventoryConfirmed=a.get("inventoryConfirmed"),
+                prescriptive=a.get("prescriptive"),
+                basis=a.get("basis"),
+                connectionVerified=a.get("connectionVerified"),
+            )
+        except VENTILATION_ERRORS as exc:
+            trace["problem"] = str(exc)
+        for key, item in sorted(segments.items()):
+            r = {}
+            if common:
+                detail = trace[key] = {}
+                try:
+                    values, _ = inspection_record(
+                        products[key],
+                        "OregonPipeInsulation",
+                        a["recordRef"],
+                        ratings,
+                        detail,
+                    )
+                    if "milliR" in values:
+                        values["milliR"] = energy_point(
+                            values["milliR"], item["errorMilliR"]
+                        )
+                    r = dict(
+                        common,
+                        **values,
+                        uniformConfirmed=item.get("uniformConfirmed"),
+                        startUm=offsets.get(key),
+                    )
+                except VENTILATION_ERRORS as exc:
+                    detail["problem"] = str(exc)
+            rules = (
+                ["mechanicalPipeR26"]
+                if a["service"] == "mechanical"
+                else ["waterPipeR26", "heaterPipeR26"]
+            )
+            for rule in (*rules, "pipeShield26", "pipeTape26"):
+                fact = base_fact(a, key, rule, "determination", confirmed)
+                fact["pipeInsulationReview"] = r
+                facts.append(fact)
     return facts, details
 
 
@@ -5227,8 +5350,7 @@ def pipe_axis(product, scale, context):
     return points, Fraction(str(solid.Radius)) * scale
 
 
-def pipe_run_geometry(pipes, supports, scale, context, detail):
-    """Project actual hanger reference points onto one connected, straight pipe run."""
+def straight_pipe_spans(pipes, scale, context, detail):
     spans = []
     line = None
     for pipe in pipes:
@@ -5249,10 +5371,16 @@ def pipe_run_geometry(pipes, supports, scale, context, detail):
         all(spans[i - 1][1] == spans[i][0] for i in range(1, len(spans))),
         "resolve disconnected or overlapping segments",
     )
-    start, end = spans[0][0], spans[-1][1]
     detail.update(
         axis="XYZ"[axis], radiusUm=str(radius), segments=[guid for _, _, guid in spans]
     )
+    return spans, axis, cross
+
+
+def pipe_run_geometry(pipes, supports, scale, context, detail):
+    """Project actual hanger reference points onto one connected, straight pipe run."""
+    spans, axis, cross = straight_pipe_spans(pipes, scale, context, detail)
+    start, end = spans[0][0], spans[-1][1]
     run = {"vertical": axis == 2, "lengthUm": int(end - start)}
     stations = []
     for item in supports:
@@ -8138,6 +8266,7 @@ def extract(path, assertions):
         or assertions.get("residentialFanReviews")
         or assertions.get("climateReviews")
         or assertions.get("splitReviews")
+        or assertions.get("pipeInsulationReviews")
         or assertions.get("ductReviews")
         or assertions.get("showerReviews")
         or assertions.get("energyFormReviews")
@@ -8317,6 +8446,15 @@ def extract(path, assertions):
         assertions.get("splitReviews", {}), model, by_id, scale, context, confirmed
     )
     facts.extend(pairs)
+    insulation, insulation_details = pipe_insulation_reviews(
+        assertions.get("pipeInsulationReviews", {}),
+        model,
+        by_id,
+        scale,
+        context,
+        confirmed,
+    )
+    facts.extend(insulation)
     ducts, duct_details = duct_reviews(
         assertions.get("ductReviews", {}), model, by_id, scale, context, confirmed
     )
@@ -8536,6 +8674,7 @@ def extract(path, assertions):
         "residentialFanReviews": fan_details,
         "climateReviews": climate_details,
         "splitReviews": split_details,
+        "pipeInsulationReviews": insulation_details,
         "ductReviews": duct_details,
         "showerReviews": shower_details,
         "energyFormReviews": form_details,

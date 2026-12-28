@@ -208,6 +208,11 @@ for the verified pair. For an exception use `dwellingMm2` with integer
 `value` and `error`. A failed exception identifies the specific outstanding
 conditions in the qualitative notice.
 
+Use `pipeInsulationReview` for each [2026 pipe insulation determination](Oregon/Building/README.md#residential-pipe-insulation).
+For direct JSON, provide lower camel case fields with `value` and
+`error` pairs for `lowMilli`, `highMilli`, `milliR` and `startUm` where
+applicable. Only fluid temperatures accept negative values.
+
 The [refrigerant riser example](Oregon/Building/README.md#refrigerant-risers)
 uses `refrigerantReview` per fact. Its `crossings` object supplies the
 `definite` and `possible` counts. Mass and volume readings each contain
@@ -489,6 +494,11 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | splitFirstStage26 | 2026 ORSC | First heating stage supplied by the split heat pump | determination |
 | splitBackup26 | 2026 ORSC | Design heating source and response when initial heating is insufficient | determination |
 | splitException26 | 2026 ORSC | Prescriptive exception to first-stage heat pump operation in a new dwelling | determination |
+| mechanicalPipeR26 | 2026 ORSC | Mechanical pipe insulation at the verified fluid temperature extremes | determination |
+| waterPipeR26 | 2026 ORSC | Hot water system piping outside conditioned space or on a recirculation loop | determination |
+| heaterPipeR26 | 2026 ORSC | Insulation on the initial length into or out of a water heater | determination |
+| pipeShield26 | 2026 ORSC | Weather protection and solar shielding of exposed pipe insulation | determination |
+| pipeTape26 | 2026 ORSC | Adhesive tape in a weather protection system | determination |
 | showerFlow | 2026 OPSC | Single showerhead or body spray flow at its rated test pressure | determination |
 | showerReduction | 2026 OPSC | Conformity of an installed temperature-actuated flow reduction device | determination |
 | showerValve | 2026 OPSC | Use of a flow reduction device as the sole shower temperature safeguard | determination |

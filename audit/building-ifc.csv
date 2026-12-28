@@ -257,6 +257,7 @@ residential,ductWrap26,ducts26.json,ducts26.json,,,
 residential,escapeOpenings,,escape.json,,,
 residential,fanEfficacy26,fans26.json,fans26.json,fans26.json,,
 residential,fanSupply26,fans26.json,fans26.json,,,fans26.json
+residential,heaterPipeR26,pipe-r26.json,pipe-r26.json,,,pipe-r26.json
 residential,humidistat26,controls26.json,controls26.json,,,controls26.json
 residential,humidityLower26,controls26.json,controls26.json,,,
 residential,humidityUpper26,controls26.json,controls26.json,,,
@@ -271,6 +272,9 @@ residential,loftPitchSpread,ladder.json,,,,
 residential,loftRoomShare,ladder.json loft.json,,,,
 residential,loftRungRating,,ladder.json,,,
 residential,loftRungWidth,ladder.json,,,,
+residential,mechanicalPipeR26,pipe-r26.json,pipe-r26.json,,,
+residential,pipeShield26,pipe-r26.json,pipe-r26.json,,,pipe-r26.json
+residential,pipeTape26,pipe-r26.json,pipe-r26.json,,,pipe-r26.json
 residential,smartThermostat26,controls26.json,controls26.json,,,
 residential,splitBackup26,split26.json,split26.json,,,
 residential,splitException26,split26.json,split26.json,,,
@@ -283,6 +287,7 @@ residential,temperatureReset26,controls26.json,controls26.json,,,controls26.json
 residential,temperatureSequence26,controls26.json,controls26.json,,,controls26.json
 residential,temperatureSetback26,controls26.json,controls26.json,,,
 residential,thermostat26,controls26.json,controls26.json,,,
+residential,waterPipeR26,pipe-r26.json,pipe-r26.json,,,pipe-r26.json
 structural,alteredCapacity,,repair.json,,,
 structural,criticalRepair,,repair.json,,,
 structural,gravityLoad,extra/load-boundary.json,,gravity.json,,

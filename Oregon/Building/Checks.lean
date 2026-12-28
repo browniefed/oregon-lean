@@ -15,6 +15,7 @@ import Oregon.Building.Duct
 import Oregon.Building.ResidentialFan
 import Oregon.Building.Climate
 import Oregon.Building.Split
+import Oregon.Building.PipeInsulation
 import Oregon.Building.Shower
 import Oregon.Building.EnergyForms
 import Oregon.Building.EnergyProject
@@ -85,6 +86,7 @@ inductive Rule where
   | fanEfficacy26 | fanSupply26
   | thermostat26 | temperatureLow26 | temperatureHigh26 | temperatureSequence26 | temperatureBand26 | temperatureSetback26 | temperatureReset26 | smartThermostat26 | humidistat26 | humidityUpper26 | humidityLower26
   | splitOperation26 | splitFirstStage26 | splitBackup26 | splitException26
+  | mechanicalPipeR26 | waterPipeR26 | heaterPipeR26 | pipeShield26 | pipeTape26
   | showerFlow | showerReduction | showerValve | showerCurb
   | showerOpening | showerFloodDepth | showerFloodTime | showerFloodBarrier
   | showerFloodPlug | showerWatertight
@@ -773,6 +775,21 @@ def spec : Rule → Spec
   | .splitException26 => ⟨"2026 ORSC", "N1102.3.1 and N1102.3.2",
     "Prescriptive exception to first-stage heat pump operation in a new dwelling",
     "Measure eligibility, envelope calculations and actual placement verification", "determination", 1, false⟩
+  | .mechanicalPipeR26 => ⟨"2026 ORSC", "N1106.1",
+    "Mechanical pipe insulation at the verified fluid temperature extremes",
+    "Actual fluid limits and insulation installation", "determination", 1, false⟩
+  | .waterPipeR26 => ⟨"2026 ORSC", "N1106.2",
+    "Hot water system piping outside conditioned space or on a recirculation loop",
+    "Separate heater connections and system classification", "determination", 1, false⟩
+  | .heaterPipeR26 => ⟨"2026 ORSC", "N1106.2",
+    "Insulation on the initial length into or out of a water heater",
+    "Independent verification of the heater connection and the opposite run", "determination", 1, false⟩
+  | .pipeShield26 => ⟨"2026 ORSC", "N1106.3",
+    "Weather protection and solar shielding of exposed pipe insulation",
+    "Durability and manufacturer installation requirements", "determination", 1, false⟩
+  | .pipeTape26 => ⟨"2026 ORSC", "N1106.3",
+    "Adhesive tape in a weather protection system",
+    "Other joint treatments and material suitability", "determination", 1, false⟩
   | .showerFlow => ⟨"2026 OPSC", "408.3",
     "Single showerhead or body spray flow at its rated test pressure",
     "Aggregate flow, field pressure and product listing", "determination", 1, false⟩
@@ -1103,6 +1120,7 @@ structure Facts where
   residentialFanReview : Option ResidentialFan.Record := none
   climateReview : Option Climate.Record := none
   splitReview : Option Split.Record := none
+  pipeInsulationReview : Option PipeInsulation.Record := none
   showerReview : Option Shower.Record := none
   energyFormReview : Option EnergyForms.Record := none
   energyProjectReview : Option EnergyProject.Record := none
@@ -1608,6 +1626,21 @@ def splitResult (f : Facts) : Option Equipment.Finding := do
 def splitFacts (f : Facts) : Facts :=
   if f.rule.splitKind.isNone then f
   else { f with measured := (splitResult f).bind Equipment.Finding.value, uncertainty := some 0 }
+
+def Rule.pipeInsulationKind : Rule → Option PipeInsulation.Check
+  | .mechanicalPipeR26 => some .mechanical
+  | .waterPipeR26 => some .water
+  | .heaterPipeR26 => some .heater
+  | .pipeShield26 => some .shield
+  | .pipeTape26 => some .tape
+  | _ => none
+
+def pipeInsulationResult (f : Facts) : Option Equipment.Finding := do
+  PipeInsulation.evaluate (← f.rule.pipeInsulationKind) (← f.pipeInsulationReview)
+
+def pipeInsulationFacts (f : Facts) : Facts :=
+  if f.rule.pipeInsulationKind.isNone then f
+  else { f with measured := (pipeInsulationResult f).bind Equipment.Finding.value, uncertainty := some 0 }
 
 def Rule.showerKind : Rule → Option Shower.Check
   | .showerFlow => some .flow
@@ -2881,6 +2914,19 @@ def splitStop (f : Facts) : Option (Stop × String) := Id.run do
       return some (.review, "Use the determination derived from the split evidence.")
     return none
 
+def pipeInsulationStop (f : Facts) : Option (Stop × String) := Id.run do
+  if f.rule.pipeInsulationKind.isNone then return none
+  if f.coverageConfirmed != some true then
+    return some (.missing, "Verify the complete pipeInsulation inventory.")
+  match pipeInsulationResult f with
+  | none => return some (.missing, "Complete the pipe insulation record for this check.")
+  | some (.outside reason) => return some (.outside, reason)
+  | some (.review reason) => return some (.review, reason)
+  | some result =>
+    if result.value != f.measured || f.uncertainty != some 0 then
+      return some (.review, "Use the determination derived from the pipeInsulation evidence.")
+    return none
+
 def showerStop (f : Facts) : Option (Stop × String) := Id.run do
   if f.rule.showerKind.isNone then return none
   if f.coverageConfirmed != some true then
@@ -3411,6 +3457,7 @@ def preflight (f : Facts) : Option (Stop × String) :=
   else if (residentialFanStop f).isSome then residentialFanStop f
   else if (climateStop f).isSome then climateStop f
   else if (splitStop f).isSome then splitStop f
+  else if (pipeInsulationStop f).isSome then pipeInsulationStop f
   else if (showerStop f).isSome then showerStop f
   else if (energyFormStop f).isSome then energyFormStop f
   else if (energyProjectStop f).isSome then energyProjectStop f
@@ -3559,6 +3606,7 @@ def report (facts : Array Facts) : Except String Json := do
     let f := residentialFanFacts f
     let f := climateFacts f
     let f := splitFacts f
+    let f := pipeInsulationFacts f
     let f := showerFacts f
     let f := energyFormFacts f
     let f := energyProjectFacts f
@@ -3577,6 +3625,8 @@ def report (facts : Array Facts) : Except String Json := do
       ((climateResult f).map Equipment.Finding.reason).getD reason
     else if f.rule.splitKind.isSome && (status == conditionMet || status == conditionFailed) then
       ((splitResult f).map Equipment.Finding.reason).getD reason
+    else if f.rule.pipeInsulationKind.isSome && (status == conditionMet || status == conditionFailed) then
+      ((pipeInsulationResult f).map Equipment.Finding.reason).getD reason
     else if f.rule.showerKind.isSome && (status == conditionMet || status == conditionFailed) then
       ((showerResult f).map Equipment.Finding.reason).getD reason
     else if f.rule.energyFormKind.isSome && (status == conditionMet || status == conditionFailed) then
@@ -3609,7 +3659,7 @@ def report (facts : Array Facts) : Except String Json := do
       toJson (spec f.rule) else toJson (selectedSpec f)
     let hideSurvey := (f.rule.pipeCheck || f.rule == Rule.applianceService || f.rule.elevation ||
       f.rule.pitCheck || f.rule.guardCheck || f.rule.hydrogenCheck || f.rule.recordCheck ||
-      f.rule.refrigerantKind.isSome || f.rule.ductKind.isSome || f.rule.residentialFanKind.isSome || f.rule.climateKind.isSome || f.rule.splitKind.isSome || f.rule.showerKind.isSome || f.rule.energyFormKind.isSome || f.rule.energyProjectKind.isSome || f.rule.lightingKind.isSome || f.rule.energySystemKind.isSome || f.rule.energyHVACKind.isSome || f.rule.garageKind.isSome || f.rule.repairCheck || f.rule.interfaceKind.isSome || f.rule.serviceAccess || f.rule.installationCheck || f.rule.locationCheck || f.rule.structureCheck || f.rule.equipmentCheck || f.rule.exitDevice || f.rule.lightRecord || f.rule.adaBay || f.rule.adaCountCheck) && (gate f).isSome
+      f.rule.refrigerantKind.isSome || f.rule.ductKind.isSome || f.rule.residentialFanKind.isSome || f.rule.climateKind.isSome || f.rule.splitKind.isSome || f.rule.pipeInsulationKind.isSome || f.rule.showerKind.isSome || f.rule.energyFormKind.isSome || f.rule.energyProjectKind.isSome || f.rule.lightingKind.isSome || f.rule.energySystemKind.isSome || f.rule.energyHVACKind.isSome || f.rule.garageKind.isSome || f.rule.repairCheck || f.rule.interfaceKind.isSome || f.rule.serviceAccess || f.rule.installationCheck || f.rule.locationCheck || f.rule.structureCheck || f.rule.equipmentCheck || f.rule.exitDevice || f.rule.lightRecord || f.rule.adaBay || f.rule.adaCountCheck) && (gate f).isSome
     let metadata := if hideSurvey || ((f.rule.protection || f.rule.loftCheck || f.rule.pdxFire || f.rule.grade || f.rule == Rule.escapeOpenings) && (gate f).isSome) ||
         (cleanoutStop f).isSome || (f.rule.limited && (specialSpaceStop f).isSome) ||
         (f.rule == Rule.dedicatedHeight && (dedicatedStop f).isSome) ||
@@ -3648,6 +3698,12 @@ def report (facts : Array Facts) : Except String Json := do
       | some k, some r =>
         if status == conditionMet || status == conditionFailed then
           metadata.setObjVal! "split" (Split.metrics k r)
+        else metadata
+      | _, _ => metadata
+    let metadata := match f.rule.pipeInsulationKind, f.pipeInsulationReview with
+      | some k, some r =>
+        if status == conditionMet || status == conditionFailed then
+          metadata.setObjVal! "pipeInsulation" (PipeInsulation.metrics k r)
         else metadata
       | _, _ => metadata
     let metadata := match f.rule.showerKind, f.showerReview with

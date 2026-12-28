@@ -609,6 +609,108 @@ class Building(unittest.TestCase):
         )
         self.assertEqual(statuses(cases), expected)
 
+    def test_pipe_insulation(self):
+        cases, expected = [], []
+        outside = "inapplicable"
+
+        def point(n, error=0):
+            return {"value": n, "error": error}
+
+        def check(rule, state, **changes):
+            cases.append(
+                {
+                    "rule": rule + "26",
+                    "unit": "determination",
+                    "subject": "PRIVATE",
+                    "edition": "2026 ORSC",
+                    "evidenceRef": "PRIVATE",
+                    "scopeConfirmed": True,
+                    "exceptionsCleared": True,
+                    "coverageConfirmed": True,
+                    "pipeInsulationReview": {
+                        "recordRef": "PRIVATE",
+                        "recordConfirmed": True,
+                        "inventoryConfirmed": True,
+                        "prescriptive": True,
+                        "uniformConfirmed": True,
+                        "service": (
+                            "mechanical" if rule == "mechanicalPipeR" else "domestic"
+                        ),
+                        "milliR": point(3000),
+                        "connection": "outlet",
+                        "connectionVerified": True,
+                        **changes,
+                    },
+                }
+            )
+            expected.append(state)
+
+        for basis, low, high, distance in [
+            ("US", 55000, 105000, 2438400),
+            ("SI", 13000, 40500, 2438000),
+        ]:
+            for d, e, state in [
+                (0, 0, outside),
+                (1, 0, MET),
+                (0, 1, REVIEW),
+                (1, 1, REVIEW),
+                (2, 1, MET),
+                (-1, 1, outside),
+            ]:
+                check(
+                    "mechanicalPipeR",
+                    state,
+                    basis=basis,
+                    lowMilli=point(low - d, e),
+                    highMilli=point(high),
+                )
+                check(
+                    "mechanicalPipeR",
+                    state,
+                    basis=basis,
+                    lowMilli=point(low),
+                    highMilli=point(high + d, e),
+                )
+                check("heaterPipeR", state, basis=basis, startUm=point(distance - d, e))
+            check(
+                "mechanicalPipeR",
+                REVIEW,
+                basis=basis,
+                lowMilli=point(high),
+                highMilli=point(low),
+            )
+            check("mechanicalPipeR", MISSING, basis=basis, lowMilli=point(-1))
+            check(
+                "mechanicalPipeR",
+                MET,
+                basis=basis,
+                lowMilli=point(-1),
+                highMilli=point(0),
+            )
+        for n, e, state in [
+            (3000, 0, MET),
+            (2999, 0, FAIL),
+            (3000, 1, REVIEW),
+            (3001, 1, MET),
+        ]:
+            check("waterPipeR", state, recirculating=True, milliR=point(n, e))
+            check("waterPipeR", state, outsideConditioned=True, milliR=point(n, e))
+        check("waterPipeR", MISSING, outsideConditioned=False)
+        check("waterPipeR", outside, outsideConditioned=False, recirculating=False)
+        check("waterPipeR", MISSING, recirculating=True, uniformConfirmed=False)
+        check(
+            "heaterPipeR",
+            MISSING,
+            connectionVerified=False,
+            startUm=point(0),
+            basis="US",
+        )
+        check("pipeShield", MISSING, weatherExposed=True, damageProtected=True)
+        check("pipeTape", MISSING, weatherExposed=True)
+        check("pipeTape", outside, weatherExposed=False)
+        check("pipeTape", FAIL, weatherExposed=True, adhesiveTape=True)
+        self.assertEqual(statuses(cases), expected)
+
     def test_ducts26(self):
         cases, expected = [], []
 
@@ -6468,7 +6570,7 @@ class Building(unittest.TestCase):
             registry = [
                 row for row in csv.DictReader(f) if row["status"] == "experimental"
             ]
-        self.assertEqual(len(registry), 290)
+        self.assertEqual(len(registry), 295)
         self.assertEqual(set(ADVICE), {r["rule"] for r in registry})
         examples = [{"rule": row["rule"], "subject": "inventory"} for row in registry]
         result = query({"action": "building", "facts": examples})
@@ -9471,6 +9573,65 @@ END-""",
         a[str(300).zfill(22)]["areaErrorMm2"] = 1
         check(6, REVIEW)
         a[str(100).zfill(22)]["coil"] = str(240).zfill(22)
+        check(0, MISSING)
+        self.assertEqual(statuses(cases), expected)
+
+    def test_ifc_pipe_insulation(self):
+        path = DATA / "pipe-r26.ifc"
+        src = path.read_text()
+        self.manifest = json.loads(path.with_suffix(".json").read_text())
+        out = "inapplicable"
+        for qualitative in (True, False):
+            rows = review(
+                path,
+                self.manifest,
+                qualitative=qualitative,
+                findings_only=not qualitative,
+            )["findings"]
+            self.assertEqual(
+                [r["status"] for r in rows],
+                [MET] * 3
+                + [FAIL] * 3
+                + [out, MET]
+                + [out] * 6
+                + [FAIL, out, FAIL, FAIL, out, FAIL, out, out, MET, out, out, out],
+            )
+            self.assertNotRegex(json.dumps(rows), r"PRIVATE|00000000000000000001")
+            if qualitative:
+                self.assertNotRegex(json.dumps(rows), r"startUm|comparison|2999|3000")
+            else:
+                self.assertEqual(rows[19]["startUm"]["value"], 0)
+                self.assertEqual(rows[3]["comparison"]["reading"]["value"], 2999)
+        cases, expected = [], []
+
+        def check(i, state, old="", new=""):
+            self.assertIn(old, src)
+            facts, _ = self.changed(src.replace(old, new) if old else src)
+            cases.append(facts[i])
+            expected.append(state)
+
+        check(0, out, "IFCINTEGER(105001)", "IFCINTEGER(105000)")
+        check(3, MISSING, "IFCINTEGER(2999)", "IFCINTEGER(-1)")
+        check(11, FAIL, "2438.4,300.", "2438.399,300.")
+        check(11, REVIEW, "2438.4,300.", "2438.3999,300.")
+        check(
+            11,
+            MISSING,
+            "#345=IFCCARTESIANPOINT((2438.4",
+            "#345=IFCCARTESIANPOINT((2439.0",
+        )
+        check(
+            11,
+            MISSING,
+            "#345=IFCCARTESIANPOINT((2438.4",
+            "#345=IFCCARTESIANPOINT((2438.0",
+        )
+        a = self.manifest["pipeInsulationReviews"]
+        a[str(300).zfill(22)]["startErrorUm"] = 1
+        check(11, REVIEW)
+        a[str(400).zfill(22)]["heaterEnd"] = "min"
+        check(15, FAIL)
+        a[str(100).zfill(22)]["inventoryConfirmed"] = False
         check(0, MISSING)
         self.assertEqual(statuses(cases), expected)
 

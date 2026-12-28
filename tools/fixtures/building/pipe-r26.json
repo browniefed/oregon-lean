@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "sha256": "dd434ad105ddff39d56663e1cbbdb718f93f133e9ebe8ccbdf8e510a1de27c29",
+  "coverageConfirmed": true,
+  "pipeInsulationReviews": {
+    "0000000000000000000100": {
+      "source": "PRIVATE",
+      "edition": "2026 ORSC",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordRef": "PRIVATE-PIPE-1",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "prescriptive": true,
+      "service": "mechanical",
+      "basis": "US",
+      "segments": {
+        "0000000000000000000120": {
+          "errorMilliR": 0,
+          "uniformConfirmed": true
+        }
+      },
+      "errors": {
+        "lowMilli": 0,
+        "highMilli": 0
+      }
+    },
+    "0000000000000000000200": {
+      "source": "PRIVATE",
+      "edition": "2026 ORSC",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordRef": "PRIVATE-PIPE-2",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "prescriptive": true,
+      "service": "mechanical",
+      "basis": "SI",
+      "segments": {
+        "0000000000000000000220": {
+          "errorMilliR": 0,
+          "uniformConfirmed": true
+        }
+      },
+      "errors": {
+        "lowMilli": 0,
+        "highMilli": 0
+      }
+    },
+    "0000000000000000000300": {
+      "source": "PRIVATE",
+      "edition": "2026 ORSC",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordRef": "PRIVATE-PIPE-3",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "prescriptive": true,
+      "service": "domestic",
+      "basis": "US",
+      "segments": {
+        "0000000000000000000320": {
+          "errorMilliR": 0,
+          "uniformConfirmed": true
+        },
+        "0000000000000000000340": {
+          "errorMilliR": 0,
+          "uniformConfirmed": true
+        }
+      },
+      "connectionVerified": true,
+      "heaterEnd": "min",
+      "startErrorUm": 0
+    },
+    "0000000000000000000400": {
+      "source": "PRIVATE",
+      "edition": "2026 ORSC",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordRef": "PRIVATE-PIPE-4",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "prescriptive": true,
+      "service": "service",
+      "basis": "SI",
+      "segments": {
+        "0000000000000000000420": {
+          "errorMilliR": 0,
+          "uniformConfirmed": true
+        },
+        "0000000000000000000440": {
+          "errorMilliR": 0,
+          "uniformConfirmed": true
+        }
+      },
+      "connectionVerified": true,
+      "heaterEnd": "max",
+      "startErrorUm": 0
+    },
+    "0000000000000000000500": {
+      "source": "PRIVATE",
+      "edition": "2026 ORSC",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordRef": "PRIVATE-PIPE-5",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "prescriptive": true,
+      "service": "domestic",
+      "basis": "US",
+      "segments": {
+        "0000000000000000000520": {
+          "errorMilliR": 0,
+          "uniformConfirmed": true
+        }
+      },
+      "connectionVerified": true,
+      "heaterEnd": "min",
+      "startErrorUm": 0
+    }
+  }
+}

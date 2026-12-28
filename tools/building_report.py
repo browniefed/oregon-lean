@@ -4,6 +4,11 @@ import csv
 from pathlib import Path
 
 ADVICE = {
+    "mechanicalPipeR26": "Increase the insulation rating and verify the full exposed run against its design temperature limits.",
+    "waterPipeR26": "Upgrade the insulation along the affected section and verify continuous coverage.",
+    "heaterPipeR26": "Insulate the affected length from the heater and inspect both inlet and outlet runs.",
+    "pipeShield26": "Provide a durable protective jacket and check shielding against moisture, wind, sunlight and maintenance damage.",
+    "pipeTape26": "Replace the tape with a suitable weather protection system and inspect all seams.",
     "splitOperation26": "Specify a matched heat pump pair supporting both operating modes and verify its listing.",
     "splitFirstStage26": "Correct the control sequence and verify the first call for heating.",
     "splitBackup26": "Verify design load sizing and commission the response to an unmet space temperature requirement.",
@@ -299,6 +304,11 @@ ADVICE = {
 # Written for a recipient who can consult the cited edition separately.
 # No interpolation of measurements, private reasons, limits or source excerpts.
 ISSUE = {
+    "mechanicalPipeR26": "The insulation rating falls short for the mechanical pipe temperature range.",
+    "waterPipeR26": "The insulation rating falls short on a recirculating or unconditioned section.",
+    "heaterPipeR26": "The initial section at the water heater lacks adequate insulation.",
+    "pipeShield26": "Weather protection or solar shielding is inadequate.",
+    "pipeTape26": "The weather protection system uses adhesive tape.",
     "splitOperation26": "The condenser and coil combination lacks verified reversible operation.",
     "splitFirstStage26": "The heat pump is not configured as the initial heating stage.",
     "splitBackup26": "The heating source or changeover sequence cannot cover a shortfall in first-stage heating.",
@@ -840,6 +850,14 @@ SPLIT_RULES = {
     "splitException26",
 }
 
+PIPE_INSULATION_RULES = {
+    "mechanicalPipeR26",
+    "waterPipeR26",
+    "heaterPipeR26",
+    "pipeShield26",
+    "pipeTape26",
+}
+
 SHOWER_RULES = {
     "showerFlow",
     "showerReduction",
@@ -1139,6 +1157,9 @@ def explain(finding, item, sources, facts):
     elif rule in SPLIT_RULES:
         result["why"] = failure_reason(rule, spec) if failed else finding["reason"]
         result.update(spec["split"])
+    elif rule in PIPE_INSULATION_RULES:
+        result["why"] = failure_reason(rule, spec) if failed else finding["reason"]
+        result.update(spec["pipeInsulation"])
     elif rule in SHOWER_RULES:
         result["why"] = failure_reason(rule, spec) if failed else finding["reason"]
         result.update(spec["shower"])

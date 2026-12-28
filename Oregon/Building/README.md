@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 290 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 295 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and five additional checks on supplied facts. | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -114,8 +114,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-57 stored models with 63 manifests and 15 generated models. Each of the
-290 rules reaches at least one `conditionMet` or `conditionFailed`
+58 stored models with 64 manifests and 15 generated models. Each of the
+295 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Some examples rely on inspection records, product
 ratings and reviewer assertions. This audit measures execution of the
 registered rules. It cannot measure the percentage of each code covered,
@@ -1826,6 +1826,51 @@ On the system, `OregonSplitReview` supplies the matching `RecordRef`,
 Neither path determines the dwelling's load, the required heat source
 fuel or the eligibility of individual measures. A failed exception
 leaves ordinary operation open for review.
+
+### Residential pipe insulation
+
+Run the [sample](../../tools/fixtures/building/pipe-r26.json) for selected
+[2026 ORSC N1106](https://www.oregon.gov/bcd/codes-stand/Documents/26orsc-ch11.pdf#page=16)
+[insulation checks](PipeInsulation.lean).
+
+```sh
+dist/ifc-env/bin/python tools/building_ifc.py tools/fixtures/building/pipe-r26.ifc tools/fixtures/building/pipe-r26.json --qualitative
+```
+
+Each `pipeInsulationReviews` entry refers to one IfcGroup of type
+`InsulationRun`. Use the common review fields plus `recordRef`,
+`recordConfirmed`, `inventoryConfirmed`, `prescriptive`, `service` and
+`basis`. Supply a `segments` object keyed by every rigid IfcPipeSegment
+GlobalId. Each must be a single circular sweep on the same straight
+axis with identical radius. The adapter sorts the world coordinates
+and checks for gaps and overlaps. Separate fittings, branches, elbows,
+shared segments and hidden pipe lengths require review.
+
+On the group, `OregonInsulationRun` carries `RecordRef` and a `Service`
+label matching the manifest.
+
+* For `mechanical`, specify the lowest and highest fluid temperatures
+  the system can carry in `LowMilli` and `HighMilli`. Use signed
+  thousandths of a degree Fahrenheit for `US` or Celsius for `SI`.
+  Include absolute bounds in `errors.lowMilli` and `errors.highMilli`.
+  The temperature triggers use strict inequalities.
+* For domestic or service hot water systems (`domestic` or `service`),
+  include `Recirculating` and `Connection` of `inlet`, `outlet` or
+  `none`. Set `connectionVerified` only after reviewing the heater
+  connection and completeness of the run. For a connection, designate
+  the heater end by the smaller or larger world coordinate along the
+  run (`heaterEnd` of `min` or `max`). Include `startErrorUm` for
+  cumulative uncertainty in each start distance. Review both sides
+  separately and verify coverage beyond the last modelled section.
+
+Each segment's `OregonPipeInsulation` set carries the matching identifier,
+`MilliR`, `OutsideConditioned`, `WeatherExposed`, `DamageProtected`,
+`SolarShield` and `AdhesiveTape` as applicable. Confirm weather exposure
+of the insulation and inspect all relevant damage mechanisms. Include
+`errorMilliR` and `uniformConfirmed` for each rated segment. Split at
+changes of insulation rating or location before assessing the initial
+heater length. A segment that starts exactly at the distance boundary
+has no positive length within it. Other insulation triggers still apply.
 
 ### Refrigerant risers
 
