@@ -4,6 +4,15 @@ import csv
 from pathlib import Path
 
 ADVICE = {
+    "adaCount": "Review the allocation within each deficient use and recheck the facility van count.",
+    "adaVanCount": "Verify qualifying van spaces, associated aisles, vehicle routes and signage.",
+    "adaWidths": "Choose a paired layout and recheck the shared aisle, adjacent stalls and Oregon dimensions.",
+    "adaLength": "Extend or realign the aisle to cover both ends of the stall. The target assumes unchanged midpoint offset.",
+    "adaAisleSide": "Reorient the angled van stall or relocate its aisle to the passenger side.",
+    "adaHeadroom": "Resolve the lowest obstruction in the private survey and recheck the full vehicle route.",
+    "adaLayout": "Review both markings, accessible route adjacency and separation from traffic.",
+    "adaSignHeight": "Raise the bottom of the sign above the local finished surface and recheck visibility.",
+    "adaSignContent": "Provide a compliant symbol and any required van identification. Verify Oregon signage separately.",
     "hoodSuppression": "Have the fire protection designer resolve the suppression deficiency and document approval for the hood.",
     "gasTestPressure": "Refer the record to a qualified gas piping professional for disposition and verified test documentation.",
     "gasTestDuration": "Obtain a verified record of the required uninterrupted hold from a qualified gas piping professional.",
@@ -171,6 +180,9 @@ def explain(finding, item, sources, facts):
         or rule.startswith(("loft", "applianceRoute", "applianceOpening"))
         or rule
         in (
+            "adaWidths",
+            "adaHeadroom",
+            "adaSignHeight",
             "gasTestPressure",
             "gasTestDuration",
             "gasTestDrop",
@@ -202,6 +214,84 @@ def explain(finding, item, sources, facts):
         result["why"] = (
             f"The proposed load of {value} ± {error} N stays within the 5% increase "
             "even at the lowest supported existing load. Capacity needs a separate check."
+        )
+    elif rule == "adaCount":
+        missing = spec["shortages"]
+        names = {
+            "general": "general",
+            "hospital": "hospital outpatient",
+            "therapy": "rehabilitation or therapy",
+            "resident": "resident",
+            "extra": "additional resident",
+        }
+        result["why"] = (
+            f'The facility requires {spec["requiredTotal"]} accessible spaces across the verified uses.'
+        )
+        if failed:
+            shortages = [
+                f"{missing[k]} in {names[k]} parking" for k in names if missing[k]
+            ]
+            result["why"] += (
+                " The schedule is short by " + " and ".join(shortages) + "."
+            )
+        else:
+            result["why"] += " The scheduled counts meet each use minimum."
+    elif rule == "adaVanCount":
+        result["why"] = (
+            f'Of {spec["requiredTotal"]} required accessible spaces, at least {limit} must be van spaces. '
+            f"The facility designates {value}."
+        )
+        if failed:
+            result["change"] = f"Provide {limit-value} more qualifying van spaces."
+    elif rule == "adaWidths":
+        b = facts["adaBay"]
+        sw, aw, ds, da = (
+            b[k]
+            for k in ("stallWidthUm", "aisleWidthUm", "stallErrorUm", "aisleErrorUm")
+        )
+        opts = spec["widthOptionsUm"]
+        bounds = " or ".join(
+            f"{quantity(s,'um')} with {quantity(a,'um')}" for s, a in opts
+        )
+        result["why"] = (
+            f"The stall measures {quantity(sw,'um')} ± {quantity(ds,'um')} and the aisle {quantity(aw,'um')} ± {quantity(da,'um')}. "
+            f"The paired minima are {bounds}, in stall and aisle order."
+        )
+        if failed:
+            result["change"] = " or ".join(
+                f"add {quantity(max(0,s+ds-sw),'um')} to the stall and {quantity(max(0,a+da-aw),'um')} to the aisle"
+                for s, a in opts
+            )
+    elif rule == "adaLayout":
+        b = facts["adaBay"]
+        issues = []
+        if not b["stallMarked"]:
+            issues.append("the stall width is unmarked")
+        if not b["aisleMarked"]:
+            issues.append("the aisle lacks protective marking")
+        if not b["routeAdjoins"]:
+            issues.append("the accessible route does not adjoin the aisle")
+        if b["roadwayOverlap"]:
+            issues.append("the aisle overlaps a vehicle way")
+        result["why"] = (
+            "The survey indicates that " + " and ".join(issues) + "."
+            if failed
+            else "Both markings and the route and traffic determinations are affirmative."
+        )
+    elif rule == "adaSignContent":
+        b = facts["adaBay"]
+        issues = []
+        if not b["signPresent"]:
+            issues.append("the identification sign is missing")
+        else:
+            if not b["symbol"]:
+                issues.append("the accessibility symbol is deficient")
+            if b["van"] and not b["vanLegend"]:
+                issues.append("the van designation is deficient")
+        result["why"] = (
+            "The survey indicates that " + " and ".join(issues) + "."
+            if failed
+            else "The sign review confirms the symbol and any applicable van designation."
         )
     elif rule == "hoodSuppression":
         record = facts["mechanicalRecord"]

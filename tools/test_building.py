@@ -176,7 +176,7 @@ class Building(unittest.TestCase):
         base = {"action": "buildingInventory"}
         report = query(base)
         self.assertFalse(report["complete"])
-        self.assertEqual(len(report["editions"]), 12)
+        self.assertEqual(len(report["editions"]), 13)
         self.assertTrue(
             all(r["authority"] in report["sources"] for r in report["editions"])
         )
@@ -343,6 +343,306 @@ class Building(unittest.TestCase):
         self.assertEqual([r["page"] for r in find("residential", "M1502.6")], [4])
         self.assertFalse(find("residential", "R905.6"))
         self.assertEqual(find("fire", "306."), [])
+
+    def test_federal_counts(self):
+        base = {
+            "edition": "2010 ADA",
+            "evidenceRef": "PRIVATE_SCHEDULE",
+            "subject": "PRIVATE_SUBJECT",
+            "scopeConfirmed": True,
+            "coverageConfirmed": True,
+            "exceptionsCleared": True,
+            "measured": 0,
+            "uncertainty": 999,
+        }
+
+        def group(total, eligible):
+            return {"total": total, "eligible": eligible}
+
+        a = {
+            k: group(0, 0)
+            for k in ("general", "hospital", "therapy", "resident", "extra")
+        }
+        a.update(
+            inventoryConfirmed=True,
+            distributionConfirmed=True,
+            dwellingUnits=0,
+            mobilityUnits=0,
+            vans=0,
+        )
+        cases = []
+
+        def add(status, van=False, **kw):
+            cases.append(
+                (
+                    dict(
+                        base,
+                        rule="adaVanCount" if van else "adaCount",
+                        unit="stalls" if van else "shortfall",
+                        adaFacility=dict(a, **kw),
+                    ),
+                    status,
+                )
+            )
+
+        for n, target in [
+            (1, 1),
+            (25, 1),
+            (26, 2),
+            (50, 2),
+            (51, 3),
+            (75, 3),
+            (76, 4),
+            (100, 4),
+            (101, 5),
+            (150, 5),
+            (151, 6),
+            (200, 6),
+            (201, 7),
+            (300, 7),
+            (301, 8),
+            (400, 8),
+            (401, 9),
+            (500, 9),
+            (501, 11),
+            (550, 11),
+            (551, 12),
+            (1000, 20),
+            (1001, 21),
+            (1100, 21),
+            (1101, 22),
+        ]:
+            add(MET, general=group(n, target))
+            add(FAIL, general=group(n, target - 1))
+            van = (target + 5) // 6
+            add(MET, True, general=group(n, target), vans=van)
+            add(FAIL, True, general=group(n, target), vans=van - 1)
+        # The federal denominator is six required spaces. Oregon uses nine designations.
+        add(MET, True, general=group(200, 9), vans=1)
+        federal = cases[-1][0]
+        oregon = dict(
+            base,
+            rule="parkingVanCount",
+            edition="2025 ORS",
+            measured=1,
+            uncertainty=0,
+            unit="stalls",
+            pdxLongTerm=False,
+            lot={"total": 200, "accessible": 9, "van": 1, "reserved": 1},
+        )
+        self.assertEqual(statuses([federal, oregon]), [MET, FAIL])
+        add(FAIL, True, general=group(201, 6), vans=1)
+        hospital_case = len(cases)
+        add(FAIL, general=group(100, 9), hospital=group(11, 1))
+        add(MET, general=group(100, 4), hospital=group(11, 2), therapy=group(6, 2))
+        add(FAIL, therapy=group(6, 1))
+        add(MET, resident=group(25, 1), dwellingUnits=30, mobilityUnits=4)
+        add(FAIL, resident=group(30, 3), dwellingUnits=30, mobilityUnits=4)
+        add(
+            FAIL,
+            resident=group(30, 4),
+            dwellingUnits=30,
+            mobilityUnits=4,
+            extra=group(51, 1),
+        )
+        add(
+            MET,
+            resident=group(30, 4),
+            dwellingUnits=30,
+            mobilityUnits=4,
+            extra=group(51, 2),
+        )
+        add(REVIEW, resident=group(2, 2), dwellingUnits=3, extra=group(1, 1))
+        add(REVIEW, general=group(4, 5))
+        add(REVIEW, general=group(5, 2), vans=3)
+        add(REVIEW)
+        add(MISSING, inventoryConfirmed=False)
+        add(MISSING, distributionConfirmed=False)
+        r = query({"action": "buildingReport", "facts": [f for f, _ in cases]})
+        self.assertNotIn("PRIVATE_", json.dumps(r))
+        self.assertEqual(len(cases), len(r["findings"]))
+        for (f, status), item in zip(cases, r["findings"]):
+            self.assertEqual(item["status"], status, (f, item))
+        self.assertIn("hospital outpatient", r["findings"][hospital_case]["why"])
+        inv = query(
+            {
+                "action": "buildingInventory",
+                "discipline": "accessibility",
+                "prefix": "502.",
+            }
+        )
+        ada = {item["rule"] for item in inv["checks"] if item["edition"] == "2010 ADA"}
+        self.assertEqual(
+            {name for row in inv["locators"] for name in row["rules"]},
+            ada - {"adaCount", "adaVanCount"},
+        )
+        self.assertTrue(
+            all(row["gap"] and row["page"] >= 153 for row in inv["locators"])
+        )
+
+    def test_federal_bay(self):
+        base = {
+            "edition": "2010 ADA",
+            "evidenceRef": "PRIVATE_SCHEDULE",
+            "subject": "PRIVATE_SUBJECT",
+            "scopeConfirmed": True,
+            "coverageConfirmed": True,
+            "exceptionsCleared": True,
+            "measured": 9999999,
+            "uncertainty": 999,
+        }
+        units = {
+            "adaWidths": "pair",
+            "adaLayout": "layout",
+            "adaSignContent": "sign",
+            "adaAisleSide": "match",
+        }
+        bay = {
+            "van": True,
+            "angled": True,
+            "passengerSide": True,
+            "stallErrorUm": 0,
+            "aisleErrorUm": 0,
+            "stallLengthUm": 6000000,
+            "aisleLengthUm": 6200000,
+            "twiceOffsetUm": 200000,
+            "lengthErrorUm": 0,
+            "siteTotal": 5,
+            "assignedResidential": False,
+            "signPresent": True,
+            "symbol": True,
+            "vanLegend": True,
+            "signErrorUm": 0,
+            "routesConfirmed": True,
+            "probeUm": 3000000,
+            "clearanceErrorUm": 0,
+            "stallMarked": True,
+            "aisleMarked": True,
+            "routeAdjoins": True,
+            "roadwayOverlap": False,
+        }
+        cases = []
+
+        def add(rule, status, basis="US", **kw):
+            cases.append(
+                (
+                    dict(
+                        base,
+                        unitBasis=basis,
+                        unit=units.get(rule, "um"),
+                        rule=rule,
+                        adaBay=dict(bay, **kw),
+                    ),
+                    status,
+                )
+            )
+
+        for basis, ordinary, wide, aisle, height in [
+            ("SI", 2440000, 3350000, 1525000, 2490000),
+            ("US", 2438400, 3352800, 1524000, 2489200),
+        ]:
+            for delta, err, status in [
+                (-1, 0, FAIL),
+                (0, 0, MET),
+                (0, 1, REVIEW),
+                (1, 1, MET),
+            ]:
+                add(
+                    "adaWidths",
+                    status,
+                    basis,
+                    stallWidthUm=wide + delta,
+                    aisleWidthUm=aisle,
+                    stallErrorUm=err,
+                )
+                add(
+                    "adaWidths",
+                    status,
+                    basis,
+                    stallWidthUm=ordinary,
+                    aisleWidthUm=ordinary + delta,
+                    aisleErrorUm=err,
+                )
+                add(
+                    "adaWidths",
+                    status,
+                    basis,
+                    van=False,
+                    stallWidthUm=ordinary,
+                    aisleWidthUm=aisle + delta,
+                    aisleErrorUm=err,
+                )
+                add(
+                    "adaSignHeight",
+                    status,
+                    basis,
+                    signHeightUm=aisle + delta,
+                    signErrorUm=err,
+                )
+                add(
+                    "adaHeadroom",
+                    status,
+                    basis,
+                    clearancesUm=[3000000, height + delta, 3000000],
+                    clearanceErrorUm=err,
+                )
+            add(
+                "adaWidths",
+                FAIL,
+                basis,
+                stallWidthUm=wide - 1,
+                aisleWidthUm=ordinary - 1,
+            )
+            add(
+                "adaWidths",
+                MET,
+                basis,
+                stallWidthUm=wide,
+                aisleWidthUm=ordinary,
+                aisleErrorUm=1,
+            )
+            add(
+                "adaWidths",
+                REVIEW,
+                basis,
+                stallWidthUm=wide - 1,
+                aisleWidthUm=ordinary - 1,
+                aisleErrorUm=1,
+            )
+            add(
+                "adaHeadroom",
+                MISSING,
+                basis,
+                probeUm=height - 1,
+                clearancesUm=[height] * 3,
+            )
+        add("adaHeadroom", REVIEW, clearancesUm=[3000000] * 3, probeUm=2600000)
+        add("adaHeadroom", MISSING, clearancesUm=[3000000] * 2)
+        add("adaHeadroom", MISSING, clearancesUm=[3000000] * 3, routesConfirmed=False)
+        add("adaHeadroom", "inapplicable", van=False)
+        add("adaLength", MET)
+        add("adaLength", FAIL, twiceOffsetUm=200001)
+        add("adaLength", REVIEW, lengthErrorUm=1)
+        add("adaAisleSide", MET)
+        add("adaAisleSide", FAIL, passengerSide=False)
+        add("adaAisleSide", MISSING, angled=None)
+        add("adaAisleSide", "inapplicable", angled=False)
+        add("adaLayout", MET)
+        add("adaLayout", FAIL, roadwayOverlap=True)
+        add("adaLayout", MISSING, stallMarked=None)
+        add("adaSignContent", MET)
+        add("adaSignContent", FAIL, vanLegend=False)
+        add("adaSignContent", FAIL, signPresent=False, symbol=None)
+        add("adaSignHeight", MISSING, signPresent=False)
+        add("adaSignContent", "inapplicable", siteTotal=4)
+        add("adaSignContent", "inapplicable", assignedResidential=True)
+        add("adaSignContent", MISSING, siteTotal=None)
+        r = query({"action": "buildingReport", "facts": [f for f, _ in cases]})
+        self.assertNotIn("PRIVATE_", json.dumps(r))
+        self.assertEqual(len(cases), len(r["findings"]))
+        for (f, status), item in zip(cases, r["findings"]):
+            self.assertEqual(item["status"], status, (f, item))
+        self.assertIn(" or ", r["findings"][0]["change"])
 
     def test_lot_table(self):
         base = {
@@ -2144,7 +2444,7 @@ class Building(unittest.TestCase):
             registry = [
                 row for row in csv.DictReader(f) if row["status"] == "experimental"
             ]
-        self.assertEqual(len(registry), 89)
+        self.assertEqual(len(registry), 98)
         self.assertEqual(set(ADVICE), {r["rule"] for r in registry})
         examples = [{"rule": row["rule"], "subject": "inventory"} for row in registry]
         result = query({"action": "building", "facts": examples})
@@ -3317,6 +3617,74 @@ END-ISO-10303-21;""",
             statuses(examples),
             [MET, FAIL, MISSING, MISSING] * 2 + [FAIL, MET, FAIL, MISSING, MISSING],
         )
+
+    def test_ifc_federal_parking(self):
+        path = DATA / "ada.ifc"
+        src = path.read_text()
+        self.manifest = json.loads(path.with_suffix(".json").read_text())
+        aisle = next(iter(self.manifest["adaAisles"].values()))
+        facility = next(iter(self.manifest["adaFacilities"].values()))
+        van = aisle["stalls"][HVAC]
+        van.update(stallWidthUm=1, signHeightUm=9999999, clearancesUm=[1, 1, 1])
+        facts, trace = extract(path, self.manifest)
+        self.assertEqual(
+            next(f for f in facts if f["rule"] == "adaVanCount")["adaFacility"][
+                "general"
+            ],
+            {"total": 5, "eligible": 2},
+        )
+        survey = next(iter(trace["adaAisles"].values()))["stalls"][HVAC]
+        self.assertEqual(survey["overhead"]["60".zfill(22)]["obstacle"], DUCT)
+        r = review(path, self.manifest, findings_only=True)
+        self.assertNotIn(HVAC, json.dumps(r))
+        self.assertNotIn("Synthetic", json.dumps(r))
+        failed = {f["rule"]: f["change"] for f in r["findings"] if f["status"] == FAIL}
+        self.assertEqual(
+            failed,
+            {
+                "parkingWidth": "Increase by 304.8 mm",
+                "adaHeadroom": "Increase by 39.2 mm",
+                "adaSignHeight": "Increase by 24 mm",
+            },
+        )
+        cases = []
+
+        def check(text, rule, status, subject=HVAC):
+            data = self.changed(text)[0]
+            cases.append(
+                (
+                    next(
+                        f for f in data if f["rule"] == rule and f["subject"] == subject
+                    ),
+                    status,
+                )
+            )
+
+        check(src, "adaWidths", MET)
+        check(src.replace("6000.,2450.", "6000.,2489.2"), "adaHeadroom", MET)
+        check(src.replace("3100.,1500.", "3100.,1524."), "adaSignHeight", MET)
+        check(src.replace("0.0,0.,0.", "0.0,1.,0."), "adaLength", FAIL)
+        check(
+            src.replace("0.0,0.,0.", "0.0,1.,0."),
+            "parkingAisleWidth",
+            MISSING,
+            "40".zfill(22),
+        )
+        check(src.replace("VanVehicleRoute", "Other"), "adaHeadroom", MISSING)
+        check(src.replace("ParkingSign", "Other"), "adaSignHeight", MISSING)
+        van.update(angled=True, passengerSide="+X")
+        check(src, "adaAisleSide", FAIL)
+        van["passengerSide"] = "-X"
+        check(src, "adaAisleSide", MET)
+        van["routes"] = []
+        check(src, "adaHeadroom", MISSING)
+        aisle["wholeSiteConfirmed"] = False
+        check(src, "adaSignContent", MISSING)
+        aisle["markingDatumConfirmed"] = False
+        check(src, "adaWidths", MISSING)
+        facility["uses"].pop(HVAC)
+        check(src, "adaCount", MISSING, "50".zfill(22))
+        self.assertEqual(statuses([f for f, _ in cases]), [s for _, s in cases])
 
     def test_parking_lot(self):
         prefix = MODEL.read_text().split("#10=")[0]

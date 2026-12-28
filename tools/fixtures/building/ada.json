@@ -1,0 +1,136 @@
+{
+  "schema": 1,
+  "sha256": "3d9030f97dfd73750c365219889849fd7528e9c14c6a8f548bf76f801cd39e70",
+  "coverageConfirmed": true,
+  "disciplines": [
+    "architecture",
+    "structure",
+    "electrical",
+    "mechanical",
+    "plumbing",
+    "fire"
+  ],
+  "parkingLots": {
+    "0000000000000000000050": {
+      "source": "Synthetic lot schedule and survey",
+      "edition": "2025 ORS",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "pdxLongTerm": false,
+      "uncertainty": 0,
+      "inventoryConfirmed": true
+    }
+  },
+  "spaces": {
+    "0000000000000000000010": {
+      "source": "Synthetic lot schedule and survey",
+      "edition": "2025 ORS",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "pdxLongTerm": false,
+      "uncertainty": 0,
+      "rule": "parkingWidth",
+      "widthAxis": "X"
+    },
+    "0000000000000000000020": {
+      "source": "Synthetic lot schedule and survey",
+      "edition": "2025 ORS",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "pdxLongTerm": false,
+      "uncertainty": 0,
+      "rule": "parkingWidth",
+      "widthAxis": "X"
+    }
+  },
+  "parkingAisles": {
+    "0000000000000000000040": {
+      "source": "Synthetic lot schedule and survey",
+      "edition": "2025 ORS",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "pdxLongTerm": false,
+      "uncertainty": 0,
+      "layoutConfirmed": true,
+      "obstacleSurveyConfirmed": true,
+      "widthAxis": "X",
+      "classificationUncertainty": 0,
+      "stalls": {
+        "0000000000000000000010": {
+          "widthAxis": "X"
+        },
+        "0000000000000000000020": {
+          "widthAxis": "X"
+        }
+      }
+    }
+  },
+  "adaFacilities": {
+    "0000000000000000000050": {
+      "source": "Synthetic federal allocation and survey",
+      "edition": "2010 ADA",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "inventoryConfirmed": true,
+      "distributionConfirmed": true,
+      "dwellingUnits": 0,
+      "mobilityUnits": 0,
+      "uses": {
+        "0000000000000000000010": "general",
+        "0000000000000000000020": "general",
+        "0000000000000000000070": "general",
+        "0000000000000000000080": "general",
+        "0000000000000000000090": "general"
+      }
+    }
+  },
+  "adaAisles": {
+    "0000000000000000000040": {
+      "source": "Synthetic federal allocation and survey",
+      "edition": "2010 ADA",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "layoutConfirmed": true,
+      "unitBasis": "US",
+      "markingDatumConfirmed": true,
+      "wholeSiteConfirmed": true,
+      "widthAxis": "X",
+      "stallErrorUm": 0,
+      "aisleErrorUm": 0,
+      "lengthErrorUm": 0,
+      "aisleMarked": true,
+      "routeAdjoins": true,
+      "roadwayOverlap": false,
+      "stalls": {
+        "0000000000000000000010": {
+          "widthAxis": "X",
+          "angled": false,
+          "stallMarked": true,
+          "assignedResidential": false,
+          "signPresent": true,
+          "symbol": true,
+          "finish": "0000000000000000000120",
+          "signErrorUm": 0,
+          "sign": "0000000000000000000100"
+        },
+        "0000000000000000000020": {
+          "widthAxis": "X",
+          "angled": false,
+          "stallMarked": true,
+          "assignedResidential": false,
+          "signPresent": true,
+          "symbol": true,
+          "finish": "0000000000000000000120",
+          "signErrorUm": 0,
+          "sign": "0000000000000000000110",
+          "vanLegend": true,
+          "routes": [
+            "0000000000000000000060"
+          ],
+          "routesConfirmed": true,
+          "clearanceErrorUm": 0
+        }
+      }
+    }
+  }
+}

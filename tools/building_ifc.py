@@ -2833,7 +2833,9 @@ def panel_space_facts(entries, products, boxes, scale, context, surveyed, items)
     return facts, details
 
 
-def aisle_layout(guid, entry, products, scale, context, detail):
+def aisle_layout(
+    guid, entry, products, scale, context, detail, *, measure_length=False
+):
     aisle = products[guid]
     require(
         aisle.is_a("IfcSpace")
@@ -2871,8 +2873,10 @@ def aisle_layout(guid, entry, products, scale, context, detail):
             (st - t) % 2 == 0
             and sz == z
             and 2 * abs(across) == w + sw
-            and 2 * abs(along) + sd <= d,
-            "expected flush full-length adjacency at the same elevation",
+            and (
+                2 * abs(along) < sd + d if measure_length else 2 * abs(along) + sd <= d
+            ),
+            "verify same-level adjacency and shared length",
         )
         side = 1 if across > 0 else -1
         require(side not in sides, "shared stalls must flank the aisle")
@@ -2933,10 +2937,8 @@ def aisle_facts(entries, products, boxes, scale, context, confirmed, surveyed):
     return facts, details
 
 
-def parking_facts(entries, model, products, confirmed):
-    """Count a complete partition of marked stalls, preserving the IDs for each classification."""
-    if not entries:
-        return [], {}
+def parking_partition(entries, model, products):
+    """Resolve parking facilities without assuming federal or state eligibility."""
     groups = [g for g in model.by_type("IfcGroup") if g.ObjectType == "ParkingLot"]
     by_id = {g.GlobalId: g for g in groups}
     require(
@@ -2959,7 +2961,236 @@ def parking_facts(entries, model, products, confirmed):
         for k, v in products.items()
         if v.is_a("IfcSpace") and v.PredefinedType == "PARKING"
     }
-    complete = stalls == set(assigned)
+    return lots, stalls - set(assigned)
+
+
+def ada_facilities(entries, model, products, confirmed):
+    if not entries:
+        return [], {}
+    lots, unassigned = parking_partition(entries, model, products)
+    facts, details = [], {}
+    for guid, a in sorted(entries.items()):
+        members = lots[guid]
+        detail = details[guid] = {"members": members, "unassigned": sorted(unassigned)}
+        allocation = None
+        try:
+            uses = a["uses"]
+            require(
+                set(uses) == set(members)
+                and members
+                and set(members.values()) <= STALL_TYPES,
+                "verify parking designations and complete use allocation",
+            )
+            groups = {
+                k: {"total": 0, "eligible": 0}
+                for k in ("general", "hospital", "therapy", "resident", "extra")
+            }
+            vans = 0
+            for key, role in members.items():
+                pool = groups[uses[key]]
+                pool["total"] += 1
+                pool["eligible"] += int(role != "Standard")
+                vans += int(role in ("VanAccessible", "WheelchairUserOnly"))
+            allocation = dict(
+                groups,
+                vans=vans,
+                dwellingUnits=a["dwellingUnits"],
+                mobilityUnits=a["mobilityUnits"],
+                inventoryConfirmed=a.get("inventoryConfirmed"),
+                distributionConfirmed=a.get("distributionConfirmed"),
+            )
+        except (KeyError, TypeError, ValueError) as exc:
+            detail["problem"] = str(exc)
+        for rule, unit in (("adaCount", "shortfall"), ("adaVanCount", "stalls")):
+            f = base_fact(
+                a,
+                guid,
+                rule,
+                unit,
+                confirmed and not unassigned and allocation is not None,
+            )
+            f["adaFacility"] = allocation
+            facts.append(f)
+    return facts, details
+
+
+def ada_overhead(b, entry, pair, products, boxes, scale, context, detail):
+    routes = entry["routes"]
+    require(
+        isinstance(routes, list) and routes and len(set(routes)) == len(routes),
+        "identify all route volumes",
+    )
+    regions = dict(pair)
+    for key in routes:
+        obj = products[key]
+        require(
+            obj.is_a("IfcSpace")
+            and obj.PredefinedType == "USERDEFINED"
+            and obj.ObjectType == "VanVehicleRoute",
+            "verify vehicle route volume",
+        )
+        regions[key] = box(obj, scale, context)
+    limits = []
+    detail["overhead"] = {}
+    for key, region in regions.items():
+        hits = [(gap, other) for _, _, other, gap in intrusions(region, boxes)]
+        height, blocker = min(hits, default=(region[6], None))
+        detail["overhead"][key] = {"obstacle": blocker, "heightUm": str(height)}
+        limits.append(height)
+    b.update(
+        clearancesUm=list(map(int, limits)),
+        probeUm=int(min(box[6] for box in regions.values())),
+        routesConfirmed=entry.get("routesConfirmed"),
+    )
+    e = entry.get("clearanceErrorUm")
+    if type(e) is int and e >= 0:
+        b["clearanceErrorUm"] = e + int(any(h != int(h) for h in limits))
+
+
+def ada_sign(b, entry, products, boxes, detail):
+    if entry.get("signPresent") is False:
+        require(entry.get("sign") is None, "resolve contradictory sign record")
+        b["signPresent"] = False
+        return
+    key = entry["sign"]
+    obj = products[key]
+    require(
+        entry.get("signPresent") is True
+        and obj.is_a("IfcBuildingElementProxy")
+        and obj.ObjectType == "ParkingSign"
+        and obj.PredefinedType == "USERDEFINED",
+        "identify the assigned sign panel",
+    )
+    sign = boxes[key]
+    b.update(
+        signPresent=True, symbol=entry.get("symbol"), vanLegend=entry.get("vanLegend")
+    )
+    floor = entry["finish"]
+    plane = boxes[floor]
+    require(
+        products[floor].is_a("IfcSlab") and spans_panel(plane, sign),
+        "identify adjacent finish under sign",
+    )
+    gap = sign[2] - plane[2] - plane[6]
+    require(gap >= 0, "sign starts below finished surface")
+    detail.update(sign=key, finish=floor)
+    b["signHeightUm"] = int(gap)
+    e = entry.get("signErrorUm")
+    if type(e) is int and e >= 0:
+        b["signErrorUm"] = e + int(gap != int(gap))
+
+
+def ada_aisles(entries, products, boxes, scale, context, confirmed, surveyed):
+    facts, details, assigned = [], {}, set()
+    site = sum(
+        1
+        for obj in products.values()
+        if obj.is_a("IfcSpace") and obj.PredefinedType == "PARKING"
+    )
+    for guid, a in sorted(entries.items()):
+        detail = details[guid] = {}
+        stalls = a.get("stalls", {})
+        require(
+            guid in products
+            and isinstance(stalls, dict)
+            and len(stalls) in (1, 2)
+            and not assigned.intersection(stalls),
+            "identify one or two distinct federal parking spaces",
+        )
+        assigned.update(stalls)
+        covered = confirmed and a.get("layoutConfirmed") is True
+        try:
+            volumes, _, _ = aisle_layout(
+                guid, a, products, scale, context, detail, measure_length=True
+            )
+        except (ValueError, TypeError, AttributeError, KeyError, IndexError) as exc:
+            detail["problem"] = str(exc)
+            covered = False
+        for key, entry in sorted(stalls.items()):
+            b = {
+                k: entry.get(k)
+                for k in ("angled", "stallMarked", "assignedResidential")
+            }
+            b.update(
+                {k: a.get(k) for k in ("aisleMarked", "routeAdjoins", "roadwayOverlap")}
+            )
+            if a.get("wholeSiteConfirmed") is True:
+                b["siteTotal"] = site
+            if covered:
+                trace = detail["stalls"][key]
+                stall, aisle = volumes[key], volumes[guid]
+                b["van"] = trace["role"] in ("VanAccessible", "WheelchairUserOnly")
+                passenger = entry.get("passengerSide")
+                if passenger in ("+" + entry["widthAxis"], "-" + entry["widthAxis"]):
+                    b["passengerSide"] = passenger == trace["aisleSide"]
+                _, offset = rotate(stall[0] - aisle[0], stall[1] - aisle[1], -aisle[3])
+                twice = 2 * abs(offset)
+                b.update(
+                    stallLengthUm=int(stall[5]),
+                    aisleLengthUm=int(aisle[5]),
+                    twiceOffsetUm=int(twice),
+                )
+                if a.get("markingDatumConfirmed") is True:
+                    b.update(stallWidthUm=int(stall[4]), aisleWidthUm=int(aisle[4]))
+                for name, values in (
+                    ("stallErrorUm", [stall[4]]),
+                    ("aisleErrorUm", [aisle[4]]),
+                    ("lengthErrorUm", [stall[5], aisle[5], twice]),
+                ):
+                    e = a.get(name)
+                    if type(e) is int and e >= 0:
+                        b[name] = e + sum(n != int(n) for n in values)
+                if b["van"] and surveyed and boxes:
+                    try:
+                        ada_overhead(
+                            b,
+                            entry,
+                            {guid: aisle, key: stall},
+                            products,
+                            boxes,
+                            scale,
+                            context,
+                            trace,
+                        )
+                    except (
+                        ValueError,
+                        TypeError,
+                        AttributeError,
+                        KeyError,
+                        IndexError,
+                    ) as exc:
+                        trace["routeProblem"] = str(exc)
+                if "signPresent" in entry:
+                    try:
+                        ada_sign(b, entry, products, boxes, trace)
+                    except (
+                        ValueError,
+                        TypeError,
+                        AttributeError,
+                        KeyError,
+                        IndexError,
+                    ) as exc:
+                        trace["signProblem"] = str(exc)
+            for rule, unit in (
+                ("adaWidths", "pair"),
+                ("adaLength", "um"),
+                ("adaAisleSide", "match"),
+                ("adaLayout", "layout"),
+                ("adaHeadroom", "um"),
+                ("adaSignContent", "sign"),
+                ("adaSignHeight", "um"),
+            ):
+                f = base_fact(a, key, rule, unit, covered)
+                f.update(unitBasis=a.get("unitBasis"), adaBay=b)
+                facts.append(f)
+    return facts, details
+
+
+def parking_facts(entries, model, products, confirmed):
+    if not entries:
+        return [], {}
+    lots, unassigned = parking_partition(entries, model, products)
+    complete = not unassigned
     facts, details = [], {}
     for guid, a in sorted(entries.items()):
         members = lots[guid]
@@ -2969,7 +3200,7 @@ def parking_facts(entries, model, products, confirmed):
         )
         detail = {
             "members": members,
-            "unassigned": sorted(stalls - set(assigned)),
+            "unassigned": sorted(unassigned),
             "unknownTypes": sorted(
                 k for k, v in members.items() if v not in STALL_TYPES
             ),
@@ -3368,6 +3599,8 @@ def extract(path, assertions):
         or fire
         or grades
         or rooms
+        or assertions.get("adaFacilities")
+        or assertions.get("adaAisles")
         or assertions.get("mechanicalRecords")
         or assertions.get("hydrogenRooms")
         or assertions.get("guardSurveys")
@@ -3593,6 +3826,20 @@ def extract(path, assertions):
     facts.extend(passages)
     amounts, quantity_details = quantity_facts(quantities, by_id, project, confirmed)
     facts.extend(amounts)
+    ada_counts, ada_lots = ada_facilities(
+        assertions.get("adaFacilities", {}), model, by_id, confirmed
+    )
+    facts.extend(ada_counts)
+    ada_checks, ada_details = ada_aisles(
+        assertions.get("adaAisles", {}),
+        by_id,
+        boxes,
+        scale,
+        context,
+        confirmed,
+        surveyed,
+    )
+    facts.extend(ada_checks)
     parking, lot_details = parking_facts(lots, model, by_id, confirmed)
     facts.extend(parking)
     aisle_checks, aisle_details = aisle_facts(
@@ -3631,6 +3878,8 @@ def extract(path, assertions):
         "openings": opening_details,
         "electricalPassages": passage_details,
         "quantities": quantity_details,
+        "adaFacilities": ada_lots,
+        "adaAisles": ada_details,
         "parkingLots": lot_details,
         "parkingAisles": aisle_details,
     }

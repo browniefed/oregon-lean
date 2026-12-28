@@ -171,6 +171,9 @@ def inventory(request):
             sources[citation] = row["source"]
             index.append(("fire", citation, citation, "review", None))
     if "accessibility" in selected:
+        sources["28 CFR 35.151 and 36.406"] = (
+            "https://www.ada.gov/law-and-regs/design-standards/2010-stds/"
+        )
         for r in records("Statutes", "027"):
             if re.fullmatch(r"ORS 447\.2\d\d", r["citation"]) and len(r["heading"]) > 7:
                 sources[r["citation"]] = r["source"]
@@ -234,6 +237,7 @@ def inventory(request):
                     }
                 index.append((area, name, identifier, scope, page))
     for area, name, filename, source_rule in [
+        ("accessibility", "DOJ 2010 ADA parking", "ada-2010-parking.csv", "adaCount"),
         (
             "fire",
             "Yamhill access and supply guide April 2026",

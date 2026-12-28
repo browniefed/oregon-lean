@@ -1,6 +1,7 @@
 import Lean
 import Oregon.Building.Mechanical
 import Oregon.Building.Guard
+import Oregon.Building.Parking
 import Oregon.Building.MechanicalRecord
 import Oregon.Building.Hydrogen
 import Oregon.Building.Passage
@@ -33,6 +34,8 @@ inductive Rule where
   | nailThickness | nailExtension | shieldThickness | shieldExtension
   | cleanoutPath | cleanoutFront | cleanoutExtension
   | cleanoutHeight | fireRoadHeight | applianceWidth
+  | adaCount | adaVanCount | adaWidths | adaLength | adaHeadroom | adaAisleSide | adaLayout
+  | adaSignHeight | adaSignContent
   | parkingCount | parkingVanCount | parkingReservedCount
   | parkingAisleWidth | parkingAisleSide | parkingIntrusions
   | officeCredits | energyCredits | roofLayerWeight | gravityLoad
@@ -279,6 +282,33 @@ def spec : Rule → Spec
     "Clear width of the access path to an underfloor cleanout",
     "Height, front clearance, extension alternatives and other cleanout requirements",
     "um", inches 30, false⟩
+  | .adaCount => ⟨"2010 ADA", "104.2, 208.2–208.2.3.3",
+    "Sum of accessible space shortages by use within one parking facility",
+    "Transfers, locations, technical eligibility, state and local requirements", "shortfall", 0, true⟩
+  | .adaVanCount => ⟨"2010 ADA", "208.2.4",
+    "Van spaces against the accessible minimum required for one facility",
+    "Multi-facility exceptions, technical eligibility and Oregon reservations", "stalls", 0, false⟩
+  | .adaWidths => ⟨"2010 ADA", "502.1–502.3.1",
+    "Joint stall and access aisle width including the van alternative",
+    "Markings, slope, length and other vehicle spaces", "pair", 1, false⟩
+  | .adaLength => ⟨"2010 ADA", "502.3.2",
+    "Aisle length needed at the measured offset to span the entire stall",
+    "Width, slope and obstructions", "um", 0, false⟩
+  | .adaHeadroom => ⟨"2010 ADA", "502.5",
+    "Lowest surveyed headroom across the van space, aisle and serving vehicle routes",
+    "Route adequacy, moving obstructions and independent coverage verification", "um", 0, false⟩
+  | .adaAisleSide => ⟨"2010 ADA", "502.3.4",
+    "Passenger-side access for an angled van space",
+    "State requirements, aisle dimensions and adjacent traffic", "match", 1, false⟩
+  | .adaLayout => ⟨"2010 ADA", "502.2–502.3.4",
+    "Stall and aisle markings, accessible route adjacency and separation from traffic",
+    "Surface condition, route width, grade and parked vehicle overhang", "layout", 1, false⟩
+  | .adaSignHeight => ⟨"2010 ADA", "216.5, 502.6",
+    "Bottom of identification sign above adjacent finished surface",
+    "Visibility, sign content and state requirements", "um", 0, false⟩
+  | .adaSignContent => ⟨"2010 ADA", "216.5, 502.6",
+    "Documented identification symbol and applicable van designation",
+    "Height, independent symbol verification and state requirements", "sign", 1, false⟩
   | .parkingWidth => ⟨"2025 ORS", "447.233(2)(c)",
     "Width of an accessible parking stall at an affected building",
     "Access aisle, count, signs, obstructions and federal accessibility requirements",
@@ -347,14 +377,6 @@ structure LotCounts where
 def Rule.lotCheck : Rule → Bool
   | .parkingCount | .parkingVanCount | .parkingReservedCount => true
   | _ => false
-
-/-- ORS 447.233(2)(a). Partial hundreds above 1,000 require confirmation in gate. -/
-def accessibleMinimum (total : Nat) : Nat :=
-  if total ≤ 100 then (total + 24) / 25
-  else if total ≤ 200 then 4 + (total - 100 + 49) / 50
-  else if total ≤ 500 then 6 + (total - 200 + 99) / 100
-  else if total ≤ 1000 then (total + 49) / 50
-  else 20 + (total - 1000 + 99) / 100
 
 def vanMinimum (accessible : Nat) : Nat := max 1 ((accessible + 7) / 8)
 
@@ -432,6 +454,8 @@ structure Facts where
   footprintConfirmed : Option Bool := none
   systemsClassified : Option Bool := none
   probeUm : Option Nat := none
+  adaFacility : Option ADA.Facility := none
+  adaBay : Option ADA.Bay := none
   mechanicalRecord : Option MechanicalRecord.Record := none
   hydrogen : Option Hydrogen.Survey := none
   edgeGuard : Option Guard.Survey := none
@@ -769,6 +793,47 @@ def fireFacts (f : Facts) : Facts :=
   | .pdxLaneSigns, some a => { f with measured := a.signedSides, uncertainty := some 0 }
   | _, _ => f
 
+def Rule.adaCountCheck (r : Rule) := r == .adaCount || r == .adaVanCount
+
+def Rule.adaBay : Rule → Bool
+  | .adaWidths | .adaLength | .adaHeadroom | .adaAisleSide | .adaLayout
+  | .adaSignHeight | .adaSignContent => true
+  | _ => false
+
+def adaSpec (s : Spec) (f : Facts) : Spec :=
+  let si := f.unitBasis == some "SI"
+  let b := f.adaBay.getD {}
+  match f.rule with
+  | .adaVanCount => { s with limit := ADA.vanCount (f.adaFacility.getD default) }
+  | .adaLength => { s with limit := b.stallLengthUm.getD 0 + b.twiceOffsetUm.getD 0 }
+  | .adaHeadroom => { s with limit := ADA.clearance si }
+  | .adaSignHeight => { s with limit := ADA.aisle si }
+  | _ => s
+
+def adaFacts (f : Facts) : Facts :=
+  if !(f.rule.adaBay || f.rule.adaCountCheck) then f else
+  let b := f.adaBay.getD {}
+  let n := match f.rule with
+    | .adaCount => f.adaFacility.map (fun a => (ADA.shortages a).total)
+    | .adaVanCount => f.adaFacility.map (·.vans)
+    | .adaWidths => (ADA.widthResult b (f.unitBasis == some "SI")).bind fun w =>
+      match w with
+      | .met => some 1
+      | .failed => some 0
+      | .review => none
+    | .adaLength => b.aisleLengthUm
+    | .adaHeadroom => b.clearancesUm.bind List.min?
+    | .adaAisleSide => b.passengerSide.map Bool.toNat
+    | .adaLayout => ADA.layout b
+    | .adaSignContent => ADA.signContent b
+    | _ => b.signHeightUm
+  let e := match f.rule with
+    | .adaLength => b.lengthErrorUm
+    | .adaHeadroom => b.clearanceErrorUm
+    | .adaSignHeight => b.signErrorUm
+    | _ => some 0
+  { f with measured := n, uncertainty := e }
+
 def Rule.recordCheck : Rule → Bool
   | .hoodSuppression | .gasTestPressure | .gasTestDuration | .gasTestDrop => true
   | _ => false
@@ -953,6 +1018,7 @@ def selectedSpec (f : Facts) : Spec :=
     | some "attic" => { s with citation := "306.3" }
     | some "underfloor" => { s with citation := "306.4" }
     | _ => s
+  else if f.rule.adaBay || f.rule.adaCountCheck then adaSpec s f
   else if f.rule.recordCheck then recordSpec s f
   else if f.rule.hydrogenCheck then hydrogenSpec s f
   else if f.rule.guardCheck then guardSpec s f
@@ -1422,6 +1488,54 @@ def serviceFacts (f : Facts) : Facts :=
   if f.rule != .applianceService then f else
   { f with measured := f.serviceRects.map Access.square, uncertainty := f.profileErrorUm }
 
+def adaStop (f : Facts) : Option (Stop × String) := Id.run do
+  if !(f.rule.adaBay || f.rule.adaCountCheck) then return none
+  if f.coverageConfirmed != some true then
+    return some (.missing, "Confirm the federal parking survey and facility scope.")
+  if f.rule.adaCountCheck then
+    let some a := f.adaFacility | return some (.missing, "Supply one complete federal parking allocation.")
+    if a.inventoryConfirmed != some true || a.distributionConfirmed != some true then
+      return some (.missing, "Verify inventory, allocation by use and distribution of accessible spaces.")
+    if !a.valid then return some (.review, "Reconcile the stall, dwelling, mobility and van counts.")
+  else
+    let some b := f.adaBay | return some (.missing, "Supply a stall and its adjoining aisle survey.")
+    if b.van.isNone then return some (.missing, "Classify the space as car or van.")
+    if f.rule == .adaSignContent || f.rule == .adaSignHeight then
+      let some n := b.siteTotal | return some (.missing, "Count all parking on the site across facilities.")
+      if n == 0 then return some (.review, "Reconcile this stall with a zero site count.")
+      if n ≤ 4 || b.assignedResidential == some true then
+        return some (.outside, "A federal sign exception applies. Verify state and local signs separately.")
+      if b.assignedResidential.isNone then return some (.missing, "Verify the residential assignment exception.")
+      if f.rule == .adaSignHeight && b.signPresent != some true then
+        return some (.missing, "Check sign presence before measuring its bottom edge.")
+    if f.rule == .adaAisleSide then
+      if b.van == some false || b.angled == some false then
+        return some (.outside, "The federal passenger-side rule covers angled van parking.")
+      if b.angled.isNone then return some (.missing, "Confirm whether the van parking is angled.")
+    if f.rule == .adaHeadroom && b.van == some false then
+      return some (.outside, "The federal vertical clearance check covers van parking.")
+    if f.rule == .adaWidths || f.rule == .adaHeadroom || f.rule == .adaSignHeight then
+      if f.unitBasis.isNone then return some (.missing, "Select a federal dimensional basis.")
+      if !f.unitBasis.any (["US", "SI"].contains ·) then
+        return some (.review, "Verify US or SI published dimensions.")
+    if f.rule == .adaWidths && ADA.widthResult b (f.unitBasis == some "SI") == some .review then
+      return some (.review, "The width intervals do not settle whether a paired layout works.")
+    if f.rule == .adaLength && (b.stallLengthUm.isNone || b.twiceOffsetUm.isNone) then
+      return some (.missing, "Measure the stall length and offset of the two midpoints.")
+    if f.rule == .adaHeadroom then
+      let some p := b.probeUm | return some (.missing, "Bound the surveyed overhead volume.")
+      if b.routesConfirmed != some true || !b.clearancesUm.any (fun xs => xs.length ≥ 3) ||
+          p < ADA.clearance (f.unitBasis == some "SI") then
+        return some (.missing, "Survey the van stall, aisle and all serving vehicle routes to sufficient height.")
+      if (b.clearancesUm.bind List.min?).any (· > p) then
+        return some (.review, "The minimum reported clearance exceeds the shallowest verified probe.")
+  if f.measured.isNone || f.uncertainty.isNone then
+    return some (.missing, "Verify the complete measurements and determinations for this federal check.")
+  let actual := adaFacts f
+  if f.measured != actual.measured || f.uncertainty != actual.uncertainty then
+    return some (.review, "Use values derived from the federal survey.")
+  return none
+
 def recordStop (f : Facts) : Option (Stop × String) := Id.run do
   if !f.rule.recordCheck then return none
   let some r := f.mechanicalRecord | return some (.missing, "Supply a verified installation or test record.")
@@ -1725,6 +1839,7 @@ def preflight (f : Facts) : Option (Stop × String) :=
     some (.missing, "Check exceptions and alternate methods.")
   else if f.exceptionsCleared != some true then
     some (.review, "Possible exception or alternate method.")
+  else if (adaStop f).isSome then adaStop f
   else if (recordStop f).isSome then recordStop f
   else if (hydrogenStop f).isSome then hydrogenStop f
   else if (guardStop f).isSome then guardStop f
@@ -1848,7 +1963,7 @@ def report (facts : Array Facts) : Except String Json := do
   if facts.isEmpty then throw "Supply at least one building check"
   let findings := facts.map fun f =>
     let f := serviceFacts (escapeFacts (fireFacts (loftFacts (passageFacts f))))
-    let f := recordFacts f
+    let f := adaFacts (recordFacts f)
     let f := hydrogenFacts (guardFacts (pitFacts (elevationFacts f)))
     let (status, reason) := evaluate f
     let reason := if f.rule == Rule.escapeOpenings && status == conditionFailed then
@@ -1856,7 +1971,8 @@ def report (facts : Array Facts) : Except String Json := do
     let metadata := if f.rule.accessCheck && (routeStop f).isSome then
       toJson (spec f.rule) else toJson (selectedSpec f)
     let hideSurvey := (f.rule == Rule.applianceService || f.rule.elevation ||
-      f.rule.pitCheck || f.rule.guardCheck || f.rule.hydrogenCheck || f.rule.recordCheck) && (gate f).isSome
+      f.rule.pitCheck || f.rule.guardCheck || f.rule.hydrogenCheck || f.rule.recordCheck ||
+      f.rule.adaBay || f.rule.adaCountCheck) && (gate f).isSome
     let metadata := if hideSurvey || ((f.rule.protection || f.rule.loftCheck || f.rule.pdxFire || f.rule.grade || f.rule == Rule.escapeOpenings) && (gate f).isSome) ||
         (cleanoutStop f).isSome || (f.rule.limited && (specialSpaceStop f).isSome) ||
         (f.rule == Rule.dedicatedHeight && (dedicatedStop f).isSome) ||
@@ -1867,6 +1983,19 @@ def report (facts : Array Facts) : Except String Json := do
         (f.rule == Rule.parkingAisleWidth && f.vanAisle.isNone) ||
         (f.rule.lotCheck && (f.lot.isNone || (parkingStop f).isSome)) then
       metadata.setObjVal! "limit" Json.null else metadata
+    let metadata := if f.rule.adaCountCheck && (gate f).isNone then
+      let a := f.adaFacility.getD default
+      let m := metadata.setObjVal! "requiredByUse" (toJson (ADA.requirements a))
+      (m.setObjVal! "requiredTotal" (toJson (ADA.requirements a).total)).setObjVal!
+        "shortages" (toJson (ADA.shortages a))
+      else metadata
+    let metadata := if f.rule == Rule.adaWidths && (gate f).isNone then
+      let si := f.unitBasis == some "SI"
+      let car := ADA.ordinary si
+      let options := if (f.adaBay.getD {}).van == some true then
+        [[ADA.wide si, ADA.aisle si], [car, car]] else [[car, ADA.aisle si]]
+      metadata.setObjVal! "widthOptionsUm" (toJson options)
+      else metadata
     let metadata := if f.rule == Rule.h2FreeArea && (gate f).isNone then
       let survey := f.hydrogen.getD {}
       metadata.setObjVal! "netAreasUm2" (toJson [survey.high.bind Hydrogen.net, survey.low.bind Hydrogen.net])

@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | Eighty-nine experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | Ninety-eight experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and five additional checks on supplied facts. | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -1119,7 +1119,7 @@ construct examples at and below the limits.
 
 ### Accessible aisles and obstructions
 
-All parking rules, including `parkingWidth`, require an explicit `pdxLongTerm`
+All Oregon parking rules, including `parkingWidth`, require an explicit `pdxLongTerm`
 boolean. See the [parking example](../../tools/fixtures/building/parking.json)
 and [IFC4 file](../../tools/fixtures/building/parking.ifc). Run them with
 
@@ -1148,6 +1148,91 @@ positive intersection. The example has a column in a shared aisle.
 Expect a width match, an inapplicable side check, and an intrusion failure
 for the aisle alone. The checks do not simulate a parked vehicle blocking
 a ramp or establish the adequacy of the accessible route.
+
+### Federal accessible parking
+
+The [2010 ADA Standards](https://www.ada.gov/law-and-regs/design-standards/2010-stds/)
+and the Oregon parking provisions have separate scope and tests. Confirm
+the applicable title, facility type, dates, exceptions, alterations and
+any transfers between facilities. Use the two sets of checks independently.
+The [federal index](../../audit/ada-2010-parking.csv) gives PDF page
+numbers for the [DOJ publication](https://www.ada.gov/assets/pdfs/2010-design-standards.pdf).
+The [Access Board guide](https://www.access-board.gov/ada/guides/chapter-5-parking/)
+explains mixed medical uses and resident parking.
+
+Run both sets on the [shared example](../../tools/fixtures/building/ada.json).
+
+```sh
+dist/ifc-env/bin/python tools/building_ifc.py tools/fixtures/building/ada.ifc tools/fixtures/building/ada.json --findings-only
+```
+
+The van stall and shared aisle satisfy the federal alternative on the
+customary basis. The stall is 304.8 mm short under the separate Oregon
+width check. The vehicle route passes under a low beam and the van sign
+is too low. These are independent findings. A designation in the count
+schedule cannot establish that a stall qualifies in the built facility.
+
+#### Federal facility counts
+
+Use `adaFacilities` keyed by the same IfcGroup IDs and exact partition
+described under [Oregon counts](#accessible-parking-counts). Treat each
+facility separately. These counts compare **scheduled designations**.
+Verify technical eligibility and any allocation permitted in another
+facility outside this profile. Supply `inventoryConfirmed` for a complete
+partition and `distributionConfirmed` for the use allocations and
+assignment to mobility units. Map every member ID in `uses` to one pool.
+
+| Pool | Scope |
+| --- | --- |
+| `general` | Ordinary spaces, including employees and residential nonresidents |
+| `hospital` | Patient and visitor parking serving hospital outpatient care |
+| `therapy` | Patient and visitor parking for qualifying mobility rehabilitation or outpatient physical therapy |
+| `resident` | Resident parking up to one per dwelling unit |
+| `extra` | Resident parking over the first space per unit |
+
+Supply `dwellingUnits` and `mobilityUnits`, both zero for nonresidential
+facilities. Verify the number of units required to have mobility features
+separately. Below one resident space per unit this profile follows the
+Access Board guide and uses the ordinary schedule for the resident pool.
+For one or more per unit, verify that every unit actually receives a
+space before choosing that branch. Mixed or ambiguous allocations need
+review. [Lean](Parking.lean) rounds each pool independently, sums only
+shortages, and computes the federal van minimum from the number **required**.
+Oregon's separate van check uses the scheduled accessible count.
+Location, dispersion and shortest accessible routes remain open.
+
+#### Federal stalls and aisles
+
+Use `adaAisles` keyed by IfcSpace IDs as for Oregon. Set `edition` to
+`2010 ADA`. Confirm the flush layout, elevation and axes with
+`layoutConfirmed`. Use `markingDatumConfirmed` for line centers or a
+verified outside-edge exception. The reviewer selects `unitBasis`
+(`US` or `SI`) and confirms the appropriate printed dimensions.
+The adapter measures both widths and the aisle length needed to span the
+stall at its measured midpoint offset. Provide `stallErrorUm`,
+`aisleErrorUm` and a combined `lengthErrorUm` including the doubled offset.
+These are survey uncertainties. Review permitted field tolerances separately.
+
+- Set `aisleMarked`, `routeAdjoins` and `roadwayOverlap` on the aisle.
+  Each stall carries `stallMarked`, `angled` and its actual
+  `passengerSide` on the signed local width axis. A shared aisle requires
+  separate checks for each stall. The adapter derives the adjoining side.
+  The angle relative to traffic requires an assertion.
+- For van headroom, nominate every serving vehicle route in `routes`
+  as USERDEFINED IfcSpace volumes with ObjectType `VanVehicleRoute`.
+  Use the six-discipline survey and verify continuity, coverage, finished
+  ground and all obstructions with `routesConfirmed`. Specify the combined
+  `clearanceErrorUm`. Each rectangular probe spans the full width and
+  height under review. The private trace identifies each lowest obstruction.
+  An unobstructed probe establishes clearance only to its surveyed top.
+- Set `wholeSiteConfirmed` only if all site parking is present, across all
+  facilities. The sign exception uses that count and `assignedResidential`.
+  A verified missing sign uses `signPresent` false. Otherwise identify
+  the panel in `sign` as a USERDEFINED IfcBuildingElementProxy with
+  ObjectType `ParkingSign`. Identify the IfcSlab below it in `finish`
+  and provide `signErrorUm`. Verify `symbol` and any `vanLegend`
+  separately from panel geometry. Check state signs even when the ADA
+  exception applies.
 
 ### Accessible parking counts
 

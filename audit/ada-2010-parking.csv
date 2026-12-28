@@ -1,0 +1,25 @@
+identifier,page,printedPage,topic,rules,gap
+104.1.1,42,38,Tolerance,,Separate field tolerance from design targets
+104.2,42,38,Rounding,adaCount adaVanCount,Verify the scope of the denominator
+208.1,69,65,Scope,,Verify special vehicle facilities and passenger loading
+208.2,69,65,Facility count,adaCount adaVanCount,Confirm separate facilities and exception review
+208.2.1,70,66,Hospital outpatient,adaCount,Verify patient and visitor assignment
+208.2.2,70,66,Rehabilitation and therapy,adaCount,Verify specialty and patient allocation
+208.2.3.1,70,66,Residents,adaCount,Verify mobility units and individual distribution
+208.2.3.2,70,66,Extra resident spaces,adaCount,Verify allocation above one per unit
+208.2.3.3,70,66,Nonresidents,adaCount,Confirm distinct general pool
+208.2.4,70,66,Vans,adaVanCount,Verify permitted transfers separately
+208.3.1,70,66,Location,,Check shortest routes and dispersion plus exceptions on p67
+208.3.2,71,67,Residential location,,Verify unit entrances and distribution
+216.5,76,72,Identification exceptions,adaSignContent adaSignHeight,Verify count across entire site and assignments
+502.1,153,149,Measurement basis,adaWidths,Verify line centers and perimeter exception
+502.2,153,149,Stall and paired width,adaWidths adaLayout,Verify striping and alternative van configuration
+502.3,154,150,Shared aisle,adaLayout,Verify adjoining route
+502.3.1,154,150,Aisle width,adaWidths,Verify all adjoining spaces
+502.3.2,154,150,Aisle length,adaLength,Verify endpoints
+502.3.3,154,150,Aisle marking,adaLayout,Verify actual markings
+502.3.4,155,151,Aisle position,adaLayout adaAisleSide,Confirm angled van parking and roadway boundary
+502.4,155,151,Surface,,Verify level changes and maximum slope in all directions
+502.5,155,151,Overhead clearance,adaHeadroom,Survey entire travel path
+502.6,155,151,Identification,adaSignContent adaSignHeight,Verify visibility and symbol
+502.7,155,151,Route protection,,Check actual parked overhang

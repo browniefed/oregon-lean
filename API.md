@@ -292,6 +292,15 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | pdxGateMotion | 2026 PFC | Gate movement category | motion |
 | fireRoadHeight | 2025 OFC | Yamhill commercial access road vertical clearance | um |
 | cleanoutWidth | 2026 OPSC | Minimum unobstructed underfloor path width | um |
+| adaCount | 2010 ADA | Sum of facility shortages by parking use | shortfall |
+| adaVanCount | 2010 ADA | Van count from required accessible spaces | stalls |
+| adaWidths | 2010 ADA | Combined stall and aisle width options | pair |
+| adaLength | 2010 ADA | Aisle coverage at measured midpoint offset | um |
+| adaAisleSide | 2010 ADA | Passenger side at angled van space | match |
+| adaLayout | 2010 ADA | Markings, accessible route adjacency and traffic | layout |
+| adaHeadroom | 2010 ADA | Lowest van space, aisle and vehicle route clearance | um |
+| adaSignHeight | 2010 ADA | Sign bottom above local finish | um |
+| adaSignContent | 2010 ADA | Sign presence, symbol and applicable van legend | sign |
 | parkingCount | 2025 ORS | Accessible stalls in one affected lot | stalls |
 | parkingVanCount | 2025 ORS | Van-accessible stalls including wheelchair-only stalls | stalls |
 | parkingReservedCount | 2025 ORS | Wheelchair-only stalls | stalls |
@@ -304,6 +313,18 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | energyCredits | 2025 OEESC | Single-use table row selected by `useType` and `climateZone` | credits |
 | gravityLoad | 2025 OSSC (April 2026) | Proposed design gravity force on one existing element | N |
 | roofLayerWeight | 2025 OSSC (April 2026) | Second covering weight, exception cap only | milli-lb/ft2 |
+
+For [federal parking](Oregon/Building/README.md#federal-accessible-parking)
+supply `adaFacility` with `general`, `hospital`, `therapy`, `resident` and
+`extra` objects each containing `total` and `eligible`. Include `vans`,
+`dwellingUnits`, `mobilityUnits`, `inventoryConfirmed` and
+`distributionConfirmed`. Provide zeros for unused pools. Each `adaBay`
+check covers one stall and aisle with `van` classification. The
+[Lean schema](Oregon/Building/Parking.lean) gives the dimensional fields.
+Use `twiceOffsetUm` for twice the absolute longitudinal midpoint offset.
+For headroom list `clearancesUm` for stall, aisle and all vehicle route
+volumes. `probeUm` is their minimum probe height. Use sitewide `siteTotal`
+for signage. Federal selectors have no Oregon permit-parking exclusion.
 
 Use a [mechanicalRecord](Oregon/Building/README.md#hood-and-gas-test-records)
 with `recordRef` and `correctionConfirmed` for both 2025 OMSC errata checks.
