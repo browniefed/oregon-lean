@@ -4,6 +4,11 @@ import csv
 from pathlib import Path
 
 ADVICE = {
+    "pitFloor": "Review raising the appliance support above the pit floor and check stability and drainage.",
+    "pitSides": "Review widening the excavation or relocating the appliance. Recheck every side and the control clearance.",
+    "pitControl": "Review extending the excavation at the controls. Verify clear service access separately.",
+    "pitLining": "Review raising the low lining tops and confirm lateral capacity with the structural designer.",
+    "pitSafeguards": "Review soil isolation and an approved flood protection design with the responsible authority.",
     "escapeOpenings": "Review adding or adapting one operable opening. Verify its clear dimensions, sill and direct connection to a public way or a yard or court opening to one.",
     "pdxFireGrade": "Review regrading the affected segments or lengthening the horizontal run. Verify transitions and any sprinkler-based approval with Portland Fire & Rescue.",
     "yamhillFireGrade": "Review a shallower route or longer run with the local fire official before construction.",
@@ -143,6 +148,10 @@ def explain(finding, item, sources, facts):
         or rule.startswith(("loft", "applianceRoute", "applianceOpening"))
         or rule
         in (
+            "pitFloor",
+            "pitSides",
+            "pitControl",
+            "pitLining",
             "atticFloorWidth",
             "underfloorLining",
             "ignitionHeight",
@@ -159,6 +168,19 @@ def explain(finding, item, sources, facts):
             f"The proposed load of {value} ± {error} N stays within the 5% increase "
             "even at the lowest supported existing load. Capacity needs a separate check."
         )
+    elif rule == "pitSafeguards":
+        result["why"] = (
+            "Both soil separation and approved flood protection are documented."
+        )
+        if failed:
+            issues = []
+            if facts["pit"]["soilSeparated"] is False:
+                issues.append("the appliance contacts soil")
+            if facts["pit"]["floodApproved"] is False:
+                issues.append("approved flood protection is absent")
+            result["why"] = (
+                "The recorded survey indicates that " + " and ".join(issues) + "."
+            )
     elif rule == "garageHeight" and "overhead" in spec:
         overhead = spec["overhead"]
         basis = {

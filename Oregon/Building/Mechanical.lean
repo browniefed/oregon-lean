@@ -134,4 +134,49 @@ theorem overhead_bounds (si : Bool) (m h err : Nat) (ds : List Nat)
     exact List.le_max?_getD_of_mem hd
   omega
 
+/-! OMSC §303.7. Horizontal gaps in equipment coordinates. The control
+side is selected separately from the minimum around the whole perimeter. -/
+structure Pit where
+  floorGapUm : Option Nat := none
+  perimeterUm : Option (List Nat) := none
+  controlFace : Option String := none
+  errorUm : Option Nat := none
+  depthUm : Option Nat := none
+  gradeErrorUm : Option Nat := none
+  rimUm : Option (List Nat) := none
+  liningVerified : Option Bool := none
+  soilSeparated : Option Bool := none
+  floodApproved : Option Bool := none
+  approvalRef : Option String := none
+  deriving FromJson, ToJson
+
+def Pit.control (p : Pit) : Option Nat := do
+  let sides ← p.perimeterUm
+  match p.controlFace with
+  | some "+Y" => sides[0]?
+  | some "-Y" => sides[1]?
+  | _ => none
+
+def Pit.protections (p : Pit) : Option Nat := do
+  let s ← p.soilSeparated
+  let f ← p.floodApproved
+  return s.toNat + f.toNat
+
+theorem all_sides_clear (sides : List Nat) (m bound error : Nat)
+    (hm : sides.min? = some m) (ok : bound + error ≤ m) :
+    ∀ gap ∈ sides, bound + error ≤ gap := by
+  intro gap hg
+  have h : sides.min?.getD 0 ≤ gap := List.min?_getD_le_of_mem hg
+  rw [hm] at h
+  exact Nat.le_trans ok h
+
+theorem protections_require_both (p : Pit) (ok : p.protections = some 2) :
+    p.soilSeparated = some true ∧ p.floodApproved = some true := by
+  cases hs : p.soilSeparated with
+  | none => simp [Pit.protections, hs] at ok
+  | some s =>
+    cases hf : p.floodApproved with
+    | none => simp [Pit.protections, hs, hf] at ok
+    | some f => cases s <;> cases f <;> simp_all [Pit.protections, Bool.toNat]
+
 end Oregon.Building.Access

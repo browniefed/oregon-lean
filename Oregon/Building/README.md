@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | Sixty-eight experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | Seventy-three experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and five additional checks on supplied facts. | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -409,6 +409,45 @@ between their rectangular projections. Supply `distanceErrorUm` separately
 from angle uncertainty. Test each door and applicable workspace pairing
 separately. The example has a 7,610 mm gap, inside 25 ft but outside 7.6 m.
 The opening check excludes exit hardware and other means-of-egress rules.
+
+### Appliances in pits
+
+The [§303.7 example](../../tools/fixtures/building/pit.json) uses a rotated
+appliance. All four general wall setbacks pass. The west-facing controls
+have only 760 mm of excavation, leaving a 2 mm shortfall in that branch.
+The automatic depth survey has its own uncertainty and working-space scope.
+
+```sh
+dist/ifc-env/bin/python tools/building_ifc.py tools/fixtures/building/pit.ifc tools/fixtures/building/pit.json --findings-only
+```
+
+For [OMSC §303.7](https://shop.iccsafe.org/media/wysiwyg/material/5130L25-Sample.pdf#page=3)
+use `appliancePits` keyed by a USERDEFINED IfcSpace with ObjectType
+`AppliancePit`. Model the interior after lining, from the verified floor
+to the horizontal adjoining grade. Identify `appliance` in the equipment
+schedule and a `floor` IfcSlab spanning the pit with its top at the survey
+base. Confirm the complete rectangle with `pitConfirmed`. Verify the
+appliance face in its own frame before setting `controlSideConfirmed`.
+Nonrectangular excavations, varying grade and uncertain wall assignments
+need review.
+
+Use `gradeConfirmed` to confirm the top datum and `gradeErrorUm` to bound
+uncertainty in the floor-to-grade depth. The lining condition applies
+only above the selected depth threshold. When it applies, identify the
+four IfcWall IDs in `linings`. Each must bound one entire side from the
+floor up. Confirm concrete or masonry and lateral capacity with
+`liningVerified`. Missing walls, unverified strength or a wall ending
+below grade require separate review. The adapter records the lowest
+nonnegative projection only after validating all four sides. Supply
+`errorUm` for the dimensions and lining-top survey relative to the floor.
+Lean adds the grade uncertainty for the lining comparison. The adapter
+adds one micrometre for fractional measurements in each error group.
+
+Supply `soilSeparated` and `floodApproved` from separate project evidence.
+True for flood protection requires a nonblank private `approvalRef`.
+Use false for a confirmed deficiency and leave unresolved facts unset.
+The two declarations are reviewed independently of geometry. The code
+cannot verify the approval, soil conditions or structural calculations.
 
 ### Appliance installation heights
 

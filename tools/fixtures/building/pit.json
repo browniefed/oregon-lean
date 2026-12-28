@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "sha256": "c04b3995acbf5e4885b9fbe39b6ca86fa28df88a8f09d62c14ff9dd771d12290",
+  "coverageConfirmed": true,
+  "disciplines": [
+    "architecture",
+    "structure",
+    "electrical",
+    "mechanical",
+    "plumbing",
+    "fire"
+  ],
+  "equipment": {
+    "0000000000000000000020": {
+      "source": "Synthetic pit appliance",
+      "edition": "2025 OMSC",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "face": "+Y",
+      "stripConfirmed": true,
+      "probeUm": 2000000,
+      "uncertainty": 1000
+    }
+  },
+  "appliancePits": {
+    "0000000000000000000040": {
+      "appliance": "0000000000000000000020",
+      "floor": "0000000000000000000030",
+      "linings": [
+        "0000000000000000000050",
+        "0000000000000000000060",
+        "0000000000000000000070",
+        "0000000000000000000080"
+      ],
+      "edition": "2025 OMSC",
+      "unitBasis": "SI",
+      "source": "Synthetic excavation survey",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "pitConfirmed": true,
+      "controlSideConfirmed": true,
+      "gradeConfirmed": true,
+      "liningVerified": true,
+      "soilSeparated": true,
+      "floodApproved": true,
+      "approvalRef": "Synthetic flood approval",
+      "errorUm": 0,
+      "gradeErrorUm": 0
+    }
+  }
+}

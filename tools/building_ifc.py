@@ -1511,6 +1511,140 @@ def spans_panel(plane, board):
     return 2 * abs(dx) + w <= width and 2 * abs(dy) + d <= depth
 
 
+def pit_rims(region, ids, products, boxes, detail):
+    x, y, z, t, w, d, h = region
+    require(
+        isinstance(ids, list) and len(ids) == len(set(ids)) == 4,
+        "identify the four lining walls",
+    )
+    rims = {}
+    for key in ids:
+        require(products[key].is_a("IfcWall"), "expected a pit lining wall")
+        ox, oy, oz, ot, ow, od, oh = boxes[key]
+        dx, dy = rotate(ox - x, oy - y, -t)
+        if (ot - t) % 2:
+            ow, od = od, ow
+        if 2 * abs(dx) == w + ow and 2 * abs(dy) + d <= od:
+            side = "east" if dx > 0 else "west"
+        elif 2 * abs(dy) == d + od and 2 * abs(dx) + w <= ow:
+            side = "north" if dy > 0 else "south"
+        else:
+            raise ValueError("lining must abut and span one entire pit side")
+        require(
+            oz <= z and side not in rims, "duplicate side or lining start above floor"
+        )
+        projection = oz + oh - (z + h)
+        require(projection >= 0, "lining ends below grade, verify signed projection")
+        rims[side] = projection
+    detail["liningWalls"] = ids
+    return list(rims.values())
+
+
+def appliance_pits(entries, products, boxes, scale, context, confirmed, items):
+    facts, details = [], {}
+    for guid, a in sorted(entries.items()):
+        appliance = a.get("appliance")
+        require(
+            guid in products
+            and products[guid].is_a("IfcSpace")
+            and appliance in items
+            and products[appliance].is_a("IfcUnitaryEquipment"),
+            "identify the appliance and pit",
+        )
+        obj, equipment = products[guid], items[appliance]
+        covered = (
+            confirmed
+            and equipment.get("edition") == a.get("edition")
+            and equipment.get("scopeConfirmed") is True
+            and bool(str(equipment.get("source") or "").strip())
+            and a.get("pitConfirmed") is True
+        )
+        p = {
+            k: a.get(k)
+            for k in ("liningVerified", "soilSeparated", "floodApproved", "approvalRef")
+        }
+        if a.get("controlSideConfirmed") is True:
+            p["controlFace"] = equipment.get("face")
+        detail = details[guid] = {"appliance": appliance}
+        try:
+            require(
+                obj.PredefinedType == "USERDEFINED"
+                and obj.ObjectType == "AppliancePit",
+                "identify the excavated interior",
+            )
+            region = box(obj, scale, context)
+            x, y, z, t, w, d, h = region
+            slab = boxes[a["floor"]]
+            require(
+                products[a["floor"]].is_a("IfcSlab")
+                and spans_panel(slab, region)
+                and slab[2] + slab[6] == z,
+                "verify the complete pit floor at the surveyed base",
+            )
+            ax, ay, az, at, aw, ad, _ = boxes[appliance]
+            require(
+                az >= z and spans_panel(region, boxes[appliance]),
+                "appliance outside surveyed pit",
+            )
+            dx, dy = rotate(x - ax, y - ay, -at)
+            if (t - at) % 2:
+                w, d = d, w
+            gaps = [
+                (d - ad) / 2 + dy,
+                (d - ad) / 2 - dy,
+                (w - aw) / 2 + dx,
+                (w - aw) / 2 - dx,
+            ]
+            p.update(floorGapUm=int(az - z), perimeterUm=list(map(int, gaps)))
+            detail.update(
+                floor=a["floor"], gradeUm=str(z + h), perimeterUm=list(map(str, gaps))
+            )
+            error = a.get("errorUm")
+            rounded = any(n != int(n) for n in [az - z, *gaps])
+            grade_error = a.get("gradeErrorUm")
+            if (
+                a.get("gradeConfirmed") is True
+                and type(grade_error) is int
+                and grade_error >= 0
+            ):
+                p.update(depthUm=int(h), gradeErrorUm=grade_error + int(h != int(h)))
+                if a.get("linings") is not None:
+                    try:
+                        rims = pit_rims(region, a["linings"], products, boxes, detail)
+                        p["rimUm"] = list(map(int, rims))
+                        rounded |= any(n != int(n) for n in rims)
+                    except (
+                        KeyError,
+                        ValueError,
+                        TypeError,
+                        AttributeError,
+                        IndexError,
+                    ) as exc:
+                        detail["liningProblem"] = str(exc)
+            if type(error) is int and error >= 0:
+                p["errorUm"] = error + int(rounded)
+        except (KeyError, ValueError, TypeError, AttributeError, IndexError) as exc:
+            detail["problem"] = str(exc)
+            covered = False
+        for rule in (
+            "pitFloor",
+            "pitSides",
+            "pitControl",
+            "pitLining",
+            "pitSafeguards",
+        ):
+            f = base_fact(
+                a,
+                guid,
+                rule,
+                "safeguards" if rule == "pitSafeguards" else "um",
+                covered,
+            )
+            f.update(unitBasis=a.get("unitBasis"), pit=p)
+            facts.append(f)
+    return facts, details
+
+
 def appliance_elevations(entries, products, boxes, scale, context, confirmed, items):
     """Survey named installation datums. No thresholds enter IFC extraction."""
     facts, details = [], {}
@@ -2849,6 +2983,16 @@ def extract(path, assertions):
     )
     facts.extend(residential)
     facts.extend(loft_ladder_facts(lofts, residential, by_id, boxes, loft_details))
+    pits, pit_details = appliance_pits(
+        assertions.get("appliancePits", {}),
+        by_id,
+        boxes,
+        scale,
+        context,
+        confirmed,
+        items,
+    )
+    facts.extend(pits)
     elevations, elevation_details = appliance_elevations(
         assertions.get("applianceElevations", {}),
         by_id,
@@ -2958,6 +3102,7 @@ def extract(path, assertions):
         },
         "escapeRooms": escape_details,
         "sleepingLofts": loft_details,
+        "appliancePits": pit_details,
         "applianceElevations": elevation_details,
         "applianceService": service_details,
         "applianceRoutes": route_details,

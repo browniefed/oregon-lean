@@ -232,6 +232,11 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | applianceDepth | 2025 OMSC | Control-side service depth | um |
 | applianceWidth | 2025 OMSC | Control-side service width | um |
 | applianceRouteWidth | 2025 OMSC | Continuous clear passage width | um |
+| pitFloor | 2025 OMSC | Appliance above the pit floor | um |
+| pitSides | 2025 OMSC | Smallest of four setbacks | um |
+| pitControl | 2025 OMSC | Excavation on the appliance control side | um |
+| pitLining | 2025 OMSC | Lowest lining top above grade when required | um |
+| pitSafeguards | 2025 OMSC | Soil separation and approved flood protection | safeguards |
 | ignitionHeight | 2025 OMSC | Lowest verified ignition source relative to the floor | um |
 | garageHeight | 2025 OMSC | Bottom of a vehicle-area appliance relative to the floor | um |
 | applianceGrade | 2025 OMSC | Support top or suspended appliance base above grade | um |
@@ -283,6 +288,15 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | energyCredits | 2025 OEESC | Single-use table row selected by `useType` and `climateZone` | credits |
 | gravityLoad | 2025 OSSC (April 2026) | Proposed design gravity force on one existing element | N |
 | roofLayerWeight | 2025 OSSC (April 2026) | Second covering weight, exception cap only | milli-lb/ft2 |
+
+For [appliance pits](Oregon/Building/README.md#appliances-in-pits) use a
+`pit` object with `floorGapUm`, `perimeterUm` ordered +Y, −Y, +X, −X in the
+equipment frame, `controlFace` (+Y or −Y) and `errorUm`. The lining check
+uses `depthUm`, `gradeErrorUm`, four projections in `rimUm` and
+`liningVerified`. Supply `soilSeparated`, `floodApproved` and the private
+`approvalRef` for the separate safeguard result. Lean computes measurements
+and uncertainties, including the minimum across all sides. Use a top-level
+`unitBasis` of SI or US for the dimensional rules.
 
 For [installation heights](Oregon/Building/README.md#appliance-installation-heights)
 supply a `mounting` object containing `gapUm`, `gapErrorUm`, `datumConfirmed`,

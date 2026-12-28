@@ -825,6 +825,124 @@ class Building(unittest.TestCase):
         )["findings"][0]
         self.assertEqual(report["change"], "Increase by 0.01412 mm")
 
+    def test_pit_rules(self):
+        base = {
+            "subject": "pit",
+            "edition": "2025 OMSC",
+            "unit": "um",
+            "evidenceRef": "survey",
+            "scopeConfirmed": True,
+            "exceptionsCleared": True,
+            "coverageConfirmed": True,
+            "measured": 9999999,
+            "uncertainty": 999999,
+        }
+        pit = {
+            "errorUm": 0,
+            "controlFace": "+Y",
+            "perimeterUm": [762000, 305000, 305000, 305000],
+            "floorGapUm": 76000,
+            "depthUm": 305001,
+            "gradeErrorUm": 0,
+            "rimUm": [102000] * 4,
+            "liningVerified": True,
+            "soilSeparated": True,
+            "floodApproved": True,
+            "approvalRef": "PRIVATE_REFERENCE",
+        }
+        cases = []
+
+        def add(rule, status, si=True, **kw):
+            f = dict(
+                base, rule=rule, unitBasis="SI" if si else "US", pit=dict(pit, **kw)
+            )
+            if rule == "pitSafeguards":
+                f["unit"] = "safeguards"
+            cases.append((f, status))
+
+        for si, minimum, threshold, rim in [
+            (True, 76000, 305000, 102000),
+            (False, 76200, 304800, 101600),
+        ]:
+            for delta, error, status in [
+                (-1, 0, FAIL),
+                (0, 0, MET),
+                (0, 1, REVIEW),
+                (1, 1, MET),
+            ]:
+                add("pitFloor", status, si, floorGapUm=minimum + delta, errorUm=error)
+                add(
+                    "pitSides",
+                    status,
+                    si,
+                    perimeterUm=[900000, 600000, 500000, threshold + delta],
+                    errorUm=error,
+                )
+                add(
+                    "pitControl",
+                    status,
+                    si,
+                    perimeterUm=[300000, 762000 + delta, 0, 0],
+                    controlFace="-Y",
+                    errorUm=error,
+                )
+                add(
+                    "pitLining",
+                    status,
+                    si,
+                    rimUm=[400000, 400000, rim + delta, 400000],
+                    errorUm=error,
+                )
+            add(
+                "pitLining",
+                "inapplicable",
+                si,
+                depthUm=threshold,
+                rimUm=None,
+                liningVerified=None,
+            )
+            add("pitLining", REVIEW, si, depthUm=threshold + 1, gradeErrorUm=1)
+            add(
+                "pitLining",
+                MISSING,
+                si,
+                depthUm=threshold + 2,
+                gradeErrorUm=1,
+                rimUm=None,
+            )
+            add(
+                "pitLining",
+                REVIEW,
+                si,
+                depthUm=threshold + 2,
+                gradeErrorUm=1,
+                errorUm=1,
+                rimUm=[rim + 1] * 4,
+            )
+        add("pitLining", MISSING, liningVerified=False)
+        add("pitLining", MISSING, rimUm=[400000] * 3)
+        add("pitSides", MISSING, perimeterUm=[400000] * 3)
+        add("pitControl", MISSING, controlFace=None)
+        add("pitSafeguards", MET)
+        add("pitSafeguards", MISSING, approvalRef=" ")
+        add("pitSafeguards", MISSING, floodApproved=None)
+        add("pitSafeguards", FAIL, soilSeparated=False)
+        add("pitSafeguards", FAIL, floodApproved=False, approvalRef=None)
+        results = query({"action": "building", "facts": [f for f, _ in cases]})[
+            "findings"
+        ]
+        for (f, status), result in zip(cases, results):
+            self.assertEqual(result["status"], status, f)
+            if status in (MISSING, "inapplicable"):
+                self.assertIsNone(result["measured"])
+                self.assertIsNone(result["spec"]["limit"])
+        report = query(
+            {"action": "buildingReport", "facts": [f for f, _ in cases[-5:]]}
+        )
+        self.assertNotIn("PRIVATE_REFERENCE", json.dumps(report))
+        self.assertIn("contacts soil", report["findings"][-2]["why"])
+        self.assertIn("flood protection", report["findings"][-1]["why"])
+
     def test_installation_heights(self):
         base = {
             "subject": "AHU",
@@ -1639,7 +1757,7 @@ class Building(unittest.TestCase):
             registry = [
                 row for row in csv.DictReader(f) if row["status"] == "experimental"
             ]
-        self.assertEqual(len(registry), 68)
+        self.assertEqual(len(registry), 73)
         self.assertEqual(set(ADVICE), {r["rule"] for r in registry})
         examples = [{"rule": row["rule"], "subject": "inventory"} for row in registry]
         result = query({"action": "building", "facts": examples})
@@ -2002,6 +2120,48 @@ class IFC(unittest.TestCase):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
         self.path = Path(folder.name) / "example.ifc"
+
+    def test_ifc_pit(self):
+        path = DATA / "pit.ifc"
+        src = path.read_text()
+        self.manifest = json.loads(path.with_suffix(".json").read_text())
+        a = next(iter(self.manifest["appliancePits"].values()))
+        a.update(perimeterUm=[9999999] * 4, approvalRef="PRIVATE_REFERENCE")
+        facts, trace = extract(path, self.manifest)
+        self.assertEqual(
+            facts[-1]["pit"]["perimeterUm"], [760000, 640000, 400000, 400000]
+        )
+        self.assertEqual(facts[-1]["pit"]["rimUm"], [102000, 120000, 130000, 120000])
+        self.assertIn("appliancePits", trace)
+        report = review(path, self.manifest, findings_only=True)
+        self.assertNotIn("PRIVATE_REFERENCE", json.dumps(report))
+        self.assertNotIn(HVAC, json.dumps(report))
+        findings = report["findings"][-5:]
+        self.assertEqual([r["status"] for r in findings], [MET, MET, FAIL, MET, MET])
+        self.assertEqual(findings[2]["change"], "Increase by 2 mm")
+        tests = []
+
+        def check(text, i, status):
+            f = self.changed(text)[0][i]
+            tests.append((f, status))
+            return f
+
+        check(src.replace("4000.,0.,76.", "4002.,0.,76."), -3, MET)
+        check(src.replace("4000.,0.,76.", "4000.,0.,75."), -5, FAIL)
+        check(src.replace("4000.,0.,76.", "4000.,96.,76."), -4, FAIL)
+        check(src.replace("502.);", "501.);"), -2, FAIL)
+        check(src.replace("2890.,0.,0.", "2891.,0.,0."), -2, MISSING)
+        check(src.replace("3940.,0.,-100.", "3940.,0.,-101."), -4, MISSING)
+        check(src.replace("4000.,0.,76.", "4000.,0.,76.0001"), -5, REVIEW)
+        a["linings"].pop()
+        check(src, -2, MISSING)
+        check(src.replace("400.);", "305.);"), -2, "inapplicable")
+        a["gradeConfirmed"] = False
+        check(src, -2, MISSING)
+        a["controlSideConfirmed"] = False
+        check(src, -3, MISSING)
+        check(src, -4, MET)
+        self.assertEqual(statuses([f for f, _ in tests]), [s for _, s in tests])
 
     def test_ifc_installations(self):
         path = DATA / "mounting.ifc"

@@ -34,7 +34,7 @@ identifier,page,printedPage,topic,rules,gap
 303.4,2,30,Damage,,Review physical protection for equipment location
 303.5,3,31,Indoor,,Confirm enclosure and use
 303.6,3,31,Weather,,Verify outdoor listing and protection
-303.7,3,31,Pit,,Survey grade and lining plus control excavation and flood protection
+303.7,3,31,Pit,pitFloor pitSides pitControl pitLining pitSafeguards,Review irregular excavations and engineering evidence
 303.8,3,31,Shaft,,Verify elevator function and applicable exceptions
 303.9,3,31,Care occupancy,,Check group and fireplace conditions
 304.1,3,31,Instructions,,Record listing and applicable installation directions

@@ -15,6 +15,7 @@ inductive Rule where
   | pdxHydrantWidth | pdxDeadEndWidth | pdxLaneSigns | pdxGateWidth | pdxGateMotion
   | loftRungWidth | loftPitchMin | loftPitchMax | loftPitchSpread | loftIncline | loftRungRating
   | loftFloorArea | loftHighArea | loftBelow | loftHeadroom | loftRoomShare
+  | pitFloor | pitSides | pitControl | pitLining | pitSafeguards
   | applianceService | ignitionHeight | garageHeight | applianceGrade
   | applianceOpeningShort | applianceOpeningLong | atticFloorWidth | underfloorLining
   | applianceRouteWidth | applianceRouteHeight | applianceRouteLength
@@ -180,6 +181,18 @@ def spec : Rule → Spec
   | .applianceRouteLength => ⟨"2025 OMSC", "306.3–306.4",
     "Attic or underfloor passage centerline from opening to appliance",
     "Removal fit, access opening, service space and other installation rules", "um", 0, true⟩
+  | .pitFloor => ⟨"2025 OMSC", "303.7",
+    "Appliance bottom above the pit floor", "Lateral gaps, flooding and support design", "um", 0, false⟩
+  | .pitSides => ⟨"2025 OMSC", "303.7",
+    "Least setback over four excavation faces", "Additional control-side depth, soil and lining", "um", 0, false⟩
+  | .pitControl => ⟨"2025 OMSC", "303.7",
+    "Horizontal excavation at the appliance controls", "Usable service footprint and removal route", "um", inches 30, false⟩
+  | .pitLining => ⟨"2025 OMSC", "303.7",
+    "Lowest verified pit lining top above adjoining grade for a deep excavation",
+    "Independent structural verification, drainage and variable grade", "um", 0, false⟩
+  | .pitSafeguards => ⟨"2025 OMSC", "303.7",
+    "Documented separation from soil and approved flood protection for a pit appliance",
+    "Independent verification of approval, soil and flood conditions", "safeguards", 2, false⟩
   | .ignitionHeight => ⟨"2025 OMSC", "304.3",
     "Lowest verified ignition source above the governing floor",
     "Garage separation, appliance impact and equipment suitability", "um", 0, false⟩
@@ -375,6 +388,7 @@ structure Facts where
   footprintConfirmed : Option Bool := none
   systemsClassified : Option Bool := none
   probeUm : Option Nat := none
+  pit : Option Access.Pit := none
   mounting : Option Access.Mounting := none
   serviceRects : Option (List Access.Footprint) := none
   serviceSideConfirmed : Option Bool := none
@@ -708,6 +722,34 @@ def fireFacts (f : Facts) : Facts :=
   | .pdxLaneSigns, some a => { f with measured := a.signedSides, uncertainty := some 0 }
   | _, _ => f
 
+def Rule.pitCheck : Rule → Bool
+  | .pitFloor | .pitSides | .pitControl | .pitLining | .pitSafeguards => true
+  | _ => false
+
+def pitSpec (s : Spec) (f : Facts) : Spec :=
+  let si := f.unitBasis == some "SI"
+  let limit := match f.rule with
+    | .pitFloor => if si then 76000 else inches 3
+    | .pitSides => if si then 305000 else inches 12
+    | .pitLining => if si then 102000 else inches 4
+    | _ => s.limit
+  { s with limit }
+
+def pitFacts (f : Facts) : Facts :=
+  if !f.rule.pitCheck then f else
+  let p := f.pit.getD {}
+  let value := match f.rule with
+    | .pitFloor => p.floorGapUm
+    | .pitSides => p.perimeterUm.bind List.min?
+    | .pitControl => p.control
+    | .pitLining => p.rimUm.bind List.min?
+    | _ => p.protections
+  let error := match f.rule with
+    | .pitSafeguards => some 0
+    | .pitLining => do return (← p.errorUm) + (← p.gradeErrorUm)
+    | _ => p.errorUm
+  { f with measured := value, uncertainty := error }
+
 def Rule.elevation : Rule → Bool
   | .applianceGrade | .ignitionHeight | .garageHeight => true
   | _ => false
@@ -775,6 +817,7 @@ def selectedSpec (f : Facts) : Spec :=
     | some "attic" => { s with citation := "306.3" }
     | some "underfloor" => { s with citation := "306.4" }
     | _ => s
+  else if f.rule.pitCheck then pitSpec s f
   else if f.rule.elevation then elevationSpec s f
   else if f.rule.accessCheck then routeSpec s f
   else if f.rule == .panelDepth then { s with limit := depthLimit f }
@@ -1240,6 +1283,41 @@ def serviceFacts (f : Facts) : Facts :=
   if f.rule != .applianceService then f else
   { f with measured := f.serviceRects.map Access.square, uncertainty := f.profileErrorUm }
 
+def pitStop (f : Facts) : Option (Stop × String) := Id.run do
+  if !f.rule.pitCheck then return none
+  let some p := f.pit | return some (.missing, "Supply a documented appliance pit survey.")
+  if f.coverageConfirmed != some true then
+    return some (.missing, "Confirm the pit extent and survey coverage.")
+  if f.rule == .pitSafeguards then
+    if p.protections.isNone || (p.floodApproved == some true &&
+        !p.approvalRef.any (fun r => !r.trimAscii.isEmpty)) then
+      return some (.missing, "Verify soil separation and flood protection including the approval reference.")
+  else
+    if f.unitBasis.isNone || p.errorUm.isNone then
+      return some (.missing, "Supply the unit basis and uncertainty for the pit measurements.")
+    if f.unitBasis != some "SI" && f.unitBasis != some "US" then
+      return some (.review, "Resolve the pit measurement basis.")
+    if f.rule == .pitSides || f.rule == .pitControl then
+      if !p.perimeterUm.any (fun xs => xs.length == 4) then
+        return some (.missing, "Measure all four sides of the rectangular excavation.")
+      if f.rule == .pitControl && p.control.isNone then
+        return some (.missing, "Identify the verified appliance control face.")
+    if f.rule == .pitLining then
+      let some d := p.depthUm | return some (.missing, "Verify pit depth below adjoining grade.")
+      let some e := p.gradeErrorUm | return some (.missing, "Verify the grade and floor datum uncertainty.")
+      match Access.lining (f.unitBasis == some "SI") d e with
+      | .outside => return some (.outside, "Pit depth does not exceed the lining trigger.")
+      | .review => return some (.review, "Pit depth uncertainty crosses the lining trigger.")
+      | .required =>
+        if !p.rimUm.any (fun xs => xs.length == 4) || p.liningVerified != some true then
+          return some (.missing, "Verify all four lining tops, concrete or masonry and lateral capacity.")
+  let derived := pitFacts f
+  if f.measured.isNone || f.uncertainty.isNone then
+    return some (.missing, "Supply the complete pit measurement.")
+  if f.measured != derived.measured || f.uncertainty != derived.uncertainty then
+    return some (.review, "Use the values derived from the pit survey.")
+  return none
+
 def elevationStop (f : Facts) : Option (Stop × String) := Id.run do
   if !f.rule.elevation then return none
   let some m := f.mounting | return some (.missing, "Supply the installation survey.")
@@ -1386,6 +1464,7 @@ def preflight (f : Facts) : Option (Stop × String) :=
     some (.missing, "Check exceptions and alternate methods.")
   else if f.exceptionsCleared != some true then
     some (.review, "Possible exception or alternate method.")
+  else if (pitStop f).isSome then pitStop f
   else if (elevationStop f).isSome then elevationStop f
   else if (serviceStop f).isSome then serviceStop f
   else if (routeStop f).isSome then routeStop f
@@ -1505,13 +1584,13 @@ def report (facts : Array Facts) : Except String Json := do
   if facts.isEmpty then throw "Supply at least one building check"
   let findings := facts.map fun f =>
     let f := serviceFacts (escapeFacts (fireFacts (loftFacts (passageFacts f))))
-    let f := elevationFacts f
+    let f := pitFacts (elevationFacts f)
     let (status, reason) := evaluate f
     let reason := if f.rule == Rule.escapeOpenings && status == conditionFailed then
       escapeReason ((f.escape.bind (·.candidates)).getD []) else reason
     let metadata := if f.rule.accessCheck && (routeStop f).isSome then
       toJson (spec f.rule) else toJson (selectedSpec f)
-    let hideService := (f.rule == Rule.applianceService || f.rule.elevation) && (gate f).isSome
+    let hideService := (f.rule == Rule.applianceService || f.rule.elevation || f.rule.pitCheck) && (gate f).isSome
     let metadata := if hideService || ((f.rule.protection || f.rule.loftCheck || f.rule.pdxFire || f.rule.grade || f.rule == Rule.escapeOpenings) && (gate f).isSome) ||
         (cleanoutStop f).isSome || (f.rule.limited && (specialSpaceStop f).isSome) ||
         (f.rule == Rule.dedicatedHeight && (dedicatedStop f).isSome) ||
