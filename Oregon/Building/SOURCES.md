@@ -113,6 +113,15 @@ and [E301.2(b)](https://www.oregon.gov/bcd/codes-stand/Documents/25oeesc.pdf#pag
 to the reviewing official. Do not use the general blower door limit for
 the narrower vestibule exception.
 
+For the [energy forms](README.md#energy-forms-and-blower-door-tests),
+preserve the testing provider's signed record, instrument uncertainty,
+pressure, flow, envelope quantities and evidence of delivery. Obtain a
+separate review of corrective work. For credits, identify the project
+boundary, eligible portions, permit history, allowed awards and drawings.
+Confirm size and use exceptions before applying the weighted schedule.
+Check project-specific rounding and any overlaps between permit records
+with the reviewing official.
+
 ## NEC verification
 
 On December 28, 2026 a local Codex review identified an issued 2026 NFPA 70

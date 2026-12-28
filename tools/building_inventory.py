@@ -448,6 +448,26 @@ def inventory(request):
                         "review": "Compare the May correction with the later October 2024 amendment."
                     }
                 index.append((area, name, identifier, scope, page))
+    if "energy" in selected:
+        evidence = {
+            r["source"]: r["sha256"] for r in rows("oeesc-project-evidence.csv")
+        }
+        for r in checks:
+            if r["discipline"] != "energy" or not r["provision"].startswith("Form "):
+                continue
+            url, page = r["source"].split("#page=")
+            if evidence.get(url) != r["sha256"]:
+                raise ValueError(
+                    "Reconcile the BCD form edition before using its checks"
+                )
+            name = "BCD " + url.split("/")[-1].removesuffix(".pdf")
+            sources[name] = url
+            topics[len(index)] = {
+                "sha256": r["sha256"],
+                "rules": [r["rule"]],
+                "gap": r["next"],
+            }
+            index.append(("energy", name, r["provision"], "partial", int(page)))
     for area, name, filename, source_rule in [
         ("accessibility", "DOJ 2010 ADA parking", "ada-2010-parking.csv", "adaCount"),
         (

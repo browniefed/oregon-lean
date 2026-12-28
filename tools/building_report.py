@@ -4,6 +4,19 @@ import csv
 from pathlib import Path
 
 ADVICE = {
+    "blowerPath": "Arrange the required leakage testing and document the results.",
+    "blowerProvider": "Engage a qualified independent provider and confirm the test scope.",
+    "blowerRate": "Investigate leakage paths with the test provider, seal them and obtain a new test.",
+    "blowerRepairs": "Verify pressurized leak detection and visual inspection, complete sealing and send the correction report to both recipients.",
+    "barrierReview": "Document the plan location, design review and periodic inspections while repairs remain possible.",
+    "blowerRecords": "Complete the signed test record, deliver and retain results and include any required completion plan.",
+    "creditBase": "Reconcile use classifications, gross areas and permit stages and update the base entry.",
+    "creditAdditions": "Recalculate the outlet and monitoring additions and count shared monitoring credits once.",
+    "creditTotal": "Correct the addition and reconcile the total with the supplementary schedule.",
+    "creditAchievement": "Review the eligible measures and prior permit exclusions, then document enough additional credits.",
+    "creditLocations": "Identify the relevant drawings and specifications for each selected measure.",
+    "deferredCredits": "Show the required credits on the plans or attach a locally approved form.",
+    "creditSoftware": "Apply the Oregon form instructions for the project’s renewable election and regenerate the report.",
     "energyVentilationBasis": "Use the Oregon mechanical code or obtain approval for the alternate standard.",
     "energyElectricalBasis": "Revise the electrical reference to include the applicable Oregon amendments.",
     "spaceApproval": "Obtain the building official’s determination and update the space schedule.",
@@ -228,6 +241,19 @@ ADVICE = {
 # Written for a recipient who can consult the cited edition separately.
 # No interpolation of measurements, private reasons, limits or source excerpts.
 ISSUE = {
+    "blowerPath": "The conditioned floor area is too small for the selected verification route.",
+    "blowerProvider": "The testing provider lacks independence.",
+    "blowerRate": "A test exceeds the upper end of the listed corrective range.",
+    "blowerRepairs": "The corrective work or its reporting is incomplete.",
+    "barrierReview": "The design or field verification record is deficient.",
+    "blowerRecords": "The testing documentation or handover is incomplete.",
+    "creditBase": "The entered base differs from the weighted schedule.",
+    "creditAdditions": "The exception subtotal disagrees with the selections.",
+    "creditTotal": "The entered total differs from the sum of its components.",
+    "creditAchievement": "The weighted measures fall short of the recalculated requirement.",
+    "creditLocations": "The credit schedule lacks a verified plan reference.",
+    "deferredCredits": "The deferred credit obligations lack the required documentation.",
+    "creditSoftware": "The selected software settings conflict with the renewable election.",
     "energyVentilationBasis": "The alternate ventilation reference lacks approval.",
     "energyElectricalBasis": "The electrical reference omits Oregon amendments.",
     "spaceApproval": "The proposed space designation lacks official approval.",
@@ -631,6 +657,21 @@ INSTALLATION_CAUSES = {
 }
 
 
+ENERGY_FORM_RULES = {
+    "blowerPath",
+    "blowerProvider",
+    "blowerRate",
+    "blowerRepairs",
+    "barrierReview",
+    "blowerRecords",
+    "creditBase",
+    "creditAdditions",
+    "creditTotal",
+    "creditAchievement",
+    "creditLocations",
+    "deferredCredits",
+    "creditSoftware",
+}
 PROJECT_ENERGY_RULES = {
     "energyVentilationBasis",
     "energyElectricalBasis",
@@ -696,8 +737,32 @@ GARAGE_CAUSES = {
 }
 
 
+FORM_CAUSES = {
+    "leak detection": "The record lacks both approved leak detection methods.",
+    "pressurization": "Leak detection took place without pressurization.",
+    "visual inspection": "The visual inspection is incomplete.",
+    "sealing": "Identified leaks remain unsealed.",
+    "protection of existing work": "The sealing work damaged existing components.",
+    "official submission": "The official has not received the correction report.",
+    "owner submission": "The owner has not received the correction report.",
+    "design review": "The air barrier design review is incomplete.",
+    "plan reference": "The record lacks a plan location.",
+    "periodic inspections": "Periodic inspections are incomplete.",
+    "inspection timing": "The barrier was inaccessible during inspection.",
+    "certification": "The record lacks a dated certification.",
+    "results": "Test documentation is incomplete.",
+    "owner delivery": "The owner has not received the results.",
+    "record retention": "The project record is missing the results.",
+    "deferred test plan": "The completion plan is missing.",
+}
+
+
 def failure_reason(rule, spec):
     # Never echo unknown codes or free-form review notes.
+    if rule in ("blowerRepairs", "blowerRecords", "barrierReview"):
+        issues = spec.get("energyForm", {}).get("issues", [])
+        if issues and all(key in FORM_CAUSES for key in issues):
+            return " ".join(FORM_CAUSES[key] for key in issues)
     if rule == "leakageException":
         return {
             "area": "The conditioned area is too large for the leakage exception.",
@@ -852,6 +917,15 @@ def explain(finding, item, sources, facts):
         result["why"] = (
             f"The proposed load of {value} ± {error} N stays within the 5% increase "
             "even at the lowest supported existing load. Capacity needs a separate check."
+        )
+    elif rule in ENERGY_FORM_RULES:
+        result["why"] = failure_reason(rule, spec) if failed else finding["reason"]
+        result.update(
+            {
+                k: v
+                for k, v in spec["energyForm"].items()
+                if k != "issues" and v is not None
+            }
         )
     elif rule in PROJECT_ENERGY_RULES:
         result["why"] = failure_reason(rule, spec) if failed else finding["reason"]

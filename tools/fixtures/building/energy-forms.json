@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "sha256": "16900fd4bca026d02ebd3a64896e4077a823f3649d0dae4a666c2ac749021674",
+  "coverageConfirmed": true,
+  "energyFormReviews": {
+    "air": {
+      "0000000000000000000010": {
+        "source": "PRIVATE-INPUT",
+        "edition": "2025 OEESC",
+        "recordRef": "PRIVATE-FORM",
+        "scopeConfirmed": true,
+        "exceptionsCleared": true,
+        "inventoryConfirmed": true,
+        "recordConfirmed": true,
+        "storiesConfirmed": true,
+        "stories": [
+          "0000000000000000000011"
+        ],
+        "floorErrorsUm2": {
+          "0000000000000000000011": {
+            "GrossFloorArea": 0,
+            "ConditionedFloorArea": 0
+          }
+        },
+        "areaBasisConfirmed": true,
+        "areaErrorsUm2": {
+          "Exterior": 0,
+          "Semi": 0,
+          "Separating": 0
+        },
+        "testErrors": {
+          "Test": {
+            "FlowMilliCfm": 0,
+            "RateMicroCfmFt2": 0
+          }
+        }
+      }
+    },
+    "credits": {
+      "0000000000000000000010": {
+        "source": "PRIVATE-INPUT",
+        "edition": "2025 OEESC",
+        "recordRef": "PRIVATE-FORM",
+        "scopeConfirmed": true,
+        "exceptionsCleared": true,
+        "inventoryConfirmed": true,
+        "recordConfirmed": true,
+        "storiesConfirmed": true,
+        "stories": [
+          "0000000000000000000011"
+        ],
+        "floorErrorsUm2": {
+          "0000000000000000000011": {
+            "GrossFloorArea": 0,
+            "ConditionedFloorArea": 0
+          }
+        },
+        "scheduleConfirmed": true,
+        "portions": {
+          "0000000000000000000015": {
+            "current": [
+              "H01"
+            ]
+          },
+          "0000000000000000000016": {
+            "current": [
+              "H01"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

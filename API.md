@@ -390,6 +390,19 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | parkingIntrusions | 2025 ORS | Count of intruding objects in one surveyed stall or aisle | objects |
 | parkingWidth | 2025 ORS | Accessible parking space width | um |
 | fireRoadWidth | 2025 OFC | Yamhill ordinary commercial access road width | um |
+| blowerPath | 2025 OEESC | Eligibility of the selected air leakage review route | determination |
+| blowerProvider | 2025 OEESC | Independence of the test provider | determination |
+| blowerRate | 2025 OEESC | Reported test flow and normalized leakage under the measured route | determination |
+| blowerRepairs | 2025 OEESC | Inspection, sealing and reporting after intermediate test results | determination |
+| barrierReview | 2025 OEESC | Design and field verification of the continuous air barrier | determination |
+| blowerRecords | 2025 OEESC | Certification, owner delivery, retention and deferred test plan | determination |
+| creditBase | 2025 OEESC | Entered base credits against the weighted area and permit schedule | determination |
+| creditAdditions | 2025 OEESC | Additional credits for the selected Oregon exceptions | determination |
+| creditTotal | 2025 OEESC | Sum of the entered base and additional credits | determination |
+| creditAchievement | 2025 OEESC | Weighted eligible credit schedule against the recalculated project requirement | determination |
+| creditLocations | 2025 OEESC | Plan references for the selected measures | determination |
+| deferredCredits | 2025 OEESC | Documentation of credit obligations for deferred work | determination |
+| creditSoftware | 2025 OEESC | Oregon software settings for the renewable election | determination |
 | energyVentilationBasis | 2025 OEESC | Oregon ventilation reference in the energy review | determination |
 | energyElectricalBasis | 2025 OEESC | Electrical reference in the Oregon energy review | determination |
 | spaceApproval | 2025 OEESC | Official approval of a semiheated or unconditioned designation | determination |
@@ -443,6 +456,18 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | alteredCapacity | 2025 OSSC (April 2026) | Remaining gravity capacity after an alteration reduces an existing member's capacity | determination |
 | gravityLoad | 2025 OSSC (April 2026) | Proposed design gravity force on one existing element | N |
 | roofLayerWeight | 2025 OSSC (April 2026) | Second covering weight, exception cap only | milli-lb/ft2 |
+
+For [energy forms and blower door tests](Oregon/Building/README.md#energy-forms-and-blower-door-tests)
+use `energyFormReview` from [EnergyForms.lean](Oregon/Building/EnergyForms.lean).
+This synthetic submission double counts monitoring. The notice explains
+how to correct the entry and links to the form instructions. Use
+`buildingReport` to inspect the recalculated `additionalMilliCredits`.
+Check the arithmetic and actual earned credits separately with
+`creditTotal` and `creditAchievement`.
+
+```json
+{"action":"buildingNotice","facts":[{"rule":"creditAdditions","subject":"Building A","edition":"2025 OEESC","unit":"determination","evidenceRef":"Private review","scopeConfirmed":true,"exceptionsCleared":true,"coverageConfirmed":true,"energyFormReview":{"recordRef":"Private schedule","recordConfirmed":true,"inventoryConfirmed":true,"outlet":true,"electrical":true,"whole":true,"extraMilliCredits":9000}}]}
+```
 
 For [envelope and project energy checks](Oregon/Building/README.md#envelope-and-project-energy-checks)
 use `energyProjectReview` from [EnergyProject.lean](Oregon/Building/EnergyProject.lean).

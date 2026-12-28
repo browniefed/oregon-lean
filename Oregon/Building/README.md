@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 219 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 232 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and five additional checks on supplied facts. | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -2079,6 +2079,93 @@ E301.5(a) starts on page 4 and continues on page 5. Entries marked
 `partial` link to selected experimental rules. A `source-locator`
 is a reference for further review. Counts include parent headings and
 do not measure coverage of the underlying standards.
+
+### Energy forms and blower door tests
+
+Run the [mixed-use IFC](../../tools/fixtures/building/energy-forms.ifc) with
+its [manifest](../../tools/fixtures/building/energy-forms.json).
+
+```sh
+dist/ifc-env/bin/python tools/building_ifc.py tools/fixtures/building/energy-forms.ifc tools/fixtures/building/energy-forms.json --qualitative
+```
+
+The synthetic building needs review of its leakage result. The correction
+report has reached the official but has yet to reach the owner. The credit
+subtotal counts monitoring twice. The entered total adds up, yet eligible
+measures earn 48.50 against a recalculated requirement of 48.75. One
+portion also lacks verified plan locations. Use `--findings-only` for
+the numbers. The default trace includes private identifiers.
+
+[EnergyForms.lean](EnergyForms.lean) checks entries on the Oregon
+[leakage form](https://www.oregon.gov/bcd/codes-stand/Documents/oeesc-blower-door.pdf),
+[compliance form](https://www.oregon.gov/bcd/codes-stand/Documents/oeesc-compliance-form.pdf),
+[instructions](https://www.oregon.gov/bcd/codes-stand/Documents/oeesc-compliance-form-instructions.pdf#page=2)
+and [credit checklist](https://www.oregon.gov/bcd/codes-stand/Documents/oeesc-supp-energy-credit.pdf#page=2).
+Find page links and unresolved issues with `buildingInventory`, discipline
+`energy`, prefix `Form `. Check the governing edition and amendments
+independently. The checks assume a reviewer has established applicability,
+including size exemptions, manufacturing areas, alternate compliance
+paths and the treatment of small secondary uses. They cannot certify
+field work, measure eligibility or final acceptance.
+
+**Evidence.** Use `energyFormReviews.air` and/or `energyFormReviews.credits`,
+each keyed by IfcBuilding GlobalId. Both use the model hash and
+`coverageConfirmed`. Each entry needs `edition` of `2025 OEESC`, `source`,
+`scopeConfirmed`, `exceptionsCleared`, `inventoryConfirmed`, `recordConfirmed`
+and a private `recordRef` matching the occurrence property sets' `RecordRef`
+(IfcIdentifier). Use IfcLabel for choices, IfcBoolean for reviewed
+decisions, IfcInteger for scaled numbers and IfcQuantityArea for areas
+in square metres or square millimetres. The IFC properties are a project
+convention. Missing values are unknown. For direct JSON, use
+`energyFormReview` with the lower camel case fields in the Lean record.
+
+**Air.** Set `OregonAirForm.Path` to `measured` or `barrier`. The latter
+uses the storey inventory and `OregonEnergyAreas` below to check gross
+conditioned area. An interval straddling 10,000 ft² needs review. Provider
+independence, the design and inspections, and the certified record and
+delivery have separate findings. Check deferred testing against a
+completion plan.
+
+For measurements, confirm `ApprovedProcedure` and `areaBasisConfirmed`.
+Supply the following `OregonLeakageAreas` quantities and
+`OregonBlowerDoor` test prefixes for the chosen `Mode`.
+
+| Mode | Envelope quantities | Test prefixes |
+| --- | --- | --- |
+| `conditioned` | Exterior | Test |
+| `semiheated` | Semi | Test |
+| `separate` | Exterior and Semi | Exterior and Semi, in that order |
+| `combined` | Exterior plus Semi less Separating | Test |
+
+Each prefix needs `.PressurePa`, `.FlowMilliCfm` and `.RateMicroCfmFt2`.
+In the manifest, supply `areaErrorsUm2` by quantity and `testErrors` by
+prefix for both flow and normalized rate. Lean checks both intervals
+against the envelope area at 75 Pa. Inconsistent readings or uncertain
+boundaries need review. A rate over 0.35 through 0.45 cfm/ft² opens a
+separate check of detection, sealing, inspection and reporting. Completing
+that check leaves the rate under review. Keep the vestibule exception
+separate.
+
+**Credits.** Use `OregonCreditForm` for climate zone, exception elections,
+entries in thousandths of a credit, deferred documentation and COMcheck
+settings. `OnSite` means the project seeks credit for on-site renewables.
+The form checks use `ExceptionSetting` values `none`, `roofEquipment` or
+`other` and a separate `R01Selected` flag. Confirm the schedule with
+`scheduleConfirmed`. List leaf IfcSpace IDs in `portions` with `current`
+and, for combined permits, `prior` measure codes. Space
+`OregonCreditArea.GrossFloorArea` quantities must sum exactly to each
+storey's gross area. Supply the storey manifest as below.
+
+Use `OregonCreditPortion` for `UseType`, `Stage`, `LocationsVerified`,
+`Current.<code>` and any `Prior.<code>` amounts in thousandths.
+Classify each portion as `ordinary`, `centralShell`, `otherShell`,
+`buildOutGeneration`, `buildOutServed`, `combinedPermits`, `substantial`,
+`unconditioned`, `semiheated` or `parking`. Shells need `PermanentOnly`
+confirmed. The last three use the Other row. Lean filters excluded prior
+measures, weights each portion by gross area and counts the monitoring
+addition once. It compares exact products before rounding displayed
+totals. Fractional thousandths on the base entry need review. A reviewer
+must verify stage, award amounts and any overlap between permits.
 
 ### Envelope and project energy checks
 

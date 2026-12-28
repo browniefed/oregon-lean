@@ -192,6 +192,277 @@ class Building(unittest.TestCase):
                 )
         self.assertEqual(statuses(cases), expected)
 
+    def test_energy_forms(self):
+        from itertools import product
+
+        outside = "inapplicable"
+        unit = 304800**2
+        cases, expected = [], []
+
+        def point(value, error=0):
+            return {"value": value, "error": error}
+
+        def sample(rate, area=1000, error=0):
+            return {
+                "pressurePa": 75,
+                "flowMilliCfm": point(rate * area // 1000, error),
+                "reportedMicroCfmFt2": point(rate, error),
+            }
+
+        base = {
+            "recordRef": "PRIVATE",
+            "recordConfirmed": True,
+            "inventoryConfirmed": True,
+            "path": "measured",
+            "mode": "conditioned",
+            "areaBasisConfirmed": True,
+            "exteriorUm2": point(1000 * unit),
+            "approvedProcedure": True,
+            "samples": [sample(350000)],
+            "tracer": True,
+            "pressurized": True,
+            "visual": True,
+            "sealed": True,
+            "nondestructive": True,
+            "submittedOfficial": True,
+            "submittedOwner": True,
+            "scheduleConfirmed": True,
+            "climateZone": "4C",
+            "electrical": False,
+            "whole": False,
+            "outlet": False,
+        }
+
+        def add(rule, state, **updates):
+            cases.append(
+                {
+                    "rule": rule,
+                    "subject": "PRIVATE",
+                    "evidenceRef": "PRIVATE",
+                    "scopeConfirmed": True,
+                    "exceptionsCleared": True,
+                    "coverageConfirmed": True,
+                    "edition": "2025 OEESC",
+                    "unit": "determination",
+                    "measured": 1,
+                    "uncertainty": 0,
+                    "energyFormReview": dict(base, **updates),
+                }
+            )
+            expected.append(state)
+
+        for area, error, state in [
+            (9999, 0, FAIL),
+            (10000, 0, MET),
+            (10000, 1, REVIEW),
+            (10001, unit, MET),
+        ]:
+            add(
+                "blowerPath",
+                state,
+                path="barrier",
+                floors=[
+                    {
+                        "gross": point(12000 * unit),
+                        "conditioned": point(area * unit, error),
+                    }
+                ],
+            )
+        add("blowerPath", MISSING, path="barrier")
+        add("blowerProvider", FAIL, independent=False)
+        add(
+            "barrierReview",
+            MET,
+            path="barrier",
+            design=True,
+            planLocation=True,
+            inspections=True,
+            accessible=True,
+        )
+        for rate, error, state, follow in [
+            (349999, 1, MET, outside),
+            (350000, 0, MET, outside),
+            (350000, 1, REVIEW, REVIEW),
+            (350001, 0, REVIEW, MET),
+            (450000, 0, REVIEW, MET),
+            (450000, 1, REVIEW, REVIEW),
+            (450001, 0, FAIL, outside),
+        ]:
+            add("blowerRate", state, samples=[sample(rate, error=error)])
+            add("blowerRepairs", follow, samples=[sample(rate, error=error)])
+        add("blowerRate", MISSING, areaBasisConfirmed=False)
+        add("blowerRate", MISSING, inventoryConfirmed=False)
+        add("blowerRate", REVIEW, approvedProcedure=False)
+        add("blowerRate", REVIEW, samples=[dict(sample(350000), pressurePa=50)])
+        add(
+            "blowerRate",
+            REVIEW,
+            samples=[dict(sample(350000), flowMilliCfm=point(100000))],
+        )
+        add("blowerRate", REVIEW, exteriorUm2=point(1000 * unit, 1))
+        add("blowerRate", MET, mode="semiheated", semiUm2=point(1000 * unit))
+        add(
+            "blowerRate",
+            MISSING,
+            mode="combined",
+            semiUm2=point(unit),
+            separatingUm2=point(unit + 1),
+        )
+        for second, status in [(350000, MET), (350001, REVIEW), (450001, FAIL)]:
+            add(
+                "blowerRate",
+                status,
+                mode="separate",
+                semiUm2=point(2000 * unit),
+                samples=[sample(300000), sample(second, 2000)],
+            )
+        add("blowerRate", MISSING, mode="separate", semiUm2=point(2000 * unit))
+        for tracer, infrared, state in [
+            (False, True, MET),
+            (False, False, FAIL),
+            (False, None, MISSING),
+        ]:
+            add(
+                "blowerRepairs",
+                state,
+                samples=[sample(400000)],
+                tracer=tracer,
+                infrared=infrared,
+            )
+        for plan, state in [(None, MISSING), (False, FAIL), (True, MET)]:
+            add(
+                "blowerRecords",
+                state,
+                deferredTest=True,
+                completionPlan=plan,
+                signedDated=True,
+                documented=True,
+                delivered=True,
+                retained=True,
+            )
+
+        for outlet, electrical, whole in product((True, False), repeat=3):
+            amount = 5000 * int(outlet) + 2000 * int(electrical or whole)
+            add(
+                "creditAdditions",
+                MET,
+                outlet=outlet,
+                electrical=electrical,
+                whole=whole,
+                extraMilliCredits=amount,
+            )
+        add(
+            "creditTotal",
+            FAIL,
+            baseMilliCredits=43000,
+            extraMilliCredits=7000,
+            totalMilliCredits=49999,
+        )
+        add(
+            "deferredCredits",
+            FAIL,
+            deferred=True,
+            onPlans=False,
+            approvedAttachment=False,
+        )
+        add("deferredCredits", MET, deferred=True, onPlans=True)
+        add("deferredCredits", outside, deferred=False)
+        for renewable, setting, selected, state in [
+            (True, "none", True, MET),
+            (False, "roofEquipment", False, MET),
+            (True, "roofEquipment", True, FAIL),
+            (False, "other", False, FAIL),
+            (True, "none", None, MISSING),
+        ]:
+            add(
+                "creditSoftware",
+                state,
+                comcheck=True,
+                onSite=renewable,
+                exceptionSetting=setting,
+                r01Selected=selected,
+            )
+
+        def measure(code, amount):
+            return {"code": code, "milliCredits": amount}
+
+        office = {
+            "stage": "ordinary",
+            "areaUm2": unit,
+            "useType": "Office",
+            "current": [measure("H01", 43000)],
+        }
+        for stage, required in [
+            ("ordinary", 43000),
+            ("centralShell", 21500),
+            ("otherShell", 14190),
+            ("buildOutGeneration", 21500),
+            ("buildOutServed", 10750),
+            ("substantial", 21500),
+            ("parking", 11500),
+            ("semiheated", 11500),
+            ("unconditioned", 11500),
+        ]:
+            use = "Other" if required == 11500 else "Office"
+            for delta, state in [(0, MET), (-1, FAIL)]:
+                add(
+                    "creditAchievement",
+                    state,
+                    portions=[
+                        dict(
+                            office,
+                            stage=stage,
+                            useType=use,
+                            permanentOnly=True,
+                            current=[measure("W01", required + delta)],
+                        )
+                    ],
+                )
+        add(
+            "creditBase",
+            MISSING,
+            portions=[dict(office, stage="otherShell", permanentOnly=False)],
+        )
+        add(
+            "creditBase",
+            REVIEW,
+            baseMilliCredits=39667,
+            portions=[office, dict(office, areaUm2=2 * unit, useType="Retail")],
+        )
+        add("creditAchievement", MISSING, scheduleConfirmed=False, portions=[office])
+        add(
+            "creditAchievement",
+            MISSING,
+            portions=[dict(office, current=office["current"] * 2)],
+        )
+        add(
+            "creditAchievement",
+            MISSING,
+            portions=[dict(office, current=[measure("X99", 43000)])],
+        )
+        for code in ("L02", "L03", "L04", "L05", "L06", "G01", "G02", "G03", "H03"):
+            part = dict(
+                office,
+                stage="combinedPermits",
+                current=[measure("H01", 41000)],
+                prior=[measure(code, 2000)],
+            )
+            add(
+                "creditAchievement",
+                MET if code in ("G03", "H03") else FAIL,
+                portions=[part],
+            )
+        self.assertEqual(statuses(cases), expected)
+
+    def test_energy_form_inventory(self):
+        entries = query(
+            {"action": "buildingInventory", "discipline": "energy", "prefix": "Form "}
+        )["locators"]
+        self.assertEqual(len(entries), 13)
+        self.assertEqual(len({r["sha256"] for r in entries}), 4)
+        self.assertTrue(all(r["gap"] and r["scope"] == "partial" for r in entries))
+        self.assertEqual(len({r["rules"][0] for r in entries}), 13)
+
     def test_energy_project(self):
         from fractions import Fraction
         from itertools import product
@@ -5303,7 +5574,7 @@ class Building(unittest.TestCase):
             registry = [
                 row for row in csv.DictReader(f) if row["status"] == "experimental"
             ]
-        self.assertEqual(len(registry), 219)
+        self.assertEqual(len(registry), 232)
         self.assertEqual(set(ADVICE), {r["rule"] for r in registry})
         examples = [{"rule": row["rule"], "subject": "inventory"} for row in registry]
         result = query({"action": "building", "facts": examples})
@@ -5373,6 +5644,7 @@ class Building(unittest.TestCase):
             finding["spec"]["interfaceIssues"] = ["PRIVATE_MARKER"]
             finding["spec"]["retrofitIssue"] = "PRIVATE_MARKER"
             finding["spec"]["garageIssues"] = ["PRIVATE_MARKER"]
+            finding["spec"]["energyForm"] = {"issues": ["PRIVATE_MARKER"]}
         notices = notices_only(decision)
         self.assertNotIn("PRIVATE_MARKER", json.dumps(notices))
         self.assertNotIn("123456789", json.dumps(notices))
@@ -8052,6 +8324,94 @@ END-""",
         self.assertEqual(
             statuses(cases), [MET, REVIEW, FAIL, FAIL, MISSING, MISSING, MET, MISSING]
         )
+
+    def test_ifc_energy_forms(self):
+        path = DATA / "energy-forms.ifc"
+        src = path.read_text()
+        self.manifest = json.loads(path.with_suffix(".json").read_text())
+        outside = "inapplicable"
+        for qualitative in (True, False):
+            result = review(
+                path,
+                self.manifest,
+                qualitative=qualitative,
+                findings_only=not qualitative,
+            )
+            rows = result["findings"]
+            self.assertEqual(
+                [r["status"] for r in rows],
+                [
+                    MET,
+                    MET,
+                    REVIEW,
+                    FAIL,
+                    outside,
+                    MET,
+                    MET,
+                    FAIL,
+                    MET,
+                    FAIL,
+                    FAIL,
+                    MET,
+                    outside,
+                ],
+            )
+            self.assertIn("owner", rows[3]["why"])
+            self.assertNotIn("PRIVATE", json.dumps(result))
+            self.assertNotIn(PANEL, json.dumps(result))
+            if qualitative:
+                self.assertNotRegex(
+                    json.dumps(result),
+                    r"envelopeUm2|MilliCredits|400000|41750|50750|flowsMilliCfm|H01|owner submission",
+                )
+            else:
+                self.assertEqual(rows[3]["envelopeUm2"][0]["value"], 10000 * 304800**2)
+                self.assertEqual(rows[6]["expectedBaseMilliCredits"], 41750)
+                self.assertEqual(rows[7]["additionalMilliCredits"], 7000)
+                self.assertEqual(rows[8]["enteredSumMilliCredits"], 50750)
+                self.assertEqual(rows[9]["shortfallMilliCredits"], 250)
+                self.assertEqual(rows[9]["earnedFloorMilliCredits"], 48500)
+                self.assertEqual(rows[9]["requiredCeilingMilliCredits"], 48750)
+        cases, expected = [], []
+
+        def check(index, state, old=None, new=None):
+            if old:
+                self.assertIn(old, src)
+            qs, _ = self.changed(src.replace(old, new) if old else src)
+            cases.append(qs[index])
+            expected.append(state)
+
+        check(0, MET, "IFCLABEL('measured')", "IFCLABEL('barrier')")
+        check(4, FAIL, "IFCLABEL('measured')", "IFCLABEL('barrier')")
+        check(2, REVIEW, "IFCINTEGER(75)", "IFCINTEGER(50)")
+        check(
+            3,
+            MET,
+            "'SubmittedOwner',$,IFCBOOLEAN(.F.)",
+            "'SubmittedOwner',$,IFCBOOLEAN(.T.)",
+        )
+        check(2, MISSING, "92.90304000", "300.0")
+        check(2, MISSING, "'Test.FlowMilliCfm'", "'Test.WrongUnit'")
+        check(2, REVIEW, "IFCINTEGER(4000000)", "IFCINTEGER(3000000)")
+        check(6, MISSING, "696.77280000", "696.0")
+        check(7, MET, "IFCINTEGER(9000)", "IFCINTEGER(7000)")
+        check(8, FAIL, "IFCINTEGER(9000)", "IFCINTEGER(7000)")
+        check(9, MET, "IFCINTEGER(44000)", "IFCINTEGER(45000)")
+        check(9, MISSING, "'Current.H01'", "'Current.H02'")
+        check(
+            10,
+            MET,
+            "'LocationsVerified',$,IFCBOOLEAN(.F.)",
+            "'LocationsVerified',$,IFCBOOLEAN(.T.)",
+        )
+        groups = self.manifest["energyFormReviews"]
+        groups["air"][PANEL]["areaErrorsUm2"].pop("Separating")
+        check(2, MISSING)
+        check(5, MET)
+        groups["credits"][PANEL]["portions"].pop(str(16).zfill(22))
+        check(9, MISSING)
+        check(8, MET)
+        self.assertEqual(statuses(cases), expected)
 
     def test_ifc_energy_project(self):
         path = DATA / "energy-project.ifc"

@@ -1266,6 +1266,281 @@ def distribution_system(space, system_id, kinds, expected, trace):
     return system, members, len(served)
 
 
+ENERGY_FORMS = {
+    "air": (
+        "OregonAirForm",
+        (
+            "blowerPath",
+            "blowerProvider",
+            "blowerRate",
+            "blowerRepairs",
+            "barrierReview",
+            "blowerRecords",
+        ),
+        {
+            "Path": "IfcLabel",
+            "Mode": "IfcLabel",
+            **dict.fromkeys(
+                (
+                    "Independent",
+                    "ApprovedProcedure",
+                    "Tracer",
+                    "Infrared",
+                    "Pressurized",
+                    "Visual",
+                    "Sealed",
+                    "Nondestructive",
+                    "SubmittedOfficial",
+                    "SubmittedOwner",
+                    "Design",
+                    "PlanLocation",
+                    "Inspections",
+                    "Accessible",
+                    "SignedDated",
+                    "Documented",
+                    "Delivered",
+                    "Retained",
+                    "DeferredTest",
+                    "CompletionPlan",
+                ),
+                "IfcBoolean",
+            ),
+        },
+    ),
+    "credits": (
+        "OregonCreditForm",
+        (
+            "creditBase",
+            "creditAdditions",
+            "creditTotal",
+            "creditAchievement",
+            "creditLocations",
+            "deferredCredits",
+            "creditSoftware",
+        ),
+        {
+            "ClimateZone": "IfcLabel",
+            "ExceptionSetting": "IfcLabel",
+            **dict.fromkeys(
+                (
+                    "Outlet",
+                    "Electrical",
+                    "Whole",
+                    "Deferred",
+                    "OnPlans",
+                    "ApprovedAttachment",
+                    "Comcheck",
+                    "OnSite",
+                    "R01Selected",
+                ),
+                "IfcBoolean",
+            ),
+            **dict.fromkeys(
+                ("BaseMilliCredits", "ExtraMilliCredits", "TotalMilliCredits"),
+                "IfcInteger",
+            ),
+        },
+    ),
+}
+
+
+def air_samples(building, project, mode, a, trace):
+    groups = {
+        "conditioned": ["Exterior"],
+        "semiheated": ["Semi"],
+        "separate": ["Exterior", "Semi"],
+        "combined": ["Exterior", "Semi", "Separating"],
+    }[mode]
+    definition = occurrence_set(building, "OregonLeakageAreas", "IfcElementQuantity")
+    detail = trace["areas"] = {"definition": definition.GlobalId}
+    values = named_values(definition.Quantities)
+    errors = a["areaErrorsUm2"]
+    require(
+        isinstance(errors, dict) and set(errors) == set(values) == set(groups),
+        "verify envelope area schedule",
+    )
+    data = {}
+    for name, q in values.items():
+        require(q.is_a("IfcQuantityArea"), "verify the envelope area quantity")
+        value = si_quantity(
+            q,
+            project,
+            "AREAUNIT",
+            "SQUARE_METRE",
+            {None: 10**12, "MILLI": 10**6},
+            allow_zero=name == "Separating",
+        )
+        data[name.lower() + "Um2"] = energy_point(value, errors[name])
+        detail[name] = q.id()
+    names = groups if mode == "separate" else ["Test"]
+    types = {
+        n + "." + k: "IfcInteger"
+        for n in names
+        for k in ("PressurePa", "FlowMilliCfm", "RateMicroCfmFt2")
+    }
+    fields, _ = inspection_record(
+        building,
+        "OregonBlowerDoor",
+        a["recordRef"],
+        types,
+        trace.setdefault("test", {}),
+    )
+    require(
+        len(fields) == len(types)
+        and isinstance(a["testErrors"], dict)
+        and set(a["testErrors"]) == set(names),
+        "reconcile all readings and test errors",
+    )
+    samples = []
+    for name in names:
+        stem = name.lower() + "."
+        point = a["testErrors"][name]
+        samples.append(
+            {
+                "pressurePa": fields[stem + "PressurePa"],
+                "flowMilliCfm": energy_point(
+                    fields[stem + "FlowMilliCfm"], point["FlowMilliCfm"]
+                ),
+                "reportedMicroCfmFt2": energy_point(
+                    fields[stem + "RateMicroCfmFt2"], point["RateMicroCfmFt2"]
+                ),
+            }
+        )
+    data.update(samples=samples, areaBasisConfirmed=a.get("areaBasisConfirmed"))
+    return data
+
+
+def credit_portion(space, project, ref, entry, trace):
+    require(
+        space.is_a("IfcSpace")
+        and len(space.Decomposes) == 1
+        and not space.IsDecomposedBy
+        and not space.IsNestedBy
+        and not space.Nests,
+        "verify one leaf space per credit portion",
+    )
+    definition = occurrence_set(space, "OregonCreditArea", "IfcElementQuantity")
+    (q,) = definition.Quantities
+    require(
+        q.is_a("IfcQuantityArea") and q.Name == "GrossFloorArea",
+        "verify gross area quantity",
+    )
+    area = si_quantity(
+        q, project, "AREAUNIT", "SQUARE_METRE", {None: 10**12, "MILLI": 10**6}
+    )
+    require(area == int(area), "verify exact area used in the credit schedule")
+    trace.update(areaDefinition=definition.GlobalId, areaStep=q.id())
+    types = {
+        "UseType": "IfcLabel",
+        "Stage": "IfcLabel",
+        "LocationsVerified": "IfcBoolean",
+        "PermanentOnly": "IfcBoolean",
+    }
+    require(
+        isinstance(entry, dict)
+        and "current" in entry
+        and set(entry) <= {"current", "prior"},
+        "identify the permit schedules",
+    )
+    for key, measures in entry.items():
+        require(
+            isinstance(measures, list)
+            and all(isinstance(m, str) and len(m) == 3 for m in measures)
+            and len(set(measures)) == len(measures),
+            "verify unique measure identifiers",
+        )
+        for code in measures:
+            types[key.capitalize() + "." + code] = "IfcInteger"
+    r, _ = inspection_record(space, "OregonCreditPortion", ref, types, trace)
+    require("useType" in r and "stage" in r, "identify portion use and permit basis")
+    for key, measures in entry.items():
+        r[key] = [
+            {"code": code, "milliCredits": r.pop(key + "." + code)} for code in measures
+        ]
+    r["areaUm2"] = int(area)
+    return r
+
+
+def credit_portions(building, project, products, a, trace):
+    floors = project_floors(building, project, products, a, trace)
+    entries = a["portions"]
+    require(
+        isinstance(entries, dict) and entries, "identify the complete credit schedule"
+    )
+    seen = set()
+    portions = []
+    for guid, floor in zip(sorted(a["stories"]), floors):
+        spaces = [
+            s for rel in products[guid].IsDecomposedBy for s in rel.RelatedObjects
+        ]
+        subtotal = 0
+        for space in spaces:
+            key = space.GlobalId
+            require(
+                key in entries and key not in seen, "reconcile each space exactly once"
+            )
+            seen.add(key)
+            detail = trace.setdefault("portions", {}).setdefault(key, {"storey": guid})
+            portion = credit_portion(
+                space, project, a["recordRef"], entries[key], detail
+            )
+            portions.append(portion)
+            subtotal += portion["areaUm2"]
+        require(
+            floor["gross"] == {"value": subtotal, "error": 0},
+            "reconcile exact portion and storey gross areas",
+        )
+    require(seen == set(entries), "reconcile all project credit portions")
+    return portions
+
+
+def energy_form_reviews(entries, project, products, confirmed):
+    require(
+        isinstance(entries, dict) and set(entries) <= ENERGY_FORMS.keys(),
+        "unknown energy form profile",
+    )
+    facts, details = [], {}
+    for profile, (pset, rules, types) in ENERGY_FORMS.items():
+        if profile not in entries:
+            continue
+        group = entries[profile]
+        require(isinstance(group, dict) and group, "identify the building on the form")
+        details[profile] = {}
+        for guid, a in sorted(group.items()):
+            building = products.get(guid)
+            require(
+                building is not None
+                and building.is_a("IfcBuilding")
+                and isinstance(a, dict),
+                "verify the building identity",
+            )
+            trace = details[profile][guid] = {}
+            r = {}
+            try:
+                r, _ = inspection_record(building, pset, a["recordRef"], types, trace)
+                if profile == "credits":
+                    r["portions"] = credit_portions(
+                        building, project, products, a, trace
+                    )
+                    r["scheduleConfirmed"] = a.get("scheduleConfirmed")
+                elif r.get("path") == "barrier":
+                    r["floors"] = project_floors(building, project, products, a, trace)
+                elif r.get("path") == "measured":
+                    r.update(air_samples(building, project, r["mode"], a, trace))
+            except VENTILATION_ERRORS as exc:
+                trace["problem"] = str(exc)
+            r.update(
+                recordRef=a.get("recordRef"),
+                recordConfirmed=a.get("recordConfirmed"),
+                inventoryConfirmed=a.get("inventoryConfirmed"),
+            )
+            for rule in rules:
+                fact = base_fact(a, guid, rule, "determination", confirmed)
+                fact["energyFormReview"] = r
+                facts.append(fact)
+    return facts, details
+
+
 PROJECT_ENERGY_PROFILES = {
     "references": (
         "OregonEnergyReferences",
@@ -6943,6 +7218,7 @@ def extract(path, assertions):
         or rooms
         or assertions.get("adaFacilities")
         or assertions.get("adaAisles")
+        or assertions.get("energyFormReviews")
         or assertions.get("energyProjectReviews")
         or assertions.get("lightingReviews")
         or assertions.get("energySystemReviews")
@@ -7098,6 +7374,10 @@ def extract(path, assertions):
         assertions.get("energyHVACReviews", {}), model, by_id, scale, context, confirmed
     )
     facts.extend(energy)
+    forms, form_details = energy_form_reviews(
+        assertions.get("energyFormReviews", {}), project, by_id, confirmed
+    )
+    facts.extend(forms)
     project_energy, project_details = project_energy_reviews(
         assertions.get("energyProjectReviews", {}),
         model,
@@ -7301,6 +7581,7 @@ def extract(path, assertions):
         "sleepingLofts": loft_details,
         "mechanicalRecords": record_details,
         "equipmentReviews": inspection_details,
+        "energyFormReviews": form_details,
         "energyProjectReviews": project_details,
         "lightingReviews": lighting_details,
         "energySystemReviews": energy_system_details,

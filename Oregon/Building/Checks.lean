@@ -10,6 +10,7 @@ import Oregon.Building.ServiceAccess
 import Oregon.Building.Interfaces
 import Oregon.Building.Repair
 import Oregon.Building.EnergyHVAC
+import Oregon.Building.EnergyForms
 import Oregon.Building.EnergyProject
 import Oregon.Building.EnergyLighting
 import Oregon.Building.EnergySystems
@@ -70,6 +71,10 @@ inductive Rule where
   | parkingCount | parkingVanCount | parkingReservedCount
   | parkingAisleWidth | parkingAisleSide | parkingIntrusions
   | snowRepair | criticalRepair | gravityRetrofit | alteredCapacity
+  | blowerPath | blowerProvider | blowerRate | blowerRepairs
+  | barrierReview | blowerRecords | creditBase | creditAdditions
+  | creditTotal | creditAchievement | creditLocations | deferredCredits
+  | creditSoftware
   | energyVentilationBasis | energyElectricalBasis | spaceApproval | radiantClassification
   | leakageException | leakageSubmission | compressedAirBasis | renewableBasis
   | onSiteBasis | creditAdjustmentBasis | renewableMinimum | renewableCredit
@@ -607,6 +612,45 @@ def spec : Rule → Spec
     "Vertical clearance over a straight Yamhill commercial fire access route, customary basis",
     "Width, local modifications, special apparatus, turns and alternative approvals",
     "um", inches 162, false⟩
+  | .blowerPath => ⟨"2025 OEESC", "Form leakage route",
+    "Eligibility of the selected air leakage review route",
+    "Technical performance and separate exceptions", "determination", 1, false⟩
+  | .blowerProvider => ⟨"2025 OEESC", "Form leakage provider",
+    "Independence of the test provider",
+    "Provider credentials and quality of the field test", "determination", 1, false⟩
+  | .blowerRate => ⟨"2025 OEESC", "Form leakage Part I",
+    "Reported test flow and normalized leakage under the measured route",
+    "Final acceptance, exceptions and separate vestibule criterion", "determination", 1, false⟩
+  | .blowerRepairs => ⟨"2025 OEESC", "Form leakage Part IB",
+    "Inspection, sealing and reporting after intermediate test results",
+    "Independent acceptance and underlying test procedure", "determination", 1, false⟩
+  | .barrierReview => ⟨"2025 OEESC", "Form leakage Part II",
+    "Design and field verification of the continuous air barrier",
+    "Route eligibility and as-built performance", "determination", 1, false⟩
+  | .blowerRecords => ⟨"2025 OEESC", "Form leakage certification",
+    "Certification, owner delivery, retention and deferred test plan",
+    "Independent validation of the test results", "determination", 1, false⟩
+  | .creditBase => ⟨"2025 OEESC", "Form supplementary credits, 11.5.1",
+    "Entered base credits against the weighted area and permit schedule",
+    "Eligibility, special exceptions, classification and rounding permission", "determination", 1, false⟩
+  | .creditAdditions => ⟨"2025 OEESC", "Form instructions, Part I line 2",
+    "Additional credits for the selected Oregon exceptions",
+    "Underlying exception eligibility and base credits", "determination", 1, false⟩
+  | .creditTotal => ⟨"2025 OEESC", "Form credits, Part I line 3",
+    "Sum of the entered base and additional credits",
+    "Independent validation of the inputs and achieved measures", "determination", 1, false⟩
+  | .creditAchievement => ⟨"2025 OEESC", "Form supplementary credits, total and 11.5.1",
+    "Weighted eligible credit schedule against the recalculated project requirement",
+    "Independent verification of measures, permits and prorating", "determination", 1, false⟩
+  | .creditLocations => ⟨"2025 OEESC", "Form supplementary credits, plan locations",
+    "Plan references for the selected measures",
+    "Independent verification of the design and measure eligibility", "determination", 1, false⟩
+  | .deferredCredits => ⟨"2025 OEESC", "Form deferred submittals",
+    "Documentation of credit obligations for deferred work",
+    "Eligibility and details of deferred measures", "determination", 1, false⟩
+  | .creditSoftware => ⟨"2025 OEESC", "Form instructions, COMcheck-Web",
+    "Oregon software settings for the renewable election",
+    "Actual roof coverage, award eligibility and software calculations", "determination", 1, false⟩
   | .energyVentilationBasis => ⟨"2025 OEESC", "E301.1.1",
     "Oregon ventilation reference in the energy review",
     "Separate modifications and actual ventilation performance", "determination", 1, false⟩
@@ -863,6 +907,7 @@ structure Facts where
   probeUm : Option Nat := none
   adaFacility : Option ADA.Facility := none
   adaBay : Option ADA.Bay := none
+  energyFormReview : Option EnergyForms.Record := none
   energyProjectReview : Option EnergyProject.Record := none
   lightingReview : Option EnergyLighting.Record := none
   energySystemReview : Option EnergySystems.Record := none
@@ -1266,6 +1311,29 @@ def adaFacts (f : Facts) : Facts :=
     | .adaSignHeight => b.signErrorUm
     | _ => some 0
   { f with measured := n, uncertainty := e }
+
+def Rule.energyFormKind : Rule → Option EnergyForms.Check
+  | .blowerPath => some .path
+  | .blowerProvider => some .provider
+  | .blowerRate => some .rate
+  | .blowerRepairs => some .repairs
+  | .barrierReview => some .barrier
+  | .blowerRecords => some .records
+  | .creditBase => some .base
+  | .creditAdditions => some .extra
+  | .creditTotal => some .total
+  | .creditAchievement => some .earned
+  | .creditLocations => some .entries
+  | .deferredCredits => some .deferred
+  | .creditSoftware => some .software
+  | _ => none
+
+def energyFormResult (f : Facts) : Option Equipment.Finding := do
+  EnergyForms.evaluate energyCredits (← f.rule.energyFormKind) (← f.energyFormReview)
+
+def energyFormFacts (f : Facts) : Facts :=
+  if f.rule.energyFormKind.isNone then f
+  else { f with measured := (energyFormResult f).bind Equipment.Finding.value, uncertainty := some 0 }
 
 def Rule.energyProjectKind : Rule → Option EnergyProject.Check
   | .energyVentilationBasis => some .ventilation
@@ -2427,6 +2495,19 @@ def adaStop (f : Facts) : Option (Stop × String) := Id.run do
     return some (.review, "Use values derived from the federal survey.")
   return none
 
+def energyFormStop (f : Facts) : Option (Stop × String) := Id.run do
+  if f.rule.energyFormKind.isNone then return none
+  if f.coverageConfirmed != some true then
+    return some (.missing, "Verify the complete energy form inventory.")
+  match energyFormResult f with
+  | none => return some (.missing, "Complete the equipment, system and review evidence for this check.")
+  | some (.outside reason) => return some (.outside, reason)
+  | some (.review reason) => return some (.review, reason)
+  | some result =>
+    if result.value != f.measured || f.uncertainty != some 0 then
+      return some (.review, "Use the determination derived from the energy form evidence.")
+    return none
+
 def energyProjectStop (f : Facts) : Option (Stop × String) := Id.run do
   if f.rule.energyProjectKind.isNone then return none
   if f.coverageConfirmed != some true then
@@ -2926,6 +3007,7 @@ def preflight (f : Facts) : Option (Stop × String) :=
   else if f.exceptionsCleared != some true then
     some (.review, "Possible exception or alternate method.")
   else if (adaStop f).isSome then adaStop f
+  else if (energyFormStop f).isSome then energyFormStop f
   else if (energyProjectStop f).isSome then energyProjectStop f
   else if (lightingStop f).isSome then lightingStop f
   else if (energySystemStop f).isSome then energySystemStop f
@@ -3067,12 +3149,15 @@ def report (facts : Array Facts) : Except String Json := do
     let f := interfaceFacts (accessFacts (installationFacts (locationFacts (structureFacts f))))
     let f := garageFacts (repairFacts (hydrogenFacts (guardFacts (pitFacts (elevationFacts f)))))
     let f := energyHVACFacts f
+    let f := energyFormFacts f
     let f := energyProjectFacts f
     let f := lightingFacts f
     let f := energySystemFacts f
     let (status, reason) := evaluate f
     let reason := if f.rule.energySystemKind.isSome && (status == conditionMet || status == conditionFailed) then
       ((energySystemResult f).map Equipment.Finding.reason).getD reason
+    else if f.rule.energyFormKind.isSome && (status == conditionMet || status == conditionFailed) then
+      ((energyFormResult f).map Equipment.Finding.reason).getD reason
     else if f.rule.energyProjectKind.isSome && (status == conditionMet || status == conditionFailed) then
       ((energyProjectResult f).map Equipment.Finding.reason).getD reason
     else if f.rule.lightingKind.isSome && (status == conditionMet || status == conditionFailed) then
@@ -3101,7 +3186,7 @@ def report (facts : Array Facts) : Except String Json := do
       toJson (spec f.rule) else toJson (selectedSpec f)
     let hideSurvey := (f.rule.pipeCheck || f.rule == Rule.applianceService || f.rule.elevation ||
       f.rule.pitCheck || f.rule.guardCheck || f.rule.hydrogenCheck || f.rule.recordCheck ||
-      f.rule.energyProjectKind.isSome || f.rule.lightingKind.isSome || f.rule.energySystemKind.isSome || f.rule.energyHVACKind.isSome || f.rule.garageKind.isSome || f.rule.repairCheck || f.rule.interfaceKind.isSome || f.rule.serviceAccess || f.rule.installationCheck || f.rule.locationCheck || f.rule.structureCheck || f.rule.equipmentCheck || f.rule.exitDevice || f.rule.lightRecord || f.rule.adaBay || f.rule.adaCountCheck) && (gate f).isSome
+      f.rule.energyFormKind.isSome || f.rule.energyProjectKind.isSome || f.rule.lightingKind.isSome || f.rule.energySystemKind.isSome || f.rule.energyHVACKind.isSome || f.rule.garageKind.isSome || f.rule.repairCheck || f.rule.interfaceKind.isSome || f.rule.serviceAccess || f.rule.installationCheck || f.rule.locationCheck || f.rule.structureCheck || f.rule.equipmentCheck || f.rule.exitDevice || f.rule.lightRecord || f.rule.adaBay || f.rule.adaCountCheck) && (gate f).isSome
     let metadata := if hideSurvey || ((f.rule.protection || f.rule.loftCheck || f.rule.pdxFire || f.rule.grade || f.rule == Rule.escapeOpenings) && (gate f).isSome) ||
         (cleanoutStop f).isSome || (f.rule.limited && (specialSpaceStop f).isSome) ||
         (f.rule == Rule.dedicatedHeight && (dedicatedStop f).isSome) ||
@@ -3112,6 +3197,12 @@ def report (facts : Array Facts) : Except String Json := do
         (f.rule == Rule.parkingAisleWidth && f.vanAisle.isNone) ||
         (f.rule.lotCheck && (f.lot.isNone || (parkingStop f).isSome)) then
       metadata.setObjVal! "limit" Json.null else metadata
+    let metadata := match f.rule.energyFormKind, f.energyFormReview with
+      | some k, some r =>
+        if status == conditionMet || status == conditionFailed then
+          metadata.setObjVal! "energyForm" (EnergyForms.metrics energyCredits k r)
+        else metadata
+      | _, _ => metadata
     let metadata := match f.rule.energyProjectKind, f.energyProjectReview with
       | some k, some r =>
         if status == conditionMet || status == conditionFailed then
