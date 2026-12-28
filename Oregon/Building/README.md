@@ -2,7 +2,7 @@
 
 ## Plan and status
 
-The pilot screens individual numerical conditions. It does not decide whether a
+The pilot screens individual conditions using measurements and reviewed records. It does not decide whether a
 building complies. [Lean](Checks.lean) evaluates the supplied facts. A model or
 an AI assistant can propose inputs, but review is needed for the applicable
 edition, exceptions, completeness of an export and meaning of geometry.
@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 112 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 130 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and five additional checks on supplied facts. | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -490,6 +490,87 @@ For §110.34(D), add IfcBoolean `MaintenanceSafe` from the assessment of
 exposure to live parts and other equipment during lighting service.
 The records represent human findings. IFC geometry cannot prove control
 behavior, ongoing lock use or maintenance safety.
+
+### HVAC equipment records
+
+Run the [boiler example](../../tools/fixtures/building/equipment.json)
+against the first two pages of the [2025 OMSC sample](https://shop.iccsafe.org/media/wysiwyg/material/5130L25-Sample.pdf).
+
+```sh
+dist/ifc-env/bin/python tools/building_ifc.py tools/fixtures/building/equipment.ifc tools/fixtures/building/equipment.json --findings-only
+```
+
+The synthetic file has six documented issues. The laboratory calibration
+is deficient, the plate lacks a serial identifier and operating input
+exceeds the site rating. The boiler also sits below the specified utility
+level without a protection alternative, penetrates a breakaway wall and
+has a seismic installation deficiency. Use `--qualitative` to omit the
+measurements and limits.
+
+Key `equipmentReviews` by the GlobalId of the installed equipment. The
+profile accepts IfcEnergyConversionDevice subtypes, fans, pumps,
+compressors and space heaters. Confirm that the occurrence is mechanical
+equipment within OMSC scope. An IfcUnitaryEquipment also enters the
+ordinary appliance depth workflow. Select distinct rule names in `checks`
+when the evidence covers only part of the record. Omitting that list
+requests all eighteen comparisons. Confirm scope and applicable exceptions
+for the selected set. Use separate reviews where scope differs.
+
+The project-specific IfcPropertySet `OregonEquipmentReview` belongs to the
+occurrence. Its IfcIdentifier `RecordRef` must match the manifest
+`recordRef`. Confirm that the inspected item, location and private
+documents match using `recordConfirmed`. Use IfcPropertySingleValue
+without unit overrides. Neither a type default nor an unverified property
+set establishes a field condition. For documented yes or no observations
+use IfcBoolean. Omit unknown observations. The [field types](Equipment.lean)
+map to `Group.Field` with each initial capitalized, for example
+`Program.ListedForUse` and `Plate.AgencyMark`. See the
+[IFC example](../../tools/fixtures/building/equipment.ifc).
+
+* **Listing and testing.** Confirm the ordinary use, separate refrigeration
+  path and any approved alternate under §301.7. A separate path takes the
+  ordinary listing check out of scope. Verify applicability of the labeling
+  program independently. The inspection branch requires a plant visit
+  observation only when `Program.PlantRequired` is true. Assess agency
+  independence, laboratory capability and test personnel separately.
+* **Plate.** Record presence and legibility from the inspected plate.
+  Confirm all four category flags, including combinations. For absorption
+  units resolve the control type to determine whether a minimum rating
+  must appear. Include each component identifier in the manifest array
+  `components`. Record `Component.<id>.Volts`, `.Phase`, `.Amps` and
+  `.Watts` as presence flags. Use identifiers without periods. Missing
+  current or power evidence is acceptable when the other is affirmative.
+  An incomplete ordinary electrical marking goes to review because its
+  permitted marking format needs confirmation. The electric comfort heat
+  branch checks voltage, phase and at least one of current or power.
+* **Fuel.** Confirm manufacturer suitability and any conversion record.
+  For a verified operating range at the installation altitude, set
+  `altitudeLimitsVerified` in the manifest. Use nonnegative IfcInteger
+  watts in `Fuel.MinimumW`, `Fuel.MaximumW`, `Fuel.InputW` and
+  `Fuel.ErrorW`. Supply both rated endpoints. Unknown limits or an
+  unresolved conversion cannot be inferred from a nominal heat output.
+  The interval proof applies to the reported operating input only.
+* **Flood.** Use the lowest equipment point on an upright rectangular
+  extrusion with nested cardinal placements. In the manifest provide
+  `datumOffsetUm` to add to model Z, the administrator's `utilityLevelUm`
+  in that same vertical datum and a nonnegative `bottomErrorUm` covering
+  the survey and datum alignment. All are integer micrometres. Signed
+  levels are supported. Confirm this vertical reference and the controlling
+  low point with `datumConfirmed`. The adapter increases the error bound for
+  fractional micrometres. A straddling interval requires review. Below
+  the level, verify `Site.ProtectionUsed` and, if applicable, the design
+  and installation evidence for each flood effect up to the specified
+  level. Coastal wave classification and breakaway wall use have a
+  separate check even where flood protection succeeds.
+* **Supports and repairs.** Use `Site` observations from qualified reviews
+  of vibration isolation, repairs, wind exposure and seismic loading.
+  Design and installation have distinct fields. The checks do not
+  calculate building loads, verify the underlying certificates or
+  infer wall construction from a bounding box.
+
+The [coverage register](../../audit/omsc-2025-access.csv) keeps the
+cross-references open, including source-specific alternatives, specialty
+code interfaces and independent building code determinations.
 
 ### Hood and gas test records
 

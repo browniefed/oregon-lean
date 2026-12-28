@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "sha256": "2b9ebd8e3299b6f38b2ed9c01412e937656b9456594f48f8238a5d6d69d8843d",
+  "coverageConfirmed": true,
+  "equipmentReviews": {
+    "0000000000000000000020": {
+      "edition": "2025 OMSC",
+      "source": "Synthetic equipment file",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "recordRef": "PRIVATE-BOILER-17",
+      "components": [
+        "Pump",
+        "Blower"
+      ],
+      "altitudeLimitsVerified": true,
+      "datumConfirmed": true,
+      "datumOffsetUm": 100000,
+      "bottomErrorUm": 1,
+      "utilityLevelUm": -49000
+    }
+  }
+}

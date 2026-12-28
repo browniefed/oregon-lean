@@ -250,6 +250,24 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | applianceDepth | 2025 OMSC | Control-side service depth | um |
 | applianceWidth | 2025 OMSC | Control-side service width | um |
 | applianceRouteWidth | 2025 OMSC | Continuous clear passage width | um |
+| applianceListing | 2025 OMSC | §301.7 Listing and labeling for the installed use | determination |
+| labelTesting | 2025 OMSC | §301.8.1 Agency testing and retained evidence | determination |
+| labelInspection | 2025 OMSC | §301.8.2 Production checks against tested equipment | determination |
+| labelAgency | 2025 OMSC | §301.8.2.1 Agency competence, objectivity and disclosures | determination |
+| labelLab | 2025 OMSC | §301.8.2.2 Instrument adequacy and periodic calibration | determination |
+| labelStaff | 2025 OMSC | §301.8.2.3 Experience and training across testing roles | determination |
+| nameplateIdentity | 2025 OMSC | §301.9 Identification and physical condition of the appliance plate | determination |
+| nameplateRatings | 2025 OMSC | §301.9 Presence of ratings for all confirmed categories | determination |
+| componentMarks | 2025 OMSC | §301.9 Electrical markings across the component inventory | determination |
+| fuelSuitability | 2025 OMSC | §301.12 Appliance compatibility with fuel and site altitude | determination |
+| fuelConversion | 2025 OMSC | §301.12 Change of fuel, approval and manufacturer instructions | determination |
+| fuelInput | 2025 OMSC | §301.12 Observed operating input within the documented range for the site elevation | determination |
+| vibrationRestraint | 2025 OMSC | §301.13 Supplemental restraint for vibration isolation | determination |
+| repairApproval | 2025 OMSC | §301.14 Defect correction and preservation of approval | determination |
+| windSupport | 2025 OMSC | §301.15 Recorded wind design and installation for exposed equipment and supports | determination |
+| floodProtection | 2025 OMSC | §301.16 Lowest equipment elevation or documented flood protection alternative | determination |
+| coastalWalls | 2025 OMSC | §301.16.1 Equipment attachments and penetrations in designated coastal wave areas | determination |
+| seismicSupport | 2025 OMSC | §301.18 Design and installation of required seismic supports and anchorage | determination |
 | hoodSuppression | 2025 OMSC | Verified Type I hood suppression determination | determination |
 | gasTestPressure | 2025 OMSC | Recorded minimum gauge pressure during hold | milli-psig |
 | gasTestDuration | 2025 OMSC | Continuous hold in a verified record | seconds |
@@ -361,6 +379,16 @@ for nonempty lists. For overhang provide `parkingConfirmed`, `gapErrorUm`
 and `twiceGapsUm` on the bay. Each signed integer is twice the larger
 of the two axis gaps for a vehicle and route pair. Negative means overlap.
 Lean derives the result from these fields and ignores scalar overrides.
+
+For [HVAC equipment](Oregon/Building/README.md#hvac-equipment-records) supply
+`equipmentReview` with `recordConfirmed`, a private `recordRef` and the applicable
+`program`, `plate`, `fuel` or `site` record from [Equipment.lean](Oregon/Building/Equipment.lean).
+Lean derives the determination from the record. For example, this review
+compares a measured operating input with a verified site rating.
+
+```json
+{"action":"buildingNotice","facts":[{"rule":"fuelInput","subject":"B-17","edition":"2025 OMSC","evidenceRef":"Synthetic equipment review","scopeConfirmed":true,"exceptionsCleared":true,"coverageConfirmed":true,"unit":"determination","equipmentReview":{"recordConfirmed":true,"recordRef":"Synthetic-17","fuel":{"fuelFired":true,"altitudeLimitsVerified":true,"minimumW":12000,"maximumW":40000,"inputW":40002,"errorW":1}}}]}
+```
 
 Use a [mechanicalRecord](Oregon/Building/README.md#hood-and-gas-test-records)
 with `recordRef` and `correctionConfirmed` for both 2025 OMSC errata checks.

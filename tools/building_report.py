@@ -4,6 +4,24 @@ import csv
 from pathlib import Path
 
 ADVICE = {
+    "applianceListing": "Check the exact application with the supplier and resolve the approval path before installation.",
+    "labelTesting": "Obtain the complete agency test file and have the representative sample and standards reviewed.",
+    "labelInspection": "Have the agency verify production consistency and complete any required factory inspection.",
+    "labelAgency": "Resolve conflicts and verify the agency qualifications with the approving authority.",
+    "labelLab": "Request instrument and calibration records and have affected results reassessed.",
+    "labelStaff": "Verify the qualifications of staff performing, supervising and evaluating tests.",
+    "nameplateIdentity": "Ask the manufacturer to resolve the plate deficiency and verify identification on the installed unit.",
+    "nameplateRatings": "Compare the label with each applicable category and request corrected markings from the manufacturer.",
+    "componentMarks": "Reconcile the full component schedule with the manufacturer and correct the marking deficiency.",
+    "fuelSuitability": "Have the manufacturer confirm a compatible model for the proposed fuel and site.",
+    "fuelConversion": "Refer the conversion to a qualified installer and the approving authority for resolution.",
+    "fuelInput": "Have a qualified installer verify the appliance rating and resolve the input discrepancy with the manufacturer.",
+    "vibrationRestraint": "Have the designer specify and verify a compatible approved restraint.",
+    "repairApproval": "Obtain an approved repair or replacement and verify continued listing or approval.",
+    "windSupport": "Have the engineer verify wind exposure and correct the support design or installation.",
+    "floodProtection": "Review relocation above the designated utility level or an engineered protection solution with the floodplain administrator.",
+    "coastalWalls": "Coordinate a support or service route independent of the breakaway wall and recheck the flood design.",
+    "seismicSupport": "Have the structural engineer verify the required forces and correct the support or anchorage details.",
     "personnelHardware": "Have the door designer select compatible panic or fire exit hardware and verify safe egress.",
     "exitListing": "Verify the listing against the exact assembly and select a compatible listed device if necessary.",
     "exitActuator": "Select a compatible device with a longer active span and remeasure the installed leaf.",
@@ -121,6 +139,24 @@ ADVICE = {
 # Written for a recipient who can consult the cited edition separately.
 # No interpolation of measurements, private reasons, limits or source excerpts.
 ISSUE = {
+    "applianceListing": "The appliance lacks a listing or label for this use.",
+    "labelTesting": "The test program has a documented deficiency.",
+    "labelInspection": "Production inspection or product correspondence is deficient.",
+    "labelAgency": "The agency review found a qualification or disclosure issue.",
+    "labelLab": "The laboratory equipment or calibration program is deficient.",
+    "labelStaff": "The personnel record identifies an experience or training gap.",
+    "nameplateIdentity": "The appliance plate has a physical or identification defect.",
+    "nameplateRatings": "The label omits information for an applicable appliance category.",
+    "componentMarks": "An electrical component lacks required rating information.",
+    "fuelSuitability": "The appliance does not suit the fuel or elevation.",
+    "fuelConversion": "The conversion lacks approval or departs from the manufacturer instructions.",
+    "fuelInput": "The operating input lies outside the verified range for the site altitude.",
+    "vibrationRestraint": "The isolated installation lacks approved supplemental restraint.",
+    "repairApproval": "The repair record leaves a defect or an approval issue unresolved.",
+    "windSupport": "The wind design or installed resistance is deficient.",
+    "floodProtection": "The equipment is too low and the protection review identifies a deficiency.",
+    "coastalWalls": "The installation uses a breakaway wall for mounting or penetration.",
+    "seismicSupport": "The seismic support design or installation is deficient.",
     "personnelHardware": "The door lacks a qualifying exit device.",
     "exitListing": "The recorded device lacks a required listing.",
     "exitActuator": "The active release span is too short for this leaf.",
@@ -276,6 +312,8 @@ DISPLAY = {
 
 
 def quantity(n, unit):
+    if n < 0:
+        return "-" + quantity(-n, unit)
     if unit in ("uL/s", "micro-scfm"):
         whole, fraction = divmod(n, 10**6)
         label = "L/s" if unit == "uL/s" else "scfm"
@@ -409,6 +447,39 @@ def explain(finding, item, sources, facts):
             f"The proposed load of {value} ± {error} N stays within the 5% increase "
             "even at the lowest supported existing load. Capacity needs a separate check."
         )
+    elif rule in [
+        "applianceListing",
+        "labelTesting",
+        "labelInspection",
+        "labelAgency",
+        "labelLab",
+        "labelStaff",
+        "nameplateIdentity",
+        "nameplateRatings",
+        "componentMarks",
+        "fuelSuitability",
+        "fuelConversion",
+        "fuelInput",
+        "vibrationRestraint",
+        "repairApproval",
+        "windSupport",
+        "floodProtection",
+        "coastalWalls",
+        "seismicSupport",
+    ]:
+        result["why"] = finding["reason"]
+        if rule == "fuelInput":
+            fuel = facts["equipmentReview"]["fuel"]
+            result["why"] += (
+                f" Input {fuel['inputW']} ± {fuel['errorW']} W, verified range "
+                f"{fuel['minimumW']} to {fuel['maximumW']} W."
+            )
+        if rule == "floodProtection":
+            site = facts["equipmentReview"]["site"]
+            result["why"] += (
+                f" Equipment base {quantity(site['bottomUm'],'um')} ± {quantity(site['bottomErrorUm'],'um')}, "
+                f"utility level {quantity(site['utilityLevelUm'],'um')}."
+            )
     elif rule in ("balancedPad", "exitActuator"):
         d = facts["exitDevice"]
         pad = rule == "balancedPad"

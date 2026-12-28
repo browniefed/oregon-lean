@@ -1270,6 +1270,270 @@ class Building(unittest.TestCase):
         )["findings"][0]
         self.assertEqual(report["change"], "Increase by 0.01412 mm")
 
+    def test_equipment_review(self):
+        cases, expected = [], []
+
+        def add(rule, status, section, record, **changes):
+            cases.append(
+                {
+                    "subject": "PRIVATE_ITEM",
+                    "edition": "2025 OMSC",
+                    "evidenceRef": "PRIVATE_REF",
+                    "scopeConfirmed": True,
+                    "coverageConfirmed": True,
+                    "exceptionsCleared": True,
+                    "unit": "determination",
+                    "rule": rule,
+                    "measured": 1,
+                    "uncertainty": 0,
+                    "equipmentReview": {
+                        "recordConfirmed": True,
+                        "recordRef": "PRIVATE_RECORD",
+                        section: dict(record, **changes),
+                    },
+                }
+            )
+            expected.append(status)
+
+        outside = "inapplicable"
+        for rule, section, flags in [
+            ("applianceListing", "program", "listedForUse labeledForUse"),
+            (
+                "labelTesting",
+                "program",
+                "agencyApproved sampleRepresentative standardsCovered testsArchived detailAdequate",
+            ),
+            (
+                "labelInspection",
+                "program",
+                "agencyApproved periodicInspection productionMatches plantInspected",
+            ),
+            ("labelAgency", "program", "competent objective conflictsDisclosed"),
+            (
+                "labelStaff",
+                "program",
+                "experienced trainedTesting trainedSupervision trainedEvaluation",
+            ),
+            ("labelLab", "program", "instrumentsAdequate calibrationCurrent"),
+            (
+                "nameplateIdentity",
+                "plate",
+                "permanent factoryApplied attached readable maker model serial agencyMark",
+            ),
+            (
+                "nameplateRatings",
+                "plate",
+                "volts amps phase output clearances combustibleClearances hourlyRating minimumRating fuelType refrigerant coolingCapacity approvedFuel",
+            ),
+            ("fuelSuitability", "fuel", "fuelSuitable altitudeSuitable"),
+            ("fuelConversion", "fuel", "conversionApproved instructionsFollowed"),
+            ("vibrationRestraint", "site", "approvedRestraint"),
+            ("repairApproval", "site", "corrected approvalPreserved"),
+            ("windSupport", "site", "windDesign windInstalled"),
+            ("seismicSupport", "site", "seismicDesign seismicInstalled"),
+        ]:
+            record = dict.fromkeys(flags.split(), True)
+            record.update(
+                {
+                    "program": {
+                        "refrigeration": False,
+                        "alternateApproval": False,
+                        "plantRequired": True,
+                    },
+                    "plate": {
+                        "electrical": True,
+                        "absorption": True,
+                        "fuelBurning": True,
+                        "electricHeat": True,
+                        "stagedOrModulating": True,
+                    },
+                    "fuel": {"fuelFired": True, "converted": True},
+                    "site": {
+                        "isolation": True,
+                        "defective": True,
+                        "windExposed": True,
+                        "seismicRequired": True,
+                    },
+                }[section]
+            )
+            add(rule, MET, section, record)
+            for field in flags.split():
+                add(rule, FAIL, section, record, **{field: False})
+                add(rule, MISSING, section, record, **{field: None})
+            if rule == "nameplateRatings":
+                add(
+                    rule,
+                    MET,
+                    section,
+                    record,
+                    stagedOrModulating=False,
+                    minimumRating=None,
+                )
+                add(
+                    rule,
+                    REVIEW,
+                    section,
+                    record,
+                    electrical=False,
+                    absorption=False,
+                    fuelBurning=False,
+                    electricHeat=False,
+                )
+            if rule == "labelInspection":
+                add(
+                    rule, MET, section, record, plantRequired=False, plantInspected=None
+                )
+        add("applianceListing", outside, "program", {"refrigeration": True})
+        add(
+            "applianceListing",
+            outside,
+            "program",
+            {"refrigeration": False, "alternateApproval": True},
+        )
+        add("fuelConversion", outside, "fuel", {"converted": False})
+        add("fuelConversion", REVIEW, "fuel", {"fuelFired": False, "converted": True})
+        add("windSupport", outside, "site", {"windExposed": False})
+        add("seismicSupport", outside, "site", {"seismicRequired": False})
+        add("vibrationRestraint", outside, "site", {"isolation": False})
+        add("repairApproval", outside, "site", {"defective": False})
+        c = {"phase": True, "volts": True, "amps": True}
+        plate = {"electrical": True, "electricHeat": True, "inventoryConfirmed": True}
+        for cs, status in [
+            ([], MISSING),
+            ([c, dict(c, volts=None)], MISSING),
+            ([c, dict(c, phase=False)], FAIL),
+            ([dict(c, amps=False)], MISSING),
+            ([dict(c, amps=False, watts=False)], FAIL),
+            ([c, dict(c, watts=True, amps=None)], MET),
+        ]:
+            add("componentMarks", status, "plate", plate, components=cs)
+        add(
+            "componentMarks",
+            REVIEW,
+            "plate",
+            plate,
+            components=[dict(c, volts=False)],
+            electricHeat=False,
+        )
+        add(
+            "componentMarks",
+            MISSING,
+            "plate",
+            plate,
+            components=[c],
+            inventoryConfirmed=None,
+        )
+        fuel = {
+            "fuelFired": True,
+            "altitudeLimitsVerified": True,
+            "minimumW": 12501,
+            "maximumW": 21005,
+        }
+        for m, e, status in [
+            (12501, 0, MET),
+            (12500, 0, FAIL),
+            (12500, 1, REVIEW),
+            (12502, 1, MET),
+            (21005, 0, MET),
+            (21005, 1, REVIEW),
+            (21006, 1, REVIEW),
+            (21007, 1, FAIL),
+            (0, 0, REVIEW),
+            (14000, None, MISSING),
+        ]:
+            add("fuelInput", status, "fuel", fuel, inputW=m, errorW=e)
+        add("fuelInput", REVIEW, "fuel", fuel, inputW=16500, errorW=1, minimumW=22000)
+        add(
+            "fuelInput",
+            MISSING,
+            "fuel",
+            fuel,
+            inputW=16500,
+            errorW=1,
+            altitudeLimitsVerified=False,
+        )
+        site = {
+            "floodHazard": True,
+            "datumConfirmed": True,
+            "utilityLevelUm": -12345,
+            "bottomUm": -12347,
+            "bottomErrorUm": 1,
+        }
+        add("floodProtection", MISSING, "site", site)
+        add("floodProtection", FAIL, "site", site, protectionUsed=False)
+        add("floodProtection", MET, "site", site, bottomUm=-12344)
+        add("floodProtection", MET, "site", site, bottomUm=-12345, bottomErrorUm=0)
+        add(
+            "floodProtection",
+            REVIEW,
+            "site",
+            site,
+            bottomUm=-12346,
+            protectionUsed=False,
+        )
+        add(
+            "floodProtection",
+            MISSING,
+            "site",
+            site,
+            bottomUm=-10000,
+            datumConfirmed=False,
+        )
+        add("floodProtection", outside, "site", {"floodHazard": False})
+        add(
+            "floodProtection",
+            REVIEW,
+            "site",
+            {"floodHazard": False, "coastalWaveZone": True},
+        )
+        site.update(protectionUsed=True)
+        protections = [
+            "watertight",
+            "noAccumulation",
+            "hydrostatic",
+            "hydrodynamic",
+            "buoyancy",
+        ]
+        site.update(dict.fromkeys(protections, True))
+        add("floodProtection", MET, "site", site)
+        for field in protections:
+            add("floodProtection", MISSING, "site", site, **{field: None})
+            add("floodProtection", FAIL, "site", site, **{field: False})
+        for mounted, through, status in [
+            (False, False, MET),
+            (True, False, FAIL),
+            (False, True, FAIL),
+            (False, None, MISSING),
+        ]:
+            add(
+                "coastalWalls",
+                status,
+                "site",
+                site,
+                coastalWaveZone=True,
+                mountedOnBreakaway=mounted,
+                throughBreakaway=through,
+            )
+        for field in ("recordConfirmed", "recordRef"):
+            cases.append(
+                dict(
+                    cases[0],
+                    equipmentReview=dict(cases[0]["equipmentReview"], **{field: None}),
+                )
+            )
+            expected.append(MISSING)
+        for action in ("buildingReport", "buildingNotice"):
+            report = query({"action": action, "facts": cases})
+            self.assertEqual([r["status"] for r in report["findings"]], expected)
+            text = json.dumps(report)
+            self.assertNotIn("PRIVATE", text)
+            if action == "buildingNotice":
+                self.assertNotRegex(text, r"12501|21005|12\.345|12345")
+            else:
+                self.assertIn("-12.345 mm", text)
+                self.assertIn("12501 to 21005 W", text)
+                self.assertIn("conflict disclosure", text)
+
     def test_mechanical_records(self):
         base = {
             "subject": "PRIVATE_ID",
@@ -2744,7 +3008,7 @@ class Building(unittest.TestCase):
             registry = [
                 row for row in csv.DictReader(f) if row["status"] == "experimental"
             ]
-        self.assertEqual(len(registry), 112)
+        self.assertEqual(len(registry), 130)
         self.assertEqual(set(ADVICE), {r["rule"] for r in registry})
         examples = [{"rule": row["rule"], "subject": "inventory"} for row in registry]
         result = query({"action": "building", "facts": examples})
@@ -3187,6 +3451,60 @@ class IFC(unittest.TestCase):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
         self.path = Path(folder.name) / "example.ifc"
+
+    def test_ifc_equipment_review(self):
+        path = DATA / "equipment.ifc"
+        self.manifest = json.loads(path.with_suffix(".json").read_text())
+        a = self.manifest["equipmentReviews"][HVAC]
+        src = path.read_text()
+        facts, trace = self.changed(src)
+        self.assertEqual(len(facts), 18)
+        self.assertEqual(trace["equipmentReviews"][HVAC]["steps"]["Plate.Maker"], 127)
+        site = facts[0]["equipmentReview"]["site"]
+        self.assertEqual((site["bottomUm"], site["bottomErrorUm"]), (-50000, 1))
+        failed = {
+            "labelLab",
+            "nameplateIdentity",
+            "fuelInput",
+            "floodProtection",
+            "coastalWalls",
+            "seismicSupport",
+        }
+        expected = [FAIL if f["rule"] in failed else MET for f in facts]
+
+        def check(rule, status, text=src, **changes):
+            a.update(checks=[rule], **changes)
+            (f,) = self.changed(text)[0]
+            facts.append(f)
+            expected.append(status)
+
+        check("applianceListing", MISSING, src.replace("PRIVATE-BOILER-17", "another"))
+        check("fuelInput", MISSING, src.replace("IFCINTEGER(40002)", "IFCREAL(40002.)"))
+        check("fuelInput", MISSING, src.replace("IFCINTEGER(40002)", "IFCINTEGER(-1)"))
+        check("fuelInput", MISSING, src.replace("Fuel.MaximumW", "Fuel.MinimumW"))
+        check("fuelInput", FAIL, inputW=20000, maximumW=50000)
+        check("componentMarks", MISSING, components=["Pump"])
+        check(
+            "componentMarks",
+            MISSING,
+            src.replace("Component.Pump.Volts", "Component.Pump.Phase"),
+            components=["Pump", "Blower"],
+        )
+        check(
+            "floodProtection",
+            MISSING,
+            src.replace("'SweptSolid'", "'MappedRepresentation'"),
+        )
+        check("floodProtection", MET, utilityLevelUm=-50001)
+        check("floodProtection", REVIEW, src.replace("-250.", "-250.0001"))
+        check("floodProtection", REVIEW, utilityLevelUm=-50000)
+        check("floodProtection", MISSING, datumConfirmed=False)
+        check("floodProtection", MISSING, datumConfirmed=True, datumOffsetUm=True)
+        check("nameplateIdentity", MISSING, recordConfirmed=False)
+        self.assertEqual(statuses(facts), expected)
+        with self.assertRaises(ValueError):
+            a.update(checks=["fuelInput", "fuelInput"])
+            self.changed(src)
 
     def test_ifc_mechanical_records(self):
         path = DATA / "records.ifc"

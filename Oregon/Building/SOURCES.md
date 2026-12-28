@@ -46,6 +46,8 @@ For the next independent review, prioritize these specific dependencies.
 
 | Source | Evidence needed |
 | --- | --- |
+| 2025 OMSC §§105, 301 and 1101.2 | Verify alternate approval and refrigeration eligibility against the full edition. Confirm component marking formats and overlapping equipment categories in §301.9. |
+| Project equipment and hazard evidence | Match each appliance to the actual listing and inspection record, manufacturer input range for the site elevation, floodplain administrator determination and signed structural review. See the [HVAC evidence profile](README.md#hvac-equipment-records). |
 | 2025 OMSC §502.16 and all subsections | Confirm the §304.5.2 cross-reference, applicability, ventilation rate, control conditions and exceptions in the Oregon edition. |
 | 2025 OMSC §507 and applicable OSSC provisions | Resolve suppression scope, approval and performance for each hood. Confirm the corrected reference against the adopted building code. |
 | 2025 OMSC Appendix C adoption, scope and §C406 | Verify which tests are covered, how to handle the exact service pressure boundary and overlapping welded cases, and the applicable LP-gas alternative. |

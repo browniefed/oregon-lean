@@ -986,14 +986,14 @@ def door_distance(door, area):
     return gap, int(squared != gap * gap)
 
 
-def electrical_record(obj, name, record_ref, types, detail, groups=False):
+def inspection_record(obj, name, record_ref, types, detail, groups=False):
     """Only occurrence records with an exact private reference and explicit units."""
     definition = occurrence_set(obj, name, "IfcPropertySet")
     detail["definition"] = definition.GlobalId
     values = named_values(definition.HasProperties)
     require(
         len({k.casefold() for k in values}) == len(values),
-        "ambiguous electrical record fields",
+        "ambiguous inspection record fields",
     )
     record = {}
     circuits = {}
@@ -1004,17 +1004,26 @@ def electrical_record(obj, name, record_ref, types, detail, groups=False):
             if circuit
             else "IfcIdentifier" if key == "RecordRef" else types.get(key)
         )
+        if name == "OregonEquipmentReview" and key.startswith("Component."):
+            _, label, field = key.split(".")
+            require(
+                label
+                and label == label.strip()
+                and field in ("Volts", "Phase", "Amps", "Watts"),
+                "verify component identifier and marked field",
+            )
+            expected = "IfcBoolean"
         require(
             expected
             and prop.is_a("IfcPropertySingleValue")
             and prop.Unit is None
             and prop.NominalValue is not None
             and prop.NominalValue.is_a(expected),
-            "verify electrical record field, type and units",
+            "verify inspection record field, type and units",
         )
         value = prop.NominalValue.wrappedValue
         require(
-            type(value) is not int or value >= 0, "negative electrical record value"
+            type(value) is not int or value >= 0, "negative inspection record value"
         )
         if circuit:
             label = key.split(".", 1)[1]
@@ -1033,6 +1042,227 @@ def electrical_record(obj, name, record_ref, types, detail, groups=False):
     require("RecordRef" in values, "identify the inspection record")
     detail["steps"] = {key: p.id() for key, p in values.items()}
     return record, circuits
+
+
+EQUIPMENT_REVIEWS = (
+    "applianceListing",
+    "labelTesting",
+    "labelInspection",
+    "labelAgency",
+    "labelLab",
+    "labelStaff",
+    "nameplateIdentity",
+    "nameplateRatings",
+    "componentMarks",
+    "fuelSuitability",
+    "fuelConversion",
+    "fuelInput",
+    "vibrationRestraint",
+    "repairApproval",
+    "windSupport",
+    "floodProtection",
+    "coastalWalls",
+    "seismicSupport",
+)
+
+EQUIPMENT_FLAGS = {
+    "Program": [
+        "Refrigeration",
+        "AlternateApproval",
+        "ListedForUse",
+        "LabeledForUse",
+        "AgencyApproved",
+        "SampleRepresentative",
+        "StandardsCovered",
+        "TestsArchived",
+        "DetailAdequate",
+        "PeriodicInspection",
+        "ProductionMatches",
+        "PlantRequired",
+        "PlantInspected",
+        "Objective",
+        "Competent",
+        "ConflictsDisclosed",
+        "InstrumentsAdequate",
+        "CalibrationCurrent",
+        "Experienced",
+        "TrainedTesting",
+        "TrainedSupervision",
+        "TrainedEvaluation",
+    ],
+    "Plate": [
+        "Permanent",
+        "FactoryApplied",
+        "Attached",
+        "Readable",
+        "Maker",
+        "Model",
+        "Serial",
+        "AgencyMark",
+        "Electrical",
+        "Absorption",
+        "FuelBurning",
+        "ElectricHeat",
+        "Volts",
+        "Amps",
+        "Phase",
+        "Output",
+        "Clearances",
+        "CombustibleClearances",
+        "HourlyRating",
+        "StagedOrModulating",
+        "MinimumRating",
+        "FuelType",
+        "Refrigerant",
+        "CoolingCapacity",
+        "ApprovedFuel",
+    ],
+    "Fuel": [
+        "FuelFired",
+        "FuelSuitable",
+        "AltitudeSuitable",
+        "Converted",
+        "ConversionApproved",
+        "InstructionsFollowed",
+    ],
+    "Site": [
+        "Isolation",
+        "ApprovedRestraint",
+        "Defective",
+        "Corrected",
+        "ApprovalPreserved",
+        "WindExposed",
+        "WindDesign",
+        "WindInstalled",
+        "SeismicRequired",
+        "SeismicDesign",
+        "SeismicInstalled",
+        "FloodHazard",
+        "ProtectionUsed",
+        "Watertight",
+        "NoAccumulation",
+        "Hydrostatic",
+        "Hydrodynamic",
+        "Buoyancy",
+        "CoastalWaveZone",
+        "MountedOnBreakaway",
+        "ThroughBreakaway",
+    ],
+}
+
+
+def equipment_reviews(entries, products, boxes, confirmed):
+    """Read reviewed observations and bind a surveyed bottom to a signed datum."""
+    fields = {
+        group + "." + field: "IfcBoolean"
+        for group, keys in EQUIPMENT_FLAGS.items()
+        for field in keys
+    }
+    fields.update(
+        dict.fromkeys(
+            ("Fuel.MinimumW", "Fuel.MaximumW", "Fuel.InputW", "Fuel.ErrorW"),
+            "IfcInteger",
+        )
+    )
+    facts, details = [], {}
+    for guid, a in sorted(entries.items()):
+        require(guid in products, "unknown equipment review ID")
+        obj = products[guid]
+        require(
+            obj.is_a("IfcEnergyConversionDevice")
+            or obj.is_a()
+            in (
+                "IfcFan",
+                "IfcPump",
+                "IfcCompressor",
+                "IfcSpaceHeater",
+                "IfcUnitaryEquipment",
+                "IfcEvaporativeCooler",
+            ),
+            "verify mechanical equipment class",
+        )
+        rules = a.get("checks", EQUIPMENT_REVIEWS)
+        require(
+            isinstance(rules, (tuple, list))
+            and rules
+            and len(set(rules)) == len(rules)
+            and set(rules) <= set(EQUIPMENT_REVIEWS),
+            "select distinct mechanical equipment checks",
+        )
+        detail = details[guid] = {}
+        review = {}
+        try:
+            raw, _ = inspection_record(
+                obj, "OregonEquipmentReview", a.get("recordRef"), fields, detail
+            )
+            review = {
+                "recordRef": a["recordRef"],
+                "recordConfirmed": a.get("recordConfirmed"),
+            }
+            parts = {}
+            for key, value in raw.items():
+                group, field = key.split(".", 1)
+                if group == "component":
+                    label, field = field.split(".")
+                    parent = parts.setdefault(label, {})
+                else:
+                    parent = review.setdefault(group, {})
+                parent[field[0].lower() + field[1:]] = value
+            if "fuel" in review:
+                review["fuel"]["altitudeLimitsVerified"] = a.get(
+                    "altitudeLimitsVerified"
+                )
+            if "componentMarks" in rules:
+                inventory = a.get("components")
+                if (
+                    isinstance(inventory, list)
+                    and parts
+                    and sorted(inventory) == sorted(parts)
+                    and len({k.casefold() for k in parts}) == len(parts)
+                ):
+                    review.setdefault("plate", {}).update(
+                        inventoryConfirmed=True,
+                        components=[parts[k] for k in inventory],
+                    )
+                else:
+                    detail["componentProblem"] = (
+                        "reconcile all inspected electrical components"
+                    )
+            if "floodProtection" in rules:
+                site = review.setdefault("site", {})
+                offset = a.get("datumOffsetUm")
+                error = a.get("bottomErrorUm")
+                level = a.get("utilityLevelUm")
+                if (
+                    guid in boxes
+                    and a.get("datumConfirmed") is True
+                    and type(offset) is int
+                    and type(level) is int
+                    and type(error) is int
+                    and error >= 0
+                ):
+                    raw_bottom = boxes[guid][2] + offset
+                    rounded = int(raw_bottom)
+                    extra = int(rounded != raw_bottom)
+                    site.update(
+                        bottomUm=rounded,
+                        bottomErrorUm=error + extra,
+                        datumConfirmed=True,
+                        utilityLevelUm=level,
+                    )
+                    detail.update(modelBottomUm=str(boxes[guid][2]), roundingUm=extra)
+                else:
+                    detail["datumProblem"] = (
+                        "verify lowest point, utility elevation, datum and error bound"
+                    )
+        except (KeyError, ValueError, IndexError, TypeError, AttributeError) as exc:
+            detail["problem"] = str(exc)
+            review = {}
+        for rule in rules:
+            fact = base_fact(a, guid, rule, "determination", confirmed)
+            fact["equipmentReview"] = review
+            facts.append(fact)
+    return facts, details
 
 
 def exit_records(angles, entries, products, details, confirmed):
@@ -1078,7 +1308,7 @@ def exit_records(angles, entries, products, details, confirmed):
                     "IfcBoolean",
                 )
             )
-            device, _ = electrical_record(
+            device, _ = inspection_record(
                 door, "OregonExitDevice", a.get("recordRef"), fields, detail
             )
             device.update(
@@ -1143,7 +1373,7 @@ def lighting_records(entries, products, details, confirmed):
         try:
             obj = products[guid]
             require(obj.is_a("IfcSpace"), "identify working-space survey")
-            record, groups = electrical_record(
+            record, groups = inspection_record(
                 obj,
                 "OregonWorkingControls",
                 a.get("recordRef"),
@@ -4058,6 +4288,7 @@ def extract(path, assertions):
         or rooms
         or assertions.get("adaFacilities")
         or assertions.get("adaAisles")
+        or assertions.get("equipmentReviews")
         or assertions.get("mechanicalRecords")
         or assertions.get("hydrogenRooms")
         or assertions.get("guardSurveys")
@@ -4185,6 +4416,10 @@ def extract(path, assertions):
         assertions.get("mechanicalRecords", {}), model, by_id, surveyed
     )
     facts.extend(records)
+    inspections, inspection_details = equipment_reviews(
+        assertions.get("equipmentReviews", {}), by_id, boxes, confirmed
+    )
+    facts.extend(inspections)
     hydrogen, hydrogen_details = hydrogen_facts(
         assertions.get("hydrogenRooms", {}), by_id, boxes, scale, context, surveyed
     )
@@ -4329,6 +4564,7 @@ def extract(path, assertions):
         "escapeRooms": escape_details,
         "sleepingLofts": loft_details,
         "mechanicalRecords": record_details,
+        "equipmentReviews": inspection_details,
         "hydrogenRooms": hydrogen_details,
         "guardSurveys": guard_details,
         "appliancePits": pit_details,

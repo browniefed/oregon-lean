@@ -1,4 +1,5 @@
 import Lean
+import Oregon.Building.Equipment
 import Oregon.Building.Electrical
 import Oregon.Building.Mechanical
 import Oregon.Building.Guard
@@ -20,6 +21,12 @@ inductive Rule where
   | pdxHydrantWidth | pdxDeadEndWidth | pdxLaneSigns | pdxGateWidth | pdxGateMotion
   | loftRungWidth | loftPitchMin | loftPitchMax | loftPitchSpread | loftIncline | loftRungRating
   | loftFloorArea | loftHighArea | loftBelow | loftHeadroom | loftRoomShare
+  | applianceListing | labelTesting | labelInspection
+  | labelAgency | labelLab | labelStaff
+  | nameplateIdentity | nameplateRatings | componentMarks
+  | fuelSuitability | fuelConversion | fuelInput
+  | vibrationRestraint | repairApproval | windSupport
+  | floodProtection | coastalWalls | seismicSupport
   | hoodSuppression | gasTestPressure | gasTestDuration | gasTestDrop
   | h2Floor | h2Output | h2Short | h2Band | h2FreeArea | h2Pair | h2Ignition | h2Engineered
   | guardPresent | guardHeight | guardEnds | guardGap
@@ -221,6 +228,60 @@ def spec : Rule → Spec
   | .applianceRouteLength => ⟨"2025 OMSC", "306.3–306.4",
     "Attic or underfloor passage centerline from opening to appliance",
     "Removal fit, access opening, service space and other installation rules", "um", 0, true⟩
+  | .applianceListing => ⟨"2025 OMSC", "301.7",
+    "Listing and labeling for the installed use",
+    "Refrigeration and alternate approvals", "determination", 1, false⟩
+  | .labelTesting => ⟨"2025 OMSC", "301.8.1",
+    "Agency testing and retained evidence",
+    "Actual test performance and interpretation", "determination", 1, false⟩
+  | .labelInspection => ⟨"2025 OMSC", "301.8.2",
+    "Production checks against tested equipment",
+    "Inspection schedule adequacy and factory access", "determination", 1, false⟩
+  | .labelAgency => ⟨"2025 OMSC", "301.8.2.1",
+    "Agency competence, objectivity and disclosures",
+    "Formal approval and disposition of conflicts", "determination", 1, false⟩
+  | .labelLab => ⟨"2025 OMSC", "301.8.2.2",
+    "Instrument adequacy and periodic calibration",
+    "Test protocol and calibration intervals", "determination", 1, false⟩
+  | .labelStaff => ⟨"2025 OMSC", "301.8.2.3",
+    "Experience and training across testing roles",
+    "Independent assessment of personnel", "determination", 1, false⟩
+  | .nameplateIdentity => ⟨"2025 OMSC", "301.9",
+    "Identification and physical condition of the appliance plate",
+    "Serial authenticity and separate certification requirements", "determination", 1, false⟩
+  | .nameplateRatings => ⟨"2025 OMSC", "301.9",
+    "Presence of ratings for all confirmed categories",
+    "Technical accuracy of the recorded ratings", "determination", 1, false⟩
+  | .componentMarks => ⟨"2025 OMSC", "301.9",
+    "Electrical markings across the component inventory",
+    "Alternative rating formats and suitability of component values", "determination", 1, false⟩
+  | .fuelSuitability => ⟨"2025 OMSC", "301.12",
+    "Appliance compatibility with fuel and site altitude",
+    "Fuel piping and venting requirements", "determination", 1, false⟩
+  | .fuelConversion => ⟨"2025 OMSC", "301.12",
+    "Change of fuel, approval and manufacturer instructions",
+    "Independent review of the conversion design", "determination", 1, false⟩
+  | .fuelInput => ⟨"2025 OMSC", "301.12",
+    "Observed operating input within the documented range for the site elevation",
+    "Selection of manufacturer limits and field test procedure", "determination", 1, false⟩
+  | .vibrationRestraint => ⟨"2025 OMSC", "301.13",
+    "Supplemental restraint for vibration isolation",
+    "Support calculations and seismic review", "determination", 1, false⟩
+  | .repairApproval => ⟨"2025 OMSC", "301.14",
+    "Defect correction and preservation of approval",
+    "Diagnosis and acceptance of individual parts", "determination", 1, false⟩
+  | .windSupport => ⟨"2025 OMSC", "301.15",
+    "Recorded wind design and installation for exposed equipment and supports",
+    "Calculation of wind pressures and load paths", "determination", 1, false⟩
+  | .floodProtection => ⟨"2025 OMSC", "301.16",
+    "Lowest equipment elevation or documented flood protection alternative",
+    "Flood map selection and independent verification of protection design", "determination", 1, false⟩
+  | .coastalWalls => ⟨"2025 OMSC", "301.16.1",
+    "Equipment attachments and penetrations in designated coastal wave areas",
+    "Hazard mapping and independent classification of walls", "determination", 1, false⟩
+  | .seismicSupport => ⟨"2025 OMSC", "301.18",
+    "Design and installation of required seismic supports and anchorage",
+    "Independent structural calculations under the building code", "determination", 1, false⟩
   | .hoodSuppression => ⟨"2025 OMSC", "507.2.11 (errata)",
     "Documented approved automatic suppression and building code determination for a Type I hood",
     "System design, listing, coverage and independent building code review", "determination", 1, false⟩
@@ -502,6 +563,7 @@ structure Facts where
   probeUm : Option Nat := none
   adaFacility : Option ADA.Facility := none
   adaBay : Option ADA.Bay := none
+  equipmentReview : Option Equipment.Record := none
   mechanicalRecord : Option MechanicalRecord.Record := none
   hydrogen : Option Hydrogen.Survey := none
   edgeGuard : Option Guard.Survey := none
@@ -893,6 +955,43 @@ def adaFacts (f : Facts) : Facts :=
     | .adaSignHeight => b.signErrorUm
     | _ => some 0
   { f with measured := n, uncertainty := e }
+
+def Rule.equipmentCheck : Rule → Bool
+  | .applianceListing | .labelTesting | .labelInspection => true
+  | .labelAgency | .labelLab | .labelStaff => true
+  | .nameplateIdentity | .nameplateRatings | .componentMarks => true
+  | .fuelSuitability | .fuelConversion | .fuelInput => true
+  | .vibrationRestraint | .repairApproval | .windSupport => true
+  | .floodProtection | .coastalWalls | .seismicSupport => true
+  | _ => false
+
+def equipmentResult (f : Facts) : Option Equipment.Finding := do
+  let r ← f.equipmentReview
+  match f.rule with
+  | .applianceListing => r.program.bind Equipment.Program.listing
+  | .labelTesting => r.program.bind Equipment.Program.testing
+  | .labelInspection => r.program.bind Equipment.Program.inspection
+  | .labelAgency => r.program.bind Equipment.Program.independence
+  | .labelLab => r.program.bind Equipment.Program.lab
+  | .labelStaff => r.program.bind Equipment.Program.staff
+  | .nameplateIdentity => r.plate.bind Equipment.Plate.identity
+  | .nameplateRatings => r.plate.bind Equipment.Plate.ratings
+  | .componentMarks => r.plate.bind Equipment.Plate.componentMarks
+  | .fuelSuitability => r.fuel.bind Equipment.Fuel.suitability
+  | .fuelConversion => r.fuel.bind Equipment.Fuel.conversion
+  | .fuelInput => r.fuel.bind Equipment.Fuel.rate
+  | .vibrationRestraint => r.site.bind Equipment.Site.restraint
+  | .repairApproval => r.site.bind Equipment.Site.repair
+  | .windSupport => r.site.bind Equipment.Site.wind
+  | .floodProtection => r.site.bind Equipment.Site.flood
+  | .coastalWalls => r.site.bind Equipment.Site.coastal
+  | .seismicSupport => r.site.bind Equipment.Site.seismic
+  | _ => none
+
+def equipmentFacts (f : Facts) : Facts :=
+  if f.rule.equipmentCheck then
+    { f with measured := (equipmentResult f).bind Equipment.Finding.value, uncertainty := some 0 }
+  else f
 
 def Rule.recordCheck : Rule → Bool
   | .hoodSuppression | .gasTestPressure | .gasTestDuration | .gasTestDrop => true
@@ -1701,6 +1800,21 @@ def adaStop (f : Facts) : Option (Stop × String) := Id.run do
     return some (.review, "Use values derived from the federal survey.")
   return none
 
+def equipmentReviewStop (f : Facts) : Option (Stop × String) := Id.run do
+  if !f.rule.equipmentCheck then return none
+  let some r := f.equipmentReview | return some (.missing, "Supply the equipment review.")
+  if f.coverageConfirmed != some true || r.recordConfirmed != some true ||
+      !r.recordRef.any (fun ref => !ref.trimAscii.isEmpty) then
+    return some (.missing, "Verify the scope, coverage and reference of the equipment record.")
+  match equipmentResult f with
+  | none => return some (.missing, "Supply the required inspection findings, classifications or measurements.")
+  | some (.outside reason) => return some (.outside, reason)
+  | some (.review reason) => return some (.review, reason)
+  | some result =>
+    if result.value != f.measured || f.uncertainty != some 0 then
+      return some (.review, "Use the determination derived from the equipment record.")
+    return none
+
 def recordStop (f : Facts) : Option (Stop × String) := Id.run do
   if !f.rule.recordCheck then return none
   let some r := f.mechanicalRecord | return some (.missing, "Supply a verified installation or test record.")
@@ -2005,6 +2119,7 @@ def preflight (f : Facts) : Option (Stop × String) :=
   else if f.exceptionsCleared != some true then
     some (.review, "Possible exception or alternate method.")
   else if (adaStop f).isSome then adaStop f
+  else if (equipmentReviewStop f).isSome then equipmentReviewStop f
   else if (recordStop f).isSome then recordStop f
   else if (hydrogenStop f).isSome then hydrogenStop f
   else if (guardStop f).isSome then guardStop f
@@ -2129,16 +2244,18 @@ def report (facts : Array Facts) : Except String Json := do
   if facts.isEmpty then throw "Supply at least one building check"
   let findings := facts.map fun f =>
     let f := serviceFacts (escapeFacts (fireFacts (loftFacts (passageFacts f))))
-    let f := electricalFacts (adaFacts (recordFacts f))
+    let f := equipmentFacts (electricalFacts (adaFacts (recordFacts f)))
     let f := hydrogenFacts (guardFacts (pitFacts (elevationFacts f)))
     let (status, reason) := evaluate f
-    let reason := if f.rule == Rule.escapeOpenings && status == conditionFailed then
+    let reason := if f.rule.equipmentCheck && (status == conditionMet || status == conditionFailed) then
+      ((equipmentResult f).map Equipment.Finding.reason).getD reason
+    else if f.rule == Rule.escapeOpenings && status == conditionFailed then
       escapeReason ((f.escape.bind (·.candidates)).getD []) else reason
     let metadata := if f.rule.accessCheck && (routeStop f).isSome then
       toJson (spec f.rule) else toJson (selectedSpec f)
     let hideSurvey := (f.rule == Rule.applianceService || f.rule.elevation ||
       f.rule.pitCheck || f.rule.guardCheck || f.rule.hydrogenCheck || f.rule.recordCheck ||
-      f.rule.exitDevice || f.rule.lightRecord || f.rule.adaBay || f.rule.adaCountCheck) && (gate f).isSome
+      f.rule.equipmentCheck || f.rule.exitDevice || f.rule.lightRecord || f.rule.adaBay || f.rule.adaCountCheck) && (gate f).isSome
     let metadata := if hideSurvey || ((f.rule.protection || f.rule.loftCheck || f.rule.pdxFire || f.rule.grade || f.rule == Rule.escapeOpenings) && (gate f).isSome) ||
         (cleanoutStop f).isSome || (f.rule.limited && (specialSpaceStop f).isSome) ||
         (f.rule == Rule.dedicatedHeight && (dedicatedStop f).isSome) ||
