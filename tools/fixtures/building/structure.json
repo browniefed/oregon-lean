@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "sha256": "ccf1b0364c464bf5f0193a0097e5fbe73d7102addcd334992a4790115b1967f8",
+  "coverageConfirmed": true,
+  "structureReviews": {
+    "0000000000000000000010": {
+      "source": "Synthetic structural assessment",
+      "edition": "2025 OMSC",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "inventoryConfirmed": true,
+      "recordConfirmed": true,
+      "recordRef": "PRIVATE-10",
+      "openingRefs": {},
+      "loadRefs": {
+        "0000000000000000000020": "PRIVATE-20",
+        "0000000000000000000030": "PRIVATE-30"
+      }
+    },
+    "0000000000000000000040": {
+      "source": "Synthetic structural assessment",
+      "edition": "2025 OMSC",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "inventoryConfirmed": true,
+      "recordConfirmed": true,
+      "recordRef": "PRIVATE-40",
+      "openingRefs": {
+        "0000000000000000000050": "PRIVATE-50",
+        "0000000000000000000060": "PRIVATE-60"
+      },
+      "loadRefs": {}
+    }
+  }
+}

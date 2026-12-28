@@ -21,13 +21,13 @@ identifier,page,printedPage,topic,rules,gap
 301.16.1,2,30,Coastal zones,coastalWalls,Resolve hazard classification and service routing
 301.17,2,30,Pests,,Verify entry prevention and protection
 301.18,2,30,Earthquake,seismicSupport pipeSeismic,Resolve seismic loads and restraint
-302.1,2,30,Structure,,Assess load path and structural adequacy
-302.2,2,30,Rated openings,,Check penetrations against assembly and firestop listings
-302.3,2,30,Wood,,Identify framing type and structural limits
-302.3.1,2,30,Engineered lumber,,Verify approved holes and supporting calculations
-302.4,2,30,Trusses,,Require design and alteration evidence
-302.5,2,30,Steel framing,,Check member cuts and reinforcement
-302.5.1,2,30,Steel members,,Verify structural design approval
+302.1,2,30,Structure,structureSafety,Assess load path and structural adequacy
+302.2,2,30,Rated openings,assemblyProtection,Check penetrations against assembly and firestop listings
+302.3,2,30,Wood,woodAlteration,Identify framing type and structural limits
+302.3.1,2,30,Engineered lumber,engineeredWood,Verify approved holes and supporting calculations
+302.4,2,30,Trusses,trussApproval trussLoad,Require design and alteration evidence
+302.5,2,30,Steel framing,coldFormedCut,Check member cuts and reinforcement
+302.5.1,2,30,Steel members,steelAlteration,Verify structural design approval
 303.1,2,30,Location,,Resolve placement and cross-references
 303.2,2,30,Hazards,,Check classification and equipment suitability
 303.3,2,30,Fuel appliances,,Review room connectivity and combustion exceptions

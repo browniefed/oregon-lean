@@ -1275,6 +1275,198 @@ class Building(unittest.TestCase):
         )["findings"][0]
         self.assertEqual(report["change"], "Increase by 0.01412 mm")
 
+    def test_structure_reviews(self):
+        facts, expected = [], []
+        outside = "inapplicable"
+
+        def check(rule, status, **updates):
+            record = {
+                "recordRef": "PRIVATE-REF",
+                "recordConfirmed": True,
+                "framing": "wood",
+                "truss": True,
+                "operation": "cut",
+            }
+            record.update(updates)
+            facts.append(
+                {
+                    "subject": "PRIVATE-ID",
+                    "evidenceRef": "PRIVATE-SOURCE",
+                    "rule": rule,
+                    "edition": "2025 OMSC",
+                    "scopeConfirmed": True,
+                    "exceptionsCleared": True,
+                    "unit": "determination",
+                    "coverageConfirmed": True,
+                    "measured": 1,
+                    "uncertainty": 0,
+                    "structureReview": record,
+                }
+            )
+            expected.append(status)
+
+        for change in (
+            {"recordConfirmed": False},
+            {"recordRef": " "},
+            {"framing": None},
+            {"operation": None},
+            {"truss": None},
+        ):
+            check(
+                "structureSafety",
+                MISSING,
+                noWeakening=True,
+                finalConditionSafe=True,
+                **change,
+            )
+        for change in (
+            {"framing": "PRIVATE"},
+            {"operation": "PRIVATE"},
+            {"framing": "assembly"},
+            {"framing": "coldNonstructural"},
+            {"operation": "none", "openings": [{}]},
+        ):
+            check(
+                "structureSafety",
+                REVIEW,
+                noWeakening=True,
+                finalConditionSafe=True,
+                **change,
+            )
+        check("structureSafety", MET, operation="none", noWeakening=True)
+        check("structureSafety", MISSING, operation="replacement", noWeakening=True)
+        check("structureSafety", FAIL, noWeakening=True, finalConditionSafe=False)
+        check("structureSafety", FAIL, noWeakening=False, finalConditionSafe=True)
+        check("structureSafety", MET, noWeakening=True, finalConditionSafe=True)
+        check("assemblyProtection", MISSING)
+        check("assemblyProtection", outside, openings=[])
+        good = {"penetration": True, "chapter7Protected": True}
+        bad = {"penetration": True, "chapter7Protected": False}
+        for floor, rated, status in [
+            (True, None, FAIL),
+            (None, True, FAIL),
+            (False, True, FAIL),
+            (True, False, FAIL),
+            (False, False, outside),
+            (False, None, MISSING),
+            (None, False, MISSING),
+        ]:
+            check(
+                "assemblyProtection",
+                status,
+                openings=[good, bad],
+                floorCeiling=floor,
+                ratingRequired=rated,
+            )
+        for openings, status in [
+            ([good, good], MET),
+            ([{}, bad], MISSING),
+            ([{"penetration": False}], outside),
+            ([good, {"penetration": True}], MISSING),
+            ([good, {"penetration": False}, bad, bad], FAIL),
+        ]:
+            check("assemblyProtection", status, openings=openings, ratingRequired=True)
+        for framing in ("wood", "composite", "glulam", "iJoist"):
+            check("woodAlteration", MISSING, framing=framing)
+            check("woodAlteration", FAIL, framing=framing, woodFramingVerified=False)
+            check("woodAlteration", MET, framing=framing, woodFramingVerified=True)
+            for maker, design, expected_status in [
+                (None, True, MET),
+                (True, None, MET),
+                (True, False, MET),
+                (False, True, MET),
+                (False, False, FAIL),
+                (False, None, MISSING),
+                (None, False, MISSING),
+            ]:
+                check(
+                    "engineeredWood",
+                    expected_status,
+                    framing=framing,
+                    truss=framing == "wood",
+                    manufacturerPermits=maker,
+                    designerConsidered=design,
+                )
+        check("engineeredWood", outside, truss=False)
+        check("engineeredWood", outside, operation="splice")
+        for operation in ("notch", "splice", "other", "bore"):
+            check(
+                "trussApproval", MISSING, operation=operation, manufacturerPermits=True
+            )
+            check(
+                "trussApproval",
+                FAIL,
+                operation=operation,
+                writtenConcurrence=True,
+                designerApproval=False,
+            )
+            check(
+                "trussApproval",
+                FAIL,
+                operation=operation,
+                writtenConcurrence=False,
+                designerApproval=True,
+            )
+            check(
+                "trussApproval",
+                MET,
+                operation=operation,
+                writtenConcurrence=True,
+                designerApproval=True,
+            )
+        check("trussApproval", outside, truss=False)
+        check("trussApproval", outside, operation="none")
+        load = {
+            "addedLoadsN": [650, 450],
+            "availableN": 1100,
+            "loadAdded": True,
+            "basisConfirmed": True,
+            "capacityVerified": True,
+        }
+        for patch, status in [
+            ({}, MET),
+            ({"operation": "none"}, MET),
+            ({"truss": False}, outside),
+            ({"loadAdded": False, "addedLoadsN": []}, outside),
+            ({"loadAdded": False}, REVIEW),
+            ({"addedLoadsN": [0]}, REVIEW),
+            ({"addedLoadsN": []}, MISSING),
+            ({"addedLoadsN": None}, MISSING),
+            ({"capacityVerified": None}, MISSING),
+            ({"capacityVerified": False}, FAIL),
+            ({"availableN": 1099}, FAIL),
+            ({"availableN": 1101}, MET),
+            ({"availableN": None}, MISSING),
+            ({"basisConfirmed": False}, MISSING),
+        ]:
+            check("trussLoad", status, **{**load, **patch})
+        for framing, field, wrong in (
+            ("coldStructural", "s240Verified", "s220Verified"),
+            ("coldNonstructural", "s220Verified", "s240Verified"),
+        ):
+            for v, status in ((None, MISSING), (False, FAIL), (True, MET)):
+                check(
+                    "coldFormedCut",
+                    status,
+                    framing=framing,
+                    truss=False,
+                    **{field: v, wrong: True},
+                )
+            check("steelAlteration", outside, framing=framing, truss=False)
+        check("coldFormedCut", outside, framing="steel")
+        for v, status in ((None, MISSING), (False, FAIL), (True, MET)):
+            check("steelAlteration", status, framing="steel", designerPrescribed=v)
+        for action in ("buildingReport", "buildingNotice"):
+            rows = query({"action": action, "facts": facts})["findings"]
+            self.assertEqual([r["status"] for r in rows], expected)
+            raw = json.dumps(rows)
+            self.assertNotIn("PRIVATE", raw)
+            if action == "buildingNotice":
+                self.assertNotRegex(raw, r"1100|1099|failedOpenings|addedLoadsN")
+            else:
+                self.assertIn("1100 N against 1099 N", raw)
+                self.assertIn('"failedOpenings": [3, 4]', raw)
+
     def test_pipe_supports(self):
         examples, expected = [], []
         outside = "inapplicable"
@@ -3250,7 +3442,7 @@ class Building(unittest.TestCase):
             registry = [
                 row for row in csv.DictReader(f) if row["status"] == "experimental"
             ]
-        self.assertEqual(len(registry), 137)
+        self.assertEqual(len(registry), 145)
         self.assertEqual(set(ADVICE), {r["rule"] for r in registry})
         examples = [{"rule": row["rule"], "subject": "inventory"} for row in registry]
         result = query({"action": "building", "facts": examples})
@@ -3694,6 +3886,99 @@ class IFC(unittest.TestCase):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
         self.path = Path(folder.name) / "example.ifc"
+
+    def test_ifc_structure_reviews(self):
+        path = DATA / "structure.ifc"
+        self.manifest = json.loads(path.with_suffix(".json").read_text())
+        src = path.read_text()
+        facts, detail = self.changed(src)
+        expected = [
+            MISSING,
+            "inapplicable",
+            MET,
+            MET,
+            FAIL,
+            FAIL,
+            "inapplicable",
+            "inapplicable",
+            MET,
+            FAIL,
+        ] + ["inapplicable"] * 6
+        self.assertEqual(len(facts), 16)
+        self.assertEqual(facts[5]["structureReview"]["addedLoadsN"], [600, 475])
+        self.assertEqual(
+            len(detail["structureReviews"][str(40).zfill(22)]["openings"]), 2
+        )
+        report = review(path, self.manifest, findings_only=True)["findings"]
+        self.assertEqual([r["status"] for r in report], expected)
+        self.assertEqual(report[9]["failedOpenings"], [2])
+        self.assertIn("1075 N against 1050 N", report[5]["why"])
+        self.assertIn("written concurrence", report[4]["why"])
+        notice = review(path, self.manifest, qualitative=True)["findings"]
+        self.assertEqual([r["status"] for r in notice], expected)
+        for rows in (report, notice):
+            self.assertEqual(rows[9]["citation"], "302.2")
+            self.assertNotRegex(
+                json.dumps(rows), r"PRIVATE|00000000000000|Synthetic structural"
+            )
+        self.assertNotRegex(
+            json.dumps(notice), r"1075|1050|failedOpenings|MechanicalLoad"
+        )
+
+        def change(old, new, index, status):
+            self.assertIn(old, src)
+            facts.append(self.changed(src.replace(old, new))[0][index])
+            expected.append(status)
+
+        # Confirm IFC label and standard-specific field selection even when
+        # the adjacent standard would give a different answer.
+        for framing, field, index in (
+            ("coldStructural", "S240Verified", 6),
+            ("coldNonstructural", "S220Verified", 6),
+            ("steel", "DesignerPrescribed", 7),
+        ):
+            member = (
+                src.replace("IFCLABEL('wood')", f"IFCLABEL('{framing}')")
+                .replace("'Truss',$,IFCBOOLEAN(.T.)", "'Truss',$,IFCBOOLEAN(.F.)")
+                .replace("WoodFramingVerified", field)
+            )
+            facts.append(self.changed(member)[0][index])
+            expected.append(MET)
+            member = member.replace(
+                f"'{field}',$,IFCBOOLEAN(.T.)", f"'{field}',$,IFCBOOLEAN(.F.)"
+            )
+            facts.append(self.changed(member)[0][index])
+            expected.append(FAIL)
+        change("IFCINTEGER(475)", "IFCINTEGER(0)", 5, REVIEW)
+        change("IFCINTEGER(475)", "IFCLABEL('475')", 5, MISSING)
+        change("IFCINTEGER(475)", "IFCINTEGER(-1)", 5, MISSING)
+        change("PRIVATE-30", "PRIVATE-31", 5, MISSING)
+        change("$,#10,#30);", "$,#30,#10);", 5, MISSING)
+        change("$,#10,#30);", "$,#10,#20);", 5, MISSING)
+        change("MechanicalLoad", "UnverifiedLoad", 5, MISSING)
+        change("IFCINTEGER(1050)", "IFCINTEGER(1075)", 5, FAIL)
+        repaired = src.replace("IFCINTEGER(1050)", "IFCINTEGER(1075)").replace(
+            "'CapacityVerified',$,IFCBOOLEAN(.F.)",
+            "'CapacityVerified',$,IFCBOOLEAN(.T.)",
+        )
+        facts.append(self.changed(repaired)[0][5])
+        expected.append(MET)
+        change("PRIVATE-60", "PRIVATE-61", 9, MISSING)
+        change("1000.,0.,-10.", "2360.,0.,-10.", 9, MISSING)
+        change("$,#40,#60);", "$,#10,#60);", 9, MISSING)
+        change(
+            "'Chapter7Protected',$,IFCBOOLEAN(.F.)",
+            "'Chapter7Protected',$,IFCBOOLEAN(.T.)",
+            9,
+            MET,
+        )
+        truss, floor = self.manifest["structureReviews"].values()
+        truss["inventoryConfirmed"] = False
+        floor["openingRefs"].pop(str(60).zfill(22))
+        altered = self.changed(src)[0]
+        facts.extend([altered[4], altered[9]])
+        expected.extend([MISSING, MISSING])
+        self.assertEqual(statuses(facts), expected)
 
     def test_ifc_pipe_supports(self):
         path = DATA / "supports.ifc"

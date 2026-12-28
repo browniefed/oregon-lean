@@ -1151,6 +1151,148 @@ EQUIPMENT_FLAGS = {
 }
 
 
+STRUCTURE_RULES = (
+    "structureSafety",
+    "assemblyProtection",
+    "woodAlteration",
+    "engineeredWood",
+    "trussApproval",
+    "trussLoad",
+    "coldFormedCut",
+    "steelAlteration",
+)
+
+
+def structure_openings(host, refs, region, scale, context, trace):
+    """Reconcile each host void and check positive overlap with its gross body."""
+    voids = [rel.RelatedOpeningElement for rel in host.HasOpenings]
+    require(
+        isinstance(refs, dict) and sorted(refs) == sorted(o.GlobalId for o in voids),
+        "verify the host opening inventory",
+    )
+    records = []
+    for opening in sorted(voids, key=lambda o: o.GlobalId):
+        key = opening.GlobalId
+        detail = trace[key] = {}
+        require(
+            opening.is_a("IfcOpeningElement") and len(opening.VoidsElements) == 1,
+            "verify a unique host for each opening",
+        )
+        shape = box(opening, scale, context)
+        require(
+            any(intrusions(region, {key: shape})), "opening does not intersect host"
+        )
+        detail["grossOpeningFrameUmAndQuarterTurns"] = list(map(str, shape))
+        record, _ = inspection_record(
+            opening,
+            "OregonOpeningReview",
+            refs[key],
+            {"Penetration": "IfcBoolean", "Chapter7Protected": "IfcBoolean"},
+            detail,
+        )
+        records.append(record)
+    return records
+
+
+def structure_loads(host, refs, trace):
+    """One reviewed design contribution per connected equipment occurrence."""
+    relations = [
+        rel
+        for rel in (*host.ConnectedTo, *host.ConnectedFrom)
+        if rel.Name == "MechanicalLoad"
+    ]
+    require(
+        isinstance(refs, dict)
+        and sorted(refs) == sorted(rel.RelatedElement.GlobalId for rel in relations),
+        "verify the complete mechanical load inventory",
+    )
+    loads = []
+    for rel in sorted(relations, key=lambda r: r.RelatedElement.GlobalId):
+        item = rel.RelatedElement
+        require(
+            rel.RelatingElement == host
+            and item.is_a("IfcDistributionElement")
+            and sum(r.Name == "MechanicalLoad" for r in item.ConnectedFrom) == 1,
+            "verify one load path from each equipment item to the host",
+        )
+        key = item.GlobalId
+        detail = trace[key] = {"relationship": rel.GlobalId}
+        record, _ = inspection_record(
+            item, "OregonTrussLoad", refs[key], {"DemandN": "IfcInteger"}, detail
+        )
+        loads.append(record["demandN"])
+    return loads
+
+
+def structure_reviews(entries, products, boxes, scale, context, confirmed):
+    fields = dict.fromkeys(
+        (
+            "Truss",
+            "NoWeakening",
+            "FinalConditionSafe",
+            "FloorCeiling",
+            "RatingRequired",
+            "WoodFramingVerified",
+            "ManufacturerPermits",
+            "DesignerConsidered",
+            "WrittenConcurrence",
+            "DesignerApproval",
+            "LoadAdded",
+            "BasisConfirmed",
+            "CapacityVerified",
+            "S240Verified",
+            "S220Verified",
+            "DesignerPrescribed",
+        ),
+        "IfcBoolean",
+    )
+    fields.update(Operation="IfcLabel", Framing="IfcLabel", AvailableN="IfcInteger")
+    facts, details = [], {}
+    for guid, a in sorted(entries.items()):
+        require(
+            guid in products
+            and any(
+                products[guid].is_a(cls)
+                for cls in (
+                    "IfcMember",
+                    "IfcBeam",
+                    "IfcColumn",
+                    "IfcWall",
+                    "IfcSlab",
+                    "IfcPlate",
+                    "IfcElementAssembly",
+                )
+            ),
+            "identify the host for the mechanical alteration",
+        )
+        host = products[guid]
+        detail = details[guid] = {"openings": {}, "loads": {}}
+        complete = False
+        try:
+            record, _ = inspection_record(
+                host, "OregonStructureReview", a.get("recordRef"), fields, detail
+            )
+            record.update(
+                recordRef=a.get("recordRef"), recordConfirmed=a.get("recordConfirmed")
+            )
+            require(guid in boxes, "verify the gross host body")
+            record["openings"] = structure_openings(
+                host, a["openingRefs"], boxes[guid], scale, context, detail["openings"]
+            )
+            record["addedLoadsN"] = structure_loads(
+                host, a["loadRefs"], detail["loads"]
+            )
+            complete = confirmed and a.get("inventoryConfirmed") is True
+        except (KeyError, ValueError, TypeError, AttributeError, IndexError) as exc:
+            detail["problem"] = str(exc)
+            record = {}
+        for rule in STRUCTURE_RULES:
+            fact = base_fact(a, guid, rule, "determination", complete)
+            fact["structureReview"] = record
+            facts.append(fact)
+    return facts, details
+
+
 def equipment_reviews(entries, products, boxes, confirmed):
     """Read reviewed observations and bind a surveyed bottom to a signed datum."""
     fields = {
@@ -4463,6 +4605,7 @@ def extract(path, assertions):
         or rooms
         or assertions.get("adaFacilities")
         or assertions.get("adaAisles")
+        or assertions.get("structureReviews")
         or assertions.get("equipmentReviews")
         or assertions.get("mechanicalRecords")
         or assertions.get("hydrogenRooms")
@@ -4595,6 +4738,10 @@ def extract(path, assertions):
         assertions.get("mechanicalRecords", {}), model, by_id, surveyed
     )
     facts.extend(records)
+    structures, structure_details = structure_reviews(
+        assertions.get("structureReviews", {}), by_id, boxes, scale, context, confirmed
+    )
+    facts.extend(structures)
     inspections, inspection_details = equipment_reviews(
         assertions.get("equipmentReviews", {}), by_id, boxes, confirmed
     )
@@ -4745,6 +4892,7 @@ def extract(path, assertions):
         "sleepingLofts": loft_details,
         "mechanicalRecords": record_details,
         "equipmentReviews": inspection_details,
+        "structureReviews": structure_details,
         "hydrogenRooms": hydrogen_details,
         "guardSurveys": guard_details,
         "appliancePits": pit_details,

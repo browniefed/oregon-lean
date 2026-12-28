@@ -4,6 +4,14 @@ import csv
 from pathlib import Path
 
 ADVICE = {
+    "structureSafety": "Have a structural engineer assess the affected work and design any necessary reinforcement or repairs.",
+    "assemblyProtection": "Have the designer identify a suitable protection system for the assembly and verify its installation.",
+    "woodAlteration": "Review the cut with the structural designer and revise the routing or framing detail.",
+    "engineeredWood": "Relocate the opening or obtain a member design addressing this alteration and check truss approvals separately.",
+    "trussApproval": "Have the registered designer review the alteration and document concurrence and approval before proceeding.",
+    "trussLoad": "Have the structural designer verify all added loads together and revise the support scheme as needed.",
+    "coldFormedCut": "Check the member classification and revise the opening or reinforcement with the designer.",
+    "steelAlteration": "Obtain a registered designer's detail and reconcile the opening with it.",
     "pipeSpacing": "Have the designer add or reposition supports and recheck all neighboring spans.",
     "pipeContinuous": "Have the designer restore continuous support and verify the full run.",
     "pipeGuides": "Review guide placement at each affected story and recheck the riser.",
@@ -146,6 +154,14 @@ ADVICE = {
 # Written for a recipient who can consult the cited edition separately.
 # No interpolation of measurements, private reasons, limits or source excerpts.
 ISSUE = {
+    "structureSafety": "The installation weakens the structure or leaves it in an unsafe condition.",
+    "assemblyProtection": "A mechanical penetration lacks the required assembly protection.",
+    "woodAlteration": "The wood framing alteration failed the building code review.",
+    "engineeredWood": "The alteration lacks support from either the manufacturer or the member design.",
+    "trussApproval": "The truss alteration lacks the necessary documented authorization.",
+    "trussLoad": "Capacity for the added truss loading has not been established.",
+    "coldFormedCut": "The opening failed the applicable cold-formed framing review.",
+    "steelAlteration": "The steel alteration lacks the necessary registered designer direction.",
     "pipeSpacing": "A span between supports exceeds the applicable limit.",
     "pipeContinuous": "The reviewed run has an interruption in continuous support.",
     "pipeGuides": "A required mid-story guide is missing or misplaced.",
@@ -548,8 +564,23 @@ def explain(finding, item, sources, facts):
         "floodProtection",
         "coastalWalls",
         "seismicSupport",
+        "structureSafety",
+        "assemblyProtection",
+        "woodAlteration",
+        "engineeredWood",
+        "trussApproval",
+        "trussLoad",
+        "coldFormedCut",
+        "steelAlteration",
     ]:
         result["why"] = finding["reason"]
+        if rule == "trussLoad":
+            reserve = facts["structureReview"]["availableN"]
+            result[
+                "why"
+            ] += f" Combined demand {spec['demandN']} N against {reserve} N of reserve."
+        if rule == "assemblyProtection" and failed:
+            result["failedOpenings"] = spec["failedOpenings"]
         if rule == "fuelInput":
             fuel = facts["equipmentReview"]["fuel"]
             result["why"] += (

@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 137 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 145 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and five additional checks on supplied facts. | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -1067,6 +1067,98 @@ Set `ratingsConfirmed` only with evidence covering every rung as installed.
 The software compares declared load ratings and performs no capacity analysis.
 Missing ratings leave the geometric comparisons available. Review handholds,
 supports, approach, landing and general egress requirements separately.
+
+### Mechanical alterations to structures
+
+The [2025 OMSC sample, printed page 30](https://shop.iccsafe.org/media/wysiwyg/material/5130L25-Sample.pdf#page=2)
+identifies separate duties for penetrations, framing alterations and
+added loads. [Structure.lean](Structure.lean) evaluates the reviewed
+facts for each affected host. A positive result on one check cannot
+satisfy another. This is a record review with geometry and relationship
+checks. Structural analysis, interpretation of referenced OSSC and AISI
+provisions, rated assembly selection and field verification remain open.
+
+Run the [IFC4 example](../../tools/fixtures/building/structure.ifc) with
+its [review inventory](../../tools/fixtures/building/structure.json).
+
+```sh
+dist/ifc-env/bin/python tools/building_ifc.py tools/fixtures/building/structure.ifc tools/fixtures/building/structure.json --qualitative
+```
+
+A truss chord has manufacturer support for a cut but lacks written
+concurrence. The two fans together exceed the reviewed reserve. A
+separate floor has two penetrations, one with deficient protection.
+The general strength review of the truss is incomplete. Use
+`--findings-only` to see the aggregate demand and failing opening
+positions. The default private trace pairs these positions with IFC IDs.
+
+#### Host records
+
+Key `structureReviews` by the GlobalId of each affected IfcMember,
+IfcBeam, IfcColumn, IfcPlate, IfcSlab, IfcWall or IfcElementAssembly.
+Supply the usual edition, scope, exception and source evidence. Provide
+`recordRef`, `recordConfirmed`, `openingRefs`, `loadRefs` and
+`inventoryConfirmed`. The reference maps associate each linked object's
+GlobalId with its private inspection identifier. Supply an empty object
+for an independently confirmed empty inventory. Reconcile all affected
+hosts, loads and openings against coordinated drawings before confirming
+inventory and model coverage. A model can omit entire relationships.
+
+Use one direct occurrence property set named `OregonStructureReview`
+on each host. All three property sets in this profile require a matching
+`RecordRef` as IfcIdentifier. Use IfcPropertySingleValue without unit
+overrides, IfcLabel for the two classifications, IfcInteger for forces
+in newtons, and IfcBoolean for observations. Omit unknown observations.
+Use false only for a confirmed negative determination.
+
+* `Operation` is `cut`, `notch`, `bore`, `splice`, `replacement`, `other`
+  or `none`. Use `other` for a confirmed physical alteration outside
+  the named classes. Use `none` only when there is no physical alteration
+  or replacement, including a reviewed load-only installation. For mixed
+  work, review every applicable operation separately.
+* `Framing` is `assembly`, `wood`, `composite`, `glulam`, `iJoist`,
+  `coldStructural`, `coldNonstructural`, `steel` or `other`. Use
+  `assembly` for the assembly-level review. Review affected framing
+  separately. Confirm ambiguous steel classifications before selecting a
+  branch. Supply `Truss` independently for truss members and components.
+* `NoWeakening` records the structural finding for the installation.
+  Alterations and replacements also require `FinalConditionSafe`.
+* For wood cutting, supply `WoodFramingVerified` for the OSSC §2308.3
+  review. Engineered products and wood trusses additionally require
+  `ManufacturerPermits` or `DesignerConsidered` for the actual alteration.
+  A designer must be registered and must have addressed the effect on the
+  member. A negative finding on only one path leaves the other unresolved.
+* Truss alterations require both `WrittenConcurrence` and `DesignerApproval`
+  from the registered professional. Evaluate loading independently.
+* For cold-formed framing supply the applicable `S240Verified` (structural)
+  or `S220Verified` (nonstructural) determination. For the structural steel
+  branch supply `DesignerPrescribed` for the registered designer's detail.
+
+#### Openings and loads
+
+Every IfcRelVoidsElement on the host must identify a unique IfcOpeningElement
+in `openingRefs`. Use the adapter's gross upright rectangular extrusions
+for the host and each opening. A positive intersection is necessary for
+the association. It cannot establish a penetration or prove protection.
+The host's `FloorCeiling` and `RatingRequired` are independent triggers.
+Set `Penetration` on each opening in `OregonOpeningReview`. For applicable
+penetrations record `Chapter7Protected` from the OSSC chapter 7 review.
+The numerical report indexes failures from one in ascending opening
+GlobalId order. Unmodeled bores, compound hosts and alternative geometries
+need separate review. Other clearance surveys still treat voids as
+unsupported geometry.
+
+For a truss, record `LoadAdded` and reconcile each added mechanical load
+to one IfcRelConnectsElements named `MechanicalLoad` from the host to an
+IfcDistributionElement in `loadRefs`. Each item carries `OregonTrussLoad`
+with a positive `DemandN` rounded up. The host supplies `AvailableN`
+rounded down after existing loads, `BasisConfirmed` and `CapacityVerified`.
+The engineer must confirm that all contributions are additive on the same
+design basis for the actual attachment points, directions and governing
+combination. Lean requires the sum to fit the reserve and a positive
+engineering determination. Multiple load paths, independent combinations
+and cases without a valid scalar comparison need separate engineering
+review. Do not infer a design force from equipment mass alone.
 
 ### Mechanical pipe supports
 

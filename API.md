@@ -311,6 +311,14 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | loftHeadroom | 2023 ORSC | Least finished height above the sleeping loft | um |
 | loftBelow | 2023 ORSC | Least clear height below the loft floor assembly | um |
 | loftRoomShare | 2023 ORSC | Single-loft room area exception | um2 |
+| structureSafety | 2025 OMSC | Structural integrity and final condition after mechanical work | determination |
+| assemblyProtection | 2025 OMSC | Protection review of mechanical penetrations in applicable assemblies | determination |
+| woodAlteration | 2025 OMSC | Wood framing alteration review against the building code | determination |
+| engineeredWood | 2025 OMSC | Manufacturer or registered designer basis for an engineered wood alteration | determination |
+| trussApproval | 2025 OMSC | Written concurrence and registered designer approval for altered trusses | determination |
+| trussLoad | 2025 OMSC | Additional truss demand against verified reserve for the stated load pattern | determination |
+| coldFormedCut | 2025 OMSC | Applicable cold-formed steel standard for structural or nonstructural framing | determination |
+| steelAlteration | 2025 OMSC | Registered designer direction for structural steel alterations | determination |
 | pipeSpacing | 2025 OMSC | Largest interval between consecutive supports on a straight surveyed run | um |
 | pipeContinuous | 2025 OMSC | Continuity of support for a horizontal lead pipe | determination |
 | pipeGuides | 2025 OMSC | Mid-story guide observations across a vertical run | determination |
@@ -530,6 +538,17 @@ the same loft scope and a top-level `ladder` object with `complete`,
 `angleErrorMilliDegrees`. For load capacity add `ratings` in the same rung
 order, `ratingUnit` (`g` or `milli-lb`) and `ratingsConfirmed`. Lean derives
 the comparison values from the survey.
+
+For [mechanical alterations to structures](Oregon/Building/README.md#mechanical-alterations-to-structures)
+use the [structureReview record](Oregon/Building/Structure.lean). The
+`openings` array contains reviewed penetration and protection determinations
+in inventory order. The `addedLoadsN` array contains the engineer's
+conservative contributions for the same host. Lean computes their sum.
+For example, this synthetic truss load fails the combined comparison.
+
+```json
+{"action":"buildingReport","facts":[{"rule":"trussLoad","unit":"determination","edition":"2025 OMSC","subject":"Chord A","evidenceRef":"Synthetic design review","scopeConfirmed":true,"exceptionsCleared":true,"coverageConfirmed":true,"structureReview":{"recordRef":"Design A","recordConfirmed":true,"operation":"cut","framing":"wood","truss":true,"loadAdded":true,"basisConfirmed":true,"capacityVerified":false,"availableN":1050,"addedLoadsN":[600,475]}}]}
+```
 
 For [mechanical pipe supports](Oregon/Building/README.md#mechanical-pipe-supports)
 use `pipeRun` for spacing, continuous support and guide checks.

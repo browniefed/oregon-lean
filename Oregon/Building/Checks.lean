@@ -1,6 +1,7 @@
 import Lean
 import Oregon.Building.PipeSupport
 import Oregon.Building.Equipment
+import Oregon.Building.Structure
 import Oregon.Building.Electrical
 import Oregon.Building.Mechanical
 import Oregon.Building.Guard
@@ -28,6 +29,8 @@ inductive Rule where
   | fuelSuitability | fuelConversion | fuelInput
   | vibrationRestraint | repairApproval | windSupport
   | floodProtection | coastalWalls | seismicSupport
+  | structureSafety | assemblyProtection | woodAlteration | engineeredWood
+  | trussApproval | trussLoad | coldFormedCut | steelAlteration
   | hoodSuppression | gasTestPressure | gasTestDuration | gasTestDrop
   | h2Floor | h2Output | h2Short | h2Band | h2FreeArea | h2Pair | h2Ignition | h2Engineered
   | guardPresent | guardHeight | guardEnds | guardGap
@@ -284,6 +287,30 @@ def spec : Rule → Spec
   | .seismicSupport => ⟨"2025 OMSC", "301.18",
     "Design and installation of required seismic supports and anchorage",
     "Independent structural calculations under the building code", "determination", 1, false⟩
+  | .structureSafety => ⟨"2025 OMSC", "302.1",
+    "Structural integrity and final condition after mechanical work",
+    "Independent load-path analysis and verification of construction", "determination", 1, false⟩
+  | .assemblyProtection => ⟨"2025 OMSC", "302.2",
+    "Protection review of mechanical penetrations in applicable assemblies",
+    "Selection and field inspection of tested protective systems", "determination", 1, false⟩
+  | .woodAlteration => ⟨"2025 OMSC", "302.3",
+    "Wood framing alteration review against the building code",
+    "Independent calculation of permissible cuts and reinforcement", "determination", 1, false⟩
+  | .engineeredWood => ⟨"2025 OMSC", "302.3.1",
+    "Manufacturer or registered designer basis for an engineered wood alteration",
+    "Separate wood framing checks and truss approval", "determination", 1, false⟩
+  | .trussApproval => ⟨"2025 OMSC", "302.4",
+    "Written concurrence and registered designer approval for altered trusses",
+    "Additional loading and separate engineered wood conditions", "determination", 1, false⟩
+  | .trussLoad => ⟨"2025 OMSC", "302.4",
+    "Additional truss demand against verified reserve for the stated load pattern",
+    "Analysis of forces and interactions outside the reviewed load pattern", "determination", 1, false⟩
+  | .coldFormedCut => ⟨"2025 OMSC", "302.5",
+    "Applicable cold-formed steel standard for structural or nonstructural framing",
+    "Independent analysis of the applicable AISI standard", "determination", 1, false⟩
+  | .steelAlteration => ⟨"2025 OMSC", "302.5.1",
+    "Registered designer direction for structural steel alterations",
+    "Independent member design and cold-formed steel review", "determination", 1, false⟩
   | .hoodSuppression => ⟨"2025 OMSC", "507.2.11 (errata)",
     "Documented approved automatic suppression and building code determination for a Type I hood",
     "System design, listing, coverage and independent building code review", "determination", 1, false⟩
@@ -588,6 +615,7 @@ structure Facts where
   probeUm : Option Nat := none
   adaFacility : Option ADA.Facility := none
   adaBay : Option ADA.Bay := none
+  structureReview : Option Structure.Record := none
   equipmentReview : Option Equipment.Record := none
   mechanicalRecord : Option MechanicalRecord.Record := none
   hydrogen : Option Hydrogen.Survey := none
@@ -980,6 +1008,28 @@ def adaFacts (f : Facts) : Facts :=
     | .adaSignHeight => b.signErrorUm
     | _ => some 0
   { f with measured := n, uncertainty := e }
+
+def Rule.structureCheck : Rule → Bool
+  | .structureSafety | .assemblyProtection | .woodAlteration | .engineeredWood
+  | .trussApproval | .trussLoad | .coldFormedCut | .steelAlteration => true
+  | _ => false
+
+def structureResult (f : Facts) : Option Equipment.Finding := do
+  let r ← f.structureReview
+  match f.rule with
+  | .structureSafety => r.safety
+  | .assemblyProtection => r.penetrations
+  | .woodAlteration => r.woodReview
+  | .engineeredWood => r.engineered
+  | .trussApproval => r.approval
+  | .trussLoad => r.load
+  | .coldFormedCut => r.cold
+  | .steelAlteration => r.steel
+  | _ => none
+
+def structureFacts (f : Facts) : Facts :=
+  if !f.rule.structureCheck then f else
+    { f with measured := (structureResult f).bind Equipment.Finding.value, uncertainty := some 0 }
 
 def Rule.equipmentCheck : Rule → Bool
   | .applianceListing | .labelTesting | .labelInspection => true
@@ -1907,6 +1957,32 @@ def adaStop (f : Facts) : Option (Stop × String) := Id.run do
     return some (.review, "Use values derived from the federal survey.")
   return none
 
+def structureStop (f : Facts) : Option (Stop × String) := Id.run do
+  if !f.rule.structureCheck then return none
+  let some r := f.structureReview | return some (.missing, "Supply a structural review.")
+  if f.coverageConfirmed != some true || r.recordConfirmed != some true ||
+      !r.recordRef.any (fun s => !s.trimAscii.isEmpty) then
+    return some (.missing, "Confirm the member, record and complete inventory.")
+  let some op := r.operation | return some (.missing, "Classify the mechanical alteration.")
+  let some framing := r.framing | return some (.missing, "Classify the host.")
+  let some truss := r.truss | return some (.missing, "Confirm whether this is a truss member or component.")
+  if !["cut", "notch", "bore", "splice", "other", "replacement", "none"].contains op ||
+     !["assembly", "wood", "composite", "glulam", "iJoist", "coldStructural",
+       "coldNonstructural", "steel", "other"].contains framing then
+    return some (.review, "Review the framing and alteration classification.")
+  if (truss && ["assembly", "coldNonstructural"].contains framing) ||
+      (framing == "other" && r.cutting) ||
+      (!r.cutting && r.openings.any (fun os => !os.isEmpty)) then
+    return some (.review, "Resolve an unsupported or inconsistent structural classification.")
+  match structureResult f with
+  | none => return some (.missing, "Complete the applicable structural evidence and engineering review.")
+  | some (.outside reason) => return some (.outside, reason)
+  | some (.review reason) => return some (.review, reason)
+  | some result =>
+    if result.value != f.measured || f.uncertainty != some 0 then
+      return some (.review, "Use the recorded structural determination.")
+    return none
+
 def equipmentReviewStop (f : Facts) : Option (Stop × String) := Id.run do
   if !f.rule.equipmentCheck then return none
   let some r := f.equipmentReview | return some (.missing, "Supply the equipment review.")
@@ -2226,6 +2302,7 @@ def preflight (f : Facts) : Option (Stop × String) :=
   else if f.exceptionsCleared != some true then
     some (.review, "Possible exception or alternate method.")
   else if (adaStop f).isSome then adaStop f
+  else if (structureStop f).isSome then structureStop f
   else if (equipmentReviewStop f).isSome then equipmentReviewStop f
   else if (recordStop f).isSome then recordStop f
   else if (hydrogenStop f).isSome then hydrogenStop f
@@ -2353,9 +2430,12 @@ def report (facts : Array Facts) : Except String Json := do
   let findings := facts.map fun f =>
     let f := serviceFacts (escapeFacts (fireFacts (loftFacts (passageFacts f))))
     let f := pipeFacts (equipmentFacts (electricalFacts (adaFacts (recordFacts f))))
+    let f := structureFacts f
     let f := hydrogenFacts (guardFacts (pitFacts (elevationFacts f)))
     let (status, reason) := evaluate f
-    let reason := if f.rule.equipmentCheck && (status == conditionMet || status == conditionFailed) then
+    let reason := if f.rule.structureCheck && (status == conditionMet || status == conditionFailed) then
+      ((structureResult f).map Equipment.Finding.reason).getD reason
+    else if f.rule.equipmentCheck && (status == conditionMet || status == conditionFailed) then
       ((equipmentResult f).map Equipment.Finding.reason).getD reason
     else if f.rule == Rule.escapeOpenings && status == conditionFailed then
       escapeReason ((f.escape.bind (·.candidates)).getD []) else reason
@@ -2363,7 +2443,7 @@ def report (facts : Array Facts) : Except String Json := do
       toJson (spec f.rule) else toJson (selectedSpec f)
     let hideSurvey := (f.rule.pipeCheck || f.rule == Rule.applianceService || f.rule.elevation ||
       f.rule.pitCheck || f.rule.guardCheck || f.rule.hydrogenCheck || f.rule.recordCheck ||
-      f.rule.equipmentCheck || f.rule.exitDevice || f.rule.lightRecord || f.rule.adaBay || f.rule.adaCountCheck) && (gate f).isSome
+      f.rule.structureCheck || f.rule.equipmentCheck || f.rule.exitDevice || f.rule.lightRecord || f.rule.adaBay || f.rule.adaCountCheck) && (gate f).isSome
     let metadata := if hideSurvey || ((f.rule.protection || f.rule.loftCheck || f.rule.pdxFire || f.rule.grade || f.rule == Rule.escapeOpenings) && (gate f).isSome) ||
         (cleanoutStop f).isSome || (f.rule.limited && (specialSpaceStop f).isSome) ||
         (f.rule == Rule.dedicatedHeight && (dedicatedStop f).isSome) ||
@@ -2374,6 +2454,15 @@ def report (facts : Array Facts) : Except String Json := do
         (f.rule == Rule.parkingAisleWidth && f.vanAisle.isNone) ||
         (f.rule.lotCheck && (f.lot.isNone || (parkingStop f).isSome)) then
       metadata.setObjVal! "limit" Json.null else metadata
+    let metadata := if f.rule == Rule.trussLoad && (gate f).isNone then
+      let r := f.structureReview.getD {}
+      metadata.setObjVal! "demandN" (toJson (r.addedLoadsN.getD []).sum)
+    else if f.rule == Rule.assemblyProtection && status == conditionFailed then
+      let openings := (f.structureReview.getD {}).openings.getD []
+      let failed := openings.zipIdx.filterMap fun (oi : Structure.Opening × Nat) =>
+        if oi.1.penetration == some true && oi.1.chapter7Protected == some false then some (oi.2 + 1) else none
+      metadata.setObjVal! "failedOpenings" (toJson failed)
+    else metadata
     let metadata := if f.rule == Rule.pipeSpacing && status == conditionFailed then
       let r := f.pipeRun.getD {}
       let spans := PipeSupport.gaps (r.stationsUm.getD [])
