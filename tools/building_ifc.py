@@ -276,6 +276,135 @@ ROUTE_TYPES = {
 }
 
 
+def passage_component(region, a, fact, boxes, products, scale, context, detail):
+    """A continuous deck or both full-length lining walls, in the passage frame."""
+    x, y, z, t, w, d, _ = region
+
+    def component(guid, kind):
+        require(guid in boxes and products[guid].is_a(kind), f"identify {kind}")
+        ox, oy, oz, ot, ow, od, oh = boxes[guid]
+        across, along = rotate(ox - x, oy - y, -t)
+        if (ot - t) % 2:
+            ow, od = od, ow
+        require(2 * abs(along) + d <= od, "component does not span the entire passage")
+        return across, oz, ow, oh
+
+    if fact["rule"] == "atticFloorWidth":
+        guid = a.get("floor")
+        detail["floor"] = guid
+        across, bottom, width, height = component(guid, "IfcSlab")
+        require(
+            bottom + height == z
+            and 2 * abs(across) < width
+            and a.get("solidFloorConfirmed") is True,
+            "confirm continuous solid flooring along the centerline at the passage base",
+        )
+        detail["floorRoundingUm"] = record_value(fact, width)
+        return
+    grade = a.get("adjoiningGradeUm")
+    error = a.get("gradeErrorUm")
+    service = a.get("serviceSpace")
+    require(
+        type(grade) is int
+        and type(error) is int
+        and error >= 0
+        and a.get("gradeConfirmed") is True
+        and service in products
+        and products[service].is_a("IfcSpace")
+        and products[service].ObjectType == "ApplianceWorkingSpace",
+        "confirm adjoining grade and the service area for this appliance",
+    )
+    service_z = box(products[service], scale, context)[2]
+    depth = max(0, grade - min(z, service_z))
+    fact.update(gradeDepthUm=int(depth), gradeErrorUm=error + int(depth != int(depth)))
+    detail.update(
+        serviceSpace=service, serviceFloorUm=str(service_z), adjoiningGradeUm=grade
+    )
+    walls = a.get("linings")
+    require(
+        isinstance(walls, list) and len(walls) == 2 and len(set(walls)) == 2,
+        "identify both passage wall linings",
+    )
+    detail["linings"] = walls
+    sides = set()
+    tops = []
+    for guid in walls:
+        across, bottom, width, height = component(guid, "IfcWall")
+        require(
+            bottom <= z and 2 * abs(across) == w + width,
+            "lining must abut the passage from its base",
+        )
+        sides.add(across > 0)
+        tops.append(bottom + height)
+    require(len(sides) == 2, "linings must be on opposite sides of the passage")
+    detail["liningTopsUm"] = [str(v) for v in tops]
+    require(
+        min(tops) >= grade,
+        "lining ends below grade, verify signed elevation difference",
+    )
+    detail["liningRoundingUm"] = record_value(fact, min(tops) - grade)
+    if type(fact["uncertainty"]) is int and fact["uncertainty"] >= 0:
+        fact["uncertainty"] += error
+
+
+def appliance_openings(entries, products, boxes, scale, context, surveyed, items):
+    """Measure a nominated free rectangle through the whole aperture thickness."""
+    facts, details = [], {}
+    for guid, a in sorted(entries.items()):
+        appliance = a.get("appliance")
+        require(
+            guid in products
+            and products[guid].is_a("IfcSpace")
+            and appliance in items
+            and products[appliance].is_a("IfcUnitaryEquipment"),
+            "identify a mechanical opening survey and appliance",
+        )
+        location = a.get("applianceLocation")
+        plane = a.get("plane")
+        detail = {"appliance": appliance, "plane": plane}
+        obj = products[guid]
+        confirmed = (
+            surveyed
+            and len(boxes) > 1
+            and a.get("openingConfirmed") is True
+            and items[appliance].get("edition") == a.get("edition")
+            and items[appliance].get("scopeConfirmed") is True
+        )
+        pair = [
+            base_fact(a, guid, rule, "um", confirmed)
+            for rule in ("applianceOpeningShort", "applianceOpeningLong")
+        ]
+        for fact in pair:
+            fact.update(applianceLocation=location, unitBasis=a.get("unitBasis"))
+        try:
+            require(
+                obj.PredefinedType == "USERDEFINED"
+                and obj.ObjectType == "ApplianceAccessOpening"
+                and plane in ("XY", "XZ", "YZ"),
+                "confirm opening type and clear plane",
+            )
+            region = box(obj, scale, context)
+            detail["frameUmAndQuarterTurns"] = [str(v) for v in region[:4]]
+            detail["obstructions"] = sorted(
+                g for _, _, g, _ in intrusions(region, boxes)
+            )
+            require(
+                not detail["obstructions"],
+                "resurvey an unobstructed aperture through the full thickness",
+            )
+            dims = dict(zip("XYZ", region[4:]))
+            short, long = sorted(dims[axis] for axis in plane)
+            detail["shortRoundingUm"] = record_value(pair[0], short)
+            detail["longRoundingUm"] = record_value(pair[1], long)
+        except (KeyError, ValueError, TypeError, AttributeError, IndexError) as exc:
+            detail["problem"] = str(exc)
+            for fact in pair:
+                fact["coverageConfirmed"] = False
+        facts.extend(pair)
+        details[guid] = detail
+    return facts, details
+
+
 def appliance_routes(entries, products, boxes, scale, context, surveyed, items):
     """Complete straight survey ending at the appliance, measured along its local axis."""
     facts, details = [], {}
@@ -302,6 +431,9 @@ def appliance_routes(entries, products, boxes, scale, context, surveyed, items):
         rules = ["applianceRouteWidth", "applianceRouteHeight"]
         if location != "room":
             rules.append("applianceRouteLength")
+            rules.append(
+                "atticFloorWidth" if location == "attic" else "underfloorLining"
+            )
         checks = [base_fact(a, guid, r, "um", confirmed) for r in rules]
         for fact in checks:
             for key in ("unitBasis", "applianceLocation", "directAccessException"):
@@ -340,7 +472,19 @@ def appliance_routes(entries, products, boxes, scale, context, surveyed, items):
             checks[1]["surveyWidthUm"] = int(w)
             detail["widthRoundingUm"] = record_value(checks[0], clear)
             detail["heightRoundingUm"] = record_value(checks[1], ceiling)
-            if len(checks) == 3:
+            if len(checks) == 4:
+                try:
+                    passage_component(
+                        region, a, checks[3], boxes, products, scale, context, detail
+                    )
+                except (
+                    KeyError,
+                    ValueError,
+                    TypeError,
+                    AttributeError,
+                    IndexError,
+                ) as exc:
+                    detail["componentProblem"] = str(exc)
                 length = checks[2]
                 detail["lengthRoundingUm"] = record_value(length, d)
                 # A separate width and headroom around a blocker need not coexist.
@@ -1079,6 +1223,16 @@ def extract(path, assertions):
         items,
     )
     facts.extend(routes)
+    apertures, aperture_details = appliance_openings(
+        assertions.get("applianceOpenings", {}),
+        by_id,
+        boxes,
+        scale,
+        context,
+        surveyed,
+        items,
+    )
+    facts.extend(apertures)
     working, working_details = panel_space_facts(
         assertions.get("workingSpaces", {}),
         by_id,
@@ -1111,6 +1265,7 @@ def extract(path, assertions):
         "equipment": evidence,
         "spaces": space_details,
         "applianceRoutes": route_details,
+        "applianceOpenings": aperture_details,
         "workingSpaces": working_details,
         "openings": opening_details,
         "quantities": quantity_details,

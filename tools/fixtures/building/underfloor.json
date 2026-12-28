@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "sha256": "c5964c9a35864a9b44683fef8fae70b44557472774b25d979d4162668ff5fac4",
+  "coverageConfirmed": true,
+  "disciplines": [
+    "architecture",
+    "structure",
+    "electrical",
+    "mechanical",
+    "plumbing",
+    "fire"
+  ],
+  "equipment": {
+    "0000000000000000000020": {
+      "source": "Synthetic AHU-01, commercial appliance with level control-side floor",
+      "edition": "2025 OMSC",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "face": "+Y",
+      "stripConfirmed": true,
+      "probeUm": 2000000,
+      "uncertainty": 1000
+    }
+  },
+  "applianceRoutes": {
+    "0000000000000000000040": {
+      "appliance": "0000000000000000000020",
+      "source": "Synthetic commercial AHU-01, entire straight underfloor passage",
+      "edition": "2025 OMSC",
+      "unitBasis": "US",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "applianceLocation": "underfloor",
+      "directAccessException": false,
+      "routeConfirmed": true,
+      "profileConfirmed": true,
+      "widthAxis": "X",
+      "uncertainty": 0,
+      "serviceSpace": "0000000000000000000050",
+      "linings": [
+        "0000000000000000000070",
+        "0000000000000000000080"
+      ],
+      "gradeConfirmed": true,
+      "adjoiningGradeUm": 400000,
+      "gradeErrorUm": 0
+    }
+  },
+  "applianceOpenings": {
+    "0000000000000000000060": {
+      "appliance": "0000000000000000000020",
+      "applianceLocation": "underfloor",
+      "source": "Synthetic AHU-01 underfloor clear opening",
+      "edition": "2025 OMSC",
+      "unitBasis": "US",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "openingConfirmed": true,
+      "plane": "YZ",
+      "uncertainty": 0
+    }
+  }
+}

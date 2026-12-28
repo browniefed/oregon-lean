@@ -12,6 +12,10 @@ ADVICE = {
     "personnelOpening": "Review the swing direction, stops and obstructions with the door designer. Recheck exit hardware.",
     "panelLighting": "Review the lighting layout and verify a new measured floor average.",
     "highVoltageLighting": "Review lighting coverage and safe maintenance access. Verify the floor average again.",
+    "applianceOpeningShort": "Increase the smaller clear opening dimension and check the complete removal path.",
+    "applianceOpeningLong": "Increase the larger clear opening dimension and verify removal fit.",
+    "atticFloorWidth": "Review the continuous deck width and its support along the attic passage.",
+    "underfloorLining": "Review both wall tops against adjoining grade and verify lateral support with the designer.",
     "applianceRouteWidth": "Widen the clear appliance route or reroute the intrusion. Confirm removal fit separately.",
     "applianceRouteHeight": "Restore headroom across the passage or review a different route.",
     "applianceRouteLength": "Shorten the access path or verify an eligible taller passage along its entire length.",
@@ -70,8 +74,10 @@ def explain(finding, item, sources, facts):
             "inapplicable": "Determine whether a different provision applies.",
         }[status]
         return result
-    if rule in ("panelDepth", "panelHeight", "personnelOpening") or rule.startswith(
-        "applianceRoute"
+    if (
+        rule in ("panelDepth", "panelHeight", "personnelOpening")
+        or rule.startswith(("applianceRoute", "applianceOpening"))
+        or rule in ("atticFloorWidth", "underfloorLining")
     ):
         result["basis"] = {"US": "US customary", "SI": "SI"}[facts["unitBasis"]]
     value, error = finding["measured"], finding["uncertainty"]

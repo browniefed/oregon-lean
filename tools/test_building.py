@@ -313,7 +313,7 @@ class Building(unittest.TestCase):
             registry = [
                 row for row in csv.DictReader(f) if row["status"] == "experimental"
             ]
-        self.assertEqual(len(registry), 27)
+        self.assertEqual(len(registry), 31)
         self.assertEqual(set(ADVICE), {r["rule"] for r in registry})
         examples = [{"rule": row["rule"], "subject": "inventory"} for row in registry]
         result = query({"action": "building", "facts": examples})
@@ -1274,8 +1274,10 @@ END-ISO-10303-21;
         a = self.manifest["applianceRoutes"][guid]
         facts, ev = extract(DATA / "attic.ifc", self.manifest)
         self.assertEqual(ev["applianceRoutes"][guid]["appliance"], HVAC)
-        self.assertEqual([f["measured"] for f in facts[1:]], [650000, 1830000, 8000000])
-        examples = facts[1:]
+        self.assertEqual(
+            [f["measured"] for f in facts[1:4]], [650000, 1830000, 8000000]
+        )
+        examples = facts[1:4]
         expected = [MET, MET, MET]
         for model, results in [
             (src.replace("1830.", "1828.799"), [MET, MET, FAIL]),
@@ -1284,23 +1286,23 @@ END-ISO-10303-21;
             (src.replace("1830.", "1830.0001"), [MET, MET, MET]),
             (src.replace("#35,#31", "#35,$"), [MISSING] * 3),
         ]:
-            examples.extend(self.changed(model)[0][1:])
+            examples.extend(self.changed(model)[0][1:4])
             expected.extend(results)
         blocked = src.replace("0.,1100.,900.", "0.,0.,700.")
         facts, ev = self.changed(blocked)
         self.assertEqual(ev["applianceRoutes"][guid]["heightBlocker"], DUCT)
         self.assertEqual(facts[2]["measured"], 700000)
-        examples.extend(facts[1:])
+        examples.extend(facts[1:4])
         expected.extend([FAIL, FAIL, MISSING])
         a["profileConfirmed"] = False
-        examples.extend(self.changed(src)[0][1:])
+        examples.extend(self.changed(src)[0][1:4])
         expected.extend([MET, MET, MISSING])
         a.update(applianceLocation="underfloor", profileConfirmed=True)
         under = src.replace("ApplianceAtticAccess", "ApplianceUnderfloorAccess")
-        examples.extend(self.changed(under)[0][1:])
+        examples.extend(self.changed(under)[0][1:4])
         expected.extend([MET, MET, REVIEW])
         a["directAccessException"] = True
-        examples.extend(self.changed(under)[0][1:])
+        examples.extend(self.changed(under)[0][1:4])
         expected.extend(["inapplicable"] * 3)
         a.update(applianceLocation="room", directAccessException=False)
         room = (
@@ -1308,6 +1310,77 @@ END-ISO-10303-21;
             .replace("650.,8000.", "914.4,8000.")
             .replace("1830.", "2032.")
         )
-        examples.extend(self.changed(room)[0][1:])
+        examples.extend(self.changed(room)[0][1:3])
         expected.extend([MET, MET])
         self.assertEqual(statuses(examples), expected)
+
+    def test_aperture_and_floor(self):
+        self.manifest = json.loads((DATA / "attic.json").read_text())
+        src = (DATA / "attic.ifc").read_text()
+        route = next(iter(self.manifest["applianceRoutes"].values()))
+        hatch = next(iter(self.manifest["applianceOpenings"].values()))
+        cases, expected = [], []
+        for model, results in [
+            (src, [MET, MET, MET]),
+            (src.replace("609.6);", "609.599);"), [FAIL, MET, MET]),
+            (src.replace("8000.0,609.6", "7999.0,609.6"), [MISSING, MET, MET]),
+            (src.replace("762.0,508.0", "508.0,762.0"), [MET, MET, MET]),
+            (src.replace("762.0,508.0", "761.999,507.999"), [MET, FAIL, FAIL]),
+            (src.replace("-4681.0,0.0", "-4600.0,0.0"), [MET, MISSING, MISSING]),
+        ]:
+            facts, _ = self.changed(model)
+            cases.extend(facts[-3:])
+            expected.extend(results)
+        route["solidFloorConfirmed"] = False
+        hatch["openingConfirmed"] = False
+        cases.extend(self.changed(src)[0][-3:])
+        expected.extend([MISSING] * 3)
+        hatch["openingConfirmed"] = True
+        route["directAccessException"] = True
+        cases.extend(self.changed(src)[0][1:])
+        expected.extend(["inapplicable"] * 4 + [MET, MET])
+        self.assertEqual(statuses(cases), expected)
+
+    def test_lining(self):
+        self.manifest = json.loads((DATA / "underfloor.json").read_text())
+        src = (DATA / "underfloor.ifc").read_text()
+        route = next(iter(self.manifest["applianceRoutes"].values()))
+        facts, evidence = extract(DATA / "underfloor.ifc", self.manifest)
+        self.assertEqual(facts[4]["measured"], 101600)
+        self.assertEqual(facts[4]["gradeDepthUm"], 400000)
+        self.assertIn(evidence["equipment"][HVAC]["obstruction"], route["linings"])
+        cases = facts[:]
+        expected = [FAIL, MET, MET, "inapplicable", MET, MET, MET]
+        for model, result in [
+            (src.replace("501.6);", "501.599);"), FAIL),
+            (src.replace("-375.0,0.0", "375.0,0.0"), MISSING),
+            (src.replace("8000.0,100.0", "7999.0,100.0"), MISSING),
+            (src.replace("375.0,0.0", "376.0,0.0"), MISSING),
+        ]:
+            cases.append(self.changed(model)[0][4])
+            expected.append(result)
+        for grade, error, result in [
+            (304800, 0, "inapplicable"),
+            (304801, 0, MET),
+            (304800, 1, REVIEW),
+            (400000, 1, REVIEW),
+            (None, 0, MISSING),
+        ]:
+            route.update(adjoiningGradeUm=grade, gradeErrorUm=error)
+            cases.append(self.changed(src)[0][4])
+            expected.append(result)
+        route.update(adjoiningGradeUm=300000, unitBasis="SI")
+        dropped = src.replace("3300.0,0.0,0.0", "3300.0,0.0,-50.0")
+        f = self.changed(dropped)[0][4]
+        self.assertEqual(f["gradeDepthUm"], 350000)
+        cases.extend(
+            [
+                f,
+                dict(f, measured=101999),
+                dict(f, measured=102000),
+                dict(f, gradeDepthUm=305000),
+                dict(f, gradeDepthUm=305001),
+            ]
+        )
+        expected.extend([MET, FAIL, MET, "inapplicable", MET])
+        self.assertEqual(statuses(cases), expected)

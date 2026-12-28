@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | Twenty-seven experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | Thirty-one experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, plus documented floor illuminance, roof layer quantities and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and five additional checks on supplied facts. | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -292,8 +292,38 @@ pairs six feet with 1,929 mm. The [state errata](https://www.oregon.gov/bcd/code
 does not address this discrepancy. The [Lean selector](Mechanical.lean)
 requires agreement before removing the underfloor length cap and routes
 disputed heights to review when they affect the result. An inapplicable
-length cap leaves the other checks in place. Check opening size, removal
-fit, service space, flooring, lighting, lining and structural support separately.
+length cap leaves the other checks in place. Check removal fit, service space, lighting and structural support separately.
+
+### Appliance openings, floors and lining
+
+Use `applianceOpenings` to identify a USERDEFINED IfcSpace of ObjectType
+`ApplianceAccessOpening`. Identify its `appliance`, `applianceLocation`,
+`unitBasis` and clear `plane` (XY, XZ or YZ in the extrusion frame). Set
+`openingConfirmed` only after verifying the clear rectangular prism through
+the entire thickness and that it serves this appliance. Any intrusion requires
+a new survey. The dimensions are sorted, so rotating a rectangular opening
+does not interchange its limits. An exception for direct service through
+the opening does not remove either opening check. Assess removal of the
+largest appliance separately. These spaces represent clear surveys.
+Actual model voids and cut solids still require separate geometry review.
+
+The attic route additionally checks `floor`, an IfcSlab spanning the whole
+centerline with its top at the route base. Confirm material and continuity
+via `solidFloorConfirmed`. The check measures the single deck's transverse
+width. Multiple panels and steps need a separate survey.
+
+The [underfloor model](../../tools/fixtures/building/underfloor.ifc) and
+[manifest](../../tools/fixtures/building/underfloor.json) check the lower of
+two lining tops against a level adjoining grade. The walls meet the height
+test but intrude into the appliance's control-side space. In the route entry
+supply the `serviceSpace` IfcSpace of ObjectType `ApplianceWorkingSpace` and
+the two full-length IfcWall IDs in `linings`. Supply `adjoiningGradeUm` in
+the model's vertical frame and `gradeErrorUm` covering survey and datum
+uncertainty. Set `gradeConfirmed` only after verifying that both floor
+elevations and this constant grade apply. The deeper of the passage and
+service space controls. Grade error is also added to the uncertainty in
+the wall extension. Check lining material and lateral strength separately.
+A wall ending below grade requires signed elevation review.
 
 ### Parking and straight paths
 

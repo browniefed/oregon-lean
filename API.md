@@ -219,6 +219,10 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | applianceRouteWidth | 2025 OMSC | Continuous clear passage width | um |
 | applianceRouteHeight | 2025 OMSC | Headroom over the surveyed passage | um |
 | applianceRouteLength | 2025 OMSC | Centerline length for attics and underfloor passages | um |
+| applianceOpeningShort | 2025 OMSC | Smaller clear dimension of attic or underfloor opening | um |
+| applianceOpeningLong | 2025 OMSC | Larger clear dimension of attic or underfloor opening | um |
+| atticFloorWidth | 2025 OMSC | Continuous deck width beneath the passage | um |
+| underfloorLining | 2025 OMSC | Lowest lining top above adjoining grade | um |
 | cleanoutHeight | 2026 OPSC | Vertical clearance on the cleanout route | um |
 | fireRoadHeight | 2025 OFC | Yamhill commercial access road vertical clearance | um |
 | cleanoutWidth | 2026 OPSC | Minimum unobstructed underfloor path width | um |
@@ -239,6 +243,12 @@ supply `applianceLocation`, `unitBasis` and, outside rooms,
 `directAccessException`. Width checks need `surveyHeightUm`. Height checks need
 `surveyWidthUm`. Length checks need `clearWidthUm`, `clearHeightUm` and
 `profileErrorUm` for one continuous clear profile.
+
+For [appliance openings, floors and lining](Oregon/Building/README.md#appliance-openings-floors-and-lining)
+supply `applianceLocation` and `unitBasis`. Floor and lining checks also use
+`directAccessException`. For lining supply `gradeDepthUm` as the greater
+depth below adjoining grade, `gradeErrorUm` for that depth and `uncertainty`
+including grade uncertainty for the top projection.
 
 All parking rules require `pdxLongTerm` to resolve the airport exclusion.
 Use zero uncertainty for exact side and intrusion classifications. See

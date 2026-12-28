@@ -7,6 +7,7 @@ namespace Oregon.Building
 open Lean
 
 inductive Rule where
+  | applianceOpeningShort | applianceOpeningLong | atticFloorWidth | underfloorLining
   | applianceRouteWidth | applianceRouteHeight | applianceRouteLength
   | panelWidth | panelHeight | panelOpening | personnelOpening
   | panelLighting | highVoltageLighting
@@ -64,6 +65,18 @@ def spec : Rule → Spec
     "Existing service panel or meter base replacement at the existing location, before July 1978 installation",
     "Other 110.26 and 240.24 requirements, later installation dates and replacement permission",
     "um", inches 30, false⟩
+  | .applianceOpeningShort => ⟨"2025 OMSC", "306.3–306.4",
+    "Short side of the nominated unobstructed rectangular appliance opening",
+    "Removal of the largest appliance, service access and passage", "um", 0, false⟩
+  | .applianceOpeningLong => ⟨"2025 OMSC", "306.3–306.4",
+    "Long side of the nominated unobstructed rectangular appliance opening",
+    "Removal of the largest appliance, service access and passage", "um", 762000, false⟩
+  | .atticFloorWidth => ⟨"2025 OMSC", "306.3",
+    "Continuous solid flooring under a straight attic passage",
+    "Load capacity, removal clearance and level service area", "um", 0, false⟩
+  | .underfloorLining => ⟨"2025 OMSC", "306.4",
+    "Lowest extension of passage wall lining above level adjoining grade",
+    "Lining material, lateral strength, irregular grade and service access", "um", 0, false⟩
   | .applianceRouteWidth => ⟨"2025 OMSC", "306.2–306.4",
     "Straight appliance access passage, clear width over nominated height",
     "Door, removal fit, flooring, dwelling exception and level service space", "um", 0, false⟩
@@ -193,6 +206,8 @@ structure Facts where
   directAccessException : Option Bool := none
   clearWidthUm : Option Nat := none
   clearHeightUm : Option Nat := none
+  gradeDepthUm : Option Nat := none
+  gradeErrorUm : Option Nat := none
   profileErrorUm : Option Nat := none
   voltsToGround : Option Nat := none
   ratedAmps : Option Nat := none
@@ -286,6 +301,13 @@ def Rule.applianceRoute : Rule → Bool
   | .applianceRouteWidth | .applianceRouteHeight | .applianceRouteLength => true
   | _ => false
 
+def Rule.applianceOpening : Rule → Bool
+  | .applianceOpeningShort | .applianceOpeningLong => true
+  | _ => false
+
+def Rule.accessCheck (r : Rule) : Bool :=
+  r.applianceRoute || r.applianceOpening || r == .atticFloorWidth || r == .underfloorLining
+
 def routeClass (f : Facts) : Access.Length :=
   Access.lengthClass (f.applianceLocation == some "attic") (f.unitBasis == some "SI")
     (f.clearWidthUm.getD 0) (f.clearHeightUm.getD 0) (f.profileErrorUm.getD 0)
@@ -294,7 +316,13 @@ def routeSpec (s : Spec) (f : Facts) : Spec :=
   let room := f.applianceLocation == some "room"
   let si := f.unitBasis == some "SI"
   let citation := if room then "306.2" else if f.applianceLocation == some "attic" then "306.3" else "306.4"
-  if f.rule == .applianceRouteWidth then { s with citation, limit := Access.width room si }
+  if f.rule == .applianceOpeningShort then
+    let limit := if f.applianceLocation == some "attic" then 508000 else Access.width false si
+    { s with citation, limit }
+  else if f.rule == .applianceOpeningLong then { s with citation }
+  else if f.rule == .atticFloorWidth then { s with limit := if si then 610000 else 609600 }
+  else if f.rule == .underfloorLining then { s with limit := if si then 102000 else 101600 }
+  else if f.rule == .applianceRouteWidth then { s with citation, limit := Access.width room si }
   else if f.rule == .applianceRouteHeight then { s with citation, limit := Access.height room }
   else if routeClass f == .extended then
     { s with citation := citation ++ " exception 2", limit := if si then 15250000 else 15240000 }
@@ -302,7 +330,7 @@ def routeSpec (s : Spec) (f : Facts) : Spec :=
 
 def selectedSpec (f : Facts) : Spec :=
   let s := spec f.rule
-  if f.rule.applianceRoute then routeSpec s f
+  if f.rule.accessCheck then routeSpec s f
   else if f.rule == .panelDepth then { s with limit := depthLimit f }
   else if f.rule == .panelWidth then { s with limit := widthLimit f }
   else if f.rule == .panelHeight then { s with limit := heightLimit f }
@@ -475,7 +503,7 @@ def openingStop (f : Facts) : Option (Stop × String) :=
     | _, _, _ => some (.missing, "Supply unit basis, nearest distance and distance error.")
 
 def routeStop (f : Facts) : Option (Stop × String) :=
-  if !f.rule.applianceRoute then none
+  if !f.rule.accessCheck then none
   else if f.applianceLocation.isNone || f.unitBasis.isNone then
     some (.missing, "Identify room, attic or underfloor location and the published unit basis.")
   else if !f.applianceLocation.any (fun x => x == "room" || x == "attic" || x == "underfloor") ||
@@ -483,13 +511,26 @@ def routeStop (f : Facts) : Option (Stop × String) :=
     some (.review, "Unsupported appliance location or unit basis.")
   else
     let room := f.applianceLocation == some "room"
-    if !room && f.directAccessException.isNone then
+    if f.rule.applianceOpening then
+      if room then some (.review, "Use the separate appliance room door requirements.") else none
+    else if (f.rule == .atticFloorWidth && f.applianceLocation != some "attic") ||
+        (f.rule == .underfloorLining && f.applianceLocation != some "underfloor") then
+      some (.review, "Confirm location for this floor or lining check.")
+    else if !room && f.directAccessException.isNone then
       some (.missing, "Resolve the service-through-opening exception, including the underfloor service space.")
     else if f.directAccessException == some true then
       if room then some (.review, "Check the separate dwelling-unit exception.")
       else some (.outside, "Passage exception established. Check the opening and remaining service obligations.")
     else if f.coverageConfirmed != some true then
       some (.missing, "Confirm the entire access route and its end points.")
+    else if f.rule == .underfloorLining then
+      match f.gradeDepthUm, f.gradeErrorUm with
+      | some d, some e =>
+        match Access.lining (f.unitBasis == some "SI") d e with
+        | .required => none
+        | .outside => some (.outside, "Neither passage nor service space exceeds the grade trigger.")
+        | .review => some (.review, "Grade uncertainty crosses the lining trigger.")
+      | _, _ => some (.missing, "Verify adjoining grade and maximum depth of passage and service space.")
     else if f.rule == .applianceRouteLength then
       if room then some (.outside, "This passage length rule does not cover appliance rooms.")
       else if f.clearWidthUm.isNone || f.clearHeightUm.isNone || f.profileErrorUm.isNone then
@@ -602,9 +643,9 @@ def report (facts : Array Facts) : Except String Json := do
   if facts.isEmpty then throw "Supply at least one building check"
   let findings := facts.map fun f =>
     let (status, reason) := evaluate f
-    let metadata := if f.rule.applianceRoute && (routeStop f).isSome then
+    let metadata := if f.rule.accessCheck && (routeStop f).isSome then
       toJson (spec f.rule) else toJson (selectedSpec f)
-    let metadata := if (f.rule.applianceRoute && (routeStop f).isSome) ||
+    let metadata := if (f.rule.accessCheck && (routeStop f).isSome) ||
         (f.rule == Rule.energyCredits && (energySelection f).isNone) ||
         ((f.rule == Rule.panelDepth || panelSurvey f.rule) && (panelStop f).isSome) ||
         (f.rule == Rule.parkingAisleWidth && f.vanAisle.isNone) ||

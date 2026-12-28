@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "sha256": "b8928be4cefca23490b769fde515975f91ab9eadccfac6bb1365ce382a531b0e",
+  "sha256": "ae356fb84d13d4f4fb9807a46d69f8732a19474c632819e9fdbb84d7f99b6969",
   "coverageConfirmed": true,
   "disciplines": [
     "architecture",
@@ -25,7 +25,7 @@
   "applianceRoutes": {
     "0000000000000000000040": {
       "appliance": "0000000000000000000020",
-      "source": "Synthetic commercial AHU-01, complete straight attic route from hatch",
+      "source": "Synthetic commercial AHU-01, entire straight attic passage",
       "edition": "2025 OMSC",
       "unitBasis": "US",
       "scopeConfirmed": true,
@@ -35,6 +35,22 @@
       "routeConfirmed": true,
       "profileConfirmed": true,
       "widthAxis": "X",
+      "uncertainty": 0,
+      "floor": "0000000000000000000050",
+      "solidFloorConfirmed": true
+    }
+  },
+  "applianceOpenings": {
+    "0000000000000000000060": {
+      "appliance": "0000000000000000000020",
+      "applianceLocation": "attic",
+      "source": "Synthetic AHU-01 attic clear opening",
+      "edition": "2025 OMSC",
+      "unitBasis": "US",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "openingConfirmed": true,
+      "plane": "XY",
       "uncertainty": 0
     }
   }

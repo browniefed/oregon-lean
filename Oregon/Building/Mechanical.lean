@@ -46,4 +46,20 @@ theorem extendedRequiresClearance (si : Bool) (w h error : Nat)
   all_goals try contradiction
   all_goals split at ok <;> first | assumption | contradiction
 
+inductive Lining where
+  | required | outside | review
+  deriving DecidableEq
+
+def lining (si : Bool) (depth error : Nat) : Lining :=
+  let trigger := if si then 305000 else 304800
+  if trigger + error < depth then .required
+  else if depth + error ≤ trigger then .outside
+  else .review
+
+theorem liningStrict (si : Bool) (d e : Nat) :
+    lining si d e = .required ↔ (if si then 305000 else 304800) + e < d := by
+  cases si <;> simp [lining]
+  all_goals repeat' split
+  all_goals simp_all
+
 end Oregon.Building.Access
