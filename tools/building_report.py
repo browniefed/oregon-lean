@@ -4,6 +4,10 @@ import csv
 from pathlib import Path
 
 ADVICE = {
+    "snowRepair": "Have the structural engineer revise the repair for snow effects and verify the revised design.",
+    "criticalRepair": "Revise the repair to meet the applicable new construction criteria and have the engineer verify it.",
+    "gravityRetrofit": "Have the engineer verify the retrofit and strengthen affected members and foundations as needed.",
+    "alteredCapacity": "Have the engineer restore capacity or revise the load path and recheck the governing demand.",
     "hvacEnergy": "Reconcile the design and installed system with the applicable energy review.",
     "gasInterface": "Have the gas designer resolve each recorded issue and verify approval and installation under the applicable appendix.",
     "electricalInterface": "Have the electrician resolve each recorded deficiency and verify the affected circuits and controls.",
@@ -179,6 +183,10 @@ ADVICE = {
 # Written for a recipient who can consult the cited edition separately.
 # No interpolation of measurements, private reasons, limits or source excerpts.
 ISSUE = {
+    "snowRepair": "The repair failed review against the current snow design requirements.",
+    "criticalRepair": "The repair triggered a new construction review and failed that review.",
+    "gravityRetrofit": "The required gravity retrofit or receiving capacity is deficient.",
+    "alteredCapacity": "The reduced capacity cannot carry the reviewed gravity demand.",
     "hvacEnergy": "The energy review found an HVAC design or installation deficiency.",
     "gasInterface": "The fuel gas review found a deficiency in the proposed work.",
     "electricalInterface": "The electrical review found a deficiency at this equipment.",
@@ -534,6 +542,12 @@ INSTALLATION_CAUSES = {
 
 def failure_reason(rule, spec):
     # Never echo unknown codes or free-form review notes.
+    if rule == "gravityRetrofit":
+        return {
+            "absent": "The review records no retrofit for the damaged gravity member.",
+            "member": "The retrofitted member cannot carry its reviewed gravity demand.",
+            "receiver": "A receiving member or foundation cannot carry its reviewed gravity demand.",
+        }.get(spec.get("retrofitIssue"), ISSUE[rule])
     if rule in INTERFACE_RULES:
         issues = spec.get("interfaceIssues", [])
         if issues and all(issue in INTERFACE_CAUSES for issue in issues):
@@ -660,6 +674,14 @@ def explain(finding, item, sources, facts):
             f"The proposed load of {value} ± {error} N stays within the 5% increase "
             "even at the lowest supported existing load. Capacity needs a separate check."
         )
+    elif rule in ("snowRepair", "criticalRepair", "gravityRetrofit", "alteredCapacity"):
+        result["why"] = failure_reason(rule, spec) if failed else finding["reason"]
+        if rule == "alteredCapacity":
+            r = facts["repairReview"]
+            result["forcesN"] = {
+                key: {field: r[key][field] for field in ("n", "errorN")}
+                for key in ("existing", "proposed", "demand")
+            }
     elif rule == "pipeSpacing":
         run = facts["pipeRun"]
         direction = "vertical" if run["vertical"] else "horizontal"

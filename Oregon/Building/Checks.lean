@@ -8,6 +8,7 @@ import Oregon.Building.Electrical
 import Oregon.Building.Mechanical
 import Oregon.Building.ServiceAccess
 import Oregon.Building.Interfaces
+import Oregon.Building.Repair
 import Oregon.Building.Guard
 import Oregon.Building.Parking
 import Oregon.Building.MechanicalRecord
@@ -64,6 +65,7 @@ inductive Rule where
   | adaSlope | adaLevel | adaFinish | adaOpenings | adaOverhang
   | parkingCount | parkingVanCount | parkingReservedCount
   | parkingAisleWidth | parkingAisleSide | parkingIntrusions
+  | snowRepair | criticalRepair | gravityRetrofit | alteredCapacity
   | officeCredits | energyCredits | roofLayerWeight | gravityLoad
   deriving FromJson, ToJson, DecidableEq, Repr
 
@@ -599,6 +601,18 @@ def spec : Rule → Spec
     "Whole energy credits for one use and climate zone with applicable footnotes confirmed",
     "Credit eligibility, adjustments, alterations, mixed uses and other energy requirements",
     "credits", 0, false⟩
+  | .snowRepair => ⟨"2025 OSSC (April 2026)", "3404.5.2.1.1",
+    "Snow design review for lesser structural damage related to snow",
+    "Substantial damage, calculated snow loads and independent engineering analysis", "determination", 1, false⟩
+  | .criticalRepair => ⟨"2025 OSSC (April 2026)", "3404.5.2.1.2",
+    "Critical damage triggers and repair review for lesser structural damage",
+    "Damage classification, other repair triggers and independent new construction design", "determination", 1, false⟩
+  | .gravityRetrofit => ⟨"2025 OSSC (April 2026)", "3404.5.2.4",
+    "Retrofit of substantially damaged gravity members and capacity of identified receivers",
+    "Independent load paths, combinations, lateral systems and damaged receivers", "determination", 1, false⟩
+  | .alteredCapacity => ⟨"2025 OSSC (April 2026)", "3405.3.3 or 3408.5.2",
+    "Remaining gravity capacity after an alteration reduces an existing member's capacity",
+    "Design load increase, independent capacity calculations and other limit states", "determination", 1, false⟩
   | Rule.gravityLoad => ⟨"2025 OSSC (April 2026)", "3405.3.3, 3407.6.2 or 3408.5.2",
     "Design gravity load increase on one existing element under the selected alteration provision",
     "Reduced capacity, load combinations, snow basis, exceptions and structural adequacy",
@@ -700,6 +714,7 @@ structure Facts where
   probeUm : Option Nat := none
   adaFacility : Option ADA.Facility := none
   adaBay : Option ADA.Bay := none
+  repairReview : Option Repair.Record := none
   interfaceReview : Option Interfaces.Record := none
   accessReview : Option ServiceAccess.Record := none
   installationReview : Option Installation.Record := none
@@ -1098,6 +1113,23 @@ def adaFacts (f : Facts) : Facts :=
     | _ => some 0
   { f with measured := n, uncertainty := e }
 
+def Rule.repairCheck : Rule → Bool
+  | .snowRepair | .criticalRepair | .gravityRetrofit | .alteredCapacity => true
+  | _ => false
+
+def repairResult (f : Facts) : Option Equipment.Finding := do
+  let r ← f.repairReview
+  match f.rule with
+  | .snowRepair => Repair.snow r
+  | .criticalRepair => Repair.critical r
+  | .gravityRetrofit => Repair.gravityRetrofit r
+  | .alteredCapacity => Repair.altered r f.alterationSection
+  | _ => none
+
+def repairFacts (f : Facts) : Facts :=
+  if !f.rule.repairCheck then f
+  else { f with measured := (repairResult f).bind Equipment.Finding.value, uncertainty := some 0 }
+
 def Rule.interfaceKind : Rule → Option Interfaces.Kind
   | .hvacEnergy => some .energy
   | .gasInterface => some .gas
@@ -1471,6 +1503,11 @@ def selectedSpec (f : Facts) : Spec :=
   else if f.rule == Rule.combustibleGap then
     let c := f.installationReview.bind Installation.Record.clearance
     { s with limit := (c.bind Installation.Clearance.minimum).getD 0 }
+  else if f.rule == Rule.alteredCapacity then
+    match gravitySection f with
+    | some "3405.3.3" => { s with citation := "3405.3.3" }
+    | some "3408.5.2" => { s with citation := "3408.5.2" }
+    | _ => s
   else if f.rule == Rule.gravityLoad then
     { s with
       citation := (gravitySection f).getD s.citation
@@ -2141,6 +2178,21 @@ def adaStop (f : Facts) : Option (Stop × String) := Id.run do
     return some (.review, "Use values derived from the federal survey.")
   return none
 
+def repairStop (f : Facts) : Option (Stop × String) := Id.run do
+  if !f.rule.repairCheck then return none
+  let some r := f.repairReview | return some (.missing, "Identify the structural review.")
+  if f.coverageConfirmed != some true || r.recordConfirmed != some true ||
+      r.basisConfirmed != some true || !r.recordRef.any (fun s => !s.trimAscii.isEmpty) then
+    return some (.missing, "Verify the engineer's record, scope and load basis.")
+  match repairResult f with
+  | none => return some (.missing, "Complete the damage, force, snow and load path evidence for this branch.")
+  | some (.outside reason) => return some (.outside, reason)
+  | some (.review reason) => return some (.review, reason)
+  | some result =>
+    if result.value != f.measured || f.uncertainty != some 0 then
+      return some (.review, "Use the determination derived from the structural evidence.")
+    return none
+
 def interfaceStop (f : Facts) : Option (Stop × String) := Id.run do
   if f.rule.interfaceKind.isNone then return none
   let some r := f.interfaceReview | return some (.missing, "Identify the specialty review.")
@@ -2560,6 +2612,7 @@ def preflight (f : Facts) : Option (Stop × String) :=
   else if f.exceptionsCleared != some true then
     some (.review, "Possible exception or alternate method.")
   else if (adaStop f).isSome then adaStop f
+  else if (repairStop f).isSome then repairStop f
   else if (interfaceStop f).isSome then interfaceStop f
   else if (accessReviewStop f).isSome then accessReviewStop f
   else if (installationStop f).isSome then installationStop f
@@ -2693,9 +2746,11 @@ def report (facts : Array Facts) : Except String Json := do
     let f := serviceFacts (escapeFacts (fireFacts (loftFacts (passageFacts f))))
     let f := pipeFacts (equipmentFacts (electricalFacts (adaFacts (recordFacts f))))
     let f := interfaceFacts (accessFacts (installationFacts (locationFacts (structureFacts f))))
-    let f := hydrogenFacts (guardFacts (pitFacts (elevationFacts f)))
+    let f := repairFacts (hydrogenFacts (guardFacts (pitFacts (elevationFacts f))))
     let (status, reason) := evaluate f
-    let reason := if f.rule.interfaceKind.isSome && (status == conditionMet || status == conditionFailed) then
+    let reason := if f.rule.repairCheck && (status == conditionMet || status == conditionFailed) then
+      ((repairResult f).map Equipment.Finding.reason).getD reason
+    else if f.rule.interfaceKind.isSome && (status == conditionMet || status == conditionFailed) then
       ((interfaceResult f).map Equipment.Finding.reason).getD reason
     else if f.rule.serviceAccess && (status == conditionMet || status == conditionFailed) then
       ((accessResult f).map Equipment.Finding.reason).getD reason
@@ -2713,7 +2768,7 @@ def report (facts : Array Facts) : Except String Json := do
       toJson (spec f.rule) else toJson (selectedSpec f)
     let hideSurvey := (f.rule.pipeCheck || f.rule == Rule.applianceService || f.rule.elevation ||
       f.rule.pitCheck || f.rule.guardCheck || f.rule.hydrogenCheck || f.rule.recordCheck ||
-      f.rule.interfaceKind.isSome || f.rule.serviceAccess || f.rule.installationCheck || f.rule.locationCheck || f.rule.structureCheck || f.rule.equipmentCheck || f.rule.exitDevice || f.rule.lightRecord || f.rule.adaBay || f.rule.adaCountCheck) && (gate f).isSome
+      f.rule.repairCheck || f.rule.interfaceKind.isSome || f.rule.serviceAccess || f.rule.installationCheck || f.rule.locationCheck || f.rule.structureCheck || f.rule.equipmentCheck || f.rule.exitDevice || f.rule.lightRecord || f.rule.adaBay || f.rule.adaCountCheck) && (gate f).isSome
     let metadata := if hideSurvey || ((f.rule.protection || f.rule.loftCheck || f.rule.pdxFire || f.rule.grade || f.rule == Rule.escapeOpenings) && (gate f).isSome) ||
         (cleanoutStop f).isSome || (f.rule.limited && (specialSpaceStop f).isSome) ||
         (f.rule == Rule.dedicatedHeight && (dedicatedStop f).isSome) ||
@@ -2724,6 +2779,13 @@ def report (facts : Array Facts) : Except String Json := do
         (f.rule == Rule.parkingAisleWidth && f.vanAisle.isNone) ||
         (f.rule.lotCheck && (f.lot.isNone || (parkingStop f).isSome)) then
       metadata.setObjVal! "limit" Json.null else metadata
+    let metadata := if f.rule == Rule.gravityRetrofit && status == conditionFailed then
+      let r := f.repairReview.getD {}
+      let issue := if r.retrofit == some false then "absent"
+        else if (do Repair.exceeds (← r.demand) (← r.proposed) 10) == some true then "member"
+        else "receiver"
+      metadata.setObjVal! "retrofitIssue" (toJson issue)
+    else metadata
     let metadata := match f.rule.interfaceKind, f.interfaceReview with
       | some k, some r =>
         if status == conditionFailed then

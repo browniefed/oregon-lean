@@ -873,6 +873,33 @@ def floor_light(obj, project, a, detail):
     return 1000 * lux * Fraction(3048, 10000) ** 2
 
 
+def force_newtons(prop, project, detail):
+    require(
+        prop.is_a("IfcPropertySingleValue")
+        and prop.NominalValue is not None
+        and prop.NominalValue.is_a("IfcForceMeasure"),
+        "expected a single force measure",
+    )
+    unit = prop.Unit
+    if unit is None:
+        (unit,) = [u for u in project.UnitsInContext.Units if u.UnitType == "FORCEUNIT"]
+    require(
+        unit.is_a("IfcSIUnit")
+        and unit.UnitType == "FORCEUNIT"
+        and unit.Name == "NEWTON"
+        and unit.Prefix in (None, "KILO"),
+        "expected N or kN",
+    )
+    n = Fraction(str(prop.NominalValue.wrappedValue)) * (1000 if unit.Prefix else 1)
+    require(n > 0, "positive design gravity load required")
+    detail[prop.Name] = {
+        "propertyStepId": prop.id(),
+        "unitStepId": unit.id(),
+        "newtons": str(n),
+    }
+    return n
+
+
 def gravity_loads(obj, project, a, fact, detail):
     """Read comparable engineer-supplied forces from a single occurrence."""
     require(
@@ -883,36 +910,8 @@ def gravity_loads(obj, project, a, fact, detail):
     detail["definition"] = definition.GlobalId
     values = named_values(definition.HasProperties)
 
-    def newtons(name):
-        prop = values[name]
-        require(
-            prop.is_a("IfcPropertySingleValue")
-            and prop.NominalValue is not None
-            and prop.NominalValue.is_a("IfcForceMeasure"),
-            "expected a single force measure",
-        )
-        unit = prop.Unit
-        if unit is None:
-            (unit,) = [
-                u for u in project.UnitsInContext.Units if u.UnitType == "FORCEUNIT"
-            ]
-        require(
-            unit.is_a("IfcSIUnit")
-            and unit.UnitType == "FORCEUNIT"
-            and unit.Name == "NEWTON"
-            and unit.Prefix in (None, "KILO"),
-            "expected N or kN",
-        )
-        n = Fraction(str(prop.NominalValue.wrappedValue)) * (1000 if unit.Prefix else 1)
-        require(n > 0, "positive design gravity load required")
-        detail[name] = {
-            "propertyStepId": prop.id(),
-            "unitStepId": unit.id(),
-            "newtons": str(n),
-        }
-        return n
-
-    before, after = newtons("ExistingLoad"), newtons("ProposedLoad")
+    before = force_newtons(values["ExistingLoad"], project, detail)
+    after = force_newtons(values["ProposedLoad"], project, detail)
     existing_error = a.get("existingErrorN")
     require(
         type(existing_error) is int and existing_error >= 0,
@@ -1149,6 +1148,155 @@ EQUIPMENT_FLAGS = {
         "ThroughBreakaway",
     ],
 }
+
+
+REPAIR_RULES = {"criticalRepair", "snowRepair", "gravityRetrofit", "alteredCapacity"}
+GRAVITY_ELEMENTS = {
+    "IfcBeam",
+    "IfcColumn",
+    "IfcMember",
+    "IfcSlab",
+    "IfcWall",
+    "IfcFooting",
+    "IfcPile",
+}
+
+
+def repair_forces(obj, project, errors, trace):
+    """Bind every force to an explicit absolute error, including unit conversion."""
+    definition = occurrence_set(obj, "OregonGravityForces", "IfcPropertySet")
+    trace["forces"] = definition.GlobalId
+    values = named_values(definition.HasProperties)
+    require(
+        isinstance(errors, dict)
+        and set(values) == set(errors)
+        and set(values) <= {"Existing", "PriorDemand", "Demand", "Proposed"},
+        "verify forces and error inventory",
+    )
+    forces = {}
+    for key, prop in values.items():
+        error = errors[key]
+        require(
+            type(error) is int and error >= 0,
+            "supply a nonnegative force error in newtons",
+        )
+        value = force_newtons(prop, project, trace)
+        rounding = int(value != int(value))
+        trace[key]["roundingN"] = rounding
+        forces[key[0].lower() + key[1:]] = {"n": int(value), "errorN": error + rounding}
+    return forces
+
+
+def gravity_receivers(obj, project, refs, trace):
+    # Relationship order does not establish load direction. Check every
+    # adjacent element against the engineer's signed classification.
+    neighbors = {}
+    for edge in (*obj.ConnectedTo, *obj.ConnectedFrom):
+        member = (
+            edge.RelatedElement if edge.RelatingElement == obj else edge.RelatingElement
+        )
+        require(
+            edge.is_a() == "IfcRelConnectsElements"
+            and member != obj
+            and member.GlobalId not in neighbors,
+            "resolve ambiguous structural connections",
+        )
+        neighbors[member.GlobalId] = (member, edge)
+    require(
+        isinstance(refs, dict) and set(neighbors) == set(refs),
+        "verify all gravity connections",
+    )
+    receivers = []
+    for guid, (member, edge) in sorted(neighbors.items()):
+        detail = trace[guid] = {"edge": edge.GlobalId}
+        a = refs[guid]
+        review, _ = inspection_record(
+            member,
+            "OregonGravityReceiver",
+            a["recordRef"],
+            {
+                "SourceId": "IfcIdentifier",
+                "Receives": "IfcBoolean",
+                "Undamaged": "IfcBoolean",
+                "Retrofit": "IfcBoolean",
+            },
+            detail,
+        )
+        require(review.pop("sourceId") == obj.GlobalId, "verify transfer source")
+        if review.get("receives") is True:
+            require(member.is_a() in GRAVITY_ELEMENTS, "unsupported gravity receiver")
+            if review.get("undamaged") is True:
+                review.update(repair_forces(member, project, a["errorsN"], detail))
+        receivers.append(review)
+    return receivers
+
+
+def repair_reviews(entries, products, project, confirmed):
+    facts, details = [], {}
+    fields = dict.fromkeys(
+        (
+            "Substantial",
+            "Dangerous",
+            "SnowRelated",
+            "SnowVerified",
+            "CertificateValid",
+            "CertificateBasisVerified",
+            "NewConstructionVerified",
+            "GravityMember",
+            "Retrofit",
+        ),
+        "IfcBoolean",
+    )
+    fields.update(
+        SnowBasis="IfcLabel", CertificateRef="IfcIdentifier", Method="IfcLabel"
+    )
+    for guid, a in sorted(entries.items()):
+        obj = products.get(guid)
+        require(
+            obj is not None and obj.is_a() in GRAVITY_ELEMENTS,
+            "identify the structural element",
+        )
+        checks = a.get("checks")
+        require(
+            isinstance(checks, list)
+            and checks
+            and len(checks) == len(set(checks))
+            and set(checks) <= REPAIR_RULES,
+            "select unique repair or alteration checks",
+        )
+        trace = details[guid] = {}
+        try:
+            record, _ = inspection_record(
+                obj, "OregonRepairReview", a.get("recordRef"), fields, trace
+            )
+        except (KeyError, ValueError, TypeError, AttributeError, IndexError) as exc:
+            trace["problem"] = str(exc)
+            record = {}
+        record.update(
+            recordRef=a.get("recordRef"),
+            recordConfirmed=a.get("recordConfirmed"),
+            basisConfirmed=a.get("basisConfirmed"),
+            inventoryConfirmed=a.get("inventoryConfirmed"),
+        )
+        if set(checks) - {"snowRepair"} and "errorsN" in a:
+            try:
+                record.update(repair_forces(obj, project, a["errorsN"], trace))
+            except (KeyError, ValueError, TypeError, AttributeError, IndexError) as exc:
+                trace["forceProblem"] = str(exc)
+        if "gravityRetrofit" in checks and record.get("substantial") is True:
+            try:
+                record["receivers"] = gravity_receivers(
+                    obj, project, a["receiverRefs"], trace.setdefault("receivers", {})
+                )
+            except (KeyError, ValueError, TypeError, AttributeError, IndexError) as exc:
+                trace["receiverProblem"] = str(exc)
+        for rule in checks:
+            fact = base_fact(a, guid, rule, "determination", confirmed)
+            fact.update(
+                repairReview=record, alterationSection=a.get("alterationSection")
+            )
+            facts.append(fact)
+    return facts, details
 
 
 INTERFACE_GROUPS = {
@@ -5555,6 +5703,7 @@ def extract(path, assertions):
         or rooms
         or assertions.get("adaFacilities")
         or assertions.get("adaAisles")
+        or assertions.get("repairReviews")
         or assertions.get("interfaceReviews")
         or assertions.get("accessReviews")
         or assertions.get("installationReviews")
@@ -5696,6 +5845,10 @@ def extract(path, assertions):
         assertions.get("mechanicalRecords", {}), model, by_id, surveyed
     )
     facts.extend(records)
+    repairs, repair_details = repair_reviews(
+        assertions.get("repairReviews", {}), by_id, project, confirmed
+    )
+    facts.extend(repairs)
     interfaces, interface_details = interface_reviews(
         assertions.get("interfaceReviews", {}), by_id, confirmed
     )
@@ -5872,6 +6025,7 @@ def extract(path, assertions):
         "sleepingLofts": loft_details,
         "mechanicalRecords": record_details,
         "equipmentReviews": inspection_details,
+        "repairReviews": repair_details,
         "interfaceReviews": interface_details,
         "accessReviews": access_details,
         "installationReviews": installation_details,

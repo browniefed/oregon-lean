@@ -392,8 +392,23 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | fireRoadWidth | 2025 OFC | Yamhill ordinary commercial access road width | um |
 | officeCredits | 2025 OEESC | Unadjusted zone 4C office credits | credits |
 | energyCredits | 2025 OEESC | Single-use table row selected by `useType` and `climateZone` | credits |
+| snowRepair | 2025 OSSC (April 2026) | Snow design review for lesser structural damage related to snow | determination |
+| criticalRepair | 2025 OSSC (April 2026) | Critical damage triggers and repair review for lesser structural damage | determination |
+| gravityRetrofit | 2025 OSSC (April 2026) | Retrofit of substantially damaged gravity members and capacity of identified receivers | determination |
+| alteredCapacity | 2025 OSSC (April 2026) | Remaining gravity capacity after an alteration reduces an existing member's capacity | determination |
 | gravityLoad | 2025 OSSC (April 2026) | Proposed design gravity force on one existing element | N |
 | roofLayerWeight | 2025 OSSC (April 2026) | Second covering weight, exception cap only | milli-lb/ft2 |
+
+For [structural repairs and capacity changes](Oregon/Building/README.md#structural-repairs-and-capacity-changes)
+use `repairReview` as defined in [Repair.lean](Oregon/Building/Repair.lean).
+Give each force in whole newtons as `n` with absolute uncertainty `errorN`.
+The example below checks whether a reduced member capacity covers the
+reviewed demand. The qualitative result omits the forces and private
+identifiers. Use `buildingReport` for the comparison values.
+
+```json
+{"action":"buildingNotice","facts":[{"rule":"alteredCapacity","edition":"2025 OSSC (April 2026)","subject":"Beam B","evidenceRef":"Private load review","unit":"determination","scopeConfirmed":true,"exceptionsCleared":true,"coverageConfirmed":true,"alterationSection":"3405.3.3","repairReview":{"recordRef":"Private capacity record","recordConfirmed":true,"basisConfirmed":true,"gravityMember":true,"snowBasis":"current","existing":{"n":11000,"errorN":0},"proposed":{"n":10000,"errorN":0},"demand":{"n":10001,"errorN":0}}}]}
+```
 
 For [federal parking](Oregon/Building/README.md#federal-accessible-parking)
 supply `adaFacility` with `general`, `hospital`, `therapy`, `resident` and

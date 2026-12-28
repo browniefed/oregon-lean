@@ -242,6 +242,35 @@ def inventory(request):
                             else "Verify section scope and egress. OSSC installation checks require independent confirmation of the controlling provision."
                         ),
                     }
+                elif name == "BCD 25ossc-ch34-amendments":
+                    # Page numbers refer to the effective April amendment.
+                    # The errata for the same section have a separate entry.
+                    page = 1 if identifier.startswith("3404.") else 2
+                    rules = {
+                        "3404.5.2.1": ["snowRepair", "criticalRepair"],
+                        "3404.5.2.1.1": ["snowRepair"],
+                        "3404.5.2.1.2": ["criticalRepair"],
+                        "3404.5.2.4": ["gravityRetrofit"],
+                        "3405.3.3": ["gravityLoad", "alteredCapacity"],
+                        "3407.6.2": ["gravityLoad", "roofLayerWeight"],
+                        "3408.5.2": ["gravityLoad", "alteredCapacity"],
+                    }[identifier]
+                    scope = "partial"
+                    topics[len(index)] = {
+                        "rules": rules,
+                        "sha256": next(
+                            r["sha256"] for r in checks if r["rule"] == rules[0]
+                        ),
+                        "gap": (
+                            "Verify damage classification, design loads and the new critical damage paragraph against the redline."
+                            if identifier.startswith("3404.5.2.1")
+                            else (
+                                "Check all load paths and foundations. The snow exception continues on page two."
+                                if identifier == "3404.5.2.4"
+                                else "Verify snow and roof exceptions, independent design loads and the applicable alteration method."
+                            )
+                        ),
+                    }
                 elif name == "BCD 23orsc-R310-amend" and identifier == "R310.1":
                     scope = "partial"
                     topics[len(index)] = {

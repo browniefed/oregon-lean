@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "sha256": "f09f94b5e94d5dcec44f563f220b9d7770950799b43c05e663d7936b110510fd",
+  "coverageConfirmed": true,
+  "repairReviews": {
+    "0000000000000000000010": {
+      "checks": [
+        "snowRepair",
+        "criticalRepair"
+      ],
+      "source": "PRIVATE-SOURCE",
+      "edition": "2025 OSSC (April 2026)",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "basisConfirmed": true,
+      "recordRef": "PRIVATE-10",
+      "errorsN": {
+        "PriorDemand": 0,
+        "Existing": 0
+      }
+    },
+    "0000000000000000000020": {
+      "checks": [
+        "gravityRetrofit"
+      ],
+      "source": "PRIVATE-SOURCE",
+      "edition": "2025 OSSC (April 2026)",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "basisConfirmed": true,
+      "recordRef": "PRIVATE-20",
+      "errorsN": {
+        "Demand": 0,
+        "Proposed": 0
+      },
+      "inventoryConfirmed": true,
+      "receiverRefs": {
+        "0000000000000000000040": {
+          "recordRef": "PRIVATE-40",
+          "errorsN": {
+            "Existing": 0,
+            "Demand": 0
+          }
+        },
+        "0000000000000000000050": {
+          "recordRef": "PRIVATE-50",
+          "errorsN": {
+            "Existing": 0,
+            "Demand": 0
+          }
+        }
+      }
+    },
+    "0000000000000000000030": {
+      "checks": [
+        "alteredCapacity"
+      ],
+      "source": "PRIVATE-SOURCE",
+      "edition": "2025 OSSC (April 2026)",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "basisConfirmed": true,
+      "recordRef": "PRIVATE-30",
+      "errorsN": {
+        "Existing": 0,
+        "Proposed": 0,
+        "Demand": 0
+      },
+      "alterationSection": "3408.5.2"
+    }
+  }
+}

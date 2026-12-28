@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 170 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 174 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and five additional checks on supplied facts. | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -2069,6 +2069,87 @@ a floor of one. At five or more accessible stalls every van stall must
 be reserved for wheelchair users. Check the OSSC and federal rules separately.
 Count results establish neither dimensional compliance nor required signage.
 
+### Structural repairs and capacity changes
+
+Run the synthetic [repair model](../../tools/fixtures/building/repair.ifc)
+and [private manifest](../../tools/fixtures/building/repair.json).
+
+```sh
+dist/ifc-env/bin/python tools/building_ifc.py tools/fixtures/building/repair.ifc tools/fixtures/building/repair.json --qualitative
+```
+
+The first beam has a verified snow design and a deficient critical repair
+review. The second beam carries its assigned demand, but one receiving
+footing is short of capacity. The third beam loses capacity and falls
+one newton short of its reviewed demand. Use `--findings-only` for the
+third beam's existing capacity, proposed capacity and required force.
+
+These checks implement selected branches of the [April 2026 OSSC
+amendment](https://www.oregon.gov/bcd/codes-stand/Documents/25ossc-ch34-amendments.pdf).
+Read the change markings. The critical damage triggers moved to
+§3404.5.2.1.2. The §3404.5.2.4 exception continues on the second page.
+Keep the [separate errata](https://www.oregon.gov/bcd/codes-stand/Documents/25ossc-errata.pdf#page=4)
+for §3408.5.2 distinct. Confirm each exception by its substance and
+effective edition. Searching the structural inventory for `34` returns
+both sets of locators.
+
+Use `repairReviews` keyed by GlobalId for IfcBeam, IfcColumn, IfcMember,
+IfcSlab, IfcWall, IfcFooting or IfcPile. List the applicable selectors in
+`checks`. Set `coverageConfirmed` at the top level. Each entry needs
+`source`, `edition`, `scopeConfirmed`, `exceptionsCleared`, `recordRef`,
+`recordConfirmed` and `basisConfirmed`. Confirm the latter only after
+the engineer verifies applicability, load combinations, units and a
+governing pair of positive force magnitudes for the same limit state.
+Repeat for independent limit states. Refer moments, interactions,
+nonlinear cases and competing load paths for engineering analysis.
+
+On the occurrence, match `OregonRepairReview.RecordRef` to the manifest.
+References are IfcIdentifier, `Method` and `SnowBasis` are IfcLabel and
+the other review fields are IfcBoolean. Omit unknown answers. A false
+verification records an adverse review. Supply forces separately in
+`OregonGravityForces` as IfcForceMeasure with N or kN on the property or
+project. Give each force a matching absolute error in whole newtons
+under `errorsN`. Truncation adds a newton of uncertainty. `Existing` and
+`Proposed` are capacities. `PriorDemand` and `Demand` are the predamage
+and required design forces respectively.
+
+* `snowRepair` checks `SnowVerified` under §1608 for lesser damage with
+  `SnowRelated` true. Also evaluate `criticalRepair` for lesser damage.
+* `criticalRepair` applies when the engineer identifies `Dangerous`
+  damage or the predamage ratio exceeds the threshold for `Method`
+  (ASD or LRFD). Verify the §§1605–1607 calculations independently.
+  A trigger calls for `NewConstructionVerified`. Equality alone does
+  not trigger this branch.
+* `gravityRetrofit` checks `Substantial` damage to a `GravityMember`,
+  the `Retrofit` record, post-retrofit capacity and affected supports.
+* `alteredCapacity` compares capacities and checks remaining capacity
+  against demand if reduced. Give `alterationSection` as `3405.3.3`
+  or `3408.5.2`. Evaluate the separate `gravityLoad` check even when
+  capacity stays constant.
+
+Use `SnowBasis` of `current` or `certificate`. The latter requires a
+private `CertificateRef`, `CertificateValid` and `CertificateBasisVerified`
+for the applicable design snow provisions at certificate issuance.
+For repairs, confirm that damage was unrelated to snow before using
+this option. It does not change the basis for other loads.
+
+For a substantial retrofit, map each directly connected element's
+GlobalId in `receiverRefs` to its `recordRef` and applicable `errorsN`.
+Use one IfcRelConnectsElements per pair. On each neighbor supply an
+`OregonGravityReceiver` with `RecordRef`, `SourceId` (the damaged
+member's GlobalId) and `Receives`. For a receiver, provide `Undamaged`,
+`Retrofit`, total `Demand` including transferred loads, and `Proposed`
+capacity if retrofitted or `Existing` otherwise. Check damaged receivers
+separately. The adapter cannot infer load direction or discover missing
+connections. Set `inventoryConfirmed` only when the engineer has checked
+the complete path including foundations and all affected elements are
+represented. Leave it unset for unresolved indirect transfers.
+
+[Lean](Repair.lean) proves the interval comparisons and requires a
+confirmed inventory for a positive retrofit finding. A result applies
+only to the supplied evidence. The engineer remains responsible for the
+design, damage classification, load path and completeness of the model.
+
 ### Quantity checks
 
 Use `quantities` keyed by GlobalId, with the same source, scope, exception,
@@ -2110,7 +2191,8 @@ still blocks obstruction checks when both kinds of evidence are in one file.
   the highest proposed load with 105% of the lowest existing load, and
   distinguishes a definite increase above the trigger from overlap.
   `gravity_never_failed` proves the trigger alone cannot return
-  `conditionFailed`. Separately verify capacity reductions, applicable
+  `conditionFailed`. Use [alteredCapacity](#structural-repairs-and-capacity-changes)
+  for capacity reductions where applicable. Separately verify
   new-structure loads and all affected elements. IFC geometry alone
   cannot establish the design loads.
 

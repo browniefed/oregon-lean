@@ -876,6 +876,227 @@ class Building(unittest.TestCase):
             [MET, MET, MET, FAIL, MET, MET, FAIL, FAIL, MET, MET, MET, FAIL],
         )
 
+    def test_structural_repair(self):
+        cases, expected = [], []
+        outside = "inapplicable"
+
+        def force(n, error=0):
+            return {"n": n, "errorN": error}
+
+        def add(rule, status, section=None, **fields):
+            record = {
+                "recordRef": "PRIVATE-1",
+                "recordConfirmed": True,
+                "basisConfirmed": True,
+                "snowBasis": "current",
+            }
+            record.update(fields)
+            cases.append(
+                {
+                    "rule": rule,
+                    "unit": "determination",
+                    "edition": "2025 OSSC (April 2026)",
+                    "subject": "PRIVATE-2",
+                    "evidenceRef": "PRIVATE-3",
+                    "scopeConfirmed": True,
+                    "coverageConfirmed": True,
+                    "exceptionsCleared": True,
+                    "measured": 1,
+                    "uncertainty": 0,
+                    "alterationSection": section,
+                    "repairReview": record,
+                }
+            )
+            expected.append(status)
+
+        for method, limit in [("ASD", 15000), ("LRFD", 13000)]:
+            for n, error, state in [
+                (limit - 1, 1, outside),
+                (limit, 0, outside),
+                (limit, 1, REVIEW),
+                (limit + 1, 0, FAIL),
+                (limit + 1, 1, REVIEW),
+                (limit + 2, 1, FAIL),
+            ]:
+                add(
+                    "criticalRepair",
+                    state,
+                    substantial=False,
+                    dangerous=False,
+                    method=method,
+                    priorDemand=force(n, error),
+                    existing=force(10000),
+                    newConstructionVerified=False,
+                )
+        critical = {
+            "substantial": False,
+            "dangerous": True,
+            "newConstructionVerified": True,
+        }
+        for changes, state in [
+            ({}, MET),
+            ({"newConstructionVerified": None}, MISSING),
+            ({"dangerous": False}, MISSING),
+            ({"substantial": True}, outside),
+            ({"recordConfirmed": False}, MISSING),
+            ({"basisConfirmed": None}, MISSING),
+            ({"recordRef": " "}, MISSING),
+            ({"snowBasis": "PRIVATE"}, REVIEW),
+        ]:
+            add("criticalRepair", state, **dict(critical, **changes))
+        add(
+            "criticalRepair",
+            REVIEW,
+            substantial=False,
+            dangerous=False,
+            method="ASD",
+            priorDemand=force(15001),
+            existing=force(10000, 1),
+            newConstructionVerified=True,
+        )
+        add(
+            "criticalRepair",
+            MISSING,
+            substantial=False,
+            method="ASD",
+            priorDemand=force(15000),
+            existing=force(10000),
+        )
+        for changes, state in [
+            ({}, MET),
+            ({"snowVerified": False}, FAIL),
+            ({"substantial": True}, outside),
+            ({"snowRelated": False}, outside),
+            ({"snowBasis": "certificate"}, REVIEW),
+            ({"snowRelated": None}, MISSING),
+        ]:
+            add(
+                "snowRepair",
+                state,
+                **dict(
+                    {"substantial": False, "snowRelated": True, "snowVerified": True},
+                    **changes,
+                ),
+            )
+        historical = dict(
+            critical,
+            snowBasis="certificate",
+            snowRelated=False,
+            certificateRef="PRIVATE-CERT",
+            certificateValid=True,
+            certificateBasisVerified=True,
+        )
+        for changes, state in [
+            ({}, MET),
+            ({"certificateRef": ""}, MISSING),
+            ({"certificateValid": False}, REVIEW),
+            ({"certificateBasisVerified": False}, REVIEW),
+            ({"snowRelated": True}, REVIEW),
+            ({"snowRelated": None}, MISSING),
+        ]:
+            add("criticalRepair", state, **dict(historical, **changes))
+        altered = {
+            "gravityMember": True,
+            "existing": force(10000),
+            "proposed": force(9999),
+            "demand": force(9999),
+        }
+        for sec in ("3405.3.3", "3408.5.2"):
+            for changes, state in [
+                ({}, MET),
+                ({"proposed": force(10000)}, outside),
+                ({"proposed": force(10001, 1)}, outside),
+                ({"proposed": force(9999, 1)}, REVIEW),
+                ({"demand": force(10000)}, FAIL),
+                ({"demand": force(10000, 1)}, REVIEW),
+                ({"demand": force(0)}, REVIEW),
+                ({"demand": None}, MISSING),
+                ({"gravityMember": False}, outside),
+            ]:
+                add("alteredCapacity", state, sec, **dict(altered, **changes))
+        add("alteredCapacity", REVIEW, "3407.6.2", **altered)
+        add("alteredCapacity", REVIEW, "PRIVATE", **altered)
+        add("alteredCapacity", MISSING, None, **altered)
+        receiver = {
+            "receives": True,
+            "undamaged": True,
+            "demand": force(9000),
+            "existing": force(9000),
+            "retrofit": False,
+        }
+        base = {
+            "gravityMember": True,
+            "substantial": True,
+            "retrofit": True,
+            "proposed": force(10000),
+            "demand": force(9900),
+            "inventoryConfirmed": True,
+            "receivers": [receiver],
+        }
+        for changes, state in [
+            ({}, MET),
+            ({"retrofit": False}, FAIL),
+            ({"proposed": force(9899)}, FAIL),
+            ({"proposed": force(9899, 1)}, REVIEW),
+            ({"substantial": False}, outside),
+            ({"inventoryConfirmed": False}, MISSING),
+            ({"receivers": None}, MISSING),
+            ({"receivers": [{"receives": False}]}, MET),
+        ]:
+            add("gravityRetrofit", state, **dict(base, **changes))
+        for changes, state in [
+            ({"existing": force(8999)}, FAIL),
+            ({"existing": force(8999, 1)}, REVIEW),
+            ({"undamaged": False}, REVIEW),
+            ({"retrofit": True}, MISSING),
+            ({"retrofit": True, "proposed": force(9000)}, MET),
+            ({"retrofit": True, "proposed": force(8999)}, FAIL),
+        ]:
+            add(
+                "gravityRetrofit",
+                state,
+                **dict(base, receivers=[receiver, dict(receiver, **changes)]),
+            )
+        for action in ("buildingReport", "buildingNotice"):
+            report = query({"action": action, "facts": cases})
+            self.assertNotIn("PRIVATE", json.dumps(report))
+            rows = report["findings"]
+            self.assertEqual([row["status"] for row in rows], expected)
+            self.assertIn("receiving", rows[-1]["why"])
+            if action == "buildingNotice":
+                self.assertNotIn("9999", json.dumps(rows))
+                self.assertNotIn("forcesN", json.dumps(rows))
+
+    def test_structural_amendment_inventory(self):
+        result = query(
+            {"action": "buildingInventory", "discipline": "structural", "prefix": "34"}
+        )
+        entries = [
+            r for r in result["locators"] if r["source"] == "BCD 25ossc-ch34-amendments"
+        ]
+        self.assertEqual([r["page"] for r in entries], [1, 1, 1, 1, 2, 2, 2])
+        self.assertEqual(
+            {key for r in entries for key in r["rules"]},
+            {
+                "snowRepair",
+                "criticalRepair",
+                "gravityRetrofit",
+                "alteredCapacity",
+                "gravityLoad",
+                "roofLayerWeight",
+            },
+        )
+        self.assertTrue(
+            all(
+                r["scope"] == "partial" and r["gap"] and len(r["sha256"]) == 64
+                for r in entries
+            )
+        )
+        self.assertEqual(
+            [r["scope"] for r in result["locators"] if r["identifier"] == "3408.5.2"],
+            ["partial", "source-locator"],
+        )
+
     def test_gravity_trigger(self):
         base = {
             "rule": "gravityLoad",
@@ -4123,7 +4344,7 @@ class Building(unittest.TestCase):
             registry = [
                 row for row in csv.DictReader(f) if row["status"] == "experimental"
             ]
-        self.assertEqual(len(registry), 170)
+        self.assertEqual(len(registry), 174)
         self.assertEqual(set(ADVICE), {r["rule"] for r in registry})
         examples = [{"rule": row["rule"], "subject": "inventory"} for row in registry]
         result = query({"action": "building", "facts": examples})
@@ -4191,6 +4412,7 @@ class Building(unittest.TestCase):
             finding["spec"]["installationIssues"] = ["PRIVATE_MARKER"]
             finding["spec"]["accessIssues"] = ["PRIVATE_MARKER"]
             finding["spec"]["interfaceIssues"] = ["PRIVATE_MARKER"]
+            finding["spec"]["retrofitIssue"] = "PRIVATE_MARKER"
         notices = notices_only(decision)
         self.assertNotIn("PRIVATE_MARKER", json.dumps(notices))
         self.assertNotIn("123456789", json.dumps(notices))
@@ -6870,6 +7092,78 @@ END-""",
         self.assertEqual(
             statuses(cases), [MET, REVIEW, FAIL, FAIL, MISSING, MISSING, MET, MISSING]
         )
+
+    def test_ifc_repair(self):
+        path = DATA / "repair.ifc"
+        src = path.read_text()
+        self.manifest = json.loads(path.with_suffix(".json").read_text())
+        facts, detail = self.changed(src)
+        self.assertEqual(facts[1]["repairReview"]["existing"]["n"], 20000)
+        self.assertEqual(len(facts[2]["repairReview"]["receivers"]), 2)
+        self.assertEqual(
+            detail["repairReviews"][HVAC]["receivers"][str(50).zfill(22)]["Existing"][
+                "newtons"
+            ],
+            "19000",
+        )
+        for qualitative in (True, False):
+            rows = review(
+                path,
+                self.manifest,
+                findings_only=not qualitative,
+                qualitative=qualitative,
+            )["findings"]
+            self.assertEqual([r["status"] for r in rows], [MET, FAIL, FAIL, FAIL])
+            self.assertEqual(
+                [r["citation"] for r in rows],
+                ["3404.5.2.1.1", "3404.5.2.1.2", "3404.5.2.4", "3408.5.2"],
+            )
+            self.assertNotIn("PRIVATE", json.dumps(rows))
+            self.assertNotIn(PANEL, json.dumps(rows))
+            self.assertIn("foundation", rows[2]["why"])
+            if qualitative:
+                self.assertNotIn("10001", json.dumps(rows))
+            else:
+                self.assertEqual(
+                    rows[3]["forcesN"]["demand"], {"n": 10001, "errorN": 0}
+                )
+        cases, expected = [], []
+
+        def check(idx, state, old, new):
+            self.assertIn(old, src)
+            changed, _ = self.changed(src.replace(old, new))
+            cases.append(changed[idx])
+            expected.append(state)
+
+        check(1, "inapplicable", "30001.", "30000.")
+        check(1, REVIEW, "30001.", "30000.8")
+        check(1, MISSING, "IFCFORCEMEASURE(30001.)", "IFCREAL(30001.)")
+        check(1, MISSING, ".KILO.", ".MILLI.")
+        check(1, MISSING, "PRIVATE-10", "PRIVATE-X")
+        check(2, MET, "(19.0)", "(20.0)")
+        check(2, REVIEW, "(19.0)", "(19.9992)")
+        check(2, MISSING, "PRIVATE-50", "WRONG")
+        check(
+            2,
+            MISSING,
+            "IFCIDENTIFIER('" + HVAC + "')",
+            "IFCIDENTIFIER('" + PANEL + "')",
+        )
+        check(2, MISSING, "#20,#50);", "#30,#50);")
+        check(
+            2,
+            REVIEW,
+            "'CertificateValid',$,IFCBOOLEAN(.T.)",
+            "'CertificateValid',$,IFCBOOLEAN(.F.)",
+        )
+        check(3, MET, "(10001.)", "(10000.)")
+        self.manifest["repairReviews"][HVAC]["receiverRefs"].pop(str(50).zfill(22))
+        cases.append(self.changed(src)[0][2])
+        expected.append(MISSING)
+        self.manifest["repairReviews"][DUCT]["errorsN"].pop("Demand")
+        cases.append(self.changed(src)[0][3])
+        expected.append(MISSING)
+        self.assertEqual(statuses(cases), expected)
 
     def test_ifc_gravity_loads(self):
         src = (DATA / "gravity.ifc").read_text()
