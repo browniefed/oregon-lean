@@ -1151,6 +1151,197 @@ EQUIPMENT_FLAGS = {
 }
 
 
+INSTALLATION_RULES = (
+    "installationTerms",
+    "garageSeparation",
+    "ignitionZone",
+    "hydrogenInstallation",
+    "plantProtection",
+    "combustibleGap",
+    "areaMarking",
+)
+
+
+def served_elsewhere(obj, detail):
+    """Only direct system memberships with explicit space-level service areas."""
+    (container,) = obj.ContainedInStructure
+    host = container.RelatingStructure
+    require(host.is_a("IfcSpace"), "identify the installation space")
+    systems = [
+        link.RelatingGroup
+        for link in obj.HasAssignments
+        if link.is_a("IfcRelAssignsToGroup") and link.RelatingGroup.is_a("IfcSystem")
+    ]
+    require(systems, "identify the serving systems")
+    served = set()
+    for system in systems:
+        links = system.ServicesBuildings
+        require(links, "missing system service relationships")
+        for link in links:
+            require(link.RelatedBuildings, "identify each served space")
+            for area in link.RelatedBuildings:
+                require(
+                    area.is_a("IfcSpace"), "resolve service areas to individual spaces"
+                )
+                served.add(area.GlobalId)
+    detail.update(
+        host=host.GlobalId, systems=[s.GlobalId for s in systems], served=sorted(served)
+    )
+    return bool(served - {host.GlobalId})
+
+
+def combustible_gaps(guid, boxes, a, detail):
+    """Exact squared Euclidean distance between cardinal rectangular solids.
+    A linear translation fills its swept prism. A swing enclosure need not."""
+    inventory = a["objects"]
+    require(
+        isinstance(inventory, dict) and set(inventory) == boxes.keys() - {guid},
+        "classify every other solid in the coordinated export",
+    )
+    error = a["errorUm"]
+    require(type(error) is int and error >= 0, "verify relative measurement error")
+    equipment = boxes[guid]
+    width, depth, height = equipment[4:]
+    gaps = []
+    rounding = 0
+    trace = detail["objects"] = {}
+    for key, item in sorted(inventory.items()):
+        if item == "noncombustible":
+            continue
+        solid = boxes[key]
+        x, y, z, w, d, h = local_box(equipment, solid)
+        if isinstance(item, dict):
+            axis = item["slide"]
+            travel = item["travelUm"]
+            require(
+                axis in ("+X", "-X", "+Y", "-Y", "+Z", "-Z")
+                and type(travel) is int
+                and travel > 0,
+                "verify the full translation in the moving object's frame",
+            )
+            signed = travel if axis[0] == "+" else -travel
+            dx, dy = rotate(
+                signed if axis[1] == "X" else 0,
+                signed if axis[1] == "Y" else 0,
+                solid[3] - equipment[3],
+            )
+            dz = signed if axis[1] == "Z" else 0
+            x, y, z = x + Fraction(dx, 2), y + Fraction(dy, 2), z + min(0, dz)
+            w, d, h = w + abs(dx), d + abs(dy), h + abs(dz)
+        else:
+            require(item in ("fixed", "envelope"), "identify fixed or swept geometry")
+        separation = (
+            max(0, abs(x) - (width + w) / 2),
+            max(0, abs(y) - (depth + d) / 2),
+            max(0, z - height, -z - h),
+        )
+        squared = sum(n * n for n in separation)
+        distance = isqrt(int(squared))
+        rounding = max(rounding, int(distance * distance != squared))
+        gaps.append({"distanceUm": distance, "exactSweep": item != "envelope"})
+        trace[key] = {"index": len(gaps), "squaredUm": str(squared), "motion": item}
+    detail["roundingUm"] = rounding
+    return {
+        "gaps": gaps,
+        "errorUm": error + rounding,
+        "inventoryConfirmed": a.get("inventoryConfirmed"),
+    }
+
+
+def installation_reviews(entries, products, boxes, confirmed, surveyed):
+    fields = dict.fromkeys(
+        (
+            "ApprovalTerms",
+            "ListingTerms",
+            "ManualTerms",
+            "OtherCodeTerms",
+            "ManualOnSite",
+            "FuelFired",
+            "ParkingConnection",
+            "GarageException",
+            "Vestibule",
+            "ElevatedSources",
+            "IgnitionSource",
+            "RestrictedArea",
+            "OpenHazard",
+            "Hydrogen",
+            "GarageScope",
+            "PlantRoom",
+            "BuildingProtection",
+            "HeatProducing",
+            "PermanentMark",
+            "MarkingApproved",
+            "UniqueAsset",
+            "IdentifiesAreas",
+            "SameBasis",
+            "Reduction",
+            "UnrestrictedMotion",
+        ),
+        "IfcBoolean",
+    )
+    fields.update(
+        Doorways="IfcInteger",
+        VentilationPath="IfcLabel",
+        CodeUm="IfcInteger",
+        ListingUm="IfcInteger",
+        ManualUm="IfcInteger",
+    )
+    facts, details = [], {}
+    for guid, a in sorted(entries.items()):
+        require(
+            guid in products and products[guid].is_a("IfcDistributionElement"),
+            "identify the installed distribution element",
+        )
+        obj = products[guid]
+        detail = details[guid] = {}
+        complete = confirmed and a.get("inventoryConfirmed") is True
+        try:
+            record, _ = inspection_record(
+                obj, "OregonInstallationReview", a.get("recordRef"), fields, detail
+            )
+            record.update(
+                recordRef=a["recordRef"], recordConfirmed=a.get("recordConfirmed")
+            )
+        except (KeyError, ValueError, TypeError, AttributeError, IndexError) as exc:
+            detail["problem"] = str(exc)
+            complete = False
+            record = {}
+        basis = {
+            k: record.pop(k)
+            for k in (
+                "codeUm",
+                "listingUm",
+                "manualUm",
+                "sameBasis",
+                "reduction",
+                "unrestrictedMotion",
+            )
+            if k in record
+        }
+        if complete and a.get("systemsConfirmed") is True:
+            try:
+                record["remoteService"] = served_elsewhere(obj, detail)
+            except (ValueError, TypeError, AttributeError) as exc:
+                detail["serviceProblem"] = str(exc)
+        if complete and surveyed and record.get("heatProducing") is True:
+            try:
+                basis.update(combustible_gaps(guid, boxes, a, detail))
+                record["clearance"] = basis
+            except (KeyError, ValueError, TypeError, AttributeError, IndexError) as exc:
+                detail["clearanceProblem"] = str(exc)
+        for rule in INSTALLATION_RULES:
+            fact = base_fact(
+                a,
+                guid,
+                rule,
+                "um" if rule == "combustibleGap" else "determination",
+                complete,
+            )
+            fact["installationReview"] = record
+            facts.append(fact)
+    return facts, details
+
+
 LOCATION_RULES = (
     "locationConditions",
     "hazardLocation",
@@ -4834,6 +5025,7 @@ def extract(path, assertions):
         or rooms
         or assertions.get("adaFacilities")
         or assertions.get("adaAisles")
+        or assertions.get("installationReviews")
         or assertions.get("locationReviews")
         or assertions.get("structureReviews")
         or assertions.get("equipmentReviews")
@@ -4968,9 +5160,13 @@ def extract(path, assertions):
         assertions.get("mechanicalRecords", {}), model, by_id, surveyed
     )
     facts.extend(records)
+    installations, installation_details = installation_reviews(
+        assertions.get("installationReviews", {}), by_id, boxes, confirmed, surveyed
+    )
     locations, location_details = location_reviews(
         assertions.get("locationReviews", {}), by_id, boxes, scale, context, confirmed
     )
+    facts.extend(installations)
     facts.extend(locations)
     structures, structure_details = structure_reviews(
         assertions.get("structureReviews", {}), by_id, boxes, scale, context, confirmed
@@ -5126,6 +5322,7 @@ def extract(path, assertions):
         "sleepingLofts": loft_details,
         "mechanicalRecords": record_details,
         "equipmentReviews": inspection_details,
+        "installationReviews": installation_details,
         "locationReviews": location_details,
         "structureReviews": structure_details,
         "hydrogenRooms": hydrogen_details,

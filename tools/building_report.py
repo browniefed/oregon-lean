@@ -4,6 +4,13 @@ import csv
 from pathlib import Path
 
 ADVICE = {
+    "installationTerms": "Resolve the flagged installation conditions and make the current instructions available to the inspector.",
+    "garageSeparation": "Have the designer review the vestibule layout or verify ignition elevation for the single-door option.",
+    "ignitionZone": "Relocate the ignition source outside the affected area and verify the new location with the hazard reviewer.",
+    "hydrogenInstallation": "Reconcile the equipment location with the listing and instructions and document the applicable ventilation design.",
+    "plantProtection": "Resolve the protection deficiency with the building designer and obtain a revised room review.",
+    "combustibleGap": "Increase separation over the full range of movement and recheck all nearby objects without relying on travel stops.",
+    "areaMarking": "Provide an approved permanent identifier for the appliance and clearly identify all areas it serves.",
     "locationConditions": "Have the designer reconcile the proposed position with the listing and outstanding location requirements.",
     "hazardLocation": "Review the hazard classification and select a suitable approved installation or relocate the appliance.",
     "fuelRoom": "Have the designer relocate the appliance or verify a permitted installation with all exception conditions.",
@@ -163,6 +170,13 @@ ADVICE = {
 # Written for a recipient who can consult the cited edition separately.
 # No interpolation of measurements, private reasons, limits or source excerpts.
 ISSUE = {
+    "installationTerms": "The installation review found an unmet condition or missing site instructions.",
+    "garageSeparation": "The garage connection lacks a verified separation arrangement.",
+    "ignitionZone": "The equipment introduces an ignition source into a restricted operation.",
+    "hydrogenInstallation": "The hydrogen installation record identifies a deficiency in installation or ventilation selection.",
+    "plantProtection": "The room protection review records a deficiency.",
+    "combustibleGap": "A combustible object can approach the heat source too closely.",
+    "areaMarking": "The service marking fails a recorded identification or durability condition.",
     "locationConditions": "The selected location fails a recorded placement condition.",
     "hazardLocation": "The hazardous installation lacks the necessary listing or approval.",
     "fuelRoom": "A fuel-fired appliance occupies a restricted room without a qualifying exception.",
@@ -417,8 +431,26 @@ SUPPORT_CAUSES = {
 }
 
 
+INSTALLATION_CAUSES = {
+    "approval": "The installation conflicts with its approval.",
+    "listing": "The installation conflicts with the equipment listing.",
+    "manual": "The installation conflicts with the manufacturer’s directions.",
+    "code": "The inspector recorded another unmet installation requirement.",
+    "site": "The installation instructions were unavailable at inspection.",
+    "durability": "The appliance marking is temporary.",
+    "method": "The marking method lacks approval.",
+    "asset": "The marking does not uniquely identify the appliance.",
+    "areas": "The marking does not identify all areas served.",
+    "ventilation": "The garage has no documented ventilation path.",
+}
+
+
 def failure_reason(rule, spec):
     # Never echo unknown codes or free-form review notes.
+    if rule in ("installationTerms", "areaMarking", "hydrogenInstallation"):
+        issues = spec.get("installationIssues", [])
+        if issues and all(issue in INSTALLATION_CAUSES for issue in issues):
+            return " ".join(INSTALLATION_CAUSES[issue] for issue in issues)
     if rule in ("pipeLoads", "pipeContact", "pipeSeismic"):
         issues = spec.get("supportIssues", [])
         if issues and all(issue in SUPPORT_CAUSES for issue in issues):
@@ -590,6 +622,12 @@ def explain(finding, item, sources, facts):
         "trussLoad",
         "coldFormedCut",
         "steelAlteration",
+        "installationTerms",
+        "garageSeparation",
+        "ignitionZone",
+        "hydrogenInstallation",
+        "plantProtection",
+        "areaMarking",
         "locationConditions",
         "hazardLocation",
         "fuelRoom",
@@ -1081,6 +1119,12 @@ def explain(finding, item, sources, facts):
         result["why"] = (
             f"Measured {measured}. The selected {direction} is {quantity(limit, unit)}."
         )
+        if rule == "combustibleGap":
+            result["why"] += (
+                " This is a reachable position. Recheck the full inventory after a change."
+                if failed
+                else " This comparison uses the smallest surveyed clearance bound."
+            )
         if failed:
             side = "above the maximum" if maximum else "below the minimum"
             result["why"] += (

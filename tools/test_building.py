@@ -1275,6 +1275,157 @@ class Building(unittest.TestCase):
         )["findings"][0]
         self.assertEqual(report["change"], "Increase by 0.01412 mm")
 
+    def test_installation_reviews(self):
+        cases, expected = [], []
+        outside = "inapplicable"
+
+        def add(rule, status, **kw):
+            record = {"recordRef": "PRIVATE-REVIEW", "recordConfirmed": True}
+            record.update(kw)
+            cases.append(
+                {
+                    "subject": "PRIVATE-EQUIPMENT",
+                    "evidenceRef": "PRIVATE-SOURCE",
+                    "edition": "2025 OMSC",
+                    "scopeConfirmed": True,
+                    "exceptionsCleared": True,
+                    "coverageConfirmed": True,
+                    "unit": "um" if rule == "combustibleGap" else "determination",
+                    "rule": rule,
+                    "measured": 999999,
+                    "uncertainty": 0,
+                    "installationReview": record,
+                }
+            )
+            expected.append(status)
+
+        for status, on_site in [(MET, True), (FAIL, False), (MISSING, None)]:
+            add(
+                "installationTerms",
+                status,
+                approvalTerms=True,
+                listingTerms=True,
+                manualTerms=True,
+                otherCodeTerms=True,
+                manualOnSite=on_site,
+            )
+        add("garageSeparation", outside, fuelFired=False)
+        add("garageSeparation", outside, parkingConnection=False)
+        for n, vestibule, elevated, exc, status in [
+            (1, None, True, False, MET),
+            (2, None, True, False, MISSING),
+            (1, False, True, False, MET),
+            (1, False, False, False, FAIL),
+            (1, False, None, False, MISSING),
+            (2, True, None, False, MET),
+            (2, False, True, False, FAIL),
+            (0, False, False, True, outside),
+            (3, True, True, False, REVIEW),
+            (0, False, False, None, MISSING),
+        ]:
+            add(
+                "garageSeparation",
+                status,
+                fuelFired=True,
+                parkingConnection=True,
+                garageException=exc,
+                doorways=n,
+                vestibule=vestibule,
+                elevatedSources=elevated,
+            )
+        for hazard, status in [(None, MISSING), (False, MET), (True, FAIL)]:
+            add(
+                "ignitionZone",
+                status,
+                ignitionSource=True,
+                restrictedArea=True,
+                openHazard=hazard,
+            )
+        for method, status in [
+            (None, MISSING),
+            ("natural", MET),
+            ("mechanical", MET),
+            ("engineered", MET),
+            ("PRIVATE", MISSING),
+            ("absent", FAIL),
+        ]:
+            add(
+                "hydrogenInstallation",
+                status,
+                hydrogen=True,
+                garageScope=True,
+                listingTerms=True,
+                manualTerms=True,
+                ventilationPath=method,
+            )
+        add("plantProtection", FAIL, plantRoom=True, buildingProtection=False)
+        add("plantProtection", MISSING, plantRoom=True)
+        add("areaMarking", outside, remoteService=False)
+        add(
+            "areaMarking",
+            MET,
+            remoteService=True,
+            permanentMark=True,
+            uniqueAsset=True,
+            identifiesAreas=True,
+            markingApproved=True,
+        )
+
+        def gap(distance, exact=True):
+            return {"distanceUm": distance, "exactSweep": exact}
+
+        def compare(status, **kw):
+            c = {
+                "listingUm": 350000,
+                "manualUm": 300000,
+                "codeUm": 0,
+                "reduction": False,
+                "sameBasis": True,
+                "inventoryConfirmed": True,
+                "unrestrictedMotion": True,
+                "errorUm": 1,
+                "gaps": [gap(350000)],
+            }
+            c.update(kw)
+            add("combustibleGap", status, heatProducing=True, clearance=c)
+
+        compare(MET, errorUm=0)
+        compare(REVIEW)
+        compare(REVIEW, gaps=[gap(349999)])
+        compare(MET, gaps=[gap(350001, False)])
+        compare(REVIEW, gaps=[gap(120000, False), gap(410000)])
+        compare(FAIL, gaps=[gap(120000, False), gap(349998)])
+        compare(FAIL, manualUm=370000)
+        compare(FAIL, codeUm=360000)
+        compare(REVIEW, reduction=True)
+        compare(REVIEW, sameBasis=False)
+        compare(MISSING, gaps=[])
+        compare(MISSING, unrestrictedMotion=False)
+        compare(MISSING, inventoryConfirmed=False)
+        for field in [
+            "listingUm",
+            "manualUm",
+            "codeUm",
+            "errorUm",
+            "sameBasis",
+            "reduction",
+            "gaps",
+        ]:
+            compare(MISSING, **{field: None})
+        add("combustibleGap", outside, heatProducing=False)
+        add(
+            "plantProtection",
+            MISSING,
+            plantRoom=True,
+            buildingProtection=True,
+            recordConfirmed=False,
+        )
+        self.assertEqual(statuses(cases), expected)
+        result = query({"action": "buildingReport", "facts": cases})
+        self.assertNotIn("PRIVATE", json.dumps(result))
+        self.assertIn("availability", result["findings"][1]["why"])
+        self.assertTrue(any("349.998 mm" in f["why"] for f in result["findings"]))
+
     def test_location_reviews(self):
         inside = {"marginUm": 10, "overlapUm": 100}
         away = {"marginUm": -100, "overlapUm": -10}
@@ -3663,7 +3814,7 @@ class Building(unittest.TestCase):
             registry = [
                 row for row in csv.DictReader(f) if row["status"] == "experimental"
             ]
-        self.assertEqual(len(registry), 154)
+        self.assertEqual(len(registry), 161)
         self.assertEqual(set(ADVICE), {r["rule"] for r in registry})
         examples = [{"rule": row["rule"], "subject": "inventory"} for row in registry]
         result = query({"action": "building", "facts": examples})
@@ -3728,6 +3879,7 @@ class Building(unittest.TestCase):
             finding.update(status=FAIL, reason="PRIVATE_MARKER", measured=123456789)
             finding["spec"]["limit"] = 123456789
             finding["spec"]["supportIssues"] = ["PRIVATE_MARKER"]
+            finding["spec"]["installationIssues"] = ["PRIVATE_MARKER"]
         notices = notices_only(decision)
         self.assertNotIn("PRIVATE_MARKER", json.dumps(notices))
         self.assertNotIn("123456789", json.dumps(notices))
@@ -4107,6 +4259,76 @@ class IFC(unittest.TestCase):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
         self.path = Path(folder.name) / "example.ifc"
+
+    def test_ifc_installation_reviews(self):
+        path = DATA / "installation.ifc"
+        src = path.read_text()
+        self.manifest = json.loads(path.with_suffix(".json").read_text())
+        entry = self.manifest["installationReviews"][HVAC]
+        facts, detail = self.changed(src)
+        record = facts[5]["installationReview"]
+        self.assertEqual(
+            record["clearance"]["gaps"],
+            [
+                {"distanceUm": 300000, "exactSweep": True},
+                {"distanceUm": 600000, "exactSweep": False},
+            ],
+        )
+        self.assertTrue(record["remoteService"])
+        self.assertEqual(
+            detail["installationReviews"][HVAC]["served"], [str(50).zfill(22)]
+        )
+        for qualitative in (False, True):
+            rows = review(
+                path,
+                self.manifest,
+                findings_only=not qualitative,
+                qualitative=qualitative,
+            )["findings"]
+            self.assertEqual(
+                [r["status"] for r in rows],
+                [FAIL, MET, "inapplicable", "inapplicable", MET, FAIL, FAIL],
+            )
+            self.assertNotIn("PRIVATE", json.dumps(rows))
+            self.assertNotIn(HVAC, json.dumps(rows))
+            self.assertIn("304.9", rows[5]["citation"])
+            self.assertTrue(rows[5]["source"].endswith("#page=5"))
+            if qualitative:
+                self.assertIn("unavailable at inspection", rows[0]["why"])
+                self.assertIn("areas served", rows[6]["why"])
+                self.assertNotIn("350", json.dumps(rows))
+                self.assertNotIn("mm", rows[5]["why"])
+                self.assertNotIn("target", rows[5])
+                self.assertIn("movement", rows[5]["nextStep"])
+            else:
+                self.assertEqual(rows[5]["target"], "351 mm")
+                self.assertEqual(rows[5]["change"], "Increase by 51 mm")
+        cases, expected = [], []
+
+        def check(text, index, status):
+            facts, _ = self.changed(text)
+            cases.append(facts[index])
+            expected.append(status)
+
+        check(src.replace("#62,(#50)", "#62,(#10)"), 6, "inapplicable")
+        check(src.replace("#62,(#50)", "#62,(#10,#50)"), 6, FAIL)
+        check(src.replace("PRIVATE-REVIEW-20", "OTHER"), 0, MISSING)
+        check(src.replace("IFCINTEGER(350000)", "IFCLABEL('PRIVATE')"), 5, MISSING)
+        check(src.replace("#45,#41", "$,$"), 5, MISSING)
+        check(src.replace("1200.,0.,400.", "1250.,0.,400."), 5, REVIEW)
+        check(src.replace("1200.,0.,400.", "1251.,0.,400."), 5, MET)
+        check(src.replace("1200.,0.,400.", "1200.,1000.,400."), 5, MET)
+        entry["objects"][DUCT] = "fixed"
+        check(src, 5, MET)
+        check(src.replace("-1250.", "-900."), 5, REVIEW)
+        entry["objects"].pop(DUCT)
+        check(src, 5, MISSING)
+        entry["objects"][DUCT] = "fixed"
+        entry["systemsConfirmed"] = False
+        check(src, 6, MISSING)
+        self.manifest["disciplines"].remove("architecture")
+        check(src, 5, MISSING)
+        self.assertEqual(statuses(cases), expected)
 
     def test_ifc_location_reviews(self):
         path = DATA / "location.ifc"

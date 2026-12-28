@@ -37,12 +37,12 @@ identifier,page,printedPage,topic,rules,gap
 303.7,3,31,Pit,pitFloor pitSides pitControl pitLining pitSafeguards,Review irregular excavations and engineering evidence
 303.8,3,31,Shaft,shaftIntrusion,Verify all system components and shaft boundaries
 303.9,3,31,Care occupancy,careAppliance,Check group and fireplace conditions
-304.1,3,31,Instructions,,Record listing and applicable installation directions
-304.2,3,31,Conflicts,,Resolve stricter equipment and code constraints
+304.1,3,31,Instructions,installationTerms,Independent validation of signed findings and source documents
+304.2,3,31,Conflicts,combustibleGap,Directional minima and reduced clearances requiring separate review
 304.3,3,31,Ignition,ignitionHeight,Confirm hazard or garage use and connected spaces plus listing
-304.3.1,3,31,Separation,,Review vestibule and door alternatives
-304.4,3,31,Prohibited zones,,Verify vapor and ignition exposure
-304.5,3,31,Hydrogen,,Classify facility and selected ventilation method
+304.3.1,3,31,Separation,garageSeparation,Independent verification of ignition elevation and garage exceptions
+304.4,3,31,Prohibited zones,ignitionZone,Hazard classification and changes in material handling
+304.5,3,31,Hydrogen,hydrogenInstallation,Ventilation performance and independent classification of connected rooms
 304.5.1,3,31,Passive air,h2Floor h2Output h2Short h2Ignition,Check ducts and room aggregation
 304.5.1.1,3,31,Openings,h2Band h2Pair h2FreeArea,Calculate net area and vertical separation
 304.5.1.2,3,31,Screens,h2Pair h2FreeArea,Confirm free area and rating
@@ -50,11 +50,11 @@ identifier,page,printedPage,topic,rules,gap
 304.5.3,4,32,Engineered solution,h2Engineered,Review approved design
 304.6,4,32,Vehicle areas,garageHeight,Confirm clearance and impact exception plus equipment instructions
 304.7,5,33,Private garages,garageHeight,Verify use including carports and review impact protection
-304.8,5,33,Plant rooms,,Check construction and protective ratings
-304.9,5,33,Combustibles,,Verify clearances including projections
+304.8,5,33,Plant rooms,plantProtection,Independent rating and assembly calculations
+304.9,5,33,Combustibles,combustibleGap,Directional minima and reduced clearances requiring separate review
 304.10,5,33,Grade,applianceGrade,Check support configuration and manufacturer requirements
 304.11,5,33,Edge protection,guardPresent guardHeight guardEnds guardGap,Review loading and complex openings plus boundary interpretation and exceptions
-304.12,5,33,Multiple areas,,Reconcile equipment location and service limitations
+304.12,5,33,Remote area marking,areaMarking,Approval decisions and field verification of system assignments
 305.1,5,33,Piping,,Verify structural support and alignment
 305.2,5,33,Support material,pipeLoads pipeContact,Check design load and compatibility
 305.3,5,33,Attachment,pipeAttachment,Verify connections to structure

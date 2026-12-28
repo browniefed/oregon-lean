@@ -311,6 +311,13 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | loftHeadroom | 2023 ORSC | Least finished height above the sleeping loft | um |
 | loftBelow | 2023 ORSC | Least clear height below the loft floor assembly | um |
 | loftRoomShare | 2023 ORSC | Single-loft room area exception | um2 |
+| installationTerms | 2025 OMSC | Installation conditions and availability of instructions at inspection | determination |
+| garageSeparation | 2025 OMSC | One reviewed parking garage connection to a fuel appliance room | determination |
+| ignitionZone | 2025 OMSC | Ignition source in a classified area with open hazardous operations | determination |
+| hydrogenInstallation | 2025 OMSC | Hydrogen installation conditions and garage ventilation path selection | determination |
+| plantProtection | 2025 OMSC | Building code protection review for boiler or furnace rooms | determination |
+| combustibleGap | 2025 OMSC | Uniform separation from combustible objects over their unrestricted travel | um |
+| areaMarking | 2025 OMSC | Marking of an appliance serving an area beyond its installation space | determination |
 | locationConditions | 2025 OMSC | Review of placement conditions in the listing and other applicable provisions | determination |
 | hazardLocation | 2025 OMSC | Listing and approval for the specific hazardous installation | determination |
 | fuelRoom | 2025 OMSC | Fuel-fired appliance placement and documented combustion exceptions | determination |
@@ -547,6 +554,18 @@ the same loft scope and a top-level `ladder` object with `complete`,
 `angleErrorMilliDegrees`. For load capacity add `ratings` in the same rung
 order, `ratingUnit` (`g` or `milli-lb`) and `ratingsConfirmed`. Lean derives
 the comparison values from the survey.
+
+For [installation checks](Oregon/Building/README.md#appliance-installation-and-combustibles)
+supply the [installationReview record](Oregon/Building/Installation.lean).
+For `combustibleGap`, each `distanceUm` is the nearest separation for
+one object. Set `exactSweep` to false for a conservative bounding volume.
+The check compares uniform minima only. This synthetic notice identifies
+a clearance issue without exporting any of the input dimensions.
+Use `buildingReport` privately for the numerical correction.
+
+```json
+{"action":"buildingNotice","facts":[{"rule":"combustibleGap","unit":"um","edition":"2025 OMSC","subject":"Boiler A","evidenceRef":"Synthetic installation","scopeConfirmed":true,"exceptionsCleared":true,"coverageConfirmed":true,"installationReview":{"recordRef":"Review A","recordConfirmed":true,"heatProducing":true,"clearance":{"codeUm":150000,"listingUm":350000,"manualUm":300000,"sameBasis":true,"reduction":false,"unrestrictedMotion":true,"inventoryConfirmed":true,"errorUm":1000,"gaps":[{"distanceUm":300000,"exactSweep":true},{"distanceUm":600000,"exactSweep":false}]}}}]}
+```
 
 For [appliance location and combustion air](Oregon/Building/README.md#appliance-locations-and-combustion-air)
 use the [locationReview record](Oregon/Building/Location.lean). Each room

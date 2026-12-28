@@ -3,6 +3,7 @@ import Oregon.Building.PipeSupport
 import Oregon.Building.Equipment
 import Oregon.Building.Structure
 import Oregon.Building.Location
+import Oregon.Building.Installation
 import Oregon.Building.Electrical
 import Oregon.Building.Mechanical
 import Oregon.Building.Guard
@@ -30,6 +31,8 @@ inductive Rule where
   | fuelSuitability | fuelConversion | fuelInput
   | vibrationRestraint | repairApproval | windSupport
   | floodProtection | coastalWalls | seismicSupport
+  | installationTerms | garageSeparation | ignitionZone | hydrogenInstallation
+  | plantProtection | combustibleGap | areaMarking
   | locationConditions | hazardLocation | fuelRoom | combustionSource | damageBarrier
   | enclosureListing | outdoorLocation | shaftIntrusion | careAppliance
   | structureSafety | assemblyProtection | woodAlteration | engineeredWood
@@ -290,6 +293,27 @@ def spec : Rule → Spec
   | .seismicSupport => ⟨"2025 OMSC", "301.18",
     "Design and installation of required seismic supports and anchorage",
     "Independent structural calculations under the building code", "determination", 1, false⟩
+  | .installationTerms => ⟨"2025 OMSC", "304.1",
+    "Installation conditions and availability of instructions at inspection",
+    "Independent validation of signed findings and source documents", "determination", 1, false⟩
+  | .garageSeparation => ⟨"2025 OMSC", "304.3.1",
+    "One reviewed parking garage connection to a fuel appliance room",
+    "Independent verification of ignition elevation and garage exceptions", "determination", 1, false⟩
+  | .ignitionZone => ⟨"2025 OMSC", "304.4",
+    "Ignition source in a classified area with open hazardous operations",
+    "Hazard classification and changes in material handling", "determination", 1, false⟩
+  | .hydrogenInstallation => ⟨"2025 OMSC", "304.5",
+    "Hydrogen installation conditions and garage ventilation path selection",
+    "Ventilation performance and independent classification of connected rooms", "determination", 1, false⟩
+  | .plantProtection => ⟨"2025 OMSC", "304.8",
+    "Building code protection review for boiler or furnace rooms",
+    "Independent rating and assembly calculations", "determination", 1, false⟩
+  | .combustibleGap => ⟨"2025 OMSC", "304.9 and 304.2",
+    "Uniform separation from combustible objects over their unrestricted travel",
+    "Directional minima and reduced clearances requiring separate review", "um", 0, false⟩
+  | .areaMarking => ⟨"2025 OMSC", "304.12",
+    "Marking of an appliance serving an area beyond its installation space",
+    "Approval decisions and field verification of system assignments", "determination", 1, false⟩
   | .locationConditions => ⟨"2025 OMSC", "303.1",
     "Review of placement conditions in the listing and other applicable provisions",
     "Independent review of the listing and referenced requirements", "determination", 1, false⟩
@@ -645,6 +669,7 @@ structure Facts where
   probeUm : Option Nat := none
   adaFacility : Option ADA.Facility := none
   adaBay : Option ADA.Bay := none
+  installationReview : Option Installation.Record := none
   locationReview : Option Location.Record := none
   structureReview : Option Structure.Record := none
   equipmentReview : Option Equipment.Record := none
@@ -1040,6 +1065,30 @@ def adaFacts (f : Facts) : Facts :=
     | _ => some 0
   { f with measured := n, uncertainty := e }
 
+def Rule.installationCheck : Rule → Bool
+  | .installationTerms | .garageSeparation | .ignitionZone | .hydrogenInstallation
+  | .plantProtection | .combustibleGap | .areaMarking => true
+  | _ => false
+
+def installationResult (f : Facts) : Option Equipment.Finding := do
+  let r ← f.installationReview
+  match f.rule with
+  | .installationTerms => Installation.terms r
+  | .garageSeparation => Installation.separation r
+  | .ignitionZone => Installation.zone r
+  | .hydrogenInstallation => Installation.hydrogenTerms r
+  | .plantProtection => Installation.plant r
+  | .areaMarking => Installation.marking r
+  | _ => none
+
+def installationFacts (f : Facts) : Facts :=
+  if !f.rule.installationCheck then f
+  else if f.rule == .combustibleGap then
+    let c := (f.installationReview.bind Installation.Record.clearance).getD {}
+    let d := do Installation.selectGap (← c.gaps) (← c.minimum) (← c.errorUm)
+    { f with measured := d, uncertainty := c.errorUm }
+  else { f with measured := (installationResult f).bind Equipment.Finding.value, uncertainty := some 0 }
+
 def Rule.locationCheck : Rule → Bool
   | .locationConditions | .hazardLocation | .fuelRoom | .combustionSource | .damageBarrier
   | .enclosureListing | .outdoorLocation | .shaftIntrusion | .careAppliance => true
@@ -1352,7 +1401,10 @@ def pipeFacts (f : Facts) : Facts :=
 
 def selectedSpec (f : Facts) : Spec :=
   let s := spec f.rule
-  if f.rule == Rule.gravityLoad then
+  if f.rule == Rule.combustibleGap then
+    let c := f.installationReview.bind Installation.Record.clearance
+    { s with limit := (c.bind Installation.Clearance.minimum).getD 0 }
+  else if f.rule == Rule.gravityLoad then
     { s with
       citation := (gravitySection f).getD s.citation
       limit := gravityLimit (f.existingLoadN.getD 0 - f.existingErrorN.getD 0) }
@@ -2022,6 +2074,35 @@ def adaStop (f : Facts) : Option (Stop × String) := Id.run do
     return some (.review, "Use values derived from the federal survey.")
   return none
 
+def installationStop (f : Facts) : Option (Stop × String) := Id.run do
+  if !f.rule.installationCheck then return none
+  let some r := f.installationReview | return some (.missing, "Supply the installation review.")
+  if f.coverageConfirmed != some true || r.recordConfirmed != some true ||
+      !r.recordRef.any (fun s => !s.trimAscii.isEmpty) then
+    return some (.missing, "Verify the installation record and survey coverage.")
+  if f.rule == .combustibleGap then
+    if r.heatProducing == some false then return some (.outside, "No heat source in this installation.")
+    let some c := r.clearance | return some (.missing, "Supply the combustible object survey.")
+    if r.heatProducing.isNone || c.reduction.isNone || c.sameBasis.isNone ||
+        c.unrestrictedMotion != some true || c.inventoryConfirmed != some true then
+      return some (.missing, "Verify heat production, all projections, full motion and the clearance basis.")
+    if c.reduction == some true || c.sameBasis != some true then
+      return some (.review, "Review reductions and noncomparable requirements separately.")
+    if c.minimum.isNone || c.errorUm.isNone || !c.gaps.any (fun gs => !gs.isEmpty) then
+      return some (.missing, "Document all applicable minima, measured distances and error.")
+    if (installationFacts f).measured.isNone then
+      return some (.review, "Resolve measurement uncertainty or establish the reachable extent of moving objects.")
+  else
+    match installationResult f with
+    | none => return some (.missing, "Complete the applicable installation and exception records.")
+    | some (.outside reason) => return some (.outside, reason)
+    | some (.review reason) => return some (.review, reason)
+    | some _ => pure ()
+  let derived := installationFacts f
+  if derived.measured != f.measured || derived.uncertainty != f.uncertainty then
+    return some (.review, "Use the comparison derived from the installation record.")
+  return none
+
 def locationStop (f : Facts) : Option (Stop × String) := Id.run do
   if !f.rule.locationCheck then return none
   let some r := f.locationReview | return some (.missing, "Supply the mechanical location review.")
@@ -2382,6 +2463,7 @@ def preflight (f : Facts) : Option (Stop × String) :=
   else if f.exceptionsCleared != some true then
     some (.review, "Possible exception or alternate method.")
   else if (adaStop f).isSome then adaStop f
+  else if (installationStop f).isSome then installationStop f
   else if (locationStop f).isSome then locationStop f
   else if (structureStop f).isSome then structureStop f
   else if (equipmentReviewStop f).isSome then equipmentReviewStop f
@@ -2511,10 +2593,12 @@ def report (facts : Array Facts) : Except String Json := do
   let findings := facts.map fun f =>
     let f := serviceFacts (escapeFacts (fireFacts (loftFacts (passageFacts f))))
     let f := pipeFacts (equipmentFacts (electricalFacts (adaFacts (recordFacts f))))
-    let f := locationFacts (structureFacts f)
+    let f := installationFacts (locationFacts (structureFacts f))
     let f := hydrogenFacts (guardFacts (pitFacts (elevationFacts f)))
     let (status, reason) := evaluate f
-    let reason := if f.rule.locationCheck && (status == conditionMet || status == conditionFailed) then
+    let reason := if f.rule.installationCheck && (status == conditionMet || status == conditionFailed) then
+      ((installationResult f).map Equipment.Finding.reason).getD reason
+    else if f.rule.locationCheck && (status == conditionMet || status == conditionFailed) then
       ((locationResult f).map Equipment.Finding.reason).getD reason
     else if f.rule.structureCheck && (status == conditionMet || status == conditionFailed) then
       ((structureResult f).map Equipment.Finding.reason).getD reason
@@ -2526,7 +2610,7 @@ def report (facts : Array Facts) : Except String Json := do
       toJson (spec f.rule) else toJson (selectedSpec f)
     let hideSurvey := (f.rule.pipeCheck || f.rule == Rule.applianceService || f.rule.elevation ||
       f.rule.pitCheck || f.rule.guardCheck || f.rule.hydrogenCheck || f.rule.recordCheck ||
-      f.rule.locationCheck || f.rule.structureCheck || f.rule.equipmentCheck || f.rule.exitDevice || f.rule.lightRecord || f.rule.adaBay || f.rule.adaCountCheck) && (gate f).isSome
+      f.rule.installationCheck || f.rule.locationCheck || f.rule.structureCheck || f.rule.equipmentCheck || f.rule.exitDevice || f.rule.lightRecord || f.rule.adaBay || f.rule.adaCountCheck) && (gate f).isSome
     let metadata := if hideSurvey || ((f.rule.protection || f.rule.loftCheck || f.rule.pdxFire || f.rule.grade || f.rule == Rule.escapeOpenings) && (gate f).isSome) ||
         (cleanoutStop f).isSome || (f.rule.limited && (specialSpaceStop f).isSome) ||
         (f.rule == Rule.dedicatedHeight && (dedicatedStop f).isSome) ||
@@ -2537,6 +2621,20 @@ def report (facts : Array Facts) : Except String Json := do
         (f.rule == Rule.parkingAisleWidth && f.vanAisle.isNone) ||
         (f.rule.lotCheck && (f.lot.isNone || (parkingStop f).isSome)) then
       metadata.setObjVal! "limit" Json.null else metadata
+    let metadata := if f.rule.installationCheck && status == conditionFailed then
+      let r := f.installationReview.getD {}
+      let checks : List (String × Option Bool) := match f.rule with
+        | .installationTerms => [("approval", r.approvalTerms), ("listing", r.listingTerms),
+            ("manual", r.manualTerms), ("code", r.otherCodeTerms), ("site", r.manualOnSite)]
+        | .areaMarking => [("durability", r.permanentMark), ("method", r.markingApproved),
+            ("asset", r.uniqueAsset), ("areas", r.identifiesAreas)]
+        | .hydrogenInstallation => [("listing", r.listingTerms), ("manual", r.manualTerms),
+            ("ventilation", some (!(r.garageScope == some true && r.ventilationPath == some "absent")))]
+        | _ => []
+      let failed := checks.filterMap fun (pair : String × Option Bool) =>
+        if pair.2 == some false then some pair.1 else none
+      if failed.isEmpty then metadata else metadata.setObjVal! "installationIssues" (toJson failed)
+    else metadata
     let metadata := if f.rule == Rule.combustionSource && status == conditionFailed then
       let sources := (f.locationReview.bind Location.Record.sources).getD []
       let failed := sources.zipIdx.filterMap fun (s : Location.Room × Nat) =>

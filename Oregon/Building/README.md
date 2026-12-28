@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 154 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 161 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and five additional checks on supplied facts. | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -1067,6 +1067,88 @@ Set `ratingsConfirmed` only with evidence covering every rung as installed.
 The software compares declared load ratings and performs no capacity analysis.
 Missing ratings leave the geometric comparisons available. Review handholds,
 supports, approach, landing and general egress requirements separately.
+
+### Appliance installation and combustibles
+
+The [Oregon sample, printed pages 31–33](https://shop.iccsafe.org/media/wysiwyg/material/5130L25-Sample.pdf#page=3)
+and [section register](../../audit/omsc-2025-access.csv) identify the
+scope of these experimental checks. [Installation.lean](Installation.lean)
+uses reviewed facts. The IFC adapter also measures clearance and follows
+service relationships. Neither step independently verifies a listing,
+a manufacturer instruction, a field condition or the applicable code edition.
+
+Run the [installation example](../../tools/fixtures/building/installation.ifc)
+with its [manifest](../../tools/fixtures/building/installation.json).
+
+```sh
+dist/ifc-env/bin/python tools/building_ifc.py tools/fixtures/building/installation.ifc tools/fixtures/building/installation.json --qualitative
+```
+
+The synthetic inspection lacks site instructions. The boiler serves
+another room and its marking omits the service area. A drawer can also
+reach too close to the boiler. The notice explains each issue and suggests
+a correction without disclosing the asset, reviewer, dimensions or
+equipment ratings. For sizing, use `--findings-only`. The simulated drawer
+has 600 mm clearance at rest and 300 mm at full travel. The supplied
+listing minimum is 350 mm, so the designer needs 51 mm more measured
+separation at the same 1 mm uncertainty. These are invented project inputs.
+The target addresses this gap alone. Recheck the entire layout after moving anything.
+
+#### Review record
+
+Key `installationReviews` by the installed distribution element GlobalId.
+Confirm the edition, scope, exceptions, coverage, `inventoryConfirmed`,
+`recordConfirmed` and the exact private `recordRef`. Attach a single
+occurrence property set named `OregonInstallationReview` with matching
+`RecordRef` as IfcIdentifier. Use unitless IfcBoolean values unless
+otherwise indicated. Omitted decisive observations block a pass.
+
+| Check | Reviewed observations |
+| --- | --- |
+| Installation | `ApprovalTerms`, `ListingTerms`, `ManualTerms`, `OtherCodeTerms` after resolving conflicts, and `ManualOnSite` at inspection |
+| Garage connection | `FuelFired`, `ParkingConnection`, `GarageException` verified under §304.6, `Doorways` as IfcInteger for one connection, `Vestibule` for a two-door route or `ElevatedSources` verified under §304.3 for a single door. Review additional connections separately. |
+| Hazard | `IgnitionSource`, `RestrictedArea` for the reviewed Group H or control area and `OpenHazard` for the relevant materials and operations |
+| Hydrogen | `Hydrogen`, installation and location under `ListingTerms` and `ManualTerms`, `GarageScope` including qualifying communicating rooms, and `VentilationPath` as IfcLabel with `natural`, `mechanical`, `engineered` or `absent`. Verify performance separately. |
+| Room protection | `PlantRoom` for a boiler or furnace room and `BuildingProtection` from the applicable building code review |
+| Marking | `PermanentMark`, `MarkingApproved`, `UniqueAsset` and `IdentifiesAreas` for all served areas |
+
+For marking, confirm `systemsConfirmed` in the manifest only when each
+direct IfcSystem assignment describes service by this appliance and each
+area corresponds to one IfcSpace. The adapter compares the containing
+space with all spaces linked through IfcRelServicesBuildings. Missing
+links, ambiguous containment or a building-level target leave the check
+unresolved. The marking itself needs a field review.
+
+#### Uniform combustible clearance
+
+For a heat source confirm `HeatProducing`, `SameBasis` and
+`UnrestrictedMotion`. The latter includes full travel, projections,
+shelving and fabrics with any travel-limiting devices disregarded. Set
+`Reduction` to false only after excluding reductions under §308.
+Supply `CodeUm`, `ListingUm` and `ManualUm` as IfcInteger values in
+micrometres. Zero requires verified absence of a larger minimum from that
+source. Only use this profile when each minimum applies uniformly to the
+same surfaces using shortest straight-line distance. Lean compares the
+largest of these minima. Different directional rules, other conflicts and
+reduced clearances need separate review.
+
+Use the coordinated discipline inventory and give the combined relative
+measurement uncertainty in `errorUm`. Classify every other solid by
+GlobalId under `objects`. The accepted values are `noncombustible`,
+`fixed`, `envelope` for a conservative outer bound of unrestricted
+motion, or a translation such as `{"slide":"+Y","travelUm":300000}`.
+The translation begins at the model position and follows one signed
+local axis of the moving solid. The adapter measures to the whole swept
+prism in the appliance frame. Unsupported geometry, missing inventory or
+an empty set of measured gaps cannot establish clearance.
+
+Each distance rounds down to whole micrometres. If any rounding occurs
+the adapter adds a micrometre of uncertainty. Lean requires every lower
+bound to meet the minimum. Failure requires an exact fixed or swept solid
+whose upper bound falls short. An enclosing box alone may include
+unreachable points, so a short gap to that box needs review.
+These proofs assume accurate classifications, motion and geometry.
+The private trace links each distance to its IFC object.
 
 ### Appliance locations and combustion air
 
