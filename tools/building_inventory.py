@@ -9,9 +9,10 @@ from collections import Counter
 from pathlib import Path
 
 if __package__:
-    from . import opsc_locators
+    from . import opsc_locators, orsc_energy_locators
 else:
     import opsc_locators
+    import orsc_energy_locators
 
 ROOT = Path(__file__).resolve().parents[1]
 AUDIT = ROOT / "audit"
@@ -486,6 +487,78 @@ def inventory(request):
                         "review": "Compare the May correction with the later October 2024 amendment."
                     }
                 index.append((area, name, identifier, scope, page))
+    if "residential" in selected:
+        chapter = "ORSC 2026 Chapter 11"
+        sources[chapter] = orsc_energy_locators.URL
+        raw = orsc_energy_locators.SNAPSHOT.read_bytes()
+        if hashlib.sha256(raw).hexdigest() != orsc_energy_locators.SNAPSHOT_SHA256:
+            raise ValueError(
+                "Recheck the ORSC energy locators against the reviewed chapter"
+            )
+        duct_links = {
+            "N1102.3.1": ["ductMeasures26", "ductCooling26"],
+            "N1102.3.2": ["ductMeasures26", "ductCooling26"],
+            "N1104.8.2": ["ductBlower26"],
+            "N1105.2": ["ductWrap26"],
+            "N1105.3": ["ductOutsideLength26", "ductMeasures26"],
+            "N1105.3.1": ["ductTest26", "ductReport26"],
+            "N1105.3.1.1": ["ductLeakage26"],
+            "N1105.3.2": [
+                "ductWrap26",
+                "ductFill26",
+                "ductCover26",
+                "ductDepthMarkers26",
+                "ductVapor26",
+            ],
+            "N1105.3.3": [
+                "ductWrap26",
+                "ductCrawlFloor26",
+                "ductSeamOverlap26",
+                "ductSeamSeal26",
+            ],
+            "N1105.3.4": [
+                "ductWrap26",
+                "ductFill26",
+                "ductCover26",
+                "ductCrawlFloor26",
+                "ductVapor26",
+            ],
+        }
+        linked = {
+            r["rule"]: r["next"]
+            for r in checks
+            if r["edition"] == "2026 ORSC"
+            and r["sha256"] == orsc_energy_locators.PDF_SHA256
+        }
+        for identifier, kind, page, marker in orsc_energy_locators.decode(raw):
+            rules = (
+                duct_links.get(identifier, [])
+                if marker == "heading" and kind == "subsection"
+                else []
+            )
+            unresolved = (identifier, kind, page) in orsc_energy_locators.UNRESOLVED
+            gap = (
+                "Verify the referenced identifier against the adopted edition."
+                if unresolved
+                else "Review this entry in context with its exceptions and dependencies."
+            )
+            topics[len(index)] = {
+                "kind": kind,
+                "marker": marker,
+                "unresolved": unresolved,
+                "sha256": orsc_energy_locators.PDF_SHA256,
+                "rules": rules,
+                "gap": " | ".join(linked[k] for k in rules) or gap,
+            }
+            index.append(
+                (
+                    "residential",
+                    chapter,
+                    identifier,
+                    "partial" if rules else "review",
+                    page,
+                )
+            )
     if "energy" in selected:
         evidence = {
             r["source"]: r["sha256"] for r in rows("oeesc-project-evidence.csv")

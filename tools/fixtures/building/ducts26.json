@@ -1,0 +1,210 @@
+{
+  "schema": 1,
+  "sha256": "253c70cf615b19446d282a99fa75e13c55c6e7326cb14fc0cf604ac2f85355ee",
+  "coverageConfirmed": true,
+  "ductReviews": {
+    "0000000000000000000100": {
+      "source": "PRIVATE-INSPECTION",
+      "edition": "2026 ORSC",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordRef": "PRIVATE-DUCT-1",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "segments": [
+        "0000000000000000000120",
+        "0000000000000000000140"
+      ],
+      "route": "short",
+      "errors": {
+        "ductMilliR": 0,
+        "lengthUm": 0
+      },
+      "prescriptive": true,
+      "singleRoute": true,
+      "basis": "US"
+    },
+    "0000000000000000000200": {
+      "source": "PRIVATE-INSPECTION",
+      "edition": "2026 ORSC",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordRef": "PRIVATE-DUCT-2",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "segments": [
+        "0000000000000000000220"
+      ],
+      "route": "attic",
+      "errors": {
+        "ductMilliR": 0,
+        "coverMilliR": 0,
+        "markerGapUm": 0,
+        "outsideMilliCfm": 0,
+        "dwellingMm2": 0,
+        "servedMm2": 0,
+        "milliAch50": 0
+      },
+      "measuresVerified": true,
+      "markers": [
+        "0000000000000000000260",
+        "0000000000000000000265",
+        "0000000000000000000270"
+      ],
+      "newBuilding": true,
+      "prescriptive": true,
+      "singleRoute": true,
+      "basis": "US",
+      "dwellingConfirmed": true,
+      "servedConfirmed": true,
+      "dwellingSpaces": [
+        "0000000000000000000700",
+        "0000000000000000000710"
+      ],
+      "servedSpaces": [
+        "0000000000000000000700"
+      ]
+    },
+    "0000000000000000000300": {
+      "source": "PRIVATE-INSPECTION",
+      "edition": "2026 ORSC",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordRef": "PRIVATE-DUCT-3",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "segments": [
+        "0000000000000000000320"
+      ],
+      "route": "vented",
+      "errors": {
+        "ductMilliR": 0,
+        "coverMilliR": 0,
+        "floorMilliR": 0,
+        "outsideMilliCfm": 0,
+        "dwellingMm2": 0,
+        "servedMm2": 0,
+        "milliAch50": 0
+      },
+      "measuresVerified": true,
+      "newBuilding": true,
+      "prescriptive": true,
+      "singleRoute": true,
+      "basis": "US",
+      "dwellingConfirmed": true,
+      "servedConfirmed": true,
+      "dwellingSpaces": [
+        "0000000000000000000700",
+        "0000000000000000000710",
+        "0000000000000000000720"
+      ],
+      "servedSpaces": [
+        "0000000000000000000700"
+      ]
+    },
+    "0000000000000000000400": {
+      "source": "PRIVATE-INSPECTION",
+      "edition": "2026 ORSC",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordRef": "PRIVATE-DUCT-4",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "segments": [
+        "0000000000000000000420"
+      ],
+      "route": "unvented",
+      "errors": {
+        "ductMilliR": 0,
+        "floorMilliR": 0,
+        "seamUm": 0,
+        "outsideMilliCfm": 0,
+        "dwellingMm2": 0,
+        "servedMm2": 0,
+        "milliAch50": 0
+      },
+      "measuresVerified": true,
+      "basis": "US",
+      "newBuilding": true,
+      "prescriptive": true,
+      "singleRoute": true,
+      "dwellingConfirmed": true,
+      "servedConfirmed": true,
+      "dwellingSpaces": [
+        "0000000000000000000700",
+        "0000000000000000000710"
+      ],
+      "servedSpaces": [
+        "0000000000000000000700"
+      ]
+    },
+    "0000000000000000000500": {
+      "source": "PRIVATE-INSPECTION",
+      "edition": "2026 ORSC",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordRef": "PRIVATE-DUCT-5",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "segments": [
+        "0000000000000000000520"
+      ],
+      "route": "atticWrap",
+      "errors": {
+        "ductMilliR": 0,
+        "outsideMlMin": 0,
+        "dwellingMm2": 0,
+        "servedMm2": 0,
+        "milliAch50": 0
+      },
+      "measuresVerified": true,
+      "newBuilding": true,
+      "prescriptive": true,
+      "singleRoute": true,
+      "basis": "SI",
+      "dwellingConfirmed": true,
+      "servedConfirmed": true,
+      "dwellingSpaces": [
+        "0000000000000000000700",
+        "0000000000000000000710"
+      ],
+      "servedSpaces": [
+        "0000000000000000000700"
+      ]
+    },
+    "0000000000000000000600": {
+      "source": "PRIVATE-INSPECTION",
+      "edition": "2026 ORSC",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordRef": "PRIVATE-DUCT-6",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "segments": [
+        "0000000000000000000620"
+      ],
+      "route": "ventedWrap",
+      "errors": {
+        "ductMilliR": 0,
+        "outsideMilliCfm": 0,
+        "dwellingMm2": 0,
+        "servedMm2": 0,
+        "milliAch50": 0
+      },
+      "measuresVerified": true,
+      "newBuilding": true,
+      "prescriptive": true,
+      "singleRoute": true,
+      "basis": "US",
+      "dwellingConfirmed": true,
+      "servedConfirmed": true,
+      "dwellingSpaces": [
+        "0000000000000000000700",
+        "0000000000000000000710"
+      ],
+      "servedSpaces": [
+        "0000000000000000000700"
+      ]
+    }
+  }
+}

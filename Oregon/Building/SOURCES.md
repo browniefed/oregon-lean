@@ -22,7 +22,7 @@ An ISBN identifies a publication. Check adoption, errata and access rights separ
 | 5 | 2025 Oregon Fire Code | Chapters 1–2 and 5 including §§503 and 507, fire apparatus access appendices, adoption notes and local changes. |
 | 6 | ICC A117.1 | Confirm the edition against OSSC chapter 35. The [state development matrix](https://www.oregon.gov/bcd/codes-stand/Documents/2025-ossc-matrix.pdf#page=10) points to 2017. Start with routes, parking, doors, maneuvering clearances and toilet rooms. |
 | 7 | ANSI/ASHRAE/IES 90.1-2022 | Start with independently authorized findings on §11.5.1, Table 11.5.1-1 footnotes, project adjustments, eligibility and exceptions. Observe the [publisher's AI restrictions](https://www.ashrae.org/technical-resources/standards-and-guidelines/read-only-versions-of-ashrae-standards). |
-| 8 | 2026 and 2023 Oregon Residential Specialty Codes | Chapter 1, scope, definitions, low-rise mechanical and energy provisions, referenced standards and phase-in rules. |
+| 8 | 2026 and 2023 Oregon Residential Specialty Codes | 2026 chapters 1 and 11 located. Verify integrated editions, low-rise mechanical provisions, referenced standards and phase-in rules. |
 
 For complete coverage, obtain the remaining chapters of each book, adopted
 appendices, errata and dated supplements. Prefer integrated Oregon editions.
@@ -67,9 +67,20 @@ the [2023 ORSC HVAC bulletin](https://www.oregon.gov/bcd/codes-stand/Documents/t
 and [errata, pp. 3–4](https://www.oregon.gov/bcd/codes-stand/Documents/23orsc-errata.pdf#page=3).
 The [bulletin locators](../../audit/orsc-2023-ducts.csv) and errata entries
 use their own page numbers. Verify N1101.1, Table N1101.1(2) and its notes,
-N1101.3, N1105.2–3, R408.3 and M1601 in the integrated edition. Check
-the corresponding 2026 text independently. The missing February 2022
+N1101.3, N1105.2–3, R408.3 and M1601 in the integrated edition. The missing February 2022
 duct bulletin in the BCD supplement list remains a separate source gap.
+
+The [2026 residential energy chapter](https://www.oregon.gov/bcd/codes-stand/Documents/26orsc-ch11.pdf)
+is indexed by [identifier and page](../../audit/orsc-2026-energy.csv).
+Run `python tools/orsc_energy_locators.py path/to/26orsc-ch11.pdf`
+with PyMuPDF installed to check the source hash and regenerate the index
+in memory. Its 301 entries include 152 headings, four continuations and
+145 cross-references. Four references have no matching heading within
+this file. Filter on `unresolved` to inspect those cases. Use the
+`kind` field to distinguish tables from subsections with the same number.
+A locator alone carries no decision. See pages 1 and 13–15 for the
+duct screens. Confirm the measurement basis, applicable exception,
+test procedure and measure eligibility with the reviewer.
 
 ## HVAC energy review
 

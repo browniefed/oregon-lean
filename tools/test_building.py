@@ -321,6 +321,159 @@ class Building(unittest.TestCase):
             {"shaftRated", "shaftCharge", "shaftExterior", "shaftWater", "shaftTested"},
         )
 
+    def test_ducts26(self):
+        cases, expected = [], []
+
+        def point(value, error=0):
+            return {"value": value, "error": error}
+
+        def check(
+            rule, state, basis="US", edition="2026 ORSC", new=True, count=2, **fields
+        ):
+            survey = {
+                "dwellingConfirmed": True,
+                "servedConfirmed": True,
+                "protocol": "ASTM E1554",
+                "stage": "rough",
+                "totalMeasured": True,
+                "supplyReturn": True,
+                "outsideConfirmed": True,
+                "blowerConfirmed": True,
+            }
+            survey["pressurePa" if basis == "SI" else "pressureMilliIn"] = (
+                25 if basis == "SI" else 100
+            )
+            survey.update(fields)
+            record = {
+                "recordRef": "PRIVATE",
+                "recordConfirmed": True,
+                "inventoryConfirmed": True,
+                "newWork": True,
+                "outsideEnvelope": True,
+                "service": "supplyReturn",
+                "prescriptive": True,
+                "singleRoute": True,
+                "newBuilding": new,
+                "route": "attic",
+                "basis": basis,
+                "survey": survey,
+                "measuresVerified": True,
+                "measures": count,
+            }
+            cases.append(
+                {
+                    "rule": "duct" + rule + "26",
+                    "edition": edition,
+                    "subject": "PRIVATE",
+                    "unit": "determination",
+                    "evidenceRef": "PRIVATE",
+                    "coverageConfirmed": True,
+                    "exceptionsCleared": True,
+                    "scopeConfirmed": True,
+                    "ductReview": record,
+                }
+            )
+            expected.append(state)
+
+        for basis, boundary, unit, area, flow in [
+            ("US", 139354560, "outsideMilliCfm", 9290304, 3000),
+            ("SI", 139400000, "outsideMlMin", 9290000, 85000),
+        ]:
+            for delta, err, state in [
+                (0, 0, MET),
+                (1, 0, FAIL),
+                (0, 1, REVIEW),
+                (1, 1, REVIEW),
+                (-1, 1, MET),
+            ]:
+                check(
+                    "Measures", state, basis, dwellingMm2=point(boundary + delta, err)
+                )
+                check(
+                    "Leakage",
+                    state,
+                    basis,
+                    servedMm2=point(area),
+                    **{unit: point(flow + delta, err)},
+                )
+                check("Blower", state, basis, milliAch50=point(3250 + delta, err))
+            check("Measures", MET, basis, dwellingMm2=point(boundary + 1), count=3)
+            check(
+                "Leakage",
+                REVIEW,
+                basis,
+                servedMm2=point(area, 1),
+                **{unit: point(flow)},
+            )
+            check(
+                "Leakage",
+                MISSING,
+                basis,
+                servedMm2=point(area),
+                outsideMilliCfm=point(0),
+                outsideMlMin=point(0),
+            )
+        check("Test", MET, protocol="ANSI/RESNET/ICC 380")
+        check("Test", MISSING, stage="final")
+        check("Test", FAIL, stage="final", entireSystem=False)
+        check("Test", FAIL, totalMeasured=False)
+        check("Test", REVIEW, pressureMilliIn=99)
+        check("Test", MISSING, pressurePa=25)
+        check("Test", REVIEW, protocol="unverified")
+        check("Test", REVIEW, new=False)
+        check("Test", MISSING, new=None)
+        check("Test", REVIEW, edition="2023 ORSC")
+        check("Report", MISSING, signed=True)
+        check("Report", FAIL, signed=False, delivered=True)
+        check("Cooling", MISSING)
+        check("Cooling", FAIL, coolingOptOut=True)
+        check(
+            "Leakage",
+            REVIEW,
+            supplyReturn=False,
+            outsideMilliCfm=point(0),
+            servedMm2=point(100),
+        )
+        for key in (
+            "servedConfirmed",
+            "outsideConfirmed",
+            "dwellingConfirmed",
+            "totalMeasured",
+            "supplyReturn",
+            "protocol",
+            "stage",
+        ):
+            check(
+                "Leakage",
+                MISSING,
+                outsideMilliCfm=point(0),
+                servedMm2=point(100),
+                **{key: None},
+            )
+        check("Leakage", MISSING, outsideMilliCfm=point(0), servedMm2=point(0))
+        check("Blower", MISSING, blowerConfirmed=False, milliAch50=point(100))
+        self.assertEqual(statuses(cases), expected)
+        rows = query(
+            {
+                "action": "buildingInventory",
+                "discipline": "residential",
+                "prefix": "N11",
+            }
+        )["locators"]
+        rows = [r for r in rows if r["source"] == "ORSC 2026 Chapter 11"]
+        self.assertEqual(len(rows), 301)
+        self.assertEqual(sum(r["unresolved"] for r in rows), 4)
+        self.assertEqual(
+            {k for r in rows for k in r["rules"]},
+            {k for k in ADVICE if k.startswith("duct") and k.endswith("26")},
+        )
+        self.assertTrue(
+            all(
+                not r["rules"] or (r["marker"] == "heading" and r["scope"] == "partial")
+                for r in rows
+            )
+        )
+
     def test_ducts(self):
         cases, expected = [], []
         base = {
@@ -452,6 +605,11 @@ class Building(unittest.TestCase):
                 "prefix": "N1105.",
             }
         )["locators"]
+        locators = [
+            r
+            for r in locators
+            if r["source"] in ("BCD 23orsc-errata", "ORSC 2023 HVAC bulletin")
+        ]
         self.assertEqual({r["page"] for r in locators}, {1, 4, 6, 7, 8})
         corrections = [r for r in locators if r["source"] == "BCD 23orsc-errata"]
         self.assertEqual(
@@ -6015,7 +6173,7 @@ class Building(unittest.TestCase):
             registry = [
                 row for row in csv.DictReader(f) if row["status"] == "experimental"
             ]
-        self.assertEqual(len(registry), 258)
+        self.assertEqual(len(registry), 273)
         self.assertEqual(set(ADVICE), {r["rule"] for r in registry})
         examples = [{"rule": row["rule"], "subject": "inventory"} for row in registry]
         result = query({"action": "building", "facts": examples})
@@ -8836,6 +8994,60 @@ END-""",
         check(1, MISSING)
         a["500".zfill(22)]["route"] = "water"
         check(4, MISSING)
+        self.assertEqual(statuses(cases), expected)
+
+    def test_ifc_ducts26(self):
+        path = DATA / "ducts26.ifc"
+        src = path.read_text()
+        self.manifest = json.loads(path.with_suffix(".json").read_text())
+        for qualitative in (True, False):
+            rows = review(
+                path,
+                self.manifest,
+                qualitative=qualitative,
+                findings_only=not qualitative,
+            )["findings"]
+            self.assertEqual(len(rows), 48)
+            self.assertEqual(
+                [i for i, r in enumerate(rows) if r["status"] == FAIL],
+                [0, 6, 13, 14, 15, 18, 19, 24, 30, 40, 42, 47],
+            )
+            self.assertTrue(all(r["status"] in (FAIL, MET) for r in rows))
+            self.assertTrue(rows[14]["source"].endswith("#page=15"))
+            self.assertTrue(rows[4]["source"].endswith("#page=14"))
+            self.assertNotRegex(json.dumps(rows), r"PRIVATE|00000000000000000001")
+            if qualitative:
+                self.assertNotRegex(
+                    json.dumps(rows),
+                    r"139354560|9290304|3250|3001|comparison|milli-cfm",
+                )
+            else:
+                self.assertEqual(rows[9]["leakage"]["servedMm2"]["value"], 9290304)
+                self.assertEqual(rows[13]["comparison"]["minimum"], 3)
+        cases, expected = [], []
+
+        def check(i, state, old="", new=""):
+            self.assertIn(old, src)
+            facts, _ = self.changed(src.replace(old, new) if old else src)
+            cases.append(facts[i])
+            expected.append(state)
+
+        check(9, FAIL, "3048.,3048.", "3048.,3047.")
+        check(9, MISSING, "10000.,0.,0.", "0.,0.,0.")
+        check(3, FAIL, "12192.,10668.", "12192.,10669.")
+        check(9, MISSING, "OregonDuctTest", "Absent")
+        check(3, MET, "OregonDuctTest", "Absent")
+        check(7, MISSING, "IFCINTEGER(100)", "IFCREAL(100.)")
+        a = self.manifest["ductReviews"][str(200).zfill(22)]
+        a["servedSpaces"] *= 2
+        check(9, MISSING)
+        check(3, MET)
+        a["servedSpaces"] = [str(720).zfill(22)]
+        check(9, MISSING)
+        a["errors"]["dwellingMm2"] = 1
+        check(3, REVIEW)
+        a["dwellingSpaces"] *= 2
+        check(3, MISSING)
         self.assertEqual(statuses(cases), expected)
 
     def test_ifc_ducts(self):

@@ -9,9 +9,101 @@ open Measurement (Range)
 
 inductive Check where
   | wrap | length | cover | fill | markers | floor | overlap | seal | measures | vapor
+  | procedure | report | leakage | blower | cooling
   deriving DecidableEq
 
+/-- 2026 ORSC Chapter 11, pp. 1, 13–15. A signed test record and
+    different area inventories support the dwelling and leakage decisions. -/
+structure Survey where
+  dwellingConfirmed : Option Bool := none
+  dwellingMm2 : Option Reading := none
+  servedConfirmed : Option Bool := none
+  servedMm2 : Option Reading := none
+  coolingOptOut : Option Bool := none
+  protocol : Option String := none
+  stage : Option String := none
+  pressurePa : Option Nat := none
+  pressureMilliIn : Option Nat := none
+  supplyReturn : Option Bool := none
+  entireSystem : Option Bool := none
+  totalMeasured : Option Bool := none
+  signed : Option Bool := none
+  delivered : Option Bool := none
+  outsideConfirmed : Option Bool := none
+  outsideMilliCfm : Option Reading := none
+  outsideMlMin : Option Reading := none
+  blowerConfirmed : Option Bool := none
+  milliAch50 : Option Reading := none
+  deriving FromJson, ToJson, Inhabited
+
+structure Leakage where
+  flow : Reading
+  servedMm2 : Reading
+  unit : String
+  allowance : Nat
+  perMm2 : Nat
+  deriving ToJson
+
+def Leakage.compare (x : Leakage) : Finding :=
+  if x.flow.high * x.perMm2 ≤ x.servedMm2.low * x.allowance then
+    .met "The upper bound on leakage to outdoors meets the area allowance."
+  else if x.servedMm2.high * x.allowance < x.flow.low * x.perMm2 then
+    .failed "Leakage to outdoors exceeds the allowance for the area served."
+  else .review "Resolve the leakage rate and served area uncertainties."
+
+theorem leakage_bound (x : Leakage) (msg : String) (h : x.compare = .met msg)
+    (flow area : Nat) (hf : flow ≤ x.flow.high) (ha : x.servedMm2.low ≤ area) :
+    flow * x.perMm2 ≤ area * x.allowance := by
+  unfold Leakage.compare at h
+  split at h
+  · rename_i limit
+    exact Nat.le_trans (Nat.mul_le_mul_right _ hf) (Nat.le_trans limit (Nat.mul_le_mul_right _ ha))
+  · split at h <;> contradiction
+
+def leakage (t : Survey) (basis : Option String) : Option Leakage := do
+  guard (t.servedConfirmed == some true && t.outsideConfirmed == some true)
+  let area ← t.servedMm2
+  guard (area.low > 0)
+  match basis with
+  | some "US" =>
+    guard t.outsideMlMin.isNone
+    return ⟨← t.outsideMilliCfm, area, "milli-cfm", 3000, 9290304⟩
+  | some "SI" =>
+    guard t.outsideMilliCfm.isNone
+    return ⟨← t.outsideMlMin, area, "mL/min", 85000, 9290000⟩
+  | _ => none
+
+def procedure (t : Survey) (basis : Option String) : Option Finding := do
+  let p ← t.protocol
+  let stage ← t.stage
+  guard (["rough","final"].contains stage)
+  let pressure : Bool ← match basis with
+    | some "US" => do
+      guard t.pressurePa.isNone
+      pure ((← t.pressureMilliIn) == 100)
+    | some "SI" => do
+      guard t.pressureMilliIn.isNone
+      pure ((← t.pressurePa) == 25)
+    | _ => none
+  if !["ANSI/RESNET/ICC 380","ASTM E1554"].contains p || !pressure then
+    return .review "Confirm the test standard and differential before interpreting the result."
+  assess "Test scope and procedure were verified."
+    [(t.supplyReturn, "supply and return coverage"), (t.totalMeasured, "total leakage measurement"),
+     (if stage == "final" then t.entireSystem else some true, "completed system coverage")]
+
+def measureCount (t : Survey) (basis : Option String) : Option Nat := do
+  let area ← t.dwellingMm2
+  guard (t.dwellingConfirmed == some true && area.low > 0)
+  let boundary ← match basis with
+    | some "US" => some 139354560
+    | some "SI" => some 139400000
+    | _ => none
+  if area.high ≤ boundary then return 2
+  if boundary < area.low then return 3
+  none
+
 structure Record where
+  survey : Option Survey := none
   recordRef : Option String := none
   recordConfirmed : Option Bool := none
   inventoryConfirmed : Option Bool := none
@@ -46,19 +138,28 @@ def applies (k : Check) (route : String) : Bool :=
   | .markers => route == "attic"
   | .floor => route == "vented" || route == "unvented"
   | .overlap | .seal => route == "unvented"
-  | .measures => ["attic","vented","unvented","atticWrap","ventedWrap"].contains route
+  | .measures | .procedure | .report | .leakage | .blower | .cooling => ["attic","vented","unvented","atticWrap","ventedWrap"].contains route
   | .vapor => route == "atticWrap" || route == "ventedWrap"
 
-def citation (k : Check) (r : Record) (fallback : String) : String :=
-  match k, r.route with
-  | .cover, some "attic" | .fill, some "attic" => "N1105.3.1"
-  | .cover, some "vented" | .fill, some "vented" | .floor, some "vented" => "N1105.3.3"
-  | .floor, some "unvented" => "N1105.3.2"
-  | .wrap, some "atticWrap" | .vapor, some "atticWrap" => "N1105.3.1 exception"
-  | .wrap, some "ventedWrap" | .vapor, some "ventedWrap" => "N1105.3.3 exception"
-  | _, _ => fallback
+def citation (k : Check) (r : Record) (fallback : String) (current : Bool) : String :=
+  if current then
+    match k, r.route with
+    | .cover, some "attic" | .fill, some "attic" => "N1105.3.2"
+    | .cover, some "vented" | .fill, some "vented" | .floor, some "vented" => "N1105.3.4"
+    | .floor, some "unvented" => "N1105.3.3"
+    | .wrap, some "atticWrap" | .vapor, some "atticWrap" => "N1105.3.2 exception"
+    | .wrap, some "ventedWrap" | .vapor, some "ventedWrap" => "N1105.3.4 exception"
+    | _, _ => fallback
+  else
+    match k, r.route with
+    | .cover, some "attic" | .fill, some "attic" => "N1105.3.1"
+    | .cover, some "vented" | .fill, some "vented" | .floor, some "vented" => "N1105.3.3"
+    | .floor, some "unvented" => "N1105.3.2"
+    | .wrap, some "atticWrap" | .vapor, some "atticWrap" => "N1105.3.1 exception"
+    | .wrap, some "ventedWrap" | .vapor, some "ventedWrap" => "N1105.3.3 exception"
+    | _, _ => fallback
 
-def limits (k : Check) (r : Record) : Option Range := do
+def limits (k : Check) (r : Record) (current : Bool) : Option Range := do
   match k with
   | .wrap =>
     let high := r.route == some "atticWrap" || r.route == some "ventedWrap"
@@ -73,10 +174,15 @@ def limits (k : Check) (r : Record) : Option Range := do
     return ⟨← r.seamUm, "um", if basis == "US" then 304800 else 305000, none⟩
   | .measures =>
     guard (r.measuresVerified == some true)
-    return ⟨⟨← r.measures, 0⟩, "measures", 2, none⟩
+    let required ← if current then r.survey.bind (measureCount · r.basis) else some 2
+    return ⟨⟨← r.measures, 0⟩, "measures", required, none⟩
+  | .blower =>
+    let t ← r.survey
+    guard (t.blowerConfirmed == some true)
+    return ⟨← t.milliAch50, "milli-ACH50", 0, some 3250⟩
   | _ => none
 
-def evaluate (k : Check) (r : Record) : Option Finding := do
+def evaluate (k : Check) (r : Record) (current : Bool) : Option Finding := do
   guard (r.recordConfirmed == some true && r.inventoryConfirmed == some true &&
     r.recordRef.any (fun ref => !ref.trimAscii.isEmpty))
   if !(← r.prescriptive) then return .review "Confirm the applicable residential energy path."
@@ -92,6 +198,26 @@ def evaluate (k : Check) (r : Record) : Option Finding := do
   if !["short","attic","vented","unvented","atticWrap","ventedWrap"].contains route then
     return .review "Identify the selected exception for the exterior ductwork."
   if !applies k route then return .outside "A different exterior duct route was selected."
+  if current && route != "short" then
+    if !(← r.newBuilding) then return .review "Review this exterior duct route for the project type."
+    let t ← r.survey
+    if !(← t.dwellingConfirmed) then return .review "Verify new dwelling scope."
+    if k == .cooling then
+      if ← t.coolingOptOut then return .failed "The selected duct and cooling exceptions are incompatible."
+      return .met "The incompatible cooling exception was not used."
+    if k == .measures then
+      let area ← t.dwellingMm2
+      guard (area.low > 0 && (r.basis == some "US" || r.basis == some "SI"))
+      if (measureCount t r.basis).isNone then
+        return .review "The dwelling area interval crosses the measure count boundary."
+    if k == .report then
+      return ← assess "The test report was signed and delivered."
+        [(t.signed,"tester signature"),(t.delivered,"delivery to the official")]
+    if k == .procedure then return ← procedure t r.basis
+    if k == .leakage then
+      match ← procedure t r.basis with
+      | .met _ => return (← leakage t r.basis).compare
+      | _ => return .review "Resolve the test method and coverage before using its leakage rate."
   if k == .measures then
     if !(← r.newBuilding) then return .review "Resolve additional measures for additions under N1101.3."
   match k with
@@ -107,7 +233,7 @@ def evaluate (k : Check) (r : Record) : Option Finding := do
   | _ =>
     if k == .markers then
       if ← r.markersApproved then return .outside "An approved alternative marker layout needs separate review."
-    let x ← limits k r
+    let x ← limits k r current
     if k == .length || k == .markers then guard (x.reading.value > 0)
     return x.decideReading
 
@@ -117,9 +243,12 @@ theorem marker_bound (reading : Reading) (msg : String)
     actual ≤ 3048000 :=
   (Measurement.interval_sound _ msg h actual lo hi).2 3048000 rfl
 
-def metrics (k : Check) (r : Record) : Json :=
-  match limits k r with
-  | some x => Json.mkObj [("comparison", toJson x)]
-  | none => Json.mkObj []
+def metrics (k : Check) (r : Record) (current : Bool) : Json :=
+  if k == .leakage then
+    Json.mkObj [("leakage", toJson (r.survey.bind (leakage · r.basis)))]
+  else
+    match limits k r current with
+    | some x => Json.mkObj [("comparison", toJson x)]
+    | none => Json.mkObj []
 
 end Oregon.Building.Duct

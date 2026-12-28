@@ -4,6 +4,21 @@ import csv
 from pathlib import Path
 
 ADVICE = {
+    "ductWrap26": "Select a suitable insulation system for the chosen route and check every segment.",
+    "ductOutsideLength26": "Shorten the exterior run, relocate it inside the thermal envelope or substantiate another exception.",
+    "ductCover26": "Increase insulation above the attic duct or below the vented crawlspace duct and verify coverage.",
+    "ductFill26": "Fill the gaps toward the ceiling or floor and inspect the full run.",
+    "ductDepthMarkers26": "Add markers along the duct or obtain approval for the alternate layout.",
+    "ductCrawlFloor26": "Improve floor insulation and verify the assembly above the crawlspace.",
+    "ductSeamOverlap26": "Increase the lap at deficient seams and inspect the complete barrier.",
+    "ductSeamSeal26": "Verify R408.3 and seal every joint with tape or an approved method.",
+    "ductMeasures26": "Document additional qualifying measures in the project energy schedule.",
+    "ductVapor26": "Confirm an eligible vapor retarder and the higher insulation rating or reassess the route.",
+    "ductTest26": "Verify the system boundary and repeat the test using an accepted procedure.",
+    "ductReport26": "Have the tester sign the report and document delivery to the building official.",
+    "ductLeakage26": "Inspect duct seals and connections, correct leaks and repeat the test.",
+    "ductBlower26": "Locate and seal envelope leaks and retest under the confirmed procedure.",
+    "ductCooling26": "Review the cooling system specification or move the system inside the thermal envelope and reassess the exception.",
     "ductWrap": "Select a suitable insulation system for the chosen route and check every segment.",
     "ductOutsideLength": "Shorten the exterior run, relocate it inside the thermal envelope or substantiate another exception.",
     "ductCover": "Increase insulation above the attic duct or below the vented crawlspace duct and verify coverage.",
@@ -267,6 +282,21 @@ ADVICE = {
 # Written for a recipient who can consult the cited edition separately.
 # No interpolation of measurements, private reasons, limits or source excerpts.
 ISSUE = {
+    "ductWrap26": "The lowest verified segment insulation falls short for this route.",
+    "ductOutsideLength26": "The combined exterior length exceeds the selected exception.",
+    "ductCover26": "Insulation on the unconditioned side falls below the selected minimum.",
+    "ductFill26": "The inspection found voids next to the buried duct.",
+    "ductDepthMarkers26": "The largest surveyed marker interval is too long.",
+    "ductCrawlFloor26": "The verified floor insulation is below the crawlspace route minimum.",
+    "ductSeamOverlap26": "The minimum inspected overlap is too short.",
+    "ductSeamSeal26": "The seam closure or crawlspace review identified a deficiency.",
+    "ductMeasures26": "The project has too few verified efficiency measures.",
+    "ductVapor26": "The selected retarder class does not support the insulation exception.",
+    "ductTest26": "The test omitted required components or the total leakage measurement.",
+    "ductReport26": "The test report lacks the tester signature or delivery to the official.",
+    "ductLeakage26": "The outdoor leakage exceeds the allowance for the area served.",
+    "ductBlower26": "The dwelling air leakage result exceeds the limit for this route.",
+    "ductCooling26": "The selected cooling exception conflicts with the exterior duct route.",
     "ductWrap": "The lowest verified segment insulation falls short for this route.",
     "ductOutsideLength": "The combined exterior length exceeds the selected exception.",
     "ductCover": "Insulation on the unconditioned side falls below the selected minimum.",
@@ -612,6 +642,8 @@ def header(finding, item, sources):
     if rule in DUCT_RULES:
         section = spec["citation"].split()[0]
         pages = {"N1105.3.1": 6, "N1105.3.2": 8, "N1105.3.3": 7}
+        if spec["edition"] == "2026 ORSC":
+            pages = {"N1105.3.2": 14, "N1105.3.3": 14, "N1105.3.4": 15}
         if section in pages:
             result["source"] = sources[rule].split("#")[0] + f"#page={pages[section]}"
     if rule == "h2Ignition" and spec["citation"] == "304.5.2":
@@ -724,6 +756,21 @@ REFRIGERANT_RULES = {
 }
 
 DUCT_RULES = {
+    "ductWrap26",
+    "ductOutsideLength26",
+    "ductCover26",
+    "ductFill26",
+    "ductDepthMarkers26",
+    "ductCrawlFloor26",
+    "ductSeamOverlap26",
+    "ductSeamSeal26",
+    "ductMeasures26",
+    "ductVapor26",
+    "ductTest26",
+    "ductReport26",
+    "ductLeakage26",
+    "ductBlower26",
+    "ductCooling26",
     "ductWrap",
     "ductOutsideLength",
     "ductCover",

@@ -76,6 +76,9 @@ inductive Rule where
   | snowRepair | criticalRepair | gravityRetrofit | alteredCapacity
   | shaftRated | shaftWater | shaftCharge | shaftExterior | shaftTested | a2lStandard
   | ductWrap | ductOutsideLength | ductCover | ductFill | ductDepthMarkers | ductCrawlFloor | ductSeamOverlap | ductSeamSeal | ductMeasures | ductVapor
+  | ductWrap26 | ductOutsideLength26 | ductCover26 | ductFill26 | ductDepthMarkers26
+  | ductCrawlFloor26 | ductSeamOverlap26 | ductSeamSeal26 | ductMeasures26 | ductVapor26
+  | ductTest26 | ductReport26 | ductLeakage26 | ductBlower26 | ductCooling26
   | showerFlow | showerReduction | showerValve | showerCurb
   | showerOpening | showerFloodDepth | showerFloodTime | showerFloodBarrier
   | showerFloodPlug | showerWatertight
@@ -668,6 +671,51 @@ def spec : Rule → Spec
   | .ductVapor => ⟨"2023 ORSC", "N1105.3.1 or N1105.3.3 exception",
     "Vapor retarder classification for the higher insulation alternative",
     "Floor insulation, wrap rating and applicability of the alternate detail", "determination", 1, false⟩
+  | .ductWrap26 => ⟨"2026 ORSC", "N1105.2 and N1105.3",
+    "Minimum insulation rating across exterior supply or return segments",
+    "Equipment and appliance placement, installation and exception scope", "determination", 1, false⟩
+  | .ductOutsideLength26 => ⟨"2026 ORSC", "N1105.3 exception 2",
+    "Aggregate exterior duct length under the short run option",
+    "Fittings and validity of the selected length basis", "determination", 1, false⟩
+  | .ductCover26 => ⟨"2026 ORSC", "N1105.3.2 or N1105.3.4",
+    "Insulation between the buried duct and unconditioned space",
+    "Wrap, cavity gaps and placement of insulation", "determination", 1, false⟩
+  | .ductFill26 => ⟨"2026 ORSC", "N1105.3.2 or N1105.3.4",
+    "Filled cavity between duct and ceiling or floor",
+    "Insulation performance and thermal envelope continuity", "determination", 1, false⟩
+  | .ductDepthMarkers26 => ⟨"2026 ORSC", "N1105.3.2",
+    "Spacing of attic duct insulation depth flags on a documented layout",
+    "Alternative approvals, marker height and visibility", "determination", 1, false⟩
+  | .ductCrawlFloor26 => ⟨"2026 ORSC", "N1105.3.3 or N1105.3.4",
+    "Floor insulation separating dwelling from crawlspace",
+    "Assembly performance and installation quality", "determination", 1, false⟩
+  | .ductSeamOverlap26 => ⟨"2026 ORSC", "N1105.3.3",
+    "Smallest verified overlap of unvented crawlspace vapor barrier seams",
+    "Independent vapor barrier and sealing review", "determination", 1, false⟩
+  | .ductSeamSeal26 => ⟨"2026 ORSC", "N1105.3.3",
+    "Sealed seams and documented crawlspace review",
+    "Independent review of R408.3 and approval of sealing methods", "determination", 1, false⟩
+  | .ductMeasures26 => ⟨"2026 ORSC", "N1102.3.1 and N1102.3.2",
+    "Additional measures for the new dwelling size and duct route",
+    "Measure eligibility and full project energy compliance", "determination", 1, false⟩
+  | .ductVapor26 => ⟨"2026 ORSC", "N1105.3.2 or N1105.3.4 exception",
+    "Vapor retarder classification for the higher insulation alternative",
+    "Floor insulation, wrap rating and applicability of the alternate detail", "determination", 1, false⟩
+  | .ductTest26 => ⟨"2026 ORSC", "N1105.3.1",
+    "Test method, differential and scope of total duct leakage measurement",
+    "Independent procedure and instrumentation verification", "determination", 1, false⟩
+  | .ductReport26 => ⟨"2026 ORSC", "N1105.3.1",
+    "Tester signature and delivery of written leakage results to the official",
+    "Report contents and review by the official", "determination", 1, false⟩
+  | .ductLeakage26 => ⟨"2026 ORSC", "N1105.3.1.1",
+    "Leakage to outdoors per conditioned area served by this duct system",
+    "Independent test verification and total leakage report", "determination", 1, false⟩
+  | .ductBlower26 => ⟨"2026 ORSC", "N1104.8.2",
+    "Building air leakage test for the selected exterior duct route",
+    "Test procedure interpretation and separate duct leakage test", "determination", 1, false⟩
+  | .ductCooling26 => ⟨"2026 ORSC", "N1102.3.1 and N1102.3.2",
+    "Compatibility of exterior duct and split system cooling exceptions",
+    "Independent compliance with N1105.8", "determination", 1, false⟩
   | .showerFlow => ⟨"2026 OPSC", "408.3",
     "Single showerhead or body spray flow at its rated test pressure",
     "Aggregate flow, field pressure and product listing", "determination", 1, false⟩
@@ -1418,6 +1466,21 @@ def refrigerantFacts (f : Facts) : Facts :=
   else { f with measured := (refrigerantResult f).bind Equipment.Finding.value, uncertainty := some 0 }
 
 def Rule.ductKind : Rule → Option Duct.Check
+  | .ductWrap26 => some .wrap
+  | .ductOutsideLength26 => some .length
+  | .ductCover26 => some .cover
+  | .ductFill26 => some .fill
+  | .ductDepthMarkers26 => some .markers
+  | .ductCrawlFloor26 => some .floor
+  | .ductSeamOverlap26 => some .overlap
+  | .ductSeamSeal26 => some .seal
+  | .ductMeasures26 => some .measures
+  | .ductVapor26 => some .vapor
+  | .ductTest26 => some .procedure
+  | .ductReport26 => some .report
+  | .ductLeakage26 => some .leakage
+  | .ductBlower26 => some .blower
+  | .ductCooling26 => some .cooling
   | .ductWrap => some .wrap
   | .ductOutsideLength => some .length
   | .ductCover => some .cover
@@ -1430,8 +1493,10 @@ def Rule.ductKind : Rule → Option Duct.Check
   | .ductVapor => some .vapor
   | _ => none
 
+def Rule.duct2026 (rule : Rule) : Bool := (spec rule).edition == "2026 ORSC"
+
 def ductResult (f : Facts) : Option Equipment.Finding := do
-  Duct.evaluate (← f.rule.ductKind) (← f.ductReview)
+  Duct.evaluate (← f.rule.ductKind) (← f.ductReview) f.rule.duct2026
 
 def ductFacts (f : Facts) : Facts :=
   if f.rule.ductKind.isNone then f
@@ -1976,7 +2041,7 @@ def selectedSpec (f : Facts) : Spec :=
       limit := gravityLimit (f.existingLoadN.getD 0 - f.existingErrorN.getD 0) }
   else if f.rule.ductKind.isSome then
     match f.rule.ductKind, f.ductReview with
-    | some k, some r => { s with citation := Duct.citation k r s.citation }
+    | some k, some r => { s with citation := Duct.citation k r s.citation f.rule.duct2026 }
     | _, _ => s
   else if f.rule.pdxFire then
     match fireSelection f with
@@ -3406,7 +3471,7 @@ def report (facts : Array Facts) : Except String Json := do
     let metadata := match f.rule.ductKind, f.ductReview with
       | some k, some r =>
         if status == conditionMet || status == conditionFailed then
-          metadata.setObjVal! "duct" (Duct.metrics k r)
+          metadata.setObjVal! "duct" (Duct.metrics k r f.rule.duct2026)
         else metadata
       | _, _ => metadata
     let metadata := match f.rule.showerKind, f.showerReview with

@@ -185,7 +185,12 @@ all the law applicable to an address.
 The [residential duct survey](Oregon/Building/README.md#residential-hvac-ducts)
 uses `ductReview` for each determination. Search for `N1105.` using
 `buildingInventory` with discipline `residential` to see the Oregon
-bulletin and separate errata locators.
+bulletin, separate errata and the 2026 chapter index. Select `2026 ORSC`
+with rule names ending in `26` for the [2026 residential duct profile](Oregon/Building/README.md#2026-exterior-ducts-and-test-records).
+The `ductReview.survey` object carries `dwellingMm2` for the measure
+count and `servedMm2` for the leakage comparison. Each reading has
+integer `value` and `error` fields. Use `buildingNotice` for a finding
+that omits those readings and the private evidence identifiers.
 
 The [refrigerant riser example](Oregon/Building/README.md#refrigerant-risers)
 uses `refrigerantReview` per fact. Its `crossings` object supplies the
@@ -436,6 +441,21 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | ductSeamSeal | 2023 ORSC | Sealed seams and documented crawlspace review | determination |
 | ductMeasures | 2023 ORSC | Count of compliant additional measures for a new building on the selected duct route | determination |
 | ductVapor | 2023 ORSC | Vapor retarder classification for the higher insulation alternative | determination |
+| ductWrap26 | 2026 ORSC | Minimum insulation rating across exterior supply or return segments | determination |
+| ductOutsideLength26 | 2026 ORSC | Aggregate exterior duct length under the short run option | determination |
+| ductCover26 | 2026 ORSC | Insulation between the buried duct and unconditioned space | determination |
+| ductFill26 | 2026 ORSC | Filled cavity between duct and ceiling or floor | determination |
+| ductDepthMarkers26 | 2026 ORSC | Spacing of attic duct insulation depth flags on a documented layout | determination |
+| ductCrawlFloor26 | 2026 ORSC | Floor insulation separating dwelling from crawlspace | determination |
+| ductSeamOverlap26 | 2026 ORSC | Smallest verified overlap of unvented crawlspace vapor barrier seams | determination |
+| ductSeamSeal26 | 2026 ORSC | Sealed seams and documented crawlspace review | determination |
+| ductMeasures26 | 2026 ORSC | Additional measures for the new dwelling size and duct route | determination |
+| ductVapor26 | 2026 ORSC | Vapor retarder classification for the higher insulation alternative | determination |
+| ductTest26 | 2026 ORSC | Test method, differential and scope of total duct leakage measurement | determination |
+| ductReport26 | 2026 ORSC | Tester signature and delivery of written leakage results to the official | determination |
+| ductLeakage26 | 2026 ORSC | Leakage to outdoors per conditioned area served by this duct system | determination |
+| ductBlower26 | 2026 ORSC | Building air leakage test for the selected exterior duct route | determination |
+| ductCooling26 | 2026 ORSC | Compatibility of exterior duct and split system cooling exceptions | determination |
 | showerFlow | 2026 OPSC | Single showerhead or body spray flow at its rated test pressure | determination |
 | showerReduction | 2026 OPSC | Conformity of an installed temperature-actuated flow reduction device | determination |
 | showerValve | 2026 OPSC | Use of a flow reduction device as the sole shower temperature safeguard | determination |

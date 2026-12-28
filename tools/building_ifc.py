@@ -1489,6 +1489,93 @@ def duct_stations(segment, flags, a, scale, context, trace):
     )
 
 
+def duct_spaces(ids, products, scale, context, trace):
+    require(
+        isinstance(ids, list) and ids and len(ids) == len(set(ids)),
+        "verify unique dwelling spaces",
+    )
+    boxes = []
+    areas = {}
+    for guid in ids:
+        room = products[guid]
+        require(room.is_a("IfcSpace"), "identify dwelling rooms")
+        x, y, z, turn, w, d, h = box(room, scale, context)
+        if turn % 2:
+            w, d = d, w
+        for px, py, pz, pw, pd, ph in boxes:
+            require(
+                z + h <= pz
+                or pz + ph <= z
+                or 2 * abs(x - px) >= w + pw
+                or 2 * abs(y - py) >= d + pd,
+                "resolve overlapping dwelling volumes",
+            )
+        boxes.append((x, y, z, w, d, h))
+        areas[guid] = w * d / 1000000
+    trace["spaceAreasMm2"] = {k: str(v) for k, v in areas.items()}
+    return areas
+
+
+def duct_survey(group, a, products, scale, context, trace):
+    survey = {"dwellingConfirmed": a.get("dwellingConfirmed")}
+    errors = a["errors"]
+    try:
+        areas = duct_spaces(a["dwellingSpaces"], products, scale, context, trace)
+        survey["dwellingMm2"] = energy_point(sum(areas.values()), errors["dwellingMm2"])
+        served = a["servedSpaces"]
+        require(
+            isinstance(served, list)
+            and served
+            and len(served) == len(set(served))
+            and set(served) <= areas.keys(),
+            "identify each conditioned space served once within this dwelling",
+        )
+        survey["servedMm2"] = energy_point(
+            sum(areas[key] for key in served), errors["servedMm2"]
+        )
+        survey["servedConfirmed"] = a.get("servedConfirmed")
+    except VENTILATION_ERRORS as exc:
+        trace["areaProblem"] = str(exc)
+    fields = {
+        **dict.fromkeys(
+            (
+                "CoolingOptOut",
+                "SupplyReturn",
+                "EntireSystem",
+                "TotalMeasured",
+                "Signed",
+                "Delivered",
+                "OutsideConfirmed",
+                "BlowerConfirmed",
+            ),
+            "IfcBoolean",
+        ),
+        **dict.fromkeys(("Protocol", "Stage"), "IfcLabel"),
+        **dict.fromkeys(
+            (
+                "PressurePa",
+                "PressureMilliIn",
+                "OutsideMilliCfm",
+                "OutsideMlMin",
+                "MilliAch50",
+            ),
+            "IfcInteger",
+        ),
+    }
+    try:
+        detail = trace["test"] = {}
+        test, _ = inspection_record(
+            group, "OregonDuctTest", a["recordRef"], fields, detail
+        )
+        for key in ("outsideMilliCfm", "outsideMlMin", "milliAch50"):
+            if key in test:
+                test[key] = energy_point(test[key], errors[key])
+        survey.update(test)
+    except VENTILATION_ERRORS as exc:
+        trace["testProblem"] = str(exc)
+    return survey
+
+
 def duct_reviews(entries, model, products, scale, context, confirmed):
     """Extract straight rectangular segments and reviewed records for a single exterior route."""
     facts, details = [], {}
@@ -1598,7 +1685,22 @@ def duct_reviews(entries, model, products, scale, context, confirmed):
                 )
         except VENTILATION_ERRORS as exc:
             trace["problem"] = str(exc)
-        for rule in ("ductWrap", *DUCT_ROUTES[route]):
+        rules = ["ductWrap", *DUCT_ROUTES[route]]
+        if a.get("edition") == "2026 ORSC":
+            if route != "short":
+                rules.extend(
+                    (
+                        "ductTest",
+                        "ductReport",
+                        "ductLeakage",
+                        "ductBlower",
+                        "ductCooling",
+                    )
+                )
+                if r:
+                    r["survey"] = duct_survey(group, a, products, scale, context, trace)
+            rules = [name + "26" for name in rules]
+        for rule in rules:
             fact = base_fact(a, guid, rule, "determination", confirmed)
             fact["ductReview"] = r
             facts.append(fact)

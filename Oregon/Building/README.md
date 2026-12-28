@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 258 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 273 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and five additional checks on supplied facts. | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -114,8 +114,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-53 stored models with 59 manifests and 15 generated models. Each of the
-258 rules reaches at least one `conditionMet` or `conditionFailed`
+54 stored models with 60 manifests and 15 generated models. Each of the
+273 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Some examples rely on inspection records, product
 ratings and reviewer assertions. This audit measures execution of the
 registered rules. It cannot measure the percentage of each code covered,
@@ -1585,7 +1585,7 @@ and [2023 ORSC corrections](https://www.oregon.gov/bcd/codes-stand/Documents/23o
 support these [partial screens](Duct.lean). Confirm the 2023 construction
 edition for the project. The [Oregon transition notice](https://www.oregon.gov/bcd/codes-stand/Pages/residential-structures.aspx)
 allows either construction edition during the phase-in through March 2027.
-These screens do not evaluate 2026 construction requirements.
+For the later construction edition, use the [2026 checks](#2026-exterior-ducts-and-test-records).
 
 Run the [duct survey](../../tools/fixtures/building/ducts.json) to see the
 individual findings and proposed fixes. The first example meets the length
@@ -1658,6 +1658,54 @@ Use the `Measures` integer for the number of distinct qualifying measures
 supported by compliance records. Set `measuresVerified` only after checking
 those records and their eligibility. A list of proposed measures alone
 is insufficient. Additions need separate review under N1101.3.
+
+#### 2026 exterior ducts and test records
+
+Select `2026 ORSC` explicitly. Each route above uses the corresponding
+rule name ending in `26`. The short route checks length and insulation only.
+The other routes require a verified new dwelling and add separate findings
+for test procedure, report delivery, outdoor leakage, building air leakage
+and cooling exception compatibility. Run the [sample](../../tools/fixtures/building/ducts26.json)
+to compare the six independent scenarios.
+
+```sh
+dist/ifc-env/bin/python tools/building_ifc.py tools/fixtures/building/ducts26.ifc tools/fixtures/building/ducts26.json --qualitative
+```
+
+Use `dwellingConfirmed` for verified new dwelling scope and its area
+inventory. List all applicable `dwellingSpaces` by GlobalId. Nominate the
+subset of conditioned rooms served by this system in `servedSpaces` and
+verify it with `servedConfirmed`. This profile sums the horizontal areas
+of upright rectangular IfcSpace solids. Reconcile boundaries with the
+applicable area definitions first. Reject unsupported layouts, duplicate
+rooms, overlapping volumes or incomplete inventories. The two totals
+use separate absolute errors in square millimetres, `dwellingMm2` and
+`servedMm2`. A dwelling size interval crossing the measure boundary
+requires review. Count only independently verified measures.
+
+Use an occurrence property set named `OregonDuctTest` on the group with
+the same `RecordRef`. For direct JSON use lower camel case in
+`ductReview.survey`. Represent measurements with `value` and `error`.
+For IFC, put integer readings on the group and their lower camel case
+absolute errors in the manifest's `errors` map.
+
+| Check | Record fields | Review boundary |
+| --- | --- | --- |
+| ductTest26 | `Protocol` label of `ASTM E1554` or `ANSI/RESNET/ICC 380`, `Stage` of `rough` or `final`, differential, `SupplyReturn`, `TotalMeasured` | Verify the actual procedure. Confirm `EntireSystem` for final testing. |
+| ductReport26 | `Signed`, `Delivered` | Confirm the tester signed the written report and sent it to the building official. |
+| ductLeakage26 | `OutsideConfirmed`, outdoor flow and served area | Use only the result for leakage to outdoors. A total measurement alone cannot establish this result. |
+| ductBlower26 | `BlowerConfirmed`, `MilliAch50` | Verify the dwelling test independently, including the N1104.8.2 procedure cross-reference. Use thousandths of ACH50. |
+| ductCooling26 | `CoolingOptOut` | Identify election of the N1105.8 exception. Review the cooling design separately. |
+
+Use one documented `basis` per group. For `US`, supply `PressureMilliIn`
+in thousandths of an inch of water and `OutsideMilliCfm`. For `SI`,
+supply `PressurePa` and `OutsideMlMin` in mL/min. These fields refer to
+the prescribed test differential and measured outdoor flow respectively.
+Lean uses the selected printed area and flow pair. It compares products
+of integers, keeping both the flow and served area uncertainties.
+The [proof](Duct.lean) bounds the resulting rate conditional on the
+provided intervals. Field tests, IFC geometry and classification remain
+external evidence.
 
 ### Refrigerant risers
 
