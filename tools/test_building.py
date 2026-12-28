@@ -176,7 +176,7 @@ class Building(unittest.TestCase):
         base = {"action": "buildingInventory"}
         report = query(base)
         self.assertFalse(report["complete"])
-        self.assertEqual(len(report["editions"]), 11)
+        self.assertEqual(len(report["editions"]), 12)
         self.assertTrue(
             all(r["authority"] in report["sources"] for r in report["editions"])
         )
@@ -1009,12 +1009,176 @@ class Building(unittest.TestCase):
         ]
         self.assertEqual(statuses([f for f, _ in tests]), [s for _, s in tests])
 
+    def test_portland_access(self):
+        ft = 304800
+        outside = "inapplicable"
+        access = {
+            "city": "Portland, OR",
+            "adoptionConfirmed": True,
+            "modification": "none",
+            "hydrantConfirmed": True,
+        }
+        base = {
+            "rule": "pdxHydrantWidth",
+            "edition": "2026 PFC",
+            "unitBasis": "US",
+            "subject": "private",
+            "evidenceRef": "private",
+            "scopeConfirmed": True,
+            "exceptionsCleared": True,
+            "coverageConfirmed": True,
+            "footprintConfirmed": True,
+            "unit": "um",
+            "measured": 26 * ft,
+            "uncertainty": 0,
+            "fireAccess": access,
+        }
+        tests = [
+            (base, MET),
+            (dict(base, measured=26 * ft - 1), FAIL),
+            (dict(base, uncertainty=1), REVIEW),
+            (dict(base, edition="2025 OFC"), REVIEW),
+            (dict(base, unitBasis="SI"), REVIEW),
+            (dict(base, footprintConfirmed=False), MISSING),
+        ]
+        for change, expected in [
+            ({"city": "Yamhill"}, outside),
+            ({"city": None}, MISSING),
+            ({"adoptionConfirmed": False}, REVIEW),
+            ({"adoptionConfirmed": None}, MISSING),
+            ({"modification": "alternate"}, REVIEW),
+            ({"hydrantConfirmed": False}, outside),
+            ({"hydrantConfirmed": None}, MISSING),
+        ]:
+            tests.append((dict(base, fireAccess=dict(access, **change)), expected))
+        for length, error, expected in [
+            (300 * ft - 1, 0, outside),
+            (300 * ft, 0, REVIEW),
+            (300 * ft + 1, 0, MET),
+            (500 * ft, 0, MET),
+            (500 * ft, 1, REVIEW),
+            (500 * ft + 1, 0, REVIEW),
+            (501 * ft, 0, FAIL),
+            (750 * ft, 0, FAIL),
+            (750 * ft + 1, 0, REVIEW),
+            (501 * ft, None, MISSING),
+        ]:
+            fields = dict(
+                access, deadEndConfirmed=True, lengthUm=length, lengthErrorUm=error
+            )
+            tests.append(
+                (
+                    dict(
+                        base,
+                        rule="pdxDeadEndWidth",
+                        measured=20 * ft,
+                        fireAccess=fields,
+                    ),
+                    expected,
+                )
+            )
+        for width, error, count, expected in [
+            (20 * ft, 0, 1, FAIL),
+            (26 * ft - 1, 0, 2, MET),
+            (26 * ft, 0, 2, REVIEW),
+            (26 * ft + 1, 1, 1, REVIEW),
+            (26 * ft + 1, 0, 1, MET),
+            (32 * ft, 0, 1, outside),
+            (27 * ft, 0, 3, REVIEW),
+            (27 * ft, 0, None, MISSING),
+        ]:
+            fields = dict(
+                access,
+                signsConfirmed=True,
+                signedSides=count,
+                roadWidthUm=width,
+                widthErrorUm=error,
+            )
+            tests.append(
+                (
+                    dict(
+                        base,
+                        rule="pdxLaneSigns",
+                        unit="sides",
+                        measured=2,
+                        fireAccess=fields,
+                    ),
+                    expected,
+                )
+            )
+        for kind, straight, reduction, opening, expected in [
+            ("single", False, None, 20, MET),
+            ("single", True, None, 14, MISSING),
+            ("single", True, True, 14, MET),
+            ("single", False, True, 14, REVIEW),
+            ("single", True, False, 14, FAIL),
+            ("dwelling", None, None, 12, MET),
+            ("divided", None, None, 11, FAIL),
+            ("unknown", None, None, 20, REVIEW),
+        ]:
+            fields = dict(
+                access,
+                gateKind=kind,
+                straightApproaches=straight,
+                reductionConfirmed=reduction,
+            )
+            tests.append(
+                (
+                    dict(
+                        base,
+                        rule="pdxGateWidth",
+                        measured=opening * ft,
+                        fireAccess=fields,
+                    ),
+                    expected,
+                )
+            )
+        for motion, expected in [
+            ("swing", MET),
+            ("slide", MET),
+            ("lift", FAIL),
+            ("unknown", REVIEW),
+            (None, MISSING),
+        ]:
+            fields = dict(access, motion=motion)
+            tests.append(
+                (
+                    dict(
+                        base,
+                        rule="pdxGateMotion",
+                        unit="motion",
+                        measured=1,
+                        fireAccess=fields,
+                    ),
+                    expected,
+                )
+            )
+        findings = query({"action": "building", "facts": [case for case, _ in tests]})[
+            "findings"
+        ]
+        for result, (case, expected) in zip(findings, tests):
+            with self.subTest(case=case):
+                self.assertEqual(result["status"], expected)
+                if case["uncertainty"] == 1:
+                    # Measurement straddles a known limit. The selection itself is settled.
+                    self.assertEqual(result["spec"]["limit"], 26 * ft)
+                elif expected not in (MET, FAIL):
+                    self.assertIsNone(result["spec"]["limit"])
+        records = query(
+            {"action": "buildingInventory", "discipline": "fire", "prefix": "D103."}
+        )["locators"]
+        self.assertEqual(
+            {r for row in records for r in row["rules"]},
+            {case["rule"] for case, _ in tests},
+        )
+        self.assertTrue(all(row["gap"] and row["sha256"] for row in records))
+
     def test_register(self):
         with (DATA.parents[2] / "audit/building-checks.csv").open() as f:
             registry = [
                 row for row in csv.DictReader(f) if row["status"] == "experimental"
             ]
-        self.assertEqual(len(registry), 56)
+        self.assertEqual(len(registry), 61)
         self.assertEqual(set(ADVICE), {r["rule"] for r in registry})
         examples = [{"rule": row["rule"], "subject": "inventory"} for row in registry]
         result = query({"action": "building", "facts": examples})
@@ -1377,6 +1541,55 @@ class IFC(unittest.TestCase):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
         self.path = Path(folder.name) / "example.ifc"
+
+    def test_portland_access_ifc(self):
+        path = DATA / "fire.ifc"
+        self.manifest = json.loads(path.with_suffix(".json").read_text())
+        road, gate = self.manifest["fireAccess"].values()
+        road.update(
+            source="PRIVATE_SENTINEL", measured=99999999, signedSides=2, lengthUm=1000
+        )
+        gate.update(motion="swing", notes="PRIVATE_SENTINEL")
+        public = review(path, self.manifest, findings_only=True)
+        self.assertNotIn("PRIVATE_SENTINEL", json.dumps(public))
+        self.assertNotIn(PANEL, json.dumps(public))
+        first = public["findings"][0]
+        self.assertEqual(first["change"], "Increase by 304.8 mm")
+        self.assertEqual(first["citation"], "D103.1")
+        self.assertIn("hydrant", first["nextStep"])
+        self.assertEqual(
+            [r["status"] for r in public["findings"]], [FAIL, MET, MET, MET, MET]
+        )
+        src = path.read_text()
+        cases = []
+
+        def check(text, index, expected):
+            facts, detail = self.changed(text)
+            cases.append((facts[index], expected))
+            return detail
+
+        check(src.replace("7620.,121920.", "7924.8,121920."), 0, MET)
+        check(src.replace("121920.", "200000."), 1, FAIL)
+        check(src.replace("-4300.", "4400."), 2, FAIL)
+        check(src.replace("FIREHYDRANT", "SPRINKLER"), 0, MISSING)
+        check(src.replace("6096.,70000.", "6000.,70000."), 3, FAIL)
+        check(src.replace("SLIDING_TO_RIGHT", "ROLLINGUP"), 4, FAIL)
+        check(src.replace("SLIDING_TO_RIGHT", "NOTDEFINED"), 4, REVIEW)
+        check(
+            src.replace("IFCLOCALPLACEMENT($,#4)", "IFCLOCALPLACEMENT($,#990)").replace(
+                "ENDSEC;\nEND-ISO",
+                "#990=IFCAXIS2PLACEMENT3D(#6,$,#8);\nENDSEC;\nEND-ISO",
+            ),
+            0,
+            FAIL,
+        )
+        detail = check(src.replace("4300.,5000.", "0.,5000."), 0, MISSING)
+        self.assertIn("problem", detail["fireAccess"][PANEL]["pdxHydrantWidth"])
+        gate["fullyOpenConfirmed"] = False
+        check(src, 3, MISSING)
+        self.manifest["disciplines"] = ["fire"]
+        check(src, 1, MISSING)
+        self.assertEqual(statuses([f for f, _ in cases]), [s for _, s in cases])
 
     def changed(self, text):
         self.path.write_text(text)

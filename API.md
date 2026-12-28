@@ -257,6 +257,11 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | cleanoutPath | 2026 OPSC | Joint width and height along one underfloor path | routes |
 | cleanoutExtension | 2026 OPSC | Length of a verified straight two-way fitting extension | um |
 | cleanoutHeight | 2026 OPSC | Vertical clearance on the cleanout route | um |
+| pdxHydrantWidth | 2026 PFC | Clear width at a hydrant | um |
+| pdxDeadEndWidth | 2026 PFC | Width for a verified dead-end length band | um |
+| pdxLaneSigns | 2026 PFC | Distinct sides with fire lane signs | sides |
+| pdxGateWidth | 2026 PFC | Clear opening with gate fully open | um |
+| pdxGateMotion | 2026 PFC | Gate movement category | motion |
 | fireRoadHeight | 2025 OFC | Yamhill commercial access road vertical clearance | um |
 | cleanoutWidth | 2026 OPSC | Minimum unobstructed underfloor path width | um |
 | parkingCount | 2025 ORS | Accessible stalls in one affected lot | stalls |
@@ -271,6 +276,24 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | energyCredits | 2025 OEESC | Single-use table row selected by `useType` and `climateZone` | credits |
 | gravityLoad | 2025 OSSC (April 2026) | Proposed design gravity force on one existing element | N |
 | roofLayerWeight | 2025 OSSC (April 2026) | Second covering weight, exception cap only | milli-lb/ft2 |
+
+For [Portland fire access](Oregon/Building/README.md#portland-fire-access)
+use `unitBasis` of `US` and a nested `fireAccess` object with `city` of
+`Portland, OR`, `adoptionConfirmed` true and `modification` of `none` after
+independent confirmation. The IFC manifest places these fields directly
+on each survey entry. Widths use top-level `footprintConfirmed`, `measured`
+and `uncertainty`. Supply the following inside the API's `fireAccess` object.
+
+* Hydrant width takes `hydrantConfirmed`. Dead ends take `deadEndConfirmed`,
+  `lengthUm` and `lengthErrorUm`.
+* Signage takes `roadWidthUm`, `widthErrorUm`, `signsConfirmed` and
+  `signedSides` from zero through two.
+* Gate width takes `gateKind` of `dwelling` (one or two families), `divided`
+  or `single`. For a single gate supply `straightApproaches` and, if straight,
+  `reductionConfirmed`. Motion takes `motion` of `swing` (horizontal),
+  `slide` (horizontal), `lift`, `pivotVertical`, `rolling`, `revolving` or
+  `folding`. Lean computes both the motion result and the sign count
+  comparison from the nested fields, ignoring any top-level score.
 
 For [residential sleeping lofts](Oregon/Building/README.md#residential-sleeping-lofts)
 use `amendmentConfirmed`, `unitBasis` and a `loft` object with `depthUm`,

@@ -4,6 +4,11 @@ import csv
 from pathlib import Path
 
 ADVICE = {
+    "pdxHydrantWidth": "Widen the clear drivable strip near the hydrant, keeping shoulders separate. Confirm the layout with the fire official.",
+    "pdxDeadEndWidth": "Widen the narrowest clear section. Recheck the turnaround and other access requirements.",
+    "pdxGateWidth": "Move posts or adjust gate travel to restore the clear opening. Recheck the turning path from both directions.",
+    "pdxGateMotion": "Review a horizontally swinging or sliding gate with the fire official and verify emergency operation.",
+    "pdxLaneSigns": "Add fire lane signs on the unsigned side or sides and verify placement with the fire official.",
     "loftRungWidth": "Provide more usable width on the narrowest rung. Recheck all rail attachments.",
     "loftPitchMin": "Review the closest rung pair and redistribute the rungs within the permitted spacing range.",
     "loftPitchMax": "Reduce the largest gap between rungs and check uniformity over the full run.",
@@ -120,7 +125,7 @@ def explain(finding, item, sources, facts):
         or rule
         in ("nailThickness", "nailExtension", "shieldThickness", "shieldExtension")
         or rule in ("cleanoutPath", "cleanoutFront", "cleanoutExtension")
-        or rule.startswith(("loft", "applianceRoute", "applianceOpening"))
+        or rule.startswith(("pdx", "loft", "applianceRoute", "applianceOpening"))
         or rule in ("atticFloorWidth", "underfloorLining")
     ):
         result["basis"] = {"US": "US customary", "SI": "SI"}[facts["unitBasis"]]
@@ -131,6 +136,16 @@ def explain(finding, item, sources, facts):
         result["why"] = (
             f"The proposed load of {value} ± {error} N stays within the 5% increase "
             "even at the lowest supported existing load. Capacity needs a separate check."
+        )
+    elif rule == "pdxGateMotion":
+        result["why"] = (
+            "The documented gate movement falls outside the horizontal swing and slide options."
+            if failed
+            else "The documented movement matches a horizontal swing or slide."
+        )
+    elif rule == "pdxLaneSigns":
+        result["why"] = (
+            f"The survey found signs on {value} of 2 sides. This width requires at least {limit}."
         )
     elif rule == "loftIncline":
         result["why"] = (

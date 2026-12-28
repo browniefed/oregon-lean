@@ -2076,6 +2076,171 @@ def parking_facts(entries, model, products, confirmed):
     return facts, details
 
 
+FIRE_UNITS = {
+    "pdxHydrantWidth": "um",
+    "pdxDeadEndWidth": "um",
+    "pdxGateWidth": "um",
+    "pdxGateMotion": "motion",
+    "pdxLaneSigns": "sides",
+}
+
+
+def fire_position(region, obj):
+    """Box center and plan extents relative to a straight survey strip."""
+    x, y, _, angle, _, length, _ = region
+    ox, oy, _, turns, w, d, _ = obj
+    across, along = rotate(ox - x, oy - y, -angle)
+    if (turns - angle) % 2:
+        w, d = d, w
+    require(abs(along) * 2 < length + d, "object beyond surveyed run")
+    return across, w
+
+
+def gate_motion(operation):
+    if operation in {
+        "SINGLE_SWING_LEFT",
+        "SINGLE_SWING_RIGHT",
+        "DOUBLE_DOOR_SINGLE_SWING",
+        "DOUBLE_SWING_LEFT",
+        "DOUBLE_SWING_RIGHT",
+        "DOUBLE_DOOR_DOUBLE_SWING",
+    }:
+        return "swing"
+    if operation in {"SLIDING_TO_LEFT", "SLIDING_TO_RIGHT", "DOUBLE_DOOR_SLIDING"}:
+        return "slide"
+    return {
+        "ROLLINGUP": "rolling",
+        "REVOLVING": "revolving",
+        "FOLDING_TO_LEFT": "folding",
+        "FOLDING_TO_RIGHT": "folding",
+        "DOUBLE_DOOR_FOLDING": "folding",
+    }.get(operation, "unknown")
+
+
+def fire_access_facts(entries, products, boxes, scale, context, surveyed):
+    """Require an explicit, fully surveyed straight road or open-gate envelope."""
+    facts, details = [], {}
+    for guid, a in sorted(entries.items()):
+        checks = a.get("checks")
+        require(
+            isinstance(checks, list)
+            and checks
+            and len(checks) == len(set(checks))
+            and set(checks) <= FIRE_UNITS.keys(),
+            "supply distinct Portland access checks",
+        )
+        for rule in checks:
+            access = {
+                k: a.get(k)
+                for k in (
+                    "city",
+                    "adoptionConfirmed",
+                    "modification",
+                    "hydrantConfirmed",
+                    "deadEndConfirmed",
+                    "gateKind",
+                    "straightApproaches",
+                    "reductionConfirmed",
+                    "signsConfirmed",
+                )
+            }
+            f = base_fact(a, guid, rule, FIRE_UNITS[rule], surveyed)
+            f.update(
+                fireAccess=access,
+                unitBasis=a.get("unitBasis"),
+                footprintConfirmed=a.get("footprintConfirmed"),
+            )
+            detail = {}
+            details.setdefault(guid, {})[rule] = detail
+            facts.append(f)
+            try:
+                space = products[guid]
+                gate_check = rule in ("pdxGateMotion", "pdxGateWidth")
+                role = "FireGateClearance" if gate_check else "FireApparatusAccess"
+                require(
+                    space.is_a("IfcSpace")
+                    and space.PredefinedType == "USERDEFINED"
+                    and space.ObjectType == role
+                    and a.get("footprintConfirmed") is True,
+                    "verify the full survey and its role",
+                )
+                region = transverse_box(space, a.get("widthAxis"), scale, context)
+                width, length = region[4:6]
+                if gate_check:
+                    gate = products[a["gate"]]
+                    require(
+                        gate.is_a("IfcDoor")
+                        and gate.PredefinedType == "GATE"
+                        and a.get("fullyOpenConfirmed") is True,
+                        "identify the fully open gate",
+                    )
+                    fire_position(region, boxes[gate.GlobalId])
+                    detail["gate"] = gate.GlobalId
+                    if rule == "pdxGateMotion":
+                        access["motion"] = gate_motion(gate.OperationType)
+                        detail["operation"] = gate.OperationType
+                        continue
+                elif rule == "pdxHydrantWidth":
+                    hydrant = products[a["hydrant"]]
+                    require(
+                        hydrant.is_a("IfcFireSuppressionTerminal")
+                        and hydrant.PredefinedType == "FIREHYDRANT",
+                        "identify a hydrant on this road",
+                    )
+                    fire_position(region, boxes[hydrant.GlobalId])
+                    detail["hydrant"] = hydrant.GlobalId
+                elif rule == "pdxDeadEndWidth":
+                    error = a.get("lengthErrorUm")
+                    require(
+                        type(error) is int and error >= 0, "supply length uncertainty"
+                    )
+                    access.update(
+                        lengthUm=int(length),
+                        lengthErrorUm=error + int(length != int(length)),
+                    )
+                elif rule == "pdxLaneSigns":
+                    error, signs = a.get("widthErrorUm"), a.get("signs")
+                    require(
+                        type(error) is int
+                        and error >= 0
+                        and isinstance(signs, list)
+                        and len(set(signs)) == len(signs),
+                        "survey signage and road width uncertainty",
+                    )
+                    sides = {}
+                    for sign in signs:
+                        obj = products[sign]
+                        require(
+                            obj.is_a("IfcBuildingElementProxy")
+                            and obj.ObjectType == "FireLaneSign",
+                            "expected a fire lane sign",
+                        )
+                        across, w = fire_position(region, boxes[sign])
+                        require(2 * abs(across) >= width + w, "unclear sign side")
+                        sides[sign] = "left" if across < 0 else "right"
+                    detail["sides"] = sides
+                    access.update(
+                        roadWidthUm=int(width),
+                        widthErrorUm=error + int(width != int(width)),
+                        signedSides=len(set(sides.values())),
+                    )
+                    continue
+                clear, blockers = lane_width(region, boxes)
+                detail["blockers"] = blockers
+                require(
+                    all(
+                        lo == -width / 2 or hi == width / 2
+                        for lo, hi, _, _ in intrusions(region, boxes)
+                    ),
+                    "resolve interior obstructions or a divided route",
+                )
+                record_value(f, clear)
+            except (KeyError, ValueError, TypeError, AttributeError, IndexError) as exc:
+                f["coverageConfirmed"] = False
+                detail["problem"] = str(exc)
+    return facts, details
+
+
 def extract(path, assertions):
     import ifcopenshell
 
@@ -2114,6 +2279,7 @@ def extract(path, assertions):
     quantities = assertions.get("quantities", {})
     lots = assertions.get("parkingLots", {})
     aisles = assertions.get("parkingAisles", {})
+    fire = assertions.get("fireAccess", {})
     lofts = assertions.get("sleepingLofts", {})
     protections = assertions.get("pipeProtection", {})
     cleanouts = assertions.get("cleanouts", {})
@@ -2127,6 +2293,7 @@ def extract(path, assertions):
         or openings
         or cleanouts
         or protections
+        or fire
         or lofts,
         "no supported subjects",
     )
@@ -2227,6 +2394,10 @@ def extract(path, assertions):
         protections, by_id, boxes, scale, context, confirmed
     )
     facts.extend(plates)
+    access, fire_details = fire_access_facts(
+        fire, by_id, boxes, scale, context, surveyed
+    )
+    facts.extend(access)
     residential, loft_details = loft_facts(
         lofts, by_id, boxes, surveyed, scale, context
     )
@@ -2314,6 +2485,7 @@ def extract(path, assertions):
         "spaces": space_details,
         "cleanouts": drain_details,
         "pipeProtection": plate_details,
+        "fireAccess": fire_details,
         "sleepingLofts": loft_details,
         "applianceRoutes": route_details,
         "applianceOpenings": aperture_details,

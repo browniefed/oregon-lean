@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | Fifty-six experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | Sixty-one experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and five additional checks on supplied facts. | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -204,8 +204,8 @@ Check local authority, approved modifications and alternate methods separately.
   the control side and a level surface. The depth is 762,000 µm. Independently
   verify access for removal, listing, manufacturer and location rules.
 * **Other disciplines.** See the register and the returned scope for the
-  specific path, stall, road, office or roof branch. The fire profile is
-  limited to the cited Yamhill form. The roofing result concerns just the
+  specific path, stall, road, office or roof branch. Separate fire profiles cover
+  the Yamhill form and selected Portland amendments. The roofing result concerns just the
   weight limit of one exception. Exceeding it does not establish a violation.
 
 ## Evidence contract for the IFC adapter
@@ -610,6 +610,49 @@ by IfcPipeSegment. Confirm eligibility, location and approval using
 of offsets at its connections using `alignmentConfirmed`. Only a single
 untrimmed IfcSweptDiskSolid on a cardinal two-point polyline is supported.
 Round pipes still block general box-only obstruction surveys.
+
+### Portland fire access
+
+[Portland Ordinance 192231](https://www.portland.gov/council/documents/ordinance/passed/192231)
+adopted [Exhibit B](https://efiles.portlandoregon.gov/record/18133808/file/document/#page=28)
+on September 23, 2026. The attachment carries a draft watermark. Consult the
+[city's integrated edition](https://www.portland.gov/fire/permits-inspections/fire-code-oregon-portland)
+and verify the project, local adoption, Appendix D and any modifications
+before asserting `adoptionConfirmed`. The [access register](../../audit/pfc-2026-access.csv)
+tracks open questions. The existing `fireRoadWidth` and `fireRoadHeight`
+checks remain specific to the Yamhill form.
+
+```sh
+dist/ifc-env/bin/python tools/building_ifc.py tools/fixtures/building/fire.ifc tools/fixtures/building/fire.json --findings-only
+```
+
+The [synthetic example](../../tools/fixtures/building/fire.json) supplies
+`fireAccess` keyed by survey IfcSpace GlobalId. Select distinct `checks`
+and set `widthAxis` in the extrusion frame. Use upright USERDEFINED spaces
+for complete straight runs at a verified clear height. Confirm the usable
+footprint excludes shoulders. For widths, the model must include all
+obstructions. The adapter subtracts edge intrusions and stops at interior
+obstructions. Verify every object association and the surveyed limits yourself.
+A plan projection alone cannot establish which road serves a hydrant or sign.
+
+* Use `FireApparatusAccess` with `hydrant` pointing to an
+  IfcFireSuppressionTerminal of type FIREHYDRANT. For a dead end, survey
+  the entire straight run. The adapter uses the longitudinal dimension and
+  `lengthErrorUm`. Exactly 300 ft, the fractional gap above 500 and below
+  501 ft, special approvals and uncertainty crossing bands need review.
+  In this fixture, the road meets the dead-end width and falls 304.8 mm
+  short at the hydrant. Check both conditions separately.
+* For lane signs, use the same road space and its surveyed width with
+  `widthErrorUm`. Supply `signs` as a complete list of IfcBuildingElementProxy
+  IDs with ObjectType `FireLaneSign`. Confirm the list covers both sides,
+  even when empty. Count distinct sides. Resolve widths touching 26 ft
+  with the fire official. Only the signed-side count is screened.
+* Use `FireGateClearance` across one opening with a `gate` IfcDoor of
+  type GATE. Confirm the fully open snapshot with `fullyOpenConfirmed`.
+  The operation enum determines motion. Ambiguous or custom movements
+  need review. Confirm gate classification and any reduction independently.
+  For a reduced single gate, verify no turn is required within 30 ft on
+  either approach. Evaluate each divided-road gate separately.
 
 ### Parking and straight paths
 

@@ -1,0 +1,12 @@
+identifier,page,printedPage,topic,rules,gap
+D103.1,28,28,Hydrant road,pdxHydrantWidth,Confirm local modifications and shoulder exclusions
+D103.2,29,29,Longitudinal grade,,Verify intersection and turnaround limits plus sprinkler approvals
+D103.3,29,29,Turn geometry,,Confirm apparatus path and approved radius
+D103.3.2,29,29,Approach and departure,,Requires vehicle design data and approval
+D103.4,29,29,Dead end,pdxDeadEndWidth,Resolve shared endpoint and fractional gap plus turnaround design and special approvals
+D103.5,29,29,Gate opening,pdxGateWidth,Verify gate category and turning requirements on both approaches
+D103.5,30,30,Gate operation,pdxGateMotion,Check locks and emergency operation plus listing and bollard alternatives
+D103.6.1,30,30,Narrow lane signage,pdxLaneSigns,Resolve exact 26 ft width and modifications
+D103.6.2,30,30,Wider lane signage,pdxLaneSigns,Verify sign specification and spacing
+D104.3,31,31,Independent access,,Confirm plan separation and scope of sprinkler exception
+D105.1,31,31,Aerial access,,Review height datum and all exception criteria including conflicting hatch dimensions

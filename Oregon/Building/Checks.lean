@@ -2,6 +2,7 @@ import Lean
 import Oregon.Building.Mechanical
 import Oregon.Building.Passage
 import Oregon.Building.Residential
+import Oregon.Building.Fire
 
 /-! Experimental, single-condition checks. See Oregon/Building/README.md for
 scope, source verification and the limits of the evidence supplied by callers. -/
@@ -9,6 +10,7 @@ namespace Oregon.Building
 open Lean
 
 inductive Rule where
+  | pdxHydrantWidth | pdxDeadEndWidth | pdxLaneSigns | pdxGateWidth | pdxGateMotion
   | loftRungWidth | loftPitchMin | loftPitchMax | loftPitchSpread | loftIncline | loftRungRating
   | loftFloorArea | loftHighArea | loftBelow | loftHeadroom | loftRoomShare
   | applianceOpeningShort | applianceOpeningLong | atticFloorWidth | underfloorLining
@@ -41,6 +43,21 @@ def inches (n : Nat) := n * 25400
 /-- Each rule selects a single branch. Scope confirmation includes the entire
 printed scope below. A threshold is never supplied by the geometry adapter. -/
 def spec : Rule → Spec
+  | .pdxHydrantWidth => ⟨"2026 PFC", "D103.1",
+    "Clear width of a Portland hydrant road excluding shoulders, US basis",
+    "Official modifications, grade, turns, parking and hydrant operation", "um", 0, false⟩
+  | .pdxDeadEndWidth => ⟨"2026 PFC", "D103.4 and Table D103.4",
+    "Portland dead-end access road width above the length trigger, US basis",
+    "Turnaround design, short roads, hydrant and aerial requirements", "um", 0, false⟩
+  | .pdxLaneSigns => ⟨"2026 PFC", "D103.6.1 and D103.6.2",
+    "Number of road sides with fire lane signs for the verified Portland road width",
+    "Spacing, sign design, visibility and official modifications", "sides", 0, false⟩
+  | .pdxGateWidth => ⟨"2026 PFC", "D103.5",
+    "Clear opening of one Portland fire apparatus gate or one divided roadway gate, US basis",
+    "Approach geometry, alternate bollards, gate operation, locks and listing", "um", 0, false⟩
+  | .pdxGateMotion => ⟨"2026 PFC", "D103.5",
+    "Horizontal swing or slide operation of a Portland fire apparatus gate",
+    "Manual operation, emergency devices, approval, locking, width and listing", "motion", 1, false⟩
   | .loftRungWidth => ⟨"2023 ORSC", "R332.5.3.1",
     "Narrowest usable ladder rung on a sleeping loft exit",
     "Side rails, anchorage, landings and surrounding clearances", "um", 0, false⟩
@@ -288,6 +305,7 @@ structure Facts where
   unit : Option String := none
   measured : Option Nat := none
   uncertainty : Option Nat := none
+  fireAccess : Option Fire.Access := none
   ladder : Option Residential.Ladder := none
   loft : Option Residential.Loft := none
   amendmentConfirmed : Option Bool := none
@@ -609,12 +627,52 @@ def loftFacts (f : Facts) : Facts :=
         uncertainty := l.roomErrorUm2.map (Residential.shareError l.areaErrorUm2) }
     | _ => (f.ladder.map (ladderFacts f)).getD f
 
+def Rule.pdxFire : Rule → Bool
+  | .pdxHydrantWidth | .pdxDeadEndWidth | .pdxLaneSigns | .pdxGateWidth | .pdxGateMotion => true
+  | _ => false
+
+def fireSelection (f : Facts) : Fire.Selection :=
+  match f.fireAccess with
+  | none => .missing
+  | some a =>
+    match f.rule with
+    | .pdxHydrantWidth =>
+      match a.hydrantConfirmed with
+      | some true => .limit (Fire.ft 26)
+      | some false => .outside
+      | none => .missing
+    | .pdxDeadEndWidth =>
+      match a.deadEndConfirmed, a.lengthUm, a.lengthErrorUm with
+      | some false, _, _ => .outside
+      | some true, some d, some e => Fire.deadEnd d e
+      | _, _, _ => .missing
+    | .pdxLaneSigns =>
+      match a.roadWidthUm, a.widthErrorUm with
+      | some w, some e => Fire.sides w e
+      | _, _ => .missing
+    | .pdxGateWidth => Fire.gateWidth a
+    | .pdxGateMotion =>
+      if a.motion.isNone then .missing
+      else if (a.motion.bind Fire.motionValue).isNone then .review else .limit 1
+    | _ => .outside
+
+def fireFacts (f : Facts) : Facts :=
+  match f.rule, f.fireAccess with
+  | .pdxGateMotion, some a =>
+    { f with measured := a.motion.bind Fire.motionValue, uncertainty := some 0 }
+  | .pdxLaneSigns, some a => { f with measured := a.signedSides, uncertainty := some 0 }
+  | _, _ => f
+
 def selectedSpec (f : Facts) : Spec :=
   let s := spec f.rule
   if f.rule == Rule.gravityLoad then
     { s with
       citation := (gravitySection f).getD s.citation
       limit := gravityLimit (f.existingLoadN.getD 0 - f.existingErrorN.getD 0) }
+  else if f.rule.pdxFire then
+    match fireSelection f with
+    | .limit n => { s with limit := n }
+    | _ => s
   else if f.rule == .loftRungRating then
     { s with limit := loftLimit f, unit := if f.unitBasis == some "US" then "milli-lb" else "g" }
   else if f.rule.loftCheck then { s with limit := loftLimit f }
@@ -764,6 +822,36 @@ def specialSpaceStop (f : Facts) : Option (Stop × String) :=
   else if f.footprintConfirmed != some true then
     some (.missing, "Verify the full rear service strip.")
   else none
+
+def fireStop (f : Facts) : Option (Stop × String) := Id.run do
+  if !f.rule.pdxFire then return none
+  let some a := f.fireAccess | return some (.missing, "Supply local fire access evidence.")
+  if a.city.isNone || a.adoptionConfirmed.isNone || a.modification.isNone || f.unitBasis.isNone then
+    return some (.missing, "Verify jurisdiction, Appendix D adoption, project modifications and unit basis.")
+  if a.city != some "Portland, OR" then
+    return some (.outside, "These local amendments apply only in Portland, Oregon.")
+  if a.adoptionConfirmed != some true || f.unitBasis != some "US" || a.modification != some "none" then
+    return some (.review, "Resolve the adopted Portland text, US basis and any fire official modification.")
+  match fireSelection f with
+  | .missing => return some (.missing, "Supply road classification and measurements or verified gate type and approaches.")
+  | .outside => return some (.outside, "Outside this Portland access branch. Check other road requirements.")
+  | .review =>
+    if f.rule == .pdxLaneSigns then
+      return some (.review, "Resolve road width, including the gap at exactly 26 feet, with the fire official.")
+    if f.rule == .pdxDeadEndWidth then
+      return some (.review, "Resolve the length band or special approval before selecting a dead-end width.")
+    return some (.review, "Review conflicting or unsupported gate evidence with the fire official.")
+  | .limit _ => pure ()
+  if f.rule == .pdxLaneSigns then
+    if a.signsConfirmed != some true || a.signedSides.isNone then
+      return some (.missing, "Survey the fire lane signs along both sides of this road.")
+    if a.signedSides.getD 0 > 2 then return some (.review, "Count distinct signed sides.")
+  if f.rule != .pdxLaneSigns && f.rule != .pdxGateMotion && f.footprintConfirmed != some true then
+    return some (.missing, "Verify the full clear opening or drivable width and surveyed height.")
+  let computed := fireFacts f
+  if f.measured != computed.measured || f.uncertainty != computed.uncertainty then
+    return some (.review, "Use the result computed from the fire access evidence.")
+  return none
 
 def loftStop (f : Facts) : Option (Stop × String) := Id.run do
   if !f.rule.loftCheck then return none
@@ -1081,6 +1169,7 @@ def preflight (f : Facts) : Option (Stop × String) :=
     some (.review, "Possible exception or alternate method.")
   else if (routeStop f).isSome then routeStop f
   else if (specialSpaceStop f).isSome then specialSpaceStop f
+  else if (fireStop f).isSome then fireStop f
   else if (loftStop f).isSome then loftStop f
   else if (plateStop f).isSome then plateStop f
   else if (cleanoutStop f).isSome then cleanoutStop f
@@ -1186,11 +1275,11 @@ theorem minimum_monotone (limit a b e : Nat) (hab : a ≤ b)
 def report (facts : Array Facts) : Except String Json := do
   if facts.isEmpty then throw "Supply at least one building check"
   let findings := facts.map fun f =>
-    let f := loftFacts (passageFacts f)
+    let f := fireFacts (loftFacts (passageFacts f))
     let (status, reason) := evaluate f
     let metadata := if f.rule.accessCheck && (routeStop f).isSome then
       toJson (spec f.rule) else toJson (selectedSpec f)
-    let metadata := if ((f.rule.protection || f.rule.loftCheck) && (gate f).isSome) ||
+    let metadata := if ((f.rule.protection || f.rule.loftCheck || f.rule.pdxFire) && (gate f).isSome) ||
         (cleanoutStop f).isSome || (f.rule.limited && (specialSpaceStop f).isSome) ||
         (f.rule == Rule.dedicatedHeight && (dedicatedStop f).isSome) ||
         (f.rule == Rule.gravityLoad && (gate f).isSome) ||

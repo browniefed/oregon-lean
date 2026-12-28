@@ -153,6 +153,10 @@ def inventory(request):
     checks = [r for r in rows("building-checks.csv") if r["discipline"] in selected]
     sources, index = {}, []
     authorities = {e["authority"] for e in editions}
+    if "Portland Ordinance 192231" in authorities:
+        sources["Portland Ordinance 192231"] = (
+            "https://www.portland.gov/council/documents/ordinance/passed/192231"
+        )
     for part in ["070", "077"]:
         for r in records("OctoberRules", part):
             if r["citation"] in authorities:
@@ -186,6 +190,12 @@ def inventory(request):
                 index.append((area, name, identifier, "source-locator", page))
     topics = {}
     for area, name, filename, source_rule in [
+        (
+            "fire",
+            "Portland 2026 Exhibit B access",
+            "pfc-2026-access.csv",
+            "pdxHydrantWidth",
+        ),
         (
             "residential",
             "ORSC 2023 sleeping loft amendment",
