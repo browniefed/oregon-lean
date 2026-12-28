@@ -195,6 +195,9 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | --- | --- | --- | --- |
 | panelDepth | 2026 OESC | Enclosed panel front depth, customary basis | um |
 | applianceDepth | 2025 OMSC | Control-side service depth | um |
+| applianceWidth | 2025 OMSC | Control-side service width | um |
+| cleanoutHeight | 2026 OPSC | Vertical clearance on the cleanout route | um |
+| fireRoadHeight | 2025 OFC | Yamhill commercial access road vertical clearance | um |
 | cleanoutWidth | 2026 OPSC | Minimum unobstructed underfloor path width | um |
 | parkingWidth | 2025 ORS | Accessible parking space width | um |
 | fireRoadWidth | 2025 OFC | Yamhill ordinary commercial access road width | um |
@@ -203,7 +206,7 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | roofLayerWeight | 2025 OSSC (April 2026) | Second covering weight, exception cap only | milli-lb/ft2 |
 
 Supply nonnegative integers in the listed units, including an explicit
-uncertainty of zero for exact evidence. `um` denotes micrometres. Both depth
+uncertainty of zero for exact evidence. `um` denotes micrometres. Depth and height
 rules require `probeUm`. Supply `voltsToGround` for the electrical rule.
 Use `scopeConfirmed:false` only for confirmed inapplicability. Use null for
 unknown facts. `exceptionsCleared:true` means no unresolved exception or

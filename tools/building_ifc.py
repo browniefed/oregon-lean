@@ -107,6 +107,9 @@ def measure(boxes, guid, face, probe):
 
 SPACE_RULES = {
     "parkingWidth": ("PARKING", None),
+    "applianceWidth": ("USERDEFINED", "ApplianceWorkingSpace"),
+    "cleanoutHeight": ("USERDEFINED", "CleanoutAccess"),
+    "fireRoadHeight": ("USERDEFINED", "FireApparatusAccess"),
     "cleanoutWidth": ("USERDEFINED", "CleanoutAccess"),
     "fireRoadWidth": ("USERDEFINED", "FireApparatusAccess"),
 }
@@ -136,11 +139,9 @@ def record_value(fact, value):
     return rounding
 
 
-def lane_width(region, boxes):
-    """Project all intrusions onto the transverse axis, then merge blocked intervals."""
+def intrusions(region, boxes):
     x, y, z, turns, w, d, h = region
     left, right = -w / 2, w / 2
-    spans = []
     for guid, (ox, oy, oz, angle, ow, od, oh) in boxes.items():
         if oz >= z + h or oz + oh <= z:
             continue
@@ -149,7 +150,15 @@ def lane_width(region, boxes):
             ow, od = od, ow
         if abs(along) * 2 >= d + od or abs(across) * 2 >= w + ow:
             continue
-        spans.append((max(left, across - ow / 2), min(right, across + ow / 2), guid))
+        yield max(left, across - ow / 2), min(right, across + ow / 2), guid, max(
+            0, oz - z
+        )
+
+
+def lane_width(region, boxes):
+    """Project all intrusions onto the transverse axis, then merge blocked intervals."""
+    left, right = -region[4] / 2, region[4] / 2
+    spans = [(lo, hi, guid) for lo, hi, guid, _ in intrusions(region, boxes)]
     best = 0
     for start, end, _ in sorted(spans):
         best = max(best, start - left)
@@ -157,7 +166,38 @@ def lane_width(region, boxes):
     return max(best, right - left), sorted(guid for _, _, guid in spans)
 
 
-def space_facts(spaces, products, boxes, scale, context, confirmed, surveyed):
+def control_strip(region, boxes, appliance, face, detail):
+    """Restrict the width measurement to a strip containing the control-face midpoint."""
+    require(
+        appliance in boxes and face in ("+Y", "-Y"), "missing control-face geometry"
+    )
+    x, y, z, t, w, d, h = region
+    ax, ay, az, at, _, ad, ah = boxes[appliance]
+    normal = (at + (2 if face == "-Y" else 0)) % 4
+    lateral, forward = rotate(x - ax, y - ay, -normal)
+    require(
+        (t - normal) % 2 == 0
+        and 2 * forward == d + ad
+        and 2 * abs(lateral) < w
+        and z <= az
+        and z + h >= az + ah,
+        "survey must span the appliance face midpoint at full height",
+    )
+    midpoint = -lateral if t == normal else lateral
+    left, right = -w / 2, w / 2
+    spans = list(intrusions(region, boxes))
+    detail["obstructions"] = sorted(guid for _, _, guid, _ in spans)
+    for lo, hi, _, _ in spans:
+        if lo <= midpoint <= hi:
+            return 0
+        if hi < midpoint:
+            left = max(left, hi)
+        else:
+            right = min(right, lo)
+    return right - left
+
+
+def space_facts(spaces, products, boxes, scale, context, confirmed, surveyed, items):
     facts, details = [], {}
     for guid, a in sorted(spaces.items()):
         require(
@@ -185,15 +225,44 @@ def space_facts(spaces, products, boxes, scale, context, confirmed, surveyed):
                 region = x, y, z, (t + 1) % 4, d, w, h
             detail["widthAxis"] = axis
             if parking:
-                width = region[4]
+                value = region[4]
+            elif rule in ("cleanoutHeight", "fireRoadHeight"):
+                require(
+                    a.get("footprintConfirmed") is True,
+                    "confirm the fixed footprint, elevation and entire required width",
+                )
+                fact["probeUm"] = int(h)
+                value, blocker = min(
+                    ((gap, other) for _, _, other, gap in intrusions(region, boxes)),
+                    default=(h, None),
+                )
+                detail.update(obstruction=blocker, surveyHeightUm=str(h))
             else:
                 require(
                     a.get("straightSurveyConfirmed") is True,
                     "confirm full straight path and surveyed vertical range",
                 )
-                width, blockers = lane_width(region, boxes)
-                detail.update(obstructions=blockers, surveyHeightUm=str(h))
-            detail["roundingUm"] = record_value(fact, width)
+                if rule == "applianceWidth":
+                    appliance = a.get("appliance")
+                    require(
+                        appliance in products
+                        and products[appliance].is_a("IfcUnitaryEquipment")
+                        and a.get("controlSideConfirmed") is True,
+                        "identify the appliance and confirm the survey at its control side",
+                    )
+                    detail["appliance"] = appliance
+                    value = control_strip(
+                        region,
+                        boxes,
+                        appliance,
+                        items.get(appliance, {}).get("face"),
+                        detail,
+                    )
+                else:
+                    value, blockers = lane_width(region, boxes)
+                    detail["obstructions"] = blockers
+                detail["surveyHeightUm"] = str(h)
+            detail["roundingUm"] = record_value(fact, value)
         except (ValueError, TypeError, AttributeError, IndexError) as exc:
             detail["problem"] = str(exc)
         facts.append(fact)
@@ -439,7 +508,7 @@ def extract(path, assertions):
         evidence[guid] = detail
         facts.append(fact)
     widths, space_details = space_facts(
-        spaces, by_id, boxes, scale, context, confirmed, surveyed
+        spaces, by_id, boxes, scale, context, confirmed, surveyed, items
     )
     facts.extend(widths)
     amounts, quantity_details = quantity_facts(quantities, by_id, project, confirmed)

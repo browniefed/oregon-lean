@@ -7,6 +7,7 @@ open Lean
 
 inductive Rule where
   | panelDepth | applianceDepth | cleanoutWidth | parkingWidth | fireRoadWidth
+  | cleanoutHeight | fireRoadHeight | applianceWidth
   | officeCredits | energyCredits | roofLayerWeight
   deriving FromJson, ToJson, DecidableEq, Repr
 
@@ -45,6 +46,18 @@ def spec : Rule → Spec
     "Yamhill commercial fire access road, ordinary straight segment, no hydrant or aerial requirement",
     "Local changes, gates, turns, vertical clearance and alternative approvals",
     "um", inches 240, false⟩
+  | .applianceWidth => ⟨"2025 OMSC", "306.1",
+    "Commercial appliance, level control-side working space outside ORSC, width only",
+    "Depth, removal path, listing, manufacturer instructions and location-specific rules",
+    "um", inches 30, false⟩
+  | .cleanoutHeight => ⟨"2026 OPSC", "707.9",
+    "Vertical clearance on the specified underfloor cleanout route, customary basis",
+    "Horizontal path, front clearance and extension alternatives",
+    "um", inches 18, false⟩
+  | .fireRoadHeight => ⟨"2025 OFC", "503.2.1, Yamhill County fire agencies inspection form",
+    "Yamhill commercial fire access road, approved straight footprint, customary basis",
+    "Width, local modifications, special apparatus, turns and alternative approvals",
+    "um", inches 162, false⟩
   | .officeCredits => ⟨"2025 OEESC", "E301.7(b), Table 11.5.1-1",
     "Unadjusted office row, climate zone 4C, single use, whole credits",
     "Credit eligibility, adjustments, alterations, mixed uses and other energy requirements",
@@ -117,7 +130,8 @@ def compareInterval (maximum : Bool) (limit value error : Nat) : Status :=
     if limit + error ≤ value then conditionMet
     else if value + error < limit then conditionFailed else requiresReview
 
-def needsProbe (r : Rule) := r == .panelDepth || r == .applianceDepth
+def needsProbe (r : Rule) := r == .panelDepth || r == .applianceDepth ||
+  r == .cleanoutHeight || r == .fireRoadHeight
 
 inductive Stop where
   | missing | outside | review
@@ -156,7 +170,7 @@ def gate (f : Facts) : Option (Stop × String) :=
     some (.missing, "Confirm evidence coverage and units.")
   else if f.unit != some s.unit then some (.review, "Unexpected units.")
   else if needsProbe f.rule && !f.probeUm.any (fun p => s.limit ≤ p) then
-    some (.missing, "Probe does not establish the required depth.")
+    some (.missing, "Probe does not establish the required clearance.")
   else if needsProbe f.rule && f.measured.any (fun m => m > f.probeUm.getD 0) then
     some (.review, "Measurement exceeds probe.")
   else none

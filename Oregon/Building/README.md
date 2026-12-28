@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | Eight experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | Eleven experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, plus roof layer quantities and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and five additional checks on supplied facts. | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -89,7 +89,7 @@ Check local authority, approved modifications and alternate methods separately.
   Only [2025 OMSC §306.1](https://shop.iccsafe.org/media/wysiwyg/material/5130L25-Sample.pdf#page=6)
   is modeled. Confirm a commercial appliance outside residential-code scope,
   the control side and a level surface. The depth is 762,000 µm. Independently
-  verify width, access for removal, listing, manufacturer and location rules.
+  verify access for removal, listing, manufacturer and location rules.
 * **Other disciplines.** See the register and the returned scope for the
   specific path, stall, road, office or roof branch. The fire profile is
   limited to the cited Yamhill form. The roofing result concerns just the
@@ -145,6 +145,19 @@ construct examples at and below the limits.
   continuous straight strip. It reports intersecting IDs. This requires
   coordinated discipline coverage and physical context. Bends, alternative
   paths and validation of the survey height are outside these checks.
+
+* `cleanoutHeight` and `fireRoadHeight` use the same space roles with a
+  separate fixed footprint. Assert `footprintConfirmed` only for the entire
+  required width, length and correct walking or driving surface elevation.
+  Include vegetation and overhead services. The space height is the probe
+  limit. An undersized probe cannot establish a finding.
+* `applianceWidth` uses a USERDEFINED `ApplianceWorkingSpace` with
+  `straightSurveyConfirmed`, `appliance` (equipment GlobalId) and
+  `controlSideConfirmed`. The volume must touch the asserted face and span
+  its full height. Confirm controls are centered, the survey covers the
+  required depth and the level surface is suitable. Measure the uninterrupted
+  strip containing the face midpoint. Do not combine unrelated depth and
+  width findings to infer a compliant working volume.
 
 ### Quantity checks
 

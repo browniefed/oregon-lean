@@ -54,6 +54,9 @@ class Building(unittest.TestCase):
     def test_thresholds(self):
         cases, expected = [], []
         for rule, edition, unit, limit in [
+            ("applianceWidth", "2025 OMSC", "um", 762000),
+            ("cleanoutHeight", "2026 OPSC", "um", 457200),
+            ("fireRoadHeight", "2025 OFC", "um", 4114800),
             ("panelDepth", "2026 OESC", "um", 914400),
             ("applianceDepth", "2025 OMSC", "um", 762000),
             ("cleanoutWidth", "2026 OPSC", "um", 762000),
@@ -82,7 +85,7 @@ class Building(unittest.TestCase):
                         "exceptionsCleared": True,
                         "coverageConfirmed": True,
                         "voltsToGround": 150,
-                        "probeUm": 2000000,
+                        "probeUm": 5000000,
                         "measured": limit + sign * delta,
                         "uncertainty": error,
                     }
@@ -195,7 +198,7 @@ class Building(unittest.TestCase):
             registry = [
                 row for row in csv.DictReader(f) if row["status"] == "experimental"
             ]
-        self.assertEqual(len(registry), 8)
+        self.assertEqual(len(registry), 11)
         examples = [{"rule": row["rule"], "subject": "inventory"} for row in registry]
         result = query({"action": "building", "facts": examples})
         for row, finding in zip(registry, result["findings"]):
@@ -488,4 +491,74 @@ END-ISO-10303-21;
                 REVIEW,
                 MISSING,
             ],
+        )
+
+    def test_vertical_clearance_and_appliance_width(self):
+        source = MODEL.read_text().replace(
+            "ENDSEC;\nEND-ISO-10303-21;",
+            """#40=IFCSPACE('0000000000000000000040',$,'Survey',$,'ROLE',#45,#41,$,.ELEMENT.,.USERDEFINED.,$);
+#41=IFCPRODUCTDEFINITIONSHAPE($,$,(#42));
+#42=IFCSHAPEREPRESENTATION(#2,'Body','SweptSolid',(#43));
+#43=IFCEXTRUDEDAREASOLID(#44,#4,#7,5000.);
+#44=IFCRECTANGLEPROFILEDEF(.AREA.,$,$,2524.,800.);
+#45=IFCLOCALPLACEMENT(#9,#46);
+#46=IFCAXIS2PLACEMENT3D(#47,$,$);
+#47=IFCCARTESIANPOINT((0.,1100.,0.));
+ENDSEC;
+END-ISO-10303-21;""",
+        )
+        guid = str(40).zfill(22)
+        examples = []
+        for rule, edition, role, target in [
+            ("cleanoutHeight", "2026 OPSC", "CleanoutAccess", 457.2),
+            ("fireRoadHeight", "2025 OFC", "FireApparatusAccess", 4114.8),
+        ]:
+            a = {
+                "rule": rule,
+                "edition": edition,
+                "source": "survey",
+                "widthAxis": "X",
+                "footprintConfirmed": True,
+                "scopeConfirmed": True,
+                "exceptionsCleared": True,
+                "uncertainty": 0,
+            }
+            self.manifest["spaces"] = {guid: a}
+            model = source.replace("ROLE", role)
+            for n in (target, target - 1):
+                facts, ev = self.changed(model.replace("1100.,900.", f"1100.,{n}"))
+                self.assertEqual(ev["spaces"][guid]["obstruction"], DUCT)
+                examples.append(facts[-1])
+            clear = model.replace("1100.,900.", "1100.,5500.")
+            examples.append(self.changed(clear.replace("5000.", "400."))[0][-1])
+            del a["footprintConfirmed"]
+            examples.append(self.changed(clear)[0][-1])
+        a.update(
+            rule="applianceWidth",
+            edition="2025 OMSC",
+            appliance=HVAC,
+            straightSurveyConfirmed=True,
+            controlSideConfirmed=True,
+        )
+        # The AHU faces west. Place the survey against its west edge and a duct on its centerline.
+        model = (
+            source.replace("ROLE", "ApplianceWorkingSpace")
+            .replace("0.,1100.", "3300.,0.")
+            .replace("#47,$,$", "#47,#7,#8")
+            .replace("1000.,200.", "200.,1000.")
+        )
+        examples.append(self.changed(model)[0][-1])
+        clear = model.replace("3300.,0.,900.", "3300.,2200.,900.").replace(
+            "2524.", "762."
+        )
+        examples.append(self.changed(clear)[0][-1])
+        examples.append(self.changed(clear.replace("762.", "761."))[0][-1])
+        examples.append(
+            self.changed(clear.replace("3300.,0.,0.", "3200.,0.,0."))[0][-1]
+        )
+        del a["appliance"]
+        examples.append(self.changed(model)[0][-1])
+        self.assertEqual(
+            statuses(examples),
+            [MET, FAIL, MISSING, MISSING] * 2 + [FAIL, MET, FAIL, MISSING, MISSING],
         )
