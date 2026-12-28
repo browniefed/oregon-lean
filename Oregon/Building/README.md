@@ -10,8 +10,8 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | Seven experimental conditions, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
-| 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, plus roof layer quantities. | Verify a coordinated real export against independently measured clearances. |
+| 2. Rules | Eight experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, plus roof layer quantities and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and five additional checks on supplied facts. | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
 The plan reviews by Claude Fable 5.2 and Gemini Neon led to separate source,
@@ -142,6 +142,17 @@ still blocks obstruction checks when both kinds of evidence are in one file.
   `layerBasisConfirmed`. An average across dissimilar assemblies is unsafe.
   The adapter converts to thousandths of a pound per square foot and adds
   one unit of uncertainty if conversion requires rounding.
+
+* `energyCredits` expects one IfcBuilding occurrence property set
+  `OregonEnergyCredits`. Use unitless IfcPropertySingleValue entries.
+  Supply IfcLabel `BuildingUse` (Multifamily, HealthCare, HotelMotel, Office,
+  Restaurant, Retail, Education, Warehouse or Other) and IfcLabel `ClimateZone`
+  (4C or 5B). Each `Credit.<measure>` is a distinct nonnegative IfcInteger.
+  Confirm eligibility, completeness, the applicable table footnotes and the
+  absence of further adjustments with `creditScheduleConfirmed`. Lean selects
+  the threshold from [Oregon's table](https://www.oregon.gov/bcd/codes-stand/Documents/25oeesc.pdf#page=5).
+  IFC supplies a declared schedule. The adapter cannot verify that the installed
+  measures earned the credits. `officeCredits` accepts only the Office/4C branch.
 
 ## Related work
 

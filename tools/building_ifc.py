@@ -276,16 +276,70 @@ def roof_weight(obj, project, a, detail):
     return 1000 * kg * Fraction(3048, 10000) ** 2 / (m2 * Fraction(45359237, 100000000))
 
 
+def credit_total(obj, a, fact, detail):
+    require(obj.is_a("IfcBuilding"), "expected an IfcBuilding")
+    definition = occurrence_set(obj, "OregonEnergyCredits", "IfcPropertySet")
+    detail["definition"] = definition.GlobalId
+    values = named_values(definition.HasProperties)
+    require(
+        all(
+            p.is_a("IfcPropertySingleValue")
+            and p.Unit is None
+            and p.NominalValue is not None
+            for p in values.values()
+        ),
+        "provide unitless single values",
+    )
+    for k, field in [("BuildingUse", "useType"), ("ClimateZone", "climateZone")]:
+        value = values.pop(k).NominalValue
+        require(
+            value.is_a("IfcLabel") and value.wrappedValue.strip(),
+            "expected classification label",
+        )
+        fact[field] = value.wrappedValue
+    require(
+        values
+        and all(
+            name.startswith("Credit.")
+            and name[7:].strip()
+            and name == name.strip()
+            and prop.NominalValue.is_a("IfcInteger")
+            and prop.NominalValue.wrappedValue >= 0
+            for name, prop in values.items()
+        ),
+        "expected whole nonnegative Credit.<measure> entries",
+    )
+    require(
+        len({k.casefold() for k in values}) == len(values), "ambiguous credit names"
+    )
+    detail["entries"] = {
+        k: {"stepId": p.id(), "credits": p.NominalValue.wrappedValue}
+        for k, p in values.items()
+    }
+    require(
+        a.get("creditScheduleConfirmed") is True,
+        "confirm credit eligibility, completeness, classification and table footnotes",
+    )
+    return sum(p.NominalValue.wrappedValue for p in values.values())
+
+
 def quantity_facts(entries, products, project, confirmed):
     facts, details = [], {}
     for guid, a in sorted(entries.items()):
         require(guid in products, "unknown quantity subject ID")
         rule = a.get("rule")
-        require(rule == "roofLayerWeight", "unsupported quantity check")
-        fact = base_fact(a, guid, rule, "milli-lb/ft2", confirmed)
+        energy = rule in ("officeCredits", "energyCredits")
+        require(energy or rule == "roofLayerWeight", "unsupported quantity check")
+        fact = base_fact(
+            a, guid, rule, "credits" if energy else "milli-lb/ft2", confirmed
+        )
         detail = {}
         try:
-            measurement = roof_weight(products[guid], project, a, detail)
+            measurement = (
+                credit_total(products[guid], a, fact, detail)
+                if energy
+                else roof_weight(products[guid], project, a, detail)
+            )
             detail["rounding"] = record_value(fact, measurement)
         except (KeyError, ValueError, TypeError, AttributeError, IndexError) as exc:
             detail["problem"] = str(exc)

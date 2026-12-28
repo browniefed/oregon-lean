@@ -90,12 +90,53 @@ class Building(unittest.TestCase):
                 expected.append(result)
         self.assertEqual(statuses(cases), expected)
 
+    def test_credit_table(self):
+        base = {
+            "rule": "energyCredits",
+            "subject": "B",
+            "edition": "2025 OEESC",
+            "evidenceRef": "submitted schedule",
+            "scopeConfirmed": True,
+            "exceptionsCleared": True,
+            "coverageConfirmed": True,
+            "unit": "credits",
+            "uncertainty": 0,
+        }
+        cases, expected = [], []
+        for use, c4, c5 in [
+            ("Multifamily", 32, 41),
+            ("HealthCare", 47, 47),
+            ("HotelMotel", 42, 34),
+            ("Office", 43, 42),
+            ("Restaurant", 49, 49),
+            ("Retail", 38, 36),
+            ("Education", 41, 39),
+            ("Warehouse", 30, 30),
+            ("Other", 23, 23),
+        ]:
+            for zone, target in [("4C", c4), ("5B", c5)]:
+                for n in [target, target - 1]:
+                    cases.append(dict(base, useType=use, climateZone=zone, measured=n))
+                expected.extend([MET, FAIL])
+        for use, zone in [
+            (None, "4C"),
+            ("Office", None),
+            ("Unknown", "4C"),
+            ("Office", "5A"),
+        ]:
+            cases.append(dict(base, useType=use, climateZone=zone, measured=100))
+        result = query({"action": "building", "facts": cases})["findings"]
+        self.assertEqual(
+            [r["status"] for r in result], expected + [MISSING, MISSING, REVIEW, REVIEW]
+        )
+        self.assertEqual([r["spec"]["limit"] for r in result[-4:]], [None] * 4)
+
     def test_register(self):
         with (DATA.parents[2] / "audit/building-checks.csv").open() as f:
             registry = [
                 row for row in csv.DictReader(f) if row["status"] == "experimental"
             ]
-        self.assertEqual(len(registry), 7)
+        self.assertEqual(len(registry), 8)
         examples = [{"rule": row["rule"], "subject": "inventory"} for row in registry]
         result = query({"action": "building", "facts": examples})
         for row, finding in zip(registry, result["findings"]):
@@ -328,4 +369,64 @@ END-ISO-10303-21;
         self.assertEqual(
             statuses(facts),
             [MET, FAIL, REVIEW, MISSING, MISSING, MISSING, MISSING, MET, FAIL, MISSING],
+        )
+
+    def test_credit_schedule(self):
+        source = (
+            MODEL.read_text().split("#10=")[0]
+            + """
+#10=IFCBUILDING('0000000000000000000010',$,'Main',$,$,#9,$,$,.ELEMENT.,$,$,$);
+#11=IFCRELDEFINESBYPROPERTIES('0000000000000000000011',$,$,$,(#10),#12);
+#12=IFCPROPERTYSET('0000000000000000000012',$,'OregonEnergyCredits',$,(#13,#14,#15,#16));
+#13=IFCPROPERTYSINGLEVALUE('BuildingUse',$,IFCLABEL('Office'),$);
+#14=IFCPROPERTYSINGLEVALUE('ClimateZone',$,IFCLABEL('4C'),$);
+#15=IFCPROPERTYSINGLEVALUE('Credit.A',$,IFCINTEGER(24),$);
+#16=IFCPROPERTYSINGLEVALUE('Credit.B',$,IFCINTEGER(18),$);
+ENDSEC;
+END-ISO-10303-21;
+"""
+        )
+        self.manifest["equipment"] = {}
+        a = {
+            "rule": "energyCredits",
+            "source": "schedule",
+            "edition": "2025 OEESC",
+            "scopeConfirmed": True,
+            "exceptionsCleared": True,
+            "creditScheduleConfirmed": True,
+            "uncertainty": 0,
+            "measured": 100,
+        }
+        self.manifest["quantities"] = {PANEL: a}
+        facts, ev = self.changed(source)
+        self.assertEqual(facts[0]["measured"], 42)
+        self.assertEqual(ev["quantities"][PANEL]["entries"]["Credit.B"]["stepId"], 16)
+        for before, after in [
+            ("4C", "5B"),
+            ("4C", "7"),
+            ("Credit.B", "Credit.A"),
+            ("18", "-1"),
+            ("IFCINTEGER(18)", "IFCREAL(18.)"),
+            ("BuildingUse", "Unused"),
+        ]:
+            facts.extend(self.changed(source.replace(before, after))[0])
+        a["rule"] = "officeCredits"
+        facts.extend(self.changed(source.replace("18", "19"))[0])
+        facts.extend(self.changed(source.replace("4C", "5B"))[0])
+        del a["creditScheduleConfirmed"]
+        facts.extend(self.changed(source)[0])
+        self.assertEqual(
+            statuses(facts),
+            [
+                FAIL,
+                MET,
+                REVIEW,
+                MISSING,
+                MISSING,
+                MISSING,
+                MISSING,
+                MET,
+                REVIEW,
+                MISSING,
+            ],
         )

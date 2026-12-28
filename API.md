@@ -183,7 +183,7 @@ all the law applicable to an address.
 The first action returns StructLean structural code identifiers and relationships.
 The second evaluates a nonempty array in order. Each finding includes the
 supported edition, citation, numerical limit, scope and exclusions. The input
-facts are echoed in `assumptions.facts`. All rules except officeCredits support the [IFC profile](Oregon/Building/README.md#evidence-contract-for-the-ifc-adapter).
+facts are echoed in `assumptions.facts`. All listed rules support the [IFC profile](Oregon/Building/README.md#evidence-contract-for-the-ifc-adapter).
 
 | Rule | Edition | Measurement | Unit |
 | --- | --- | --- | --- |
@@ -193,6 +193,7 @@ facts are echoed in `assumptions.facts`. All rules except officeCredits support 
 | parkingWidth | 2025 ORS | Accessible parking space width | um |
 | fireRoadWidth | 2025 OFC | Yamhill ordinary commercial access road width | um |
 | officeCredits | 2025 OEESC | Unadjusted zone 4C office credits | credits |
+| energyCredits | 2025 OEESC | Single-use table row selected by `useType` and `climateZone` | credits |
 | roofLayerWeight | 2025 OSSC (April 2026) | Second covering weight, exception cap only | milli-lb/ft2 |
 
 Supply nonnegative integers in the listed units, including an explicit
