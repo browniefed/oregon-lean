@@ -12,6 +12,9 @@ identifier,page,printedPage,topic,rules,gap
 208.3.1,70,66,Location,,Check shortest routes and dispersion plus exceptions on p67
 208.3.2,71,67,Residential location,,Verify unit entrances and distribution
 216.5,76,72,Identification exceptions,adaSignContent adaSignHeight,Verify count across entire site and assignments
+302.1,108,104,Surface performance,adaFinish,Verify finish condition and supporting evidence
+302.2,108,104,Carpet,,Review carpet and trim separately
+302.3,109,105,Surface openings,adaOpenings,Verify full inventory and dominant travel directions
 502.1,153,149,Measurement basis,adaWidths,Verify line centers and perimeter exception
 502.2,153,149,Stall and paired width,adaWidths adaLayout,Verify striping and alternative van configuration
 502.3,154,150,Shared aisle,adaLayout,Verify adjoining route
@@ -19,7 +22,7 @@ identifier,page,printedPage,topic,rules,gap
 502.3.2,154,150,Aisle length,adaLength,Verify endpoints
 502.3.3,154,150,Aisle marking,adaLayout,Verify actual markings
 502.3.4,155,151,Aisle position,adaLayout adaAisleSide,Confirm angled van parking and roadway boundary
-502.4,155,151,Surface,,Verify level changes and maximum slope in all directions
+502.4,155,151,Surface,adaSlope adaLevel adaFinish adaOpenings,Verify interpolation and features between stations
 502.5,155,151,Overhead clearance,adaHeadroom,Survey entire travel path
 502.6,155,151,Identification,adaSignContent adaSignHeight,Verify visibility and symbol
-502.7,155,151,Route protection,,Check actual parked overhang
+502.7,155,151,Route protection,adaOverhang,Verify protected strip width and all permitted parking positions

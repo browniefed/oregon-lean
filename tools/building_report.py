@@ -4,6 +4,11 @@ import csv
 from pathlib import Path
 
 ADVICE = {
+    "adaSlope": "Review the spot elevations and regrade the affected surface. Recheck drainage, the seam and the diagonal slope.",
+    "adaLevel": "Bring adjoining finishes flush, remove abrupt transitions and resurvey the entire joint.",
+    "adaFinish": "Review the paving and surface treatment with the designer and verify the installed finish.",
+    "adaOpenings": "Review narrower openings and orient elongated slots across the verified direction of travel.",
+    "adaOverhang": "Review wheel stops or revise the parking layout. Recheck the full accessible route with the parked vehicles.",
     "adaCount": "Review the allocation within each deficient use and recheck the facility van count.",
     "adaVanCount": "Verify qualifying van spaces, associated aisles, vehicle routes and signage.",
     "adaWidths": "Choose a paired layout and recheck the shared aisle, adjacent stalls and Oregon dimensions.",
@@ -107,6 +112,11 @@ ADVICE = {
 # Written for a recipient who can consult the cited edition separately.
 # No interpolation of measurements, private reasons, limits or source excerpts.
 ISSUE = {
+    "adaSlope": "Part of the stall or access aisle is too steep in the direction of greatest slope.",
+    "adaLevel": "The surveyed surfaces have a change in level.",
+    "adaFinish": "The surface review reports a stability, firmness or slip resistance deficiency.",
+    "adaOpenings": "A surface opening is too large or runs in the wrong direction for travel.",
+    "adaOverhang": "A parked vehicle intrudes into the required accessible route width.",
     "adaCount": "A parking use has too few accessible spaces even if other uses have more than required.",
     "adaVanCount": "The facility has too few van spaces for its required accessible count.",
     "adaWidths": "The stall and aisle widths do not work together under any applicable layout.",
@@ -335,6 +345,7 @@ def explain(finding, item, sources, facts):
         or rule.startswith(("loft", "applianceRoute", "applianceOpening"))
         or rule
         in (
+            "adaOpenings",
             "adaWidths",
             "adaHeadroom",
             "adaSignHeight",
@@ -369,6 +380,70 @@ def explain(finding, item, sources, facts):
         result["why"] = (
             f"The proposed load of {value} ± {error} N stays within the 5% increase "
             "even at the lowest supported existing load. Capacity needs a separate check."
+        )
+    elif rule == "adaSlope":
+        result["why"] = (
+            "The survey checks the steepest direction on each triangle against 1:48."
+        )
+        if failed:
+            portions = []
+            for name in ("stall", "aisle"):
+                indices = spec[name + "Failures"]
+                if indices:
+                    portions.append(f"{name} triangles " + ", ".join(map(str, indices)))
+            result["why"] += " Excess slope on " + " and ".join(portions) + "."
+        else:
+            result["why"] += " Both surfaces meet the slope limit."
+    elif rule == "adaLevel":
+        b = facts["adaBay"]
+        result["why"] = (
+            "The largest surveyed seam offset is "
+            + quantity(max(b["seamOffsetsUm"]), "um")
+            + " ± "
+            + quantity(b["seamErrorUm"], "um")
+            + ". "
+            + (
+                "No other steps were reported."
+                if b["noOtherSteps"]
+                else "The survey identifies another change in level."
+            )
+        )
+    elif rule == "adaFinish":
+        b = facts["adaBay"]
+        issues = [
+            label + " on the " + area
+            for area in ("stall", "aisle")
+            for key, label in (
+                ("stable", "stability"),
+                ("firm", "firmness"),
+                ("slipResistant", "slip resistance"),
+            )
+            if not b[area + "Surface"][key]
+        ]
+        result["why"] = (
+            "The finish review found issues with " + ", ".join(issues) + "."
+            if issues
+            else "The finish review confirms stability, firmness and slip resistance on both surfaces."
+        )
+    elif rule == "adaOpenings":
+        result["why"] = (
+            ISSUE[rule]
+            if failed
+            else "No surveyed opening exceeds the size limit or violates the confirmed travel orientation."
+        )
+    elif rule == "adaOverhang":
+        b = facts["adaBay"]
+        gap = min(b["twiceGapsUm"])
+        result["why"] = (
+            (
+                "The worst parked projection overlaps the protected route by "
+                if failed
+                else "The least separation from the protected route is "
+            )
+            + quantity(abs(gap) * 500, "nm")
+            + " ± "
+            + quantity(b["gapErrorUm"], "um")
+            + " on the limiting axis."
         )
     elif rule == "adaCount":
         missing = spec["shortages"]

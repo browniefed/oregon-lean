@@ -344,6 +344,142 @@ class Building(unittest.TestCase):
         self.assertFalse(find("residential", "R905.6"))
         self.assertEqual(find("fire", "306."), [])
 
+    def test_parking_surfaces(self):
+        def grid(x, y, e=0, w=48000):
+            face = {"runXUm": w, "runYUm": 48000, "riseXUm": x, "riseYUm": y}
+            return {
+                "gridConfirmed": True,
+                "riseErrorUm": e,
+                "facets": [face, face],
+                "stable": True,
+                "firm": True,
+                "slipResistant": True,
+                "nonCarpet": True,
+                "openingsConfirmed": True,
+                "slots": [],
+            }
+
+        base = {
+            "van": False,
+            "stallSurface": grid(0, 0),
+            "aisleSurface": grid(0, 0),
+            "noOtherSteps": True,
+            "seamErrorUm": 0,
+            "seamOffsetsUm": [0, 0],
+            "parkingConfirmed": True,
+            "twiceGapsUm": [0],
+            "gapErrorUm": 0,
+        }
+        cases = []
+
+        def add(rule, status, basis="US", **kw):
+            cases.append(
+                (
+                    {
+                        "rule": rule,
+                        "unit": "survey",
+                        "unitBasis": basis,
+                        "scopeConfirmed": True,
+                        "exceptionsCleared": True,
+                        "coverageConfirmed": True,
+                        "subject": "PRIVATE_BAY",
+                        "edition": "2010 ADA",
+                        "evidenceRef": "PRIVATE_EVIDENCE",
+                        "measured": 1,
+                        "uncertainty": 0,
+                        "adaBay": dict(base, **kw),
+                    },
+                    status,
+                )
+            )
+
+        for x, y, e, result in [
+            (0, 0, 0, MET),
+            (1000, 0, 0, MET),
+            (1001, 0, 0, FAIL),
+            (0, 1001, 0, FAIL),
+            (600, 800, 0, MET),
+            (600, 801, 0, FAIL),
+            (600, 800, 1, REVIEW),
+            (599, 799, 1, MET),
+            (601, 801, 1, REVIEW),
+            (602, 802, 1, FAIL),
+            (800, 800, 0, FAIL),
+        ]:
+            add("adaSlope", result, stallSurface=grid(x, y, e))
+            add("adaSlope", result, aisleSurface=grid(y, x, e))
+        for missing in (
+            None,
+            grid(0, 0, w=0),
+            dict(grid(0, 0), facets=[]),
+            dict(grid(0, 0), gridConfirmed=False),
+            dict(grid(0, 0), riseErrorUm=None),
+        ):
+            add("adaSlope", MISSING, aisleSurface=missing, stallSurface=grid(1001, 0))
+        add("adaSlope", FAIL, stallSurface=grid(1001, 0), aisleSurface=grid(1000, 0, 1))
+        add("adaLevel", MET)
+        add("adaLevel", FAIL, noOtherSteps=False)
+        add("adaLevel", REVIEW, seamErrorUm=1)
+        add("adaLevel", MISSING, seamOffsetsUm=[0])
+        add("adaLevel", MISSING, noOtherSteps=None)
+        add("adaLevel", MISSING, stallSurface=None)
+        add("adaLevel", FAIL, seamOffsetsUm=[0, 2, 0], seamErrorUm=1)
+        add("adaLevel", REVIEW, seamOffsetsUm=[0, 1], seamErrorUm=1)
+        add("adaFinish", MET)
+        add("adaFinish", REVIEW, stallSurface=dict(grid(0, 0), nonCarpet=False))
+        for key in ("stable", "firm", "slipResistant"):
+            add("adaFinish", FAIL, aisleSurface=dict(grid(0, 0), **{key: False}))
+            add("adaFinish", MISSING, stallSurface=dict(grid(0, 0), **{key: None}))
+        for system, cap in (("US", 12700), ("SI", 13000)):
+            for n, m, e, result in [
+                (cap, cap, 0, MET),
+                (cap + 1, 2 * cap, 0, FAIL),
+                (cap, 2 * cap, 1, REVIEW),
+                (cap - 1, 2 * cap, 1, MET),
+                (cap, cap - 1, 0, FAIL),
+                (cap, cap - 1, 1, REVIEW),
+                (cap, cap - 3, 1, FAIL),
+                (0, cap, 0, MISSING),
+            ]:
+                add(
+                    "adaOpenings",
+                    result,
+                    system,
+                    stallSurface=dict(
+                        grid(0, 0), slots=[{"alongUm": n, "acrossUm": m}], slotErrorUm=e
+                    ),
+                )
+        add("adaOpenings", MET)
+        add(
+            "adaOpenings",
+            MISSING,
+            aisleSurface=dict(grid(0, 0), openingsConfirmed=False),
+        )
+        add("adaOpenings", MISSING, None)
+        add("adaOverhang", MISSING, twiceGapsUm=[])
+        add("adaOverhang", MISSING, parkingConfirmed=False)
+        for gap, e, result in [
+            (0, 0, MET),
+            (-1, 0, FAIL),
+            (0, 1, REVIEW),
+            (-2, 1, REVIEW),
+            (-3, 1, FAIL),
+            (2, 1, MET),
+        ]:
+            add("adaOverhang", result, twiceGapsUm=[20000, gap], gapErrorUm=e)
+        q = {"action": "buildingReport", "facts": [f for f, _ in cases]}
+        for action in ("buildingReport", "buildingNotice"):
+            r = query(dict(q, action=action))
+            self.assertNotIn("PRIVATE_", json.dumps(r))
+            self.assertEqual(len(cases), len(r["findings"]))
+            for (f, status), row in zip(cases, r["findings"]):
+                self.assertEqual(row["status"], status, (f, row))
+        details = query(dict(q, action="building"))["findings"]
+        for row in details:
+            if row["status"] in (REVIEW, MISSING):
+                self.assertIsNone(row["spec"]["limit"])
+                self.assertNotIn("stallFailures", row["spec"])
+
     def test_federal_counts(self):
         base = {
             "edition": "2010 ADA",
@@ -2444,7 +2580,7 @@ class Building(unittest.TestCase):
             registry = [
                 row for row in csv.DictReader(f) if row["status"] == "experimental"
             ]
-        self.assertEqual(len(registry), 98)
+        self.assertEqual(len(registry), 103)
         self.assertEqual(set(ADVICE), {r["rule"] for r in registry})
         examples = [{"rule": row["rule"], "subject": "inventory"} for row in registry]
         result = query({"action": "building", "facts": examples})
@@ -3697,6 +3833,102 @@ END-ISO-10303-21;""",
             statuses(examples),
             [MET, FAIL, MISSING, MISSING] * 2 + [FAIL, MET, FAIL, MISSING, MISSING],
         )
+
+    def test_ifc_parking_surfaces(self):
+        path = DATA / "surface.ifc"
+        src = path.read_text()
+        self.manifest = json.loads(path.with_suffix(".json").read_text())
+        aisle = self.manifest["adaAisles"][HVAC]
+        stall = aisle["stalls"][PANEL]
+        stall.update(twiceGapsUm=[2000], seamOffsetsUm=[5000])
+        stall["surface"]["facets"] = []
+        facts, ev = extract(path, self.manifest)
+        bay = facts[-1]["adaBay"]
+        self.assertEqual(bay["twiceGapsUm"], [-200000])
+        self.assertEqual(bay["seamOffsetsUm"], [0, 0])
+        self.assertEqual(len(bay["stallSurface"]["facets"]), 2)
+        self.assertEqual(
+            ev["adaAisles"][HVAC]["stalls"][PANEL]["parkedGaps"][0]["route"], DUCT
+        )
+        r = review(path, self.manifest, findings_only=True)
+        notices = review(path, self.manifest, qualitative=True)
+        for result in (r, notices):
+            for text in (PANEL, HVAC, DUCT, "Synthetic", "finishRef", "facets"):
+                self.assertNotIn(text, json.dumps(result))
+            self.assertEqual(
+                [f["rule"] for f in result["findings"] if f["status"] == FAIL],
+                ["adaSlope", "adaOverhang"],
+            )
+        self.assertIn("100 mm", r["findings"][-1]["why"])
+        self.assertIn("stall triangles 1, 2", r["findings"][-5]["why"])
+        self.assertNotIn("100 mm", json.dumps(notices))
+        self.assertNotIn("1:48", json.dumps(notices))
+        cases = []
+
+        def check(text, rule, status):
+            facts, _ = self.changed(text)
+            cases.append((next(f for f in facts if f["rule"] == rule), status))
+
+        check(src, "adaOpenings", MET)
+        check(src, "adaLevel", MET)
+        check(src, "adaFinish", MET)
+        # A common quarter-turn leaves every survey result unchanged.
+        rotated = src.replace(
+            "#9=IFCLOCALPLACEMENT($,#4);",
+            "#9=IFCLOCALPLACEMENT($,#901);\n#901=IFCAXIS2PLACEMENT3D(#6,#7,#8);",
+        )
+        for rule, status in (
+            ("adaSlope", FAIL),
+            ("adaLevel", MET),
+            ("adaOpenings", MET),
+            ("adaOverhang", FAIL),
+        ):
+            check(rotated, rule, status)
+        check(src.replace("(-2880.,", "(-2879.,"), "adaSlope", MISSING)
+        check(src.replace("#65,#66", "#66,#65"), "adaSlope", FAIL)
+        check(src.replace("#63,#64", "#63"), "adaLevel", MISSING)
+        flush = src.replace("-3000.,0.", "-3000.,48.").replace(
+            "3000.,100.", "3000.,148."
+        )
+        check(flush, "adaSlope", MET)
+        check(src.replace("-3000.,48.", "-3000.,49.", 1), "adaLevel", FAIL)
+        check(src.replace("400.0,0.));", "300.0,0.));"), "adaOverhang", MET)
+        check(src.replace("400.0,0.));", "300.001,0.));"), "adaOverhang", FAIL)
+        check(src.replace("3600.0,0.));", "3601.0,0.));"), "adaOverhang", MISSING)
+        check(src.replace("200.0,12.7", "12.7,200.0"), "adaOpenings", FAIL)
+        check(src.replace("200.0,12.7", "200.0,12.701"), "adaOpenings", FAIL)
+        duplicate = src[src.index("#50=") : src.index("#60=")]
+        for i in range(50, 58):
+            duplicate = duplicate.replace(f"#{i}", f"#{i+30}")
+        duplicate = duplicate.replace("50".zfill(22), "80".zfill(22))
+        added = src.replace("#60=", duplicate + "#60=")
+        aisle["surface"]["openings"].append("80".zfill(22))
+        check(added, "adaOpenings", MISSING)
+        check(
+            added.replace(
+                "#87=IFCCARTESIANPOINT((1200.0,0.0",
+                "#87=IFCCARTESIANPOINT((1200.0,12.7",
+            ),
+            "adaOpenings",
+            MISSING,
+        )
+        check(
+            added.replace(
+                "#87=IFCCARTESIANPOINT((1200.0,0.0",
+                "#87=IFCCARTESIANPOINT((1200.0,12.701",
+            ),
+            "adaOpenings",
+            MET,
+        )
+        aisle["surface"]["openings"] = []
+        check(src, "adaOpenings", MISSING)
+        stall["protectedRoutes"] = []
+        check(src, "adaOverhang", MISSING)
+        stall["surface"]["slipResistant"] = False
+        check(src, "adaFinish", FAIL)
+        stall["surface"].pop("finishRef")
+        check(src, "adaFinish", MISSING)
+        self.assertEqual(statuses([f for f, _ in cases]), [s for _, s in cases])
 
     def test_ifc_federal_parking(self):
         path = DATA / "ada.ifc"

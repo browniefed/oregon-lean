@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "sha256": "29350dd52f727e3223d945520b158898a5897a7b4a4e1d60675eaf0f511a827f",
+  "coverageConfirmed": true,
+  "adaAisles": {
+    "0000000000000000000020": {
+      "edition": "2010 ADA",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "source": "Synthetic parking grid and projection survey",
+      "layoutConfirmed": true,
+      "widthAxis": "X",
+      "unitBasis": "US",
+      "stallErrorUm": 0,
+      "aisleErrorUm": 0,
+      "lengthErrorUm": 0,
+      "markingDatumConfirmed": true,
+      "aisleMarked": true,
+      "routeAdjoins": true,
+      "roadwayOverlap": false,
+      "wholeSiteConfirmed": true,
+      "surface": {
+        "grid": "0000000000000000000070",
+        "gridConfirmed": true,
+        "riseErrorUm": 0,
+        "finishRef": "Synthetic finish inspection",
+        "nonCarpet": true,
+        "stable": true,
+        "firm": true,
+        "slipResistant": true,
+        "openingsConfirmed": true,
+        "openings": [
+          "0000000000000000000050"
+        ],
+        "travelAxis": "length",
+        "slotErrorUm": 0
+      },
+      "stalls": {
+        "0000000000000000000010": {
+          "widthAxis": "X",
+          "stallMarked": true,
+          "angled": false,
+          "surface": {
+            "grid": "0000000000000000000060",
+            "gridConfirmed": true,
+            "riseErrorUm": 0,
+            "finishRef": "Synthetic finish inspection",
+            "nonCarpet": true,
+            "stable": true,
+            "firm": true,
+            "slipResistant": true,
+            "openingsConfirmed": true,
+            "openings": [],
+            "travelAxis": "length",
+            "slotErrorUm": 0
+          },
+          "seamErrorUm": 0,
+          "noOtherSteps": true,
+          "protectedRoutes": [
+            "0000000000000000000030"
+          ],
+          "parkedEnvelopes": [
+            "0000000000000000000040"
+          ],
+          "parkingConfirmed": true,
+          "gapErrorUm": 0
+        }
+      }
+    }
+  }
+}

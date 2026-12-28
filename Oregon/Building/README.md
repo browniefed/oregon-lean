@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | Ninety-eight experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 103 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and five additional checks on supplied facts. | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -1228,7 +1228,7 @@ Location, dispersion and shortest accessible routes remain open.
 #### Federal stalls and aisles
 
 Use `adaAisles` keyed by IfcSpace IDs as for Oregon. Set `edition` to
-`2010 ADA`. Confirm the flush layout, elevation and axes with
+`2010 ADA`. Confirm the plan layout, reference elevation and axes with
 `layoutConfirmed`. Use `markingDatumConfirmed` for line centers or a
 verified outside-edge exception. The reviewer selects `unitBasis`
 (`US` or `SI`) and confirms the appropriate printed dimensions.
@@ -1257,6 +1257,77 @@ These are survey uncertainties. Review permitted field tolerances separately.
   and provide `signErrorUm`. Verify `symbol` and any `vanLegend`
   separately from panel geometry. Check state signs even when the ADA
   exception applies.
+
+#### Parking surfaces and route protection
+
+[DOJ §502.4 and §502.7](https://www.ada.gov/assets/pdfs/2010-design-standards.pdf#page=155)
+cover the transfer surface and the adjacent route. The surface requirements
+also refer to [§302](https://www.ada.gov/assets/pdfs/2010-design-standards.pdf#page=108).
+The [example](../../tools/fixtures/building/surface.json) runs all five
+checks for a stall and its aisle.
+
+```sh
+dist/ifc-env/bin/python tools/building_ifc.py tools/fixtures/building/surface.ifc tools/fixtures/building/surface.json --findings-only
+```
+
+The fixture's stall rises at 1:60 along each horizontal axis. Its steepest
+grade is about 2.36%, above the 1:48 limit. The pavement still meets the
+aisle without a step. A parked vehicle projects 100 mm into the required
+route strip. Use `--qualitative` for explanations without dimensions.
+
+Under `adaAisles`, put a `surface` object on the aisle and another on each
+served stall. The space volumes share a reference elevation. They specify
+plan boundaries. The grid elevations describe the actual finish.
+
+- **Survey.** Set `grid` to a placed IfcAnnotation with ObjectType
+  `ParkingFinishGrid` and one Axis/Curve3D representation. Each IfcPolyline
+  is a transverse row of 3D points. Include both edges and every surveyed
+  station. All rows must have the same columns. The outer rectangle must
+  match the space footprint exactly. Use a common horizontal coordinate
+  system, integral micrometre runs and elevations, and matching seam
+  stations. Mismatched seam stations leave the level check unresolved.
+- **Slope.** In the aisle frame, the adapter sorts rows by increasing
+  length coordinate and points by increasing width coordinate. Each cell
+  splits from its lower-left to upper-right corner in plan. Number the
+  triangles starting at one, row by row, with the lower-right half first.
+  The numerical report identifies deficient triangles separately for each
+  surface. Lean compares the sum of the squared component grades with the
+  squared limit. Set `gridConfirmed` only after verifying the full survey,
+  diagonal convention, exact horizontal runs, grade breaks and absence of
+  unrepresented features. Supply `riseErrorUm` as the maximum combined
+  vertical error of a difference between endpoints. A coarse grid across
+  a curb ramp cannot establish compliance.
+- **Level.** On the stall supply `seamErrorUm` for the combined uncertainty
+  across the seam and `noOtherSteps` for the reviewed remainder of both
+  surfaces. Under linear interpolation, equal elevations at all matching
+  stations imply equality along the seam. A nonzero error bound that
+  includes zero offset calls for review. This is an exact design check.
+- **Finish.** Supply a private `finishRef` and reviewed `stable`, `firm`,
+  `slipResistant` and `nonCarpet` on each surface. The model cannot
+  establish traction or material performance. Carpet needs separate review.
+- **Openings.** Record all rectangular openings in `openings` as IDs of
+  USERDEFINED IfcSpace projections tagged `ParkingSurfaceOpening`.
+  Use `[]` only for a verified solid surface. Confirm the inventory with
+  `openingsConfirmed`. For slots provide `travelAxis` (`width` or `length`
+  in that space's transverse frame) and `slotErrorUm` for each dimension.
+  Lean checks the smaller dimension and orientation together. Use distinct,
+  separated slots with a verified dominant direction. Irregular, touching
+  or cross-boundary openings require another survey.
+- **Route protection.** On each stall list `protectedRoutes` and
+  `parkedEnvelopes`. Use USERDEFINED IfcSpace rectangles tagged
+  `RequiredRouteStrip` and `ParkedVehicleEnvelope` on the same plan datum.
+  Nominate the required clear strip adjacent to the stall or aisle and
+  every verified parked projection centered within the stall. Confirm
+  coverage, vehicle positions, wheel stops and required route widths
+  independently with `parkingConfirmed`. Supply the combined axis gap
+  error `gapErrorUm`. Lean checks every pair. Touching edges alone leave
+  the strip clear at zero uncertainty. The signed separation describes the
+  best separating axis, not a Euclidean distance or a relocation target.
+
+The adapter checks nominations against relevant tagged volumes. Untagged
+or missing real-world features still require a coverage review. The
+[proofs](Parking.lean) cover arithmetic on supplied evidence. They do
+not certify IFC interpretation or site conditions.
 
 ### Accessible parking counts
 

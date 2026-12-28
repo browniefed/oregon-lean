@@ -3080,6 +3080,258 @@ def ada_sign(b, entry, products, boxes, detail):
         b["signErrorUm"] = e + int(gap != int(gap))
 
 
+def integral_um(n):
+    require(n == int(n), "survey requires integral micrometres")
+    return int(n)
+
+
+def parking_grid(obj, region, axis, scale, context):
+    """Rectilinear survey in common aisle axes, with world elevations."""
+    require(
+        obj.is_a("IfcAnnotation")
+        and obj.ObjectType == "ParkingFinishGrid"
+        and obj.ObjectPlacement
+        and obj.Representation,
+        "identify a placed parking finish grid",
+    )
+    (rep,) = obj.Representation.Representations
+    require(
+        rep.ContextOfItems == context
+        and rep.RepresentationIdentifier == "Axis"
+        and rep.RepresentationType == "Curve3D"
+        and len(rep.Items) >= 2,
+        "expected a grid of surveyed rows",
+    )
+    x, y, z, t = placed_frame(obj.ObjectPlacement, scale, 0, 0, 0, 0)
+    cx, cy = rotate(region[0], region[1], -axis)
+    rows = {}
+    for line in rep.Items:
+        require(
+            line.is_a("IfcPolyline") and len(line.Points) >= 2,
+            "expected 3D polyline rows",
+        )
+        row = []
+        station = None
+        for point in line.Points:
+            dx, dy, dz = (Fraction(str(n)) * scale for n in point.Coordinates)
+            dx, dy = rotate(dx, dy, t)
+            u, v = rotate(x + dx, y + dy, -axis)
+            require(station is None or v == station, "row must follow stall width")
+            station = v
+            row.append((u, integral_um(z + dz)))
+        if row[0][0] > row[-1][0]:
+            row.reverse()
+        require(
+            station not in rows
+            and all(row[j - 1][0] < row[j][0] for j in range(1, len(row))),
+            "repeated or reversed grid stations",
+        )
+        rows[station] = row
+    ys = sorted(rows)
+    xs = [u for u, _ in rows[ys[0]]]
+    require(
+        xs[0] == cx - region[4] / 2
+        and xs[-1] == cx + region[4] / 2
+        and ys[0] == cy - region[5] / 2
+        and ys[-1] == cy + region[5] / 2
+        and all([u for u, _ in row] == xs for row in rows.values()),
+        "grid must span the complete rectangle with matching columns",
+    )
+    facets = []
+    for j in range(1, len(ys)):
+        lo, hi = ys[j - 1], ys[j]
+        for i in range(len(xs) - 1):
+            left, right = xs[i], xs[i + 1]
+            sw, se = rows[lo][i][1], rows[lo][i + 1][1]
+            nw, ne = rows[hi][i][1], rows[hi][i + 1][1]
+            for rx, ry in ((se - sw, ne - se), (ne - nw, nw - sw)):
+                facets.append(
+                    {
+                        "runXUm": integral_um(right - left),
+                        "runYUm": integral_um(hi - lo),
+                        "riseXUm": abs(rx),
+                        "riseYUm": abs(ry),
+                    }
+                )
+    return facets, {
+        xx: {yy: rows[yy][i][1] for yy in ys} for i, xx in [(0, xs[0]), (-1, xs[-1])]
+    }
+
+
+def survey_volumes(ids, role, products, scale, context, relevant):
+    require(
+        isinstance(ids, list) and len(ids) == len(set(ids)),
+        "supply a unique list of survey volumes",
+    )
+    # An explicitly nominated subset must never hide another tagged opening,
+    # approach or parked position in the same survey.
+    result = {}
+    for key, obj in products.items():
+        if obj.is_a("IfcSpace") and obj.ObjectType == role:
+            require(obj.PredefinedType == "USERDEFINED", "verify survey volume type")
+            volume = box(obj, scale, context)
+            if relevant(volume):
+                result[key] = volume
+    require(
+        set(ids) == result.keys(),
+        "reconcile survey list with all relevant tagged volumes",
+    )
+    return result
+
+
+def projected_axes(a, b):
+    dx, dy = rotate(b[0] - a[0], b[1] - a[1], -a[3])
+    w, d = b[4:6]
+    if (a[3] - b[3]) % 2:
+        w, d = d, w
+    return 2 * abs(dx), 2 * abs(dy), w, d
+
+
+def separation(a, b):
+    x, y, w, d = projected_axes(a, b)
+    return x - a[4] - w, y - a[5] - d
+
+
+def parking_slots(source, region, products, scale, context):
+    slots = survey_volumes(
+        source["openings"],
+        "ParkingSurfaceOpening",
+        products,
+        scale,
+        context,
+        lambda slot: region[2] == slot[2] and max(separation(region, slot)) < 0,
+    )
+    result = []
+    seen = []
+    for slot in slots.values():
+        x, y, w, d = projected_axes(region, slot)
+        require(
+            x + w < region[4]
+            and y + d < region[5]
+            and all(max(separation(slot, other)) > 0 for other in seen),
+            "verify isolated interior slot projections in the parking survey",
+        )
+        seen.append(slot)
+        travel = source.get("travelAxis")
+        require(travel in ("width", "length"), "verify dominant travel axis")
+        along, across = (w, d) if travel == "width" else (d, w)
+        result.append({"alongUm": integral_um(along), "acrossUm": integral_um(across)})
+    return result
+
+
+def parking_surfaces(b, a, entry, stall, aisle, products, scale, context, trace):
+    edges = []
+    for tag, survey, region in (
+        ("stallSurface", entry, stall),
+        ("aisleSurface", a, aisle),
+    ):
+        source = survey.get("surface")
+        if not isinstance(source, dict):
+            continue
+        data = b[tag] = {}
+        log = trace[tag] = {}
+        ref = source.get("finishRef")
+        if isinstance(ref, str) and ref.strip():
+            data.update(
+                {
+                    k: source.get(k)
+                    for k in ("nonCarpet", "stable", "firm", "slipResistant")
+                }
+            )
+        try:
+            slots = parking_slots(source, region, products, scale, context)
+            data.update(
+                slots=slots,
+                slotErrorUm=source.get("slotErrorUm"),
+                openingsConfirmed=source.get("openingsConfirmed"),
+            )
+        except (KeyError, ValueError, TypeError, IndexError, AttributeError) as exc:
+            log["slotProblem"] = str(exc)
+        try:
+            facets, sides = parking_grid(
+                products[source["grid"]], region, aisle[3], scale, context
+            )
+            edges.append(sides)
+            data.update(
+                facets=facets,
+                gridConfirmed=source.get("gridConfirmed"),
+                riseErrorUm=source.get("riseErrorUm"),
+            )
+            log.update(grid=source["grid"], facetCount=len(facets))
+        except (KeyError, ValueError, TypeError, IndexError, AttributeError) as exc:
+            log["gridProblem"] = str(exc)
+    if len(edges) == 2:
+        left, right = edges
+        (line,) = left.keys() & right.keys()
+        first, second = left[line], right[line]
+        if first.keys() == second.keys():
+            b.update(
+                seamOffsetsUm=[abs(first[y] - second[y]) for y in sorted(first)],
+                seamErrorUm=entry.get("seamErrorUm"),
+                noOtherSteps=entry.get("noOtherSteps"),
+            )
+        else:
+            trace["seamProblem"] = "verify matching longitudinal seam stations"
+
+
+def parking_overhang(b, entry, stall, aisle, products, scale, context, trace):
+    try:
+
+        def parked(volume):
+            x, y, _, _ = projected_axes(stall, volume)
+            return volume[2] == stall[2] and x <= stall[4] and y <= stall[5]
+
+        vehicles = survey_volumes(
+            entry["parkedEnvelopes"],
+            "ParkedVehicleEnvelope",
+            products,
+            scale,
+            context,
+            parked,
+        )
+
+        def adjacent(route):
+            return route[2] == stall[2] and any(
+                max(separation(region, route)) <= 0
+                for region in (stall, aisle, *vehicles.values())
+            )
+
+        routes = survey_volumes(
+            entry["protectedRoutes"],
+            "RequiredRouteStrip",
+            products,
+            scale,
+            context,
+            adjacent,
+        )
+        require(routes and vehicles, "identify route strips and parked envelopes")
+        gaps = []
+        for key, route in routes.items():
+            contacts = [separation(region, route) for region in (stall, aisle)]
+            require(
+                route[2] == stall[2]
+                and any(max(c) == 0 and min(c) < 0 for c in contacts)
+                and all(max(c) >= 0 for c in contacts),
+                "verify adjacent required route strips",
+            )
+            for vehicle, volume in vehicles.items():
+                x, y, _, _ = projected_axes(stall, volume)
+                require(
+                    x < stall[4] and y < stall[5] and volume[2] == stall[2],
+                    "verify parked footprint and datum",
+                )
+                gap = integral_um(max(separation(route, volume)))
+                gaps.append({"route": key, "vehicle": vehicle, "twiceGapUm": gap})
+        trace["parkedGaps"] = gaps
+        b.update(
+            twiceGapsUm=[p["twiceGapUm"] for p in gaps],
+            gapErrorUm=entry.get("gapErrorUm"),
+            parkingConfirmed=entry.get("parkingConfirmed"),
+        )
+    except (KeyError, ValueError, TypeError, IndexError, AttributeError) as exc:
+        trace["parkingProblem"] = str(exc)
+
+
 def ada_aisles(entries, products, boxes, scale, context, confirmed, surveyed):
     facts, details, assigned = [], {}, set()
     site = sum(
@@ -3120,6 +3372,12 @@ def ada_aisles(entries, products, boxes, scale, context, confirmed, surveyed):
                 trace = detail["stalls"][key]
                 stall, aisle = volumes[key], volumes[guid]
                 b["van"] = trace["role"] in ("VanAccessible", "WheelchairUserOnly")
+                parking_surfaces(
+                    b, a, entry, stall, aisle, products, scale, context, trace
+                )
+                parking_overhang(
+                    b, entry, stall, aisle, products, scale, context, trace
+                )
                 passenger = entry.get("passengerSide")
                 if passenger in ("+" + entry["widthAxis"], "-" + entry["widthAxis"]):
                     b["passengerSide"] = passenger == trace["aisleSide"]
@@ -3179,6 +3437,11 @@ def ada_aisles(entries, products, boxes, scale, context, confirmed, surveyed):
                 ("adaHeadroom", "um"),
                 ("adaSignContent", "sign"),
                 ("adaSignHeight", "um"),
+                ("adaSlope", "survey"),
+                ("adaLevel", "survey"),
+                ("adaFinish", "survey"),
+                ("adaOpenings", "survey"),
+                ("adaOverhang", "survey"),
             ):
                 f = base_fact(a, key, rule, unit, covered)
                 f.update(unitBasis=a.get("unitBasis"), adaBay=b)
@@ -3616,6 +3879,11 @@ def extract(path, assertions):
         ):
             continue
         try:
+            if (
+                product.is_a("IfcAnnotation")
+                and product.ObjectType == "ParkingFinishGrid"
+            ):
+                continue  # Nonphysical finish survey, parsed against each nominated footprint.
             if product.GlobalId in grades and product.is_a("IfcAnnotation"):
                 profiles[product.GlobalId] = fire_stations(product, scale, context)
                 continue

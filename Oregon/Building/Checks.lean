@@ -36,6 +36,7 @@ inductive Rule where
   | cleanoutHeight | fireRoadHeight | applianceWidth
   | adaCount | adaVanCount | adaWidths | adaLength | adaHeadroom | adaAisleSide | adaLayout
   | adaSignHeight | adaSignContent
+  | adaSlope | adaLevel | adaFinish | adaOpenings | adaOverhang
   | parkingCount | parkingVanCount | parkingReservedCount
   | parkingAisleWidth | parkingAisleSide | parkingIntrusions
   | officeCredits | energyCredits | roofLayerWeight | gravityLoad
@@ -294,6 +295,21 @@ def spec : Rule → Spec
   | .adaLength => ⟨"2010 ADA", "502.3.2",
     "Aisle length needed at the measured offset to span the entire stall",
     "Width, slope and obstructions", "um", 0, false⟩
+  | .adaSlope => ⟨"2010 ADA", "502.4",
+    "Steepest surface gradient over surveyed stall and access aisle triangles",
+    "Unsampled features, changes in level and drainage performance", "survey", 1, false⟩
+  | .adaLevel => ⟨"2010 ADA", "502.4",
+    "Continuity at the stall and aisle seam and verified absence of other steps",
+    "Surface slope, open joints and adjacent route transitions", "survey", 1, false⟩
+  | .adaFinish => ⟨"2010 ADA", "502.4 and 302.1",
+    "Documented ground surface performance on the stall and access aisle",
+    "Independent testing, carpet and openings", "survey", 1, false⟩
+  | .adaOpenings => ⟨"2010 ADA", "502.4 and 302.3",
+    "Size and direction of rectangular openings on the stall and access aisle",
+    "Other opening shapes, travel direction verification and special exceptions", "survey", 1, false⟩
+  | .adaOverhang => ⟨"2010 ADA", "502.7",
+    "Parked vehicle projections against adjacent required accessible route strips",
+    "Route width selection, vehicle fit, moving traffic and other obstacles", "survey", 1, false⟩
   | .adaHeadroom => ⟨"2010 ADA", "502.5",
     "Lowest surveyed headroom across the van space, aisle and serving vehicle routes",
     "Route adequacy, moving obstructions and independent coverage verification", "um", 0, false⟩
@@ -797,7 +813,7 @@ def Rule.adaCountCheck (r : Rule) := r == .adaCount || r == .adaVanCount
 
 def Rule.adaBay : Rule → Bool
   | .adaWidths | .adaLength | .adaHeadroom | .adaAisleSide | .adaLayout
-  | .adaSignHeight | .adaSignContent => true
+  | .adaSignHeight | .adaSignContent | .adaSlope | .adaLevel | .adaFinish | .adaOpenings | .adaOverhang => true
   | _ => false
 
 def adaSpec (s : Spec) (f : Facts) : Spec :=
@@ -809,6 +825,15 @@ def adaSpec (s : Spec) (f : Facts) : Spec :=
   | .adaHeadroom => { s with limit := ADA.clearance si }
   | .adaSignHeight => { s with limit := ADA.aisle si }
   | _ => s
+
+def adaSurvey (f : Facts) (b : ADA.Bay) : Option ADA.Survey :=
+  match f.rule with
+  | .adaSlope => some (b.both ADA.Surface.grade)
+  | .adaLevel => some b.level
+  | .adaFinish => some (b.both ADA.Surface.finish)
+  | .adaOpenings => some (b.both (·.openings (f.unitBasis == some "SI")))
+  | .adaOverhang => some b.overhang
+  | _ => none
 
 def adaFacts (f : Facts) : Facts :=
   if !(f.rule.adaBay || f.rule.adaCountCheck) then f else
@@ -826,7 +851,8 @@ def adaFacts (f : Facts) : Facts :=
     | .adaAisleSide => b.passengerSide.map Bool.toNat
     | .adaLayout => ADA.layout b
     | .adaSignContent => ADA.signContent b
-    | _ => b.signHeightUm
+    | .adaSignHeight => b.signHeightUm
+    | _ => (adaSurvey f b).bind ADA.Survey.value
   let e := match f.rule with
     | .adaLength => b.lengthErrorUm
     | .adaHeadroom => b.clearanceErrorUm
@@ -1514,10 +1540,12 @@ def adaStop (f : Facts) : Option (Stop × String) := Id.run do
       if b.angled.isNone then return some (.missing, "Confirm whether the van parking is angled.")
     if f.rule == .adaHeadroom && b.van == some false then
       return some (.outside, "The federal vertical clearance check covers van parking.")
-    if f.rule == .adaWidths || f.rule == .adaHeadroom || f.rule == .adaSignHeight then
+    if f.rule == .adaWidths || f.rule == .adaHeadroom || f.rule == .adaSignHeight || f.rule == .adaOpenings then
       if f.unitBasis.isNone then return some (.missing, "Select a federal dimensional basis.")
       if !f.unitBasis.any (["US", "SI"].contains ·) then
         return some (.review, "Verify US or SI published dimensions.")
+    if adaSurvey f b == some .review then
+      return some (.review, "Resolve the survey uncertainty or the unsupported finish before deciding this condition.")
     if f.rule == .adaWidths && ADA.widthResult b (f.unitBasis == some "SI") == some .review then
       return some (.review, "The width intervals do not settle whether a paired layout works.")
     if f.rule == .adaLength && (b.stallLengthUm.isNone || b.twiceOffsetUm.isNone) then
@@ -1988,6 +2016,16 @@ def report (facts : Array Facts) : Except String Json := do
       let m := metadata.setObjVal! "requiredByUse" (toJson (ADA.requirements a))
       (m.setObjVal! "requiredTotal" (toJson (ADA.requirements a).total)).setObjVal!
         "shortages" (toJson (ADA.shortages a))
+      else metadata
+    let metadata := if f.rule == Rule.adaSlope && (gate f).isNone then
+      let b := f.adaBay.getD {}
+      let failed := fun (s : ADA.Surface) =>
+        let indexed : List (ADA.Facet × Nat) := (s.facets.getD []).zipIdx
+        (indexed.filter fun (fe : ADA.Facet × Nat) =>
+          fe.1.grade (s.riseErrorUm.getD 0) == ADA.Survey.failed).map
+            (fun (fe : ADA.Facet × Nat) => fe.2 + 1)
+      let m := metadata.setObjVal! "stallFailures" (toJson (failed (b.stallSurface.getD {})))
+      m.setObjVal! "aisleFailures" (toJson (failed (b.aisleSurface.getD {})))
       else metadata
     let metadata := if f.rule == Rule.adaWidths && (gate f).isNone then
       let si := f.unitBasis == some "SI"

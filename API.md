@@ -307,6 +307,11 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | adaLength | 2010 ADA | Aisle coverage at measured midpoint offset | um |
 | adaAisleSide | 2010 ADA | Passenger side at angled van space | match |
 | adaLayout | 2010 ADA | Markings, accessible route adjacency and traffic | layout |
+| adaSlope | 2010 ADA | Steepest grade of each stall and aisle survey triangle | survey |
+| adaLevel | 2010 ADA | Shared seam and changes in level | survey |
+| adaFinish | 2010 ADA | Documented noncarpet surface performance | survey |
+| adaOpenings | 2010 ADA | Rectangular opening size and orientation | survey |
+| adaOverhang | 2010 ADA | Parked vehicle intrusion into required route strips | survey |
 | adaHeadroom | 2010 ADA | Lowest van space, aisle and vehicle route clearance | um |
 | adaSignHeight | 2010 ADA | Sign bottom above local finish | um |
 | adaSignContent | 2010 ADA | Sign presence, symbol and applicable van legend | sign |
@@ -334,6 +339,19 @@ Use `twiceOffsetUm` for twice the absolute longitudinal midpoint offset.
 For headroom list `clearancesUm` for stall, aisle and all vehicle route
 volumes. `probeUm` is their minimum probe height. Use sitewide `siteTotal`
 for signage. Federal selectors have no Oregon permit-parking exclusion.
+
+For the [parking surface checks](Oregon/Building/README.md#parking-surfaces-and-route-protection),
+use `adaBay.stallSurface` and `adaBay.aisleSurface`. Supply `gridConfirmed`,
+`riseErrorUm` and a nonempty list of paired `facets` with exact positive
+`runXUm`, `runYUm` and absolute `riseXUm`, `riseYUm`. Include all absolute
+`seamOffsetsUm`, `seamErrorUm` and `noOtherSteps` on the bay for continuity.
+Finish checks use reviewed `nonCarpet`, `stable`, `firm` and `slipResistant`
+on each surface. Opening checks require `unitBasis`, `openingsConfirmed`,
+`slots` with `alongUm` and `acrossUm` relative to travel, and `slotErrorUm`
+for nonempty lists. For overhang provide `parkingConfirmed`, `gapErrorUm`
+and `twiceGapsUm` on the bay. Each signed integer is twice the larger
+of the two axis gaps for a vehicle and route pair. Negative means overlap.
+Lean derives the result from these fields and ignores scalar overrides.
 
 Use a [mechanicalRecord](Oregon/Building/README.md#hood-and-gas-test-records)
 with `recordRef` and `correctionConfirmed` for both 2025 OMSC errata checks.

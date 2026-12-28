@@ -86,7 +86,42 @@ theorem percentages (hospital therapy extra : Nat) :
     therapy ≤ 5 * ((therapy + 4) / 5) ∧ extra ≤ 50 * ((extra + 49) / 50) := by
   omega
 
+/-- Perpendicular legs of one surveyed right triangle. Horizontal runs are exact.
+    Rise bounds include the combined uncertainty of their endpoints. -/
+structure Facet where
+  runXUm : Nat
+  runYUm : Nat
+  riseXUm : Nat
+  riseYUm : Nat
+  deriving FromJson, ToJson
+
+structure Slot where
+  alongUm : Nat
+  acrossUm : Nat
+  deriving FromJson, ToJson
+
+structure Surface where
+  facets : Option (List Facet) := none
+  gridConfirmed : Option Bool := none
+  riseErrorUm : Option Nat := none
+  nonCarpet : Option Bool := none
+  stable : Option Bool := none
+  firm : Option Bool := none
+  slipResistant : Option Bool := none
+  openingsConfirmed : Option Bool := none
+  slots : Option (List Slot) := none
+  slotErrorUm : Option Nat := none
+  deriving FromJson, ToJson, Inhabited
+
 structure Bay where
+  stallSurface : Option Surface := none
+  aisleSurface : Option Surface := none
+  seamOffsetsUm : Option (List Nat) := none
+  seamErrorUm : Option Nat := none
+  noOtherSteps : Option Bool := none
+  parkingConfirmed : Option Bool := none
+  twiceGapsUm : Option (List Int) := none
+  gapErrorUm : Option Nat := none
   van : Option Bool := none
   angled : Option Bool := none
   passengerSide : Option Bool := none
@@ -176,6 +211,172 @@ def layout (b : Bay) : Option Nat := do
   let route ← b.routeAdjoins
   let overlap ← b.roadwayOverlap
   return (stall && marked && route && !overlap).toNat
+
+/-- An uncertain comparison must never become a definite shortfall. -/
+inductive Survey where
+  | met | failed | review | missing
+  deriving DecidableEq, Repr
+
+def Survey.combine (xs : List Survey) : Survey :=
+  if xs.isEmpty || xs.contains .missing then .missing
+  else if xs.contains .failed then .failed
+  else if xs.contains .review then .review else .met
+
+def Survey.value : Survey → Option Nat
+  | .met => some 1
+  | .failed => some 0
+  | _ => none
+
+def Survey.check (b : Bool) : Survey := if b then .met else .failed
+
+/-- Compare squared gradient magnitude against the square of the slope cap
+    without taking a root or rounding the two component slopes. -/
+def withinSlope (dx dy x y : Nat) : Bool :=
+  48^2 * ((x * dy)^2 + (y * dx)^2) ≤ (dx * dy)^2
+
+def Facet.grade (f : Facet) (e : Nat) : Survey :=
+  if f.runXUm == 0 || f.runYUm == 0 then .missing
+  else if withinSlope f.runXUm f.runYUm (f.riseXUm + e) (f.riseYUm + e) then .met
+  else if withinSlope f.runXUm f.runYUm (f.riseXUm - e) (f.riseYUm - e) then .review
+  else .failed
+
+theorem slope_mono {dx dy x y u v : Nat} (hx : x ≤ u) (hy : y ≤ v)
+    (ok : withinSlope dx dy u v = true) : withinSlope dx dy x y = true := by
+  simp only [withinSlope, decide_eq_true_eq] at *
+  exact Nat.le_trans (Nat.mul_le_mul_left _ (Nat.add_le_add
+    (Nat.pow_le_pow_left (Nat.mul_le_mul_right dy hx) _)
+    (Nat.pow_le_pow_left (Nat.mul_le_mul_right dx hy) _))) ok
+
+theorem grade_sound (f : Facet) (e x y : Nat)
+    (hx : x ≤ f.riseXUm + e) (hy : y ≤ f.riseYUm + e)
+    (lx : f.riseXUm ≤ x + e) (ly : f.riseYUm ≤ y + e) :
+    (f.grade e = .met → withinSlope f.runXUm f.runYUm x y = true) ∧
+    (f.grade e = .failed → withinSlope f.runXUm f.runYUm x y = false) := by
+  unfold Facet.grade
+  split
+  · simp
+  split
+  · rename_i h
+    exact ⟨fun _ => slope_mono hx hy h, by simp⟩
+  split
+  · simp
+  · rename_i h
+    constructor
+    · simp
+    · intro _
+      cases he : withinSlope f.runXUm f.runYUm x y
+      · rfl
+      · exact False.elim (h (slope_mono (by omega) (by omega) he))
+
+def Surface.validGrid (s : Surface) : Bool :=
+  s.gridConfirmed == some true && s.facets.any (fun fs =>
+    !fs.isEmpty && fs.length % 2 == 0 && fs.all (fun f => f.runXUm > 0 && f.runYUm > 0))
+
+def Surface.grade (s : Surface) : Survey :=
+  match s.validGrid, s.facets, s.riseErrorUm with
+  | true, some fs, some e => Survey.combine (fs.map (·.grade e))
+  | _, _, _ => .missing
+
+def Surface.finish (s : Surface) : Survey :=
+  match s.nonCarpet, s.stable, s.firm, s.slipResistant with
+  | some false, _, _, _ => .review
+  | some true, some a, some b, some c => .check (a && b && c)
+  | _, _, _, _ => .missing
+
+def Slot.result (s : Slot) (si : Bool) (e : Nat) : Survey :=
+  let cap := if si then 13000 else 12700
+  let small := min s.alongUm s.acrossUm
+  if small == 0 then .missing
+  else if small > cap + e || s.alongUm > s.acrossUm + 2*e then .failed
+  else if small + e ≤ cap && s.alongUm + 2*e ≤ s.acrossUm then .met
+  else .review
+
+def Surface.openings (s : Surface) (si : Bool) : Survey :=
+  match s.openingsConfirmed, s.slots, s.slotErrorUm with
+  | some true, some [], _ => .met
+  | some true, some slots, some e => Survey.combine (slots.map (·.result si e))
+  | _, _, _ => .missing
+
+def Bay.both (b : Bay) (test : Surface → Survey) : Survey :=
+  match b.stallSurface, b.aisleSurface with
+  | some s, some a => Survey.combine [test s, test a]
+  | _, _ => .missing
+
+def Bay.level (b : Bay) : Survey :=
+  match b.stallSurface, b.aisleSurface, b.seamOffsetsUm, b.seamErrorUm, b.noOtherSteps with
+  | some s, some a, some xs, some e, some clear =>
+    if !s.validGrid || !a.validGrid || xs.length < 2 then .missing
+    else if !clear || xs.any (· > e) then .failed
+    else if e == 0 then .met else .review
+  | _, _, _, _, _ => .missing
+
+/-- Twice the signed gap on the best separating axis, for each parked
+    vehicle and required route strip. Negative means overlap on both axes. -/
+def Bay.overhang (b : Bay) : Survey :=
+  match b.parkingConfirmed, b.twiceGapsUm, b.gapErrorUm with
+  | some true, some gaps, some e =>
+    let bound : Int := 2 * (e : Int)
+    Survey.combine (gaps.map fun g =>
+      if g ≥ bound then .met else if g < -bound then .failed else .review)
+  | _, _, _ => .missing
+
+theorem combine_met {xs : List Survey} (ok : Survey.combine xs = .met) :
+    xs ≠ [] ∧ ∀ x ∈ xs, x = .met := by
+  unfold Survey.combine at ok
+  split at ok
+  · contradiction
+  · rename_i complete
+    split at ok
+    · contradiction
+    · rename_i noFailure
+      split at ok
+      · contradiction
+      · rename_i noReview
+        simp at complete noFailure noReview
+        constructor
+        · exact complete.1
+        · intro x hx
+          cases x with
+          | met => rfl
+          | review => exact False.elim (noReview hx)
+          | missing => exact False.elim (complete.2 hx)
+          | failed => exact False.elim (noFailure hx)
+
+theorem slot_sound (s : Slot) (si : Bool) (e a b : Nat)
+    (a₁ : a ≤ s.alongUm + e) (a₂ : s.alongUm ≤ a + e)
+    (b₁ : b ≤ s.acrossUm + e) (b₂ : s.acrossUm ≤ b + e) :
+    let cap := if si then 13000 else 12700
+    (s.result si e = .met → min a b ≤ cap ∧ a ≤ b) ∧
+    (s.result si e = .failed → ¬(min a b ≤ cap ∧ a ≤ b)) := by
+  simp only [Slot.result, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq]
+  generalize (if si then 13000 else 12700 : Nat) = cap
+  split
+  · simp
+  split
+  · simp
+    omega
+  split
+  · simp
+    omega
+  · simp
+
+theorem overhang_met (b : Bay) (ok : b.overhang = .met) :
+    b.parkingConfirmed = some true ∧
+    ∃ gaps e, b.twiceGapsUm = some gaps ∧ b.gapErrorUm = some e ∧ gaps ≠ [] ∧
+      ∀ g ∈ gaps, 2 * (e : Int) ≤ g := by
+  unfold Bay.overhang at ok
+  split at ok
+  · rename_i gaps e hc hg he
+    have h := combine_met ok
+    refine ⟨hc, gaps, e, hg, he, ?_, ?_⟩
+    · intro empty
+      simp [empty] at h
+    · intro g mem
+      have met := h.2 _ (List.mem_map_of_mem mem)
+      split at met
+      · assumption
+      · split at met <;> contradiction
+  · contradiction
 
 end ADA
 end Oregon.Building
