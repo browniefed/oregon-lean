@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "sha256": "663d4c9401539940d2a4409a52b00cc3116d2c9a0eefda077347eb99b3ee9eb4",
+  "coverageConfirmed": true,
+  "disciplines": [
+    "architecture",
+    "structure",
+    "electrical",
+    "mechanical",
+    "plumbing",
+    "fire"
+  ],
+  "hydrogenRooms": {
+    "0000000000000000000020": {
+      "edition": "2025 OMSC",
+      "unitBasis": "SI",
+      "source": "Synthetic room and opening survey",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "roomConfirmed": true,
+      "facility": "repair",
+      "operation": "generation",
+      "method": "engineered",
+      "floorErrorUm2": 0,
+      "volumeErrorUm3": 0,
+      "approved": true,
+      "approvalRef": "Synthetic approval H-2"
+    }
+  }
+}

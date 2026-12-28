@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "sha256": "70ef777a30de921f3eb8de45c0c6baa562e08667af0622a124674de7142b9e09",
+  "coverageConfirmed": true,
+  "quantities": {
+    "0000000000000000000040": {
+      "rule": "highVoltageLighting",
+      "edition": "2026 OESC",
+      "source": "Synthetic high-voltage lighting review",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "floorAverageConfirmed": true,
+      "uncertainty": 0,
+      "reviewConfirmed": true,
+      "recordRef": "CTRL-1",
+      "groups": [
+        "A",
+        "B"
+      ]
+    }
+  },
+  "openings": {
+    "0000000000000000000050": {
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "uncertainty": 0,
+      "travelConfirmed": false,
+      "source": "Synthetic egress sweep S-2, panel schedule E-1 and occupancy summary",
+      "edition": "2026 OESC",
+      "unitBasis": "US",
+      "workspaceConfirmed": true,
+      "ratedAmps": 800,
+      "qualifyingDevices": true,
+      "excludedDwelling": false,
+      "entranceAndEgress": true,
+      "distanceErrorUm": 0,
+      "doorSection": "110.31(A)(4)",
+      "singleLeaf": true,
+      "recordConfirmed": true,
+      "osscVerified": true,
+      "recordRef": "DEV-1",
+      "personnelDoor": true
+    }
+  }
+}

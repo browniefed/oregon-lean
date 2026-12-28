@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "sha256": "dcee0a33a2c41adaa5f39255b19232b1a14bccbfbdbc011f79d0ec7be5eaf7ec",
+  "coverageConfirmed": true,
+  "disciplines": [
+    "architecture",
+    "structure",
+    "electrical",
+    "mechanical",
+    "plumbing",
+    "fire"
+  ],
+  "quantities": {
+    "0000000000000000000010": {
+      "rule": "roofLayerWeight",
+      "source": "synthetic quantity survey",
+      "scopeConfirmed": true,
+      "edition": "2025 OSSC (April 2026)",
+      "exceptionsCleared": true,
+      "layerBasisConfirmed": true,
+      "uncertainty": 0
+    }
+  }
+}

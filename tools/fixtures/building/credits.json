@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "sha256": "79905e09b123a4507f1ce0682d0b8f01d3abcb87821cc2a2bc5ff7cce678a415",
+  "coverageConfirmed": true,
+  "quantities": {
+    "0000000000000000000010": {
+      "rule": "energyCredits",
+      "source": "schedule",
+      "edition": "2025 OEESC",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "creditScheduleConfirmed": true,
+      "uncertainty": 0
+    }
+  }
+}

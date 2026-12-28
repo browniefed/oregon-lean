@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "coverageConfirmed": true,
+  "disciplines": [
+    "architecture",
+    "structure",
+    "electrical",
+    "mechanical",
+    "plumbing",
+    "fire"
+  ],
+  "sha256": "a59614c0948cf65e45361c861c90578ccad85cbcc11ee00d45630517a403887b",
+  "pipeProtection": {
+    "0000000000000000000010": {
+      "source": "Synthetic concealed copper pipe at a sole plate",
+      "edition": "2026 OPSC",
+      "unitBasis": "SI",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "discipline": "plumbing",
+      "pipeMaterial": "copper",
+      "member": "0000000000000000000020",
+      "plate": "0000000000000000000030",
+      "memberKind": "top",
+      "face": "+Y",
+      "concealed": true,
+      "projectionConfirmed": true,
+      "steelConfirmed": true,
+      "penetrationConfirmed": true,
+      "thicknessErrorNm": 0,
+      "edgeErrorUm": 0,
+      "extensionErrorUm": 0,
+      "exposedFace": true
+    }
+  }
+}

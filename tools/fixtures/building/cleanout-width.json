@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "sha256": "b589f6b9fabcc77eb908e14c31b4e7779affbdabefb175033ad26b5c7862ab0f",
+  "coverageConfirmed": true,
+  "disciplines": [
+    "architecture",
+    "structure",
+    "electrical",
+    "mechanical",
+    "plumbing",
+    "fire"
+  ],
+  "spaces": {
+    "0000000000000000000040": {
+      "rule": "cleanoutWidth",
+      "edition": "2026 OPSC",
+      "source": "fixture",
+      "widthAxis": "X",
+      "straightSurveyConfirmed": true,
+      "pdxLongTerm": false,
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "uncertainty": 0
+    }
+  }
+}

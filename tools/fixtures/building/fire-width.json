@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "sha256": "96081343adfc40978e7b0ca1635b5e5ecc169a61af1278ca918492d5af89a7ee",
+  "coverageConfirmed": true,
+  "disciplines": [
+    "architecture",
+    "structure",
+    "electrical",
+    "mechanical",
+    "plumbing",
+    "fire"
+  ],
+  "spaces": {
+    "0000000000000000000040": {
+      "rule": "fireRoadWidth",
+      "edition": "2025 OFC",
+      "source": "fixture",
+      "widthAxis": "X",
+      "straightSurveyConfirmed": true,
+      "pdxLongTerm": false,
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "uncertainty": 0
+    }
+  }
+}

@@ -7295,14 +7295,20 @@ class IFC(unittest.TestCase):
         self.manifest["sha256"] = hashlib.sha256(self.path.read_bytes()).hexdigest()
         return extract(self.path, self.manifest)
 
+    def test_ifc_register(self):
+        from building_coverage import AUDIT, inventory
+
+        self.assertEqual(inventory(), (AUDIT / "building-ifc.csv").read_text())
+
     @unittest.skipUnless(
         importlib.util.find_spec("pytest"), "install pytest for IFC EXPRESS validation"
     )
     def test_fixture_schema(self):
         import ifcopenshell
         import ifcopenshell.validate
+        from building_examples import examples
 
-        for path in sorted(DATA.glob("*.ifc")):
+        for path in [*sorted(DATA.glob("*.ifc")), *examples(self.path.parent)]:
             with self.subTest(model=path.name):
                 manifest = json.loads(path.with_suffix(".json").read_text())
                 self.assertEqual(

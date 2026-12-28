@@ -108,6 +108,42 @@ validation install `pytest` in the IFC environment and run
 Inspect all reported violations. Schema validation cannot establish that
 the export contains the building's actual obstructions.
 
+### IFC examples by rule
+
+The [IFC audit](../../audit/building-ifc.csv) maps every experimental
+rule to synthetic model reviews. Each column after the rule lists the
+manifests that produced that outcome. A manifest can appear in multiple
+columns if different subjects produced different results. The audit covers
+51 stored models with 57 manifests and 15 generated models. Each of the
+242 rules reaches at least one `conditionMet` or `conditionFailed`
+decision in Lean. Some examples rely on inspection records, product
+ratings and reviewer assertions. This audit measures execution of the
+registered rules. It cannot measure the percentage of each code covered,
+the correctness of a legal interpretation or real model quality.
+
+Use the [fixture directory](../../tools/fixtures/building) for names
+without a prefix. The filename before the first dot identifies the model.
+For example, pair `electrical.high-voltage.json` with `electrical.ifc`.
+For names under `extra/`, generate the additional model and manifest
+pairs in a new directory. The generator works on synthetic models in
+memory and leaves the checked-in examples alone.
+
+```sh
+dist/ifc-env/bin/python tools/building_examples.py dist/extra
+dist/ifc-env/bin/python tools/building_ifc.py dist/extra/curbless-test.ifc dist/extra/curbless-test.json --qualitative
+dist/ifc-env/bin/python tools/building_coverage.py > dist/building-ifc.csv
+diff -u audit/building-ifc.csv dist/building-ifc.csv
+```
+
+The [audit tool](../../tools/building_coverage.py) generates the extra
+models in a temporary directory automatically. The IFC suite compares the
+result with the checked-in audit and rejects any rule that only returns
+inapplicable, missing evidence or review. When adding a rule, include an
+IFC example, inspect the diff and update the audit. Retain independent
+boundary tests for missing evidence, uncertainty and exceptions.
+
+### Service clearance example
+
 The [fixture](../../tools/fixtures/building/service.ifc)
 contains EP-03, a rotated AHU-01 and duct D-104. The duct limits the panel
 strip to 800,000 µm. The HVAC strip is clear to the 2,000,000 µm probe limit.
