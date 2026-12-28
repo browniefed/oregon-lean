@@ -1,0 +1,160 @@
+{
+  "schema": 1,
+  "sha256": "5ec54678551c65852e0e7c9045b2b90875da518a2decd676c7247e7291edb2aa",
+  "coverageConfirmed": true,
+  "lightingReviews": {
+    "interior": {
+      "0000000000000000000030": {
+        "source": "PRIVATE-DESIGN",
+        "edition": "2025 OEESC",
+        "recordRef": "PRIVATE-LED",
+        "scopeConfirmed": true,
+        "exceptionsCleared": true,
+        "inventoryConfirmed": true,
+        "recordConfirmed": true,
+        "system": "0000000000000000000080",
+        "sections": [
+          "0000000000000000000030"
+        ],
+        "members": [
+          "0000000000000000000060",
+          "0000000000000000000061",
+          "0000000000000000000062",
+          "0000000000000000000063"
+        ],
+        "fixtures": {
+          "0000000000000000000060": {
+            "errors": {
+              "Input": 0,
+              "Flux": 0
+            }
+          },
+          "0000000000000000000061": {
+            "errors": {
+              "Input": 0,
+              "Flux": 0
+            }
+          },
+          "0000000000000000000062": {
+            "errors": {
+              "Input": 0,
+              "Flux": 0
+            }
+          },
+          "0000000000000000000063": {
+            "errors": {
+              "Input": 0,
+              "Flux": 0
+            }
+          }
+        },
+        "errors": {
+          "PreviousInput": 0
+        }
+      }
+    },
+    "exterior": {
+      "0000000000000000000040": {
+        "source": "PRIVATE-DESIGN",
+        "edition": "2025 OEESC",
+        "recordRef": "PRIVATE-LED",
+        "scopeConfirmed": true,
+        "exceptionsCleared": true,
+        "inventoryConfirmed": true,
+        "recordConfirmed": true,
+        "system": "0000000000000000000090",
+        "sections": [
+          "0000000000000000000040"
+        ],
+        "members": [
+          "0000000000000000000064"
+        ],
+        "fixtures": {
+          "0000000000000000000064": {
+            "errors": {
+              "Input": 0
+            },
+            "devices": [
+              "0000000000000000000070"
+            ]
+          }
+        },
+        "errors": {
+          "PreviousInput": 0,
+          "Allowance": 0
+        },
+        "allowanceVerified": true
+      }
+    },
+    "efficacy": {
+      "0000000000000000000030": {
+        "source": "PRIVATE-DESIGN",
+        "edition": "2025 OEESC",
+        "recordRef": "PRIVATE-LED",
+        "scopeConfirmed": true,
+        "exceptionsCleared": true,
+        "inventoryConfirmed": true,
+        "recordConfirmed": true,
+        "system": "0000000000000000000080",
+        "sections": [
+          "0000000000000000000030"
+        ],
+        "members": [
+          "0000000000000000000060",
+          "0000000000000000000061",
+          "0000000000000000000062",
+          "0000000000000000000063"
+        ],
+        "fixtures": {
+          "0000000000000000000060": {
+            "errors": {
+              "Input": 0,
+              "Flux": 0
+            },
+            "lamps": {}
+          },
+          "0000000000000000000061": {
+            "errors": {
+              "Input": 0,
+              "Flux": 0
+            },
+            "lamps": {}
+          },
+          "0000000000000000000062": {
+            "errors": {
+              "Input": 0,
+              "Flux": 0
+            },
+            "lamps": {
+              "0000000000000000000065": {
+                "errors": {
+                  "Input": 0,
+                  "Flux": 0
+                }
+              }
+            }
+          },
+          "0000000000000000000063": {
+            "errors": {
+              "Input": 0,
+              "Flux": 0
+            },
+            "lamps": {}
+          }
+        }
+      }
+    },
+    "area": {
+      "0000000000000000000030": {
+        "source": "PRIVATE-DESIGN",
+        "edition": "2025 OEESC",
+        "recordRef": "PRIVATE-LED",
+        "scopeConfirmed": true,
+        "exceptionsCleared": true,
+        "inventoryConfirmed": true,
+        "recordConfirmed": true,
+        "areaErrorUm2": 0
+      }
+    }
+  }
+}

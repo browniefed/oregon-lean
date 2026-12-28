@@ -118,7 +118,10 @@ class Building(unittest.TestCase):
             ("E301.5(b)", 5),
         ):
             self.assertEqual(energy[key]["page"], page)
-        for key in ("E301.2(b)", "E301.5(a)", "E301.6(a)", "E301.7(c)"):
+        for key, count in (("E301.5(a)", 6), ("E301.5(b)", 2)):
+            self.assertEqual(energy[key]["scope"], "partial")
+            self.assertEqual(len(energy[key]["rules"]), count)
+        for key in ("E301.2(b)", "E301.6(a)", "E301.7(c)"):
             self.assertEqual(energy[key]["scope"], "source-locator")
             self.assertTrue(energy[key]["gap"])
             self.assertEqual(energy[key]["rules"], [])
@@ -171,6 +174,177 @@ class Building(unittest.TestCase):
                         },
                     }
                 )
+        self.assertEqual(statuses(cases), expected)
+
+    def test_lighting(self):
+        outside = "inapplicable"
+        cases, expected = [], []
+
+        def point(n, error=0):
+            return {"value": n, "error": error}
+
+        good = {"permanent": True, "input": point(10000), "flux": point(500000)}
+        bad = dict(good, flux=point(499999), lamps=[])
+        base = {
+            "recordRef": "PRIVATE",
+            "recordConfirmed": True,
+            "inventoryConfirmed": True,
+            "work": "system",
+            "dwelling": True,
+            "exterior": False,
+            "createsSpace": False,
+            "previousInput": point(10000),
+            "allowanceClaim": False,
+            "fixtures": [good],
+        }
+
+        def add(rule, state, **updates):
+            cases.append(
+                {
+                    "rule": rule,
+                    "subject": "PRIVATE",
+                    "edition": "2025 OEESC",
+                    "unit": "determination",
+                    "evidenceRef": "PRIVATE",
+                    "coverageConfirmed": True,
+                    "exceptionsCleared": True,
+                    "scopeConfirmed": True,
+                    "measured": 1,
+                    "uncertainty": 0,
+                    "lightingReview": dict(base, **updates),
+                }
+            )
+            expected.append(state)
+
+        for value, error, status in [
+            (10000, 0, MET),
+            (9999, 0, FAIL),
+            (9999, 1, REVIEW),
+            (10001, 1, MET),
+        ]:
+            add("interiorLightingPower", status, previousInput=point(value, error))
+        for work, state in [
+            ("maintenance", outside),
+            ("luminaire", outside),
+            ("unknown", REVIEW),
+        ]:
+            add("interiorLightingPower", state, work=work)
+        add("interiorLightingPower", outside, createsSpace=True)
+        add("interiorLightingPower", MISSING, fixtures=[good, {}])
+        add(
+            "interiorLightingPower",
+            MISSING,
+            previousInput=point(1),
+            allowanceClaim=None,
+        )
+        add(
+            "interiorLightingPower",
+            MISSING,
+            previousInput=point(1),
+            allowanceClaim=True,
+            allowance=point(12000),
+        )
+        add(
+            "interiorLightingPower",
+            MET,
+            previousInput=point(1),
+            allowanceClaim=True,
+            allowanceVerified=True,
+            allowance=point(10000),
+        )
+        for value, error, state in [
+            (10000, 0, MET),
+            (9999, 1, REVIEW),
+            (9998, 1, FAIL),
+        ]:
+            add(
+                "exteriorLightingPower",
+                state,
+                exterior=True,
+                work="luminaire",
+                previousInput=point(9000),
+                allowanceClaim=True,
+                allowanceVerified=True,
+                usesBaseSite=False,
+                allowance=point(value, error),
+            )
+        add(
+            "exteriorLightingPower",
+            REVIEW,
+            exterior=True,
+            previousInput=point(9000),
+            allowanceClaim=True,
+            allowanceVerified=True,
+            usesBaseSite=True,
+            allowance=point(15000),
+        )
+        add(
+            "exteriorSiteAllowance",
+            FAIL,
+            exterior=True,
+            allowanceClaim=True,
+            usesBaseSite=True,
+        )
+        add("exteriorSiteAllowance", outside, exterior=True)
+        for value, state in [(True, MET), (False, FAIL), (None, MISSING)]:
+            add("newSpaceLighting", state, createsSpace=True, spaceVerified=value)
+            add(
+                "interiorLightingControls",
+                state,
+                changesControls=True,
+                controlsVerified=value,
+            )
+        for functions, state in [
+            (["B", "A", "C"], MET),
+            (["A"], FAIL),
+            (["A", "A"], MISSING),
+            (None, MISSING),
+        ]:
+            add(
+                "exteriorLightingControls",
+                state,
+                exterior=True,
+                existingFunctions=["A", "B"],
+                fixtures=[
+                    {"newOrReplacement": False},
+                    {"newOrReplacement": True, "functions": functions},
+                ],
+            )
+        add("dwellingEfficacy", FAIL, fixtures=[good, good, good, bad])
+        add("dwellingEfficacy", MET, fixtures=[good, dict(bad, permanent=False)])
+        add("dwellingEfficacy", outside, fixtures=[dict(bad, permanent=False)])
+        add("dwellingEfficacy", MISSING, inventoryConfirmed=False)
+        add("dwellingEfficacy", MISSING, fixtures=[dict(bad, lamps=None)])
+        add("dwellingEfficacy", REVIEW, fixtures=[dict(bad, flux=point(500000, 1))])
+        add("dwellingEfficacy", REVIEW, fixtures=[dict(bad, input=point(0))])
+        for value, error, state in [
+            (75000, 0, MET),
+            (74999, 0, FAIL),
+            (75000, 1, REVIEW),
+            (75001, 1, MET),
+        ]:
+            add(
+                "dwellingEfficacy",
+                state,
+                fixtures=[
+                    dict(
+                        bad,
+                        lamps=[
+                            {"input": point(1000), "flux": point(90000)},
+                            {"input": point(1000), "flux": point(value, error)},
+                        ],
+                    )
+                ],
+            )
+        for included, state in [(True, FAIL), (False, MET), (None, MISSING)]:
+            add(
+                "lightingArea",
+                state,
+                included=included,
+                buildingAreaMethod=True,
+                floorUm2=point(10000),
+            )
+        add("lightingArea", outside, buildingAreaMethod=False)
         self.assertEqual(statuses(cases), expected)
 
     def test_system_energy(self):
@@ -4969,7 +5143,7 @@ class Building(unittest.TestCase):
             registry = [
                 row for row in csv.DictReader(f) if row["status"] == "experimental"
             ]
-        self.assertEqual(len(registry), 198)
+        self.assertEqual(len(registry), 206)
         self.assertEqual(set(ADVICE), {r["rule"] for r in registry})
         examples = [{"rule": row["rule"], "subject": "inventory"} for row in registry]
         result = query({"action": "building", "facts": examples})
@@ -7718,6 +7892,70 @@ END-""",
         self.assertEqual(
             statuses(cases), [MET, REVIEW, FAIL, FAIL, MISSING, MISSING, MET, MISSING]
         )
+
+    def test_ifc_lighting(self):
+        path = DATA / "energy-lighting.ifc"
+        src = path.read_text()
+        self.manifest = json.loads(path.with_suffix(".json").read_text())
+        for qualitative in (True, False):
+            result = review(
+                path,
+                self.manifest,
+                qualitative=qualitative,
+                findings_only=not qualitative,
+            )
+            rows = result["findings"]
+            self.assertEqual(
+                [r["status"] for r in rows],
+                [FAIL, "inapplicable", MET, MET, MET, FAIL, FAIL, FAIL],
+            )
+            self.assertNotIn("PRIVATE", json.dumps(result))
+            self.assertNotIn(DUCT, json.dumps(result))
+            self.assertIn("efficacy", rows[6]["why"])
+            if qualitative:
+                self.assertNotRegex(
+                    json.dumps(result),
+                    r"proposedMilliW|failedFixtures|floorUm2|40000|39000|499000|lampCount",
+                )
+            else:
+                self.assertEqual(rows[0]["proposedMilliW"]["value"], 40000)
+                self.assertEqual(rows[0]["maximumUpperMilliW"], 39000)
+                self.assertEqual(rows[6]["failedFixtures"], [4])
+                self.assertEqual(rows[7]["floorUm2"]["value"], 200 * 10**12)
+        cases, expected = [], []
+
+        def check(index, status, old=None, new=None):
+            if old:
+                self.assertIn(old, src)
+            qs, _ = self.changed(src.replace(old, new) if old else src)
+            cases.append(qs[index])
+            expected.append(status)
+
+        check(0, MET, "IFCPOWERMEASURE(39.0)", "IFCPOWERMEASURE(40.0)")
+        check(0, MISSING, ".POWERUNIT.,$,.WATT.", ".POWERUNIT.,$,.LUMEN.")
+        check(0, REVIEW, "IFCPOWERMEASURE(39.0)", "IFCPOWERMEASURE(39.9999)")
+        check(
+            3,
+            REVIEW,
+            "'UsesBaseSite',$,IFCBOOLEAN(.F.)",
+            "'UsesBaseSite',$,IFCBOOLEAN(.T.)",
+        )
+        check(5, MET, "'PRIVATE-clock'", "'PRIVATE-dim,PRIVATE-clock'")
+        check(6, MET, "IFCLUMINOUSFLUXMEASURE(499.0)", "IFCLUMINOUSFLUXMEASURE(500.0)")
+        check(6, MISSING, "'LampCount',$,IFCINTEGER(1)", "'LampCount',$,IFCINTEGER(0)")
+        check(7, MET, "'Included',$,IFCBOOLEAN(.T.)", "'Included',$,IFCBOOLEAN(.F.)")
+        check(7, MISSING, "'Body','SweptSolid'", "'Body','Brep'")
+        check(6, MISSING, "(#60,#61,#62,#63),#30", "(#60,#61,#62),#30")
+        surveys = self.manifest["lightingReviews"]
+        surveys["interior"][DUCT]["members"].pop()
+        check(0, MISSING)
+        surveys["efficacy"][DUCT]["fixtures"][str(62).zfill(22)]["lamps"].clear()
+        check(6, MISSING)
+        next(iter(surveys["exterior"].values()))["fixtures"][str(64).zfill(22)][
+            "devices"
+        ].clear()
+        check(5, MISSING)
+        self.assertEqual(statuses(cases), expected)
 
     def test_ifc_system_energy(self):
         path = DATA / "energy-systems.ifc"

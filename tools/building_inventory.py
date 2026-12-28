@@ -82,11 +82,11 @@ ENERGY_TOPICS = {
     ),
     "E301.5(a)": (
         4,
-        "Continue onto page 5 for exterior lighting. Verify alteration scope, existing wattage, area allowances and controls.",
+        "Verify work classification, baseline and area allowance independently. Review new spaces and changed controls separately. Exterior rules continue on page 5.",
     ),
     "E301.5(b)": (
         5,
-        "Verify the complete permanent luminaire inventory, efficacy basis and dwelling floor area treatment.",
+        "Confirm dwelling scope, product data and inventory completeness. Reconcile individual floor exclusions with the entire building calculation.",
     ),
     "E301.6(a)": (
         5,

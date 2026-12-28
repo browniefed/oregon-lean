@@ -10,6 +10,7 @@ import Oregon.Building.ServiceAccess
 import Oregon.Building.Interfaces
 import Oregon.Building.Repair
 import Oregon.Building.EnergyHVAC
+import Oregon.Building.EnergyLighting
 import Oregon.Building.EnergySystems
 import Oregon.Building.Guard
 import Oregon.Building.Parking
@@ -68,6 +69,8 @@ inductive Rule where
   | parkingCount | parkingVanCount | parkingReservedCount
   | parkingAisleWidth | parkingAisleSide | parkingIntrusions
   | snowRepair | criticalRepair | gravityRetrofit | alteredCapacity
+  | interiorLightingPower | newSpaceLighting | interiorLightingControls | exteriorLightingPower
+  | exteriorSiteAllowance | exteriorLightingControls | dwellingEfficacy | lightingArea
   | energyDoorException | dataHVAC | computerPath | dedicatedPower | voltageDropBasis | outletException
   | outletControl | electricMonitoring | powerAlternative | dataPower | buildingMonitoring
   | packagedSupplemental | packagedFirstStage | packagedSelection | zoneShutoff | dwellingRecovery | sharedRecovery | radiantFootprint | radiantControls
@@ -599,6 +602,30 @@ def spec : Rule → Spec
     "Vertical clearance over a straight Yamhill commercial fire access route, customary basis",
     "Width, local modifications, special apparatus, turns and alternative approvals",
     "um", inches 162, false⟩
+  | .interiorLightingPower => ⟨"2025 OEESC", "E301.5(a)",
+    "Input power for an altered interior lighting system",
+    "Independent allowance calculation, new spaces and controls", "determination", 1, false⟩
+  | .newSpaceLighting => ⟨"2025 OEESC", "E301.5(a)",
+    "Review of lighting for a newly created interior space",
+    "Independent design calculations and control verification", "determination", 1, false⟩
+  | .interiorLightingControls => ⟨"2025 OEESC", "E301.5(a)",
+    "Review of changed interior lighting controls",
+    "Independent control design and commissioning tests", "determination", 1, false⟩
+  | .exteriorLightingPower => ⟨"2025 OEESC", "E301.5(a)",
+    "Input power for altered exterior lighting",
+    "Independent allowance calculation and control functions", "determination", 1, false⟩
+  | .exteriorSiteAllowance => ⟨"2025 OEESC", "E301.5(a)",
+    "Basis of the exterior lighting allowance claim",
+    "Independent calculation of the area allowance", "determination", 1, false⟩
+  | .exteriorLightingControls => ⟨"2025 OEESC", "E301.5(a)",
+    "Control functions on new and replacement exterior fixtures",
+    "Field performance and independent control classification", "determination", 1, false⟩
+  | .dwellingEfficacy => ⟨"2025 OEESC", "E301.5(b)",
+    "Efficacy of permanent fixtures in the reviewed dwelling unit",
+    "Product testing, installation verification and separate control checks", "determination", 1, false⟩
+  | .lightingArea => ⟨"2025 OEESC", "E301.5(b)",
+    "Dwelling area entry in the building area lighting calculation",
+    "Other spaces and the complete lighting power calculation", "determination", 1, false⟩
   | .energyDoorException => ⟨"2025 OEESC", "E301.3(f)",
     "Eligibility for the added dwelling or restricted door exception",
     "Base door rule, unchanged exceptions, egress and lock safety", "determination", 1, false⟩
@@ -792,6 +819,7 @@ structure Facts where
   probeUm : Option Nat := none
   adaFacility : Option ADA.Facility := none
   adaBay : Option ADA.Bay := none
+  lightingReview : Option EnergyLighting.Record := none
   energySystemReview : Option EnergySystems.Record := none
   energyHVACReview : Option EnergyHVAC.Record := none
   garageReview : Option Garage.Record := none
@@ -1193,6 +1221,24 @@ def adaFacts (f : Facts) : Facts :=
     | .adaSignHeight => b.signErrorUm
     | _ => some 0
   { f with measured := n, uncertainty := e }
+
+def Rule.lightingKind : Rule → Option EnergyLighting.Check
+  | .interiorLightingPower => some .interiorPower
+  | .newSpaceLighting => some .newSpace
+  | .interiorLightingControls => some .interiorControls
+  | .exteriorLightingPower => some .exteriorPower
+  | .exteriorSiteAllowance => some .siteAllowance
+  | .exteriorLightingControls => some .exteriorControls
+  | .dwellingEfficacy => some .efficacy
+  | .lightingArea => some .dwellingArea
+  | _ => none
+
+def lightingResult (f : Facts) : Option Equipment.Finding := do
+  EnergyLighting.evaluate (← f.rule.lightingKind) (← f.lightingReview)
+
+def lightingFacts (f : Facts) : Facts :=
+  if f.rule.lightingKind.isNone then f
+  else { f with measured := (lightingResult f).bind Equipment.Finding.value, uncertainty := some 0 }
 
 def Rule.energySystemKind : Rule → Option EnergySystems.Check
   | .energyDoorException => some .door
@@ -2313,6 +2359,19 @@ def adaStop (f : Facts) : Option (Stop × String) := Id.run do
     return some (.review, "Use values derived from the federal survey.")
   return none
 
+def lightingStop (f : Facts) : Option (Stop × String) := Id.run do
+  if f.rule.lightingKind.isNone then return none
+  if f.coverageConfirmed != some true then
+    return some (.missing, "Verify the complete lighting inventory.")
+  match lightingResult f with
+  | none => return some (.missing, "Complete the equipment, system and review evidence for this check.")
+  | some (.outside reason) => return some (.outside, reason)
+  | some (.review reason) => return some (.review, reason)
+  | some result =>
+    if result.value != f.measured || f.uncertainty != some 0 then
+      return some (.review, "Use the determination derived from the lighting evidence.")
+    return none
+
 def energySystemStop (f : Facts) : Option (Stop × String) := Id.run do
   if f.rule.energySystemKind.isNone then return none
   if f.coverageConfirmed != some true then
@@ -2786,6 +2845,7 @@ def preflight (f : Facts) : Option (Stop × String) :=
   else if f.exceptionsCleared != some true then
     some (.review, "Possible exception or alternate method.")
   else if (adaStop f).isSome then adaStop f
+  else if (lightingStop f).isSome then lightingStop f
   else if (energySystemStop f).isSome then energySystemStop f
   else if (energyHVACStop f).isSome then energyHVACStop f
   else if (garageStop f).isSome then garageStop f
@@ -2925,10 +2985,13 @@ def report (facts : Array Facts) : Except String Json := do
     let f := interfaceFacts (accessFacts (installationFacts (locationFacts (structureFacts f))))
     let f := garageFacts (repairFacts (hydrogenFacts (guardFacts (pitFacts (elevationFacts f)))))
     let f := energyHVACFacts f
+    let f := lightingFacts f
     let f := energySystemFacts f
     let (status, reason) := evaluate f
     let reason := if f.rule.energySystemKind.isSome && (status == conditionMet || status == conditionFailed) then
       ((energySystemResult f).map Equipment.Finding.reason).getD reason
+    else if f.rule.lightingKind.isSome && (status == conditionMet || status == conditionFailed) then
+      ((lightingResult f).map Equipment.Finding.reason).getD reason
     else if f.rule.energyHVACKind.isSome && (status == conditionMet || status == conditionFailed) then
       ((energyHVACResult f).map Equipment.Finding.reason).getD reason
     else if f.rule.garageKind.isSome && (status == conditionMet || status == conditionFailed) then
@@ -2953,7 +3016,7 @@ def report (facts : Array Facts) : Except String Json := do
       toJson (spec f.rule) else toJson (selectedSpec f)
     let hideSurvey := (f.rule.pipeCheck || f.rule == Rule.applianceService || f.rule.elevation ||
       f.rule.pitCheck || f.rule.guardCheck || f.rule.hydrogenCheck || f.rule.recordCheck ||
-      f.rule.energySystemKind.isSome || f.rule.energyHVACKind.isSome || f.rule.garageKind.isSome || f.rule.repairCheck || f.rule.interfaceKind.isSome || f.rule.serviceAccess || f.rule.installationCheck || f.rule.locationCheck || f.rule.structureCheck || f.rule.equipmentCheck || f.rule.exitDevice || f.rule.lightRecord || f.rule.adaBay || f.rule.adaCountCheck) && (gate f).isSome
+      f.rule.lightingKind.isSome || f.rule.energySystemKind.isSome || f.rule.energyHVACKind.isSome || f.rule.garageKind.isSome || f.rule.repairCheck || f.rule.interfaceKind.isSome || f.rule.serviceAccess || f.rule.installationCheck || f.rule.locationCheck || f.rule.structureCheck || f.rule.equipmentCheck || f.rule.exitDevice || f.rule.lightRecord || f.rule.adaBay || f.rule.adaCountCheck) && (gate f).isSome
     let metadata := if hideSurvey || ((f.rule.protection || f.rule.loftCheck || f.rule.pdxFire || f.rule.grade || f.rule == Rule.escapeOpenings) && (gate f).isSome) ||
         (cleanoutStop f).isSome || (f.rule.limited && (specialSpaceStop f).isSome) ||
         (f.rule == Rule.dedicatedHeight && (dedicatedStop f).isSome) ||
@@ -2964,6 +3027,12 @@ def report (facts : Array Facts) : Except String Json := do
         (f.rule == Rule.parkingAisleWidth && f.vanAisle.isNone) ||
         (f.rule.lotCheck && (f.lot.isNone || (parkingStop f).isSome)) then
       metadata.setObjVal! "limit" Json.null else metadata
+    let metadata := match f.rule.lightingKind, f.lightingReview with
+      | some k, some r =>
+        if status == conditionMet || status == conditionFailed then
+          metadata.setObjVal! "lighting" (EnergyLighting.metrics k r)
+        else metadata
+      | _, _ => metadata
     let metadata := match f.rule.energySystemKind, f.energySystemReview with
       | some k, some r =>
         if status == conditionMet || status == conditionFailed then

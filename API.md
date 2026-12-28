@@ -390,6 +390,14 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | parkingIntrusions | 2025 ORS | Count of intruding objects in one surveyed stall or aisle | objects |
 | parkingWidth | 2025 ORS | Accessible parking space width | um |
 | fireRoadWidth | 2025 OFC | Yamhill ordinary commercial access road width | um |
+| interiorLightingPower | 2025 OEESC | Input power for an altered interior lighting system | determination |
+| newSpaceLighting | 2025 OEESC | Review of lighting for a newly created interior space | determination |
+| interiorLightingControls | 2025 OEESC | Review of changed interior lighting controls | determination |
+| exteriorLightingPower | 2025 OEESC | Input power for altered exterior lighting | determination |
+| exteriorSiteAllowance | 2025 OEESC | Basis of the exterior lighting allowance claim | determination |
+| exteriorLightingControls | 2025 OEESC | Control functions on new and replacement exterior fixtures | determination |
+| dwellingEfficacy | 2025 OEESC | Efficacy of permanent fixtures in the reviewed dwelling unit | determination |
+| lightingArea | 2025 OEESC | Dwelling area entry in the building area lighting calculation | determination |
 | energyDoorException | 2025 OEESC | Eligibility for the added dwelling or restricted door exception | determination |
 | dataHVAC | 2025 OEESC | HVAC review path for a data center or qualifying computer room | determination |
 | computerPath | 2025 OEESC | Reliance on the excluded computer room path | determination |
@@ -422,6 +430,18 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | alteredCapacity | 2025 OSSC (April 2026) | Remaining gravity capacity after an alteration reduces an existing member's capacity | determination |
 | gravityLoad | 2025 OSSC (April 2026) | Proposed design gravity force on one existing element | N |
 | roofLayerWeight | 2025 OSSC (April 2026) | Second covering weight, exception cap only | milli-lb/ft2 |
+
+For [lighting alterations and efficacy](Oregon/Building/README.md#lighting-alterations-and-efficacy)
+use `lightingReview` from [EnergyLighting.lean](Oregon/Building/EnergyLighting.lean).
+The synthetic dwelling has a single permanent integrated fixture.
+Its rating fails the fixture check and it has no separate lamps.
+`buildingNotice` provides the reason, suggested change and citation.
+`buildingReport` also identifies the fixture by position. Direct callers
+must confirm the complete inventory and applicable review scope.
+
+```json
+{"action":"buildingNotice","facts":[{"rule":"dwellingEfficacy","subject":"Unit A","edition":"2025 OEESC","unit":"determination","evidenceRef":"Private survey","scopeConfirmed":true,"exceptionsCleared":true,"coverageConfirmed":true,"lightingReview":{"recordRef":"Private schedule","recordConfirmed":true,"inventoryConfirmed":true,"dwelling":true,"fixtures":[{"permanent":true,"input":{"value":10000,"error":0},"flux":{"value":499000,"error":0},"lamps":[]}]}}]}
+```
 
 For [energy systems and exceptions](Oregon/Building/README.md#energy-systems-and-exceptions)
 use `energySystemReview` from [EnergySystems.lean](Oregon/Building/EnergySystems.lean).

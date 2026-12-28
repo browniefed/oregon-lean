@@ -85,6 +85,16 @@ The two monitoring exceptions permit shared credits, also discussed in
 [Oregon training, slide 40](https://www.oregon.gov/bcd/codes-stand/Documents/25oeesc-codeupdatetraining.pdf#page=40).
 Verify other credit combinations separately.
 
+For the [lighting checks](README.md#lighting-alterations-and-efficacy),
+obtain a verified baseline, altered area boundary and project-specific
+lighting allowance. Confirm the applicable method and area classification
+with an authorized reviewer. Request separate determinations for new spaces
+under §9.2 and changed controls under §9.4.1.1. Record the applicable
+allowance references from §9.5.2.2 and Tables 9.5.2.1-1, 9.5.2.1-2 or
+9.4.2-2. Keep table contents out of review records. Verify fixture and lamp
+ratings against product data and check the dwelling exclusions against
+the complete building schedule.
+
 ## NEC verification
 
 On December 28, 2026 a local Codex review identified an issued 2026 NFPA 70

@@ -4,6 +4,14 @@ import csv
 from pathlib import Path
 
 ADVICE = {
+    "interiorLightingPower": "Reduce connected lighting power or document a qualifying allowance for the altered space.",
+    "newSpaceLighting": "Resolve the new space review findings and obtain a revised determination.",
+    "interiorLightingControls": "Correct the control sequence for the altered space and repeat the controls review.",
+    "exteriorLightingPower": "Reduce fixture input or document a qualifying area allowance without a general site amount.",
+    "exteriorSiteAllowance": "Remove the general site amount and recalculate the allowance for the altered area.",
+    "exteriorLightingControls": "Restore the missing functions on each affected fixture and retest the controls.",
+    "dwellingEfficacy": "Select a more efficient fixture or upgrade its lamps and verify the product ratings.",
+    "lightingArea": "Exclude the dwelling entry and recalculate the lighting allowance.",
     "energyDoorException": "Check the underlying door requirements and other exceptions with the reviewer. Preserve safe egress.",
     "dataHVAC": "Reconcile the rooms and shared loads, then verify the applicable HVAC path with the mechanical engineer.",
     "computerPath": "Revise the mechanical basis using the corrected Oregon adoption and repeat the system review.",
@@ -207,6 +215,14 @@ ADVICE = {
 # Written for a recipient who can consult the cited edition separately.
 # No interpolation of measurements, private reasons, limits or source excerpts.
 ISSUE = {
+    "interiorLightingPower": "The altered interior system draws more power than the supported limit allows.",
+    "newSpaceLighting": "The new space lighting review found a deficiency.",
+    "interiorLightingControls": "The interior controls review found a deficiency.",
+    "exteriorLightingPower": "The altered exterior system draws more power than the supported limit allows.",
+    "exteriorSiteAllowance": "The exterior calculation includes a general site allowance.",
+    "exteriorLightingControls": "A changed exterior fixture lacks a previous control function.",
+    "dwellingEfficacy": "A permanent fixture fails both efficacy routes.",
+    "lightingArea": "The lighting calculation counts dwelling floor area.",
     "energyDoorException": "Neither added door exception applies to the reviewed opening.",
     "dataHVAC": "The mechanical review used the wrong path or found a system deficiency.",
     "computerPath": "The submission relies on an excluded computer room path.",
@@ -589,6 +605,16 @@ INSTALLATION_CAUSES = {
 }
 
 
+LIGHTING_RULES = {
+    "interiorLightingPower",
+    "newSpaceLighting",
+    "interiorLightingControls",
+    "exteriorLightingPower",
+    "exteriorSiteAllowance",
+    "exteriorLightingControls",
+    "dwellingEfficacy",
+    "lightingArea",
+}
 ENERGY_SYSTEM_RULES = {
     "energyDoorException",
     "dataHVAC",
@@ -774,6 +800,9 @@ def explain(finding, item, sources, facts):
             f"The proposed load of {value} ± {error} N stays within the 5% increase "
             "even at the lowest supported existing load. Capacity needs a separate check."
         )
+    elif rule in LIGHTING_RULES:
+        result["why"] = failure_reason(rule, spec) if failed else finding["reason"]
+        result.update(spec["lighting"])
     elif rule in ENERGY_SYSTEM_RULES:
         result["why"] = failure_reason(rule, spec) if failed else finding["reason"]
         r = facts["energySystemReview"]

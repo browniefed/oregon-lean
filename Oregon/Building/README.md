@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 198 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 206 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and five additional checks on supplied facts. | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -2079,6 +2079,91 @@ E301.5(a) starts on page 4 and continues on page 5. Entries marked
 `partial` link to selected experimental rules. A `source-locator`
 is a reference for further review. Counts include parent headings and
 do not measure coverage of the underlying standards.
+
+### Lighting alterations and efficacy
+
+Run the [synthetic lighting model](../../tools/fixtures/building/energy-lighting.ifc)
+with its [manifest](../../tools/fixtures/building/energy-lighting.json).
+
+```sh
+dist/ifc-env/bin/python tools/building_ifc.py tools/fixtures/building/energy-lighting.ifc tools/fixtures/building/energy-lighting.json --qualitative
+```
+
+The example identifies increased interior power, lost exterior control
+functionality, a deficient permanent fixture and an incorrectly included
+floor area. The public notice contains original reasons, suggested actions
+and source links. Use `--findings-only` for the designer's power bounds,
+positions of deficient fixtures and measured floor area. The default
+diagnostic output includes private inputs and the extraction trace.
+
+[EnergyLighting.lean](EnergyLighting.lean) implements selected conditions
+in [E301.5(a)](https://www.oregon.gov/bcd/codes-stand/Documents/25oeesc.pdf#page=4)
+and [E301.5(b)](https://www.oregon.gov/bcd/codes-stand/Documents/25oeesc.pdf#page=5).
+Read the amendment markings and [Oregon training slides 37–39](https://www.oregon.gov/bcd/codes-stand/Documents/25oeesc-codeupdatetraining.pdf#page=37).
+The deleted percentage in the dwelling provision can survive PDF text
+extraction. All permanent fixtures must qualify in this check. No average
+can offset an individual deficiency.
+
+**IFC inputs.** In `lightingReviews`, use `interior`, `exterior`, `efficacy`
+or `area`, each keyed by IfcSpace GlobalId. Use the model hash and
+`coverageConfirmed` at the top level. Each space entry needs `source`,
+`edition` of `2025 OEESC`, `scopeConfirmed`, `exceptionsCleared`,
+`inventoryConfirmed`, `recordConfirmed` and `recordRef`. Match
+`RecordRef` (IfcIdentifier) in each occurrence review set. Use
+IfcPropertySingleValue with IfcBoolean decisions and IfcLabel choices.
+A reviewer must confirm the system boundary, occupancy, work category,
+separate determinations and completeness of the export. Unknown
+decisive facts block a positive determination.
+
+For the first three profiles, nominate one LIGHTING IfcDistributionSystem
+in `system` serving only this space in `sections`. List the GlobalIds of
+all directly assigned IfcLightFixture objects in `members` and key
+`fixtures` by the same IDs. Space containment must agree with the
+system inventory. Fixture numbers in the designer report start at one
+in sorted GlobalId order. Split, shared and nested systems require
+separate review.
+
+Provide quantities in `OregonLightingRatings` on the relevant system,
+fixture or lamp. Use IfcPowerMeasure in watts or kilowatts and
+IfcLuminousFluxMeasure in lumens or kilolumens with explicit IfcSIUnit.
+Match every rating by name in that object's `errors` map, in milliwatts
+or millilumens. Rounding expands the error bound. Lean compares opposite
+interval endpoints and sends unresolved comparisons to review.
+
+* **Alterations.** In `OregonLightingSystem` set `Exterior` and classify
+  `Work` as `maintenance`, `luminaire` for the qualifying retrofit or
+  `system`. Record the existing system total as `PreviousInput` and each
+  proposed fixture's `Input`. Include all retained loads. Set
+  `AllowanceClaim` and, when needed, provide the separately calculated
+  `Allowance` and manifest `allowanceVerified`. The comparison assumes
+  the system and altered area coincide. A power increase can qualify
+  through the verified allowance. The evaluator contains no base allowance tables.
+* **Interior.** Use `CreatesSpace` and `ChangesControls` to select
+  independent reviews. Report `SpaceVerified` for the new space
+  determination and `ControlsVerified` for changed controls. These
+  findings relay a reviewer's decisions. The existing-space power
+  comparison excludes new spaces and luminaire-only retrofits.
+* **Exterior.** Set `UsesBaseSite` for an allowance claim. The separate
+  allowance check flags an included site amount. Each
+  `OregonLightingFixture` record identifies `NewOrReplacement`. For each
+  changed fixture list `devices` matching the controllers or actuators
+  linked by IfcRelFlowControlElements. Compare the system's
+  `ExistingFunctions` with each fixture's `Functions` using distinct
+  comma-separated keys. An empty string records a verified empty set.
+  A reviewer confirms equivalent functionality and actual operation.
+* **Efficacy.** Confirm interior dwelling scope with `Exterior` and
+  `Dwelling`. Record `Permanent` on every fixture. For permanent ones
+  match `LampCount` (IfcInteger) with the `lamps` map and all aggregated
+  or nested IfcLamp children. An integrated fixture without separate lamps
+  needs an explicit zero and empty map. Provide `Input` and `Flux` for
+  lamps and for the whole fixture when relying on its rating. Either an
+  affirmative fixture result or qualifying ratings for every lamp suffice.
+  A failure requires both routes to be resolved.
+* **Area.** On a single unsubdivided rectangular space record
+  `BuildingAreaMethod`, `Dwelling` and `Included` in `OregonLightingArea`.
+  Supply `areaErrorUm2` in square micrometres. The adapter measures the
+  footprint and checks its recorded treatment. Reconcile the entire
+  floor schedule and allowance calculation independently.
 
 ### Energy systems and exceptions
 

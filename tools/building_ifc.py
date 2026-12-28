@@ -1266,6 +1266,247 @@ def distribution_system(space, system_id, kinds, expected, trace):
     return system, members, len(served)
 
 
+LIGHTING_PROFILES = {
+    "interior": (
+        "interiorLightingPower",
+        "newSpaceLighting",
+        "interiorLightingControls",
+    ),
+    "exterior": (
+        "exteriorLightingPower",
+        "exteriorSiteAllowance",
+        "exteriorLightingControls",
+    ),
+    "efficacy": ("dwellingEfficacy",),
+    "area": ("lightingArea",),
+}
+
+
+def lighting_ratings(obj, a, fields, trace):
+    """Explicit SI ratings, with absolute error in mW or millilumens."""
+    definition = occurrence_set(obj, "OregonLightingRatings", "IfcPropertySet")
+    values = named_values(definition.HasProperties)
+    errors = a["errors"]
+    require(
+        isinstance(errors, dict) and set(errors) == set(values) <= fields,
+        "reconcile lighting ratings",
+    )
+    readings = {}
+    for key, prop in values.items():
+        measure, kind, name = (
+            ("IfcLuminousFluxMeasure", "LUMINOUSFLUXUNIT", "LUMEN")
+            if key == "Flux"
+            else ("IfcPowerMeasure", "POWERUNIT", "WATT")
+        )
+        require(
+            prop.is_a("IfcPropertySingleValue")
+            and prop.NominalValue.is_a(measure)
+            and prop.Unit.is_a("IfcSIUnit")
+            and prop.Unit.UnitType == kind
+            and prop.Unit.Name == name
+            and prop.Unit.Prefix in (None, "KILO"),
+            "verify explicit lighting rating units",
+        )
+        value = Fraction(str(prop.NominalValue.wrappedValue)) * (
+            1000000 if prop.Unit.Prefix else 1000
+        )
+        require(value >= 0, "negative lighting rating")
+        readings[key[0].lower() + key[1:]] = energy_point(value, errors[key])
+        trace[key] = {"step": prop.id(), "unit": prop.Unit.id()}
+    return readings
+
+
+def lighting_functions(names):
+    # An explicit empty list denotes a verified absence of functions.
+    if names == "":
+        return []
+    fields = names.split(",")
+    require(
+        all(s.strip() and s.strip() == s for s in fields)
+        and len(set(fields)) == len(fields),
+        "verify distinct control function keys",
+    )
+    return fields
+
+
+def lighting_fixture(obj, a, ref, profile, trace):
+    fixture, _ = inspection_record(
+        obj,
+        "OregonLightingFixture",
+        ref,
+        {
+            "Permanent": "IfcBoolean",
+            "NewOrReplacement": "IfcBoolean",
+            "Functions": "IfcLabel",
+            "LampCount": "IfcInteger",
+        },
+        trace,
+    )
+    if profile == "exterior" and fixture.get("newOrReplacement") is True:
+        linked = outlet_link(obj, a, trace)
+        if "functions" in fixture:
+            fixture["functions"] = lighting_functions(fixture["functions"])
+            require(not fixture["functions"] or linked, "verify fixture controls")
+    else:
+        fixture.pop("functions", None)
+    if profile == "efficacy" and fixture.get("permanent") is False:
+        return fixture
+    if "errors" in a:
+        fixture.update(lighting_ratings(obj, a, {"Input", "Flux"}, trace))
+    if profile == "efficacy":
+        lamps = [
+            l
+            for rel in (*obj.IsDecomposedBy, *obj.IsNestedBy)
+            for l in rel.RelatedObjects
+        ]
+        expected = a["lamps"]
+        require(
+            fixture.get("lampCount") == len(lamps)
+            and isinstance(expected, dict)
+            and sorted(l.GlobalId for l in lamps) == sorted(expected)
+            and all(
+                l.is_a("IfcLamp") and len(l.Decomposes) + len(l.Nests) == 1
+                for l in lamps
+            ),
+            "verify the full fixture lamp inventory",
+        )
+        fixture["lamps"] = []
+        for lamp in sorted(lamps, key=lambda l: l.GlobalId):
+            detail = trace.setdefault("lamps", {}).setdefault(lamp.GlobalId, {})
+            rating = lighting_ratings(
+                lamp, expected[lamp.GlobalId], {"Input", "Flux"}, detail
+            )
+            require(set(rating) == {"input", "flux"}, "verify lamp power and flux")
+            fixture["lamps"].append(rating)
+    return fixture
+
+
+def lighting_survey(space, a, profile, scale, context, trace):
+    ref = a["recordRef"]
+    if profile == "area":
+        r, _ = inspection_record(
+            space,
+            "OregonLightingArea",
+            ref,
+            {
+                "Dwelling": "IfcBoolean",
+                "BuildingAreaMethod": "IfcBoolean",
+                "Included": "IfcBoolean",
+            },
+            trace,
+        )
+        _, _, _, _, w, d, _ = box(space, scale, context)
+        require(
+            not space.IsDecomposedBy and not space.IsNestedBy,
+            "check net lighting area and subdivisions",
+        )
+        r["floorUm2"] = energy_point(w * d, a["areaErrorUm2"])
+        return r
+    system, members, count = distribution_system(
+        space, a["system"], {"LIGHTING"}, a, trace
+    )
+    require(
+        count == 1
+        and a["sections"] == [space.GlobalId]
+        and isinstance(a["fixtures"], dict)
+        and sorted(a["fixtures"]) == sorted(a["members"])
+        and all(m.is_a("IfcLightFixture") for m in members),
+        "verify a single area with direct fixture membership",
+    )
+    # The served space and system are coextensive in this profile.
+    # A contained but unassigned light invalidates inventory confirmation.
+    contained = [
+        obj.GlobalId
+        for rel in space.ContainsElements
+        for obj in rel.RelatedElements
+        if obj.is_a("IfcLightFixture")
+    ]
+    require(
+        sorted(contained) == sorted(a["members"])
+        and all(len(obj.ContainedInStructure) == 1 for obj in members),
+        "reconcile space containment and lighting system membership",
+    )
+    fields = {
+        k: "IfcBoolean"
+        for k in (
+            "Exterior",
+            "Dwelling",
+            "AllowanceClaim",
+            "UsesBaseSite",
+            "CreatesSpace",
+            "SpaceVerified",
+            "ChangesControls",
+            "ControlsVerified",
+        )
+    }
+    fields.update(Work="IfcLabel", ExistingFunctions="IfcLabel")
+    r, _ = inspection_record(system, "OregonLightingSystem", ref, fields, trace)
+    if "existingFunctions" in r:
+        r["existingFunctions"] = lighting_functions(r["existingFunctions"])
+    if profile != "efficacy":
+        require(
+            r.get("exterior") is (profile == "exterior"),
+            "confirm interior or exterior scope",
+        )
+        r["allowanceVerified"] = a.get("allowanceVerified")
+        if "errors" in a:
+            r.update(lighting_ratings(system, a, {"PreviousInput", "Allowance"}, trace))
+    else:
+        require(r.get("exterior") is False, "verify dwelling interior")
+    r["fixtures"] = []
+    for member in sorted(members, key=lambda m: m.GlobalId):
+        guid = member.GlobalId
+        detail = trace.setdefault("fixtures", {}).setdefault(guid, {})
+        r["fixtures"].append(
+            lighting_fixture(member, a["fixtures"][guid], ref, profile, detail)
+        )
+    return r
+
+
+def lighting_reviews(entries, model, products, scale, context, confirmed):
+    facts, details = [], {}
+    require(
+        isinstance(entries, dict) and set(entries) <= LIGHTING_PROFILES.keys(),
+        "unknown lighting profile",
+    )
+    if entries:
+        ids = [s.GlobalId for s in model.by_type("IfcDistributionSystem")]
+        require(
+            all(ids)
+            and len(set(ids)) == len(ids)
+            and not set(ids).intersection(products),
+            "verify unique lighting system identifiers",
+        )
+    for profile, rules in LIGHTING_PROFILES.items():
+        if profile not in entries:
+            continue
+        group = entries[profile]
+        require(isinstance(group, dict) and group, "identify reviewed lighting spaces")
+        details[profile] = {}
+        for guid, a in sorted(group.items()):
+            space = products.get(guid)
+            require(
+                space is not None and space.is_a("IfcSpace") and isinstance(a, dict),
+                "verify lighting space",
+            )
+            trace = details[profile][guid] = {}
+            try:
+                r = lighting_survey(space, a, profile, scale, context, trace)
+            except VENTILATION_ERRORS as exc:
+                trace["problem"] = str(exc)
+                r = {}
+            r.update(
+                recordRef=a.get("recordRef"),
+                recordConfirmed=a.get("recordConfirmed"),
+                inventoryConfirmed=a.get("inventoryConfirmed"),
+            )
+            for rule in rules:
+                fact = base_fact(a, guid, rule, "determination", confirmed)
+                fact["lightingReview"] = r
+                facts.append(fact)
+    return facts, details
+
+
 SYSTEM_PROFILES = {
     "door": (
         "IfcDoor",
@@ -6488,6 +6729,7 @@ def extract(path, assertions):
         or rooms
         or assertions.get("adaFacilities")
         or assertions.get("adaAisles")
+        or assertions.get("lightingReviews")
         or assertions.get("energySystemReviews")
         or assertions.get("energyHVACReviews")
         or assertions.get("garageReviews")
@@ -6641,6 +6883,10 @@ def extract(path, assertions):
         assertions.get("energyHVACReviews", {}), model, by_id, scale, context, confirmed
     )
     facts.extend(energy)
+    lighting, lighting_details = lighting_reviews(
+        assertions.get("lightingReviews", {}), model, by_id, scale, context, confirmed
+    )
+    facts.extend(lighting)
     energy_systems, energy_system_details = energy_system_reviews(
         assertions.get("energySystemReviews", {}),
         model,
@@ -6830,6 +7076,7 @@ def extract(path, assertions):
         "sleepingLofts": loft_details,
         "mechanicalRecords": record_details,
         "equipmentReviews": inspection_details,
+        "lightingReviews": lighting_details,
         "energySystemReviews": energy_system_details,
         "energyHVACReviews": energy_details,
         "garageReviews": garage_details,
