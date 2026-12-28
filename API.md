@@ -311,6 +311,10 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | loftHeadroom | 2023 ORSC | Least finished height above the sleeping loft | um |
 | loftBelow | 2023 ORSC | Least clear height below the loft floor assembly | um |
 | loftRoomShare | 2023 ORSC | Single-loft room area exception | um2 |
+| serviceDisruption | 2025 OMSC | Access plans for inspection, service, repair and replacement | determination |
+| removalFit | 2025 OMSC | Fixed orientation of the largest appliance through a straight passage and opening | determination |
+| dwellingAccess | 2025 OMSC | Selected dwelling access alternative with the door open | determination |
+| atticElectrical | 2025 OMSC | Attic opening switch, controlled light, power outlet and electrical review | determination |
 | installationTerms | 2025 OMSC | Installation conditions and availability of instructions at inspection | determination |
 | garageSeparation | 2025 OMSC | One reviewed parking garage connection to a fuel appliance room | determination |
 | ignitionZone | 2025 OMSC | Ignition source in a classified area with open hazardous operations | determination |
@@ -554,6 +558,19 @@ the same loft scope and a top-level `ladder` object with `complete`,
 `angleErrorMilliDegrees`. For load capacity add `ratings` in the same rung
 order, `ratingUnit` (`g` or `milli-lb`) and `ratingsConfirmed`. Lean derives
 the comparison values from the survey.
+
+For [maintenance plans, removal and attic electrical checks](Oregon/Building/README.md#appliance-removal-maintenance-and-attic-lighting),
+use the [accessReview record](Oregon/Building/ServiceAccess.lean).
+All four checks use `determination`. The evaluator derives the result from
+the records. `removalFit` and `dwellingAccess` use an upright `path` and
+micrometres. In `atticElectrical`, `controls` has one row per switch. Each
+entry indexes `nearbyLights` from zero. In this example the switch at
+the opening controls the remote light. The nearby light has a different
+switch. An outlet alone cannot resolve the finding.
+
+```json
+{"action":"buildingNotice","facts":[{"rule":"atticElectrical","unit":"determination","edition":"2025 OMSC","subject":"Boiler A","evidenceRef":"Synthetic device survey","scopeConfirmed":true,"exceptionsCleared":true,"coverageConfirmed":true,"applianceLocation":"attic","accessReview":{"recordRef":"Review A","recordConfirmed":true,"electrical":{"locationsConfirmed":true,"connectionsConfirmed":true,"electricalReview":true,"nearbyLights":[true,false],"switchesAtOpening":[true,false],"nearbyOutlets":[true],"controls":[[1],[0]]}}}]}
+```
 
 For [installation checks](Oregon/Building/README.md#appliance-installation-and-combustibles)
 supply the [installationReview record](Oregon/Building/Installation.lean).

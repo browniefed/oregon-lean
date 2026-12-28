@@ -1151,6 +1151,316 @@ EQUIPMENT_FLAGS = {
 }
 
 
+ACCESS_RULES = ("serviceDisruption", "removalFit", "dwellingAccess", "atticElectrical")
+
+
+def access_plans(obj, refs, detail):
+    """Reconcile nominated plans with tasks actually assigned to this appliance."""
+    tasks = [
+        link.RelatingProcess
+        for link in obj.HasAssignments
+        if link.is_a("IfcRelAssignsToProcess")
+        and link.RelatingProcess.is_a("IfcTask")
+        and link.RelatingProcess.ObjectType == "ApplianceAccessPlan"
+    ]
+    require(
+        isinstance(refs, dict)
+        and tasks
+        and sorted(refs) == sorted(t.GlobalId for t in tasks),
+        "reconcile the assigned access tasks",
+    )
+    fields = dict.fromkeys(
+        (
+            "Feasible",
+            "DisablesRating",
+            "RemovesConstruction",
+            "RemovesAppliance",
+            "RemovesVenting",
+            "RemovesUnrelatedPipe",
+            "RemovesUnrelatedDuct",
+        ),
+        "IfcBoolean",
+    )
+    fields["Operation"] = "IfcLabel"
+    trace = detail["tasks"] = {}
+    plans = []
+    for task in sorted(tasks, key=lambda t: t.GlobalId):
+        step = trace[task.GlobalId] = {}
+        plan, _ = inspection_record(
+            task, "OregonAccessPlan", refs[task.GlobalId], fields, step
+        )
+        require(len(plan) == len(fields), "complete each work method assessment")
+        plans.append(plan)
+    return plans
+
+
+def access_space(products, key, role):
+    obj = products[key]
+    require(
+        obj.is_a("IfcSpace")
+        and obj.PredefinedType == "USERDEFINED"
+        and obj.ObjectType == role,
+        "verify the role of the nominated survey volume",
+    )
+    return obj
+
+
+def attic_devices(obj, a, products, detail):
+    """Only reviewed control edges qualify. Proximity is a field determination."""
+    opening = access_space(products, a["opening"], "ApplianceAccessOpening")
+    devices = {
+        key: d
+        for key, d in products.items()
+        if d.is_a("IfcSwitchingDevice")
+        or d.is_a("IfcLightFixture")
+        or d.is_a("IfcOutlet")
+    }
+    refs = a["deviceRefs"]
+    require(
+        isinstance(refs, dict) and devices.keys() == refs.keys(),
+        "reconcile the electrical inventory",
+    )
+    trace = detail["devices"] = {}
+    lights, switches, outlets = {}, {}, []
+    for key, d in sorted(devices.items()):
+        step = trace[key] = {}
+        switch = d.is_a("IfcSwitchingDevice")
+        field = "AtOpening" if switch else "NearAppliance"
+        record, _ = inspection_record(
+            d,
+            "OregonAtticDevice",
+            refs[key],
+            {
+                field: "IfcBoolean",
+                "ApplianceId": "IfcIdentifier",
+                "OpeningId": "IfcIdentifier",
+            },
+            step,
+        )
+        require(
+            record["applianceId"] == obj.GlobalId
+            and record["openingId"] == opening.GlobalId,
+            "device location review names another appliance or opening",
+        )
+        if switch:
+            if record["atOpening"]:
+                require(
+                    d.PredefinedType
+                    in (
+                        "TOGGLESWITCH",
+                        "DIMMERSWITCH",
+                        "MOMENTARYSWITCH",
+                        "SELECTORSWITCH",
+                    ),
+                    "verify the opening switch type",
+                )
+            switches[key] = record["atOpening"]
+        elif d.is_a("IfcLightFixture"):
+            lights[key] = record["nearAppliance"]
+        else:
+            require(
+                d.PredefinedType not in (None, "USERDEFINED", "NOTDEFINED"),
+                "classify the outlet",
+            )
+            if d.PredefinedType == "POWEROUTLET":
+                outlets.append(record["nearAppliance"])
+    indices = {key: i for i, key in enumerate(lights)}
+    links = []
+    for key in switches:
+        switch = devices[key]
+        require(
+            not any(r.Name == "ControlsLuminaire" for r in switch.ConnectedFrom),
+            "verify the control edge direction",
+        )
+        controls = [r for r in switch.ConnectedTo if r.Name == "ControlsLuminaire"]
+        links.append([indices[r.RelatedElement.GlobalId] for r in controls])
+        trace[key]["controls"] = [r.GlobalId for r in controls]
+    return {
+        "nearbyOutlets": outlets,
+        "nearbyLights": list(lights.values()),
+        "switchesAtOpening": list(switches.values()),
+        "controls": links,
+    }
+
+
+def removal_path(guid, a, products, boxes, scale, context, detail, dwelling):
+    """One straight, centered, fixed-orientation route to a clear door or hatch."""
+    location = a["applianceLocation"]
+    passage = access_space(products, a["route"], ROUTE_TYPES[location])
+    aperture = access_space(products, a["opening"], "ApplianceAccessOpening")
+    route = transverse_box(passage, a["widthAxis"], scale, context)
+    opening = box(aperture, scale, context)
+    require(
+        not list(intrusions(route, boxes)) and not list(intrusions(opening, boxes)),
+        "resurvey an unobstructed route and opening",
+    )
+    _, _, _, t, w, d, h = route
+    x, y, z, bw, bd, bh = local_box(route, boxes[guid])
+    require(
+        x == 0 and 2 * abs(y) == d + bd and z < h and z + bh > 0,
+        "center the route at the appliance and verify its endpoint",
+    )
+    ox, oy, oz, ow, od, oh = local_box(route, opening)
+    require(
+        ox == 0 and y * oy < 0 and 2 * abs(oy) == d + od,
+        "align the opening with the far end of the passage",
+    )
+    horizontal = a["plane"] == "XY"
+    if horizontal:
+        require(
+            not dwelling and (oz + oh == 0 or oz == h),
+            "confirm a horizontal hatch at the route datum",
+        )
+        # Survey the space directly above a floor hatch or below a ceiling
+        # hatch as well as the aperture through the slab itself.
+        transfer = (opening[0], opening[1], route[2], t, ow, od, h)
+        require(
+            not list(intrusions(transfer, boxes)), "verify transfer space at the hatch"
+        )
+    else:
+        plane = "YZ" if (opening[3] - t) % 2 else "XZ"
+        require(
+            a["plane"] == plane and oz == 0,
+            "verify the vertical clear plane and common sill",
+        )
+    dims = {
+        "bodyWidthUm": bw,
+        "bodyDepthUm": bd,
+        "bodyHeightUm": bh,
+        "routeWidthUm": w,
+        "routeHeightUm": h,
+        "openingWidthUm": ow,
+        "openingOtherUm": od if horizontal else oh,
+    }
+    if dwelling:
+        floor = a["floor"]
+        require(
+            products[floor].is_a("IfcSlab") and z == 0,
+            "confirm a floor-mounted unit and supporting slab",
+        )
+        service_profile(route, boxes, guid, a["serviceFace"], floor, detail)
+        dims.update(serviceDepthUm=d, serviceHeightUm=h)
+    error = a["errorUm"]
+    require(type(error) is int and error >= 0, "supply the combined comparison error")
+    # All lengths are rounded down. The difference of two discarded
+    # fractional parts is strictly less than one micrometre in magnitude.
+    rounding = int(any(n != int(n) for n in dims.values()))
+    detail.update(
+        route=passage.GlobalId,
+        opening=aperture.GlobalId,
+        roundingUm=rounding,
+        dimensionsUm={k: str(v) for k, v in dims.items()},
+    )
+    result = {k: int(v) for k, v in dims.items()}
+    result.update(openingHorizontal=horizontal, errorUm=error + rounding)
+    return result
+
+
+def access_reviews(entries, products, boxes, scale, context, confirmed, surveyed):
+    facts, details = [], {}
+    fields = dict.fromkeys(
+        (
+            "AlternativesComplete",
+            "LocationsConfirmed",
+            "ConnectionsConfirmed",
+            "ElectricalReview",
+            "LargestConfirmed",
+            "OrientationConfirmed",
+            "TransferConfirmed",
+            "DwellingEligible",
+            "AccessOpen",
+            "Level",
+            "ServiceSideConfirmed",
+        ),
+        "IfcBoolean",
+    )
+    fields.update(OpeningId="IfcIdentifier", RouteId="IfcIdentifier")
+    for guid, a in sorted(entries.items()):
+        require(
+            guid in products and products[guid].is_a("IfcDistributionElement"),
+            "identify the mechanical component under review",
+        )
+        obj = products[guid]
+        rules = a.get("checks")
+        require(
+            isinstance(rules, list)
+            and rules
+            and len(set(rules)) == len(rules)
+            and set(rules) <= set(ACCESS_RULES),
+            "select each applicable service access check once",
+        )
+        trace = details[guid] = {}
+        fields_ok = confirmed and a.get("inventoryConfirmed") is True
+        try:
+            review, _ = inspection_record(
+                obj, "OregonAccessReview", a.get("recordRef"), fields, trace
+            )
+        except (KeyError, ValueError, TypeError, AttributeError, IndexError) as exc:
+            fields_ok = False
+            trace["problem"] = str(exc)
+            review = {}
+        for rule in rules:
+            detail = trace[rule] = {}
+            covered = fields_ok
+            record = {
+                "recordRef": a.get("recordRef"),
+                "recordConfirmed": a.get("recordConfirmed"),
+            }
+            try:
+                if rule == "serviceDisruption":
+                    record["plans"] = access_plans(obj, a["taskRefs"], detail)
+                    record["alternativesComplete"] = review.get("alternativesComplete")
+                elif rule == "atticElectrical":
+                    if a.get("applianceLocation") == "attic":
+                        require(
+                            review["openingId"] == a["opening"],
+                            "verify the reviewed passage opening",
+                        )
+                        e = attic_devices(obj, a, products, detail)
+                        for key in (
+                            "locationsConfirmed",
+                            "connectionsConfirmed",
+                            "electricalReview",
+                        ):
+                            e[key] = review.get(key)
+                        record["electrical"] = e
+                else:
+                    dwelling = rule == "dwellingAccess"
+                    if dwelling:
+                        record["dwellingEligible"] = review.get("dwellingEligible")
+                    if not dwelling or record["dwellingEligible"] is True:
+                        require(surveyed, "complete the coordinated obstruction survey")
+                        require(
+                            review["openingId"] == a["opening"]
+                            and review["routeId"] == a["route"],
+                            "verify the reviewed opening and passage",
+                        )
+                        path = removal_path(
+                            guid, a, products, boxes, scale, context, detail, dwelling
+                        )
+                        for key in (
+                            "largestConfirmed",
+                            "orientationConfirmed",
+                            "transferConfirmed",
+                            "accessOpen",
+                            "level",
+                            "serviceSideConfirmed",
+                        ):
+                            path[key] = review.get(key)
+                        record["path"] = path
+            except (KeyError, ValueError, TypeError, AttributeError, IndexError) as exc:
+                detail["problem"] = str(exc)
+                covered = False
+            fact = base_fact(a, guid, rule, "determination", covered)
+            fact.update(
+                accessReview=record,
+                applianceLocation=a.get("applianceLocation"),
+                unitBasis=a.get("unitBasis"),
+            )
+            facts.append(fact)
+    return facts, details
+
+
 INSTALLATION_RULES = (
     "installationTerms",
     "garageSeparation",
@@ -5025,6 +5335,7 @@ def extract(path, assertions):
         or rooms
         or assertions.get("adaFacilities")
         or assertions.get("adaAisles")
+        or assertions.get("accessReviews")
         or assertions.get("installationReviews")
         or assertions.get("locationReviews")
         or assertions.get("structureReviews")
@@ -5160,6 +5471,16 @@ def extract(path, assertions):
         assertions.get("mechanicalRecords", {}), model, by_id, surveyed
     )
     facts.extend(records)
+    maintenance, access_details = access_reviews(
+        assertions.get("accessReviews", {}),
+        by_id,
+        boxes,
+        scale,
+        context,
+        confirmed,
+        surveyed,
+    )
+    facts.extend(maintenance)
     installations, installation_details = installation_reviews(
         assertions.get("installationReviews", {}), by_id, boxes, confirmed, surveyed
     )
@@ -5322,6 +5643,7 @@ def extract(path, assertions):
         "sleepingLofts": loft_details,
         "mechanicalRecords": record_details,
         "equipmentReviews": inspection_details,
+        "accessReviews": access_details,
         "installationReviews": installation_details,
         "locationReviews": location_details,
         "structureReviews": structure_details,

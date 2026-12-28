@@ -4,6 +4,10 @@ import csv
 from pathlib import Path
 
 ADVICE = {
+    "serviceDisruption": "Revise the access method or equipment location to preserve rated assemblies, permanent work and unrelated systems.",
+    "removalFit": "Enlarge the limiting clear dimension or verify an alternative removal plan for the largest unit.",
+    "dwellingAccess": "Revise the open-door work area and removal route or check the ordinary room requirements.",
+    "atticElectrical": "Verify an opening switch controls a light near the appliance, provide a nearby power outlet and resolve the electrical findings.",
     "installationTerms": "Resolve the flagged installation conditions and make the current instructions available to the inspector.",
     "garageSeparation": "Have the designer review the vestibule layout or verify ignition elevation for the single-door option.",
     "ignitionZone": "Relocate the ignition source outside the affected area and verify the new location with the hazard reviewer.",
@@ -170,6 +174,10 @@ ADVICE = {
 # Written for a recipient who can consult the cited edition separately.
 # No interpolation of measurements, private reasons, limits or source excerpts.
 ISSUE = {
+    "serviceDisruption": "A required maintenance activity lacks an acceptable access plan.",
+    "removalFit": "The chosen removal profile cannot fit through the surveyed access path.",
+    "dwellingAccess": "The proposed arrangement misses a condition of the dwelling exception.",
+    "atticElectrical": "The reviewed attic lighting, outlet or electrical arrangement is deficient.",
     "installationTerms": "The installation review found an unmet condition or missing site instructions.",
     "garageSeparation": "The garage connection lacks a verified separation arrangement.",
     "ignitionZone": "The equipment introduces an ignition source into a restricted operation.",
@@ -431,6 +439,34 @@ SUPPORT_CAUSES = {
 }
 
 
+ACCESS_CAUSES = {
+    "infeasible": "A proposed method is impractical.",
+    "rating": "A proposed method compromises fire resistance.",
+    "permanent": "A proposed method removes permanent construction.",
+    "appliance": "A proposed method removes another appliance.",
+    "venting": "A proposed method removes venting.",
+    "pipe": "A proposed method removes unrelated piping.",
+    "duct": "A proposed method removes unrelated ductwork.",
+    "passage width": "The unit is too wide for the passage.",
+    "passage height": "The unit is too tall for the passage.",
+    "opening width": "The unit is too wide for the opening.",
+    "opening height": "The unit is too tall for the opening.",
+    "hatch depth": "The unit is too deep for the hatch.",
+    "dwelling passage width": "The dwelling passage is too narrow.",
+    "dwelling opening width": "The dwelling opening is too narrow.",
+    "open-door working depth": "The open-door working area is too shallow.",
+    "open-door working height": "The open-door working area lacks headroom.",
+    "level": "The working surface is not level.",
+    "inspection": "The inspector cannot reach the equipment under the reviewed plans.",
+    "service": "The reviewed plans do not allow routine service without disruption.",
+    "repair": "The reviewed plans do not allow repair without disruption.",
+    "replacement": "The reviewed plans do not allow replacement without disruption.",
+    "light": "No verified switch at the opening controls a nearby light.",
+    "outlet": "There is no qualifying power outlet near the appliance.",
+    "electrical": "The electrical reviewer recorded a deficiency.",
+}
+
+
 INSTALLATION_CAUSES = {
     "approval": "The installation conflicts with its approval.",
     "listing": "The installation conflicts with the equipment listing.",
@@ -447,6 +483,10 @@ INSTALLATION_CAUSES = {
 
 def failure_reason(rule, spec):
     # Never echo unknown codes or free-form review notes.
+    if rule in ("serviceDisruption", "atticElectrical", "removalFit", "dwellingAccess"):
+        issues = spec.get("accessIssues", [])
+        if issues and all(issue in ACCESS_CAUSES for issue in issues):
+            return " ".join(ACCESS_CAUSES[issue] for issue in issues)
     if rule in ("installationTerms", "areaMarking", "hydrogenInstallation"):
         issues = spec.get("installationIssues", [])
         if issues and all(issue in INSTALLATION_CAUSES for issue in issues):
@@ -458,6 +498,19 @@ def failure_reason(rule, spec):
     return ISSUE[rule]
 
 
+def failure_advice(rule, spec):
+    if rule == "atticElectrical":
+        fixes = {
+            "light": "Have the electrician connect the opening switch to a nearby light and verify operation.",
+            "outlet": "Have the electrician provide a qualifying power outlet near the appliance.",
+            "electrical": "Resolve the documented electrical deficiency and repeat the electrical review.",
+        }
+        issues = spec.get("accessIssues", [])
+        if issues and all(issue in fixes for issue in issues):
+            return " ".join(fixes[issue] for issue in issues)
+    return ADVICE[rule]
+
+
 def notice(finding, item, sources):
     """Build a fresh notice without touching the raw facts or quantitative report."""
     result = header(finding, item, sources)
@@ -466,7 +519,7 @@ def notice(finding, item, sources):
         result["checkScope"] = NOTICE_SCOPE[rule]
     if status == "conditionFailed":
         result["why"] = failure_reason(rule, finding["spec"])
-        result["nextStep"] = ADVICE[rule]
+        result["nextStep"] = failure_advice(rule, finding["spec"])
         if rule == "adaLength":
             result["nextStep"] = (
                 "Extend or realign the aisle to cover both ends of the stall."
@@ -622,6 +675,10 @@ def explain(finding, item, sources, facts):
         "trussLoad",
         "coldFormedCut",
         "steelAlteration",
+        "serviceDisruption",
+        "removalFit",
+        "dwellingAccess",
+        "atticElectrical",
         "installationTerms",
         "garageSeparation",
         "ignitionZone",
@@ -639,6 +696,23 @@ def explain(finding, item, sources, facts):
         "careAppliance",
     ]:
         result["why"] = finding["reason"]
+        if rule == "serviceDisruption" and failed:
+            result["why"] = failure_reason(rule, spec)
+        if rule in ("removalFit", "dwellingAccess") and failed:
+            result["why"] = failure_reason(rule, spec)
+            if spec.get("deficits"):
+                result["corrections"] = [
+                    {
+                        "dimension": d["title"],
+                        "measured": quantity(d["actual"], "um"),
+                        "target": quantity(d["required"] + spec["errorUm"], "um"),
+                        "increase": quantity(
+                            d["required"] + spec["errorUm"] - d["actual"], "um"
+                        ),
+                    }
+                    for d in spec["deficits"]
+                    if d["title"] in ACCESS_CAUSES
+                ]
         if rule == "combustionSource" and failed:
             result["failedIntakes"] = spec["failedIntakes"]
         if rule == "trussLoad":
@@ -1145,7 +1219,7 @@ def explain(finding, item, sources, facts):
             else:
                 result["change"] = "Reduce uncertainty before selecting a target."
     if failed:
-        result["nextStep"] = ADVICE[rule]
+        result["nextStep"] = failure_advice(rule, spec)
     return result
 
 

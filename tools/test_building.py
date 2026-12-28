@@ -1275,6 +1275,161 @@ class Building(unittest.TestCase):
         )["findings"][0]
         self.assertEqual(report["change"], "Increase by 0.01412 mm")
 
+    def test_service_access(self):
+        cases, expected = [], []
+
+        def add(rule, status, location="attic", basis="SI", **kw):
+            record = {"recordRef": "PRIVATE-REVIEW", "recordConfirmed": True}
+            record.update(kw)
+            cases.append(
+                {
+                    "subject": "PRIVATE-EQUIPMENT",
+                    "evidenceRef": "PRIVATE-SOURCE",
+                    "edition": "2025 OMSC",
+                    "scopeConfirmed": True,
+                    "exceptionsCleared": True,
+                    "coverageConfirmed": True,
+                    "unit": "determination",
+                    "rule": rule,
+                    "unitBasis": basis,
+                    "applianceLocation": location,
+                    "measured": 1,
+                    "uncertainty": 0,
+                    "accessReview": record,
+                }
+            )
+            expected.append(status)
+
+        plans = [
+            {
+                "operation": op,
+                "feasible": True,
+                "disablesRating": False,
+                "removesConstruction": False,
+                "removesAppliance": False,
+                "removesVenting": False,
+                "removesUnrelatedPipe": False,
+                "removesUnrelatedDuct": False,
+            }
+            for op in ["inspection", "service", "repair", "replacement"]
+        ]
+        add("serviceDisruption", MET, plans=plans)
+        add("serviceDisruption", MISSING, plans=plans[1:], alternativesComplete=True)
+        add(
+            "serviceDisruption",
+            MISSING,
+            plans=plans + [dict(plans[0], operation="PRIVATE")],
+        )
+        for key in list(plans[0])[1:]:
+            rejected = plans[:3] + [dict(plans[3], **{key: key != "feasible"})]
+            add("serviceDisruption", FAIL, plans=rejected, alternativesComplete=True)
+            add("serviceDisruption", REVIEW, plans=rejected)
+            add(
+                "serviceDisruption",
+                MET,
+                plans=rejected + [plans[3]],
+                alternativesComplete=True,
+            )
+
+        def electrical(status, **kw):
+            e = {
+                "locationsConfirmed": True,
+                "connectionsConfirmed": True,
+                "electricalReview": True,
+                "nearbyLights": [True, False],
+                "switchesAtOpening": [True, False],
+                "controls": [[0], [1]],
+                "nearbyOutlets": [True],
+            }
+            e.update(kw)
+            add("atticElectrical", status, electrical=e)
+
+        electrical(MET)
+        electrical(FAIL, controls=[[1], [0]])
+        electrical(MET, controls=[[1, 0], []])
+        electrical(FAIL, nearbyOutlets=[])
+        electrical(FAIL, nearbyLights=[], controls=[[], []])
+        electrical(FAIL, electricalReview=False)
+        electrical(MISSING, controls=[[5], []])
+        electrical(MISSING, controls=[[0]])
+        electrical(MISSING, connectionsConfirmed=False)
+        electrical(MISSING, locationsConfirmed=False)
+        electrical(MISSING, electricalReview=None)
+        add("atticElectrical", "inapplicable", location="underfloor")
+
+        def path(status, location="attic", basis="SI", **kw):
+            dwelling = location == "room"
+            p = {
+                "largestConfirmed": True,
+                "orientationConfirmed": True,
+                "transferConfirmed": True,
+                "openingHorizontal": not dwelling,
+                "bodyWidthUm": 600000,
+                "bodyHeightUm": 1000000,
+                "bodyDepthUm": 700000,
+                "routeWidthUm": 610000,
+                "routeHeightUm": 1000000,
+                "openingWidthUm": 610000,
+                "openingOtherUm": 1000000 if dwelling else 700000,
+                "errorUm": 0,
+                "accessOpen": True,
+                "level": True,
+                "serviceSideConfirmed": True,
+                "serviceDepthUm": 762000,
+                "serviceHeightUm": 1000000,
+            }
+            p.update(kw)
+            add(
+                "dwellingAccess" if dwelling else "removalFit",
+                status,
+                location,
+                basis,
+                path=p,
+                dwellingEligible=True,
+            )
+
+        path(MET)
+        path(MET, "underfloor")
+        path(REVIEW, errorUm=1)
+        path(FAIL, openingOtherUm=699998, errorUm=1)
+        path(FAIL, routeHeightUm=999999)
+        path(FAIL, openingHorizontal=False)
+        path(FAIL, openingWidthUm=599999, routeWidthUm=599999)
+        path(MISSING, largestConfirmed=False)
+        path(MISSING, orientationConfirmed=False)
+        path(MISSING, transferConfirmed=None)
+        path(MET, "room")
+        path(MISSING, "room", accessOpen=False)
+        path(MISSING, "room", serviceSideConfirmed=False)
+        path(FAIL, "room", level=False)
+        path(FAIL, "room", serviceHeightUm=999999)
+        path(FAIL, "room", bodyHeightUm=650000, serviceHeightUm=761999)
+        path(FAIL, "room", serviceDepthUm=761999)
+        path(FAIL, "room", routeWidthUm=609600)
+        path(MET, "room", "US", routeWidthUm=609600)
+        path(REVIEW, "room", "US", routeWidthUm=609599, errorUm=1)
+        add("dwellingAccess", "inapplicable", location="room", dwellingEligible=False)
+        self.assertEqual(statuses(cases), expected)
+        rows = query({"action": "buildingReport", "facts": cases})["findings"]
+        self.assertNotIn("PRIVATE", json.dumps(rows))
+        self.assertTrue(
+            any(
+                r.get("corrections")
+                == [
+                    {
+                        "dimension": "hatch depth",
+                        "measured": "699.998 mm",
+                        "target": "700.001 mm",
+                        "increase": "0.003 mm",
+                    }
+                ]
+                for r in rows
+            )
+        )
+        for row in rows:
+            if row["status"] != FAIL:
+                self.assertNotIn("corrections", row)
+
     def test_installation_reviews(self):
         cases, expected = [], []
         outside = "inapplicable"
@@ -3814,7 +3969,7 @@ class Building(unittest.TestCase):
             registry = [
                 row for row in csv.DictReader(f) if row["status"] == "experimental"
             ]
-        self.assertEqual(len(registry), 161)
+        self.assertEqual(len(registry), 165)
         self.assertEqual(set(ADVICE), {r["rule"] for r in registry})
         examples = [{"rule": row["rule"], "subject": "inventory"} for row in registry]
         result = query({"action": "building", "facts": examples})
@@ -3880,6 +4035,7 @@ class Building(unittest.TestCase):
             finding["spec"]["limit"] = 123456789
             finding["spec"]["supportIssues"] = ["PRIVATE_MARKER"]
             finding["spec"]["installationIssues"] = ["PRIVATE_MARKER"]
+            finding["spec"]["accessIssues"] = ["PRIVATE_MARKER"]
         notices = notices_only(decision)
         self.assertNotIn("PRIVATE_MARKER", json.dumps(notices))
         self.assertNotIn("123456789", json.dumps(notices))
@@ -4259,6 +4415,108 @@ class IFC(unittest.TestCase):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
         self.path = Path(folder.name) / "example.ifc"
+
+    def test_ifc_service_access(self):
+        path = DATA / "access.ifc"
+        src = path.read_text()
+        self.manifest = json.loads(path.with_suffix(".json").read_text())
+        entry = self.manifest["accessReviews"][HVAC]
+        facts, detail = self.changed(src)
+        records = [f["accessReview"] for f in facts]
+        self.assertEqual(len(records[0]["plans"]), 5)
+        self.assertEqual(records[1]["path"]["openingOtherUm"], 650000)
+        self.assertEqual(records[2]["electrical"]["controls"], [[1]])
+        self.assertEqual(detail["accessReviews"][HVAC]["removalFit"]["roundingUm"], 0)
+        for qualitative in (True, False):
+            rows = review(
+                path,
+                self.manifest,
+                findings_only=not qualitative,
+                qualitative=qualitative,
+            )["findings"]
+            self.assertEqual([r["status"] for r in rows], [FAIL, MET, FAIL])
+            self.assertEqual(
+                [r["citation"] for r in rows], ["306.1", "306.3", "306.3.1"]
+            )
+            self.assertNotIn("PRIVATE", json.dumps(rows))
+            self.assertNotIn(HVAC, json.dumps(rows))
+            self.assertIn("replacement", rows[0]["why"])
+            self.assertIn("ductwork", rows[0]["why"])
+            self.assertNotIn("fire resistance", rows[0]["why"])
+            self.assertIn("switch", rows[2]["why"])
+            self.assertIn("opening switch", rows[2]["nextStep"])
+            self.assertNotIn("outlet", rows[2]["nextStep"])
+        cases, expected = [], []
+
+        def check(text, index, status):
+            facts, _ = self.changed(text)
+            cases.append(facts[index])
+            expected.append(status)
+
+        check(
+            src.replace(
+                "'RemovesUnrelatedDuct',$,IFCBOOLEAN(.T.)",
+                "'RemovesUnrelatedDuct',$,IFCBOOLEAN(.F.)",
+            ),
+            0,
+            MET,
+        )
+        check(
+            src.replace(
+                "'AlternativesComplete',$,IFCBOOLEAN(.T.)",
+                "'AlternativesComplete',$,IFCBOOLEAN(.F.)",
+            ),
+            0,
+            REVIEW,
+        )
+        check(src.replace("(#20),$,#203", "(#70),$,#203"), 0, MISSING)
+        check(src.replace("650.,800.", "650.,799."), 1, FAIL)
+        check(src.replace("650.,800.", "650.,799.9995"), 1, REVIEW)
+        check(src.replace("-4625.", "-4650."), 1, MISSING)
+        check(src.replace("850.,8000.", "700.,8000."), 1, FAIL)
+        check(src.replace("-4600.,550.", "-4100.,0."), 1, MISSING)
+        check(src.replace("-4600.,550.", "-4600.,0."), 1, MISSING)
+        check(src.replace(".TOGGLESWITCH.", ".CONTACTOR."), 2, MISSING)
+        check(src.replace("#70,#100);", "#70,#80);"), 2, MET)
+        check(src.replace("#70,#100);", "#80,#70);"), 2, MISSING)
+        check(src.replace("#70,#100);", "#70,#90);"), 2, MISSING)
+        check(src.replace("PRIVATE-90", "OTHER"), 2, MISSING)
+        check(src.replace(".POWEROUTLET.", ".DATAOUTLET."), 2, FAIL)
+        check(src.replace(".POWEROUTLET.", ".NOTDEFINED."), 2, MISSING)
+        check(src.replace("PRIVATE-20'", "UNRELATED'"), 0, MISSING)
+        entry["deviceRefs"].pop(str(80).zfill(22))
+        check(src, 2, MISSING)
+        self.manifest["disciplines"].remove("structure")
+        check(src, 1, MISSING)
+        path = DATA / "dwelling-access.ifc"
+        src = path.read_text()
+        self.manifest = json.loads(path.with_suffix(".json").read_text())
+        entry = self.manifest["accessReviews"][HVAC]
+        check(src, 0, MET)
+        check(src.replace("100.,610.", "100.,609.6"), 0, FAIL)
+        rows = review(self.path, self.manifest, qualitative=True)["findings"]
+        self.assertIn("narrow", rows[0]["why"])
+        self.assertNotIn("609", json.dumps(rows))
+        self.assertNotIn("corrections", rows[0])
+        entry["unitBasis"] = "US"
+        check(src.replace("100.,610.", "100.,609.6"), 0, MET)
+        check(src.replace("100.,610.", "100.,599."), 0, FAIL)
+        check(
+            src.replace("'Level',$,IFCBOOLEAN(.T.)", "'Level',$,IFCBOOLEAN(.F.)"),
+            0,
+            FAIL,
+        )
+        check(src.replace("3200.,0.,-100.", "3200.,0.,-200."), 0, MISSING)
+        check(
+            src.replace(
+                "'AccessOpen',$,IFCBOOLEAN(.T.)", "'AccessOpen',$,IFCBOOLEAN(.F.)"
+            ),
+            0,
+            MISSING,
+        )
+        entry["serviceFace"] = "-Y"
+        check(src, 0, MISSING)
+        self.assertEqual(statuses(cases), expected)
 
     def test_ifc_installation_reviews(self):
         path = DATA / "installation.ifc"

@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 161 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 165 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and five additional checks on supplied facts. | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -882,6 +882,116 @@ add one to the supplied `profileErrorUm` bound on both dimensions.
   by itself. Check removal, general access and manufacturer instructions
   separately against the [integrated Oregon source](https://shop.iccsafe.org/media/wysiwyg/material/5130L25-Sample.pdf#page=6).
 
+### Appliance removal, maintenance and attic lighting
+
+[ServiceAccess.lean](ServiceAccess.lean) covers additional conditions on
+[printed page 34 of the Oregon sample](https://shop.iccsafe.org/media/wysiwyg/material/5130L25-Sample.pdf#page=6).
+Use the [attic model](../../tools/fixtures/building/access.ifc) with its
+[review](../../tools/fixtures/building/access.json) or the [dwelling
+model](../../tools/fixtures/building/dwelling-access.ifc) and
+[review](../../tools/fixtures/building/dwelling-access.json).
+
+```sh
+dist/ifc-env/bin/python tools/building_ifc.py tools/fixtures/building/access.ifc tools/fixtures/building/access.json --qualitative
+dist/ifc-env/bin/python tools/building_ifc.py tools/fixtures/building/dwelling-access.ifc tools/fixtures/building/dwelling-access.json --findings-only
+```
+
+In the attic example a replacement method would remove an unrelated duct.
+One repair method compromises a rated assembly but a second one preserves
+it. The appliance fits the nominated passage and hatch. The switch at the
+opening controls the wrong light. Changing the connection from the remote
+light to the local one resolves the lighting comparison. The dwelling example
+uses a vertical opening and the reviewed open-door service configuration.
+
+Key `accessReviews` by the distribution element GlobalId. List the applicable
+selectors under `checks`. Confirm the edition, scope, exceptions,
+`inventoryConfirmed`, `recordConfirmed` and model coverage. Match the private
+`recordRef` to the occurrence property set `OregonAccessReview`. Each
+record in this profile uses `RecordRef` as IfcIdentifier. Flags are
+unitless IfcBoolean. The checks are independent. An incomplete geometry
+survey can still support a documented maintenance review.
+
+#### Work plans
+
+For `serviceDisruption`, associate IfcTask instances with the appliance
+through IfcRelAssignsToProcess. Give each task the ObjectType
+`ApplianceAccessPlan`. Map every assigned plan GlobalId to its private
+record reference in `taskRefs`. Each task needs an `OregonAccessPlan`
+property set with an IfcLabel `Operation` of `inspection`, `service`,
+`repair` or `replacement`. Record the feasibility and effects of that
+whole method using `Feasible`, `DisablesRating`, `RemovesConstruction`
+(permanent work), `RemovesAppliance` (another unit), `RemovesVenting`,
+`RemovesUnrelatedPipe` and `RemovesUnrelatedDuct`.
+
+Lean requires an acceptable method for each activity. Missing activities
+need evidence. Before returning a failure for an activity with no acceptable
+method, the reviewer must confirm `AlternativesComplete` on the appliance.
+Otherwise the result calls for review. The notice describes effects of
+proposed methods only for activities lacking an acceptable option.
+
+#### Straight removal path
+
+For `removalFit`, identify the largest appliance in the attic or underfloor
+space. Supply `applianceLocation`, the `route` and `opening` survey IDs,
+`widthAxis`, opening `plane` and `errorUm`. Use the same IfcSpace roles
+as the [route](#appliance-access-routes) and [opening](#appliance-openings-floors-and-lining)
+checks. Match the IDs to `RouteId` and `OpeningId` as IfcIdentifier on
+the appliance. Confirm `LargestConfirmed`, `OrientationConfirmed` and
+`TransferConfirmed` after reviewing the inventory, fixed orientation and
+actual ability to handle the unit through the transition. Include any
+protrusions in the surveyed body. An uncertain choice of largest unit needs
+review. If different units govern different dimensions, check each one.
+
+The clear passage must meet the unit and the opening on a common centerline.
+The adapter transforms both solids into the passage frame and checks the
+full passage and aperture for intrusions. A floor or ceiling hatch also
+needs a clear transfer volume spanning the passage height. For a hatch,
+Lean checks body width and depth at the opening. A vertical opening uses
+body width and height. Both require passage width and height together.
+The survey assumes upright rectangular extrusions and confirmed contact
+relationships. A proposed orientation can fail even if another plan works.
+Check ordinary opening minima, service area, walkway, floor, exceptions and
+handling beyond the modeled transition separately.
+
+Use a single combined error bound in micrometres for each dimensional
+comparison. Rounding adds one micrometre when any dimension is fractional.
+All margins must cover this error to pass. A definite shortfall in any
+dimension fails the selected plan. Remaining overlaps need review.
+`--findings-only` gives each failing dimension, measured value, target
+and increase at unchanged error. `--qualitative` omits those quantities.
+
+For `dwellingAccess`, first establish OMSC scope and `DwellingEligible`
+for the particular space within a dwelling. Verify ORSC applicability
+separately. Use `room`, a vertical access opening, a floor-mounted unit,
+a `floor` IfcSlab supporting the whole passage, `serviceFace` (+Y or -Y)
+and `unitBasis` (US or SI). The clear passage doubles as the service
+survey in this profile. It must abut the verified service side. Record
+`AccessOpen`, `Level` and `ServiceSideConfirmed` against the actual
+open-door configuration. The selected width applies across the passage
+and its entrance. The working height accounts for the appliance height.
+Check general control-side clearance separately. A failed exception
+requires evaluating ordinary room access or a different proposal.
+
+#### Electrical evidence at an attic opening
+
+For `atticElectrical`, identify the required `opening` and matching
+`OpeningId`. Confirm `LocationsConfirmed` and `ConnectionsConfirmed`
+only for a complete location and control survey. `ElectricalReview`
+records the applicable electrical code determination. Do not infer proximity
+from an arbitrary distance or treat sharing a circuit as switch control.
+
+Map every IfcSwitchingDevice, IfcLightFixture and IfcOutlet in the
+coordinated export to its reviewed reference in `deviceRefs`. Each
+`OregonAtticDevice` occurrence record names `ApplianceId` and `OpeningId`
+as IfcIdentifier and gives `AtOpening` for switches or `NearAppliance`
+for lights and outlets. This profile uses one appliance and opening per
+device survey. The adapter accepts toggle, dimmer, momentary and selector
+switches at the opening and counts power outlets only. Use a directed
+IfcRelConnectsElements named `ControlsLuminaire` from switch to fixture
+for each verified control. This name and the property sets are project
+conventions. Missing or reversed records require a corrected survey.
+The private trace retains record IDs and control links.
+
 ### Appliance access routes
 
 The [attic example](../../tools/fixtures/building/attic.ifc) and
@@ -934,8 +1044,8 @@ Use `applianceOpenings` to identify a USERDEFINED IfcSpace of ObjectType
 the entire thickness and that it serves this appliance. Any intrusion requires
 a new survey. The dimensions are sorted, so rotating a rectangular opening
 does not interchange its limits. An exception for direct service through
-the opening does not remove either opening check. Assess removal of the
-largest appliance separately. These spaces represent clear surveys.
+the opening does not remove either opening check. Use [removalFit](#straight-removal-path) for a separate assessment of
+the largest appliance. These spaces represent clear surveys.
 Actual model voids and cut solids still require separate geometry review.
 
 The attic route additionally checks `floor`, an IfcSlab spanning the whole

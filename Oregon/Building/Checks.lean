@@ -6,6 +6,7 @@ import Oregon.Building.Location
 import Oregon.Building.Installation
 import Oregon.Building.Electrical
 import Oregon.Building.Mechanical
+import Oregon.Building.ServiceAccess
 import Oregon.Building.Guard
 import Oregon.Building.Parking
 import Oregon.Building.MechanicalRecord
@@ -43,6 +44,7 @@ inductive Rule where
   | pitFloor | pitSides | pitControl | pitLining | pitSafeguards
   | applianceService | ignitionHeight | garageHeight | applianceGrade
   | applianceOpeningShort | applianceOpeningLong | atticFloorWidth | underfloorLining
+  | serviceDisruption | removalFit | dwellingAccess | atticElectrical
   | applianceRouteWidth | applianceRouteHeight | applianceRouteLength
   | limitedShort | limitedLong | rearDepth
   | openPassage | largeAccess
@@ -230,6 +232,18 @@ def spec : Rule → Spec
   | .underfloorLining => ⟨"2025 OMSC", "306.4",
     "Lowest extension of passage wall lining above level adjoining grade",
     "Lining material, lateral strength, irregular grade and service access", "um", 0, false⟩
+  | .serviceDisruption => ⟨"2025 OMSC", "306.1",
+    "Access plans for inspection, service, repair and replacement",
+    "Independent confirmation of fire ratings, connections and feasible work methods", "determination", 1, false⟩
+  | .removalFit => ⟨"2025 OMSC", "306.3 or 306.4",
+    "Fixed orientation of the largest appliance through a straight passage and opening",
+    "Alternative orientations, handling, transitions and direct access exceptions", "determination", 1, false⟩
+  | .dwellingAccess => ⟨"2025 OMSC", "306.2 exception",
+    "Selected dwelling access alternative with the door open",
+    "Ordinary room access, general working width and alternative removal plans", "determination", 1, false⟩
+  | .atticElectrical => ⟨"2025 OMSC", "306.3.1",
+    "Attic opening switch, controlled light, power outlet and electrical review",
+    "Independent electrical compliance and interpretation of device proximity", "determination", 1, false⟩
   | .applianceRouteWidth => ⟨"2025 OMSC", "306.2–306.4",
     "Straight appliance access passage, clear width over nominated height",
     "Door, removal fit, flooring, dwelling exception and level service space", "um", 0, false⟩
@@ -669,6 +683,7 @@ structure Facts where
   probeUm : Option Nat := none
   adaFacility : Option ADA.Facility := none
   adaBay : Option ADA.Bay := none
+  accessReview : Option ServiceAccess.Record := none
   installationReview : Option Installation.Record := none
   locationReview : Option Location.Record := none
   structureReview : Option Structure.Record := none
@@ -1065,6 +1080,23 @@ def adaFacts (f : Facts) : Facts :=
     | _ => some 0
   { f with measured := n, uncertainty := e }
 
+def Rule.serviceAccess : Rule → Bool
+  | .serviceDisruption | .removalFit | .dwellingAccess | .atticElectrical => true
+  | _ => false
+
+def accessResult (f : Facts) : Option Equipment.Finding := do
+  let r ← f.accessReview
+  match f.rule with
+  | .serviceDisruption => ServiceAccess.continuity r
+  | .atticElectrical => ServiceAccess.lighting r f.applianceLocation
+  | .removalFit | .dwellingAccess =>
+    ServiceAccess.pathCheck r f.applianceLocation f.unitBasis (f.rule == Rule.dwellingAccess)
+  | _ => none
+
+def accessFacts (f : Facts) : Facts :=
+  if !f.rule.serviceAccess then f
+  else { f with measured := (accessResult f).bind Equipment.Finding.value, uncertainty := some 0 }
+
 def Rule.installationCheck : Rule → Bool
   | .installationTerms | .garageSeparation | .ignitionZone | .hydrogenInstallation
   | .plantProtection | .combustibleGap | .areaMarking => true
@@ -1401,7 +1433,9 @@ def pipeFacts (f : Facts) : Facts :=
 
 def selectedSpec (f : Facts) : Spec :=
   let s := spec f.rule
-  if f.rule == Rule.combustibleGap then
+  if f.rule == Rule.removalFit && f.applianceLocation == some "attic" then { s with citation := "306.3" }
+  else if f.rule == Rule.removalFit && f.applianceLocation == some "underfloor" then { s with citation := "306.4" }
+  else if f.rule == Rule.combustibleGap then
     let c := f.installationReview.bind Installation.Record.clearance
     { s with limit := (c.bind Installation.Clearance.minimum).getD 0 }
   else if f.rule == Rule.gravityLoad then
@@ -2074,6 +2108,21 @@ def adaStop (f : Facts) : Option (Stop × String) := Id.run do
     return some (.review, "Use values derived from the federal survey.")
   return none
 
+def accessReviewStop (f : Facts) : Option (Stop × String) := Id.run do
+  if !f.rule.serviceAccess then return none
+  let some r := f.accessReview | return some (.missing, "Supply the service access record.")
+  if f.coverageConfirmed != some true || r.recordConfirmed != some true ||
+      !r.recordRef.any (fun s => !s.trimAscii.isEmpty) then
+    return some (.missing, "Confirm the access record and complete evidence inventory.")
+  match accessResult f with
+  | none => return some (.missing, "Complete the applicable access plans, route survey or device inventory.")
+  | some (.outside reason) => return some (.outside, reason)
+  | some (.review reason) => return some (.review, reason)
+  | some result =>
+    if result.value != f.measured || f.uncertainty != some 0 then
+      return some (.review, "Use the access determination derived from the record.")
+    return none
+
 def installationStop (f : Facts) : Option (Stop × String) := Id.run do
   if !f.rule.installationCheck then return none
   let some r := f.installationReview | return some (.missing, "Supply the installation review.")
@@ -2463,6 +2512,7 @@ def preflight (f : Facts) : Option (Stop × String) :=
   else if f.exceptionsCleared != some true then
     some (.review, "Possible exception or alternate method.")
   else if (adaStop f).isSome then adaStop f
+  else if (accessReviewStop f).isSome then accessReviewStop f
   else if (installationStop f).isSome then installationStop f
   else if (locationStop f).isSome then locationStop f
   else if (structureStop f).isSome then structureStop f
@@ -2593,10 +2643,12 @@ def report (facts : Array Facts) : Except String Json := do
   let findings := facts.map fun f =>
     let f := serviceFacts (escapeFacts (fireFacts (loftFacts (passageFacts f))))
     let f := pipeFacts (equipmentFacts (electricalFacts (adaFacts (recordFacts f))))
-    let f := installationFacts (locationFacts (structureFacts f))
+    let f := accessFacts (installationFacts (locationFacts (structureFacts f)))
     let f := hydrogenFacts (guardFacts (pitFacts (elevationFacts f)))
     let (status, reason) := evaluate f
-    let reason := if f.rule.installationCheck && (status == conditionMet || status == conditionFailed) then
+    let reason := if f.rule.serviceAccess && (status == conditionMet || status == conditionFailed) then
+      ((accessResult f).map Equipment.Finding.reason).getD reason
+    else if f.rule.installationCheck && (status == conditionMet || status == conditionFailed) then
       ((installationResult f).map Equipment.Finding.reason).getD reason
     else if f.rule.locationCheck && (status == conditionMet || status == conditionFailed) then
       ((locationResult f).map Equipment.Finding.reason).getD reason
@@ -2610,7 +2662,7 @@ def report (facts : Array Facts) : Except String Json := do
       toJson (spec f.rule) else toJson (selectedSpec f)
     let hideSurvey := (f.rule.pipeCheck || f.rule == Rule.applianceService || f.rule.elevation ||
       f.rule.pitCheck || f.rule.guardCheck || f.rule.hydrogenCheck || f.rule.recordCheck ||
-      f.rule.installationCheck || f.rule.locationCheck || f.rule.structureCheck || f.rule.equipmentCheck || f.rule.exitDevice || f.rule.lightRecord || f.rule.adaBay || f.rule.adaCountCheck) && (gate f).isSome
+      f.rule.serviceAccess || f.rule.installationCheck || f.rule.locationCheck || f.rule.structureCheck || f.rule.equipmentCheck || f.rule.exitDevice || f.rule.lightRecord || f.rule.adaBay || f.rule.adaCountCheck) && (gate f).isSome
     let metadata := if hideSurvey || ((f.rule.protection || f.rule.loftCheck || f.rule.pdxFire || f.rule.grade || f.rule == Rule.escapeOpenings) && (gate f).isSome) ||
         (cleanoutStop f).isSome || (f.rule.limited && (specialSpaceStop f).isSome) ||
         (f.rule == Rule.dedicatedHeight && (dedicatedStop f).isSome) ||
@@ -2621,6 +2673,30 @@ def report (facts : Array Facts) : Except String Json := do
         (f.rule == Rule.parkingAisleWidth && f.vanAisle.isNone) ||
         (f.rule.lotCheck && (f.lot.isNone || (parkingStop f).isSome)) then
       metadata.setObjVal! "limit" Json.null else metadata
+    let metadata := if f.rule.serviceAccess && status == conditionFailed then
+      let r := f.accessReview.getD {}
+      let issues := match f.rule with
+        | .serviceDisruption => ServiceAccess.planIssues (r.plans.getD [])
+        | .atticElectrical =>
+          let e := r.electrical.getD {}
+          let linked := ServiceAccess.controlled (e.switchesAtOpening.getD [])
+            (e.nearbyLights.getD []) (e.controls.getD [])
+          [if !linked then some "light" else none,
+           if !(e.nearbyOutlets.getD []).contains true then some "outlet" else none,
+           if e.electricalReview == some false then some "electrical" else none].filterMap id
+        | _ => []
+      if f.rule == Rule.removalFit || f.rule == Rule.dwellingAccess then
+        match r.path with
+        | none => metadata
+        | some p =>
+          let extra := if f.rule == Rule.dwellingAccess then
+              (ServiceAccess.dwellingDimensions p (f.unitBasis == some "SI")).getD [] else []
+          let gaps := ServiceAccess.deficits (ServiceAccess.dimensions p ++ extra) p.errorUm
+          let labels := if f.rule == Rule.dwellingAccess && p.level == some false then ["level"] else []
+          ((metadata.setObjVal! "accessIssues" (toJson (labels ++ gaps.map ServiceAccess.Dimension.title))).setObjVal!
+            "deficits" (toJson gaps)).setObjVal! "errorUm" (toJson p.errorUm)
+      else metadata.setObjVal! "accessIssues" (toJson issues)
+    else metadata
     let metadata := if f.rule.installationCheck && status == conditionFailed then
       let r := f.installationReview.getD {}
       let checks : List (String × Option Bool) := match f.rule with
