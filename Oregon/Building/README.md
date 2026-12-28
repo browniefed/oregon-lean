@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | Fifty experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | Fifty-six experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and five additional checks on supplied facts. | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -485,6 +485,35 @@ finding. Boundary uncertainty requires review.
 bounds for both area ratios with denominator uncertainty. Inputs reflect
 model precision and site evidence. Zero error is for exact examples. See
 the [R332 inventory](../../audit/orsc-2023-lofts.csv) for remaining checks.
+
+### Sleeping loft ladder
+
+The [ladder fixture](../../tools/fixtures/building/ladder.ifc) adds eight
+rungs to the [loft survey](../../tools/fixtures/building/ladder.json). Its
+fifth load rating is below the SI minimum. Use `ladder` inside the corresponding
+`sleepingLofts` entry. List `rungs` by GlobalId from bottom to top. Each is
+a USERDEFINED IfcMember with ObjectType `LadderRung`. The single rectangular
+extrusion represents the usable part of the rung, with width along local X.
+Confirm the list covers every rung of this installed exit ladder, the ends
+serve the correct levels, centers follow the rails, and the modeled widths
+exclude attachments and rails before setting `complete`.
+
+The adapter checks horizontal alignment and a constant inclination from the
+rung centers. The reviewer must settle whether the pitch is measured between
+centers along the rail (`pitchBasis: "rail"`) or vertically (`"vertical"`).
+Use `widthErrorUm`, `pitchErrorUm` and `angleErrorMilliDegrees` to bound each
+measurement including placement uncertainty. The adapter adds one micrometre
+for inexact square roots and one millidegree for angle calculation. The spread
+comparison allows errors in both the widest and narrowest intervals. Lean
+checks inclination by deviation from the midpoint of the permitted range.
+
+For load ratings, use the occurrence property set `OregonRungRating` on
+each member with a unitless IfcInteger named `RatedLoadGrams` (SI) or
+`RatedLoadMilliLb` (US). Use documented ratings on the published basis.
+Set `ratingsConfirmed` only with evidence covering every rung as installed.
+The software compares declared load ratings and performs no capacity analysis.
+Missing ratings leave the geometric comparisons available. Review handholds,
+supports, approach, landing and general egress requirements separately.
 
 ### Pipe protection
 

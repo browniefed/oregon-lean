@@ -232,6 +232,12 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | applianceOpeningLong | 2025 OMSC | Larger clear dimension of attic or underfloor opening | um |
 | atticFloorWidth | 2025 OMSC | Continuous deck width beneath the passage | um |
 | underfloorLining | 2025 OMSC | Lowest lining top above adjoining grade | um |
+| loftRungWidth | 2023 ORSC | Minimum clear rung width | um |
+| loftPitchMin | 2023 ORSC | Minimum spacing between successive rungs | um |
+| loftPitchMax | 2023 ORSC | Maximum spacing between successive rungs | um |
+| loftPitchSpread | 2023 ORSC | Rung spacing variation | um |
+| loftIncline | 2023 ORSC | Deviation from 75° above horizontal | millidegrees |
+| loftRungRating | 2023 ORSC | Minimum individual rung rating | g or milli-lb |
 | loftFloorArea | 2023 ORSC | Strict cap for one sleeping loft | um2 |
 | loftHighArea | 2023 ORSC | Portion of floor under higher ceiling zones | um2 |
 | loftHeadroom | 2023 ORSC | Least finished height above the sleeping loft | um |
@@ -269,6 +275,14 @@ of `{areaUm2, heightUm}` pairs and `loft.heightErrorUm`. For room share add
 Only `loftBelow` takes top-level `measured` and `uncertainty` directly.
 For `loftFloorArea`, the private inclusive integer maximum is one square
 micrometre below the exclusive boundary shown by `buildingReport`.
+
+For [ladder checks](Oregon/Building/README.md#sleeping-loft-ladder) supply
+the same loft scope and a top-level `ladder` object with `complete`,
+`widthsUm` for each rung, `pitchesUm` for adjacent pairs, `pitchBasis`,
+`angleMilliDegrees` from horizontal, `widthErrorUm`, `pitchErrorUm` and
+`angleErrorMilliDegrees`. For load capacity add `ratings` in the same rung
+order, `ratingUnit` (`g` or `milli-lb`) and `ratingsConfirmed`. Lean derives
+the comparison values from the survey.
 
 For [pipe protection](Oregon/Building/README.md#pipe-protection) supply
 `unitBasis`, `pipeMaterial` (`plastic`, `copper`, `copperAlloy`, `steel` or

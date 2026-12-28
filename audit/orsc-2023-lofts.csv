@@ -1,6 +1,6 @@
 identifier,page,printedPage,topic,rules,gap
 R202,1,1,Definition,,Verify designated use and open intermediate level
-R332.1,1,1,Sleeping loft scope,loftFloorArea loftHighArea loftBelow loftHeadroom loftRoomShare,Verify story classification and amendment applicability
+R332.1,1,1,Sleeping loft scope,loftFloorArea loftHighArea loftBelow loftHeadroom loftRoomShare loftRungWidth loftPitchMin loftPitchMax loftPitchSpread loftRungRating loftIncline,Verify story classification and amendment applicability
 R332.1.1,2,2,Automatic suppression,,Confirm coverage in every affected room and loft
 R332.2,2,2,Floor size and tall ceiling zones,loftFloorArea loftHighArea,Review nonrectangular and sloping ceilings
 R332.3,2,2,Upper and lower heights,loftHeadroom loftBelow,Confirm adjacent spaces and sloped roof exclusions
@@ -10,6 +10,6 @@ R332.5.1,2,2,Overhead clearance along exit,,Verify entire width and path
 R332.5.2.1,2,2,Stair widths,,Resolve divergent published lower widths with the authority
 R332.5.2.2,2,2,Step geometry,,Check risers and coupled tread dimensions
 R332.5.2.3,2,2,Stair landings,,Check depth and remaining R311.7.6 conditions
-R332.5.3.1,2,2,Ladder rungs,,Check spacing dimensions and structural capacity
-R332.5.3.2,2,2,Ladder angle,,Confirm inclination from horizontal
+R332.5.3.1,2,2,Ladder rungs,loftRungWidth loftPitchMin loftPitchMax loftPitchSpread loftRungRating,Verify spacing basis and individual rung load documentation
+R332.5.3.2,2,2,Ladder angle,loftIncline,Confirm rail alignment and installation
 R332.5.4,2,2,Alternating treads,,Consult R311.7.11

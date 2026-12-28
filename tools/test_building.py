@@ -874,12 +874,97 @@ class Building(unittest.TestCase):
             )
         )
 
+    def test_ladder_limits(self):
+        common = {
+            "subject": "survey",
+            "unitBasis": "SI",
+            "edition": "2023 ORSC",
+            "amendmentConfirmed": True,
+            "scopeConfirmed": True,
+            "coverageConfirmed": True,
+            "exceptionsCleared": True,
+            "evidenceRef": "room",
+            "loft": {
+                "areaUm2": 6 * 10**12,
+                "depthUm": 2000000,
+                "areaErrorUm2": 0,
+                "depthErrorUm": 0,
+                "permanentEgress": True,
+            },
+        }
+
+        def check(rule, unit="um", us=False, **fields):
+            ladder = {
+                "complete": True,
+                "widthsUm": [305000] * 3,
+                "pitchesUm": [254000, 263500],
+                "pitchBasis": "rail",
+                "widthErrorUm": 0,
+                "pitchErrorUm": 0,
+                "angleMilliDegrees": 70000,
+                "angleErrorMilliDegrees": 0,
+                **fields,
+            }
+            return dict(
+                common,
+                rule="loft" + rule,
+                unit=unit,
+                unitBasis="US" if us else "SI",
+                ladder=ladder,
+                measured=999999,
+                uncertainty=0,
+            )
+
+        def rating(**fields):
+            return check(
+                "RungRating", "g", ratingUnit="g", ratingsConfirmed=True, **fields
+            )
+
+        tests = [
+            (check("RungWidth"), MET),
+            (check("RungWidth", widthsUm=[305000, 304999, 310000]), FAIL),
+            (check("RungWidth", widthErrorUm=1), REVIEW),
+            (check("RungWidth", us=True, widthsUm=[304800] * 3), MET),
+            (check("PitchMin"), MET),
+            (check("PitchMin", pitchesUm=[253999, 255000]), FAIL),
+            (check("PitchMax", pitchesUm=[356000, 350000]), MET),
+            (check("PitchMax", us=True, pitchesUm=[356000, 350000]), FAIL),
+            (check("PitchSpread"), MET),
+            (check("PitchSpread", pitchErrorUm=1), REVIEW),
+            (check("PitchSpread", pitchesUm=[254000, 263501]), FAIL),
+            (check("PitchSpread", pitchesUm=[254000, 263525], us=True), MET),
+            (check("PitchMax", pitchesUm=[254000]), REVIEW),
+            (check("PitchMin", pitchBasis="unknown"), REVIEW),
+            (check("Incline", "millidegrees"), MET),
+            (check("Incline", "millidegrees", angleMilliDegrees=69999), FAIL),
+            (check("Incline", "millidegrees", angleMilliDegrees=80000), MET),
+            (check("Incline", "millidegrees", angleMilliDegrees=80001), FAIL),
+            (check("Incline", "millidegrees", angleErrorMilliDegrees=1), REVIEW),
+            (rating(), MISSING),
+            (rating(ratings=[136000] * 2), REVIEW),
+            (rating(ratings=[136000] * 3), MET),
+            (
+                check(
+                    "RungRating",
+                    "milli-lb",
+                    us=True,
+                    ratingUnit="milli-lb",
+                    ratingsConfirmed=True,
+                    ratings=[300000, 299999, 300000],
+                ),
+                FAIL,
+            ),
+            (dict(check("RungWidth"), ladder=None), MISSING),
+            (dict(check("RungWidth"), loft=None), MISSING),
+        ]
+        self.assertEqual(statuses([f for f, _ in tests]), [s for _, s in tests])
+
     def test_register(self):
         with (DATA.parents[2] / "audit/building-checks.csv").open() as f:
             registry = [
                 row for row in csv.DictReader(f) if row["status"] == "experimental"
             ]
-        self.assertEqual(len(registry), 50)
+        self.assertEqual(len(registry), 56)
         self.assertEqual(set(ADVICE), {r["rule"] for r in registry})
         examples = [{"rule": row["rule"], "subject": "inventory"} for row in registry]
         result = query({"action": "building", "facts": examples})
@@ -2010,6 +2095,39 @@ END-""",
             statuses(cases),
             [MISSING] * 4 + [MET, MET, FAIL, FAIL, MET] + [MET] + [MISSING] * 9,
         )
+
+    def test_ladder_survey(self):
+        path = DATA / "ladder.ifc"
+        src = path.read_text()
+        self.manifest = json.loads(path.with_suffix(".json").read_text())
+        a = self.manifest["sleepingLofts"][PANEL]["ladder"]
+        facts, ev = extract(path, self.manifest)
+        ladder = facts[-1]["ladder"]
+        self.assertEqual(ladder["angleMilliDegrees"], 74055)
+        self.assertEqual(ladder["pitchErrorUm"], 1)
+        self.assertEqual(ladder["pitchesUm"], [291204] * 7)
+        self.assertEqual(
+            len(ev["sleepingLofts"][PANEL]["ladder"]["ratingDefinitions"]), 8
+        )
+        report = review(path, self.manifest, findings_only=True)["findings"][-6:]
+        self.assertEqual([r["status"] for r in report], [MET] * 5 + [FAIL])
+        self.assertEqual(report[-1]["change"], "Increase by 1 kg")
+        self.assertNotIn(a["rungs"][0], json.dumps(report))
+        a["pitchBasis"] = "vertical"
+        facts, _ = self.changed(src.replace("RatedLoadGrams", "Unknown", 1))
+        self.assertEqual(facts[-1]["ladder"]["pitchesUm"], [280000] * 7)
+        self.assertEqual(statuses(facts[-6:]), [MET] * 5 + [MISSING])
+        cases = []
+        for altered in [
+            src.replace("1620.0,280.0", "1621.0,280.0"),
+            src.replace("LadderRung", "Other", 1),
+        ]:
+            cases.extend(self.changed(altered)[0][-6:])
+        rungs = a["rungs"]
+        for seq in [rungs[::-1], rungs + [rungs[0]], rungs[:1]]:
+            a["rungs"] = seq
+            cases.extend(self.changed(src)[0][-6:])
+        self.assertEqual(statuses(cases), [MISSING] * len(cases))
 
     def test_pipe_protection(self):
         path = DATA / "shield.ifc"

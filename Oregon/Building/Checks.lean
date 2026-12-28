@@ -9,6 +9,7 @@ namespace Oregon.Building
 open Lean
 
 inductive Rule where
+  | loftRungWidth | loftPitchMin | loftPitchMax | loftPitchSpread | loftIncline | loftRungRating
   | loftFloorArea | loftHighArea | loftBelow | loftHeadroom | loftRoomShare
   | applianceOpeningShort | applianceOpeningLong | atticFloorWidth | underfloorLining
   | applianceRouteWidth | applianceRouteHeight | applianceRouteLength
@@ -40,6 +41,24 @@ def inches (n : Nat) := n * 25400
 /-- Each rule selects a single branch. Scope confirmation includes the entire
 printed scope below. A threshold is never supplied by the geometry adapter. -/
 def spec : Rule → Spec
+  | .loftRungWidth => ⟨"2023 ORSC", "R332.5.3.1",
+    "Narrowest usable ladder rung on a sleeping loft exit",
+    "Side rails, anchorage, landings and surrounding clearances", "um", 0, false⟩
+  | .loftPitchMin => ⟨"2023 ORSC", "R332.5.3.1",
+    "Shortest pitch between successive rung centers on the confirmed basis",
+    "Spacing at the floor and landing and other means of egress", "um", 0, false⟩
+  | .loftPitchMax => ⟨"2023 ORSC", "R332.5.3.1",
+    "Longest pitch between successive rung centers on the confirmed basis",
+    "Spacing at the floor and landing and other means of egress", "um", 0, true⟩
+  | .loftPitchSpread => ⟨"2023 ORSC", "R332.5.3.1",
+    "Difference between greatest and least rung pitch",
+    "Allowable pitch range and spacing at floor and landing", "um", 0, true⟩
+  | .loftIncline => ⟨"2023 ORSC", "R332.5.3.2",
+    "Absolute deviation of ladder inclination from 75 degrees above horizontal",
+    "Rail support, attachment and usable clearances", "millidegrees", 5000, true⟩
+  | .loftRungRating => ⟨"2023 ORSC", "R332.5.3.1",
+    "Lowest verified individual rung load rating",
+    "Independent structural analysis, anchors, inspection and field verification", "g", 0, false⟩
   | .loftFloorArea => ⟨"2023 ORSC", "R332.2 item 1",
     "Strict floor area limit for one sleeping loft",
     "Aggregate area, sprinkler design and egress", "um2", 0, true⟩
@@ -269,6 +288,7 @@ structure Facts where
   unit : Option String := none
   measured : Option Nat := none
   uncertainty : Option Nat := none
+  ladder : Option Residential.Ladder := none
   loft : Option Residential.Loft := none
   amendmentConfirmed : Option Bool := none
   alterationSection : Option String := none
@@ -533,13 +553,38 @@ theorem cleanout_inclusive (si : Bool) (n : Nat) :
   · by_cases h : n ≤ 50800 <;> simp [cleanoutMinimum, inches, h]
   · by_cases h : n ≤ 50000 <;> simp [cleanoutMinimum, h]
 
+def Rule.ladderCheck : Rule → Bool
+  | .loftRungWidth | .loftPitchMin | .loftPitchMax | .loftPitchSpread
+  | .loftIncline | .loftRungRating => true
+  | _ => false
+
+def ladderFacts (f : Facts) (s : Residential.Ladder) : Facts :=
+  match f.rule with
+  | .loftRungWidth => { f with measured := s.widthsUm.min?, uncertainty := some s.widthErrorUm }
+  | .loftPitchMin => { f with measured := s.pitchesUm.min?, uncertainty := some s.pitchErrorUm }
+  | .loftPitchMax => { f with measured := s.pitchesUm.max?, uncertainty := some s.pitchErrorUm }
+  | .loftPitchSpread => { f with
+      measured := some (Residential.spread s.pitchesUm)
+      uncertainty := some (if s.pitchesUm.length == 1 then 0 else 2 * s.pitchErrorUm) }
+  | .loftIncline => { f with
+      measured := some (Residential.deviation s.angleMilliDegrees)
+      uncertainty := some s.angleErrorMilliDegrees }
+  | .loftRungRating => { f with measured := s.ratings.bind List.min?, uncertainty := some 0 }
+  | _ => f
+
 def Rule.loftCheck : Rule → Bool
   | .loftFloorArea | .loftHighArea | .loftBelow | .loftHeadroom | .loftRoomShare => true
-  | _ => false
+  | r => r.ladderCheck
 
 def loftLimit (f : Facts) : Nat :=
   let si := f.unitBasis == some "SI"
   match f.rule with
+  | .loftRungWidth => if si then 305000 else inches 12
+  | .loftPitchMin => inches 10
+  | .loftPitchMax => if si then 356000 else inches 14
+  | .loftPitchSpread => if si then 9500 else 9525
+  | .loftIncline => 5000
+  | .loftRungRating => if si then 136000 else 300000
   | .loftFloorArea => Residential.cap si - 1
   | .loftHighArea => (f.loft.map (·.areaUm2)).getD 0 / 2
   | .loftRoomShare => 2 * (f.loft.bind (·.roomAreaUm2)).getD 0 / 3
@@ -562,7 +607,7 @@ def loftFacts (f : Facts) : Facts :=
     | .loftRoomShare => { f with
         measured := some l.areaUm2
         uncertainty := l.roomErrorUm2.map (Residential.shareError l.areaErrorUm2) }
-    | _ => f
+    | _ => (f.ladder.map (ladderFacts f)).getD f
 
 def selectedSpec (f : Facts) : Spec :=
   let s := spec f.rule
@@ -570,6 +615,8 @@ def selectedSpec (f : Facts) : Spec :=
     { s with
       citation := (gravitySection f).getD s.citation
       limit := gravityLimit (f.existingLoadN.getD 0 - f.existingErrorN.getD 0) }
+  else if f.rule == .loftRungRating then
+    { s with limit := loftLimit f, unit := if f.unitBasis == some "US" then "milli-lb" else "g" }
   else if f.rule.loftCheck then { s with limit := loftLimit f }
   else if f.rule.protection then
     { s with limit := plateLimit f.rule (f.unitBasis == some "SI") }
@@ -732,6 +779,16 @@ def loftStop (f : Facts) : Option (Stop × String) := Id.run do
   | .outside => return some (.outside, "Depth, area or permanent egress excludes this sleeping-loft branch.")
   | .uncertain => return some (.review, "Uncertainty crosses the loft classification boundary.")
   | .applies => pure ()
+  if f.rule.ladderCheck then
+    let some s := f.ladder | return some (.missing, "Supply a complete ladder survey.")
+    if !s.valid then
+      return some (.review, "Verify rung sequence, usable widths, pitch basis and inclination.")
+    if f.rule == .loftRungRating then
+      if s.ratingsConfirmed != some true || s.ratings.isNone || s.ratingUnit.isNone then
+        return some (.missing, "Verify individual rung ratings against the installation and supporting records.")
+      if s.ratingUnit != some (selectedSpec f).unit ||
+          !s.ratings.any (fun rs => rs.length == s.widthsUm.length && rs.all (· > 0)) then
+        return some (.review, "Match one positive load rating per rung on the selected published basis.")
   if f.rule == .loftHeadroom || f.rule == .loftHighArea then
     let some zones := l.zones | return some (.missing, "Supply the ceiling survey.")
     let some e := l.heightErrorUm | return some (.missing, "Bound the ceiling height uncertainty.")

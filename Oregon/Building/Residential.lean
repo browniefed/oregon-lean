@@ -81,4 +81,38 @@ theorem share_sound (floor room e r : Nat)
   unfold shareError at h
   omega
 
+structure Ladder where
+  complete : Bool
+  widthsUm : List Nat
+  pitchesUm : List Nat
+  widthErrorUm : Nat
+  pitchErrorUm : Nat
+  pitchBasis : String
+  angleMilliDegrees : Nat
+  angleErrorMilliDegrees : Nat
+  ratings : Option (List Nat) := none
+  ratingUnit : Option String := none
+  ratingsConfirmed : Option Bool := none
+  deriving FromJson, ToJson
+
+def Ladder.valid (s : Ladder) : Bool :=
+  s.complete && !s.pitchesUm.isEmpty && s.widthsUm.length == s.pitchesUm.length + 1 &&
+    s.widthsUm.all (· > 0) && s.pitchesUm.all (· > 0) &&
+    (s.pitchBasis == "rail" || s.pitchBasis == "vertical") &&
+    s.angleMilliDegrees ≤ 90000
+
+def deviation (a : Nat) := (a - 75000) + (75000 - a)
+
+theorem incline_bounds (a e : Nat) :
+    deviation a + e ≤ 5000 ↔ 70000 + e ≤ a ∧ a + e ≤ 80000 := by
+  unfold deviation
+  omega
+
+def spread (values : List Nat) := values.max?.getD 0 - values.min?.getD 0
+
+theorem spread_bounds (lo hi a b e limit : Nat)
+    (ha : a ≤ hi + e) (hb : lo ≤ b + e)
+    (ok : hi - lo + 2 * e ≤ limit) : a ≤ b + limit := by
+  omega
+
 end Oregon.Building.Residential

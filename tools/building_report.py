@@ -4,6 +4,12 @@ import csv
 from pathlib import Path
 
 ADVICE = {
+    "loftRungWidth": "Provide more usable width on the narrowest rung. Recheck all rail attachments.",
+    "loftPitchMin": "Review the closest rung pair and redistribute the rungs within the permitted spacing range.",
+    "loftPitchMax": "Reduce the largest gap between rungs and check uniformity over the full run.",
+    "loftPitchSpread": "Review the tightest and widest gaps together and make the rung spacing more uniform.",
+    "loftIncline": "Review the attachment points to bring the ladder within the inclination range. Recheck access at each end.",
+    "loftRungRating": "Have the designer specify and verify a ladder with adequate capacity at every rung.",
     "loftFloorArea": "Review a smaller sleeping platform or classify the level under the general residential requirements.",
     "loftHighArea": "Review the ceiling profile and classification. Preserve headroom over the loft and its exit.",
     "loftHeadroom": "Review the ceiling or floor elevation and recheck clearances on both levels.",
@@ -57,6 +63,8 @@ ADVICE = {
 }
 
 DISPLAY = {
+    "g": "kg",
+    "milli-lb": "lb",
     "um": "mm",
     "millidegrees": "°",
     "milli-fc": "fc",
@@ -123,6 +131,11 @@ def explain(finding, item, sources, facts):
         result["why"] = (
             f"The proposed load of {value} ± {error} N stays within the 5% increase "
             "even at the lowest supported existing load. Capacity needs a separate check."
+        )
+    elif rule == "loftIncline":
+        result["why"] = (
+            f"The ladder angle differs from 75° by {quantity(value,unit)} ± {quantity(error,unit)}. "
+            "The allowed range is 70° through 80° above horizontal."
         )
     elif unit == "um2":
         measured = quantity(value, unit)

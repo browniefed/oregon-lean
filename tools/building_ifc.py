@@ -4,7 +4,7 @@ import argparse
 import hashlib
 import json
 from fractions import Fraction
-from math import isqrt
+from math import atan2, degrees, isqrt
 from pathlib import Path
 
 if __package__:
@@ -1453,6 +1453,143 @@ def ceiling_zones(deck, ids, products, boxes):
     return zones
 
 
+def ladder_survey(a, products, boxes, info):
+    """Straight rail line through horizontal rung centers. No inferred structural capacity."""
+    ids = a["rungs"]
+    require(
+        isinstance(ids, list) and len(ids) >= 2 and len(set(ids)) == len(ids),
+        "list every distinct rung in ascending order",
+    )
+    require(
+        a.get("complete") is True and a.get("pitchBasis") in ("rail", "vertical"),
+        "verify installed clear widths, ladder alignment, endpoints and spacing basis",
+    )
+    for key in ("widthErrorUm", "pitchErrorUm", "angleErrorMilliDegrees"):
+        require(
+            type(a.get(key)) is int and a[key] >= 0,
+            "provide bounded ladder uncertainties",
+        )
+    widths, pitches = [], []
+    centers = []
+    x, y, _, t, _, _, _ = boxes[ids[0]]
+    rounded = False
+    for guid in ids:
+        obj = products[guid]
+        require(
+            obj.is_a("IfcMember")
+            and obj.PredefinedType == "USERDEFINED"
+            and obj.ObjectType == "LadderRung",
+            "identify the usable part of each rung",
+        )
+        rx, ry, z, turn, w, d, h = boxes[guid]
+        cross, run = rotate(rx - x, ry - y, -t)
+        require(
+            (turn - t) % 2 == 0 and cross == 0 and w > d and w == int(w),
+            "check rung widths and alignment",
+        )
+        widths.append(int(w))
+        center = z + h / 2
+        if centers:
+            prev, level, top = centers[-1]
+            dr, dz = run - prev, center - level
+            require(z >= top and dz > 0, "rungs overlap or are out of order")
+            initial = centers[0][1]
+            require(
+                dr * (center - initial) == run * dz, "ladder slope changes along run"
+            )
+            squared = dz**2 + (dr**2 if a["pitchBasis"] == "rail" else 0)
+            pitch = isqrt(int(squared))
+            rounded |= pitch**2 != squared
+            pitches.append(pitch)
+        centers.append((run, center, z + h))
+    incline = round(
+        degrees(
+            atan2(float(centers[-1][1] - centers[0][1]), float(abs(centers[-1][0])))
+        )
+        * 1000
+    )
+    info["roundingUm"] = int(rounded)
+    info["angleAllowanceMilliDegrees"] = 1
+    return {
+        "complete": True,
+        "widthsUm": widths,
+        "pitchesUm": pitches,
+        "pitchBasis": a["pitchBasis"],
+        "widthErrorUm": a["widthErrorUm"],
+        "pitchErrorUm": a["pitchErrorUm"] + int(rounded),
+        "angleMilliDegrees": incline,
+        "angleErrorMilliDegrees": a["angleErrorMilliDegrees"] + 1,
+    }
+
+
+def loft_ladder_facts(entries, loft_checks, products, boxes, details):
+    facts = []
+    floors = {f["subject"]: f for f in loft_checks if f["rule"] == "loftFloorArea"}
+    owners = {}
+    for guid, entry in entries.items():
+        a = entry.get("ladder")
+        if isinstance(a, dict) and isinstance(a.get("rungs"), list):
+            for rung in a["rungs"]:
+                require(isinstance(rung, str), "invalid rung ID")
+                require(
+                    owners.setdefault(rung, guid) == guid,
+                    "rungs assigned to multiple lofts",
+                )
+    for guid, entry in sorted(entries.items()):
+        if "ladder" not in entry:
+            continue
+        a = entry["ladder"]
+        info = {}
+        details[guid]["ladder"] = info
+        base = floors[guid]
+        si = base.get("unitBasis") == "SI"
+        unit = "g" if si else "milli-lb"
+        ladder = None
+        try:
+            ladder = ladder_survey(a, products, boxes, info)
+        except (ValueError, TypeError, KeyError, AttributeError, IndexError) as exc:
+            info["problem"] = str(exc)
+        if ladder is not None:
+            try:
+                require(
+                    a.get("ratingsConfirmed") is True, "verify installed load ratings"
+                )
+                ratings = []
+                field = "RatedLoadGrams" if si else "RatedLoadMilliLb"
+                for key in a["rungs"]:
+                    definition = occurrence_set(
+                        products[key], "OregonRungRating", "IfcPropertySet"
+                    )
+                    prop = named_values(definition.HasProperties)[field]
+                    require(
+                        prop.is_a("IfcPropertySingleValue")
+                        and prop.Unit is None
+                        and prop.NominalValue.is_a("IfcInteger")
+                        and prop.NominalValue.wrappedValue > 0,
+                        "supply a positive documented rung rating",
+                    )
+                    ratings.append(prop.NominalValue.wrappedValue)
+                    info.setdefault("ratingDefinitions", {})[key] = definition.GlobalId
+                ladder.update(ratings=ratings, ratingsConfirmed=True, ratingUnit=unit)
+            except (ValueError, TypeError, KeyError, AttributeError, IndexError) as exc:
+                info["ratingProblem"] = str(exc)
+        for rule in (
+            "loftRungWidth",
+            "loftPitchMin",
+            "loftPitchMax",
+            "loftPitchSpread",
+            "loftIncline",
+            "loftRungRating",
+        ):
+            measure = (
+                "millidegrees"
+                if rule == "loftIncline"
+                else unit if rule == "loftRungRating" else "um"
+            )
+            facts.append(dict(base, rule=rule, unit=measure, ladder=ladder))
+    return facts
+
+
 def loft_facts(entries, products, boxes, surveyed, scale, context):
     facts, details = [], {}
     for guid, a in sorted(entries.items()):
@@ -2094,6 +2231,7 @@ def extract(path, assertions):
         lofts, by_id, boxes, surveyed, scale, context
     )
     facts.extend(residential)
+    facts.extend(loft_ladder_facts(lofts, residential, by_id, boxes, loft_details))
     routes, route_details = appliance_routes(
         assertions.get("applianceRoutes", {}),
         by_id,
