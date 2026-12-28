@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "coverageConfirmed": true,
+  "disciplines": [
+    "architecture",
+    "structure",
+    "electrical",
+    "mechanical",
+    "plumbing",
+    "fire"
+  ],
+  "sha256": "b88f7117eb144323eddf7f3713266d2a05897541e092279da871652f8bfbba3f",
+  "sleepingLofts": {
+    "0000000000000000000010": {
+      "source": "Synthetic room survey",
+      "edition": "2023 ORSC",
+      "amendmentConfirmed": true,
+      "unitBasis": "SI",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "footprintConfirmed": true,
+      "permanentEgress": true,
+      "depthAxis": "Y",
+      "areaErrorUm2": 0,
+      "depthErrorUm": 0,
+      "ceilingConfirmed": true,
+      "ceilings": [
+        "0000000000000000000040",
+        "0000000000000000000050"
+      ],
+      "heightErrorUm": 0,
+      "floorBelow": "0000000000000000000020",
+      "belowConfirmed": true,
+      "belowErrorUm": 0,
+      "room": "0000000000000000000060",
+      "roomConfirmed": true,
+      "roomErrorUm2": 0,
+      "singleLoft": true,
+      "dwelling13D": true
+    }
+  }
+}

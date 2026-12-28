@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | Forty-five experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | Fifty experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and five additional checks on supplied facts. | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -446,6 +446,45 @@ elevations and this constant grade apply. The deeper of the passage and
 service space controls. Grade error is also added to the uncertainty in
 the wall extension. Check lining material and lateral strength separately.
 A wall ending below grade requires signed elevation review.
+
+### Residential sleeping lofts
+
+The [Oregon amendment](https://www.oregon.gov/bcd/codes-stand/Documents/23orsc-sleepinglofts-ladders-amend.pdf)
+applies to the 2023 ORSC from January 1, 2026. Confirm its application to
+the project in `amendmentConfirmed`, including the technical edition elected
+during the [residential transition](https://www.oregon.gov/bcd/codes-stand/Pages/residential-structures.aspx).
+The 2026 Chapter 1 has its own effective dates. Verify the sleeping use,
+intermediate level and open side under R202. These checks do not determine
+story count or authorize omission of egress or sprinklers.
+
+Use the [sample manifest](../../tools/fixtures/building/loft.json) with the
+[IFC4 fixture](../../tools/fixtures/building/loft.ifc). Key `sleepingLofts`
+by the FLOOR IfcSlab representing the entire rectangular loft assembly.
+Confirm its bounds, finish elevations and `depthAxis` (local X or Y) via
+`footprintConfirmed`. Supply `permanentEgress`, `unitBasis` and the uncertainty
+bounds below. Lean checks the depth and area exceptions before computing any
+finding. Boundary uncertainty requires review.
+
+* Supply `depthErrorUm` and `areaErrorUm2` in micrometres and square
+  micrometres. Bound the total area error and the error of any subset of
+  ceiling zones. The maximum accepted floor area is strictly below the cap.
+* List horizontal CEILING IfcCovering IDs in `ceilings`, with
+  `ceilingConfirmed` and `heightErrorUm`. The clipped rectangles must cover
+  the deck exactly once. Unresolved obstructions, slopes and incomplete
+  partitions cannot establish either upper height check.
+* Identify the lower FLOOR slab in `floorBelow`. Set `belowConfirmed` only
+  with a verified finish datum and relevant obstructions in the coordinated
+  model. `belowErrorUm` bounds the minimum clear height. The sample duct
+  reduces clearance by 150 mm and leaves a 34 mm shortfall on the SI basis.
+* Supply the enclosing IfcSpace as `room`, with `roomConfirmed` and
+  `roomErrorUm2`. Confirm the unit's NFPA 13D system (`dwelling13D`) and
+  absence of other lofts or mezzanines opening to this room (`singleLoft`).
+  Failure of the area exception leaves R325.3 for review.
+
+[Residential.lean](Residential.lean) proves the strict area conversion and
+bounds for both area ratios with denominator uncertainty. Inputs reflect
+model precision and site evidence. Zero error is for exact examples. See
+the [R332 inventory](../../audit/orsc-2023-lofts.csv) for remaining checks.
 
 ### Pipe protection
 

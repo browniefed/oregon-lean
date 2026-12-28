@@ -1,6 +1,7 @@
 import Lean
 import Oregon.Building.Mechanical
 import Oregon.Building.Passage
+import Oregon.Building.Residential
 
 /-! Experimental, single-condition checks. See Oregon/Building/README.md for
 scope, source verification and the limits of the evidence supplied by callers. -/
@@ -8,6 +9,7 @@ namespace Oregon.Building
 open Lean
 
 inductive Rule where
+  | loftFloorArea | loftHighArea | loftBelow | loftHeadroom | loftRoomShare
   | applianceOpeningShort | applianceOpeningLong | atticFloorWidth | underfloorLining
   | applianceRouteWidth | applianceRouteHeight | applianceRouteLength
   | limitedShort | limitedLong | rearDepth
@@ -38,6 +40,21 @@ def inches (n : Nat) := n * 25400
 /-- Each rule selects a single branch. Scope confirmation includes the entire
 printed scope below. A threshold is never supplied by the geometry adapter. -/
 def spec : Rule → Spec
+  | .loftFloorArea => ⟨"2023 ORSC", "R332.2 item 1",
+    "Strict floor area limit for one sleeping loft",
+    "Aggregate area, sprinkler design and egress", "um2", 0, true⟩
+  | .loftHighArea => ⟨"2023 ORSC", "R332.2 item 2",
+    "Area under higher ceiling zones compared with half the loft floor area",
+    "Slopes, minimum headroom and other lofts", "um2", 0, true⟩
+  | .loftBelow => ⟨"2023 ORSC", "R332.3",
+    "Lowest clear height below the sleeping loft floor assembly",
+    "Space above the loft, egress route and structural design", "um", 0, false⟩
+  | .loftHeadroom => ⟨"2023 ORSC", "R332.3",
+    "Minimum finished floor to ceiling height across the sleeping loft",
+    "Sloped ceiling exclusions and egress route", "um", 0, false⟩
+  | .loftRoomShare => ⟨"2023 ORSC", "R332.4 exception",
+    "Area exception for a single sleeping loft in a sprinklered unit",
+    "General aggregate area under R325.3 and sprinkler design", "um2", 0, true⟩
   | .limitedShort => ⟨"2026 OESC", "110.26(A)(4)",
     "Short side of a verified ceiling or crawl opening serving equipment in a required limited-access location",
     "Long side, reach, equipment removal, working space and door opening", "um", 0, false⟩
@@ -252,6 +269,8 @@ structure Facts where
   unit : Option String := none
   measured : Option Nat := none
   uncertainty : Option Nat := none
+  loft : Option Residential.Loft := none
+  amendmentConfirmed : Option Bool := none
   alterationSection : Option String := none
   existingLoadN : Option Nat := none
   existingErrorN : Option Nat := none
@@ -514,12 +533,44 @@ theorem cleanout_inclusive (si : Bool) (n : Nat) :
   · by_cases h : n ≤ 50800 <;> simp [cleanoutMinimum, inches, h]
   · by_cases h : n ≤ 50000 <;> simp [cleanoutMinimum, h]
 
+def Rule.loftCheck : Rule → Bool
+  | .loftFloorArea | .loftHighArea | .loftBelow | .loftHeadroom | .loftRoomShare => true
+  | _ => false
+
+def loftLimit (f : Facts) : Nat :=
+  let si := f.unitBasis == some "SI"
+  match f.rule with
+  | .loftFloorArea => Residential.cap si - 1
+  | .loftHighArea => (f.loft.map (·.areaUm2)).getD 0 / 2
+  | .loftRoomShare => 2 * (f.loft.bind (·.roomAreaUm2)).getD 0 / 3
+  | .loftBelow => Residential.high si
+  | .loftHeadroom => Residential.low si
+  | _ => 0
+
+def loftFacts (f : Facts) : Facts :=
+  match f.loft with
+  | none => f
+  | some l =>
+    match f.rule with
+    | .loftFloorArea => { f with measured := some l.areaUm2, uncertainty := some l.areaErrorUm2 }
+    | .loftHeadroom => { f with
+        measured := ((l.zones.getD []).map (·.heightUm)).min?
+        uncertainty := l.heightErrorUm }
+    | .loftHighArea => { f with
+        measured := l.zones.map (Residential.highArea (f.unitBasis == some "SI"))
+        uncertainty := some (Residential.halfError l.areaErrorUm2) }
+    | .loftRoomShare => { f with
+        measured := some l.areaUm2
+        uncertainty := l.roomErrorUm2.map (Residential.shareError l.areaErrorUm2) }
+    | _ => f
+
 def selectedSpec (f : Facts) : Spec :=
   let s := spec f.rule
   if f.rule == Rule.gravityLoad then
     { s with
       citation := (gravitySection f).getD s.citation
       limit := gravityLimit (f.existingLoadN.getD 0 - f.existingErrorN.getD 0) }
+  else if f.rule.loftCheck then { s with limit := loftLimit f }
   else if f.rule.protection then
     { s with limit := plateLimit f.rule (f.unitBasis == some "SI") }
   else if f.rule == .cleanoutFront then
@@ -666,6 +717,41 @@ def specialSpaceStop (f : Facts) : Option (Stop × String) :=
   else if f.footprintConfirmed != some true then
     some (.missing, "Verify the full rear service strip.")
   else none
+
+def loftStop (f : Facts) : Option (Stop × String) := Id.run do
+  if !f.rule.loftCheck then return none
+  if f.amendmentConfirmed.isNone || f.unitBasis.isNone || f.loft.isNone then
+    return some (.missing, "Confirm the January 2026 amendment, unit basis and loft survey.")
+  if f.amendmentConfirmed != some true || !f.unitBasis.any (fun b => b == "US" || b == "SI") then
+    return some (.review, "Verify the elected residential edition, amendment and dimensional basis.")
+  let some l := f.loft | return some (.missing, "Identify the sleeping loft.")
+  let si := f.unitBasis == some "SI"
+  if l.areaUm2 == 0 || l.depthUm == 0 then
+    return some (.review, "Verify positive floor area and depth.")
+  match Residential.classify si l with
+  | .outside => return some (.outside, "Depth, area or permanent egress excludes this sleeping-loft branch.")
+  | .uncertain => return some (.review, "Uncertainty crosses the loft classification boundary.")
+  | .applies => pure ()
+  if f.rule == .loftHeadroom || f.rule == .loftHighArea then
+    let some zones := l.zones | return some (.missing, "Supply the ceiling survey.")
+    let some e := l.heightErrorUm | return some (.missing, "Bound the ceiling height uncertainty.")
+    if !Residential.valid l zones then
+      return some (.review, "Reconcile the ceiling zones with the full loft footprint.")
+    if f.rule == .loftHighArea && Residential.ambiguous si e zones then
+      return some (.review, "Height uncertainty may change the area above the ceiling threshold.")
+  if f.rule == .loftRoomShare then
+    if l.singleLoft.isNone || l.dwelling13D.isNone then
+      return some (.missing, "Confirm other lofts and mezzanines and the unit sprinkler system.")
+    if l.singleLoft != some true || l.dwelling13D != some true then
+      return some (.outside, "Review aggregate area under R325.3 without this exception.")
+    if l.roomAreaUm2.isNone || l.roomErrorUm2.isNone then
+      return some (.missing, "Supply room area and its uncertainty.")
+    if l.roomAreaUm2.getD 0 < l.areaUm2 || l.roomAreaUm2.getD 0 ≤ l.roomErrorUm2.getD 0 then
+      return some (.review, "Reconcile the loft and room footprints.")
+  let computed := loftFacts f
+  if f.measured != computed.measured || f.uncertainty != computed.uncertainty then
+    return some (.review, "Use dimensions computed from the loft survey.")
+  return none
 
 def plateStop (f : Facts) : Option (Stop × String) := Id.run do
   if !f.rule.protection then return none
@@ -938,6 +1024,7 @@ def preflight (f : Facts) : Option (Stop × String) :=
     some (.review, "Possible exception or alternate method.")
   else if (routeStop f).isSome then routeStop f
   else if (specialSpaceStop f).isSome then specialSpaceStop f
+  else if (loftStop f).isSome then loftStop f
   else if (plateStop f).isSome then plateStop f
   else if (cleanoutStop f).isSome then cleanoutStop f
   else if (passageStop f).isSome then passageStop f
@@ -1042,11 +1129,11 @@ theorem minimum_monotone (limit a b e : Nat) (hab : a ≤ b)
 def report (facts : Array Facts) : Except String Json := do
   if facts.isEmpty then throw "Supply at least one building check"
   let findings := facts.map fun f =>
-    let f := passageFacts f
+    let f := loftFacts (passageFacts f)
     let (status, reason) := evaluate f
     let metadata := if f.rule.accessCheck && (routeStop f).isSome then
       toJson (spec f.rule) else toJson (selectedSpec f)
-    let metadata := if (f.rule.protection && (gate f).isSome) ||
+    let metadata := if ((f.rule.protection || f.rule.loftCheck) && (gate f).isSome) ||
         (cleanoutStop f).isSome || (f.rule.limited && (specialSpaceStop f).isSome) ||
         (f.rule == Rule.dedicatedHeight && (dedicatedStop f).isSome) ||
         (f.rule == Rule.gravityLoad && (gate f).isSome) ||

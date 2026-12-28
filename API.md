@@ -232,6 +232,11 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | applianceOpeningLong | 2025 OMSC | Larger clear dimension of attic or underfloor opening | um |
 | atticFloorWidth | 2025 OMSC | Continuous deck width beneath the passage | um |
 | underfloorLining | 2025 OMSC | Lowest lining top above adjoining grade | um |
+| loftFloorArea | 2023 ORSC | Strict cap for one sleeping loft | um2 |
+| loftHighArea | 2023 ORSC | Portion of floor under higher ceiling zones | um2 |
+| loftHeadroom | 2023 ORSC | Least finished height above the sleeping loft | um |
+| loftBelow | 2023 ORSC | Least clear height below the loft floor assembly | um |
+| loftRoomShare | 2023 ORSC | Single-loft room area exception | um2 |
 | shieldThickness | 2025 OMSC | Steel shield thickness at the nearest edge | nm |
 | shieldExtension | 2025 OMSC | Vertical shield extension at sole or top member | um |
 | nailThickness | 2026 OPSC | Steel nail plate thickness on an exposed face | nm |
@@ -254,6 +259,16 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | energyCredits | 2025 OEESC | Single-use table row selected by `useType` and `climateZone` | credits |
 | gravityLoad | 2025 OSSC (April 2026) | Proposed design gravity force on one existing element | N |
 | roofLayerWeight | 2025 OSSC (April 2026) | Second covering weight, exception cap only | milli-lb/ft2 |
+
+For [residential sleeping lofts](Oregon/Building/README.md#residential-sleeping-lofts)
+use `amendmentConfirmed`, `unitBasis` and a `loft` object with `depthUm`,
+`depthErrorUm`, `areaUm2`, `areaErrorUm2` and `permanentEgress`. Areas use
+square micrometres. For the upper height rules add `loft.zones` as a list
+of `{areaUm2, heightUm}` pairs and `loft.heightErrorUm`. For room share add
+`singleLoft`, `dwelling13D`, `roomAreaUm2` and `roomErrorUm2` inside `loft`.
+Only `loftBelow` takes top-level `measured` and `uncertainty` directly.
+For `loftFloorArea`, the private inclusive integer maximum is one square
+micrometre below the exclusive boundary shown by `buildingReport`.
 
 For [pipe protection](Oregon/Building/README.md#pipe-protection) supply
 `unitBasis`, `pipeMaterial` (`plastic`, `copper`, `copperAlloy`, `steel` or

@@ -1406,6 +1406,167 @@ def spans_panel(plane, board):
     return 2 * abs(dx) + w <= width and 2 * abs(dy) + d <= depth
 
 
+def ceiling_zones(deck, ids, products, boxes):
+    """Clip horizontal ceiling rectangles to the deck. Require an exact partition."""
+    x, y, z, t, w, d, h = deck
+    regions = []
+    zones = []
+    require(
+        isinstance(ids, list) and ids and len(ids) == len(set(ids)),
+        "identify distinct ceiling finishes",
+    )
+    for guid in ids:
+        obj = products[guid]
+        require(
+            obj.is_a("IfcCovering") and obj.PredefinedType == "CEILING",
+            "identify a ceiling finish",
+        )
+        cx, cy, cz, ct, cw, cd, _ = boxes[guid]
+        dx, dy = rotate(cx - x, cy - y, -t)
+        if (ct - t) % 2:
+            cw, cd = cd, cw
+        left, right = max(-w / 2, dx - cw / 2), min(w / 2, dx + cw / 2)
+        start, end = max(-d / 2, dy - cd / 2), min(d / 2, dy + cd / 2)
+        gap = cz - z - h
+        require(
+            right > left and end > start and gap > 0,
+            "ceiling outside loft footprint or below floor finish",
+        )
+        for a, b, c, e in regions:
+            require(
+                right <= a or b <= left or end <= c or e <= start,
+                "overlapping ceiling zones",
+            )
+        regions.append((left, right, start, end))
+        area = (right - left) * (end - start)
+        require(
+            area == int(area) and gap == int(gap), "use integer ceiling area and height"
+        )
+        ox, oy = rotate((right + left) / 2, (end + start) / 2, t)
+        region = (x + ox, y + oy, z + h, t, right - left, end - start, gap)
+        require(
+            not any(intrusions(region, boxes)),
+            "review obstructions within the surveyed loft volume",
+        )
+        zones.append({"areaUm2": int(area), "heightUm": int(gap)})
+    require(sum(r["areaUm2"] for r in zones) == w * d, "ceiling survey has gaps")
+    return zones
+
+
+def loft_facts(entries, products, boxes, surveyed, scale, context):
+    facts, details = [], {}
+    for guid, a in sorted(entries.items()):
+        require(
+            guid in products and products[guid].is_a("IfcSlab"),
+            "identify a sleeping loft slab",
+        )
+        info = {}
+        details[guid] = info
+        checks = {}
+        for rule in (
+            "loftFloorArea",
+            "loftHighArea",
+            "loftHeadroom",
+            "loftBelow",
+            "loftRoomShare",
+        ):
+            unit = "um" if rule in ("loftBelow", "loftHeadroom") else "um2"
+            f = base_fact(
+                a, guid, rule, unit, surveyed and a.get("footprintConfirmed") is True
+            )
+            f.update(
+                unitBasis=a.get("unitBasis"),
+                amendmentConfirmed=a.get("amendmentConfirmed"),
+            )
+            f.pop("uncertainty")
+            facts.append(f)
+            checks[rule] = f
+        try:
+            deck = boxes[guid]
+            x, y, z, t, w, d, _ = deck
+            require(
+                products[guid].PredefinedType == "FLOOR"
+                and a.get("depthAxis") in ("X", "Y"),
+                "confirm floor role and depth axis",
+            )
+            depth = w if a["depthAxis"] == "X" else d
+            require(
+                depth == int(depth) and w * d == int(w * d),
+                "use whole micrometres and square micrometres",
+            )
+            loft = {"areaUm2": int(w * d), "depthUm": int(depth)}
+            for key in ("depthErrorUm", "areaErrorUm2"):
+                require(
+                    type(a.get(key)) is int and a[key] >= 0,
+                    "bound floor area and depth errors",
+                )
+                loft[key] = a[key]
+            require(type(a.get("permanentEgress")) is bool, "confirm egress type")
+            loft.update(
+                permanentEgress=a["permanentEgress"],
+                singleLoft=a.get("singleLoft"),
+                dwelling13D=a.get("dwelling13D"),
+            )
+            for f in checks.values():
+                f["loft"] = loft
+        except (ValueError, TypeError, KeyError, AttributeError, IndexError) as exc:
+            info["floorProblem"] = str(exc)
+            continue
+        try:
+            require(
+                a.get("ceilingConfirmed") is True,
+                "confirm full horizontal ceiling survey",
+            )
+            loft["zones"] = ceiling_zones(deck, a["ceilings"], products, boxes)
+            loft["heightErrorUm"] = a.get("heightErrorUm")
+        except (ValueError, TypeError, KeyError, AttributeError, IndexError) as exc:
+            info["ceilingProblem"] = str(exc)
+        try:
+            base = a["floorBelow"]
+            floor = boxes[base]
+            bottom = floor[2] + floor[6]
+            require(
+                products[base].is_a("IfcSlab")
+                and products[base].PredefinedType == "FLOOR"
+                and spans_panel(floor, deck)
+                and bottom < z
+                and a.get("belowConfirmed") is True,
+                "verify lower finished floor and objects affecting clear height",
+            )
+            extent = z - bottom
+            clear, obstruction = min(
+                (
+                    (gap, obj)
+                    for _, _, obj, gap in intrusions(
+                        (x, y, bottom, t, w, d, extent), boxes
+                    )
+                ),
+                default=(extent, None),
+            )
+            below = checks["loftBelow"]
+            below["uncertainty"] = a.get("belowErrorUm")
+            info.update(obstruction=obstruction, roundingUm=record_value(below, clear))
+        except (ValueError, TypeError, KeyError, AttributeError, IndexError) as exc:
+            info["belowProblem"] = str(exc)
+        try:
+            obj = products[a["room"]]
+            room = box(obj, scale, context)
+            area = room[4] * room[5]
+            require(
+                obj.is_a("IfcSpace")
+                and spans_panel(room, deck)
+                and room[2] < z
+                and room[2] + room[6] >= z + deck[6]
+                and area == int(area)
+                and a.get("roomConfirmed") is True,
+                "verify complete enclosing room footprint",
+            )
+            loft.update(roomAreaUm2=int(area), roomErrorUm2=a.get("roomErrorUm2"))
+        except (ValueError, TypeError, KeyError, AttributeError, IndexError) as exc:
+            info["roomProblem"] = str(exc)
+    return facts, details
+
+
 def dedicated_facts(entries, products, boxes, surveyed, items):
     """Classify the full vertical survey. Lean chooses the required extent."""
     facts, details = [], {}
@@ -1816,6 +1977,7 @@ def extract(path, assertions):
     quantities = assertions.get("quantities", {})
     lots = assertions.get("parkingLots", {})
     aisles = assertions.get("parkingAisles", {})
+    lofts = assertions.get("sleepingLofts", {})
     protections = assertions.get("pipeProtection", {})
     cleanouts = assertions.get("cleanouts", {})
     openings = assertions.get("openings", {})
@@ -1827,7 +1989,8 @@ def extract(path, assertions):
         or aisles
         or openings
         or cleanouts
-        or protections,
+        or protections
+        or lofts,
         "no supported subjects",
     )
     items = assertions.get("equipment", {})
@@ -1927,6 +2090,10 @@ def extract(path, assertions):
         protections, by_id, boxes, scale, context, confirmed
     )
     facts.extend(plates)
+    residential, loft_details = loft_facts(
+        lofts, by_id, boxes, surveyed, scale, context
+    )
+    facts.extend(residential)
     routes, route_details = appliance_routes(
         assertions.get("applianceRoutes", {}),
         by_id,
@@ -2009,6 +2176,7 @@ def extract(path, assertions):
         "spaces": space_details,
         "cleanouts": drain_details,
         "pipeProtection": plate_details,
+        "sleepingLofts": loft_details,
         "applianceRoutes": route_details,
         "applianceOpenings": aperture_details,
         "workingSpaces": working_details,

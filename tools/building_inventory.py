@@ -137,6 +137,12 @@ def inventory(request):
     topics = {}
     for area, name, filename, source_rule in [
         (
+            "residential",
+            "ORSC 2023 sleeping loft amendment",
+            "orsc-2023-lofts.csv",
+            "loftFloorArea",
+        ),
+        (
             "plumbing",
             "OPSC 2026 selected provisions",
             "opsc-2026-selected.csv",

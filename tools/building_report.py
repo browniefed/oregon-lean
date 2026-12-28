@@ -4,6 +4,11 @@ import csv
 from pathlib import Path
 
 ADVICE = {
+    "loftFloorArea": "Review a smaller sleeping platform or classify the level under the general residential requirements.",
+    "loftHighArea": "Review the ceiling profile and classification. Preserve headroom over the loft and its exit.",
+    "loftHeadroom": "Review the ceiling or floor elevation and recheck clearances on both levels.",
+    "loftBelow": "Review the floor assembly elevation or reroute the limiting obstruction. Recheck upper headroom.",
+    "loftRoomShare": "This area exception is unavailable. Review aggregate area under R325.3 with the designer.",
     "shieldThickness": "Select a thicker steel shield and recheck its installed coverage.",
     "shieldExtension": "Extend the shield above the sole plate or below the top plate and recheck the protected area.",
     "nailThickness": "Select a thicker steel nail plate and verify the installed thickness.",
@@ -60,6 +65,9 @@ DISPLAY = {
 
 
 def quantity(n, unit):
+    if unit == "um2":
+        whole, fraction = divmod(n, 10**12)
+        return f"{whole}.{fraction:012d}".rstrip("0").rstrip(".") + " m²"
     if unit == "nm":
         whole, fraction = divmod(n, 1000000)
         return f"{whole}.{fraction:06d}".rstrip("0").rstrip(".") + " mm"
@@ -104,7 +112,7 @@ def explain(finding, item, sources, facts):
         or rule
         in ("nailThickness", "nailExtension", "shieldThickness", "shieldExtension")
         or rule in ("cleanoutPath", "cleanoutFront", "cleanoutExtension")
-        or rule.startswith(("applianceRoute", "applianceOpening"))
+        or rule.startswith(("loft", "applianceRoute", "applianceOpening"))
         or rule in ("atticFloorWidth", "underfloorLining")
     ):
         result["basis"] = {"US": "US customary", "SI": "SI"}[facts["unitBasis"]]
@@ -116,6 +124,19 @@ def explain(finding, item, sources, facts):
             f"The proposed load of {value} ± {error} N stays within the 5% increase "
             "even at the lowest supported existing load. Capacity needs a separate check."
         )
+    elif unit == "um2":
+        measured = quantity(value, unit)
+        if rule == "loftFloorArea":
+            boundary = "strictly below " + quantity(limit + 1, unit)
+        else:
+            boundary = "at most " + quantity(limit, unit)
+        result["why"] = (
+            f"The surveyed area is {measured}. This check requires an area {boundary}."
+        )
+        if error:
+            result[
+                "why"
+            ] += f" The combined comparison uncertainty is ± {quantity(error,unit)}."
     elif unit == "routes":
         result["why"] = (
             f"{value} of {limit} surveyed routes have a continuous clear strip at least "

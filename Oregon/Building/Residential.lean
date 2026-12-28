@@ -1,0 +1,84 @@
+import Lean
+
+/-! ORSC 2023 with the January 2026 amendment. All areas in square micrometres.
+A survey covers one rectangular floor partitioned into horizontal ceiling zones.
+Error in any subset of their areas is bounded by the single area error. -/
+
+namespace Oregon.Building.Residential
+open Lean
+
+structure Zone where
+  areaUm2 : Nat
+  heightUm : Nat
+  deriving FromJson, ToJson
+
+structure Loft where
+  depthUm : Nat
+  depthErrorUm : Nat
+  areaUm2 : Nat
+  areaErrorUm2 : Nat
+  permanentEgress : Bool
+  zones : Option (List Zone) := none
+  heightErrorUm : Option Nat := none
+  roomAreaUm2 : Option Nat := none
+  roomErrorUm2 : Option Nat := none
+  singleLoft : Option Bool := none
+  dwelling13D : Option Bool := none
+  deriving FromJson, ToJson
+
+def low (si : Bool) := if si then 914000 else 914400
+def high (si : Bool) := if si then 2134000 else 2133600
+def small (si : Bool) := if si then 3300000000000 else 35 * 304800 ^ 2
+def cap (si : Bool) := if si then 6500000000000 else 70 * 304800 ^ 2
+
+inductive Scope where
+  | applies | outside | uncertain
+  deriving DecidableEq
+
+def classify (si : Bool) (l : Loft) : Scope :=
+  if !l.permanentEgress || l.depthUm + l.depthErrorUm < low si ||
+      l.areaUm2 + l.areaErrorUm2 < small si then .outside
+  else if low si + l.depthErrorUm ≤ l.depthUm &&
+      small si + l.areaErrorUm2 ≤ l.areaUm2 then .applies
+  else .uncertain
+
+theorem applies_bounds (si : Bool) (l : Loft) (h : classify si l = .applies) :
+    l.permanentEgress ∧ low si + l.depthErrorUm ≤ l.depthUm ∧
+    small si + l.areaErrorUm2 ≤ l.areaUm2 := by
+  unfold classify at h
+  split at h
+  · contradiction
+  · split at h
+    · simp_all
+    · contradiction
+
+theorem strict_cap (si : Bool) (area error : Nat) :
+    area + error ≤ cap si - 1 ↔ area + error < cap si := by
+  cases si <;> simp [cap] <;> omega
+
+def valid (l : Loft) (zones : List Zone) : Bool :=
+  !zones.isEmpty && zones.all (fun z => z.areaUm2 > 0 && z.heightUm > 0) &&
+    (zones.map (·.areaUm2)).sum == l.areaUm2
+
+def highArea (si : Bool) (zones : List Zone) : Nat :=
+  ((zones.filter fun z => high si < z.heightUm).map (·.areaUm2)).sum
+
+def ambiguous (si : Bool) (error : Nat) (zones : List Zone) : Bool :=
+  zones.any fun z => z.heightUm ≤ high si + error && high si < z.heightUm + error
+
+/-- Include uncertainty in the denominator, rounded outward. -/
+def shareError (areaError roomError : Nat) := areaError + (2 * roomError + 2) / 3
+def halfError (areaError : Nat) := areaError + (areaError + 1) / 2
+
+theorem half_sound (tall total e : Nat)
+    (h : tall + halfError e ≤ total / 2) : 2 * (tall + e) + e ≤ total := by
+  unfold halfError at h
+  omega
+
+theorem share_sound (floor room e r : Nat)
+    (h : floor + shareError e r ≤ (2 * room) / 3) :
+    3 * (floor + e) + 2 * r ≤ 2 * room := by
+  unfold shareError at h
+  omega
+
+end Oregon.Building.Residential

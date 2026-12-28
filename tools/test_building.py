@@ -763,12 +763,123 @@ class Building(unittest.TestCase):
         )["findings"][0]
         self.assertEqual(report["change"], "Increase by 0.01412 mm")
 
+    def test_loft_scope_and_limits(self):
+        outside = "inapplicable"
+        base = {
+            "subject": "survey",
+            "rule": "loftFloorArea",
+            "unitBasis": "SI",
+            "unit": "um2",
+            "edition": "2023 ORSC",
+            "amendmentConfirmed": True,
+            "scopeConfirmed": True,
+            "exceptionsCleared": True,
+            "coverageConfirmed": True,
+            "evidenceRef": "room",
+        }
+        m = 10**12
+
+        def floor(**fields):
+            return dict(
+                base,
+                loft={
+                    "areaUm2": 6 * m,
+                    "areaErrorUm2": 0,
+                    "depthUm": 914000,
+                    "depthErrorUm": 0,
+                    "permanentEgress": True,
+                    **fields,
+                },
+            )
+
+        def zone(height, area=3 * m):
+            return {"areaUm2": area, "heightUm": height}
+
+        def high(h, err=0):
+            return dict(
+                floor(zones=[zone(h), zone(2200000)], heightErrorUm=err),
+                rule="loftHighArea",
+            )
+
+        def room(area=9 * m, **extra):
+            return dict(
+                floor(
+                    roomAreaUm2=area,
+                    roomErrorUm2=0,
+                    singleLoft=True,
+                    dwelling13D=True,
+                    **extra,
+                ),
+                rule="loftRoomShare",
+            )
+
+        cap = 6500000000000
+        cases = [
+            (floor(), MET),
+            (dict(floor(), amendmentConfirmed=False), REVIEW),
+            (dict(floor(), edition="2026 ORSC"), REVIEW),
+            (dict(floor(), amendmentConfirmed=None), MISSING),
+            (floor(permanentEgress=False), outside),
+            (floor(depthUm=913999), outside),
+            (floor(depthErrorUm=1), REVIEW),
+            (floor(areaUm2=3300000000000 - 1), outside),
+            (floor(areaUm2=3300000000000), MET),
+            (floor(areaUm2=3300000000000, areaErrorUm2=1), REVIEW),
+            (floor(areaUm2=cap - 1), MET),
+            (floor(areaUm2=cap), FAIL),
+            (floor(areaUm2=cap, areaErrorUm2=1), REVIEW),
+            (
+                dict(
+                    floor(depthUm=914400, areaUm2=70 * 304800**2),
+                    unitBasis="US",
+                    measured=1,
+                ),
+                FAIL,
+            ),
+            (high(2134000), MET),
+            (high(2134001), FAIL),
+            (high(2134000, 1), REVIEW),
+            (
+                dict(
+                    floor(zones=[zone(2200000)], heightErrorUm=0), rule="loftHighArea"
+                ),
+                REVIEW,
+            ),
+            (room(), MET),
+            (room(9 * m - 1), FAIL),
+            (room(9 * m + 1, areaErrorUm2=1), REVIEW),
+            (
+                dict(floor(singleLoft=False, dwelling13D=True), rule="loftRoomShare"),
+                outside,
+            ),
+        ]
+        self.assertEqual(statuses([f for f, _ in cases]), [s for _, s in cases])
+        report = query(
+            {"action": "buildingReport", "facts": [floor(areaUm2=cap), room(9 * m - 1)]}
+        )["findings"]
+        self.assertIn("strictly below 6.5 m²", report[0]["why"])
+        self.assertNotIn("target", report[0])
+        self.assertIn("R325.3", report[1]["nextStep"])
+        entries = query(
+            {
+                "action": "buildingInventory",
+                "discipline": "residential",
+                "prefix": "R332.",
+            }
+        )["locators"]
+        self.assertTrue(
+            any(
+                r["identifier"] == "R332.2" and "loftHighArea" in r["rules"]
+                for r in entries
+            )
+        )
+
     def test_register(self):
         with (DATA.parents[2] / "audit/building-checks.csv").open() as f:
             registry = [
                 row for row in csv.DictReader(f) if row["status"] == "experimental"
             ]
-        self.assertEqual(len(registry), 45)
+        self.assertEqual(len(registry), 50)
         self.assertEqual(set(ADVICE), {r["rule"] for r in registry})
         examples = [{"rule": row["rule"], "subject": "inventory"} for row in registry]
         result = query({"action": "building", "facts": examples})
@@ -1865,6 +1976,40 @@ END-""",
         )
         self.manifest["disciplines"] = ["plumbing"]
         self.assertEqual(statuses(self.changed(src)[0]), [MISSING, MISSING])
+
+    def test_sleeping_loft(self):
+        path = DATA / "loft.ifc"
+        self.manifest = json.loads(path.with_suffix(".json").read_text())
+        src = path.read_text()
+        a = self.manifest["sleepingLofts"][PANEL]
+        facts, evidence = extract(path, self.manifest)
+        self.assertEqual(evidence["sleepingLofts"][PANEL]["obstruction"], DUCT)
+        report = review(path, self.manifest, findings_only=True)["findings"]
+        self.assertEqual([f["status"] for f in report], [MET, MET, MET, FAIL, MET])
+        self.assertEqual(report[3]["change"], "Increase by 34 mm")
+        self.assertNotIn(DUCT, json.dumps(report))
+        self.assertNotIn(a["source"], json.dumps(report))
+        cases = []
+        for offset in (749, 751):
+            changed = src.replace("(750.0,0.0,4600.0)", f"({offset}.0,0.0,4600.0)")
+            facts, ev = self.changed(changed)
+            self.assertIn("ceilingProblem", ev["sleepingLofts"][PANEL])
+            cases.extend(facts[1:3])
+        a.update(unitBasis="US")
+        cases.extend(self.changed(src)[0])
+        a.update(
+            unitBasis="SI",
+            roomConfirmed=False,
+            belowConfirmed=False,
+            ceilingConfirmed=False,
+        )
+        cases.extend(self.changed(src)[0])
+        self.manifest["disciplines"] = ["architecture"]
+        cases.extend(self.changed(src)[0])
+        self.assertEqual(
+            statuses(cases),
+            [MISSING] * 4 + [MET, MET, FAIL, FAIL, MET] + [MET] + [MISSING] * 9,
+        )
 
     def test_pipe_protection(self):
         path = DATA / "shield.ifc"
