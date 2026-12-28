@@ -6,12 +6,12 @@ identifier,page,printedPage,topic,rules,gap
 110.26(A),73,70-70,Energized servicing,panelDepth panelWidth panelHeight,Confirm likelihood of energized work and written permissions
 110.26(A)(1),73,70-70,Measurement origin,panelDepth,Confirm enclosure front or opening and review exposed parts separately
 110.26(A)(1),74,70-71,Depth table,panelDepth panelWidth panelHeight,Confirm facing condition and any replacement exception
-110.26(A)(1)(a),73,70-70,Dead-front access,,Verify side and rear servicing needs before reducing space
+110.26(A)(1)(a),73,70-70,Dead-front access,rearDepth,Verify side and rear servicing needs before reducing space
 110.26(A)(1)(b),74,70-71,Opposing replacement equipment,,Check maintenance controls and personnel authorization
 110.26(A)(2),74,70-71,Front width,panelWidth,Review alternative footprints and limited-access locations
 110.26(A)(2),74,70-71,Panel door motion,panelOpening,Verify installed sweep and simultaneous passage
 110.26(A)(3),74,70-71,Standing clearance,panelHeight,Check permitted projections and dwelling and battery exceptions
-110.26(A)(4),74,70-71,Limited access,,Verify location necessity and special clearance requirements
+110.26(A)(4),74,70-71,Limited access,limitedShort limitedLong,Verify location necessity and special clearance requirements
 110.26(A)(5),74,70-71,Mixed voltage,,Determine when an effective barrier is needed
 110.26(A)(6),74,70-71,Standing surface,,Assess flatness and level across the footprint
 110.26(B),74,70-71,Use of workspace,,Check storage and servicing safeguards

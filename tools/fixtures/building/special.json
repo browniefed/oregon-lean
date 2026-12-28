@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "sha256": "25a48ae3bed45aeb71a334bb4964804dc21a8cd2fb19b2122cd8b284e4ea4a68",
+  "coverageConfirmed": true,
+  "disciplines": [
+    "architecture",
+    "structure",
+    "electrical",
+    "mechanical",
+    "plumbing",
+    "fire"
+  ],
+  "equipment": {
+    "0000000000000000000010": {
+      "source": "Synthetic EP-03, ordinary new enclosed US customary service branch",
+      "edition": "2026 OESC",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "systemVolts": 208,
+      "currentKind": "AC",
+      "unitBasis": "US",
+      "energizedService": true,
+      "voltsToGround": 120,
+      "face": "+Y",
+      "stripConfirmed": true,
+      "probeUm": 2000000,
+      "uncertainty": 1000
+    },
+    "0000000000000000000020": {
+      "source": "Synthetic EP-04 in required limited access location",
+      "edition": "2026 OESC",
+      "scopeConfirmed": false,
+      "exceptionsCleared": true,
+      "systemVolts": 208,
+      "currentKind": "AC",
+      "unitBasis": "US",
+      "energizedService": true,
+      "voltsToGround": 120,
+      "face": "+Y",
+      "stripConfirmed": true,
+      "probeUm": 2000000,
+      "uncertainty": 1000
+    }
+  },
+  "specialSpaces": {
+    "0000000000000000000010": {
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "uncertainty": 0,
+      "deadFront": true,
+      "otherAccess": true,
+      "rearWork": "nonelectrical",
+      "source": "Synthetic EP-03 rear maintenance survey",
+      "probeUm": 2000000,
+      "footprintConfirmed": true
+    },
+    "0000000000000000000060": {
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "uncertainty": 0,
+      "panel": "0000000000000000000020",
+      "limitedLocation": "crawl",
+      "locationRequired": true,
+      "openingConfirmed": true,
+      "source": "Synthetic EP-04 crawl opening and location instructions",
+      "plane": "XY"
+    }
+  }
+}

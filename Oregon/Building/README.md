@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | Thirty-five experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | Thirty-eight experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and five additional checks on supplied facts. | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -243,6 +243,37 @@ panel. A duct touches that edge without crossing it. An intrusion in excess
 survey volume can fail a nominated rectangle even if a smaller or shifted
 one would work. Recheck the actual required footprint. Neither dimension
 checks door swings or establishes that every possible location fails.
+
+### Limited access and rear service
+
+Use `specialSpaces` with separate scope, exception, uncertainty and source
+evidence for each survey. See the [model](../../tools/fixtures/building/special.ifc)
+and [manifest](../../tools/fixtures/building/special.json). The linked board
+supplies the edition, system voltage, current type, published unit basis
+and energized-service classification. An ordinary front check may be
+outside scope while the limited-access checks apply.
+
+* For §110.26(A)(4), key the entry by a USERDEFINED IfcSpace of type
+  `ElectricalAccessOpening`. Supply `panel`, `limitedLocation` and
+  `locationRequired`. Verify that function or installation instructions
+  require the location. Identify the clear local `plane` as XY for
+  `ceiling`, or XY, XZ or YZ for `crawl`. Confirm the opening serves
+  this panel, has the correct orientation and represents the usable
+  rectangle through the entire thickness with `openingConfirmed`.
+  Both dimensions come from that one rectangle. Resolve any intrusion
+  before supplying a new clear opening. The short-side minimum is 559 mm
+  or 22 in. The long side uses the same value for ceilings and 762 mm or
+  30 in for crawl openings. Verify reach, working dimensions, door travel
+  and removal separately.
+* For §110.26(A)(1)(a), key the entry by board GlobalId. Verify that it
+  represents an eligible dead-front assembly, that all relevant internal
+  components and connections are accessible elsewhere, and that access
+  behind the assembly serves nonelectrical work. Set `deadFront`,
+  `otherAccess` and `rearWork` accordingly. With `footprintConfirmed`,
+  the adapter probes the entire rear face opposite the declared front to
+  `probeUm`. It records the nearest blocker and compares the horizontal
+  gap with 762 mm. This strip test leaves the approach route and access
+  outside the face unresolved. Other work classifications go to review.
 
 ### Dedicated electrical space
 

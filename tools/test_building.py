@@ -537,12 +537,69 @@ class Building(unittest.TestCase):
         self.assertIsNone(result[3]["measured"])
         self.assertEqual(result[13]["measured"], 1)
 
+    def test_special_access(self):
+        base = {
+            "rule": "limitedShort",
+            "subject": "opening",
+            "unit": "um",
+            "unitBasis": "US",
+            "currentKind": "AC",
+            "systemVolts": 208,
+            "edition": "2026 OESC",
+            "energizedService": True,
+            "scopeConfirmed": True,
+            "coverageConfirmed": True,
+            "exceptionsCleared": True,
+            "evidenceRef": "survey",
+            "openingConfirmed": True,
+            "limitedLocation": "ceiling",
+            "locationRequired": True,
+            "measured": 558800,
+            "uncertainty": 0,
+        }
+        crawl = dict(base, limitedLocation="crawl", rule="limitedLong")
+        rear = dict(
+            base,
+            rule="rearDepth",
+            deadFront=True,
+            otherAccess=True,
+            rearWork="nonelectrical",
+            footprintConfirmed=True,
+            probeUm=1000000,
+            measured=762000,
+        )
+        cases = [
+            (base, MET),
+            (dict(base, rule="limitedLong"), MET),
+            (dict(base, unitBasis="SI"), FAIL),
+            (dict(base, unitBasis="SI", measured=559000), MET),
+            (dict(base, openingConfirmed=False), MISSING),
+            (dict(base, locationRequired=False), "inapplicable"),
+            (dict(base, locationRequired=None), MISSING),
+            (dict(base, limitedLocation="other"), REVIEW),
+            (dict(base, energizedService=None), MISSING),
+            (crawl, FAIL),
+            (dict(crawl, measured=762000), MET),
+            (dict(crawl, measured=761999, uncertainty=1), REVIEW),
+            (rear, MET),
+            (dict(rear, measured=761999), FAIL),
+            (dict(rear, measured=762000, uncertainty=1), REVIEW),
+            (dict(rear, probeUm=760000), MISSING),
+            (dict(rear, footprintConfirmed=None), MISSING),
+            (dict(rear, deadFront=None), MISSING),
+            (dict(rear, deadFront=False), REVIEW),
+            (dict(rear, otherAccess=False), REVIEW),
+            (dict(rear, rearWork="electrical"), REVIEW),
+            (dict(rear, rearWork=None), MISSING),
+        ]
+        self.assertEqual(statuses([f for f, _ in cases]), [s for _, s in cases])
+
     def test_register(self):
         with (DATA.parents[2] / "audit/building-checks.csv").open() as f:
             registry = [
                 row for row in csv.DictReader(f) if row["status"] == "experimental"
             ]
-        self.assertEqual(len(registry), 35)
+        self.assertEqual(len(registry), 38)
         self.assertEqual(set(ADVICE), {r["rule"] for r in registry})
         examples = [{"rule": row["rule"], "subject": "inventory"} for row in registry]
         result = query({"action": "building", "facts": examples})
@@ -1672,6 +1729,37 @@ END-""",
                 MISSING,
                 MISSING,
             ],
+        )
+
+    def test_ifc_special_spaces(self):
+        path = DATA / "special.ifc"
+        src = path.read_text()
+        self.manifest = json.loads(path.with_suffix(".json").read_text())
+        facts, ev = extract(path, self.manifest)
+        detail = ev["specialSpaces"][PANEL]
+        self.assertEqual((detail["face"], detail["obstruction"]), ("-Y", DUCT))
+        self.assertEqual([f["measured"] for f in facts[-3:]], [750000, 558800, 762000])
+        report = review(path, self.manifest, findings_only=True)["findings"]
+        self.assertEqual([r["status"] for r in report[-3:]], [FAIL, MET, MET])
+        self.assertEqual(report[-3]["change"], "Increase by 12 mm")
+        self.assertEqual(report[-1]["basis"], "US customary")
+        cases = []
+
+        def add(model, index):
+            cases.append(self.changed(model)[0][index])
+
+        add(src.replace("-1050.", "-1062."), -3)
+        add(src.replace("-1050.", "-1061.9999"), -3)
+        add(src.replace("558.8", "558.799"), -2)
+        add(src.replace("762.0", "761.999"), -1)
+        add(src.replace("4000.,1200.,-100.", "4000.,0.,0."), -2)
+        add(src.replace("ElectricalAccessOpening", "ApplianceAccessOpening"), -1)
+        self.manifest["equipment"][PANEL]["face"] = "-Y"
+        add(src, -3)
+        self.manifest["equipment"][PANEL]["face"] = None
+        add(src, -3)
+        self.assertEqual(
+            statuses(cases), [MET, REVIEW, FAIL, FAIL, MISSING, MISSING, MET, MISSING]
         )
 
     def test_ifc_gravity_loads(self):

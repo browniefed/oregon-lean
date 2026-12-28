@@ -209,6 +209,9 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 
 | Rule | Edition | Measurement | Unit |
 | --- | --- | --- | --- |
+| limitedShort | 2026 OESC | Short dimension of the clear equipment access opening | um |
+| limitedLong | 2026 OESC | Long dimension of the same opening | um |
+| rearDepth | 2026 OESC | Rear service gap for nonelectrical work | um |
 | openPassage | 2026 OESC | Front route with equipment leaves open simultaneously | routes |
 | largeAccess | 2026 OESC | Two end routes at one qualifying large assembly | routes |
 | dedicatedHeight | 2026 OESC | Panel footprint free of foreign systems from floor or grade | um |
@@ -244,6 +247,13 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | energyCredits | 2025 OEESC | Single-use table row selected by `useType` and `climateZone` | credits |
 | gravityLoad | 2025 OSSC (April 2026) | Proposed design gravity force on one existing element | N |
 | roofLayerWeight | 2025 OSSC (April 2026) | Second covering weight, exception cap only | milli-lb/ft2 |
+
+For [limited access and rear service](Oregon/Building/README.md#limited-access-and-rear-service)
+supply `unitBasis`, `systemVolts`, `currentKind` and `energizedService`.
+For openings, supply `limitedLocation` (`ceiling` or `crawl`), `locationRequired`
+and `openingConfirmed`. For a rear service gap, supply `deadFront`,
+`otherAccess`, `rearWork` (`nonelectrical`), `footprintConfirmed` and
+`probeUm`. Use independent evidence references for these scope decisions.
 
 For [electrical passages](Oregon/Building/README.md#electrical-passages)
 use `unit: "routes"` with `routes` as an array of surveyed paths. Each is

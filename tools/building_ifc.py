@@ -347,6 +347,108 @@ def passage_component(region, a, fact, boxes, products, scale, context, detail):
         fact["uncertainty"] += error
 
 
+def clear_opening(obj, role, plane, scale, context, boxes, detail, pair):
+    """Measure one unobstructed rectangle through the aperture thickness."""
+    require(
+        obj.PredefinedType == "USERDEFINED"
+        and obj.ObjectType == role
+        and plane in ("XY", "XZ", "YZ"),
+        "confirm opening type and clear plane",
+    )
+    region = box(obj, scale, context)
+    detail["frameUmAndQuarterTurns"] = [str(v) for v in region[:4]]
+    detail["obstructions"] = sorted(g for _, _, g, _ in intrusions(region, boxes))
+    require(
+        not detail["obstructions"],
+        "resurvey an unobstructed aperture through the full thickness",
+    )
+    dims = dict(zip("XYZ", region[4:]))
+    short, long = sorted(dims[axis] for axis in plane)
+    detail["shortRoundingUm"] = record_value(pair[0], short)
+    detail["longRoundingUm"] = record_value(pair[1], long)
+
+
+def special_spaces(entries, products, boxes, scale, context, surveyed, items):
+    facts, details = [], {}
+    for guid, a in sorted(entries.items()):
+        require(guid in products, "unknown special survey subject")
+        obj = products[guid]
+        rear = obj.is_a("IfcElectricDistributionBoard")
+        panel = guid if rear else a.get("panel")
+        require(
+            (rear or obj.is_a("IfcSpace"))
+            and panel in items
+            and products[panel].is_a("IfcElectricDistributionBoard"),
+            "identify board and opening",
+        )
+        equipment = items[panel]
+        rules = ("rearDepth",) if rear else ("limitedShort", "limitedLong")
+        detail = {"panel": panel}
+        covered = (
+            surveyed
+            and len(boxes) > 1
+            and bool(str(equipment.get("source") or "").strip())
+        )
+        checks = [base_fact(a, guid, r, "um", covered) for r in rules]
+        for check in checks:
+            for key in (
+                "edition",
+                "currentKind",
+                "systemVolts",
+                "unitBasis",
+                "energizedService",
+            ):
+                check[key] = equipment.get(key)
+        try:
+            if rear:
+                fact = checks[0]
+                for key in (
+                    "rearWork",
+                    "deadFront",
+                    "otherAccess",
+                    "footprintConfirmed",
+                    "probeUm",
+                ):
+                    fact[key] = a.get(key)
+                face = {"+Y": "-Y", "-Y": "+Y"}[equipment["face"]]
+                value, rounding, blocker = measure(boxes, guid, face, fact["probeUm"])
+                fact["measured"] = value
+                if type(fact["uncertainty"]) is int and fact["uncertainty"] >= 0:
+                    fact["uncertainty"] += rounding
+                detail.update(face=face, obstruction=blocker, roundingUm=rounding)
+            else:
+                for check in checks:
+                    for key in (
+                        "limitedLocation",
+                        "locationRequired",
+                        "openingConfirmed",
+                    ):
+                        check[key] = a.get(key)
+                plane = a.get("plane")
+                detail["plane"] = plane
+                require(
+                    a.get("limitedLocation") != "ceiling" or plane == "XY",
+                    "verify horizontal ceiling opening",
+                )
+                clear_opening(
+                    obj,
+                    "ElectricalAccessOpening",
+                    plane,
+                    scale,
+                    context,
+                    boxes,
+                    detail,
+                    checks,
+                )
+        except (KeyError, ValueError, TypeError, AttributeError, IndexError) as exc:
+            detail["problem"] = str(exc)
+            for check in checks:
+                check["coverageConfirmed"] = False
+        facts.extend(checks)
+        details[guid] = detail
+    return facts, details
+
+
 def appliance_openings(entries, products, boxes, scale, context, surveyed, items):
     """Measure a nominated free rectangle through the whole aperture thickness."""
     facts, details = [], {}
@@ -377,25 +479,16 @@ def appliance_openings(entries, products, boxes, scale, context, surveyed, items
         for fact in pair:
             fact.update(applianceLocation=location, unitBasis=a.get("unitBasis"))
         try:
-            require(
-                obj.PredefinedType == "USERDEFINED"
-                and obj.ObjectType == "ApplianceAccessOpening"
-                and plane in ("XY", "XZ", "YZ"),
-                "confirm opening type and clear plane",
+            clear_opening(
+                obj,
+                "ApplianceAccessOpening",
+                plane,
+                scale,
+                context,
+                boxes,
+                detail,
+                pair,
             )
-            region = box(obj, scale, context)
-            detail["frameUmAndQuarterTurns"] = [str(v) for v in region[:4]]
-            detail["obstructions"] = sorted(
-                g for _, _, g, _ in intrusions(region, boxes)
-            )
-            require(
-                not detail["obstructions"],
-                "resurvey an unobstructed aperture through the full thickness",
-            )
-            dims = dict(zip("XYZ", region[4:]))
-            short, long = sorted(dims[axis] for axis in plane)
-            detail["shortRoundingUm"] = record_value(pair[0], short)
-            detail["longRoundingUm"] = record_value(pair[1], long)
         except (KeyError, ValueError, TypeError, AttributeError, IndexError) as exc:
             detail["problem"] = str(exc)
             for fact in pair:
@@ -1572,6 +1665,16 @@ def extract(path, assertions):
         assertions.get("dedicatedSpaces", {}), by_id, boxes, surveyed, items
     )
     facts.extend(zones)
+    special, special_details = special_spaces(
+        assertions.get("specialSpaces", {}),
+        by_id,
+        boxes,
+        scale,
+        context,
+        surveyed,
+        items,
+    )
+    facts.extend(special)
     angles, opening_details = opening_facts(
         openings, by_id, boxes, scale, context, confirmed, items
     )
@@ -1609,6 +1712,7 @@ def extract(path, assertions):
         "applianceOpenings": aperture_details,
         "workingSpaces": working_details,
         "dedicatedSpaces": zone_details,
+        "specialSpaces": special_details,
         "openings": opening_details,
         "electricalPassages": passage_details,
         "quantities": quantity_details,

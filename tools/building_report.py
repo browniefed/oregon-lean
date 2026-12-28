@@ -4,6 +4,9 @@ import csv
 from pathlib import Path
 
 ADVICE = {
+    "rearDepth": "Review the rear obstruction or equipment placement and confirm all electrical work is accessible elsewhere.",
+    "limitedShort": "Increase the shorter clear side of the access opening. Verify framing and the longer side.",
+    "limitedLong": "Enlarge the longer clear side. Confirm orientation and the full access path.",
     "openPassage": "Inspect the open leaves and overhead obstructions. Restore one continuous clear strip with all leaves open.",
     "largeAccess": "Review each end with the designer. Clear the constrained entrance or evaluate a documented single-route exception.",
     "dedicatedHeight": "Reroute the foreign system outside the panel footprint. Review protection above the zone and recheck front clearance.",
@@ -86,7 +89,8 @@ def explain(finding, item, sources, facts):
         return result
     if (
         rule in ("panelDepth", "panelHeight", "personnelOpening", "dedicatedHeight")
-        or rule in ("openPassage", "largeAccess")
+        or rule
+        in ("openPassage", "largeAccess", "limitedShort", "limitedLong", "rearDepth")
         or rule.startswith(("applianceRoute", "applianceOpening"))
         or rule in ("atticFloorWidth", "underfloorLining")
     ):

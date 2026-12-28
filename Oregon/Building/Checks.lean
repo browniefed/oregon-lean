@@ -10,6 +10,7 @@ open Lean
 inductive Rule where
   | applianceOpeningShort | applianceOpeningLong | atticFloorWidth | underfloorLining
   | applianceRouteWidth | applianceRouteHeight | applianceRouteLength
+  | limitedShort | limitedLong | rearDepth
   | openPassage | largeAccess
   | dedicatedHeight | panelWidth | panelHeight | panelOpening | personnelOpening
   | panelLighting | highVoltageLighting
@@ -35,6 +36,15 @@ def inches (n : Nat) := n * 25400
 /-- Each rule selects a single branch. Scope confirmation includes the entire
 printed scope below. A threshold is never supplied by the geometry adapter. -/
 def spec : Rule → Spec
+  | .limitedShort => ⟨"2026 OESC", "110.26(A)(4)",
+    "Short side of a verified ceiling or crawl opening serving equipment in a required limited-access location",
+    "Long side, reach, equipment removal, working space and door opening", "um", 0, false⟩
+  | .limitedLong => ⟨"2026 OESC", "110.26(A)(4)",
+    "Long side of the same clear rectangle for a required limited-access installation",
+    "Short side, reach, equipment removal, working space and door opening", "um", 0, false⟩
+  | .rearDepth => ⟨"2026 OESC", "110.26(A)(1)(a)",
+    "Horizontal clearance behind an eligible dead-front assembly for nonelectrical work",
+    "Electrical work, side access, usable route and remaining working space", "um", inches 30, false⟩
   | .openPassage => ⟨"2026 OESC", "110.26",
     "Continuous passage in front of a panel with all surveyed leaves open simultaneously",
     "Other exit paths, moving sweeps, hardware and equipment-specific exceptions",
@@ -223,6 +233,12 @@ structure Facts where
   existingLoadN : Option Nat := none
   existingErrorN : Option Nat := none
   loadBasisConfirmed : Option Bool := none
+  limitedLocation : Option String := none
+  locationRequired : Option Bool := none
+  openingConfirmed : Option Bool := none
+  deadFront : Option Bool := none
+  otherAccess : Option Bool := none
+  rearWork : Option String := none
   routes : Option (List (List Passage.Rectangle)) := none
   singleEquipment : Option Bool := none
   equipmentWidthErrorUm : Option Nat := none
@@ -396,12 +412,24 @@ theorem dedicated_ceiling_cap (top c : Nat) (si : Bool) :
     dedicatedLimit top si (some c) ≤ dedicatedLimit top si none :=
   ⟨Nat.min_le_left _ _, Nat.min_le_right _ _⟩
 
+def Rule.limited (r : Rule) : Bool := r == .limitedShort || r == .limitedLong
+
+def limitedSide (isLong crawl si : Bool) : Nat :=
+  if isLong && crawl then inches 30 else if si then 559000 else inches 22
+
+theorem limited_order (crawl si : Bool) :
+    limitedSide false crawl si ≤ limitedSide true crawl si := by
+  cases crawl <;> cases si <;> decide
+
 def selectedSpec (f : Facts) : Spec :=
   let s := spec f.rule
   if f.rule == Rule.gravityLoad then
     { s with
       citation := (gravitySection f).getD s.citation
       limit := gravityLimit (f.existingLoadN.getD 0 - f.existingErrorN.getD 0) }
+  else if f.rule.limited then
+    { s with
+      limit := limitedSide (f.rule == .limitedLong) (f.limitedLocation == some "crawl") (f.unitBasis == some "SI") }
   else if f.rule == .dedicatedHeight then
     { s with
       limit := dedicatedLimit (f.equipmentTopUm.getD 0) (f.unitBasis == some "SI")
@@ -438,7 +466,7 @@ def compareInterval (maximum : Bool) (limit value error : Nat) : Status :=
     if limit + error ≤ value then conditionMet
     else if value + error < limit then conditionFailed else requiresReview
 
-def needsProbe (r : Rule) := r == .dedicatedHeight || r == .panelDepth || r == .replacementDepth || r == .applianceDepth ||
+def needsProbe (r : Rule) := r == .rearDepth || r == .dedicatedHeight || r == .panelDepth || r == .replacementDepth || r == .applianceDepth ||
   r == .cleanoutHeight || r == .fireRoadHeight
 
 inductive Stop where
@@ -516,6 +544,28 @@ def dedicatedStop (f : Facts) : Option (Stop × String) :=
                   some (.review, "Ceiling conflicts with equipment top.") else none
   else if f.installation != some "outdoor" || f.structuralCeilingUm.isSome then
     some (.review, "Verify installation setting. An outdoor zone has no structural ceiling cap.")
+  else none
+
+def specialSpaceStop (f : Facts) : Option (Stop × String) :=
+  if !f.rule.limited && f.rule != .rearDepth then none
+  else if (equipmentStop f).isSome then equipmentStop f
+  else if f.rule.limited then
+    if f.locationRequired.isNone || f.limitedLocation.isNone then
+      some (.missing, "Document the required equipment location and type of opening.")
+    else if f.locationRequired != some true then
+      some (.outside, "Check ordinary working space and installation requirements instead.")
+    else if !f.limitedLocation.any (fun l => l == "ceiling" || l == "crawl") then
+      some (.review, "Unsupported limited-access location.")
+    else if f.openingConfirmed != some true then
+      some (.missing, "Verify one usable opening, including orientation and clear thickness.")
+    else none
+  else if f.deadFront.isNone || f.otherAccess.isNone || f.rearWork.isNone then
+    some (.missing, "Establish assembly type, component access and the work performed at the rear.")
+  else if f.deadFront != some true || f.otherAccess != some true ||
+      f.rearWork != some "nonelectrical" then
+    some (.review, "Determine applicable rear working space without assuming reduced clearance.")
+  else if f.footprintConfirmed != some true then
+    some (.missing, "Verify the full rear service strip.")
   else none
 
 def Rule.passage : Rule → Bool
@@ -732,6 +782,7 @@ def preflight (f : Facts) : Option (Stop × String) :=
   else if f.exceptionsCleared != some true then
     some (.review, "Possible exception or alternate method.")
   else if (routeStop f).isSome then routeStop f
+  else if (specialSpaceStop f).isSome then specialSpaceStop f
   else if (passageStop f).isSome then passageStop f
   else if (dedicatedStop f).isSome then dedicatedStop f
   else if (panelStop f).isSome then panelStop f
@@ -838,7 +889,8 @@ def report (facts : Array Facts) : Except String Json := do
     let (status, reason) := evaluate f
     let metadata := if f.rule.accessCheck && (routeStop f).isSome then
       toJson (spec f.rule) else toJson (selectedSpec f)
-    let metadata := if (f.rule == Rule.dedicatedHeight && (dedicatedStop f).isSome) ||
+    let metadata := if (f.rule.limited && (specialSpaceStop f).isSome) ||
+        (f.rule == Rule.dedicatedHeight && (dedicatedStop f).isSome) ||
         (f.rule == Rule.gravityLoad && (gate f).isSome) ||
         (f.rule.accessCheck && (routeStop f).isSome) ||
         (f.rule == Rule.energyCredits && (energySelection f).isNone) ||
