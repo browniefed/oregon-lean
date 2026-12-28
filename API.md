@@ -188,6 +188,24 @@ uses `refrigerantReview` per fact. Its `crossings` object supplies the
 `value` and absolute `error` in the indicated units. An elected A2L
 alternate gets a separate design standard finding.
 
+Search the [Oregon BCD supplement index](audit/building-supplements.csv)
+for interpretations, alternate methods, appeals and technical bulletins.
+
+```json
+{"action":"buildingSupplements","discipline":"mechanical","search":"refrigerant"}
+```
+
+Both filters are optional. Every word in `search` must occur somewhere
+in the citation, title, program or discipline. The agency list has no
+dedicated accessibility or fire program. Search those topics across
+programs. Other filters include `elevator`, `boiler` and `manufactured`.
+Use the agency ID and URL to distinguish repeated citations. The 117
+entries include six marked rescinded and one missing document. A hash
+confirms a match between the index and corpus manifest. Check status,
+edition and applicability independently. These entries do not change
+Lean decisions. To regenerate the index from the matching agency list
+cache, run `python3 tools/building_supplements.py --write`.
+
 The offline `buildingInventory` action returns the [edition list](audit/building-editions.csv),
 source links, check register and counts of indexed provision identifiers. Omit
 `discipline` for all entries. Include a nonempty `prefix` for matching source

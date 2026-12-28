@@ -496,6 +496,12 @@ def query(q):
             return findings_only(decision, q["facts"])
         except (KeyError, ValueError, OSError, TypeError, IndexError, subprocess.SubprocessError):
             raise ValueError("Could not evaluate building facts. Inspect the private review.") from None
+    if q["action"] == "buildingSupplements":
+        if __package__:
+            from .building_supplements import supplements
+        else:
+            from building_supplements import supplements
+        return supplements(q)
     if q["action"] == "buildingInventory":
         if __package__:
             from .building_inventory import inventory
