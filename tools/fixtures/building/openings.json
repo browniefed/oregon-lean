@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "sha256": "4b4bd12c12aeda2e28bf1f3b7ae12c354f534b85cfc0accf01c52cc97d193347",
+  "coverageConfirmed": true,
+  "disciplines": [
+    "architecture",
+    "structure",
+    "electrical",
+    "mechanical",
+    "plumbing",
+    "fire"
+  ],
+  "equipment": {
+    "0000000000000000000010": {
+      "source": "Synthetic EP-03, ordinary new enclosed US customary service branch",
+      "edition": "2026 OESC",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "systemVolts": 208,
+      "currentKind": "AC",
+      "unitBasis": "US",
+      "energizedService": true,
+      "voltsToGround": 120,
+      "face": "+Y",
+      "stripConfirmed": true,
+      "probeUm": 2000000,
+      "uncertainty": 0
+    },
+    "0000000000000000000020": {
+      "source": "Synthetic AHU-01, commercial appliance with level control-side floor",
+      "edition": "2025 OMSC",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "face": "+Y",
+      "stripConfirmed": true,
+      "probeUm": 2000000,
+      "uncertainty": 1000
+    }
+  },
+  "workingSpaces": {
+    "0000000000000000000040": {
+      "panel": "0000000000000000000010",
+      "widthAxis": "X",
+      "source": "Synthetic EP-03 front working space on floor, west edge against duct",
+      "standingSurfaceConfirmed": true,
+      "footprintConfirmed": true,
+      "exceptionsCleared": true,
+      "scopeConfirmed": true,
+      "uncertainty": 0
+    }
+  },
+  "openings": {
+    "0000000000000000000010": {
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "uncertainty": 0,
+      "travelConfirmed": true,
+      "source": "Synthetic panel sweep report S-1"
+    },
+    "0000000000000000000050": {
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "uncertainty": 0,
+      "travelConfirmed": true,
+      "source": "Synthetic egress sweep S-2, panel schedule E-1 and occupancy summary",
+      "edition": "2026 OESC",
+      "unitBasis": "US",
+      "workspace": "0000000000000000000040",
+      "workspaceConfirmed": true,
+      "ratedAmps": 800,
+      "qualifyingDevices": true,
+      "excludedDwelling": false,
+      "entranceAndEgress": true,
+      "distanceErrorUm": 0
+    }
+  }
+}

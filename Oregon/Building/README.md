@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | Twenty-two experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | Twenty-four experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, plus documented floor illuminance, roof layer quantities and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and five additional checks on supplied facts. | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -186,6 +186,32 @@ panel. A duct touches that edge without crossing it. An intrusion in excess
 survey volume can fail a nominated rectangle even if a smaller or shifted
 one would work. Recheck the actual required footprint. Neither dimension
 checks door swings or establishes that every possible location fails.
+
+### Door opening travel
+
+The [IFC example](../../tools/fixtures/building/openings.ifc) and
+[manifest](../../tools/fixtures/building/openings.json) show the `openings`
+map. Each entry identifies an IfcElectricDistributionBoard or IfcDoor.
+Confirm `travelConfirmed` only with a complete, installed-condition sweep
+survey accounting for stops and obstructions. Attach the project-specific
+IfcPropertySet `OregonOpeningTravel` directly to the occurrence. Each
+IfcPropertySingleValue is a unitless IfcInteger in thousandths of a degree.
+Name each leaf `OpeningMilliDegrees.<id>` for panel doors and hinged panels
+or `EgressMilliDegrees.<id>` for personnel door travel toward egress.
+Use zero travel toward egress for a reverse-only swing. The smallest value
+governs. Static IFC geometry alone cannot establish angular travel.
+
+For an ordinary panel use the same equipment classification as the depth
+check. For a personnel door document the [Oregon amendment](https://www.oregon.gov/bcd/codes-stand/Documents/26oesc-table1-E.pdf#page=3)
+predicates. Confirm the equipment rating, qualifying protective, switching
+or control devices, door function and the exclusion for one- and two-family
+dwellings and individual multifamily units. Identify the actual `workspace`
+and set `workspaceConfirmed` only after verifying its footprint, the door
+representation and common floor. The profile uses the shortest plan distance
+between their rectangular projections. Supply `distanceErrorUm` separately
+from angle uncertainty. Test each door and applicable workspace pairing
+separately. The example has a 7,610 mm gap, inside 25 ft but outside 7.6 m.
+The opening check excludes exit hardware and other means-of-egress rules.
 
 ### Parking and straight paths
 

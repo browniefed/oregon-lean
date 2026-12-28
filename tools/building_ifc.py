@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 from fractions import Fraction
+from math import isqrt
 from pathlib import Path
 
 if __package__:
@@ -463,6 +464,117 @@ def transverse_box(obj, axis, scale, context):
     return (x, y, z, (t + 1) % 4, d, w, h) if axis == "Y" else (x, y, z, t, w, d, h)
 
 
+def door_distance(door, area):
+    """Shortest plan distance between two cardinal rectangles on a common floor."""
+    x, y, z, t, w, d, _ = door
+    ax, ay, az, at, aw, ad, _ = area
+    require(z == az, "confirm a common floor datum")
+    dx, dy = rotate(x - ax, y - ay, -at)
+    if (t - at) % 2:
+        w, d = d, w
+    along = max(0, abs(dx) - (w + aw) / 2)
+    across = max(0, abs(dy) - (d + ad) / 2)
+    squared = along**2 + across**2
+    gap = isqrt(int(squared))
+    return gap, int(squared != gap * gap)
+
+
+def opening_facts(entries, products, boxes, scale, context, confirmed, items):
+    """Read a complete schedule of verified angular travel, in millidegrees."""
+    facts, details = [], {}
+    for guid, a in sorted(entries.items()):
+        require(guid in products, "unknown opening ID")
+        obj = products[guid]
+        panel = obj.is_a("IfcElectricDistributionBoard")
+        require(panel or obj.is_a("IfcDoor"), "expected a panel or personnel door")
+        rule = "panelOpening" if panel else "personnelOpening"
+        f = base_fact(a, guid, rule, "millidegrees", confirmed)
+        detail = {}
+        try:
+            if panel:
+                equipment = items[guid]
+                require(
+                    equipment.get("rule", "panelDepth") == "panelDepth"
+                    and equipment.get("scopeConfirmed") is True
+                    and equipment.get("exceptionsCleared") is True
+                    and bool(str(equipment.get("source") or "").strip()),
+                    "confirm the ordinary panel scope and supporting evidence",
+                )
+                for key in (
+                    "systemVolts",
+                    "currentKind",
+                    "unitBasis",
+                    "energizedService",
+                    "edition",
+                ):
+                    f[key] = equipment.get(key)
+                prefix = "OpeningMilliDegrees."
+            else:
+                for key in (
+                    "ratedAmps",
+                    "qualifyingDevices",
+                    "entranceAndEgress",
+                    "excludedDwelling",
+                    "unitBasis",
+                ):
+                    f[key] = a.get(key)
+                space = a.get("workspace")
+                detail["workspace"] = space
+                area = products[space]
+                require(
+                    area.is_a("IfcSpace")
+                    and area.PredefinedType == "USERDEFINED"
+                    and area.ObjectType == "PanelWorkingSpace"
+                    and a.get("workspaceConfirmed") is True,
+                    "identify and confirm the complete working-space footprint",
+                )
+                err = a.get("distanceErrorUm")
+                require(
+                    type(err) is int and err >= 0,
+                    "supply horizontal distance uncertainty",
+                )
+                gap, rounding = door_distance(boxes[guid], box(area, scale, context))
+                f.update(distanceUm=gap, distanceErrorUm=err + rounding)
+                detail["distanceRoundingUm"] = rounding
+                prefix = "EgressMilliDegrees."
+            definition = occurrence_set(obj, "OregonOpeningTravel", "IfcPropertySet")
+            detail["definition"] = definition.GlobalId
+            props = named_values(definition.HasProperties)
+            require(
+                props and len({k.casefold() for k in props}) == len(props),
+                "expected unique leaf identifiers",
+            )
+            angles = {}
+            for name, prop in props.items():
+                require(
+                    name.startswith(prefix)
+                    and name[len(prefix) :].strip()
+                    and name == name.strip()
+                    and prop.is_a("IfcPropertySingleValue")
+                    and prop.Unit is None
+                    and prop.NominalValue is not None
+                    and prop.NominalValue.is_a("IfcInteger")
+                    and 0 <= prop.NominalValue.wrappedValue <= 360000,
+                    "invalid opening travel or direction",
+                )
+                angles[name] = {
+                    "stepId": prop.id(),
+                    "millidegrees": prop.NominalValue.wrappedValue,
+                }
+            detail["leaves"] = angles
+            require(
+                a.get("travelConfirmed") is True,
+                "verify all leaves, installed stops, direction and swing clearance",
+            )
+            f["measured"] = min(v["millidegrees"] for v in angles.values())
+        except (KeyError, ValueError, TypeError, AttributeError, IndexError) as exc:
+            detail["problem"] = str(exc)
+            f["coverageConfirmed"] = False
+        details[guid] = detail
+        facts.append(f)
+    return facts, details
+
+
 def panel_space_facts(entries, products, boxes, scale, context, surveyed, items):
     """Measure a nominated rectangular workspace, allowing lateral offsets."""
     facts, details = [], {}
@@ -775,7 +887,11 @@ def extract(path, assertions):
     quantities = assertions.get("quantities", {})
     lots = assertions.get("parkingLots", {})
     aisles = assertions.get("parkingAisles", {})
-    require(subjects or spaces or quantities or lots or aisles, "no supported subjects")
+    openings = assertions.get("openings", {})
+    require(
+        subjects or spaces or quantities or lots or aisles or openings,
+        "no supported subjects",
+    )
     items = assertions.get("equipment", {})
     require(set(items) <= subjects.keys(), "unknown equipment ID")
     boxes, problems = {}, {}
@@ -866,6 +982,10 @@ def extract(path, assertions):
         items,
     )
     facts.extend(working)
+    angles, opening_details = opening_facts(
+        openings, by_id, boxes, scale, context, confirmed, items
+    )
+    facts.extend(angles)
     amounts, quantity_details = quantity_facts(quantities, by_id, project, confirmed)
     facts.extend(amounts)
     parking, lot_details = parking_facts(lots, model, by_id, confirmed)
@@ -884,6 +1004,7 @@ def extract(path, assertions):
         "equipment": evidence,
         "spaces": space_details,
         "workingSpaces": working_details,
+        "openings": opening_details,
         "quantities": quantity_details,
         "parkingLots": lot_details,
         "parkingAisles": aisle_details,

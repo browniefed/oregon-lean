@@ -9,7 +9,7 @@ identifier,page,printedPage,topic,rules,gap
 110.26(A)(1)(a),73,70-70,Dead-front access,,Verify side and rear servicing needs before reducing space
 110.26(A)(1)(b),74,70-71,Opposing replacement equipment,,Check maintenance controls and personnel authorization
 110.26(A)(2),74,70-71,Front width,panelWidth,Review alternative footprints and limited-access locations
-110.26(A)(2),74,70-71,Panel door motion,,Evaluate doors and hinged panels independently
+110.26(A)(2),74,70-71,Panel door motion,panelOpening,Verify installed sweep and simultaneous passage
 110.26(A)(3),74,70-71,Standing clearance,panelHeight,Check permitted projections and dwelling and battery exceptions
 110.26(A)(4),74,70-71,Limited access,,Verify location necessity and special clearance requirements
 110.26(A)(5),74,70-71,Mixed voltage,,Determine when an effective barrier is needed
@@ -17,7 +17,7 @@ identifier,page,printedPage,topic,rules,gap
 110.26(B),74,70-71,Use of workspace,,Check storage and servicing safeguards
 110.26(C)(1),74,70-71,General access,,Assess entrance and exit suitability
 110.26(C)(2),74,70-71,Large equipment,,Verify device grouping and escape route alternatives
-110.26(C)(3),75,70-72,Personnel doors,,Apply Oregon amendment on Table 1-E page 3 and check hardware
+110.26(C)(3),75,70-72,Personnel doors,personnelOpening,Apply Oregon amendment on Table 1-E page 3 and check hardware
 110.26(D),75,70-72,Indoor illumination,panelLighting,Apply Oregon amendment on Table 1-E page 3 and check automatic controls
 110.26(E),75,70-72,Dedicated space,,Check foreign systems and ceiling or outdoor exceptions
 110.26(F),75,70-72,Restricted access,,Confirm qualified personnel access

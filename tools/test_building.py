@@ -207,7 +207,7 @@ class Building(unittest.TestCase):
         width = [r for r in nec if r["identifier"] == "110.26(A)(2)"]
         self.assertEqual(
             [(r["scope"], r["rules"]) for r in width],
-            [("partial", ["panelWidth"]), ("review", [])],
+            [("partial", ["panelWidth"]), ("partial", ["panelOpening"])],
         )
         self.assertEqual({r["printedPage"] for r in width}, {"70-71"})
         self.assertEqual(
@@ -312,7 +312,7 @@ class Building(unittest.TestCase):
             registry = [
                 row for row in csv.DictReader(f) if row["status"] == "experimental"
             ]
-        self.assertEqual(len(registry), 22)
+        self.assertEqual(len(registry), 24)
         examples = [{"rule": row["rule"], "subject": "inventory"} for row in registry]
         result = query({"action": "building", "facts": examples})
         for row, finding in zip(registry, result["findings"]):
@@ -1039,3 +1039,52 @@ END-ISO-10303-21;
         )
         expected.extend([REVIEW, REVIEW, MISSING, MISSING])
         self.assertEqual(statuses(examples), expected)
+
+    def test_opening_schedule(self):
+        self.manifest = json.loads((DATA / "openings.json").read_text())
+        source = (DATA / "openings.ifc").read_text()
+        facts, ev = extract(DATA / "openings.ifc", self.manifest)
+        panel, door = facts[-2:]
+        self.assertEqual(door["distanceUm"], 7610000)
+        self.assertEqual(panel["measured"], 90000)
+        self.assertEqual(len(ev["openings"][PANEL]["leaves"]), 2)
+        cases = [panel, door]
+        expected = [MET, FAIL]
+        for change, status in [
+            ({"measured": 90000}, MET),
+            ({"distanceUm": 7620000}, "inapplicable"),
+            ({"distanceUm": 7619999}, FAIL),
+            ({"distanceErrorUm": 10000}, REVIEW),
+            ({"unitBasis": "SI"}, "inapplicable"),
+            ({"unitBasis": "SI", "distanceUm": 7599999}, FAIL),
+            ({"ratedAmps": 799}, "inapplicable"),
+            ({"ratedAmps": 0}, REVIEW),
+            ({"excludedDwelling": True}, "inapplicable"),
+            ({"qualifyingDevices": False}, "inapplicable"),
+            ({"entranceAndEgress": False}, "inapplicable"),
+            ({"distanceErrorUm": None}, MISSING),
+            ({"excludedDwelling": None}, MISSING),
+            ({"measured": 360001}, REVIEW),
+        ]:
+            cases.append(dict(door, **change))
+            expected.append(status)
+        for src, results in [
+            (source.replace("95000", "89000"), [FAIL, FAIL]),
+            (source.replace("8749.4", "8759.4"), [MET, "inapplicable"]),
+            (source.replace("Left", "Right"), [MISSING, FAIL]),
+            (
+                source.replace("EgressMilliDegrees", "OpeningMilliDegrees"),
+                [MET, MISSING],
+            ),
+            (source.replace("IFCINTEGER(95000)", "IFCREAL(95000.)"), [MISSING, FAIL]),
+            (source.replace("8749.4,0.", "8749.4,500."), [MET, MISSING]),
+            (source.replace("8749.4", "8749.4001"), [MET, FAIL]),
+        ]:
+            pair = self.changed(src)[0][-2:]
+            cases.extend(pair)
+            expected.extend(results)
+        self.assertEqual(pair[1]["distanceErrorUm"], 1)
+        self.manifest["openings"][PANEL]["travelConfirmed"] = False
+        self.manifest["openings"][str(50).zfill(22)]["workspaceConfirmed"] = False
+        cases.extend(self.changed(source)[0][-2:])
+        self.assertEqual(statuses(cases), expected + [MISSING, MISSING])

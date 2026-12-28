@@ -6,7 +6,7 @@ namespace Oregon.Building
 open Lean
 
 inductive Rule where
-  | panelWidth | panelHeight
+  | panelWidth | panelHeight | panelOpening | personnelOpening
   | panelLighting | highVoltageLighting
   | panelDepth | replacementDepth | applianceDepth | cleanoutWidth | parkingWidth | fireRoadWidth
   | cleanoutHeight | fireRoadHeight | applianceWidth
@@ -38,6 +38,14 @@ def spec : Rule → Spec
     "Indoor working space within 110.34, average floor illuminance",
     "Lighting controls, safe access for repairs and remaining 110.34 conditions",
     "milli-fc", 10000, false⟩
+  | .panelOpening => ⟨"2026 OESC", "110.26(A)(2)",
+    "Least available opening of all doors and hinged panels of an ordinary enclosed panel",
+    "Simultaneous opening, passage, working width, limited access and special installations",
+    "millidegrees", 90000, false⟩
+  | .personnelOpening => ⟨"2026 OESC", "110.26(C)(3), Oregon Table 1-E",
+    "Personnel door serving the working space, minimum opening toward egress",
+    "Panic and fire exit hardware, other doors, egress routes and OSSC conditions",
+    "millidegrees", 90000, false⟩
   | .panelWidth => ⟨"2026 OESC", "110.26(A)(2)",
     "Ordinary new enclosed panel, width of the nominated front working space",
     "Door opening angle, alternate footprints, limited access and special installations",
@@ -171,6 +179,12 @@ structure Facts where
   uncertainty : Option Nat := none
   probeUm : Option Nat := none
   voltsToGround : Option Nat := none
+  ratedAmps : Option Nat := none
+  distanceUm : Option Nat := none
+  distanceErrorUm : Option Nat := none
+  qualifyingDevices : Option Bool := none
+  excludedDwelling : Option Bool := none
+  entranceAndEgress : Option Bool := none
   equipmentWidthUm : Option Nat := none
   equipmentHeightUm : Option Nat := none
   surveyWidthUm : Option Nat := none
@@ -391,6 +405,40 @@ def panelStop (f : Facts) : Option (Stop × String) :=
       some (.missing, "Supply the facing condition from Table 110.26(A)(1).")
     else surveyStop f
 
+/-- Proximity is strict, with an inclusive lower bound for the outside case. -/
+def doorDistanceStop (limit d err : Nat) : Option (Stop × String) :=
+  if limit + err ≤ d then some (.outside, "Personnel door outside the distance trigger.")
+  else if d + err < limit then none
+  else some (.review, "Survey uncertainty crosses the strict distance trigger.")
+
+theorem door_in_range (limit d err : Nat) (h : doorDistanceStop limit d err = none) :
+    d + err < limit := by
+  unfold doorDistanceStop at h
+  split at h
+  · contradiction
+  · split at h
+    · assumption
+    · contradiction
+
+def openingStop (f : Facts) : Option (Stop × String) :=
+  if f.rule != .panelOpening && f.rule != .personnelOpening then none
+  else if f.measured.any (· > 360000) then some (.review, "Invalid opening angle.")
+  else if f.rule == .panelOpening then equipmentStop f
+  else if f.ratedAmps.isNone || f.qualifyingDevices.isNone ||
+      f.excludedDwelling.isNone || f.entranceAndEgress.isNone then
+    some (.missing, "Confirm equipment rating, devices, occupancy and door function.")
+  else if f.ratedAmps == some 0 then some (.review, "Verify equipment rating.")
+  else if f.ratedAmps.any (· < 800) || f.qualifyingDevices == some false ||
+      f.excludedDwelling == some true || f.entranceAndEgress == some false then
+    some (.outside, "Outside the Oregon personnel-door branch.")
+  else
+    match f.unitBasis, f.distanceUm, f.distanceErrorUm with
+    | some basis, some d, some e =>
+      if basis == "US" then doorDistanceStop (inches 300) d e
+      else if basis == "SI" then doorDistanceStop 7600000 d e
+      else some (.review, "Confirm published proximity basis.")
+    | _, _, _ => some (.missing, "Supply unit basis, nearest distance and distance error.")
+
 def gate (f : Facts) : Option (Stop × String) :=
   let s := selectedSpec f
   if f.subject.trimAscii.isEmpty || !f.evidenceRef.any (fun e => !e.trimAscii.isEmpty) then
@@ -407,6 +455,7 @@ def gate (f : Facts) : Option (Stop × String) :=
   else if f.exceptionsCleared != some true then
     some (.review, "Possible exception or alternate method.")
   else if (panelStop f).isSome then panelStop f
+  else if (openingStop f).isSome then openingStop f
   else if f.rule == Rule.energyCredits && (f.useType.isNone || f.climateZone.isNone) then
     some (.missing, "Supply the building use and climate zone.")
   else if f.rule == Rule.energyCredits && (energySelection f).isNone then

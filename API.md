@@ -199,6 +199,8 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | Rule | Edition | Measurement | Unit |
 | --- | --- | --- | --- |
 | panelDepth | 2026 OESC | Enclosed panel front depth, SI or US basis | um |
+| panelOpening | 2026 OESC | Minimum available opening across panel leaves | millidegrees |
+| personnelOpening | 2026 OESC | Minimum personnel door opening toward egress | millidegrees |
 | panelWidth | 2026 OESC | Clear working width spanning the entire front | um |
 | panelHeight | 2026 OESC | Clear working height above the standing surface | um |
 | replacementDepth | 2026 OESC | Pre-July 1978 retained-location service replacement depth | um |
@@ -240,6 +242,12 @@ fields now yield `missingEvidence`. For `replacementDepth` supply
 `installedYear`, `installedMonth`, `existingLocation`, `conductorsAdequate`
 or `conduitAdequate`, and `otherRequirementsMet`. See the
 [electrical scope](Oregon/Building/README.md#applicability-and-units).
+
+For `panelOpening` supply the ordinary equipment classification and
+`energizedService`. For `personnelOpening` supply `ratedAmps`, `qualifyingDevices`,
+`excludedDwelling`, `entranceAndEgress`, `unitBasis`, `distanceUm` and
+`distanceErrorUm`. The measured angle and its uncertainty use thousandths of
+a degree. See [opening evidence](Oregon/Building/README.md#door-opening-travel).
 
 For `panelWidth` and `panelHeight`, include `equipmentWidthUm`,
 `equipmentHeightUm`, `surveyWidthUm`, `surveyHeightUm` and `surveyDepthUm`.
