@@ -192,6 +192,161 @@ class Building(unittest.TestCase):
                 )
         self.assertEqual(statuses(cases), expected)
 
+    def test_shower(self):
+        outside = "inapplicable"
+        cases, expected = [], []
+        base = {
+            "recordRef": "PRIVATE",
+            "recordConfirmed": True,
+            "inventoryConfirmed": True,
+            "hasCurb": True,
+            "hasDoor": True,
+            "highPointConfirmed": True,
+        }
+
+        def point(value, error=0):
+            return {"value": value, "error": error}
+
+        def check(rule, status, **record):
+            cases.append(
+                {
+                    "rule": rule,
+                    "subject": "PRIVATE",
+                    "edition": "2026 OPSC",
+                    "evidenceRef": "PRIVATE",
+                    "unit": "determination",
+                    "coverageConfirmed": True,
+                    "scopeConfirmed": True,
+                    "exceptionsCleared": True,
+                    "measured": 1,
+                    "uncertainty": 0,
+                    "showerReview": dict(base, **record),
+                }
+            )
+            expected.append(status)
+
+        for basis, us in [("SI", False), ("US", True)]:
+            for fitting in ("bodySpray", "head"):
+                for delta, error, state in [
+                    (0, 0, MET),
+                    (1, 0, FAIL),
+                    (0, 1, REVIEW),
+                    (-1, 1, MET),
+                ]:
+                    rating = (
+                        {"flowMilliGpm": point(1800 + delta, error), "pressurePsi": 80}
+                        if us
+                        else {
+                            "flowMlMin": point(6800 + delta, error),
+                            "pressureKpa": 552,
+                        }
+                    )
+                    check("showerFlow", state, basis=basis, fitting=fitting, **rating)
+            for rule, field, lo, hi in [
+                (
+                    "showerCurb",
+                    "curbDepthUm",
+                    50800 if us else 51000,
+                    228600 if us else 229000,
+                ),
+                ("showerOpening", "openingUm", 558800 if us else 559000, None),
+                ("showerFloodDepth", "waterDepthUm", 50800 if us else 51000, None),
+                ("showerFloodTime", "durationSeconds", 900, None),
+            ]:
+                for delta, error, state in [
+                    (0, 0, MET),
+                    (-1, 0, FAIL),
+                    (0, 1, REVIEW),
+                    (1, 1, MET),
+                ]:
+                    check(rule, state, basis=basis, **{field: point(lo + delta, error)})
+                if hi:
+                    for delta, error, state in [
+                        (0, 0, MET),
+                        (1, 0, FAIL),
+                        (0, 1, REVIEW),
+                        (-1, 1, MET),
+                    ]:
+                        check(
+                            rule,
+                            state,
+                            basis=basis,
+                            **{field: point(hi + delta, error)},
+                        )
+        for pressure, state in [(None, MISSING), (79, REVIEW), (80, MET)]:
+            check(
+                "showerFlow",
+                state,
+                basis="US",
+                fitting="head",
+                flowMilliGpm=point(1650),
+                pressurePsi=pressure,
+            )
+        check(
+            "showerFlow",
+            MISSING,
+            basis="US",
+            fitting="head",
+            flowMilliGpm=point(1800),
+            pressurePsi=80,
+            flowMlMin=point(6700),
+        )
+        check(
+            "showerFlow",
+            MISSING,
+            basis="SI",
+            fitting="unclassified",
+            flowMlMin=point(6800),
+            pressureKpa=552,
+        )
+        check("showerOpening", outside, hasDoor=False)
+        check("showerCurb", outside, hasCurb=False)
+        check(
+            "showerFloodDepth",
+            MISSING,
+            highPointConfirmed=False,
+            waterDepthUm=point(58000),
+            basis="SI",
+        )
+        check(
+            "showerFloodTime",
+            MISSING,
+            durationSeconds=point(900),
+            recordConfirmed=False,
+        )
+        check("showerFloodTime", MISSING, durationSeconds=point(900), recordRef=" ")
+        check(
+            "showerFloodTime",
+            MISSING,
+            durationSeconds=point(900),
+            inventoryConfirmed=False,
+        )
+        check("showerFloodBarrier", outside, hasCurb=True)
+        check("showerReduction", outside, reductionInstalled=False)
+        check("showerValve", outside, reductionInstalled=False)
+        for known, state in [(False, FAIL), (True, MET), (None, MISSING)]:
+            check(
+                "showerFloodBarrier",
+                state,
+                hasCurb=False,
+                temporaryBarrierVerified=known,
+            )
+            check("showerFloodPlug", state, bothFaces=known)
+            check("showerWatertight", state, watertight=known)
+            check("showerReduction", state, reductionInstalled=True, asse1062=known)
+            check("showerValve", state, reductionInstalled=True, separateValve=known)
+        self.assertEqual(statuses(cases), expected)
+        locators = query(
+            {"action": "buildingInventory", "discipline": "plumbing", "prefix": "408."}
+        )["locators"]
+        selected = [
+            r for r in locators if r["source"] == "OPSC 2026 selected provisions"
+        ]
+        self.assertEqual([r["page"] for r in selected], [27, 27, 28, 28])
+        self.assertEqual(
+            {rule for r in selected for rule in r["rules"]}, {c["rule"] for c in cases}
+        )
+
     def test_energy_forms(self):
         from itertools import product
 
@@ -5574,7 +5729,7 @@ class Building(unittest.TestCase):
             registry = [
                 row for row in csv.DictReader(f) if row["status"] == "experimental"
             ]
-        self.assertEqual(len(registry), 232)
+        self.assertEqual(len(registry), 242)
         self.assertEqual(set(ADVICE), {r["rule"] for r in registry})
         examples = [{"rule": row["rule"], "subject": "inventory"} for row in registry]
         result = query({"action": "building", "facts": examples})
@@ -8324,6 +8479,78 @@ END-""",
         self.assertEqual(
             statuses(cases), [MET, REVIEW, FAIL, FAIL, MISSING, MISSING, MET, MISSING]
         )
+
+    def test_ifc_showers(self):
+        path = DATA / "showers.ifc"
+        self.manifest = json.loads(path.with_suffix(".json").read_text())
+        src = path.read_text()
+        for qualitative in (True, False):
+            result = review(
+                path,
+                self.manifest,
+                qualitative=qualitative,
+                findings_only=not qualitative,
+            )
+            rows = result["findings"]
+            self.assertEqual(
+                [r["status"] for r in rows],
+                [FAIL, MET, FAIL, MET, MET, REVIEW, FAIL, "inapplicable", MET, MET],
+            )
+            self.assertNotIn("PRIVATE", json.dumps(result))
+            self.assertIn("pressure", rows[0]["nextStep"])
+            self.assertTrue(rows[6]["source"].endswith("#page=28"))
+            if qualitative:
+                self.assertNotRegex(
+                    json.dumps(result),
+                    r"comparison|1850|1800|559000|899|00000000000000000000",
+                )
+            else:
+                self.assertEqual(rows[0]["comparison"]["maximum"], 1800)
+                self.assertEqual(
+                    rows[3]["comparison"]["reading"], {"value": 75000, "error": 100}
+                )
+                self.assertEqual(rows[6]["comparison"]["reading"]["value"], 899)
+        cases, expected = [], []
+
+        def check(i, state, old=None, new=None):
+            if old:
+                self.assertIn(old, src)
+            facts, _ = self.changed(src.replace(old, new) if old else src)
+            cases.append(facts[i])
+            expected.append(state)
+
+        check(0, REVIEW, "IFCINTEGER(80)", "IFCINTEGER(70)")
+        check(0, MISSING, "PRIVATE-RATING", "UNRELATED")
+        check(0, MET, "IFCINTEGER(1850)", "IFCINTEGER(1800)")
+        check(1, FAIL, "'Asse1062',$,IFCBOOLEAN(.T.)", "'Asse1062',$,IFCBOOLEAN(.F.)")
+        check(
+            3,
+            "inapplicable",
+            "'HasCurb',$,IFCBOOLEAN(.T.)",
+            "'HasCurb',$,IFCBOOLEAN(.F.)",
+        )
+        check(4, FAIL, "559.,", "558.9,")
+        check(4, MISSING, "'Opening'", "'Unverified'")
+        check(5, MET, "51.,", "51.1,")
+        check(6, MET, "IFCINTEGER(899)", "IFCINTEGER(900)")
+        check(7, MISSING, "'HasCurb',$,IFCBOOLEAN(.T.)", "'HasCurb',$,IFCBOOLEAN(.F.)")
+        check(8, MISSING, "PRIVATE-TEST", "UNRELATED")
+        check(
+            9, FAIL, "'Watertight',$,IFCBOOLEAN(.T.)", "'Watertight',$,IFCBOOLEAN(.F.)"
+        )
+        with self.assertRaises(ValueError):
+            self.changed(src.replace(".SHOWER.", ".BATH."))
+        a = self.manifest["showerReviews"]
+        a[str(15).zfill(22)]["basis"] = "SI"
+        check(0, MISSING)
+        a[str(16).zfill(22)]["errors"].pop("WaterDepthUm")
+        check(5, MISSING)
+        check(6, FAIL)
+        check(4, MET)
+        a[str(16).zfill(22)]["errors"].pop("DurationSeconds")
+        check(6, MISSING)
+        check(2, FAIL)
+        self.assertEqual(statuses(cases), expected)
 
     def test_ifc_energy_forms(self):
         path = DATA / "energy-forms.ifc"

@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 232 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 242 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and five additional checks on supplied facts. | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -1678,6 +1678,55 @@ the framing controls. Mechanical projection is measured above a sole member
 or below a top member. With the same geometry as in the example, a plumbing
 review on the SI basis would report a 3 mm shortfall on each side. A centered
 plate would need 6 mm more total length to address this dimension.
+
+### Shower fittings and receptor tests
+
+Run the [shower example](../../tools/fixtures/building/showers.ifc) with
+its [inspection manifest](../../tools/fixtures/building/showers.json).
+
+```sh
+dist/ifc-env/bin/python tools/building_ifc.py tools/fixtures/building/showers.ifc tools/fixtures/building/showers.json --qualitative
+```
+
+In this example the outlet rating is too high. The flow reducer has a
+documented rating but serves as the only temperature safeguard. The
+installer recorded no leaks, yet the test was too short and the water
+depth is uncertain. Each finding has a separate scope. Use
+`--findings-only` for the measured intervals and limits.
+
+[Shower.lean](Shower.lean) uses the marked BCD summary for
+[OPSC §§408.3 and 408.4.3](https://www.oregon.gov/bcd/codes-stand/Documents/26opsc-change-summary.pdf#page=27)
+and [§§408.6 and 408.8.5](https://www.oregon.gov/bcd/codes-stand/Documents/26opsc-change-summary.pdf#page=28).
+Confirm the integrated edition, exceptions including §403.2, applicability
+of the site-built test and published unit basis before use. The two printed
+length bases differ at some boundaries. No check here decides accessibility,
+flange construction, slope, threshold width or compliance of an entire
+shower. The checks rely on product and field records supplied in IFC.
+They cannot observe an actual water test or verify a product listing.
+
+**IFC evidence.** Set the model hash and `coverageConfirmed`. Key
+`showerReviews` by IfcSanitaryTerminal GlobalId. Each entry identifies
+`profile`, `edition` of `2026 OPSC`, `source`, `scopeConfirmed`,
+`exceptionsCleared`, `inventoryConfirmed`, `recordConfirmed` and
+`recordRef` matching the occurrence property set
+`OregonShowerReview.RecordRef` (IfcIdentifier). Set `basis` to `US` or
+`SI` independently of the model geometry units. Include absolute errors
+in `errors` for each measured quantity. Omit unknown observations.
+
+* `outlet` uses USERDEFINED with ObjectType `ShowerOutlet`. Supply
+  `Fitting` (IfcLabel `head` or `bodySpray`) and one IfcInteger pair,
+  `PressurePsi` with `FlowMilliGpm` or `PressureKpa` with `FlowMlMin`.
+  Give the error under the matching flow key. A different rating pressure
+  needs review. No extrapolation is performed.
+* `receptor` uses SHOWER. Supply IfcBoolean `ReductionInstalled`,
+  `Asse1062`, `SeparateValve`, `HasCurb` (includes a dam), `HasDoor`,
+  `HighPointConfirmed`, `TemporaryBarrierVerified`, `BothFaces` at the
+  drain clamp and `Watertight`. Use IfcInteger `DurationSeconds` and
+  the same error key. In `OregonShowerLengths` use IfcQuantityLength
+  in metres or millimetres for `CurbDepth` from drain top to curb top,
+  `Opening` for the unobstructed exit and `WaterDepth` above the highest
+  floor point. The error keys are `CurbDepthUm`, `OpeningUm` and
+  `WaterDepthUm` in micrometres.
 
 ### Plumbing cleanouts
 

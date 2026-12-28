@@ -10,6 +10,7 @@ import Oregon.Building.ServiceAccess
 import Oregon.Building.Interfaces
 import Oregon.Building.Repair
 import Oregon.Building.EnergyHVAC
+import Oregon.Building.Shower
 import Oregon.Building.EnergyForms
 import Oregon.Building.EnergyProject
 import Oregon.Building.EnergyLighting
@@ -71,6 +72,9 @@ inductive Rule where
   | parkingCount | parkingVanCount | parkingReservedCount
   | parkingAisleWidth | parkingAisleSide | parkingIntrusions
   | snowRepair | criticalRepair | gravityRetrofit | alteredCapacity
+  | showerFlow | showerReduction | showerValve | showerCurb
+  | showerOpening | showerFloodDepth | showerFloodTime | showerFloodBarrier
+  | showerFloodPlug | showerWatertight
   | blowerPath | blowerProvider | blowerRate | blowerRepairs
   | barrierReview | blowerRecords | creditBase | creditAdditions
   | creditTotal | creditAchievement | creditLocations | deferredCredits
@@ -612,6 +616,36 @@ def spec : Rule → Spec
     "Vertical clearance over a straight Yamhill commercial fire access route, customary basis",
     "Width, local modifications, special apparatus, turns and alternative approvals",
     "um", inches 162, false⟩
+  | .showerFlow => ⟨"2026 OPSC", "408.3",
+    "Single showerhead or body spray flow at its rated test pressure",
+    "Aggregate flow, field pressure and product listing", "determination", 1, false⟩
+  | .showerReduction => ⟨"2026 OPSC", "408.4.3",
+    "Conformity of an installed temperature-actuated flow reduction device",
+    "Independent certification and other valve requirements", "determination", 1, false⟩
+  | .showerValve => ⟨"2026 OPSC", "408.4.3",
+    "Use of a flow reduction device as the sole shower temperature safeguard",
+    "Suitability and adjustment of the separate shower valve", "determination", 1, false⟩
+  | .showerCurb => ⟨"2026 OPSC", "408.6",
+    "Vertical distance from drain top to finished dam or curb top",
+    "Side and back heights, flanges and accessible showers", "determination", 1, false⟩
+  | .showerOpening => ⟨"2026 OPSC", "408.6",
+    "Clear shower door opening for exit",
+    "Threshold width, accessible routes and other clearances", "determination", 1, false⟩
+  | .showerFloodDepth => ⟨"2026 OPSC", "408.8.5",
+    "Minimum test depth above the highest point of the shower floor",
+    "Test duration and applicability to the receptor", "determination", 1, false⟩
+  | .showerFloodTime => ⟨"2026 OPSC", "408.8.5",
+    "Sustained water test duration",
+    "Water depth and test outcome", "determination", 1, false⟩
+  | .showerFloodBarrier => ⟨"2026 OPSC", "408.8.5",
+    "Temporary test barrier where there is no dam or curb",
+    "Barrier construction and verification of actual test water depth", "determination", 1, false⟩
+  | .showerFloodPlug => ⟨"2026 OPSC", "408.8.5",
+    "Test plug coverage of both subpan faces at the drain clamp",
+    "Other drain joints and duration", "determination", 1, false⟩
+  | .showerWatertight => ⟨"2026 OPSC", "408.8.5",
+    "Observed watertightness of the tested receptor",
+    "Independent verification of test setup and duration", "determination", 1, false⟩
   | .blowerPath => ⟨"2025 OEESC", "Form leakage route",
     "Eligibility of the selected air leakage review route",
     "Technical performance and separate exceptions", "determination", 1, false⟩
@@ -907,6 +941,7 @@ structure Facts where
   probeUm : Option Nat := none
   adaFacility : Option ADA.Facility := none
   adaBay : Option ADA.Bay := none
+  showerReview : Option Shower.Record := none
   energyFormReview : Option EnergyForms.Record := none
   energyProjectReview : Option EnergyProject.Record := none
   lightingReview : Option EnergyLighting.Record := none
@@ -1311,6 +1346,26 @@ def adaFacts (f : Facts) : Facts :=
     | .adaSignHeight => b.signErrorUm
     | _ => some 0
   { f with measured := n, uncertainty := e }
+
+def Rule.showerKind : Rule → Option Shower.Check
+  | .showerFlow => some .flow
+  | .showerReduction => some .device
+  | .showerValve => some .valve
+  | .showerCurb => some .curb
+  | .showerOpening => some .door
+  | .showerFloodDepth => some .depth
+  | .showerFloodTime => some .time
+  | .showerFloodBarrier => some .barrier
+  | .showerFloodPlug => some .plug
+  | .showerWatertight => some .tight
+  | _ => none
+
+def showerResult (f : Facts) : Option Equipment.Finding := do
+  Shower.evaluate (← f.rule.showerKind) (← f.showerReview)
+
+def showerFacts (f : Facts) : Facts :=
+  if f.rule.showerKind.isNone then f
+  else { f with measured := (showerResult f).bind Equipment.Finding.value, uncertainty := some 0 }
 
 def Rule.energyFormKind : Rule → Option EnergyForms.Check
   | .blowerPath => some .path
@@ -2495,6 +2550,19 @@ def adaStop (f : Facts) : Option (Stop × String) := Id.run do
     return some (.review, "Use values derived from the federal survey.")
   return none
 
+def showerStop (f : Facts) : Option (Stop × String) := Id.run do
+  if f.rule.showerKind.isNone then return none
+  if f.coverageConfirmed != some true then
+    return some (.missing, "Verify the complete shower inventory.")
+  match showerResult f with
+  | none => return some (.missing, "Complete the fitting or receptor record for this check.")
+  | some (.outside reason) => return some (.outside, reason)
+  | some (.review reason) => return some (.review, reason)
+  | some result =>
+    if result.value != f.measured || f.uncertainty != some 0 then
+      return some (.review, "Use the determination derived from the shower evidence.")
+    return none
+
 def energyFormStop (f : Facts) : Option (Stop × String) := Id.run do
   if f.rule.energyFormKind.isNone then return none
   if f.coverageConfirmed != some true then
@@ -3007,6 +3075,7 @@ def preflight (f : Facts) : Option (Stop × String) :=
   else if f.exceptionsCleared != some true then
     some (.review, "Possible exception or alternate method.")
   else if (adaStop f).isSome then adaStop f
+  else if (showerStop f).isSome then showerStop f
   else if (energyFormStop f).isSome then energyFormStop f
   else if (energyProjectStop f).isSome then energyProjectStop f
   else if (lightingStop f).isSome then lightingStop f
@@ -3149,6 +3218,7 @@ def report (facts : Array Facts) : Except String Json := do
     let f := interfaceFacts (accessFacts (installationFacts (locationFacts (structureFacts f))))
     let f := garageFacts (repairFacts (hydrogenFacts (guardFacts (pitFacts (elevationFacts f)))))
     let f := energyHVACFacts f
+    let f := showerFacts f
     let f := energyFormFacts f
     let f := energyProjectFacts f
     let f := lightingFacts f
@@ -3156,6 +3226,8 @@ def report (facts : Array Facts) : Except String Json := do
     let (status, reason) := evaluate f
     let reason := if f.rule.energySystemKind.isSome && (status == conditionMet || status == conditionFailed) then
       ((energySystemResult f).map Equipment.Finding.reason).getD reason
+    else if f.rule.showerKind.isSome && (status == conditionMet || status == conditionFailed) then
+      ((showerResult f).map Equipment.Finding.reason).getD reason
     else if f.rule.energyFormKind.isSome && (status == conditionMet || status == conditionFailed) then
       ((energyFormResult f).map Equipment.Finding.reason).getD reason
     else if f.rule.energyProjectKind.isSome && (status == conditionMet || status == conditionFailed) then
@@ -3186,7 +3258,7 @@ def report (facts : Array Facts) : Except String Json := do
       toJson (spec f.rule) else toJson (selectedSpec f)
     let hideSurvey := (f.rule.pipeCheck || f.rule == Rule.applianceService || f.rule.elevation ||
       f.rule.pitCheck || f.rule.guardCheck || f.rule.hydrogenCheck || f.rule.recordCheck ||
-      f.rule.energyFormKind.isSome || f.rule.energyProjectKind.isSome || f.rule.lightingKind.isSome || f.rule.energySystemKind.isSome || f.rule.energyHVACKind.isSome || f.rule.garageKind.isSome || f.rule.repairCheck || f.rule.interfaceKind.isSome || f.rule.serviceAccess || f.rule.installationCheck || f.rule.locationCheck || f.rule.structureCheck || f.rule.equipmentCheck || f.rule.exitDevice || f.rule.lightRecord || f.rule.adaBay || f.rule.adaCountCheck) && (gate f).isSome
+      f.rule.showerKind.isSome || f.rule.energyFormKind.isSome || f.rule.energyProjectKind.isSome || f.rule.lightingKind.isSome || f.rule.energySystemKind.isSome || f.rule.energyHVACKind.isSome || f.rule.garageKind.isSome || f.rule.repairCheck || f.rule.interfaceKind.isSome || f.rule.serviceAccess || f.rule.installationCheck || f.rule.locationCheck || f.rule.structureCheck || f.rule.equipmentCheck || f.rule.exitDevice || f.rule.lightRecord || f.rule.adaBay || f.rule.adaCountCheck) && (gate f).isSome
     let metadata := if hideSurvey || ((f.rule.protection || f.rule.loftCheck || f.rule.pdxFire || f.rule.grade || f.rule == Rule.escapeOpenings) && (gate f).isSome) ||
         (cleanoutStop f).isSome || (f.rule.limited && (specialSpaceStop f).isSome) ||
         (f.rule == Rule.dedicatedHeight && (dedicatedStop f).isSome) ||
@@ -3197,6 +3269,12 @@ def report (facts : Array Facts) : Except String Json := do
         (f.rule == Rule.parkingAisleWidth && f.vanAisle.isNone) ||
         (f.rule.lotCheck && (f.lot.isNone || (parkingStop f).isSome)) then
       metadata.setObjVal! "limit" Json.null else metadata
+    let metadata := match f.rule.showerKind, f.showerReview with
+      | some k, some r =>
+        if status == conditionMet || status == conditionFailed then
+          metadata.setObjVal! "shower" (Shower.metrics k r)
+        else metadata
+      | _, _ => metadata
     let metadata := match f.rule.energyFormKind, f.energyFormReview with
       | some k, some r =>
         if status == conditionMet || status == conditionFailed then

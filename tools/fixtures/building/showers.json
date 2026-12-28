@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "sha256": "be0509ed943bb99ab9cbf9d3abe2afdf39359639dea81c47e3d26d24cd47d1a4",
+  "coverageConfirmed": true,
+  "showerReviews": {
+    "0000000000000000000015": {
+      "source": "PRIVATE-REPORT",
+      "edition": "2026 OPSC",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "profile": "outlet",
+      "recordRef": "PRIVATE-RATING",
+      "basis": "US",
+      "errors": {
+        "FlowMilliGpm": 0
+      }
+    },
+    "0000000000000000000016": {
+      "source": "PRIVATE-REPORT",
+      "edition": "2026 OPSC",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "profile": "receptor",
+      "recordRef": "PRIVATE-TEST",
+      "basis": "SI",
+      "errors": {
+        "CurbDepthUm": 100,
+        "OpeningUm": 0,
+        "WaterDepthUm": 100,
+        "DurationSeconds": 0
+      }
+    }
+  }
+}

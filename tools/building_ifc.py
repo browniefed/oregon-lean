@@ -1266,6 +1266,138 @@ def distribution_system(space, system_id, kinds, expected, trace):
     return system, members, len(served)
 
 
+SHOWER_RECORD = {
+    "outlet": (
+        ("showerFlow",),
+        {
+            "Fitting": "IfcLabel",
+            "PressurePsi": "IfcInteger",
+            "PressureKpa": "IfcInteger",
+            "FlowMilliGpm": "IfcInteger",
+            "FlowMlMin": "IfcInteger",
+        },
+    ),
+    "receptor": (
+        (
+            "showerReduction",
+            "showerValve",
+            "showerCurb",
+            "showerOpening",
+            "showerFloodDepth",
+            "showerFloodTime",
+            "showerFloodBarrier",
+            "showerFloodPlug",
+            "showerWatertight",
+        ),
+        {
+            **dict.fromkeys(
+                (
+                    "ReductionInstalled",
+                    "Asse1062",
+                    "SeparateValve",
+                    "HasCurb",
+                    "HasDoor",
+                    "HighPointConfirmed",
+                    "TemporaryBarrierVerified",
+                    "BothFaces",
+                    "Watertight",
+                ),
+                "IfcBoolean",
+            ),
+            "DurationSeconds": "IfcInteger",
+        },
+    ),
+}
+
+
+def shower_lengths(obj, project, errors, trace):
+    definition = occurrence_set(obj, "OregonShowerLengths", "IfcElementQuantity")
+    trace["lengthDefinition"] = definition.GlobalId
+    values = named_values(definition.Quantities)
+    require(
+        set(values) <= {"CurbDepth", "Opening", "WaterDepth"},
+        "verify receptor quantity names",
+    )
+    result = {}
+    for name, q in values.items():
+        require(q.is_a("IfcQuantityLength"), "verify shower length quantity")
+        value = si_quantity(
+            q,
+            project,
+            "LENGTHUNIT",
+            "METRE",
+            {None: 10**6, "MILLI": 1000},
+            allow_zero=True,
+        )
+        field = name[0].lower() + name[1:] + "Um"
+        if name + "Um" not in errors:
+            trace.setdefault("missingErrors", []).append(name + "Um")
+            continue
+        result[field] = energy_point(value, errors[name + "Um"])
+        trace[name] = q.id()
+    return result
+
+
+def shower_reviews(entries, project, products, confirmed):
+    """Read reviewed fitting ratings, measured quantities and witnessed test records."""
+    require(isinstance(entries, dict), "identify shower review subjects")
+    facts, details = [], {}
+    for guid, a in sorted(entries.items()):
+        require(
+            isinstance(a, dict)
+            and isinstance(a.get("profile"), str)
+            and a["profile"] in SHOWER_RECORD,
+            "identify shower profile",
+        )
+        obj = products.get(guid)
+        profile = a["profile"]
+        require(
+            obj is not None and obj.is_a("IfcSanitaryTerminal"),
+            "verify shower terminal",
+        )
+        if profile == "outlet":
+            require(
+                obj.PredefinedType == "USERDEFINED"
+                and obj.ObjectType == "ShowerOutlet",
+                "identify one rated shower fitting",
+            )
+        else:
+            require(obj.PredefinedType == "SHOWER", "identify the shower receptor")
+        rules, types = SHOWER_RECORD[profile]
+        trace = details[guid] = {}
+        r = {}
+        try:
+            fields, _ = inspection_record(
+                obj, "OregonShowerReview", a["recordRef"], types, trace
+            )
+            errors = a.get("errors", {})
+            require(isinstance(errors, dict), "verify the shower measurement errors")
+            if "durationSeconds" in fields and "DurationSeconds" not in errors:
+                trace["missingErrors"] = ["DurationSeconds"]
+                fields.pop("durationSeconds")
+            for key in ("flowMilliGpm", "flowMlMin", "durationSeconds"):
+                if key in fields:
+                    fields[key] = energy_point(
+                        fields[key], errors[key[0].upper() + key[1:]]
+                    )
+            r = fields
+            if profile == "receptor":
+                r.update(shower_lengths(obj, project, errors, trace))
+        except VENTILATION_ERRORS as exc:
+            trace["problem"] = str(exc)
+        r.update(
+            recordRef=a.get("recordRef"),
+            recordConfirmed=a.get("recordConfirmed"),
+            inventoryConfirmed=a.get("inventoryConfirmed"),
+            basis=a.get("basis"),
+        )
+        for rule in rules:
+            fact = base_fact(a, guid, rule, "determination", confirmed)
+            fact["showerReview"] = r
+            facts.append(fact)
+    return facts, details
+
+
 ENERGY_FORMS = {
     "air": (
         "OregonAirForm",
@@ -7218,6 +7350,7 @@ def extract(path, assertions):
         or rooms
         or assertions.get("adaFacilities")
         or assertions.get("adaAisles")
+        or assertions.get("showerReviews")
         or assertions.get("energyFormReviews")
         or assertions.get("energyProjectReviews")
         or assertions.get("lightingReviews")
@@ -7374,6 +7507,10 @@ def extract(path, assertions):
         assertions.get("energyHVACReviews", {}), model, by_id, scale, context, confirmed
     )
     facts.extend(energy)
+    showers, shower_details = shower_reviews(
+        assertions.get("showerReviews", {}), project, by_id, confirmed
+    )
+    facts.extend(showers)
     forms, form_details = energy_form_reviews(
         assertions.get("energyFormReviews", {}), project, by_id, confirmed
     )
@@ -7581,6 +7718,7 @@ def extract(path, assertions):
         "sleepingLofts": loft_details,
         "mechanicalRecords": record_details,
         "equipmentReviews": inspection_details,
+        "showerReviews": shower_details,
         "energyFormReviews": form_details,
         "energyProjectReviews": project_details,
         "lightingReviews": lighting_details,

@@ -4,6 +4,16 @@ import csv
 from pathlib import Path
 
 ADVICE = {
+    "showerFlow": "Select a lower-flow fitting and verify its rating at the required pressure.",
+    "showerReduction": "Verify compliance with ASSE 1062 or replace the device.",
+    "showerValve": "Provide a compliant independent shower valve and verify the installation.",
+    "showerCurb": "Reconcile the finished curb and drain elevations and verify accessibility.",
+    "showerOpening": "Adjust the door or adjacent obstructions and measure the open passage again.",
+    "showerFloodDepth": "Repeat the test with adequate depth across the entire receptor.",
+    "showerFloodTime": "Repeat the test for the full required interval and record the start and end.",
+    "showerFloodBarrier": "Install the required temporary barrier before repeating the test.",
+    "showerFloodPlug": "Reposition the plug so both faces at the clamp are tested and repeat the test.",
+    "showerWatertight": "Repair the leak and repeat the receptor test before accepting the work.",
     "blowerPath": "Arrange the required leakage testing and document the results.",
     "blowerProvider": "Engage a qualified independent provider and confirm the test scope.",
     "blowerRate": "Investigate leakage paths with the test provider, seal them and obtain a new test.",
@@ -241,6 +251,16 @@ ADVICE = {
 # Written for a recipient who can consult the cited edition separately.
 # No interpolation of measurements, private reasons, limits or source excerpts.
 ISSUE = {
+    "showerFlow": "The fitting exceeds the flow limit at the selected rating pressure.",
+    "showerReduction": "The installed flow reducer does not meet the required device standard.",
+    "showerValve": "Flow reduction alone replaces the required shower valve.",
+    "showerCurb": "The finished dam or curb depth is outside the permitted range.",
+    "showerOpening": "The shower door leaves too little space to exit.",
+    "showerFloodDepth": "The test water was too shallow at the highest point.",
+    "showerFloodTime": "The test interval was too short.",
+    "showerFloodBarrier": "The required temporary test barrier was absent or inadequate.",
+    "showerFloodPlug": "The test did not cover both faces at the clamp.",
+    "showerWatertight": "The test recorded water leakage.",
     "blowerPath": "The conditioned floor area is too small for the selected verification route.",
     "blowerProvider": "The testing provider lacks independence.",
     "blowerRate": "A test exceeds the upper end of the listed corrective range.",
@@ -657,6 +677,18 @@ INSTALLATION_CAUSES = {
 }
 
 
+SHOWER_RULES = {
+    "showerFlow",
+    "showerReduction",
+    "showerValve",
+    "showerCurb",
+    "showerOpening",
+    "showerFloodDepth",
+    "showerFloodTime",
+    "showerFloodBarrier",
+    "showerFloodPlug",
+    "showerWatertight",
+}
 ENERGY_FORM_RULES = {
     "blowerPath",
     "blowerProvider",
@@ -918,6 +950,9 @@ def explain(finding, item, sources, facts):
             f"The proposed load of {value} ± {error} N stays within the 5% increase "
             "even at the lowest supported existing load. Capacity needs a separate check."
         )
+    elif rule in SHOWER_RULES:
+        result["why"] = failure_reason(rule, spec) if failed else finding["reason"]
+        result.update(spec["shower"])
     elif rule in ENERGY_FORM_RULES:
         result["why"] = failure_reason(rule, spec) if failed else finding["reason"]
         result.update(

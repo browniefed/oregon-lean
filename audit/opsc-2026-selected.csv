@@ -4,3 +4,7 @@ identifier,page,printedPage,topic,rules,gap
 707.9,43,43,Front clear rectangle,cleanoutFront,Verify orientation and nominal size designation
 707.9,43,43,Underfloor approach,cleanoutWidth cleanoutHeight cleanoutPath,Review alternate extensions and nonstraight paths
 312.9,24,24,Plumbing plate at one exposed face,nailThickness nailExtension,Resolve exact edge boundary and other penetrations
+408.3,27,27,Shower fitting flow,showerFlow,Confirm the rated test pressure and selected unit basis
+408.4.3,27,27,Installed temperature-actuated flow reducers,showerReduction showerValve,Verify listing and independent shower valve suitability
+408.6,28,28,Finished dam or curb and exit opening,showerCurb showerOpening,Check accessible scope and remaining receptor details
+408.8.5,28,28,Receptor water test,showerFloodDepth showerFloodTime showerFloodBarrier showerFloodPlug showerWatertight,Verify applicability and the complete witnessed test record

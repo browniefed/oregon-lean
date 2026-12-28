@@ -390,6 +390,16 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | parkingIntrusions | 2025 ORS | Count of intruding objects in one surveyed stall or aisle | objects |
 | parkingWidth | 2025 ORS | Accessible parking space width | um |
 | fireRoadWidth | 2025 OFC | Yamhill ordinary commercial access road width | um |
+| showerFlow | 2026 OPSC | Single showerhead or body spray flow at its rated test pressure | determination |
+| showerReduction | 2026 OPSC | Conformity of an installed temperature-actuated flow reduction device | determination |
+| showerValve | 2026 OPSC | Use of a flow reduction device as the sole shower temperature safeguard | determination |
+| showerCurb | 2026 OPSC | Vertical distance from drain top to finished dam or curb top | determination |
+| showerOpening | 2026 OPSC | Clear shower door opening for exit | determination |
+| showerFloodDepth | 2026 OPSC | Minimum test depth above the highest point of the shower floor | determination |
+| showerFloodTime | 2026 OPSC | Sustained water test duration | determination |
+| showerFloodBarrier | 2026 OPSC | Temporary test barrier where there is no dam or curb | determination |
+| showerFloodPlug | 2026 OPSC | Test plug coverage of both subpan faces at the drain clamp | determination |
+| showerWatertight | 2026 OPSC | Observed watertightness of the tested receptor | determination |
 | blowerPath | 2025 OEESC | Eligibility of the selected air leakage review route | determination |
 | blowerProvider | 2025 OEESC | Independence of the test provider | determination |
 | blowerRate | 2025 OEESC | Reported test flow and normalized leakage under the measured route | determination |
@@ -456,6 +466,16 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | alteredCapacity | 2025 OSSC (April 2026) | Remaining gravity capacity after an alteration reduces an existing member's capacity | determination |
 | gravityLoad | 2025 OSSC (April 2026) | Proposed design gravity force on one existing element | N |
 | roofLayerWeight | 2025 OSSC (April 2026) | Second covering weight, exception cap only | milli-lb/ft2 |
+
+For [shower fittings and receptor tests](Oregon/Building/README.md#shower-fittings-and-receptor-tests),
+supply `showerReview` using [Shower.lean](Oregon/Building/Shower.lean).
+This example records a test that ended too soon. Use `buildingReport` to
+see the measured interval, unit and applicable bounds in `comparison`.
+Evaluate test depth, setup and observed leakage separately.
+
+```json
+{"action":"buildingNotice","facts":[{"rule":"showerFloodTime","subject":"Shower A","edition":"2026 OPSC","unit":"determination","evidenceRef":"Private survey","scopeConfirmed":true,"exceptionsCleared":true,"coverageConfirmed":true,"showerReview":{"recordRef":"Private test","recordConfirmed":true,"inventoryConfirmed":true,"durationSeconds":{"value":899,"error":0}}}]}
+```
 
 For [energy forms and blower door tests](Oregon/Building/README.md#energy-forms-and-blower-door-tests)
 use `energyFormReview` from [EnergyForms.lean](Oregon/Building/EnergyForms.lean).
