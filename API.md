@@ -199,11 +199,19 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | cleanoutHeight | 2026 OPSC | Vertical clearance on the cleanout route | um |
 | fireRoadHeight | 2025 OFC | Yamhill commercial access road vertical clearance | um |
 | cleanoutWidth | 2026 OPSC | Minimum unobstructed underfloor path width | um |
+| parkingCount | 2025 ORS | Accessible stalls in one affected lot | stalls |
+| parkingVanCount | 2025 ORS | Van-accessible stalls including wheelchair-only stalls | stalls |
+| parkingReservedCount | 2025 ORS | Wheelchair-only stalls | stalls |
 | parkingWidth | 2025 ORS | Accessible parking space width | um |
 | fireRoadWidth | 2025 OFC | Yamhill ordinary commercial access road width | um |
 | officeCredits | 2025 OEESC | Unadjusted zone 4C office credits | credits |
 | energyCredits | 2025 OEESC | Single-use table row selected by `useType` and `climateZone` | credits |
 | roofLayerWeight | 2025 OSSC (April 2026) | Second covering weight, exception cap only | milli-lb/ft2 |
+
+The three lot rules use `lot` with integer `total`, `accessible`, `van` and
+`reserved` counts, `pdxLongTerm` and, for partial hundreds over 1,000,
+`partialHundredConfirmed`. Set `measured` to the corresponding count and
+`uncertainty` to zero. See [parking evidence](Oregon/Building/README.md#accessible-parking-counts).
 
 Supply nonnegative integers in the listed units, including an explicit
 uncertainty of zero for exact evidence. `um` denotes micrometres. Depth and height

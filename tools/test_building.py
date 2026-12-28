@@ -193,12 +193,103 @@ class Building(unittest.TestCase):
         with self.assertRaises(ValueError):
             query(dict(base, discipline="unknown"))
 
+    def test_lot_table(self):
+        base = {
+            "rule": "parkingCount",
+            "subject": "Lot A",
+            "edition": "2025 ORS",
+            "evidenceRef": "inventory",
+            "scopeConfirmed": True,
+            "exceptionsCleared": True,
+            "coverageConfirmed": True,
+            "uncertainty": 0,
+            "unit": "stalls",
+            "pdxLongTerm": False,
+        }
+        cases = []
+        for first, last, limit in [
+            (1, 25, 1),
+            (26, 50, 2),
+            (51, 75, 3),
+            (76, 100, 4),
+            (101, 150, 5),
+            (151, 200, 6),
+            (201, 300, 7),
+            (301, 400, 8),
+            (401, 500, 9),
+            (501, 550, 11),
+            (551, 600, 12),
+            (951, 1000, 20),
+            (1001, 1100, 21),
+            (1101, 1200, 22),
+        ]:
+            for size in (first, last):
+                for n in (limit, limit - 1):
+                    lot = {"total": size, "accessible": n, "van": 0, "reserved": 0}
+                    cases.append(
+                        dict(base, lot=lot, measured=n, partialHundredConfirmed=True)
+                    )
+        self.assertEqual(statuses(cases), [MET, FAIL] * (len(cases) // 2))
+        edge = cases[-4]
+        self.assertEqual(
+            statuses(
+                [
+                    dict(edge, **update)
+                    for update in [
+                        {"lot": None},
+                        {"pdxLongTerm": None},
+                        {"pdxLongTerm": True},
+                        {"partialHundredConfirmed": None},
+                        {"uncertainty": 1},
+                        {"measured": 999},
+                        {"lot": dict(edge["lot"], van=99)},
+                        {"lot": dict(edge["lot"], reserved=1)},
+                        {"lot": dict(edge["lot"], total=0)},
+                    ]
+                ]
+            ),
+            [
+                MISSING,
+                MISSING,
+                "inapplicable",
+                REVIEW,
+                REVIEW,
+                REVIEW,
+                REVIEW,
+                REVIEW,
+                REVIEW,
+            ],
+        )
+        cases = []
+        for total, n, v, r in [
+            (25, 1, 1, 0),
+            (100, 5, 1, 0),
+            (400, 8, 1, 1),
+            (401, 9, 1, 1),
+            (501, 17, 3, 3),
+            (500, 10, 3, 2),
+        ]:
+            lot = {"total": total, "accessible": n, "van": v, "reserved": r}
+            cases.extend(
+                [
+                    dict(base, rule=rule, measured=value, lot=lot)
+                    for rule, value in [
+                        ("parkingVanCount", v),
+                        ("parkingReservedCount", r),
+                    ]
+                ]
+            )
+        self.assertEqual(
+            statuses(cases),
+            [MET, MET, MET, FAIL, MET, MET, FAIL, FAIL, MET, MET, MET, FAIL],
+        )
+
     def test_register(self):
         with (DATA.parents[2] / "audit/building-checks.csv").open() as f:
             registry = [
                 row for row in csv.DictReader(f) if row["status"] == "experimental"
             ]
-        self.assertEqual(len(registry), 11)
+        self.assertEqual(len(registry), 14)
         examples = [{"rule": row["rule"], "subject": "inventory"} for row in registry]
         result = query({"action": "building", "facts": examples})
         for row, finding in zip(registry, result["findings"]):
@@ -562,3 +653,55 @@ END-ISO-10303-21;""",
             statuses(examples),
             [MET, FAIL, MISSING, MISSING] * 2 + [FAIL, MET, FAIL, MISSING, MISSING],
         )
+
+    def test_parking_lot(self):
+        prefix = MODEL.read_text().split("#10=")[0]
+        spaces = "".join(
+            f"#{n}=IFCSPACE('{n:022d}',$,'Stall',$,'{role}',#9,$,$,.ELEMENT.,.PARKING.,$);\n"
+            for n, role in enumerate(
+                [
+                    "Standard",
+                    "Accessible",
+                    "VanAccessible",
+                    "WheelchairUserOnly",
+                    "Accessible",
+                    "Accessible",
+                ],
+                10,
+            )
+        )
+        source = (
+            prefix
+            + spaces
+            + """#20=IFCGROUP('0000000000000000000020',$,'Lot A',$,'ParkingLot');
+#21=IFCRELASSIGNSTOGROUP('0000000000000000000021',$,$,$,(#10,#11,#12,#13,#14,#15),$,#20);
+ENDSEC;
+END-ISO-10303-21;
+"""
+        )
+        a = {
+            "edition": "2025 ORS",
+            "source": "schedule",
+            "scopeConfirmed": True,
+            "exceptionsCleared": True,
+            "inventoryConfirmed": True,
+            "pdxLongTerm": False,
+            "uncertainty": 0,
+        }
+        self.manifest["equipment"] = {}
+        self.manifest["parkingLots"] = {HVAC: a}
+        facts, ev = self.changed(source)
+        self.assertEqual(
+            ev["parkingLots"][HVAC]["counts"],
+            {"total": 6, "accessible": 5, "van": 2, "reserved": 1},
+        )
+        facts.extend(
+            self.changed(source.replace("VanAccessible", "WheelchairUserOnly"))[0]
+        )
+        facts.extend(self.changed(source.replace("Standard", "unknown"))[0])
+        facts.extend(self.changed(source.replace(",#15)", ")"))[0])
+        del a["inventoryConfirmed"]
+        facts.extend(self.changed(source)[0])
+        self.assertEqual(statuses(facts), [MET, MET, FAIL] + [MET] * 3 + [MISSING] * 9)
+        with self.assertRaises(ValueError):
+            self.changed(source.replace(",#15)", ",#15,#11)"))

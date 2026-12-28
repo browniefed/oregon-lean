@@ -417,6 +417,78 @@ def quantity_facts(entries, products, project, confirmed):
     return facts, details
 
 
+STALL_TYPES = {"Standard", "Accessible", "VanAccessible", "WheelchairUserOnly"}
+
+
+def parking_facts(entries, model, products, confirmed):
+    """Count a complete partition of marked stalls, preserving the IDs for each classification."""
+    if not entries:
+        return [], {}
+    groups = [g for g in model.by_type("IfcGroup") if g.ObjectType == "ParkingLot"]
+    by_id = {g.GlobalId: g for g in groups}
+    require(
+        len(groups) == len(by_id) and all(by_id) and not by_id.keys() & products.keys(),
+        "missing or duplicate lot GlobalId",
+    )
+    require(entries.keys() <= by_id.keys(), "unknown parking lot ID")
+    lots, assigned = {}, []
+    for guid, group in by_id.items():
+        members = [s for rel in group.IsGroupedBy for s in rel.RelatedObjects]
+        require(
+            all(s.is_a("IfcSpace") and s.PredefinedType == "PARKING" for s in members),
+            "lot membership must contain only PARKING spaces",
+        )
+        assigned.extend(s.GlobalId for s in members)
+        lots[guid] = {s.GlobalId: s.ObjectType for s in members}
+    require(len(set(assigned)) == len(assigned), "stall assigned more than once")
+    stalls = {
+        k
+        for k, v in products.items()
+        if v.is_a("IfcSpace") and v.PredefinedType == "PARKING"
+    }
+    complete = stalls == set(assigned)
+    facts, details = [], {}
+    for guid, a in sorted(entries.items()):
+        members = lots[guid]
+        known = bool(members) and set(members.values()) <= STALL_TYPES
+        covered = (
+            confirmed and complete and known and a.get("inventoryConfirmed") is True
+        )
+        detail = {
+            "members": members,
+            "unassigned": sorted(stalls - set(assigned)),
+            "unknownTypes": sorted(
+                k for k, v in members.items() if v not in STALL_TYPES
+            ),
+        }
+        details[guid] = detail
+        if known:
+            types = list(members.values())
+            reserved = types.count("WheelchairUserOnly")
+            van = reserved + types.count("VanAccessible")
+            counts = {
+                "total": len(types),
+                "accessible": van + types.count("Accessible"),
+                "van": van,
+                "reserved": reserved,
+            }
+            detail["counts"] = counts
+        for rule, key in [
+            ("parkingCount", "accessible"),
+            ("parkingVanCount", "van"),
+            ("parkingReservedCount", "reserved"),
+        ]:
+            fact = base_fact(a, guid, rule, "stalls", covered)
+            fact.update(
+                pdxLongTerm=a.get("pdxLongTerm"),
+                partialHundredConfirmed=a.get("partialHundredConfirmed"),
+            )
+            if known:
+                fact.update(lot=counts, measured=counts[key])
+            facts.append(fact)
+    return facts, details
+
+
 def extract(path, assertions):
     import ifcopenshell
 
@@ -453,7 +525,8 @@ def extract(path, assertions):
     spaces = assertions.get("spaces", {})
     by_id = {p.GlobalId: p for p in products}
     quantities = assertions.get("quantities", {})
-    require(subjects or spaces or quantities, "no supported subjects")
+    lots = assertions.get("parkingLots", {})
+    require(subjects or spaces or quantities or lots, "no supported subjects")
     items = assertions.get("equipment", {})
     require(set(items) <= subjects.keys(), "unknown equipment ID")
     boxes, problems = {}, {}
@@ -513,6 +586,8 @@ def extract(path, assertions):
     facts.extend(widths)
     amounts, quantity_details = quantity_facts(quantities, by_id, project, confirmed)
     facts.extend(amounts)
+    parking, lot_details = parking_facts(lots, model, by_id, confirmed)
+    facts.extend(parking)
     require(not ifcopenshell.get_log(), "IFC entity decoding reported errors")
     return facts, {
         "sha256": digest,
@@ -523,6 +598,7 @@ def extract(path, assertions):
         "equipment": evidence,
         "spaces": space_details,
         "quantities": quantity_details,
+        "parkingLots": lot_details,
     }
 
 

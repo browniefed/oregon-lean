@@ -8,6 +8,7 @@ open Lean
 inductive Rule where
   | panelDepth | applianceDepth | cleanoutWidth | parkingWidth | fireRoadWidth
   | cleanoutHeight | fireRoadHeight | applianceWidth
+  | parkingCount | parkingVanCount | parkingReservedCount
   | officeCredits | energyCredits | roofLayerWeight
   deriving FromJson, ToJson, DecidableEq, Repr
 
@@ -42,6 +43,16 @@ def spec : Rule → Spec
     "Accessible parking stall at an affected building",
     "Access aisle, count, signs, obstructions and federal accessibility requirements",
     "um", inches 108, false⟩
+  | .parkingCount => ⟨"2025 ORS", "447.233(2)(a)",
+    "Minimum accessible count in one affected lot, round up partial units",
+    "Stall dimensions, signs, other accessibility codes and special occupancies",
+    "stalls", 0, false⟩
+  | .parkingVanCount => ⟨"2025 ORS", "447.233(2)(a)–(b)",
+    "Van count including wheelchair reservations, based on designated accessible stalls",
+    "Signs, dimensions and stricter requirements under other codes", "stalls", 0, false⟩
+  | .parkingReservedCount => ⟨"2025 ORS", "447.233(2)(a)–(b)",
+    "Wheelchair-only count including every van stall at five or more accessible stalls",
+    "Signs, dimensions and stricter requirements under other codes", "stalls", 0, false⟩
   | .fireRoadWidth => ⟨"2025 OFC", "503.2.1, Yamhill County fire agencies inspection form",
     "Yamhill commercial fire access road, ordinary straight segment, no hydrant or aerial requirement",
     "Local changes, gates, turns, vertical clearance and alternative approvals",
@@ -71,6 +82,49 @@ def spec : Rule → Spec
     "Load trigger, structural capacity, other exceptions and permission to reroof",
     "milli-lb/ft2", 3000, true⟩
 
+/-- Nested counts from a single lot. Reserved stalls are a subset of van stalls. -/
+structure LotCounts where
+  total : Nat
+  accessible : Nat
+  van : Nat
+  reserved : Nat
+  deriving FromJson, ToJson
+
+def Rule.lotCheck : Rule → Bool
+  | .parkingCount | .parkingVanCount | .parkingReservedCount => true
+  | _ => false
+
+/-- ORS 447.233(2)(a). Partial hundreds above 1,000 require confirmation in gate. -/
+def accessibleMinimum (total : Nat) : Nat :=
+  if total ≤ 100 then (total + 24) / 25
+  else if total ≤ 200 then 4 + (total - 100 + 49) / 50
+  else if total ≤ 500 then 6 + (total - 200 + 99) / 100
+  else if total ≤ 1000 then (total + 49) / 50
+  else 20 + (total - 1000 + 99) / 100
+
+def vanMinimum (accessible : Nat) : Nat := max 1 ((accessible + 7) / 8)
+
+def reservedMinimum (lot : LotCounts) : Nat :=
+  let table := if lot.total ≤ 100 then 0 else if lot.total ≤ 400 then 1
+    else if lot.total ≤ 500 then 2 else (lot.accessible + 7) / 8
+  max table (if lot.accessible ≥ 5 then lot.van else 0)
+
+theorem accessible_monotone (a b : Nat) (h : a ≤ b) :
+    accessibleMinimum a ≤ accessibleMinimum b := by
+  unfold accessibleMinimum
+  repeat' split
+  all_goals omega
+
+theorem van_ratio (n : Nat) : n ≤ 8 * vanMinimum n ∧ 1 ≤ vanMinimum n := by
+  unfold vanMinimum
+  omega
+
+theorem reserve_all_vans (lot : LotCounts) (h : lot.accessible ≥ 5) :
+    lot.van ≤ reservedMinimum lot := by
+  unfold reservedMinimum
+  rw [ite_eq_left h]
+  exact Nat.le_max_right _ _
+
 structure Facts where
   rule : Rule
   subject : String
@@ -86,6 +140,9 @@ structure Facts where
   voltsToGround : Option Nat := none
   useType : Option String := none
   climateZone : Option String := none
+  lot : Option LotCounts := none
+  pdxLongTerm : Option Bool := none
+  partialHundredConfirmed : Option Bool := none
   deriving FromJson, ToJson
 
 /-- 2025 OEESC E301.7(b). "Other" is a positive classification, never a fallback. -/
@@ -111,7 +168,14 @@ def energySelection (f : Facts) : Option Nat := do
 
 def selectedSpec (f : Facts) : Spec :=
   let s := spec f.rule
-  if f.rule == Rule.energyCredits then
+  if f.rule.lotCheck then
+    let limit := match f.rule, f.lot with
+      | .parkingCount, some l => accessibleMinimum l.total
+      | .parkingVanCount, some l => vanMinimum l.accessible
+      | .parkingReservedCount, some l => reservedMinimum l
+      | _, _ => 0
+    { s with limit }
+  else if f.rule == Rule.energyCredits then
     { s with limit := (energySelection f).getD 0 }
   else s
 
@@ -141,6 +205,25 @@ def Stop.status : Stop → Status
   | .outside => inapplicable
   | .review => requiresReview
 
+def lotStop (f : Facts) : Option (Stop × String) := do
+  if !f.rule.lotCheck then none
+  else if f.pdxLongTerm.isNone then some (.missing, "Confirm Portland airport long-term status.")
+  else if f.pdxLongTerm == some true then some (.outside, "ORS 447.233(6) exclusion.")
+  else match f.lot with
+  | none => some (.missing, "Supply counts for one complete parking lot.")
+  | some l =>
+    let n := match f.rule with
+      | .parkingCount => l.accessible
+      | .parkingVanCount => l.van
+      | _ => l.reserved
+    if l.total == 0 || l.accessible > l.total || l.van > l.accessible || l.reserved > l.van ||
+        f.measured.any (· != n) || f.uncertainty.any (· != 0) then
+      some (.review, "Check lot scope and exact nested stall counts.")
+    else if f.rule == .parkingCount && l.total > 1000 && l.total % 100 != 0 &&
+        f.partialHundredConfirmed != some true then
+      some (.review, "Verify rounding up partial hundreds above 1,000.")
+    else none
+
 def gate (f : Facts) : Option (Stop × String) :=
   let s := selectedSpec f
   if f.subject.trimAscii.isEmpty || !f.evidenceRef.any (fun e => !e.trimAscii.isEmpty) then
@@ -151,6 +234,7 @@ def gate (f : Facts) : Option (Stop × String) :=
     some (.review, "Edition outside the supported branch.")
   else if f.scopeConfirmed == some false then
     some (.outside, "Confirmed outside this branch.")
+  else if (lotStop f).isSome then lotStop f
   else if f.exceptionsCleared.isNone then
     some (.missing, "Check exceptions and alternate methods.")
   else if f.exceptionsCleared != some true then
@@ -237,7 +321,8 @@ def report (facts : Array Facts) : Except String Json := do
   let findings := facts.map fun f =>
     let (status, reason) := evaluate f
     let metadata := toJson (selectedSpec f)
-    let metadata := if f.rule == Rule.energyCredits && (energySelection f).isNone then
+    let metadata := if (f.rule == Rule.energyCredits && (energySelection f).isNone) ||
+        (f.rule.lotCheck && (f.lot.isNone || (lotStop f).isSome)) then
       metadata.setObjVal! "limit" Json.null else metadata
     Json.mkObj [("subject", toJson f.subject), ("rule", toJson f.rule),
       ("spec", metadata), ("status", toJson status), ("reason", toJson reason),

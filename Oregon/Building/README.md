@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | Eleven experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | Fourteen experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, plus roof layer quantities and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and five additional checks on supplied facts. | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -158,6 +158,32 @@ construct examples at and below the limits.
   required depth and the level surface is suitable. Measure the uninterrupted
   strip containing the face midpoint. Do not combine unrelated depth and
   width findings to infer a compliant working volume.
+
+### Accessible parking counts
+
+Use `parkingLots` keyed by IfcGroup GlobalId. In this IFC4 profile set the
+group ObjectType to `ParkingLot`. Assign every PARKING IfcSpace to exactly
+one such group via IfcRelAssignsToGroup. Use the space ObjectType to declare
+one of `Standard`, `Accessible`, `VanAccessible`, or `WheelchairUserOnly`.
+The last category also counts as van accessible. Classification comes from
+the schedule and requires verification against the markings and sign plan.
+
+Supply the normal scope and exception evidence, `edition` of `2025 ORS`,
+`uncertainty` of 0 for exact counts, `pdxLongTerm` for the
+[ORS 447.233(6) exclusion](https://www.oregonlegislature.gov/bills_laws/ors/ors447.html),
+and `inventoryConfirmed` for a complete inventory of distinct stalls.
+A missing or unrecognized classification prevents a finding for that lot.
+An unassigned stall blocks all nominated lots. The adapter reports the
+member IDs and counts. It does not detect duplicated geometry under new IDs.
+
+Lean applies the [Oregon count table](https://www.oregon.gov/lcd/CL/Documents/ADAParkingGuidance.pdf#page=2)
+to one nonempty lot. Percentage minima round up to whole stalls. Above
+1,000 stalls, set `partialHundredConfirmed` only if treating a partial
+hundred as a full increment has been verified for the project. The van
+minimum uses one per eight designated accessible stalls rounded up, with
+a floor of one. At five or more accessible stalls every van stall must
+be reserved for wheelchair users. Check the OSSC and federal rules separately.
+Count results establish neither dimensional compliance nor required signage.
 
 ### Quantity checks
 
