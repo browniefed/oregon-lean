@@ -484,6 +484,16 @@ THEOREMS = {
 def query(q):
     if not isinstance(q, dict):
         raise ValueError("Expected a JSON object")
+    if q["action"] == "buildingReport":
+        if __package__:
+            from .building_report import findings_only
+        else:
+            from building_report import findings_only
+        try:
+            decision = decide({"action": "building", "facts": q["facts"]})
+        except (KeyError, ValueError, OSError, subprocess.SubprocessError):
+            raise ValueError("Could not evaluate building facts. Inspect the private review.") from None
+        return findings_only(decision, q["facts"])
     if q["action"] == "buildingInventory":
         if __package__:
             from .building_inventory import inventory

@@ -12,10 +12,11 @@ checks for selected questions about housing, zoning and other topics.
 
 ## Building checks and IFC
 
-[Run the experimental pilot](Oregon/Building/README.md) for electrical panel and
-HVAC service depth. The [building API](API.md#building-checks) also screens
-five other numerical conditions and exposes the [StructLean graph](vendor/structlean/OREGON.md).
-The [coverage register](audit/building-checks.csv) records each source and gap.
+[Run the experimental pilot](Oregon/Building/README.md) for individual
+electrical, mechanical, plumbing, accessibility, fire, energy and structural
+checks. The [API](API.md#building-checks) includes a [findings-only export](Oregon/Building/README.md#sharing-findings-without-sharing-the-source-book)
+and the [StructLean graph](vendor/structlean/OREGON.md). The
+[register](audit/building-checks.csv) records sources and remaining gaps.
 
 ## Coverage as of December 14, 2026
 

@@ -9,6 +9,7 @@ import unittest
 from pathlib import Path
 
 from building_ifc import extract, review
+from building_report import ADVICE
 from law import query
 
 DATA = Path(__file__).parent / "fixtures" / "building"
@@ -313,12 +314,62 @@ class Building(unittest.TestCase):
                 row for row in csv.DictReader(f) if row["status"] == "experimental"
             ]
         self.assertEqual(len(registry), 24)
+        self.assertEqual(set(ADVICE), {r["rule"] for r in registry})
         examples = [{"rule": row["rule"], "subject": "inventory"} for row in registry]
         result = query({"action": "building", "facts": examples})
         for row, finding in zip(registry, result["findings"]):
             self.assertEqual(finding["spec"]["edition"], row["edition"])
             self.assertEqual(finding["status"], MISSING)
             self.assertEqual(len(bytes.fromhex(row["sha256"])), 32)
+
+    def test_findings_only(self):
+        panel, hvac = json.loads((DATA / "facts.json").read_text())["facts"]
+        secret = "PRIVATE_SENTINEL"
+        panel.update(subject=secret, evidenceRef=secret, privateNote=secret)
+        roof = dict(
+            panel,
+            rule="roofLayerWeight",
+            unit="milli-lb/ft2",
+            edition="2025 OSSC (April 2026)",
+            measured=3170,
+            uncertainty=10,
+        )
+        facts = [
+            panel,
+            hvac,
+            roof,
+            dict(panel, measured=914400),
+            dict(panel, scopeConfirmed=None),
+            dict(panel, scopeConfirmed=False),
+            dict(panel, unitBasis=secret),
+            dict(panel, unitBasis="SI"),
+            dict(roof, measured=8000, uncertainty=4000),
+        ]
+        report = query({"action": "buildingReport", "facts": facts, "notes": secret})
+        self.assertNotIn(secret, json.dumps(report))
+        self.assertNotIn("assumptions", report)
+        self.assertNotIn("evidenceRef", json.dumps(report))
+        results = report["findings"]
+        self.assertEqual([f["item"] for f in results], list(range(1, len(facts) + 1)))
+        self.assertEqual(
+            [f["status"] for f in results],
+            [FAIL, MET, FAIL, REVIEW, MISSING, "inapplicable", REVIEW, FAIL, FAIL],
+        )
+        self.assertIn("800 mm ± 1 mm", results[0]["why"])
+        self.assertEqual(results[0]["target"], "915.4 mm")
+        self.assertEqual(results[0]["change"], "Increase by 115.4 mm")
+        self.assertEqual(results[0]["basis"], "US customary")
+        self.assertEqual(results[2]["change"], "Decrease by 0.18 lb/ft²")
+        self.assertEqual(results[7]["target"], "901 mm")
+        self.assertNotIn("target", results[8])
+        for r in results:
+            self.assertTrue(r["source"].startswith("https://"))
+            if r["status"] != FAIL:
+                self.assertNotIn("change", r)
+                self.assertNotIn("target", r)
+        with self.assertRaises(ValueError) as ctx:
+            query({"action": "buildingReport", "facts": [dict(panel, rule=secret)]})
+        self.assertNotIn(secret, str(ctx.exception))
 
     def test_voltage_rows(self):
         base = json.loads((DATA / "facts.json").read_text())["facts"][0]
@@ -1088,3 +1139,28 @@ END-ISO-10303-21;
         self.manifest["openings"][str(50).zfill(22)]["workspaceConfirmed"] = False
         cases.extend(self.changed(source)[0][-2:])
         self.assertEqual(statuses(cases), expected + [MISSING, MISSING])
+
+    def test_ifc_report_omits_private_fields(self):
+        self.manifest["equipment"][PANEL]["source"] = "PRIVATE_SENTINEL"
+        report = review(MODEL, self.manifest, findings_only=True)
+        exported = json.dumps(report)
+        for hidden in (
+            "PRIVATE_SENTINEL",
+            PANEL,
+            HVAC,
+            DUCT,
+            self.manifest["sha256"],
+            "assertions",
+            "evidenceRef",
+        ):
+            self.assertNotIn(hidden, exported)
+        self.assertEqual(report["findings"][0]["target"], "915.4 mm")
+        result = review(
+            DATA / "openings.ifc",
+            json.loads((DATA / "openings.json").read_text()),
+            findings_only=True,
+        )
+        door = result["findings"][-1]
+        self.assertEqual(door["change"], "Increase by 1°")
+        self.assertEqual(door["why"], "Measured 89°. The selected minimum is 90°.")
+        self.assertIn("110.26(C)(3)", door["citation"])

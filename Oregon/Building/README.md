@@ -70,6 +70,44 @@ Expect `conditionFailed` and `conditionMet` respectively. Moving the duct to the
 other face reverses the findings. The [standalone facts](../../tools/fixtures/building/facts.json)
 exercise the same decisions without installing IfcOpenShell.
 
+## Sharing findings without sharing the source book
+
+Keep three outputs separate.
+
+1. **Private evidence** includes permitted local source material, reviewer
+   notes, IFC files, assumptions, model IDs and survey reports. The default
+   IFC command and `building` API return detailed evidence for internal use.
+2. **The executable check** uses independently written predicates, units,
+   constants, exception gates and tests. Record the edition, section,
+   source hash and interpretation gaps. Keep scans, OCR, diagrams, publisher
+   examples and reproductions of tables out of rule code and messages.
+3. **The findings export** contains the selected result, edition, citation,
+   source link, explanation and suggested next step. The command below
+   requires no local copy of a code book or language model at runtime.
+
+```sh
+dist/ifc-env/bin/python tools/building_ifc.py tools/fixtures/building/service.ifc tools/fixtures/building/service.json --findings-only
+```
+
+For example, the first item reports 800 ± 1 mm of front clearance against
+914.4 mm on the US customary basis, under 2026 OESC §110.26(A)(1). Moving
+the obstruction to achieve 915.4 mm of measured clearance would satisfy
+this numerical comparison if uncertainty stays at 1 mm. Confirm the new
+layout against the other requirements. The geometry calculation, scope,
+source interpretation and suggestions are outside the proof.
+
+The export uses one-based item numbers in the private review's order.
+Keep the matching private run and exact model version. Measurements and
+the pattern of findings can still be sensitive. Review before sharing.
+Neither the detailed API nor the inventory is an access-controlled public
+endpoint. A separate service should expose only the intended action and
+restrict queries and logging. Repeated probes can reveal numerical rules.
+
+An original implementation and a limited report reduce exposure. They do
+not establish blanket permission to process, publish or commercialize a
+standard. Check [source permissions](SOURCES.md#restricted-sources) for
+each edition and review cumulative disclosures before release.
+
 ## Applicability and units
 
 Confirm the entire scope of the selected row, including its jurisdiction,

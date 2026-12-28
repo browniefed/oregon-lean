@@ -1,0 +1,125 @@
+"""Findings-only export from Lean results. Never serialize arbitrary caller strings."""
+
+import csv
+from pathlib import Path
+
+ADVICE = {
+    "panelDepth": "Relocate the obstruction or revise the panel location. Recheck the full working volume.",
+    "replacementDepth": "Increase clear depth or evaluate another location. Verify the replacement exception separately.",
+    "panelWidth": "Widen or shift the clear strip while keeping the entire panel front inside it.",
+    "panelHeight": "Review the obstruction above the standing surface and any permitted projection before rerouting it.",
+    "panelOpening": "Have the designer resolve the limiting leaf or stop. Verify all leaves and the remaining passage.",
+    "personnelOpening": "Review the swing direction, stops and obstructions with the door designer. Recheck exit hardware.",
+    "panelLighting": "Review the lighting layout and verify a new measured floor average.",
+    "highVoltageLighting": "Review lighting coverage and safe maintenance access. Verify the floor average again.",
+    "applianceDepth": "Reposition the unit or conflicting element and recheck manufacturer service clearances.",
+    "applianceWidth": "Widen the unobstructed strip at the control side and verify service access.",
+    "cleanoutWidth": "Widen the narrowest portion of the access route or review an alternate cleanout location.",
+    "cleanoutHeight": "Restore headroom along the nominated route or review an accessible extension.",
+    "fireRoadWidth": "Review route width and obstructions with the local fire authority.",
+    "fireRoadHeight": "Review overhead obstructions and the apparatus route with the local fire authority.",
+    "parkingWidth": "Revise stall boundaries and recheck the adjacent aisle.",
+    "parkingCount": "Review additional accessible stall locations and recalculate van and reserved counts.",
+    "parkingVanCount": "Add or redesignate qualifying van stalls and recheck aisle dimensions and signage.",
+    "parkingReservedCount": "Review wheelchair-only designations on qualifying van stalls and update signage.",
+    "parkingAisleWidth": "Widen the shared clear area and verify each adjacent stall.",
+    "parkingAisleSide": "Review stall orientation and move the aisle to the passenger side where required.",
+    "parkingIntrusions": "Review the intersecting objects and clear the nominated stall or aisle.",
+    "officeCredits": "Review eligible office efficiency measures and update the documented credit schedule.",
+    "energyCredits": "Review additional eligible measures and recheck the credit schedule for this use and zone.",
+    "roofLayerWeight": "Review a lighter covering or a separate structural assessment. This checks one exception only.",
+}
+
+DISPLAY = {
+    "um": "mm",
+    "millidegrees": "°",
+    "milli-fc": "fc",
+    "milli-lb/ft2": "lb/ft²",
+}
+
+
+def quantity(n, unit):
+    if unit not in DISPLAY:
+        return f"{n} {unit}"
+    whole, fraction = divmod(n, 1000)
+    number = f"{whole}.{fraction:03d}".rstrip("0").rstrip(".")
+    if unit == "millidegrees":
+        return f"{number}°"
+    return f"{number} {DISPLAY[unit]}"
+
+
+def explain(finding, item, sources, facts):
+    spec = finding["spec"]
+    rule, status = finding["rule"], finding["status"]
+    result = {
+        "item": item,
+        "rule": rule,
+        "status": status,
+        "edition": spec["edition"],
+        "citation": spec["citation"],
+        "source": sources[rule],
+    }
+    if status not in ("conditionMet", "conditionFailed"):
+        result["why"] = finding["reason"]
+        result["nextStep"] = {
+            "missingEvidence": "Supply the missing evidence and rerun this check.",
+            "requiresReview": "Resolve the uncertainty or scope question before drawing a conclusion.",
+            "inapplicable": "Determine whether a different provision applies.",
+        }[status]
+        return result
+    if rule in ("panelDepth", "panelHeight", "personnelOpening"):
+        result["basis"] = {"US": "US customary", "SI": "SI"}[facts["unitBasis"]]
+    value, error = finding["measured"], finding["uncertainty"]
+    unit, limit, maximum = spec["unit"], spec["limit"], spec["maximum"]
+    failed = status == "conditionFailed"
+    if unit == "match":
+        result["why"] = (
+            "The aisle is on the opposite side from the passenger side."
+            if failed
+            else "The aisle is on the passenger side."
+        )
+    else:
+        direction = "maximum" if maximum else "minimum"
+        measured = quantity(value, unit)
+        if error:
+            measured += f" ± {quantity(error, unit)}"
+        result["why"] = (
+            f"Measured {measured}. The selected {direction} is {quantity(limit, unit)}."
+        )
+        if failed:
+            # Change in the central measurement needed to meet the same bound
+            # with unchanged uncertainty. This is not a construction tolerance.
+            target = limit - error if maximum else limit + error
+            if target >= 0:
+                result["target"] = quantity(target, unit)
+                result["change"] = (
+                    ("Decrease" if maximum else "Increase")
+                    + " by "
+                    + quantity(abs(target - value), unit)
+                )
+            else:
+                result["change"] = "Reduce uncertainty before selecting a target."
+    if failed:
+        result["nextStep"] = ADVICE[rule]
+    return result
+
+
+def findings_only(decision, facts):
+    with (Path(__file__).resolve().parents[1] / "audit/building-checks.csv").open(
+        encoding="utf-8"
+    ) as f:
+        sources = {
+            r["rule"]: r["source"]
+            for r in csv.DictReader(f)
+            if r["status"] == "experimental"
+        }
+    return {
+        "findings": [
+            explain(f, i, sources, facts[i - 1])
+            for i, f in enumerate(decision["findings"], 1)
+        ],
+        "warning": (
+            "Experimental individual conditions only. Match item numbers to the private review. "
+            "Targets assume the same uncertainty and scope. Confirm any design change with a qualified reviewer."
+        ),
+    }

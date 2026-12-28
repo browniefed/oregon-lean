@@ -56,7 +56,14 @@ Full article inventory, independent review, errata and TIA reconciliation remain
 ## Restricted sources
 
 Read-only access and permission to process or redistribute text are separate.
-Check [ICC's terms](https://www.iccsafe.org/about/terms-of-use/) and each source's
+The [U.S. Copyright Office](https://www.copyright.gov/circs/circ33.pdf)
+distinguishes functional methods from their expression. A compilation may
+also have [separate protection](https://www.law.cornell.edu/uscode/text/17/103).
+Review permissions for the actual copy, automation and intended distribution.
+The presence of a copy-enabled PDF does not resolve those questions.
+[NFPA’s copyright guidance](https://www.nfpa.org/en/forms/Copyright-Request)
+prohibits training AI on its content. Running these checks does not train a
+model. Check [ICC's terms](https://www.iccsafe.org/about/terms-of-use/) and each source's
 permissions. Keep restricted material outside the intake folder. Where authorized,
 an independent reviewer can supply a rule record without the book text. Include
 the citation and page, applicability, input facts, comparison and original units,

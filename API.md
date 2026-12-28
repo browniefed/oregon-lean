@@ -192,6 +192,14 @@ to see separate width and door-motion topics. Selected NEC locators include
 Counts include unimplemented provisions and repeated amendment rows.
 A missing locator means the index is incomplete or the reference differs.
 The `structLean` action returns structural code identifiers and relationships.
+Use `buildingReport` with the same `facts` array for a
+[findings-only export](Oregon/Building/README.md#sharing-findings-without-sharing-the-source-book).
+It returns one-based item numbers without subjects, evidence references,
+IFC metadata or input assumptions. Only a failed comparison includes
+remediation guidance. For numeric failures the target allows for unchanged
+measurement uncertainty. An outcome requiring review has no correction
+target. Keep the full review privately to trace each item.
+
 The `building` action evaluates a nonempty array in order. Each finding includes the
 supported edition, citation, numerical limit, scope and exclusions. The input
 facts are echoed in `assumptions.facts`. All listed rules support the [IFC profile](Oregon/Building/README.md#evidence-contract-for-the-ifc-adapter).
