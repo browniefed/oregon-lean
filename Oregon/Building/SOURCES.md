@@ -6,6 +6,11 @@ fine. There is no need to OCR, split or manually transcribe searchable PDFs.
 For scanned books, include a searchable text layer if available. Preserve the
 original pages so a reviewer can check tables, strikeouts and figures.
 
+[ISBN lookup by edition and format](../../audit/building-isbns.csv) lists
+publisher records checked December 28, 2026. Distinguish the 2023 residential
+edition from 2026 and the combined IECC/90.1 volume from the Oregon amendments.
+An ISBN identifies a publication. Check adoption, errata and access rights separately.
+
 ## First delivery
 
 | Priority | Source | First items needed |
