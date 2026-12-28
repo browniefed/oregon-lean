@@ -1,8 +1,8 @@
 identifier,page,printedPage,topic,rules,gap
-301.1,1,29,Scope,,Verify installation type and Oregon specialty code
-301.2,1,29,Energy,,Resolve OEESC edition and applicable path
+301.1,1,29,Scope,hvacEnergy gasInterface electricalInterface plumbingInterface rodentEntry,Confirm the 101.2 determination and all chapter applicability separately
+301.2,1,29,Energy,hvacEnergy,Independent energy modeling and verification of the selected compliance path
 301.3–301.5,1,29,Reserved range,,301.3 through 301.5 reserved in this edition
-301.6,1,29,Fuel,,Check fuel-gas appendix and exclusions
+301.6,1,29,Fuel,gasInterface,"Independent gas design, pressure tests and combustion analysis"
 301.7,1,29,Listing,applianceListing,Review appliance marking and exceptions
 301.8,1,29,Label,labelTesting labelInspection labelAgency labelLab labelStaff,Review test and agency evidence
 301.8.1,1,29,Test program,labelTesting,Verify representative testing and procedure
@@ -11,15 +11,15 @@ identifier,page,printedPage,topic,rules,gap
 301.8.2.2,1,29,Laboratory,labelLab,Verify equipment and calibration
 301.8.2.3,1,29,Competence,labelStaff,Verify inspection team qualifications
 301.9,1,29,Nameplate,nameplateIdentity nameplateRatings componentMarks,Check equipment-specific fields and permanence
-301.10,1,29,Electrical interfaces,,Cross-check adopted OESC
-301.11,1,29,Water connections,,Cross-check plumbing and supply protection
+301.10,1,29,Electrical interfaces,electricalInterface,"Independent circuit design, protection and electrical code evaluation"
+301.11,1,29,Water connections,plumbingInterface,Independent plumbing design and classification of fluid services
 301.12,1,29,Fuel conversion,fuelSuitability fuelConversion fuelInput,Verify equipment suitability and approved modifications
 301.13,1,29,Isolation,vibrationRestraint,Review movement accommodation and anchorage
 301.14,1,29,Repair,repairApproval,Verify part suitability and final condition
 301.15,2,30,Wind,windSupport,Verify anchorage and OSSC design
 301.16,2,30,Flood,floodProtection,Establish flood map and elevations plus exceptions
 301.16.1,2,30,Coastal zones,coastalWalls,Resolve hazard classification and service routing
-301.17,2,30,Pests,,Verify entry prevention and protection
+301.17,2,30,Pests,rodentEntry,Independent building code analysis and field inspection of penetrations
 301.18,2,30,Earthquake,seismicSupport pipeSeismic,Resolve seismic loads and restraint
 302.1,2,30,Structure,structureSafety,Assess load path and structural adequacy
 302.2,2,30,Rated openings,assemblyProtection,Check penetrations against assembly and firestop listings
@@ -55,7 +55,7 @@ identifier,page,printedPage,topic,rules,gap
 304.10,5,33,Grade,applianceGrade,Check support configuration and manufacturer requirements
 304.11,5,33,Edge protection,guardPresent guardHeight guardEnds guardGap,Review loading and complex openings plus boundary interpretation and exceptions
 304.12,5,33,Remote area marking,areaMarking,Approval decisions and field verification of system assignments
-305.1,5,33,Piping,,Verify structural support and alignment
+305.1,5,33,Piping,pipeLoads pipeContact pipeAttachment pipeSpacing pipeContinuous pipeGuides pipeSeismic,Partial support checks only. Verify all remaining piping conditions separately
 305.2,5,33,Support material,pipeLoads pipeContact,Check design load and compatibility
 305.3,5,33,Attachment,pipeAttachment,Verify connections to structure
 305.4,5,33,Spacing,pipeSpacing pipeContinuous pipeGuides,Verify the alternative standard and unsupported layouts

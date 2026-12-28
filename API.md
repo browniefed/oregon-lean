@@ -311,6 +311,11 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | loftHeadroom | 2023 ORSC | Least finished height above the sleeping loft | um |
 | loftBelow | 2023 ORSC | Least clear height below the loft floor assembly | um |
 | loftRoomShare | 2023 ORSC | Single-loft room area exception | um2 |
+| hvacEnergy | 2025 OMSC | HVAC design and installation records under the energy code | determination |
+| gasInterface | 2025 OMSC | Fuel gas piping, equipment and venting review under Appendix C | determination |
+| electricalInterface | 2025 OMSC | Electrical connections, wiring and controls serving mechanical equipment | determination |
+| plumbingInterface | 2025 OMSC | Potable supply and building drainage connections serving mechanical equipment | determination |
+| rodentEntry | 2025 OMSC | Rodent entry protection of a building and walls enclosing a qualifying space | determination |
 | serviceDisruption | 2025 OMSC | Access plans for inspection, service, repair and replacement | determination |
 | removalFit | 2025 OMSC | Fixed orientation of the largest appliance through a straight passage and opening | determination |
 | dwellingAccess | 2025 OMSC | Selected dwelling access alternative with the door open | determination |
@@ -414,6 +419,19 @@ for nonempty lists. For overhang provide `parkingConfirmed`, `gapErrorUm`
 and `twiceGapsUm` on the bay. Each signed integer is twice the larger
 of the two axis gaps for a vehicle and route pair. Negative means overlap.
 Lean derives the result from these fields and ignores scalar overrides.
+
+For [mechanical specialty reviews](Oregon/Building/README.md#mechanical-equipment-and-specialty-reviews)
+supply `interfaceReview` with a private record reference, confirmed scope,
+governing and reviewed editions and applicable evidence as defined in
+[Interfaces.lean](Oregon/Building/Interfaces.lean). With direct JSON the
+caller is responsible for verifying peer identity and completeness. In
+this example the reviewer flags the drain. The notice identifies the
+service, recommends tracing and correcting the discharge route and
+points to 2025 OMSC §301.11. It omits the private identifiers.
+
+```json
+{"action":"buildingNotice","facts":[{"rule":"plumbingInterface","unit":"determination","edition":"2025 OMSC","subject":"Boiler A","evidenceRef":"Private survey","scopeConfirmed":true,"exceptionsCleared":true,"coverageConfirmed":true,"interfaceReview":{"recordRef":"Private record","recordConfirmed":true,"regulated":true,"governingEdition":"2026 OPSC","reviewEdition":"2026 OPSC","reviewRef":"Private plumbing review","inventoryConfirmed":true,"ports":[{"medium":"PIPE","system":"DRAINAGE","flow":"SOURCE","peerMedium":"PIPE","peerSystem":"DRAINAGE","peerFlow":"SINK","service":"drain","accepted":false}]}}]}
+```
 
 For [HVAC equipment](Oregon/Building/README.md#hvac-equipment-records) supply
 `equipmentReview` with `recordConfirmed`, a private `recordRef` and the applicable

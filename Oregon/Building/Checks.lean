@@ -7,6 +7,7 @@ import Oregon.Building.Installation
 import Oregon.Building.Electrical
 import Oregon.Building.Mechanical
 import Oregon.Building.ServiceAccess
+import Oregon.Building.Interfaces
 import Oregon.Building.Guard
 import Oregon.Building.Parking
 import Oregon.Building.MechanicalRecord
@@ -44,6 +45,7 @@ inductive Rule where
   | pitFloor | pitSides | pitControl | pitLining | pitSafeguards
   | applianceService | ignitionHeight | garageHeight | applianceGrade
   | applianceOpeningShort | applianceOpeningLong | atticFloorWidth | underfloorLining
+  | hvacEnergy | gasInterface | electricalInterface | plumbingInterface | rodentEntry
   | serviceDisruption | removalFit | dwellingAccess | atticElectrical
   | applianceRouteWidth | applianceRouteHeight | applianceRouteLength
   | limitedShort | limitedLong | rearDepth
@@ -232,6 +234,21 @@ def spec : Rule → Spec
   | .underfloorLining => ⟨"2025 OMSC", "306.4",
     "Lowest extension of passage wall lining above level adjoining grade",
     "Lining material, lateral strength, irregular grade and service access", "um", 0, false⟩
+  | .hvacEnergy => ⟨"2025 OMSC", "301.2",
+    "HVAC design and installation records under the energy code",
+    "Independent energy modeling and verification of the selected compliance path", "determination", 1, false⟩
+  | .gasInterface => ⟨"2025 OMSC", "301.6",
+    "Fuel gas piping, equipment and venting review under Appendix C",
+    "Independent gas design, pressure tests and combustion analysis", "determination", 1, false⟩
+  | .electricalInterface => ⟨"2025 OMSC", "301.10",
+    "Electrical connections, wiring and controls serving mechanical equipment",
+    "Independent circuit design, protection and electrical code evaluation", "determination", 1, false⟩
+  | .plumbingInterface => ⟨"2025 OMSC", "301.11",
+    "Potable supply and building drainage connections serving mechanical equipment",
+    "Independent plumbing design and classification of fluid services", "determination", 1, false⟩
+  | .rodentEntry => ⟨"2025 OMSC", "301.17",
+    "Rodent entry protection of a building and walls enclosing a qualifying space",
+    "Independent building code analysis and field inspection of penetrations", "determination", 1, false⟩
   | .serviceDisruption => ⟨"2025 OMSC", "306.1",
     "Access plans for inspection, service, repair and replacement",
     "Independent confirmation of fire ratings, connections and feasible work methods", "determination", 1, false⟩
@@ -683,6 +700,7 @@ structure Facts where
   probeUm : Option Nat := none
   adaFacility : Option ADA.Facility := none
   adaBay : Option ADA.Bay := none
+  interfaceReview : Option Interfaces.Record := none
   accessReview : Option ServiceAccess.Record := none
   installationReview : Option Installation.Record := none
   locationReview : Option Location.Record := none
@@ -1079,6 +1097,21 @@ def adaFacts (f : Facts) : Facts :=
     | .adaSignHeight => b.signErrorUm
     | _ => some 0
   { f with measured := n, uncertainty := e }
+
+def Rule.interfaceKind : Rule → Option Interfaces.Kind
+  | .hvacEnergy => some .energy
+  | .gasInterface => some .gas
+  | .electricalInterface => some .electrical
+  | .plumbingInterface => some .plumbing
+  | .rodentEntry => some .enclosure
+  | _ => none
+
+def interfaceResult (f : Facts) : Option Equipment.Finding := do
+  Interfaces.evaluate (← f.rule.interfaceKind) (← f.interfaceReview)
+
+def interfaceFacts (f : Facts) : Facts :=
+  if f.rule.interfaceKind.isNone then f
+  else { f with measured := (interfaceResult f).bind Equipment.Finding.value, uncertainty := some 0 }
 
 def Rule.serviceAccess : Rule → Bool
   | .serviceDisruption | .removalFit | .dwellingAccess | .atticElectrical => true
@@ -2108,6 +2141,21 @@ def adaStop (f : Facts) : Option (Stop × String) := Id.run do
     return some (.review, "Use values derived from the federal survey.")
   return none
 
+def interfaceStop (f : Facts) : Option (Stop × String) := Id.run do
+  if f.rule.interfaceKind.isNone then return none
+  let some r := f.interfaceReview | return some (.missing, "Identify the specialty review.")
+  if f.coverageConfirmed != some true || r.recordConfirmed != some true ||
+      !r.recordRef.any (fun s => !s.trimAscii.isEmpty) then
+    return some (.missing, "Verify the specialty evidence and complete inventory.")
+  match interfaceResult f with
+  | none => return some (.missing, "Complete the scope, edition and applicable specialty evidence.")
+  | some (.outside reason) => return some (.outside, reason)
+  | some (.review reason) => return some (.review, reason)
+  | some result =>
+    if result.value != f.measured || f.uncertainty != some 0 then
+      return some (.review, "Use the determination derived from the specialty evidence.")
+    return none
+
 def accessReviewStop (f : Facts) : Option (Stop × String) := Id.run do
   if !f.rule.serviceAccess then return none
   let some r := f.accessReview | return some (.missing, "Supply the service access record.")
@@ -2512,6 +2560,7 @@ def preflight (f : Facts) : Option (Stop × String) :=
   else if f.exceptionsCleared != some true then
     some (.review, "Possible exception or alternate method.")
   else if (adaStop f).isSome then adaStop f
+  else if (interfaceStop f).isSome then interfaceStop f
   else if (accessReviewStop f).isSome then accessReviewStop f
   else if (installationStop f).isSome then installationStop f
   else if (locationStop f).isSome then locationStop f
@@ -2643,10 +2692,12 @@ def report (facts : Array Facts) : Except String Json := do
   let findings := facts.map fun f =>
     let f := serviceFacts (escapeFacts (fireFacts (loftFacts (passageFacts f))))
     let f := pipeFacts (equipmentFacts (electricalFacts (adaFacts (recordFacts f))))
-    let f := accessFacts (installationFacts (locationFacts (structureFacts f)))
+    let f := interfaceFacts (accessFacts (installationFacts (locationFacts (structureFacts f))))
     let f := hydrogenFacts (guardFacts (pitFacts (elevationFacts f)))
     let (status, reason) := evaluate f
-    let reason := if f.rule.serviceAccess && (status == conditionMet || status == conditionFailed) then
+    let reason := if f.rule.interfaceKind.isSome && (status == conditionMet || status == conditionFailed) then
+      ((interfaceResult f).map Equipment.Finding.reason).getD reason
+    else if f.rule.serviceAccess && (status == conditionMet || status == conditionFailed) then
       ((accessResult f).map Equipment.Finding.reason).getD reason
     else if f.rule.installationCheck && (status == conditionMet || status == conditionFailed) then
       ((installationResult f).map Equipment.Finding.reason).getD reason
@@ -2662,7 +2713,7 @@ def report (facts : Array Facts) : Except String Json := do
       toJson (spec f.rule) else toJson (selectedSpec f)
     let hideSurvey := (f.rule.pipeCheck || f.rule == Rule.applianceService || f.rule.elevation ||
       f.rule.pitCheck || f.rule.guardCheck || f.rule.hydrogenCheck || f.rule.recordCheck ||
-      f.rule.serviceAccess || f.rule.installationCheck || f.rule.locationCheck || f.rule.structureCheck || f.rule.equipmentCheck || f.rule.exitDevice || f.rule.lightRecord || f.rule.adaBay || f.rule.adaCountCheck) && (gate f).isSome
+      f.rule.interfaceKind.isSome || f.rule.serviceAccess || f.rule.installationCheck || f.rule.locationCheck || f.rule.structureCheck || f.rule.equipmentCheck || f.rule.exitDevice || f.rule.lightRecord || f.rule.adaBay || f.rule.adaCountCheck) && (gate f).isSome
     let metadata := if hideSurvey || ((f.rule.protection || f.rule.loftCheck || f.rule.pdxFire || f.rule.grade || f.rule == Rule.escapeOpenings) && (gate f).isSome) ||
         (cleanoutStop f).isSome || (f.rule.limited && (specialSpaceStop f).isSome) ||
         (f.rule == Rule.dedicatedHeight && (dedicatedStop f).isSome) ||
@@ -2673,6 +2724,12 @@ def report (facts : Array Facts) : Except String Json := do
         (f.rule == Rule.parkingAisleWidth && f.vanAisle.isNone) ||
         (f.rule.lotCheck && (f.lot.isNone || (parkingStop f).isSome)) then
       metadata.setObjVal! "limit" Json.null else metadata
+    let metadata := match f.rule.interfaceKind, f.interfaceReview with
+      | some k, some r =>
+        if status == conditionFailed then
+          metadata.setObjVal! "interfaceIssues" (toJson (Interfaces.issues k r))
+        else metadata
+      | _, _ => metadata
     let metadata := if f.rule.serviceAccess && status == conditionFailed then
       let r := f.accessReview.getD {}
       let issues := match f.rule with

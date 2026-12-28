@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "sha256": "e582f5340989170aa2fca154c4fe0f89d3ba0a2111901882da4e616a7cbd5998",
+  "coverageConfirmed": true,
+  "disciplines": [
+    "architecture",
+    "structure",
+    "electrical",
+    "mechanical",
+    "plumbing",
+    "fire"
+  ],
+  "interfaceReviews": {
+    "0000000000000000000010": {
+      "edition": "2025 OMSC",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "inventoryConfirmed": true,
+      "recordConfirmed": true,
+      "source": "PRIVATE source",
+      "recordRef": "PRIVATE-10",
+      "checks": {
+        "rodentEntry": "2025 OSSC"
+      },
+      "wallRefs": {
+        "0000000000000000000080": "PRIVATE-WALL"
+      }
+    },
+    "0000000000000000000020": {
+      "edition": "2025 OMSC",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "inventoryConfirmed": true,
+      "recordConfirmed": true,
+      "source": "PRIVATE source",
+      "recordRef": "PRIVATE-20",
+      "checks": {
+        "hvacEnergy": "2025 OEESC",
+        "electricalInterface": "2026 OESC",
+        "plumbingInterface": "2026 OPSC",
+        "gasInterface": "2025 OMSC"
+      },
+      "portRefs": {
+        "0000000000000000000100": "PRIVATE-LINK-100",
+        "0000000000000000000110": "PRIVATE-LINK-110",
+        "0000000000000000000120": "PRIVATE-LINK-120",
+        "0000000000000000000130": "PRIVATE-LINK-130",
+        "0000000000000000000140": "PRIVATE-LINK-140"
+      }
+    }
+  }
+}

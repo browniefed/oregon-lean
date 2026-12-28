@@ -4,6 +4,11 @@ import csv
 from pathlib import Path
 
 ADVICE = {
+    "hvacEnergy": "Reconcile the design and installed system with the applicable energy review.",
+    "gasInterface": "Have the gas designer resolve each recorded issue and verify approval and installation under the applicable appendix.",
+    "electricalInterface": "Have the electrician resolve each recorded deficiency and verify the affected circuits and controls.",
+    "plumbingInterface": "Have the plumbing designer correct the affected interface and verify the revised connection.",
+    "rodentEntry": "Have the designer address entry paths and verify protection at the building and room boundaries.",
     "serviceDisruption": "Revise the access method or equipment location to preserve rated assemblies, permanent work and unrelated systems.",
     "removalFit": "Enlarge the limiting clear dimension or verify an alternative removal plan for the largest unit.",
     "dwellingAccess": "Revise the open-door work area and removal route or check the ordinary room requirements.",
@@ -174,6 +179,11 @@ ADVICE = {
 # Written for a recipient who can consult the cited edition separately.
 # No interpolation of measurements, private reasons, limits or source excerpts.
 ISSUE = {
+    "hvacEnergy": "The energy review found an HVAC design or installation deficiency.",
+    "gasInterface": "The fuel gas review found a deficiency in the proposed work.",
+    "electricalInterface": "The electrical review found a deficiency at this equipment.",
+    "plumbingInterface": "The plumbing review found a connection deficiency.",
+    "rodentEntry": "The protection review found an entry risk at the building or room enclosure.",
     "serviceDisruption": "A required maintenance activity lacks an acceptable access plan.",
     "removalFit": "The chosen removal profile cannot fit through the surveyed access path.",
     "dwellingAccess": "The proposed arrangement misses a condition of the dwelling exception.",
@@ -439,6 +449,47 @@ SUPPORT_CAUSES = {
 }
 
 
+INTERFACE_CAUSES = {
+    "power connection": "The electrical review flags a power connection.",
+    "control connection": "The electrical review flags a control connection.",
+    "wiring": "The wiring review identifies a deficiency.",
+    "controls": "The equipment controls failed review.",
+    "potable supply": "The potable supply connection failed review.",
+    "building drainage": "A building drain connection failed review.",
+    "fuel gas connection": "A fuel gas connection failed review.",
+    "gas approval": "The gas work lacks the required approval.",
+    "gas installation": "The gas installation failed review.",
+    "energy design": "The HVAC design fails the energy review.",
+    "energy installation": "The installed HVAC system fails the energy review.",
+    "building protection": "Rodent protection at the building enclosure failed review.",
+    "enclosing walls": "Rodent protection failed review at a room wall.",
+}
+
+INTERFACE_FIXES = {
+    "power connection": "Have the electrician correct the flagged power termination and verify the circuit.",
+    "control connection": "Have the electrician match the control connection to the approved diagram and retest operation.",
+    "wiring": "Reconcile the wiring with the reviewed circuit schedule and reinspect the work.",
+    "controls": "Have the controls specialist correct the flagged controls and repeat functional testing.",
+    "potable supply": "Have the plumber correct the supply connection and verify potable water protection.",
+    "building drainage": "Have the plumber trace the discharge route, correct the flagged drain connection and retest it.",
+    "fuel gas connection": "Have a qualified installer correct the flagged gas connection and arrange verification.",
+    "gas approval": "Obtain the required gas approval and document its scope.",
+    "gas installation": "Resolve the installation findings with a qualified gas installer and arrange reinspection.",
+    "energy design": "Revise the HVAC design and rerun the applicable energy analysis.",
+    "energy installation": "Reconcile installed equipment and settings with the reviewed energy design.",
+    "building protection": "Inspect the building perimeter and address the documented entry paths.",
+    "enclosing walls": "Inspect the affected wall joints and penetrations and detail a compatible protective closure.",
+}
+
+INTERFACE_RULES = {
+    "hvacEnergy",
+    "gasInterface",
+    "electricalInterface",
+    "plumbingInterface",
+    "rodentEntry",
+}
+
+
 ACCESS_CAUSES = {
     "infeasible": "A proposed method is impractical.",
     "rating": "A proposed method compromises fire resistance.",
@@ -483,6 +534,10 @@ INSTALLATION_CAUSES = {
 
 def failure_reason(rule, spec):
     # Never echo unknown codes or free-form review notes.
+    if rule in INTERFACE_RULES:
+        issues = spec.get("interfaceIssues", [])
+        if issues and all(issue in INTERFACE_CAUSES for issue in issues):
+            return " ".join(INTERFACE_CAUSES[issue] for issue in issues)
     if rule in ("serviceDisruption", "atticElectrical", "removalFit", "dwellingAccess"):
         issues = spec.get("accessIssues", [])
         if issues and all(issue in ACCESS_CAUSES for issue in issues):
@@ -499,6 +554,10 @@ def failure_reason(rule, spec):
 
 
 def failure_advice(rule, spec):
+    if rule in INTERFACE_RULES:
+        issues = spec.get("interfaceIssues", [])
+        if issues and all(issue in INTERFACE_FIXES for issue in issues):
+            return " ".join(INTERFACE_FIXES[issue] for issue in issues)
     if rule == "atticElectrical":
         fixes = {
             "light": "Have the electrician connect the opening switch to a nearby light and verify operation.",
@@ -675,6 +734,11 @@ def explain(finding, item, sources, facts):
         "trussLoad",
         "coldFormedCut",
         "steelAlteration",
+        "hvacEnergy",
+        "gasInterface",
+        "electricalInterface",
+        "plumbingInterface",
+        "rodentEntry",
         "serviceDisruption",
         "removalFit",
         "dwellingAccess",
@@ -696,7 +760,7 @@ def explain(finding, item, sources, facts):
         "careAppliance",
     ]:
         result["why"] = finding["reason"]
-        if rule == "serviceDisruption" and failed:
+        if (rule == "serviceDisruption" or rule in INTERFACE_RULES) and failed:
             result["why"] = failure_reason(rule, spec)
         if rule in ("removalFit", "dwellingAccess") and failed:
             result["why"] = failure_reason(rule, spec)

@@ -1151,6 +1151,226 @@ EQUIPMENT_FLAGS = {
 }
 
 
+INTERFACE_GROUPS = {
+    "hvacEnergy": "Energy",
+    "gasInterface": "Gas",
+    "electricalInterface": "Electrical",
+    "plumbingInterface": "Plumbing",
+    "rodentEntry": "Enclosure",
+}
+
+
+def port_owner(port):
+    owners = [r.RelatingObject for r in port.Nests] + [
+        r.RelatedElement for r in port.ContainedIn
+    ]
+    require(
+        len(owners) == 1 and owners[0].is_a("IfcDistributionElement"),
+        "identify a unique port owner",
+    )
+    for rel in port.HasAssignments:
+        if rel.is_a("IfcRelAssignsToGroup") and rel.RelatingGroup.is_a(
+            "IfcDistributionSystem"
+        ):
+            require(
+                rel.RelatingGroup.PredefinedType == port.SystemType,
+                "reconcile port and assigned distribution system",
+            )
+    return owners[0]
+
+
+def port_pairing(obj, refs, trace):
+    """Keep graph identity and STEP references in the private extraction only."""
+    ports = [
+        p for rel in obj.IsNestedBy for p in rel.RelatedObjects if p.is_a("IfcPort")
+    ]
+    ports.extend(rel.RelatingPort for rel in obj.HasPorts)
+    require(
+        isinstance(refs, dict)
+        and len(ports) == len(refs)
+        and {p.GlobalId for p in ports} == set(refs),
+        "reconcile the entire port inventory",
+    )
+    links = []
+    for port in sorted(ports, key=lambda p: p.GlobalId):
+        detail = trace[port.GlobalId] = {}
+        require(
+            port.is_a("IfcDistributionPort") and port_owner(port) == obj,
+            "resolve distribution port ownership",
+        )
+        edges = list(port.ConnectedTo) + list(port.ConnectedFrom)
+        require(len(edges) == 1, "identify one connected peer")
+        edge = edges[0]
+        peer = edge.RelatedPort if edge.RelatingPort == port else edge.RelatingPort
+        require(
+            peer.is_a("IfcDistributionPort")
+            and len(peer.ConnectedFrom) + len(peer.ConnectedTo) == 1,
+            "resolve the peer connection",
+        )
+        owner = port_owner(peer)
+        review, _ = inspection_record(
+            port,
+            "OregonPortReview",
+            refs[port.GlobalId],
+            {
+                "PeerId": "IfcIdentifier",
+                "PeerElementId": "IfcIdentifier",
+                "Service": "IfcLabel",
+                "Accepted": "IfcBoolean",
+            },
+            detail,
+        )
+        require(
+            owner != obj
+            and review["peerId"] == peer.GlobalId
+            and review["peerElementId"] == owner.GlobalId,
+            "verify the reviewed peer and equipment",
+        )
+        detail.update(peer=peer.GlobalId, element=owner.GlobalId, edge=edge.GlobalId)
+        require(
+            all(
+                (
+                    port.PredefinedType,
+                    port.SystemType,
+                    port.FlowDirection,
+                    peer.PredefinedType,
+                    peer.SystemType,
+                    peer.FlowDirection,
+                    review["service"].strip(),
+                )
+            ),
+            "identify both port types, systems, directions and service",
+        )
+        links.append(
+            {
+                "medium": port.PredefinedType,
+                "system": port.SystemType,
+                "flow": port.FlowDirection,
+                "peerMedium": peer.PredefinedType,
+                "peerSystem": peer.SystemType,
+                "peerFlow": peer.FlowDirection,
+                "service": review["service"],
+                "accepted": review.get("accepted"),
+            }
+        )
+    return links
+
+
+def enclosing_walls(space, refs, trace):
+    walls = {}
+    for boundary in space.BoundedBy:
+        obj = boundary.RelatedBuildingElement
+        require(
+            boundary.PhysicalOrVirtualBoundary == "PHYSICAL" and obj is not None,
+            "resolve every space boundary",
+        )
+        if obj.is_a("IfcWall"):
+            walls[obj.GlobalId] = obj
+        else:
+            require(
+                any(
+                    obj.is_a(t) for t in ("IfcSlab", "IfcDoor", "IfcWindow", "IfcRoof")
+                ),
+                "review unclassified enclosing elements",
+            )
+    require(
+        isinstance(refs, dict) and set(refs) == set(walls), "verify all enclosing walls"
+    )
+    values = []
+    for guid, wall in sorted(walls.items()):
+        detail = trace[guid] = {}
+        review, _ = inspection_record(
+            wall, "OregonWallReview", refs[guid], {"Protected": "IfcBoolean"}, detail
+        )
+        values.append(review["protected"])
+    return values
+
+
+def interface_reviews(entries, products, confirmed):
+    facts, details = [], {}
+    fields = dict.fromkeys(
+        (
+            "Regulated",
+            "Hvac",
+            "EnergyDesign",
+            "EnergyInstallation",
+            "HasWiring",
+            "HasControls",
+            "WiringAccepted",
+            "ControlsAccepted",
+            "GasEquipment",
+            "GasVenting",
+            "GasPiping",
+            "GasApproval",
+            "GasInstallation",
+            "OccupiedUse",
+            "FoodOrFeedUse",
+            "BuildingProtected",
+        ),
+        "IfcBoolean",
+    )
+    for group in INTERFACE_GROUPS.values():
+        fields[group + "ReviewRef"] = "IfcIdentifier"
+        fields[group + "ReviewEdition"] = "IfcLabel"
+    for guid, a in sorted(entries.items()):
+        obj = products.get(guid)
+        checks = a.get("checks")
+        require(
+            obj is not None
+            and isinstance(checks, dict)
+            and checks
+            and set(checks) <= INTERFACE_GROUPS.keys(),
+            "identify the subject and specialty checks",
+        )
+        space = obj.is_a("IfcSpace")
+        require(
+            (space and set(checks) == {"rodentEntry"})
+            or (obj.is_a("IfcDistributionElement") and "rodentEntry" not in checks),
+            "identify the space or mechanical equipment under review",
+        )
+        trace = details[guid] = {}
+        try:
+            record, _ = inspection_record(
+                obj, "OregonInterfaceReview", a.get("recordRef"), fields, trace
+            )
+        except (KeyError, ValueError, TypeError, AttributeError, IndexError) as exc:
+            record = {}
+            trace["problem"] = str(exc)
+        common = {
+            key: value
+            for key, value in record.items()
+            if not key.endswith(("ReviewRef", "ReviewEdition"))
+        }
+        common.update(
+            recordRef=a.get("recordRef"),
+            recordConfirmed=a.get("recordConfirmed"),
+            inventoryConfirmed=a.get("inventoryConfirmed"),
+        )
+        if common.get("regulated") is True:
+            try:
+                if space:
+                    common["walls"] = enclosing_walls(
+                        obj, a["wallRefs"], trace.setdefault("walls", {})
+                    )
+                elif set(checks) - {"hvacEnergy"}:
+                    common["ports"] = port_pairing(
+                        obj, a["portRefs"], trace.setdefault("ports", {})
+                    )
+            except (KeyError, ValueError, TypeError, AttributeError, IndexError) as exc:
+                trace["problem"] = str(exc)
+        for rule, governing in checks.items():
+            prefix = INTERFACE_GROUPS[rule].lower()
+            fact = base_fact(a, guid, rule, "determination", confirmed)
+            fact["interfaceReview"] = dict(
+                common,
+                governingEdition=governing,
+                reviewRef=record.get(prefix + "ReviewRef"),
+                reviewEdition=record.get(prefix + "ReviewEdition"),
+            )
+            facts.append(fact)
+    return facts, details
+
+
 ACCESS_RULES = ("serviceDisruption", "removalFit", "dwellingAccess", "atticElectrical")
 
 
@@ -5335,6 +5555,7 @@ def extract(path, assertions):
         or rooms
         or assertions.get("adaFacilities")
         or assertions.get("adaAisles")
+        or assertions.get("interfaceReviews")
         or assertions.get("accessReviews")
         or assertions.get("installationReviews")
         or assertions.get("locationReviews")
@@ -5351,7 +5572,11 @@ def extract(path, assertions):
     boxes, problems, profiles = {}, {}, {}
     for product in products:
         if product.is_a("IfcSpace") or (
-            product.is_a("IfcSpatialStructureElement") and not product.Representation
+            (
+                product.is_a("IfcSpatialStructureElement")
+                or product.is_a("IfcDistributionPort")
+            )
+            and not product.Representation
         ):
             continue
         try:
@@ -5471,6 +5696,10 @@ def extract(path, assertions):
         assertions.get("mechanicalRecords", {}), model, by_id, surveyed
     )
     facts.extend(records)
+    interfaces, interface_details = interface_reviews(
+        assertions.get("interfaceReviews", {}), by_id, confirmed
+    )
+    facts.extend(interfaces)
     maintenance, access_details = access_reviews(
         assertions.get("accessReviews", {}),
         by_id,
@@ -5643,6 +5872,7 @@ def extract(path, assertions):
         "sleepingLofts": loft_details,
         "mechanicalRecords": record_details,
         "equipmentReviews": inspection_details,
+        "interfaceReviews": interface_details,
         "accessReviews": access_details,
         "installationReviews": installation_details,
         "locationReviews": location_details,

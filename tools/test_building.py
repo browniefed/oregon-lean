@@ -1275,6 +1275,160 @@ class Building(unittest.TestCase):
         )["findings"][0]
         self.assertEqual(report["change"], "Increase by 0.01412 mm")
 
+    def test_interfaces(self):
+        cases, expected = [], []
+
+        def add(rule, edition, status, **kw):
+            record = {
+                "recordRef": "PRIVATE-1",
+                "recordConfirmed": True,
+                "regulated": True,
+                "inventoryConfirmed": True,
+                "governingEdition": edition,
+                "reviewEdition": edition,
+                "reviewRef": "PRIVATE-2",
+            }
+            record.update(kw)
+            cases.append(
+                {
+                    "subject": "PRIVATE-3",
+                    "evidenceRef": "PRIVATE-4",
+                    "edition": "2025 OMSC",
+                    "coverageConfirmed": True,
+                    "scopeConfirmed": True,
+                    "exceptionsCleared": True,
+                    "rule": rule,
+                    "unit": "determination",
+                    "measured": 1,
+                    "uncertainty": 0,
+                    "interfaceReview": record,
+                }
+            )
+            expected.append(status)
+
+        outside = "inapplicable"
+        power = {
+            "medium": "CABLE",
+            "system": "ELECTRICAL",
+            "flow": "SINK",
+            "peerMedium": "CABLE",
+            "peerSystem": "ELECTRICAL",
+            "peerFlow": "SOURCE",
+            "service": "power",
+            "accepted": True,
+        }
+
+        def electrical(status, **opts):
+            params = {
+                "ports": [power],
+                "hasWiring": True,
+                "hasControls": False,
+                "wiringAccepted": True,
+            }
+            params.update(opts)
+            add("electricalInterface", "2026 OESC", status, **params)
+
+        electrical(MET)
+        for key, value in (
+            ("recordConfirmed", False),
+            ("recordRef", " "),
+            ("regulated", None),
+            ("inventoryConfirmed", False),
+            ("ports", None),
+            ("reviewEdition", None),
+            ("reviewRef", "  "),
+            ("hasWiring", None),
+            ("wiringAccepted", None),
+        ):
+            electrical(MISSING, **{key: value})
+        electrical(REVIEW, hasWiring=False)
+        electrical(REVIEW, reviewEdition="2023 OESC")
+        electrical(REVIEW, governingEdition="2023 OESC", reviewEdition="2023 OESC")
+        electrical(FAIL, ports=[power, dict(power, accepted=False)])
+        electrical(FAIL, ports=[], hasControls=True, controlsAccepted=False)
+        electrical(MISSING, ports=[dict(power, accepted=None)])
+        for difference in (
+            {"peerMedium": "PIPE"},
+            {"peerFlow": "SINK"},
+            {"peerSystem": "CONTROL"},
+            {"service": "PRIVATE"},
+            {"service": "control"},
+        ):
+            electrical(REVIEW, ports=[dict(power, **difference)])
+        electrical(outside, regulated=False)
+        electrical(outside, ports=[], hasWiring=False)
+        water = dict(
+            power,
+            medium="PIPE",
+            peerMedium="PIPE",
+            system="WATERSUPPLY",
+            peerSystem="WATERSUPPLY",
+            service="potable",
+        )
+        add("plumbingInterface", "2026 OPSC", MET, ports=[water, power])
+        add("plumbingInterface", "2026 OPSC", FAIL, ports=[dict(water, accepted=False)])
+        add(
+            "plumbingInterface",
+            "2026 OPSC",
+            outside,
+            ports=[dict(water, service="nonpotable")],
+        )
+        gas = dict(water, system="GAS", peerSystem="GAS", service="fuelGas")
+        for status, changes in [
+            (MET, {}),
+            (REVIEW, {"gasPiping": False}),
+            (FAIL, {"gasApproval": False}),
+            (MISSING, {"gasInstallation": None}),
+            (FAIL, {"gasInstallation": False, "ports": [], "gasPiping": False}),
+        ]:
+            args = {
+                "ports": [gas],
+                "gasEquipment": False,
+                "gasVenting": True,
+                "gasPiping": True,
+                "gasApproval": True,
+                "gasInstallation": True,
+            }
+            args.update(changes)
+            add("gasInterface", "2025 OMSC", status, **args)
+        add(
+            "hvacEnergy",
+            "2025 OEESC",
+            MET,
+            hvac=True,
+            energyDesign=True,
+            energyInstallation=True,
+        )
+        add(
+            "hvacEnergy",
+            "2025 OEESC",
+            FAIL,
+            hvac=True,
+            energyDesign=True,
+            energyInstallation=False,
+        )
+        add("hvacEnergy", "2025 OEESC", outside, hvac=False)
+        for walls, status in [
+            ([True, True], MET),
+            ([True, False], FAIL),
+            ([], MISSING),
+            (None, MISSING),
+        ]:
+            add(
+                "rodentEntry",
+                "2025 OSSC",
+                status,
+                foodOrFeedUse=True,
+                walls=walls,
+                buildingProtected=True,
+            )
+        add("rodentEntry", "2025 OSSC", MISSING, occupiedUse=False)
+        add("rodentEntry", "2025 OSSC", outside, occupiedUse=False, foodOrFeedUse=False)
+        for action in ["buildingNotice", "buildingReport"]:
+            report = query({"action": action, "facts": cases})
+            self.assertNotIn("PRIVATE", json.dumps(report))
+            self.assertEqual([r["status"] for r in report["findings"]], expected)
+
     def test_service_access(self):
         cases, expected = [], []
 
@@ -3969,7 +4123,7 @@ class Building(unittest.TestCase):
             registry = [
                 row for row in csv.DictReader(f) if row["status"] == "experimental"
             ]
-        self.assertEqual(len(registry), 165)
+        self.assertEqual(len(registry), 170)
         self.assertEqual(set(ADVICE), {r["rule"] for r in registry})
         examples = [{"rule": row["rule"], "subject": "inventory"} for row in registry]
         result = query({"action": "building", "facts": examples})
@@ -4036,6 +4190,7 @@ class Building(unittest.TestCase):
             finding["spec"]["supportIssues"] = ["PRIVATE_MARKER"]
             finding["spec"]["installationIssues"] = ["PRIVATE_MARKER"]
             finding["spec"]["accessIssues"] = ["PRIVATE_MARKER"]
+            finding["spec"]["interfaceIssues"] = ["PRIVATE_MARKER"]
         notices = notices_only(decision)
         self.assertNotIn("PRIVATE_MARKER", json.dumps(notices))
         self.assertNotIn("123456789", json.dumps(notices))
@@ -4415,6 +4570,82 @@ class IFC(unittest.TestCase):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
         self.path = Path(folder.name) / "example.ifc"
+
+    def test_ifc_interfaces(self):
+        path = DATA / "interfaces.ifc"
+        src = path.read_text()
+        self.manifest = json.loads(path.with_suffix(".json").read_text())
+        facts, detail = self.changed(src)
+        self.assertFalse(detail["problems"])
+        self.assertEqual(len(facts[2]["interfaceReview"]["ports"]), 5)
+        self.assertEqual(
+            detail["interfaceReviews"][HVAC]["ports"][str(100).zfill(22)]["element"],
+            DUCT,
+        )
+        for qualitative in (True, False):
+            rows = review(
+                path,
+                self.manifest,
+                findings_only=not qualitative,
+                qualitative=qualitative,
+            )["findings"]
+            self.assertEqual([r["status"] for r in rows], [FAIL, MET, FAIL, FAIL, MET])
+            self.assertEqual(
+                [r["citation"] for r in rows],
+                ["301.17", "301.2", "301.10", "301.11", "301.6"],
+            )
+            self.assertNotIn("PRIVATE", json.dumps(rows))
+            self.assertNotIn(HVAC, json.dumps(rows))
+            self.assertIn("wall", rows[0]["why"])
+            self.assertIn("control connection", rows[2]["why"])
+            self.assertIn("approved diagram", rows[2]["nextStep"])
+            self.assertIn("discharge route", rows[3]["nextStep"])
+            self.assertIn("drain", rows[3]["why"])
+        cases, expected = [], []
+
+        def check(text, status, idx=2):
+            changed, _ = self.changed(text)
+            cases.append(changed[idx])
+            expected.append(status)
+
+        disconnected = src.replace(
+            next(x for x in src.splitlines() if x.startswith("#103=")), ""
+        )
+        check(disconnected, MISSING)
+        check(disconnected, MET, 1)
+        check(src.replace(".SOURCE.,.CABLE.", ".SINK.,.CABLE.", 1), REVIEW)
+        check(
+            src.replace(
+                ".SOURCE.,.CABLE.,.ELECTRICAL.", ".SOURCE.,.CABLE.,.CONTROL.", 1
+            ),
+            REVIEW,
+        )
+        check(
+            src.replace(
+                "IFCIDENTIFIER('" + DUCT + "')", "IFCIDENTIFIER('" + PANEL + "')"
+            ),
+            MISSING,
+        )
+        check(src.replace("PRIVATE-WALL", "WRONG"), MISSING, 0)
+        check(src.replace(".PHYSICAL.", ".VIRTUAL."), MISSING, 0)
+        check(src.replace("PRIVATE-LINK-140", "WRONG"), MISSING, 4)
+        check(src.replace("2026 OESC", "2023 OESC"), REVIEW)
+        dynamic = src.replace(
+            "IFCRELNESTS('" + str(102).zfill(22) + "',$,$,$,#30,(#101))",
+            "IFCRELCONNECTSPORTTOELEMENT('" + str(102).zfill(22) + "',$,$,$,#101,#30)",
+        )
+        self.assertNotEqual(dynamic, src)
+        check(dynamic, FAIL)
+        check(
+            src.replace(
+                "ENDSEC;\nEND-ISO",
+                "#999=IFCRELCONNECTSPORTTOELEMENT('0000000000000000000999',$,$,$,#101,#40);\nENDSEC;\nEND-ISO",
+            ),
+            MISSING,
+        )
+        self.manifest["interfaceReviews"][HVAC]["portRefs"].pop(str(100).zfill(22))
+        check(src, MISSING)
+        self.assertEqual(statuses(cases), expected)
 
     def test_ifc_service_access(self):
         path = DATA / "access.ifc"

@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 165 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 170 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and five additional checks on supplied facts. | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -491,6 +491,81 @@ For §110.34(D), add IfcBoolean `MaintenanceSafe` from the assessment of
 exposure to live parts and other equipment during lighting service.
 The records represent human findings. IFC geometry cannot prove control
 behavior, ongoing lock use or maintenance safety.
+
+### Mechanical equipment and specialty reviews
+
+Run the synthetic [IFC](../../tools/fixtures/building/interfaces.ifc)
+and [manifest](../../tools/fixtures/building/interfaces.json) together.
+
+```sh
+dist/ifc-env/bin/python tools/building_ifc.py tools/fixtures/building/interfaces.ifc tools/fixtures/building/interfaces.json --qualitative
+```
+
+The example links a boiler to five connections. The electrical reviewer
+flagged a control connection and the plumbing reviewer flagged a drain.
+The energy and gas reviews record no deficiencies. A separate space has
+a flagged wall. Each notice names the affected service or enclosure,
+suggests a corrective step and cites the mechanical provision. Match the
+item to the private run for the affected element and review reference.
+
+These five checks use [Lean](Interfaces.lean) to evaluate **review evidence**.
+A clear result depends on the supplied specialty determinations. The adapter
+cannot assess the wiring design, identify drinking water from geometry,
+confirm construction in the field or certify another code. See the
+[OMSC sample](https://shop.iccsafe.org/media/wysiwyg/material/5130L25-Sample.pdf)
+and [source gaps](SOURCES.md#mechanical-verification).
+
+For each nominated equipment or space GlobalId, supply an entry under
+`interfaceReviews` with `source`, `edition` (2025 OMSC), `recordRef`,
+`recordConfirmed`, `scopeConfirmed` and `exceptionsCleared`. Set
+`coverageConfirmed` on the manifest. Use `checks` to map each requested
+selector to the governing specialty edition established for the project.
+The following are supported combinations. Confirm applicability and any
+transition provisions independently.
+
+| Selector | OMSC | Edition | Review prefix | Required evidence when applicable |
+| --- | --- | --- | --- | --- |
+| `hvacEnergy` | 301.2 | 2025 OEESC | Energy | `Hvac`, then `EnergyDesign` and `EnergyInstallation` |
+| `gasInterface` | 301.6 | 2025 OMSC | Gas | `GasEquipment`, `GasPiping`, `GasVenting`, then `GasApproval` and `GasInstallation` for all applicable work under Appendix C |
+| `electricalInterface` | 301.10 | 2026 OESC | Electrical | `HasWiring` and `HasControls`, then `WiringAccepted` and `ControlsAccepted` for the relevant work |
+| `plumbingInterface` | 301.11 | 2026 OPSC | Plumbing | Supply and drainage port reviews |
+| `rodentEntry` | 301.17 | 2025 OSSC | Enclosure | `OccupiedUse`, `FoodOrFeedUse`, then `BuildingProtected` and enclosing wall reviews for qualifying rooms |
+
+Use a single occurrence property set `OregonInterfaceReview`. Match its
+`RecordRef` to the manifest and set `Regulated` from an independent scope
+determination including §§301.1 and 101.2 where relevant. Give each
+applicable review a reference and edition, for example
+`ElectricalReviewRef` and `ElectricalReviewEdition`. All references are
+nonblank IfcIdentifier values. Editions are IfcLabel values. Other fields in
+this set are IfcBoolean. Omit unknown answers. False for acceptance means a
+documented deficiency. An edition disagreement requires review.
+
+For connection checks, mark `inventoryConfirmed` only after reconciling
+the entire installation, including wiring, controls, piping and venting
+outside the modeled connections. Every relevant plumbing connection must
+be represented. Map every owned port GlobalId in `portRefs` to the
+`RecordRef` of its `OregonPortReview`. An empty map needs independent
+confirmation that there are no ports. Include `PeerId` and `PeerElementId`
+as IfcIdentifier values, `Service` as IfcLabel and `Accepted` as IfcBoolean
+for the applicable review. Service values include `power`, `control`,
+`potable`, `drain` and `fuelGas`. Document excluded services explicitly
+using `nonpotable`, `processDrain`, `otherGas`, `hydronic` or `air`.
+Verify the service against the actual use. Review unrecognized combinations.
+
+The adapter follows [IFC port relationships](https://standards.buildingsmart.org/IFC/DEV/IFC4_3/HTML/lexical/IfcRelConnectsPorts.html)
+from nested ports or dynamic port attachments. Both ends require distinct,
+unique equipment owners and a single connection. Lean checks matching
+medium and system, opposite source and sink directions and the supported
+service combinations. Ambiguous, branched or bidirectional connections
+need further review. A port without geometry contributes no solid to a
+clearance survey. Physical elements still require supported geometry.
+
+For a space use `wallRefs` to match each physical IfcWall boundary to an
+`OregonWallReview` with `RecordRef` and `Protected`. Set `inventoryConfirmed`
+after verifying the enclosure, use classification and all boundary
+relationships. Repeated boundaries on the same wall use one review.
+Unresolved or virtual boundaries block a positive finding. Include joints,
+penetrations and openings in the independent enclosure review.
 
 ### HVAC equipment records
 

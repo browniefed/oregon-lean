@@ -46,6 +46,7 @@ For the next independent review, prioritize these specific dependencies.
 
 | Source | Evidence needed |
 | --- | --- |
+| 2025 OMSC §§101.2 and 301 | Verify the scope of each [specialty review](README.md#mechanical-equipment-and-specialty-reviews) and identify the governing provisions in the referenced edition. Confirm energy, gas, wiring, plumbing and enclosure requirements independently. |
 | 2025 OMSC §§105, 301 and 1101.2 | Verify alternate approval and refrigeration eligibility against the full edition. Confirm component marking formats and overlapping equipment categories in §301.9. |
 | Project equipment and hazard evidence | Match each appliance to the actual listing and inspection record, manufacturer input range for the site elevation, floodplain administrator determination and signed structural review. See the [HVAC evidence profile](README.md#hvac-equipment-records). |
 | 2025 OMSC §502.16 and all subsections | Confirm the §304.5.2 cross-reference, applicability, ventilation rate, control conditions and exceptions in the Oregon edition. |
