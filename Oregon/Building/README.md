@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | Eighty-five experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | Eighty-nine experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and five additional checks on supplied facts. | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -409,6 +409,62 @@ between their rectangular projections. Supply `distanceErrorUm` separately
 from angle uncertainty. Test each door and applicable workspace pairing
 separately. The example has a 7,610 mm gap, inside 25 ft but outside 7.6 m.
 The opening check excludes exit hardware and other means-of-egress rules.
+
+### Hood and gas test records
+
+The [2025 OMSC errata](https://www.oregon.gov/bcd/codes-stand/Documents/25omsc-errata.pdf)
+change two provisions. Color markings matter. The §507.2.11 deletion
+removes the narrow §904.12 citation while retaining a building code
+obligation. The Appendix C test provision appears as an insertion. Use
+[these checks](MechanicalRecord.lean) only with the corrected edition and
+confirmed scope. In particular, confirm Appendix C applies to the work.
+
+The [synthetic example](../../tools/fixtures/building/records.json) reviews
+a kitchen hood and a completed gas piping test. The hold in that record is
+one second short. The separate pressure and observation checks pass. This
+is a document review. Refer field testing, safety decisions and disposition
+of deficient records to a qualified professional.
+
+```sh
+dist/ifc-env/bin/python tools/building_ifc.py tools/fixtures/building/records.ifc tools/fixtures/building/records.json --findings-only
+```
+
+Key `mechanicalRecords` by IfcDistributionSystem ID. Provide the usual
+source, edition, scope, exceptions and coordinated coverage evidence.
+Identify the exact `members` linked through IfcRelAssignsToGroup. Confirm
+`correctionConfirmed` and `recordVerified` after checking the original
+record, its applicability and the system membership. Match its private
+`recordRef` exactly to the `RecordRef` IfcIdentifier on the system.
+Use one occurrence IfcPropertySet with the custom names below and
+IfcPropertySingleValue entries. Boolean fields are IfcBoolean. All
+measurements are nonnegative IfcInteger counts in the named units.
+Do not supply a separate IFC unit or use type defaults.
+
+- **FIREPROTECTION** uses `OregonHoodReview`. Include one USERDEFINED
+  IfcAirTerminal with ObjectType `TypeIHood` plus the associated
+  IfcFireSuppressionTerminal objects. Record `Installed`, `Automatic`,
+  `Approved` and `BuildingCodeVerified`. A missing system requires a
+  verified absence and no linked terminal. Missing review data cannot
+  establish a deficiency. The reviewer must independently determine
+  applicable building code obligations, adequacy and coverage.
+- **GAS** uses `OregonGasTest`. Include tested IfcPipeSegment objects
+  and any associated IfcPipeFitting or IfcValve members. Record `Welded`,
+  `LpGas`, `Nfpa54` and `PerceptibleDrop` as determinations. The NFPA 54
+  alternative for LP gas goes to separate review. Record service pressure
+  and its uncertainty in thousandths of an inch of water column using
+  `ServiceMilliInWC` and `ServiceErrorMilliInWC`. The recorded minimum
+  gauge pressure during the uninterrupted hold and its uncertainty use
+  `MinimumMilliPsig` and `PressureErrorMilliPsi`. Duration uses
+  `HeldSeconds` and `TimeErrorSeconds`. Verify the same hold interval for
+  all three checks. Only the customary pressure basis is modeled.
+
+The exact 14-inch service boundary and any interval touching it require
+review. On either resolved side welded work uses the higher minimums.
+The separate observation check uses the low service pressure clause,
+including low-pressure welded work. Confirm this reading with the
+authority. A missing or inapplicable observation check gives no assurance
+about leakage. Review test procedures, instruments, other applicable
+requirements and safety independently. No check authorizes operation.
 
 ### Hydrogen ventilation
 

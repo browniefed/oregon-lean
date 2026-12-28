@@ -1511,6 +1511,135 @@ def spans_panel(plane, board):
     return 2 * abs(dx) + w <= width and 2 * abs(dy) + d <= depth
 
 
+def mechanical_records(entries, model, products, surveyed):
+    """Bind a reviewed record to one complete IFC system and its exact members."""
+    if not entries:
+        return [], {}
+    groups = model.by_type("IfcDistributionSystem")
+    systems = {s.GlobalId: s for s in groups}
+    require(
+        len(groups) == len(systems)
+        and all(systems)
+        and not products.keys() & systems.keys()
+        and entries.keys() <= systems.keys(),
+        "identify unique mechanical systems",
+    )
+    facts, details = [], {}
+    for guid, a in sorted(entries.items()):
+        system = systems[guid]
+        hood = system.PredefinedType == "FIREPROTECTION"
+        require(hood or system.PredefinedType == "GAS", "unsupported record system")
+        detail = details[guid] = {}
+        r = {"correctionConfirmed": a.get("correctionConfirmed")}
+        covered = surveyed and a.get("recordVerified") is True
+        try:
+            members = [
+                member for rel in system.IsGroupedBy for member in rel.RelatedObjects
+            ]
+            ids = [m.GlobalId for m in members]
+            detail["members"] = ids
+            require(
+                members
+                and len(set(ids)) == len(ids)
+                and sorted(ids) == sorted(a["members"]),
+                "reconcile all system members with the record",
+            )
+            if hood:
+                hoods = [
+                    m
+                    for m in members
+                    if m.is_a("IfcAirTerminal")
+                    and m.PredefinedType == "USERDEFINED"
+                    and m.ObjectType == "TypeIHood"
+                ]
+                terminals = [m for m in members if m.is_a("IfcFireSuppressionTerminal")]
+                require(
+                    len(hoods) == 1 and len(terminals) + 1 == len(members),
+                    "verify one Type I hood and all linked terminals",
+                )
+                r["typeI"] = True
+                fields = {
+                    "Installed": "IfcBoolean",
+                    "Automatic": "IfcBoolean",
+                    "Approved": "IfcBoolean",
+                    "BuildingCodeVerified": "IfcBoolean",
+                }
+            else:
+                require(
+                    any(m.is_a("IfcPipeSegment") for m in members)
+                    and all(
+                        m.is_a("IfcPipeSegment")
+                        or m.is_a("IfcPipeFitting")
+                        or m.is_a("IfcValve")
+                        for m in members
+                    ),
+                    "verify tested gas piping components",
+                )
+                fields = {
+                    name: "IfcInteger"
+                    for name in (
+                        "ServiceMilliInWC",
+                        "ServiceErrorMilliInWC",
+                        "MinimumMilliPsig",
+                        "PressureErrorMilliPsi",
+                        "HeldSeconds",
+                        "TimeErrorSeconds",
+                    )
+                }
+                fields.update(
+                    Welded="IfcBoolean",
+                    LpGas="IfcBoolean",
+                    Nfpa54="IfcBoolean",
+                    PerceptibleDrop="IfcBoolean",
+                )
+            fields["RecordRef"] = "IfcIdentifier"
+            definition = occurrence_set(
+                system,
+                "OregonHoodReview" if hood else "OregonGasTest",
+                "IfcPropertySet",
+            )
+            detail["definition"] = definition.GlobalId
+            values = named_values(definition.HasProperties)
+            require(values.keys() <= fields.keys(), "unexpected record field")
+            for key, p in values.items():
+                require(
+                    p.is_a("IfcPropertySingleValue")
+                    and p.Unit is None
+                    and p.NominalValue is not None
+                    and p.NominalValue.is_a(fields[key]),
+                    "verify field type and named record units",
+                )
+                value = p.NominalValue.wrappedValue
+                require(type(value) is not int or value >= 0, "negative record value")
+                r[key[0].lower() + key[1:]] = value
+            require(
+                r["recordRef"] == a["recordRef"] and r["recordRef"].strip(),
+                "confirm report identifier",
+            )
+            if hood:
+                require(
+                    r["installed"] is bool(terminals),
+                    "resolve conflict between installation record and linked terminals",
+                )
+        except (ValueError, TypeError, AttributeError, KeyError, IndexError) as exc:
+            detail["problem"] = str(exc)
+            covered = False
+        checks = (
+            {"hoodSuppression": "determination"}
+            if hood
+            else {
+                "gasTestPressure": "milli-psig",
+                "gasTestDuration": "seconds",
+                "gasTestDrop": "drop",
+            }
+        )
+        for rule, unit in checks.items():
+            f = base_fact(a, guid, rule, unit, covered)
+            f.update(unitBasis=a.get("unitBasis"), mechanicalRecord=r)
+            facts.append(f)
+    return facts, details
+
+
 def hydrogen_local(region, solid):
     x, y, z, t, _, _, _ = region
     ox, oy, oz, ot, w, d, h = solid
@@ -3239,6 +3368,7 @@ def extract(path, assertions):
         or fire
         or grades
         or rooms
+        or assertions.get("mechanicalRecords")
         or assertions.get("hydrogenRooms")
         or assertions.get("guardSurveys")
         or lofts,
@@ -3356,6 +3486,10 @@ def extract(path, assertions):
     )
     facts.extend(residential)
     facts.extend(loft_ladder_facts(lofts, residential, by_id, boxes, loft_details))
+    records, record_details = mechanical_records(
+        assertions.get("mechanicalRecords", {}), model, by_id, surveyed
+    )
+    facts.extend(records)
     hydrogen, hydrogen_details = hydrogen_facts(
         assertions.get("hydrogenRooms", {}), by_id, boxes, scale, context, surveyed
     )
@@ -3483,6 +3617,7 @@ def extract(path, assertions):
         },
         "escapeRooms": escape_details,
         "sleepingLofts": loft_details,
+        "mechanicalRecords": record_details,
         "hydrogenRooms": hydrogen_details,
         "guardSurveys": guard_details,
         "appliancePits": pit_details,

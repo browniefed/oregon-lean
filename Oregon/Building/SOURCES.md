@@ -33,6 +33,28 @@ the [OSSC errata](https://www.oregon.gov/bcd/codes-stand/Documents/25ossc-errata
 before selecting editions for existing buildings. Record the title, edition,
 printing or revision date, source, and scope of authorized use alongside each file.
 
+## Mechanical verification
+
+The [six-page Oregon sample](https://shop.iccsafe.org/media/wysiwyg/material/5130L25-Sample.pdf)
+covers printed pages 29–34 only. The [access inventory](../../audit/omsc-2025-access.csv)
+links the provisions reviewed so far to their checks. The
+[BCD errata](https://www.oregon.gov/bcd/codes-stand/Documents/25omsc-errata.pdf)
+address two additional provisions. Preserve the change markings when
+checking either correction. See the [record examples](README.md#hood-and-gas-test-records).
+
+For the next independent review, prioritize these specific dependencies.
+
+| Source | Evidence needed |
+| --- | --- |
+| 2025 OMSC §502.16 and all subsections | Confirm the §304.5.2 cross-reference, applicability, ventilation rate, control conditions and exceptions in the Oregon edition. |
+| 2025 OMSC §507 and applicable OSSC provisions | Resolve suppression scope, approval and performance for each hood. Confirm the corrected reference against the adopted building code. |
+| 2025 OMSC Appendix C adoption, scope and §C406 | Verify which tests are covered, how to handle the exact service pressure boundary and overlapping welded cases, and the applicable LP-gas alternative. |
+
+An edition-specific reviewer record can fill these gaps without supplying
+book text. Include the page, printing, date, assumptions and applicable
+corrections. Keep each question open until the referenced provision is
+available and verified.
+
 ## NEC verification
 
 On December 28, 2026 a local Codex review identified an issued 2026 NFPA 70

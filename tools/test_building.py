@@ -302,6 +302,15 @@ class Building(unittest.TestCase):
         )
         self.assertEqual(find("mechanical", "Figure 304.6")[0]["page"], 4)
         self.assertEqual(find("mechanical", "Table 305.4")[0]["page"], 5)
+        corrections = find("mechanical", "507.2.11") + find("mechanical", "C406.4.1")
+        self.assertEqual(len(corrections), 2)
+        self.assertTrue(
+            all(
+                r["page"] == 1 and r["gap"] and len(r["sha256"]) == 64
+                for r in corrections
+            )
+        )
+        mechanical += corrections
         mechanical += earlier
         self.assertEqual({r["scope"] for r in mechanical}, {"partial", "review"})
         expected = {
@@ -824,6 +833,114 @@ class Building(unittest.TestCase):
             {"action": "buildingReport", "facts": [dict(nail, measured=1200000)]}
         )["findings"][0]
         self.assertEqual(report["change"], "Increase by 0.01412 mm")
+
+    def test_mechanical_records(self):
+        base = {
+            "subject": "PRIVATE_ID",
+            "edition": "2025 OMSC",
+            "evidenceRef": "PRIVATE_SOURCE",
+            "scopeConfirmed": True,
+            "exceptionsCleared": True,
+            "coverageConfirmed": True,
+            "measured": 42,
+            "uncertainty": 42,
+        }
+        r = {
+            "correctionConfirmed": True,
+            "recordRef": "PRIVATE_REFERENCE",
+            "lpGas": False,
+            "nfpa54": False,
+            "welded": False,
+            "serviceMilliInWC": 13999,
+            "serviceErrorMilliInWC": 0,
+            "minimumMilliPsig": 10000,
+            "pressureErrorMilliPsi": 0,
+            "heldSeconds": 900,
+            "timeErrorSeconds": 0,
+            "perceptibleDrop": False,
+        }
+        cases = []
+
+        def add(rule, status, basis="US", **kw):
+            units = {
+                "gasTestPressure": "milli-psig",
+                "gasTestDuration": "seconds",
+                "gasTestDrop": "drop",
+                "hoodSuppression": "determination",
+            }
+            f = dict(
+                base,
+                rule=rule,
+                unit=units[rule],
+                unitBasis=basis,
+                mechanicalRecord=dict(r, **kw),
+            )
+            cases.append((f, status))
+
+        for welded, service, pressure, duration in [
+            (False, 13999, 10000, 900),
+            (True, 13999, 60000, 1800),
+            (False, 14001, 60000, 1800),
+            (True, 14001, 60000, 1800),
+        ]:
+            for delta, e, status in [
+                (-1, 0, FAIL),
+                (0, 0, MET),
+                (0, 1, REVIEW),
+                (1, 1, MET),
+            ]:
+                add(
+                    "gasTestPressure",
+                    status,
+                    welded=welded,
+                    serviceMilliInWC=service,
+                    minimumMilliPsig=pressure + delta,
+                    pressureErrorMilliPsi=e,
+                )
+                add(
+                    "gasTestDuration",
+                    status,
+                    welded=welded,
+                    serviceMilliInWC=service,
+                    heldSeconds=duration + delta,
+                    timeErrorSeconds=e,
+                )
+        add("gasTestDrop", FAIL, welded=True, perceptibleDrop=True)
+        add("gasTestDrop", "inapplicable", serviceMilliInWC=14001)
+        add("gasTestDrop", MISSING, perceptibleDrop=None)
+        for rule in ("gasTestPressure", "gasTestDuration", "gasTestDrop"):
+            add(rule, MISSING, recordRef=" ")
+            add(rule, MISSING, correctionConfirmed=False)
+            add(rule, MISSING, welded=None)
+            add(rule, MISSING, nfpa54=None)
+            add(rule, REVIEW, "SI")
+            add(rule, REVIEW, serviceMilliInWC=14000)
+            add(rule, REVIEW, serviceErrorMilliInWC=1)
+            add(rule, REVIEW, serviceMilliInWC=14001, serviceErrorMilliInWC=1)
+            add(rule, "inapplicable", lpGas=True, nfpa54=True)
+            add(rule, REVIEW, nfpa54=True)
+        add("hoodSuppression", "inapplicable", typeI=False)
+        add("hoodSuppression", FAIL, typeI=True, installed=False)
+        add("hoodSuppression", REVIEW, typeI=True, installed=False, approved=True)
+        hood = {
+            "typeI": True,
+            "installed": True,
+            "automatic": True,
+            "approved": True,
+            "buildingCodeVerified": True,
+        }
+        add("hoodSuppression", MET, **hood)
+        for key in ("automatic", "approved", "buildingCodeVerified"):
+            add("hoodSuppression", MISSING, **dict(hood, **{key: None}))
+            add("hoodSuppression", FAIL, **dict(hood, **{key: False}))
+        report = query({"action": "buildingReport", "facts": [f for f, _ in cases]})
+        self.assertNotIn("PRIVATE_", json.dumps(report))
+        self.assertNotIn("904.12", json.dumps(report))
+        self.assertEqual(len(cases), len(report["findings"]))
+        for (f, status), out in zip(cases, report["findings"]):
+            self.assertEqual(out["status"], status, (f, out))
+            self.assertNotIn("change", out)
+            self.assertNotIn("target", out)
 
     def test_hydrogen_rules(self):
         base = {
@@ -2027,7 +2144,7 @@ class Building(unittest.TestCase):
             registry = [
                 row for row in csv.DictReader(f) if row["status"] == "experimental"
             ]
-        self.assertEqual(len(registry), 85)
+        self.assertEqual(len(registry), 89)
         self.assertEqual(set(ADVICE), {r["rule"] for r in registry})
         examples = [{"rule": row["rule"], "subject": "inventory"} for row in registry]
         result = query({"action": "building", "facts": examples})
@@ -2390,6 +2507,56 @@ class IFC(unittest.TestCase):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
         self.path = Path(folder.name) / "example.ifc"
+
+    def test_ifc_mechanical_records(self):
+        path = DATA / "records.ifc"
+        src = path.read_text()
+        self.manifest = json.loads(path.with_suffix(".json").read_text())
+        hood, gas = self.manifest["mechanicalRecords"].values()
+        gas.update(heldSeconds=900, minimumMilliPsig=0)
+        facts, trace = extract(path, self.manifest)
+        self.assertEqual(facts[2]["mechanicalRecord"]["heldSeconds"], 899)
+        self.assertEqual(len(trace["mechanicalRecords"]), 2)
+        report = review(path, self.manifest, findings_only=True)
+        self.assertNotIn("Synthetic-", json.dumps(report))
+        self.assertNotIn(HVAC, json.dumps(report))
+        self.assertEqual(
+            [r["status"] for r in report["findings"]], [MET, MET, FAIL, MET]
+        )
+        cases = []
+
+        def check(text, i, status):
+            cases.append((self.changed(text)[0][i], status))
+
+        check(src.replace("IFCINTEGER(899)", "IFCINTEGER(900)"), 2, MET)
+        check(
+            src.replace("Welded',$,IFCBOOLEAN(.F.)", "Welded',$,IFCBOOLEAN(.T.)"),
+            1,
+            FAIL,
+        )
+        check(src.replace("IFCINTEGER(7000)", "IFCINTEGER(14000)"), 1, REVIEW)
+        check(src.replace("IFCINTEGER(899)", "IFCLABEL('899')"), 2, MISSING)
+        check(src.replace("HeldSeconds", "ServiceMilliInWC"), 2, MISSING)
+        check(
+            src.replace("Approved',$,IFCBOOLEAN(.T.)", "Approved',$,IFCBOOLEAN(.F.)"),
+            0,
+            FAIL,
+        )
+        check(src.replace("TypeIHood", "Unclassified"), 0, MISSING)
+        check(
+            src.replace("Installed',$,IFCBOOLEAN(.T.)", "Installed',$,IFCBOOLEAN(.F.)"),
+            0,
+            MISSING,
+        )
+        check(src.replace("Synthetic-G1", "Other"), 1, MISSING)
+        gas["correctionConfirmed"] = False
+        check(src, 2, MISSING)
+        gas["correctionConfirmed"] = True
+        gas["recordVerified"] = False
+        check(src, 1, MISSING)
+        hood["members"].pop()
+        check(src, 0, MISSING)
+        self.assertEqual(statuses([f for f, _ in cases]), [s for _, s in cases])
 
     def test_ifc_hydrogen(self):
         path = DATA / "hydrogen.ifc"
@@ -2837,9 +3004,12 @@ class IFC(unittest.TestCase):
                     hashlib.sha256(path.read_bytes()).hexdigest(), manifest["sha256"]
                 )
                 logger = ifcopenshell.validate.json_logger()
-                ifcopenshell.validate.validate(
-                    ifcopenshell.open(str(path)), logger, express_rules=True
-                )
+                # EXPRESS validation can miss invalid enumeration literals
+                # reported only by the STEP parser.
+                ifcopenshell.get_log()
+                model = ifcopenshell.open(str(path))
+                self.assertFalse(ifcopenshell.get_log())
+                ifcopenshell.validate.validate(model, logger, express_rules=True)
                 self.assertEqual(logger.statements, [])
 
     def test_end_to_end(self):

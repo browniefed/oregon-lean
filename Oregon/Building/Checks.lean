@@ -1,6 +1,7 @@
 import Lean
 import Oregon.Building.Mechanical
 import Oregon.Building.Guard
+import Oregon.Building.MechanicalRecord
 import Oregon.Building.Hydrogen
 import Oregon.Building.Passage
 import Oregon.Building.Residential
@@ -17,6 +18,7 @@ inductive Rule where
   | pdxHydrantWidth | pdxDeadEndWidth | pdxLaneSigns | pdxGateWidth | pdxGateMotion
   | loftRungWidth | loftPitchMin | loftPitchMax | loftPitchSpread | loftIncline | loftRungRating
   | loftFloorArea | loftHighArea | loftBelow | loftHeadroom | loftRoomShare
+  | hoodSuppression | gasTestPressure | gasTestDuration | gasTestDrop
   | h2Floor | h2Output | h2Short | h2Band | h2FreeArea | h2Pair | h2Ignition | h2Engineered
   | guardPresent | guardHeight | guardEnds | guardGap
   | pitFloor | pitSides | pitControl | pitLining | pitSafeguards
@@ -185,6 +187,18 @@ def spec : Rule → Spec
   | .applianceRouteLength => ⟨"2025 OMSC", "306.3–306.4",
     "Attic or underfloor passage centerline from opening to appliance",
     "Removal fit, access opening, service space and other installation rules", "um", 0, true⟩
+  | .hoodSuppression => ⟨"2025 OMSC", "507.2.11 (errata)",
+    "Documented approved automatic suppression and building code determination for a Type I hood",
+    "System design, listing, coverage and independent building code review", "determination", 1, false⟩
+  | .gasTestPressure => ⟨"2025 OMSC", "C406.4.1 (errata)",
+    "Recorded minimum gauge pressure during the documented hold",
+    "Test method, duration, leakage, safety and alternative paths", "milli-psig", 0, false⟩
+  | .gasTestDuration => ⟨"2025 OMSC", "C406.4.1 (errata)",
+    "Recorded continuous hold time for the tested piping",
+    "Pressure, leakage, test method and safety", "seconds", 0, false⟩
+  | .gasTestDrop => ⟨"2025 OMSC", "C406.4.1 (errata)",
+    "Recorded observation of pressure loss in the lower service pressure branch",
+    "Leak localization, test procedure, pressure, duration and safety", "drop", 0, true⟩
   | .h2Floor => ⟨"2025 OMSC", "304.5.1", "Floor area eligible for natural hydrogen ventilation",
     "Airflow, generation rate and alternative designs", "um2", 0, true⟩
   | .h2Output => ⟨"2025 OMSC", "304.5.1", "Total rated hydrogen generation for the surveyed floor area",
@@ -418,6 +432,7 @@ structure Facts where
   footprintConfirmed : Option Bool := none
   systemsClassified : Option Bool := none
   probeUm : Option Nat := none
+  mechanicalRecord : Option MechanicalRecord.Record := none
   hydrogen : Option Hydrogen.Survey := none
   edgeGuard : Option Guard.Survey := none
   pit : Option Access.Pit := none
@@ -754,6 +769,26 @@ def fireFacts (f : Facts) : Facts :=
   | .pdxLaneSigns, some a => { f with measured := a.signedSides, uncertainty := some 0 }
   | _, _ => f
 
+def Rule.recordCheck : Rule → Bool
+  | .hoodSuppression | .gasTestPressure | .gasTestDuration | .gasTestDrop => true
+  | _ => false
+
+def recordSpec (s : Spec) (f : Facts) : Spec :=
+  let r := f.mechanicalRecord.getD {}
+  match f.rule with
+  | .gasTestPressure => { s with limit := MechanicalRecord.pressure r }
+  | .gasTestDuration => { s with limit := MechanicalRecord.duration r }
+  | _ => s
+
+def recordFacts (f : Facts) : Facts :=
+  let r := f.mechanicalRecord.getD {}
+  match f.rule with
+  | .hoodSuppression => { f with measured := MechanicalRecord.suppression r, uncertainty := some 0 }
+  | .gasTestPressure => { f with measured := r.minimumMilliPsig, uncertainty := r.pressureErrorMilliPsi }
+  | .gasTestDuration => { f with measured := r.heldSeconds, uncertainty := r.timeErrorSeconds }
+  | .gasTestDrop => { f with measured := r.perceptibleDrop.map Bool.toNat, uncertainty := some 0 }
+  | _ => f
+
 def Rule.hydrogenCheck : Rule → Bool
   | .h2Floor | .h2Output | .h2Short | .h2Band | .h2FreeArea | .h2Pair
   | .h2Ignition | .h2Engineered => true
@@ -918,6 +953,7 @@ def selectedSpec (f : Facts) : Spec :=
     | some "attic" => { s with citation := "306.3" }
     | some "underfloor" => { s with citation := "306.4" }
     | _ => s
+  else if f.rule.recordCheck then recordSpec s f
   else if f.rule.hydrogenCheck then hydrogenSpec s f
   else if f.rule.guardCheck then guardSpec s f
   else if f.rule.pitCheck then pitSpec s f
@@ -1386,6 +1422,41 @@ def serviceFacts (f : Facts) : Facts :=
   if f.rule != .applianceService then f else
   { f with measured := f.serviceRects.map Access.square, uncertainty := f.profileErrorUm }
 
+def recordStop (f : Facts) : Option (Stop × String) := Id.run do
+  if !f.rule.recordCheck then return none
+  let some r := f.mechanicalRecord | return some (.missing, "Supply a verified installation or test record.")
+  if f.coverageConfirmed != some true || r.correctionConfirmed != some true ||
+      !r.recordRef.any (fun ref => !ref.trimAscii.isEmpty) then
+    return some (.missing, "Verify record coverage, the Oregon correction and the private record reference.")
+  if f.rule == .hoodSuppression then
+    if r.typeI.isNone then return some (.missing, "Verify the hood classification.")
+    if r.typeI != some true then return some (.outside, "This check covers only Type I hoods.")
+    if r.installed == some false && (r.automatic == some true || r.approved == some true ||
+        r.buildingCodeVerified == some true) then
+      return some (.review, "Resolve inconsistent evidence about the missing system.")
+  else
+    if r.lpGas.isNone || r.nfpa54.isNone then
+      return some (.missing, "Identify the fuel and whether the alternative testing path was used.")
+    if r.nfpa54 == some true then
+      if r.lpGas == some true then
+        return some (.outside, "Verify the documented LP-gas NFPA 54 alternative independently.")
+      return some (.review, "The identified alternative is outside this fuel classification.")
+    if f.unitBasis.isNone || r.welded.isNone then
+      return some (.missing, "Identify the recorded pressure basis and welded construction.")
+    if f.unitBasis != some "US" then
+      return some (.review, "Only the customary gauge-pressure basis has been modeled.")
+    let some band := MechanicalRecord.service r | return some (.missing, "Verify service pressure and its uncertainty.")
+    if band == .unresolved then
+      return some (.review, "The service pressure interval includes the unresolved 14 inch water column boundary.")
+    if f.rule == .gasTestDrop && band != .low then
+      return some (.outside, "This separate observation check covers the lower service pressure clause only.")
+  if f.measured.isNone || f.uncertainty.isNone then
+    return some (.missing, "Supply the complete verified determination or recorded measurement and error.")
+  let actual := recordFacts f
+  if f.measured != actual.measured || f.uncertainty != actual.uncertainty then
+    return some (.review, "Resolve the conflict with the verified record.")
+  return none
+
 def hydrogenStop (f : Facts) : Option (Stop × String) := Id.run do
   if !f.rule.hydrogenCheck then return none
   let some h := f.hydrogen | return some (.missing, "Supply the hydrogen installation survey.")
@@ -1654,6 +1725,7 @@ def preflight (f : Facts) : Option (Stop × String) :=
     some (.missing, "Check exceptions and alternate methods.")
   else if f.exceptionsCleared != some true then
     some (.review, "Possible exception or alternate method.")
+  else if (recordStop f).isSome then recordStop f
   else if (hydrogenStop f).isSome then hydrogenStop f
   else if (guardStop f).isSome then guardStop f
   else if (pitStop f).isSome then pitStop f
@@ -1776,6 +1848,7 @@ def report (facts : Array Facts) : Except String Json := do
   if facts.isEmpty then throw "Supply at least one building check"
   let findings := facts.map fun f =>
     let f := serviceFacts (escapeFacts (fireFacts (loftFacts (passageFacts f))))
+    let f := recordFacts f
     let f := hydrogenFacts (guardFacts (pitFacts (elevationFacts f)))
     let (status, reason) := evaluate f
     let reason := if f.rule == Rule.escapeOpenings && status == conditionFailed then
@@ -1783,7 +1856,7 @@ def report (facts : Array Facts) : Except String Json := do
     let metadata := if f.rule.accessCheck && (routeStop f).isSome then
       toJson (spec f.rule) else toJson (selectedSpec f)
     let hideSurvey := (f.rule == Rule.applianceService || f.rule.elevation ||
-      f.rule.pitCheck || f.rule.guardCheck || f.rule.hydrogenCheck) && (gate f).isSome
+      f.rule.pitCheck || f.rule.guardCheck || f.rule.hydrogenCheck || f.rule.recordCheck) && (gate f).isSome
     let metadata := if hideSurvey || ((f.rule.protection || f.rule.loftCheck || f.rule.pdxFire || f.rule.grade || f.rule == Rule.escapeOpenings) && (gate f).isSome) ||
         (cleanoutStop f).isSome || (f.rule.limited && (specialSpaceStop f).isSome) ||
         (f.rule == Rule.dedicatedHeight && (dedicatedStop f).isSome) ||

@@ -4,6 +4,10 @@ import csv
 from pathlib import Path
 
 ADVICE = {
+    "hoodSuppression": "Have the fire protection designer resolve the suppression deficiency and document approval for the hood.",
+    "gasTestPressure": "Refer the record to a qualified gas piping professional for disposition and verified test documentation.",
+    "gasTestDuration": "Obtain a verified record of the required uninterrupted hold from a qualified gas piping professional.",
+    "gasTestDrop": "Refer the recorded loss to a qualified gas piping professional for investigation and documented resolution.",
     "h2Floor": "Review the extent of the ventilated space or evaluate a different approved ventilation method.",
     "h2Output": "Review generator selection against the total rated capacity or evaluate another ventilation method.",
     "h2Short": "Increase the narrow dimension of each deficient air opening and recheck free area.",
@@ -92,6 +96,7 @@ ADVICE = {
 }
 
 DISPLAY = {
+    "milli-psig": "psig",
     "g": "kg",
     "milli-lb": "lb",
     "um": "mm",
@@ -166,6 +171,9 @@ def explain(finding, item, sources, facts):
         or rule.startswith(("loft", "applianceRoute", "applianceOpening"))
         or rule
         in (
+            "gasTestPressure",
+            "gasTestDuration",
+            "gasTestDrop",
             "h2Floor",
             "h2Output",
             "h2Short",
@@ -194,6 +202,49 @@ def explain(finding, item, sources, facts):
         result["why"] = (
             f"The proposed load of {value} ± {error} N stays within the 5% increase "
             "even at the lowest supported existing load. Capacity needs a separate check."
+        )
+    elif rule == "hoodSuppression":
+        record = facts["mechanicalRecord"]
+        if not record["installed"]:
+            result["why"] = (
+                "The verified installation record identifies no suppression system for this Type I hood."
+            )
+        elif failed:
+            missing = [
+                name
+                for field, name in [
+                    ("automatic", "automatic operation"),
+                    ("approved", "approval"),
+                    ("buildingCodeVerified", "the building code determination"),
+                ]
+                if not record[field]
+            ]
+            result["why"] = (
+                "The system record fails the checks for " + " and ".join(missing) + "."
+            )
+        else:
+            result["why"] = (
+                "The installation record confirms automatic suppression, approval and a positive building code determination."
+            )
+    elif rule == "gasTestDrop":
+        result["why"] = (
+            "The reviewer recorded a perceptible pressure loss during the hold."
+            if failed
+            else "The reviewed hold record shows no perceptible pressure loss."
+        )
+    elif rule in ("gasTestPressure", "gasTestDuration"):
+        label = (
+            "minimum gauge pressure" if rule == "gasTestPressure" else "continuous hold"
+        )
+        r = facts["mechanicalRecord"]
+        branch = (
+            "welded piping"
+            if r["welded"]
+            else "the selected nonwelded service pressure branch"
+        )
+        result["why"] = (
+            f"The recorded {label} is {quantity(value,unit)} ± {quantity(error,unit)}. "
+            f"The minimum for {branch} is {quantity(limit,unit)}."
         )
     elif rule == "h2Pair":
         h = facts["hydrogen"]

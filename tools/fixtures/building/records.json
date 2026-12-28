@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "sha256": "7635e444a69d8abb8179b9642fe265a204fd2c8ac4bbafc03690d18149227ee7",
+  "coverageConfirmed": true,
+  "disciplines": [
+    "architecture",
+    "structure",
+    "electrical",
+    "mechanical",
+    "plumbing",
+    "fire"
+  ],
+  "mechanicalRecords": {
+    "0000000000000000000100": {
+      "edition": "2025 OMSC",
+      "unitBasis": "US",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "correctionConfirmed": true,
+      "recordVerified": true,
+      "source": "Synthetic archival review",
+      "members": [
+        "0000000000000000000020",
+        "0000000000000000000030"
+      ],
+      "recordRef": "Synthetic-H1"
+    },
+    "0000000000000000000200": {
+      "edition": "2025 OMSC",
+      "unitBasis": "US",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "correctionConfirmed": true,
+      "recordVerified": true,
+      "source": "Synthetic archival review",
+      "members": [
+        "0000000000000000000040"
+      ],
+      "recordRef": "Synthetic-G1"
+    }
+  }
+}

@@ -232,6 +232,10 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | applianceDepth | 2025 OMSC | Control-side service depth | um |
 | applianceWidth | 2025 OMSC | Control-side service width | um |
 | applianceRouteWidth | 2025 OMSC | Continuous clear passage width | um |
+| hoodSuppression | 2025 OMSC | Verified Type I hood suppression determination | determination |
+| gasTestPressure | 2025 OMSC | Recorded minimum gauge pressure during hold | milli-psig |
+| gasTestDuration | 2025 OMSC | Continuous hold in a verified record | seconds |
+| gasTestDrop | 2025 OMSC | Perceptible loss reported in the lower service pressure branch | drop |
 | h2Floor | 2025 OMSC | Natural ventilation floor area | um2 |
 | h2Output | 2025 OMSC | Combined rated hydrogen generation | uL/s or micro-scfm |
 | h2Short | 2025 OMSC | Smallest opening dimension | um |
@@ -300,6 +304,16 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | energyCredits | 2025 OEESC | Single-use table row selected by `useType` and `climateZone` | credits |
 | gravityLoad | 2025 OSSC (April 2026) | Proposed design gravity force on one existing element | N |
 | roofLayerWeight | 2025 OSSC (April 2026) | Second covering weight, exception cap only | milli-lb/ft2 |
+
+Use a [mechanicalRecord](Oregon/Building/README.md#hood-and-gas-test-records)
+with `recordRef` and `correctionConfirmed` for both 2025 OMSC errata checks.
+Hoods require `typeI`, `installed` and, for installed systems, `automatic`,
+`approved` and `buildingCodeVerified`. For gas records set `unitBasis`
+to US and provide `lpGas`, `nfpa54`, `welded`, `serviceMilliInWC`,
+`serviceErrorMilliInWC`, `minimumMilliPsig`, `pressureErrorMilliPsi`,
+`heldSeconds`, `timeErrorSeconds` and `perceptibleDrop`. These checks
+compare historical records only. The public findings omit record IDs
+and route deficiencies to professional review.
 
 Use a [hydrogen](Oregon/Building/README.md#hydrogen-ventilation) object
 with `method`, `operation` and `facility`. For natural ventilation use

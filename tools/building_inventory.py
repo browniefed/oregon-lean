@@ -207,6 +207,27 @@ def inventory(request):
                             r["sha256"] for r in checks if r["rule"] == "escapeOpenings"
                         ),
                     }
+                elif name == "BCD 25omsc-errata" and identifier in (
+                    "507.2.11",
+                    "C406.4.1",
+                ):
+                    scope, page = "partial", 1
+                    matched = [
+                        r
+                        for r in checks
+                        if r["discipline"] == "mechanical"
+                        and r["provision"] == identifier
+                        and r["status"] == "experimental"
+                    ]
+                    topics[len(index)] = {
+                        "rules": [r["rule"] for r in matched],
+                        "sha256": matched[0]["sha256"],
+                        "gap": (
+                            "The correction deletes the specific 904.12 reference. Verify the applicable building code independently."
+                            if identifier == "507.2.11"
+                            else "Verify Appendix C scope, test procedure, unresolved service pressure boundary and LP-gas alternatives."
+                        ),
+                    }
                 elif name == "BCD 23orsc-errata" and identifier == "R310.1":
                     topics[len(index)] = {
                         "review": "Compare the May correction with the later October 2024 amendment."
