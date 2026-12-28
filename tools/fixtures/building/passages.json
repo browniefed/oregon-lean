@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "sha256": "f7a760c1936cc7a5d9f3029b080c9ade52e15e42d815a8402e5e42481696dd5a",
+  "coverageConfirmed": true,
+  "disciplines": [
+    "architecture",
+    "structure",
+    "electrical",
+    "mechanical",
+    "plumbing",
+    "fire"
+  ],
+  "equipment": {
+    "0000000000000000000010": {
+      "source": "Synthetic EP-03, ordinary new enclosed US customary service branch",
+      "edition": "2026 OESC",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "systemVolts": 208,
+      "currentKind": "AC",
+      "unitBasis": "US",
+      "energizedService": true,
+      "voltsToGround": 120,
+      "face": "+Y",
+      "stripConfirmed": false,
+      "probeUm": 2000000,
+      "uncertainty": 0
+    }
+  },
+  "openings": {
+    "0000000000000000000010": {
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "uncertainty": 0,
+      "travelConfirmed": true,
+      "source": "Synthetic panel sweep report S-1"
+    }
+  },
+  "electricalPassages": {
+    "0000000000000000000010": {
+      "openPassage": {
+        "scopeConfirmed": true,
+        "exceptionsCleared": true,
+        "footprintConfirmed": true,
+        "profileErrorUm": 0,
+        "front": "0000000000000000000040",
+        "leavesOpenConfirmed": true,
+        "source": "Synthetic simultaneous 90-degree equipment door survey",
+        "leaves": {
+          "OpeningMilliDegrees.Left": "0000000000000000000020",
+          "OpeningMilliDegrees.Right": "0000000000000000000030"
+        }
+      },
+      "largeAccess": {
+        "scopeConfirmed": true,
+        "exceptionsCleared": true,
+        "footprintConfirmed": true,
+        "profileErrorUm": 0,
+        "left": "0000000000000000000050",
+        "right": "0000000000000000000070",
+        "twoEndsConfirmed": true,
+        "source": "Synthetic end route survey and equipment schedule",
+        "singleEquipment": true,
+        "qualifyingDevices": true,
+        "ratedAmps": 1200,
+        "equipmentWidthErrorUm": 0
+      }
+    }
+  }
+}

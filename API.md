@@ -199,7 +199,7 @@ and `outsideCheck` names related issues the test leaves open. Both use
 original descriptions from the rule definition, even when project evidence
 is missing. The report omits subjects, evidence references, IFC metadata
 and free-form input. Only a failed comparison includes
-remediation guidance. For numeric failures the target allows for unchanged
+remediation guidance. For scalar failures the target allows for unchanged
 measurement uncertainty. An outcome requiring review has no correction
 target. Keep the full review privately to trace each item.
 
@@ -209,6 +209,8 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 
 | Rule | Edition | Measurement | Unit |
 | --- | --- | --- | --- |
+| openPassage | 2026 OESC | Front route with equipment leaves open simultaneously | routes |
+| largeAccess | 2026 OESC | Two end routes at one qualifying large assembly | routes |
 | dedicatedHeight | 2026 OESC | Panel footprint free of foreign systems from floor or grade | um |
 | panelDepth | 2026 OESC | Enclosed panel front depth, SI or US basis | um |
 | panelOpening | 2026 OESC | Minimum available opening across panel leaves | millidegrees |
@@ -242,6 +244,18 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | energyCredits | 2025 OEESC | Single-use table row selected by `useType` and `climateZone` | credits |
 | gravityLoad | 2025 OSSC (April 2026) | Proposed design gravity force on one existing element | N |
 | roofLayerWeight | 2025 OSSC (April 2026) | Second covering weight, exception cap only | milli-lb/ft2 |
+
+For [electrical passages](Oregon/Building/README.md#electrical-passages)
+use `unit: "routes"` with `routes` as an array of surveyed paths. Each is
+a nonempty array of paired dimensions, for example
+`[[{"widthUm":610000,"heightUm":2000000}]]`. Provide `unitBasis`,
+`systemVolts`, `currentKind`, `footprintConfirmed` and `profileErrorUm`.
+Lean computes the route count. Omit `measured` and `uncertainty` for
+these two rules. The first rule takes one path, `leavesOpenConfirmed`,
+`travelMilliDegrees` and `travelErrorMilliDegrees`. The second takes two
+paths, `singleEquipment`, `qualifyingDevices`, `ratedAmps`,
+`equipmentWidthUm`, `equipmentWidthErrorUm` and `twoEndsConfirmed`.
+Check grouped equipment and alternate routes separately.
 
 For [dedicated space](Oregon/Building/README.md#dedicated-electrical-space)
 provide `installation` (`indoor` or `outdoor`), `equipmentTopUm`, `probeUm`,

@@ -460,12 +460,89 @@ class Building(unittest.TestCase):
         self.assertEqual(results[6]["spec"]["limit"], 3000000)
         self.assertIsNone(results[8]["spec"]["limit"])
 
+    def test_electrical_passage_profiles(self):
+        clear = {"widthUm": 609600, "heightUm": 1981200}
+        wide = {"widthUm": 1000000, "heightUm": 1981199}
+        high = {"widthUm": 609599, "heightUm": 2100000}
+        base = {
+            "rule": "openPassage",
+            "subject": "panel",
+            "unit": "routes",
+            "unitBasis": "US",
+            "currentKind": "AC",
+            "systemVolts": 480,
+            "edition": "2026 OESC",
+            "scopeConfirmed": True,
+            "coverageConfirmed": True,
+            "exceptionsCleared": True,
+            "evidenceRef": "survey",
+            "footprintConfirmed": True,
+            "profileErrorUm": 0,
+            "routes": [[clear]],
+            "leavesOpenConfirmed": True,
+            "travelMilliDegrees": 90000,
+            "travelErrorMilliDegrees": 0,
+        }
+        large = dict(
+            base,
+            rule="largeAccess",
+            routes=[[clear], [clear]],
+            singleEquipment=True,
+            qualifyingDevices=True,
+            ratedAmps=1200,
+            twoEndsConfirmed=True,
+            equipmentWidthUm=1828801,
+            equipmentWidthErrorUm=0,
+        )
+        tests = [
+            (base, MET),
+            (dict(base, routes=[[wide, high]], measured=1), FAIL),
+            (dict(base, routes=[[wide, clear, high]]), MET),
+            (dict(base, routes=[[wide, high]], profileErrorUm=1), REVIEW),
+            (dict(base, unitBasis="SI"), FAIL),
+            (
+                dict(
+                    base,
+                    unitBasis="SI",
+                    routes=[[{"widthUm": 610000, "heightUm": 2000000}]],
+                ),
+                MET,
+            ),
+            (dict(base, routes=[[]]), MISSING),
+            (dict(base, routes=None, measured=1, uncertainty=0), MISSING),
+            (dict(base, travelMilliDegrees=89999), REVIEW),
+            (dict(base, travelErrorMilliDegrees=1), REVIEW),
+            (dict(base, leavesOpenConfirmed=False), MISSING),
+            (dict(base, coverageConfirmed=False), MISSING),
+            (large, MET),
+            (dict(large, routes=[[clear], [wide, high]]), FAIL),
+            (dict(large, routes=[[clear]]), MISSING),
+            (dict(large, twoEndsConfirmed=False), MISSING),
+            (dict(large, exceptionsCleared=False), REVIEW),
+            (dict(large, singleEquipment=False), REVIEW),
+            (dict(large, qualifyingDevices=False), "inapplicable"),
+            (dict(large, ratedAmps=1199), "inapplicable"),
+            (dict(large, ratedAmps=0), REVIEW),
+            (dict(large, equipmentWidthUm=1828800), "inapplicable"),
+            (dict(large, unitBasis="SI", equipmentWidthUm=1800000), "inapplicable"),
+            (dict(large, unitBasis="SI", equipmentWidthUm=1800001), FAIL),
+            (dict(large, equipmentWidthErrorUm=1), REVIEW),
+            (dict(large, equipmentWidthErrorUm=None), MISSING),
+        ]
+        result = query({"action": "building", "facts": [f for f, _ in tests]})[
+            "findings"
+        ]
+        self.assertEqual([r["status"] for r in result], [s for _, s in tests])
+        self.assertEqual(result[1]["measured"], 0)
+        self.assertIsNone(result[3]["measured"])
+        self.assertEqual(result[13]["measured"], 1)
+
     def test_register(self):
         with (DATA.parents[2] / "audit/building-checks.csv").open() as f:
             registry = [
                 row for row in csv.DictReader(f) if row["status"] == "experimental"
             ]
-        self.assertEqual(len(registry), 33)
+        self.assertEqual(len(registry), 35)
         self.assertEqual(set(ADVICE), {r["rule"] for r in registry})
         examples = [{"rule": row["rule"], "subject": "inventory"} for row in registry]
         result = query({"action": "building", "facts": examples})
@@ -833,6 +910,25 @@ class IFC(unittest.TestCase):
         self.path.write_text(text)
         self.manifest["sha256"] = hashlib.sha256(self.path.read_bytes()).hexdigest()
         return extract(self.path, self.manifest)
+
+    @unittest.skipUnless(
+        importlib.util.find_spec("pytest"), "install pytest for IFC EXPRESS validation"
+    )
+    def test_fixture_schema(self):
+        import ifcopenshell
+        import ifcopenshell.validate
+
+        for path in sorted(DATA.glob("*.ifc")):
+            with self.subTest(model=path.name):
+                manifest = json.loads(path.with_suffix(".json").read_text())
+                self.assertEqual(
+                    hashlib.sha256(path.read_bytes()).hexdigest(), manifest["sha256"]
+                )
+                logger = ifcopenshell.validate.json_logger()
+                ifcopenshell.validate.validate(
+                    ifcopenshell.open(str(path)), logger, express_rules=True
+                )
+                self.assertEqual(logger.statements, [])
 
     def test_end_to_end(self):
         result = review(MODEL, self.manifest)
@@ -1507,6 +1603,73 @@ END-""",
                 FAIL,
                 MET,
                 MET,
+                MISSING,
+            ],
+        )
+
+    def test_ifc_passages(self):
+        path = DATA / "passages.ifc"
+        self.manifest = json.loads(path.with_suffix(".json").read_text())
+        src = path.read_text()
+        report = review(path, self.manifest, findings_only=True)["findings"]
+        self.assertEqual([r["status"] for r in report], [MISSING, MET, FAIL, MET])
+        self.assertIn("1 of 2", report[2]["why"])
+        self.assertIn("609.6 mm", report[2]["why"])
+        self.assertNotIn("target", report[2])
+        self.assertNotIn(PANEL, json.dumps(report))
+        facts, ev = extract(path, self.manifest)
+        surveys = ev["electricalPassages"][PANEL]
+        self.assertEqual(
+            surveys["largeAccess"]["right"]["obstructions"], [str(80).zfill(22)]
+        )
+        self.assertEqual(
+            facts[-1]["routes"], [[{"widthUm": 609600, "heightUm": 2100000}]]
+        )
+        split = self.changed(src.replace("400.0,700.0", "400.0,150.0"))[0][-2]
+        self.assertEqual(
+            split["routes"][1],
+            [
+                {"widthUm": 700000, "heightUm": 1900000},
+                {"widthUm": 275000, "heightUm": 2100000},
+            ],
+        )
+        self.assertEqual(statuses([split]), [FAIL])
+        checks = []
+        self.manifest["equipment"][PANEL]["stripConfirmed"] = True
+        checks.append(self.changed(src)[0][0])
+
+        def add(model, index=-1):
+            checks.append(self.changed(model)[0][index])
+
+        add(src.replace("1900.0", "1981.2"), -2)
+        add(src.replace("1900.0", "1981.1999"), -2)
+        add(src.replace("1900.0", "1981.199"), -2)
+        add(src.replace("-1500.0", "1500.0"), -2)
+        add(src.replace("90000", "89999"))
+        add(src.replace("990.0", "991.0"))
+        add(src.replace("1609.6", "1609.59").replace("1004.8", "1004.795"))
+        add(src.replace("#85,#81", "#85,$"))
+        a = self.manifest["electricalPassages"][PANEL]
+        a["openPassage"]["profileErrorUm"] = 1
+        add(src)
+        a["openPassage"]["leaves"].pop("OpeningMilliDegrees.Left")
+        add(src)
+        a["largeAccess"]["right"] = a["largeAccess"]["left"]
+        add(src, -2)
+        self.assertEqual(
+            statuses(checks),
+            [
+                MISSING,
+                MET,
+                REVIEW,
+                FAIL,
+                MISSING,
+                REVIEW,
+                MISSING,
+                FAIL,
+                MISSING,
+                REVIEW,
+                MISSING,
                 MISSING,
             ],
         )

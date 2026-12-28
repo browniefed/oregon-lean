@@ -4,6 +4,8 @@ import csv
 from pathlib import Path
 
 ADVICE = {
+    "openPassage": "Inspect the open leaves and overhead obstructions. Restore one continuous clear strip with all leaves open.",
+    "largeAccess": "Review each end with the designer. Clear the constrained entrance or evaluate a documented single-route exception.",
     "dedicatedHeight": "Reroute the foreign system outside the panel footprint. Review protection above the zone and recheck front clearance.",
     "gravityLoad": "Have the structural engineer review the load comparison, applicable exceptions and element capacity.",
     "panelDepth": "Relocate the obstruction or revise the panel location. Recheck the full working volume.",
@@ -84,6 +86,7 @@ def explain(finding, item, sources, facts):
         return result
     if (
         rule in ("panelDepth", "panelHeight", "personnelOpening", "dedicatedHeight")
+        or rule in ("openPassage", "largeAccess")
         or rule.startswith(("applianceRoute", "applianceOpening"))
         or rule in ("atticFloorWidth", "underfloorLining")
     ):
@@ -95,6 +98,11 @@ def explain(finding, item, sources, facts):
         result["why"] = (
             f"The proposed load of {value} ± {error} N stays within the 5% increase "
             "even at the lowest supported existing load. Capacity needs a separate check."
+        )
+    elif unit == "routes":
+        result["why"] = (
+            f"{value} of {limit} surveyed routes have a continuous clear strip at least "
+            f'{quantity(spec["widthUm"],"um")} wide and {quantity(spec["heightUm"],"um")} high.'
         )
     elif unit == "match":
         result["why"] = (

@@ -1,5 +1,6 @@
 import Lean
 import Oregon.Building.Mechanical
+import Oregon.Building.Passage
 
 /-! Experimental, single-condition checks. See Oregon/Building/README.md for
 scope, source verification and the limits of the evidence supplied by callers. -/
@@ -9,6 +10,7 @@ open Lean
 inductive Rule where
   | applianceOpeningShort | applianceOpeningLong | atticFloorWidth | underfloorLining
   | applianceRouteWidth | applianceRouteHeight | applianceRouteLength
+  | openPassage | largeAccess
   | dedicatedHeight | panelWidth | panelHeight | panelOpening | personnelOpening
   | panelLighting | highVoltageLighting
   | panelDepth | replacementDepth | applianceDepth | cleanoutWidth | parkingWidth | fireRoadWidth
@@ -33,6 +35,14 @@ def inches (n : Nat) := n * 25400
 /-- Each rule selects a single branch. Scope confirmation includes the entire
 printed scope below. A threshold is never supplied by the geometry adapter. -/
 def spec : Rule → Spec
+  | .openPassage => ⟨"2026 OESC", "110.26",
+    "Continuous passage in front of a panel with all surveyed leaves open simultaneously",
+    "Other exit paths, moving sweeps, hardware and equipment-specific exceptions",
+    "routes", 1, false⟩
+  | .largeAccess => ⟨"2026 OESC", "110.26(C)(2)",
+    "Access at both ends of one qualifying large equipment working space",
+    "Grouped disconnects, single-route alternatives, hardware and onward egress",
+    "routes", 2, false⟩
   | .dedicatedHeight => ⟨"2026 OESC", "110.26(E)",
     "Vertical extent free of foreign systems over the entire covered panel footprint from floor or grade",
     "Protection above the zone, sprinklers, removable ceilings, overhangs and special equipment",
@@ -213,6 +223,13 @@ structure Facts where
   existingLoadN : Option Nat := none
   existingErrorN : Option Nat := none
   loadBasisConfirmed : Option Bool := none
+  routes : Option (List (List Passage.Rectangle)) := none
+  singleEquipment : Option Bool := none
+  equipmentWidthErrorUm : Option Nat := none
+  twoEndsConfirmed : Option Bool := none
+  leavesOpenConfirmed : Option Bool := none
+  travelMilliDegrees : Option Nat := none
+  travelErrorMilliDegrees : Option Nat := none
   installation : Option String := none
   equipmentTopUm : Option Nat := none
   structuralCeilingUm : Option Nat := none
@@ -501,6 +518,59 @@ def dedicatedStop (f : Facts) : Option (Stop × String) :=
     some (.review, "Verify installation setting. An outdoor zone has no structural ceiling cap.")
   else none
 
+def Rule.passage : Rule → Bool
+  | .openPassage | .largeAccess => true
+  | _ => false
+
+def passageCount (f : Facts) (optimistic : Bool) : Nat :=
+  let test := if optimistic then Passage.possible else Passage.fits
+  Passage.count (test (f.unitBasis == some "SI") (f.profileErrorUm.getD 0)) (f.routes.getD [])
+
+/-- Count qualifying routes only from paired dimensions, never an asserted total. -/
+def passageFacts (f : Facts) : Facts :=
+  if f.rule.passage && f.routes.isSome && f.profileErrorUm.isSome then
+    { f with
+      measured := some (passageCount f false)
+      uncertainty := some 0 }
+  else f
+
+def accessTrigger (f : Facts) : Option (Stop × String) :=
+  if f.rule == Rule.openPassage then
+    if f.leavesOpenConfirmed != some true || f.travelMilliDegrees.isNone ||
+        f.travelErrorMilliDegrees.isNone then
+      some (.missing, "Verify simultaneous open positions and travel for every leaf.")
+    else if f.travelMilliDegrees.getD 0 > 360000 ||
+        f.travelMilliDegrees.getD 0 < 90000 + f.travelErrorMilliDegrees.getD 0 then
+      some (.review, "Resolve travel through 90 degrees before using the open-leaf survey.")
+    else none
+  else if f.singleEquipment.isNone || f.qualifyingDevices.isNone || f.ratedAmps.isNone ||
+      f.equipmentWidthUm.isNone || f.equipmentWidthErrorUm.isNone then
+    some (.missing, "Confirm equipment grouping, devices, rating, width and width uncertainty.")
+  else if f.singleEquipment != some true then
+    some (.review, "Evaluate grouped disconnects and combined ratings and widths separately.")
+  else if f.ratedAmps == some 0 || f.equipmentWidthUm.getD 0 ≤ f.equipmentWidthErrorUm.getD 0 then
+    some (.review, "Confirm positive rating and width.")
+  else if f.qualifyingDevices == some false then some (.outside, "Device criterion outside this branch.")
+  else match Passage.largeEquipment (f.unitBasis == some "SI") (f.ratedAmps.getD 0)
+      (f.equipmentWidthUm.getD 0) (f.equipmentWidthErrorUm.getD 0) with
+    | .outside => some (.outside, "Outside the large-equipment rating and width branch.")
+    | .review => some (.review, "Equipment width uncertainty crosses the strict cutoff.")
+    | .large => if f.twoEndsConfirmed == some true then none
+                else some (.missing, "Confirm two distinct end surveys and resolve single-route exceptions.")
+
+def passageStop (f : Facts) : Option (Stop × String) :=
+  if !f.rule.passage then none
+  else if (supplyStop f).isSome then supplyStop f
+  else if (accessTrigger f).isSome then accessTrigger f
+  else if f.footprintConfirmed != some true || f.profileErrorUm.isNone ||
+      !(f.routes.any fun rs => rs.length == (spec f.rule).limit && rs.all (!·.isEmpty)) then
+    some (.missing, "Supply complete straight route profiles, floor confirmation and uncertainty.")
+  else if f.measured != some (passageCount f false) || f.uncertainty != some 0 then
+    some (.review, "Use the route count computed from the joint survey.")
+  else if passageCount f false != passageCount f true then
+    some (.review, "Survey uncertainty changes which routes fit the required rectangle.")
+  else none
+
 def surveyStop (f : Facts) : Option (Stop × String) :=
   if !panelSurvey f.rule then none
   else if !f.equipmentWidthUm.any (· > 0) || !f.equipmentHeightUm.any (· > 0) ||
@@ -662,6 +732,7 @@ def preflight (f : Facts) : Option (Stop × String) :=
   else if f.exceptionsCleared != some true then
     some (.review, "Possible exception or alternate method.")
   else if (routeStop f).isSome then routeStop f
+  else if (passageStop f).isSome then passageStop f
   else if (dedicatedStop f).isSome then dedicatedStop f
   else if (panelStop f).isSome then panelStop f
   else if (openingStop f).isSome then openingStop f
@@ -763,6 +834,7 @@ theorem minimum_monotone (limit a b e : Nat) (hab : a ≤ b)
 def report (facts : Array Facts) : Except String Json := do
   if facts.isEmpty then throw "Supply at least one building check"
   let findings := facts.map fun f =>
+    let f := passageFacts f
     let (status, reason) := evaluate f
     let metadata := if f.rule.accessCheck && (routeStop f).isSome then
       toJson (spec f.rule) else toJson (selectedSpec f)
@@ -774,9 +846,16 @@ def report (facts : Array Facts) : Except String Json := do
         (f.rule == Rule.parkingAisleWidth && f.vanAisle.isNone) ||
         (f.rule.lotCheck && (f.lot.isNone || (parkingStop f).isSome)) then
       metadata.setObjVal! "limit" Json.null else metadata
+    let metadata := if f.rule.passage && (gate f).isNone then
+      let si := f.unitBasis == some "SI"
+      (metadata.setObjVal! "widthUm" (toJson (Passage.width si))).setObjVal!
+        "heightUm" (toJson (Passage.height si))
+      else metadata
+    let countHidden := f.rule.passage && (gate f).isSome
     Json.mkObj [("subject", toJson f.subject), ("rule", toJson f.rule),
       ("spec", metadata), ("status", toJson status), ("reason", toJson reason),
-      ("measured", toJson f.measured), ("uncertainty", toJson f.uncertainty),
+      ("measured", if countHidden then Json.null else toJson f.measured),
+      ("uncertainty", if countHidden then Json.null else toJson f.uncertainty),
       ("evidenceRef", toJson f.evidenceRef)]
   return Json.mkObj [("findings", toJson findings), ("warning", toJson
     "Experimental. Caller verifies scope and evidence. No certification or permit decision.")]

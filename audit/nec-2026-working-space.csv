@@ -2,7 +2,7 @@ identifier,page,printedPage,topic,rules,gap
 90.9,29,70-26,Published units,panelDepth panelWidth panelHeight,Confirm project basis and applicable conversion qualifications
 100,64,70-61,Low-voltage qualification,,Check exposed parts and written authority approval
 100,68,70-65,Voltage to ground,panelDepth panelWidth panelHeight,Confirm grounding configuration and conductor selection
-110.26,73,70-70,Access and egress,,Check simultaneous equipment door positions and remaining passage
+110.26,73,70-70,Access and egress,openPassage,Check simultaneous positions and all exit paths
 110.26(A),73,70-70,Energized servicing,panelDepth panelWidth panelHeight,Confirm likelihood of energized work and written permissions
 110.26(A)(1),73,70-70,Measurement origin,panelDepth,Confirm enclosure front or opening and review exposed parts separately
 110.26(A)(1),74,70-71,Depth table,panelDepth panelWidth panelHeight,Confirm facing condition and any replacement exception
@@ -16,7 +16,7 @@ identifier,page,printedPage,topic,rules,gap
 110.26(A)(6),74,70-71,Standing surface,,Assess flatness and level across the footprint
 110.26(B),74,70-71,Use of workspace,,Check storage and servicing safeguards
 110.26(C)(1),74,70-71,General access,,Assess entrance and exit suitability
-110.26(C)(2),74,70-71,Large equipment,,Verify device grouping and escape route alternatives
+110.26(C)(2),74,70-71,Large equipment,largeAccess,Verify device grouping and escape route alternatives
 110.26(C)(3),75,70-72,Personnel doors,personnelOpening,Apply Oregon amendment on Table 1-E page 3 and check hardware
 110.26(D),75,70-72,Indoor illumination,panelLighting,Apply Oregon amendment on Table 1-E page 3 and check automatic controls
 110.26(E),75,70-72,Dedicated space,dedicatedHeight,Verify foreign-system protection and ceiling or outdoor exceptions

@@ -875,6 +875,153 @@ def opening_facts(entries, products, boxes, scale, context, confirmed, items):
     return facts, details
 
 
+def passage_profile(region, boxes):
+    """At each obstruction underside, find the widest strip along the full route."""
+    spans = list(intrusions(region, boxes))
+    heights = {region[-1]} | {gap for _, _, _, gap in spans if gap > 0}
+    candidates = []
+    rounded = False
+    for height in sorted(heights):
+        width, _ = lane_width((*region[:-1], height), boxes)
+        rounded |= height != int(height) or width != int(width)
+        candidates.append({"widthUm": int(width), "heightUm": int(height)})
+    return candidates, int(rounded), sorted(g for _, _, g, _ in spans)
+
+
+def passage_facts(
+    entries, products, boxes, scale, context, surveyed, items, opening_details, openings
+):
+    facts, details = [], {}
+    for guid, surveys in sorted(entries.items()):
+        require(
+            guid in items
+            and products[guid].is_a("IfcElectricDistributionBoard")
+            and surveys
+            and set(surveys) <= {"openPassage", "largeAccess"},
+            "identify panel and passage checks",
+        )
+        equipment = items[guid]
+        details[guid] = {}
+        for rule, a in sorted(surveys.items()):
+            fact = base_fact(a, guid, rule, "routes", surveyed and len(boxes) > 1)
+            for key in ("edition", "currentKind", "systemVolts", "unitBasis"):
+                fact[key] = equipment.get(key)
+            fact["footprintConfirmed"] = a.get("footprintConfirmed")
+            detail = {}
+            details[guid][rule] = detail
+            facts.append(fact)
+            try:
+                face = equipment.get("face")
+                require(
+                    face in ("+Y", "-Y")
+                    and bool(str(equipment.get("source") or "").strip()),
+                    "confirm panel front and supply evidence",
+                )
+                px, py, pz, pt, pw, pd, ph = boxes[guid]
+                normal = (pt + (2 if face == "-Y" else 0)) % 4
+                sides = ("front",) if rule == "openPassage" else ("left", "right")
+                profiles = []
+                rounding = 0
+                floor = None
+                for side in sides:
+                    space = products[a[side]]
+                    require(
+                        space.is_a("IfcSpace")
+                        and space.ObjectType == "ElectricalPassage"
+                        and space.PredefinedType == "USERDEFINED",
+                        "identify an ElectricalPassage space",
+                    )
+                    x, y, z, t, w, d, h = box(space, scale, context)
+                    lateral, forward = rotate(x - px, y - py, -normal)
+                    if (t - normal) % 2:
+                        w, d = d, w
+                    require(
+                        z <= pz
+                        and (floor is None or floor == z)
+                        and 2 * forward == pd + d,
+                        "confirm common standing datum and alignment with panel front",
+                    )
+                    floor = z
+                    if side == "front":
+                        require(
+                            lateral == 0 and w == pw, "cover the entire panel frontage"
+                        )
+                    else:
+                        sign = 1 if side == "right" else -1
+                        require(
+                            2 * lateral == sign * (pw + w),
+                            "survey must abut the nominated panel end",
+                        )
+                    # Longitudinal travel follows panel X. Transverse width follows panel Y.
+                    profile, err, blockers = passage_profile(
+                        (x, y, z, (normal + 1) % 4, d, w, h), boxes
+                    )
+                    detail[side] = {
+                        "space": space.GlobalId,
+                        "obstructions": blockers,
+                        "roundingUm": err,
+                    }
+                    profiles.append(profile)
+                    rounding = max(rounding, err)
+                error = a.get("profileErrorUm")
+                require(
+                    type(error) is int and error >= 0,
+                    "supply the route dimension error",
+                )
+                fact.update(routes=profiles, profileErrorUm=error + rounding)
+                if rule == "largeAccess":
+                    err = a.get("equipmentWidthErrorUm")
+                    require(type(err) is int and err >= 0, "supply panel width error")
+                    fact.update(
+                        equipmentWidthUm=int(pw),
+                        equipmentWidthErrorUm=err + int(pw != int(pw)),
+                    )
+                    for key in (
+                        "qualifyingDevices",
+                        "ratedAmps",
+                        "singleEquipment",
+                        "twoEndsConfirmed",
+                    ):
+                        fact[key] = a.get(key)
+                else:
+                    schedule = opening_details[guid]
+                    leaves = a["leaves"]
+                    require(
+                        "problem" not in schedule
+                        and openings[guid].get("scopeConfirmed") is True
+                        and openings[guid].get("exceptionsCleared") is True
+                        and bool(str(openings[guid].get("source") or "").strip())
+                        and set(leaves) == set(schedule["leaves"])
+                        and len(set(leaves.values())) == len(leaves),
+                        "match every verified opening schedule leaf exactly once",
+                    )
+                    for leaf in leaves.values():
+                        lx, ly, lz, lt, lw, ld, lh = boxes[leaf]
+                        lateral, forward = rotate(lx - px, ly - py, -normal)
+                        if (lt - normal) % 2:
+                            lw, ld = ld, lw
+                        require(
+                            products[leaf].is_a("IfcPlate")
+                            and ld > lw
+                            and 2 * abs(lateral) + lw <= pw
+                            and 2 * forward == pd + ld
+                            and pz <= lz
+                            and lz + lh <= pz + ph,
+                            "verify open leaf geometry at panel face",
+                        )
+                    fact.update(
+                        leavesOpenConfirmed=a.get("leavesOpenConfirmed"),
+                        travelMilliDegrees=min(
+                            v["millidegrees"] for v in schedule["leaves"].values()
+                        ),
+                        travelErrorMilliDegrees=openings[guid].get("uncertainty"),
+                    )
+            except (KeyError, ValueError, TypeError, AttributeError, IndexError) as exc:
+                fact["coverageConfirmed"] = False
+                detail["problem"] = str(exc)
+    return facts, details
+
+
 def spans_panel(plane, board):
     x, y, _, t, w, d, _ = board
     ox, oy, _, angle, width, depth, _ = plane
@@ -1323,6 +1470,12 @@ def extract(path, assertions):
         and DISCIPLINES <= set(assertions.get("disciplines", []))
         and not problems
     )
+    # An open-leaf snapshot cannot establish ordinary closed-panel clearances.
+    open_panels = {
+        g
+        for g, v in assertions.get("electricalPassages", {}).items()
+        if "openPassage" in v
+    }
     facts, evidence = [], {}
     for guid, rule in sorted(subjects.items()):
         a = items.get(guid, {})
@@ -1338,7 +1491,10 @@ def extract(path, assertions):
             guid,
             rule,
             "um",
-            surveyed and len(boxes) > 1 and a.get("stripConfirmed") is True,
+            surveyed
+            and guid not in open_panels
+            and len(boxes) > 1
+            and a.get("stripConfirmed") is True,
         )
         fact.update(voltsToGround=a.get("voltsToGround"), probeUm=a.get("probeUm"))
         if rule in ("panelDepth", "replacementDepth"):
@@ -1408,6 +1564,9 @@ def extract(path, assertions):
         surveyed,
         items,
     )
+    for check in working:
+        if working_details[check["subject"]]["panel"] in open_panels:
+            check["coverageConfirmed"] = False
     facts.extend(working)
     zones, zone_details = dedicated_facts(
         assertions.get("dedicatedSpaces", {}), by_id, boxes, surveyed, items
@@ -1417,6 +1576,18 @@ def extract(path, assertions):
         openings, by_id, boxes, scale, context, confirmed, items
     )
     facts.extend(angles)
+    passages, passage_details = passage_facts(
+        assertions.get("electricalPassages", {}),
+        by_id,
+        boxes,
+        scale,
+        context,
+        surveyed,
+        items,
+        opening_details,
+        openings,
+    )
+    facts.extend(passages)
     amounts, quantity_details = quantity_facts(quantities, by_id, project, confirmed)
     facts.extend(amounts)
     parking, lot_details = parking_facts(lots, model, by_id, confirmed)
@@ -1439,6 +1610,7 @@ def extract(path, assertions):
         "workingSpaces": working_details,
         "dedicatedSpaces": zone_details,
         "openings": opening_details,
+        "electricalPassages": passage_details,
         "quantities": quantity_details,
         "parkingLots": lot_details,
         "parkingAisles": aisle_details,

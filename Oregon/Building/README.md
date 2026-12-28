@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | Thirty-three experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | Thirty-five experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and five additional checks on supplied facts. | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -72,7 +72,13 @@ dist/ifc-env/bin/python tools/building_ifc.py tools/fixtures/building/service.if
 dist/ifc-env/bin/python -m unittest discover -s tools -p 'test_building.py' -v
 ```
 
-After installation these checks run offline. The [fixture](../../tools/fixtures/building/service.ifc)
+After installation these checks run offline. For optional IFC4 schema
+validation install `pytest` in the IFC environment and run
+`dist/ifc-env/bin/python -m ifcopenshell.validate --rules tools/fixtures/building/*.ifc`.
+Inspect all reported violations. Schema validation cannot establish that
+the export contains the building's actual obstructions.
+
+The [fixture](../../tools/fixtures/building/service.ifc)
 contains EP-03, a rotated AHU-01 and duct D-104. The duct limits the panel
 strip to 800,000 µm. The HVAC strip is clear to the 2,000,000 µm probe limit.
 Expect `conditionFailed` and `conditionMet` respectively. Moving the duct to the
@@ -268,6 +274,47 @@ of front working space and energized servicing.
   the duct clears the front strip but its underside is 28.8 mm too low on
   the customary basis. On the SI basis the footprint check is exactly at
   the limit. Resolve the applicable basis before proposing a change.
+
+### Electrical passages
+
+The [passage model](../../tools/fixtures/building/passages.ifc) and
+[manifest](../../tools/fixtures/building/passages.json) use
+`electricalPassages` keyed by panel GlobalId. Both checks use the panel's
+unit basis and supply data. Assign each survey an upright USERDEFINED
+IfcSpace with ObjectType `ElectricalPassage`, starting at the standing
+surface and aligned with the panel front. In the service-face frame the
+path runs along the panel width. Verify the full route boundaries, floor,
+object intersections and completeness with `footprintConfirmed`.
+Confirm code scope and exceptions independently for each check.
+
+* `openPassage` evaluates one `front` strip spanning the entire panel.
+  Provide a verified [travel schedule](#door-opening-travel) and map every
+  leaf name in `leaves` to a distinct IfcPlate. Each open plate must
+  abut the panel face, project forward and fit within the panel's width
+  and height. Confirm the simultaneous 90° pose, leaf identities and
+  coverage of other doors with `leavesOpenConfirmed`. Travel below or
+  uncertain at 90° goes to review. Use a separate closed-door model for
+  ordinary front depth, width and height. An open snapshot cannot
+  establish those dimensions.
+* `largeAccess` evaluates separate `left` and `right` spaces abutting the
+  ends of the panel at a common floor elevation. Confirm the working
+  space ends coincide with these positions and the surveys cover both
+  access routes with `twoEndsConfirmed`. The adapter measures panel
+  width. Supply `equipmentWidthErrorUm`, `ratedAmps`, `qualifyingDevices`
+  and `singleEquipment`. On the single-equipment branch the rating
+  threshold is inclusive at 1,200 A and width must exceed 1.8 m or 72 in.
+  Grouped disconnects require review. Resolve the unobstructed-egress
+  and extra-depth alternatives before clearing exceptions.
+
+For each route the adapter finds the widest continuous floor-based strip
+at every obstruction underside and the survey top. Lean requires width
+and height in one strip, using 610 × 2,000 mm or 24 × 78 in. Supply
+`profileErrorUm` bounding both dimensions. Fractional micrometres add one
+to that bound. If uncertainty changes the number of qualifying routes,
+the result requires review. In the example both leaves are open with
+609.6 mm left clear. One end is blocked by a low duct. The private report
+identifies the obstruction. The results cover only these straight
+passages and leave travel beyond the surveyed spaces unresolved.
 
 ### Door opening travel
 
