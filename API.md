@@ -170,6 +170,45 @@ all the law applicable to an address.
   check requires separate evidence of what the law permits or requires and of
   discrimination. The result is limited to the particular action.
 
+## Building checks
+
+[Setup, edition rules and IFC examples](Oregon/Building/README.md) ·
+[Source and gap register](audit/building-checks.csv)
+
+```jsonl
+{"action":"structLean"}
+{"action":"building","facts":[{"rule":"panelDepth","subject":"EP-03","edition":"2026 OESC","evidenceRef":"Synthetic survey A","scopeConfirmed":true,"exceptionsCleared":true,"coverageConfirmed":true,"voltsToGround":120,"unit":"um","probeUm":2000000,"measured":800000,"uncertainty":1000},{"rule":"applianceDepth","subject":"AHU-01","edition":"2025 OMSC","evidenceRef":"Synthetic survey B","scopeConfirmed":true,"exceptionsCleared":true,"coverageConfirmed":true,"unit":"um","probeUm":2000000,"measured":1000000,"uncertainty":1000}]}
+```
+
+The first action returns StructLean structural code identifiers and relationships.
+The second evaluates a nonempty array in order. Each finding includes the
+supported edition, citation, numerical limit, scope and exclusions. The input
+facts are echoed in `assumptions.facts`. Only the first two rules have IFC extraction.
+
+| Rule | Edition | Measurement | Unit |
+| --- | --- | --- | --- |
+| panelDepth | 2026 OESC | Enclosed panel front depth, customary basis | um |
+| applianceDepth | 2025 OMSC | Control-side service depth | um |
+| cleanoutWidth | 2026 OPSC | Minimum unobstructed underfloor path width | um |
+| parkingWidth | 2025 ORS | Accessible parking space width | um |
+| fireRoadWidth | 2025 OFC | Yamhill ordinary commercial access road width | um |
+| officeCredits | 2025 OEESC | Unadjusted zone 4C office credits | credits |
+| roofLayerWeight | 2025 OSSC (April 2026) | Second covering weight, exception cap only | milli-lb/ft2 |
+
+Supply nonnegative integers in the listed units, including an explicit
+uncertainty of zero for exact evidence. `um` denotes micrometres. Both depth
+rules require `probeUm`. Supply `voltsToGround` for the electrical rule.
+Use `scopeConfirmed:false` only for confirmed inapplicability. Use null for
+unknown facts. `exceptionsCleared:true` means no unresolved exception or
+alternate method affects the comparison. The evidence reference should
+identify the source of these assertions.
+
+For a minimum, `conditionMet` requires the lower end of the measurement
+interval to reach the limit. `conditionFailed` requires its upper end to be
+strictly below the limit. A maximum reverses those comparisons. Other results
+are `requiresReview`, `missingEvidence` and `inapplicable`. Scope and evidence
+are checked before comparison. No outcome grants permission.
+
 ## Dates, definitions and historical sections
 
 ```jsonl

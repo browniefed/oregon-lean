@@ -1,0 +1,117 @@
+# Oregon building codes and IFC review
+
+## Plan and status
+
+The pilot screens individual numerical conditions. It does not decide whether a
+building complies. [Lean](Checks.lean) evaluates the supplied facts. A model or
+an AI assistant can propose inputs, but review is needed for the applicable
+edition, exceptions, completeness of an export and meaning of geometry.
+
+| Stage | Delivered | Next evidence needed |
+| --- | --- | --- |
+| 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
+| 2. Rules | Seven experimental conditions, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 3. IFC | Electrical and HVAC depth from single-file IFC4 rectangular extrusions. | Verify a coordinated real export against independently measured clearances. |
+| 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and five additional checks on supplied facts. | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
+
+The plan reviews by Claude Fable 5.2 and Gemini Neon led to separate source,
+decision and IFC tests. Both highlighted the edition and geometry risks. The
+reviews covered the design only. No implementation or interpretation has been
+independently approved.
+
+## Reproduce the pilot
+
+Run from the checkout root. The examples need no SQLite index. For a focused
+build on a fresh checkout with the pinned Lean toolchain, run
+
+```sh
+lake build Oregon.Building.Checks Oregon.Building.StructLean Oregon.Applications Oregon.Assessment Metro.Lebanon Metro.FullerRoad Oregon.Rent Oregon.Authority Portland.Title33.Uses Portland.Title33.Infill
+python3 tools/law.py '{"action":"structLean"}'
+python3 tools/law.py "$(cat tools/fixtures/building/facts.json)"
+python3.12 -m venv dist/ifc-env
+dist/ifc-env/bin/python -m pip install -r tools/requirements-ifc.txt
+dist/ifc-env/bin/python tools/building_ifc.py tools/fixtures/building/service.ifc tools/fixtures/building/service.json
+dist/ifc-env/bin/python -m unittest discover -s tools -p 'test_building.py' -v
+```
+
+After installation these checks run offline. The [fixture](../../tools/fixtures/building/service.ifc)
+contains EP-03, a rotated AHU-01 and duct D-104. The duct limits the panel
+strip to 800,000 µm. The HVAC strip is clear to the 2,000,000 µm probe limit.
+Expect `conditionFailed` and `conditionMet` respectively. Moving the duct to the
+other face reverses the findings. The [standalone facts](../../tools/fixtures/building/facts.json)
+exercise the same decisions without installing IfcOpenShell.
+
+## Applicability and units
+
+Confirm the entire scope of the selected row, including its jurisdiction,
+edition and measurement basis. Record project dates and the document supporting
+edition selection in the evidence reference. Leave the scope unknown during
+unresolved transitions. The project date is never inferred from today's date.
+Check local authority, approved modifications and alternate methods separately.
+
+* **Electrical.** [OAR 918-305-0100](https://secure.sos.state.or.us/oard/viewSingleRule.action?ruleVrsnRsn=340106)
+  adopts the 2026 edition effective October 1, 2026. Check the earlier plan
+  review request or permit application and any election of the current code
+  under [918-305-0020](https://secure.sos.state.or.us/oard/viewSingleRule.action?ruleVrsnRsn=227589).
+  Use only the new enclosed-panel branch with likely energized servicing,
+  1–150 nominal volts **to ground** and customary units. All three facing
+  conditions have the same depth in the [secondary table](https://www.mikeholt.com/files/PDF/26CC_SMPLE_PAGES.pdf#page=7).
+  Verify the final NFPA edition before relying on this interpretation.
+  Three feet converts exactly to 914,400 µm. Do not apply this profile to
+  projects using printed SI equivalents.
+* **Oregon electrical amendments.** [Table 1-E](https://www.oregon.gov/bcd/codes-stand/Documents/26oesc-table1-E.pdf)
+  is an amendment list. Route service replacements (§230.70(A)) and elevator
+  equipment (§620.6) to separate review. Personnel doors and lighting in
+  §110.26(C)(3) and (D) and related references in §§110.31(A)(4),
+  110.33(A)(3), 450.43(C), 480.10(E) and 646.41 are outside this depth test.
+* **Mechanical.** [OAR 918-440-0010](https://secure.sos.state.or.us/oard/viewSingleRule.action?ruleVrsnRsn=328094)
+  allowed 2022 and 2025 editions from October 1, 2025 through March 31, 2026.
+  Only [2025 OMSC §306.1](https://shop.iccsafe.org/media/wysiwyg/material/5130L25-Sample.pdf#page=6)
+  is modeled. Confirm a commercial appliance outside residential-code scope,
+  the control side and a level surface. The depth is 762,000 µm. Independently
+  verify width, access for removal, listing, manufacturer and location rules.
+* **Other disciplines.** See the register and the returned scope for the
+  specific path, stall, road, office or roof branch. The fire profile is
+  limited to the cited Yamhill form. The roofing result concerns just the
+  weight limit of one exception. Exceeding it does not establish a violation.
+
+## Evidence contract for the IFC adapter
+
+Use [the sample manifest](../../tools/fixtures/building/service.json) as the
+schema 1 template. Supply the SHA-256 of the exact IFC bytes and GlobalIds from
+that file. Confirm every listed discipline is accounted for in a single
+coordinated export, including disciplines with no objects in the surveyed area.
+Multiple separate models are unsupported. An empty file, unknown ID or hash
+mismatch is an input error. An unsupported product blocks findings across the
+file. Spatial containers without a representation are ignored.
+
+* Supported subjects are IfcElectricDistributionBoard and IfcUnitaryEquipment.
+  Account for every physical obstruction as an IfcElement. Use one model
+  context with an identity world frame and metre or millimetre SI length units.
+  Each body must be one vertical rectangular extrusion with a centered profile,
+  a local placement and upright quarter-turn rotations. Nested placements work.
+  Openings, mapped objects, tapered or curved bodies and meshes require review.
+* Explicitly identify the control or enclosure face as +Y or -Y in the **solid**
+  frame. The adapter measures a strip covering the face's full width and height.
+  A mere tangent is excluded. Confirm this strip is meaningful and all objects
+  entering it count as obstructions before setting `stripConfirmed`. It does
+  not search for alternative lateral placements or compute full working volume.
+* Set the independent survey depth in `probeUm` and uncertainty in µm.
+  With no intersection the probe length is a lower bound. Numeric inputs from
+  IfcOpenShell are converted to rational decimal values. Fractional micrometres
+  are rounded down and the uncertainty increased by one. Include model and
+  export precision in the supplied uncertainty. Ambiguous contact or possible
+  lateral overlap requires withholding strip confirmation.
+* The JSON report includes the original assertions, product classes, model
+  hash, measurement facts, face frames, geometry errors and nearest blocker IDs.
+  Python extraction and caller assertions remain outside the Lean proof.
+
+## Related work
+
+A December 28, 2026 search of public GitHub repository metadata, READMEs and
+Lean source files found [StructLean](https://github.com/lambdaclass/stabileo/tree/975242ef39826f2c2b6f12ece1e3bdd28d9379ad/lean)
+and statutory references in [lean-us-law](https://github.com/lexifina/lean-us-law).
+Searches included NEC, NFPA 70, 110.26(A), ASHRAE, IFC, IfcOpenShell, building,
+mechanical, electrical, plumbing, fire and accessibility terms. No end-to-end
+Oregon equivalent was identified. Index coverage, ambiguous abbreviations and
+private repositories limit that conclusion.

@@ -10,6 +10,13 @@ checks for selected questions about housing, zoning and other topics.
 [Use the JSON API](API.md#quick-start) · [Import in Lean](#use-from-another-project) ·
 [Run the checks](#verify-or-rebuild) · [Project TODO and handoff](TODO.md)
 
+## Building checks and IFC
+
+[Run the experimental pilot](Oregon/Building/README.md) for electrical panel and
+HVAC service depth. The [building API](API.md#building-checks) also screens
+five other numerical conditions and exposes the [StructLean graph](vendor/structlean/OREGON.md).
+The [coverage register](audit/building-checks.csv) records each source and gap.
+
 ## Coverage as of December 14, 2026
 
 **Use the current branch and rebuild downstream indexes.** The

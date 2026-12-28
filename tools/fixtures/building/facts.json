@@ -1,0 +1,33 @@
+{
+  "action": "building",
+  "facts": [
+    {
+      "edition": "2026 OESC",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "voltsToGround": 120,
+      "probeUm": 2000000,
+      "uncertainty": 1000,
+      "rule": "panelDepth",
+      "subject": "0000000000000000000010",
+      "evidenceRef": "Synthetic EP-03, ordinary new enclosed US customary service branch",
+      "unit": "um",
+      "coverageConfirmed": true,
+      "measured": 800000
+    },
+    {
+      "edition": "2025 OMSC",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "voltsToGround": null,
+      "probeUm": 2000000,
+      "uncertainty": 1000,
+      "rule": "applianceDepth",
+      "subject": "0000000000000000000020",
+      "evidenceRef": "Synthetic AHU-01, commercial appliance with level control-side floor",
+      "unit": "um",
+      "coverageConfirmed": true,
+      "measured": 2000000
+    }
+  ]
+}

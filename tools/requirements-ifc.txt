@@ -1,0 +1,2 @@
+# Optional IFC4 pilot, tested on Python 3.12
+ifcopenshell==0.9.0.post1

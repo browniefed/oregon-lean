@@ -1,3 +1,5 @@
+import Oregon.Building.StructLean
+import Oregon.Building.Checks
 import Oregon.Applications
 import Oregon.Printed
 import Oregon.Assessment

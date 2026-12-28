@@ -459,6 +459,8 @@ def located_term(q):
 
 
 THEOREMS = {
+    "building": "Oregon.Building.met_requires_evidence",
+    "structLean": "Lineage.no_cycle",
     "lebanonStanding": "Metro.Lebanon.no_assumed_scope",
     "authorityReview": "Oregon.Assessment.unresolved_blocks_permission",
     "constraintSet": "Oregon.Assessment.feasible",
@@ -538,6 +540,8 @@ def query(q):
         q = {"mappedConstraint": False, "facts": {}, **q}
         q["facts"] = {"dwellings": [], **q["facts"]}
     if action in (
+        "building",
+        "structLean",
         "infill",
         "lebanonStanding",
         "portland",

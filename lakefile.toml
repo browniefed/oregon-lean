@@ -30,3 +30,9 @@ srcDir = "supplements/locus"
 
 [[lean_lib]]
 name = "MunicipalReview"
+
+# The other StructLean libraries use their own pinned Mathlib toolchain.
+[[lean_lib]]
+name = "BuildingCodes"
+srcDir = "vendor/structlean"
+roots = ["BuildingCodes.Lineage", "BuildingCodes.LineageProofs", "BuildingCodes.Method", "BuildingCodes.Numbers", "BuildingCodes.Inheritance"]

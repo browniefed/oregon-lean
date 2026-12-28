@@ -1,3 +1,5 @@
+import Oregon.Building.StructLean
+import Oregon.Building.Checks
 import Oregon.Applications
 import Oregon.Assessment
 import Metro.Lebanon
@@ -15,6 +17,8 @@ def param [FromJson α] (data : Json) (name : String) : Except String α :=
 def decideInput (j : Json) : Except String Json := do
   let action : String ← param j "action"
   match action with
+  | "building" => Building.report (← param j "facts")
+  | "structLean" => return Building.lineage
   | "lebanonStanding" => return Metro.Lebanon.evaluate (← param j "facts")
   | "lateFee" => return toJson (Applications.fee (← param j "facts"))
   | "nonpaymentNotice" => return toJson (Applications.notice (← param j "facts"))

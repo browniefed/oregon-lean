@@ -250,6 +250,19 @@ Verify the issuer, jurisdiction and edition before using it.
   property under explicit assumptions. Add a counterexample or negative test
   and have a second reviewer compare the interpretation to the cited text.
 
+### Building code workstream
+
+- [x] **B1 · Experimental pilot.** [Plan and reproduction](Oregon/Building/README.md).
+  Seven numerical conditions, two IFC depth checks and StructLean graph access.
+- [ ] **B2 · Review sources.** Start with the final NFPA 70 table for
+  110.26(A)(1). Record independent review and the applicable edition basis for
+  each [check](audit/building-checks.csv). Verify the fire and plumbing sources
+  against their integrated codes before expanding scope.
+- [ ] **B3 · Validate IFC evidence.** Compare a coordinated real export with
+  independent measurements, then cover width, height, door swing, floor level,
+  openings, special equipment, alternate methods and federated models.
+  Extend the other five checks to IFC where their inputs can be established.
+
 ## 4. Establish which edition applied
 
 - [ ] **T1 · Session evidence.** Check [two chapter headings](audit/session-issues.csv)
@@ -389,3 +402,4 @@ the work is blocked. Record failed checks and checks you could not run.
 | --- | --- | --- | --- |
 | 2026-12-13 · Codex | L1–L3 · [845c1e3](https://github.com/browniefed/oregon-lean/commit/845c1e3f3cb9e0f5bc927eb129771c5473366dd2) | [Last 29 cities](audit/expansion-handoff.csv) yielded six partial and 14 historical-only collections. Nine still need a first code source. | Combined Lean check passed. Start C1 at Mount Angel 92.06 or L3 at Hillsboro. |
 | 2026-12-13 · Codex | L3, C1, A3, T2, R1 · baseline 6956571 | [Six automated passes](audit/followup.md) with reproducible queues and new Lean examples. | Review Mount Angel Ordinance 717 and the [outstanding publisher IDs](audit/recovery-pending.csv). |
+| 2026-12-28 · Codex | B1 · d9b171f | [Building pilot](Oregon/Building/README.md) and [StructLean](vendor/structlean/OREGON.md) | Targeted Lean, IFC and API checks. Next B2, final 2026 NEC table and independent review. |

@@ -6,6 +6,7 @@ Oregon Lean distributes software alongside source publications and derived datas
 |---|---|
 | Original Oregon Lean software | The [MIT License](LICENSE) covers the project's original Lean code, proofs, tools, tests and accompanying software documentation. Preserve its copyright and permission notice with copies or substantial portions. |
 | LOCUS data | The [Oregon extract](supplements/locus/README.md) of LOCUS v1.1, including its data tables, excerpts and adapted records, is distributed under [CC BY-NC 4.0](supplements/locus/LICENSE-CC-BY-NC-4.0.txt). Keep the attribution, license and change notice. Use the licensed material for noncommercial purposes only. |
+| StructLean | The [pinned Stabileo Lean sources](vendor/structlean/OREGON.md) retain their [MIT copyright and license notice](vendor/structlean/LICENSE). Preserve that notice with copies. |
 | Vendored lean-us-law | The pinned [upstream copy](vendor/lean-us-law/README.md) retains its [CC0 1.0 dedication](vendor/lean-us-law/LICENSE). |
 | Laws and government publications | Oregon Lean claims no copyright in the underlying laws. Public-domain material remains in the public domain. Source editions can also contain editorial content, annotations, maps or privately developed standards. Check their individual terms. |
 | Cove | [City register](audit/cove-files.csv) records the source PDFs and text hashes. Check included plans and third-party material before redistribution. |
