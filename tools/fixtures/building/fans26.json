@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "sha256": "a8b2f72a582b847430d906b8e0f4ebcc4d36c4a24fea7d90541579f1abff956a",
+  "coverageConfirmed": true,
+  "residentialFanReviews": {
+    "0000000000000000000100": {
+      "source": "PRIVATE",
+      "edition": "2026 ORSC",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordRef": "PRIVATE-FAN-1",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "prescriptive": true,
+      "ratings": {
+        "1": {
+          "flowMilliCfm": 0,
+          "powerMilliW": 0
+        },
+        "2": {
+          "flowMilliCfm": 0,
+          "powerMilliW": 0
+        }
+      }
+    },
+    "0000000000000000000200": {
+      "source": "PRIVATE",
+      "edition": "2026 ORSC",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordRef": "PRIVATE-FAN-2",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "prescriptive": true,
+      "ratings": {
+        "1": {
+          "flowMilliCfm": 0,
+          "powerMilliW": 0
+        }
+      }
+    },
+    "0000000000000000000300": {
+      "source": "PRIVATE",
+      "edition": "2026 ORSC",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordRef": "PRIVATE-FAN-3",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "prescriptive": true,
+      "ratings": {
+        "1": {
+          "flowMilliCfm": 0,
+          "powerMilliW": 0
+        }
+      }
+    },
+    "0000000000000000000400": {
+      "source": "PRIVATE",
+      "edition": "2026 ORSC",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordRef": "PRIVATE-FAN-4",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "prescriptive": true,
+      "ratings": {
+        "1": {
+          "flowMilliCfm": 0,
+          "powerMilliW": 0
+        }
+      }
+    },
+    "0000000000000000000500": {
+      "source": "PRIVATE",
+      "edition": "2026 ORSC",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordRef": "PRIVATE-FAN-5",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "prescriptive": true,
+      "ratings": {
+        "1": {
+          "flowMilliCfm": 0,
+          "powerMilliW": 0
+        }
+      }
+    },
+    "0000000000000000000600": {
+      "source": "PRIVATE",
+      "edition": "2026 ORSC",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordRef": "PRIVATE-FAN-6",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "prescriptive": true,
+      "ratings": {}
+    }
+  }
+}

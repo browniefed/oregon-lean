@@ -495,7 +495,9 @@ def inventory(request):
             raise ValueError(
                 "Recheck the ORSC energy locators against the reviewed chapter"
             )
-        duct_links = {
+        energy_links = {
+            "N1105.6": ["fanEfficacy26"],
+            "N1105.7": ["fanSupply26"],
             "N1102.3.1": ["ductMeasures26", "ductCooling26"],
             "N1102.3.2": ["ductMeasures26", "ductCooling26"],
             "N1104.8.2": ["ductBlower26"],
@@ -532,8 +534,12 @@ def inventory(request):
         }
         for identifier, kind, page, marker in orsc_energy_locators.decode(raw):
             rules = (
-                duct_links.get(identifier, [])
-                if marker == "heading" and kind == "subsection"
+                energy_links.get(identifier, [])
+                if marker == "heading"
+                and (
+                    kind == "subsection"
+                    or (kind == "table" and identifier == "N1105.6")
+                )
                 else []
             )
             unresolved = (identifier, kind, page) in orsc_energy_locators.UNRESOLVED

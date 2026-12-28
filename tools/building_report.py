@@ -4,6 +4,8 @@ import csv
 from pathlib import Path
 
 ADVICE = {
+    "fanEfficacy26": "Select a listed unit with adequate airflow per watt and confirm the test method and complete fan input power.",
+    "fanSupply26": "Provide a separate suitable ventilation supply and verify the revised air distribution design.",
     "ductWrap26": "Select a suitable insulation system for the chosen route and check every segment.",
     "ductOutsideLength26": "Shorten the exterior run, relocate it inside the thermal envelope or substantiate another exception.",
     "ductCover26": "Increase insulation above the attic duct or below the vented crawlspace duct and verify coverage.",
@@ -282,6 +284,8 @@ ADVICE = {
 # Written for a recipient who can consult the cited edition separately.
 # No interpolation of measurements, private reasons, limits or source excerpts.
 ISSUE = {
+    "fanEfficacy26": "Every listed fan rating falls short for its airflow and system type.",
+    "fanSupply26": "Whole-house ventilation relies on a central furnace or air handler for supply.",
     "ductWrap26": "The lowest verified segment insulation falls short for this route.",
     "ductOutsideLength26": "The combined exterior length exceeds the selected exception.",
     "ductCover26": "Insulation on the unconditioned side falls below the selected minimum.",
@@ -783,6 +787,8 @@ DUCT_RULES = {
     "ductVapor",
 }
 
+RESIDENTIAL_FAN_RULES = {"fanEfficacy26", "fanSupply26"}
+
 SHOWER_RULES = {
     "showerFlow",
     "showerReduction",
@@ -1062,6 +1068,9 @@ def explain(finding, item, sources, facts):
     elif rule in DUCT_RULES:
         result["why"] = failure_reason(rule, spec) if failed else finding["reason"]
         result.update(spec["duct"])
+    elif rule in RESIDENTIAL_FAN_RULES:
+        result["why"] = failure_reason(rule, spec) if failed else finding["reason"]
+        result.update(spec["residentialFan"])
     elif rule in SHOWER_RULES:
         result["why"] = failure_reason(rule, spec) if failed else finding["reason"]
         result.update(spec["shower"])

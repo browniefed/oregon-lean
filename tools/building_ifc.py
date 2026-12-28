@@ -1489,6 +1489,86 @@ def duct_stations(segment, flags, a, scale, context, trace):
     )
 
 
+def residential_fan_reviews(entries, products, confirmed):
+    """Use named, concurrent flow and input power from the same listed rating."""
+    facts, details = [], {}
+    for guid, a in sorted(entries.items()):
+        obj = products.get(guid)
+        require(
+            obj is not None
+            and obj.is_a()
+            in ("IfcFan", "IfcAirToAirHeatRecovery", "IfcUnitaryEquipment"),
+            "verify ventilation equipment",
+        )
+        trace = details[guid] = {}
+        record = {}
+        try:
+            info, _ = inspection_record(
+                obj,
+                "OregonResidentialFan",
+                a["recordRef"],
+                {
+                    "Service": "IfcLabel",
+                    "Kind": "IfcLabel",
+                    "CentralSupply": "IfcBoolean",
+                },
+                trace,
+            )
+            record = dict(
+                info,
+                recordRef=a["recordRef"],
+                recordConfirmed=a.get("recordConfirmed"),
+                inventoryConfirmed=a.get("inventoryConfirmed"),
+                prescriptive=a.get("prescriptive"),
+            )
+            ratings = a["ratings"]
+            names = []
+            for rel in obj.IsDefinedBy:
+                definition = rel.RelatingPropertyDefinition
+                sets = (
+                    definition.wrappedValue
+                    if definition.is_a("IfcPropertySetDefinitionSet")
+                    else (definition,)
+                )
+                names.extend(
+                    d.Name for d in sets if (d.Name or "").startswith("OregonFanPoint.")
+                )
+            require(
+                isinstance(ratings, dict)
+                and all(ratings)
+                and sorted(names) == sorted("OregonFanPoint." + k for k in ratings),
+                "reconcile all listed operating points",
+            )
+            points = []
+            trace["ratings"] = {}
+            for key, errors in sorted(ratings.items()):
+                detail = trace["ratings"][key] = {}
+                data, _ = inspection_record(
+                    obj,
+                    "OregonFanPoint." + key,
+                    a["recordRef"],
+                    {
+                        "FlowMilliCfm": "IfcInteger",
+                        "PowerMilliW": "IfcInteger",
+                        "Procedure": "IfcLabel",
+                        "Listed": "IfcBoolean",
+                        "OutdoorTotal": "IfcBoolean",
+                    },
+                    detail,
+                )
+                for field in ("flowMilliCfm", "powerMilliW"):
+                    data[field] = energy_point(data[field], errors[field])
+                points.append(data)
+            record["points"] = points
+        except VENTILATION_ERRORS as exc:
+            trace["problem"] = str(exc)
+        for rule in ("fanEfficacy26", "fanSupply26"):
+            fact = base_fact(a, guid, rule, "determination", confirmed)
+            fact["residentialFanReview"] = record
+            facts.append(fact)
+    return facts, details
+
+
 def duct_spaces(ids, products, scale, context, trace):
     require(
         isinstance(ids, list) and ids and len(ids) == len(set(ids)),
@@ -7792,6 +7872,7 @@ def extract(path, assertions):
         or assertions.get("adaFacilities")
         or assertions.get("adaAisles")
         or assertions.get("refrigerantReviews")
+        or assertions.get("residentialFanReviews")
         or assertions.get("ductReviews")
         or assertions.get("showerReviews")
         or assertions.get("energyFormReviews")
@@ -7959,6 +8040,10 @@ def extract(path, assertions):
         confirmed,
     )
     facts.extend(refrigerants)
+    fans, fan_details = residential_fan_reviews(
+        assertions.get("residentialFanReviews", {}), by_id, confirmed
+    )
+    facts.extend(fans)
     ducts, duct_details = duct_reviews(
         assertions.get("ductReviews", {}), model, by_id, scale, context, confirmed
     )
@@ -8175,6 +8260,7 @@ def extract(path, assertions):
         "mechanicalRecords": record_details,
         "equipmentReviews": inspection_details,
         "refrigerantReviews": refrigerant_details,
+        "residentialFanReviews": fan_details,
         "ductReviews": duct_details,
         "showerReviews": shower_details,
         "energyFormReviews": form_details,

@@ -192,6 +192,11 @@ count and `servedMm2` for the leakage comparison. Each reading has
 integer `value` and `error` fields. Use `buildingNotice` for a finding
 that omits those readings and the private evidence identifiers.
 
+The [2026 fan checks](Oregon/Building/README.md#residential-ventilation-fans)
+use `residentialFanReview`. Provide `points` as an array of paired airflow
+and power readings from individual listed ratings. Use `centralSupply`
+for the separate whole-house supply restriction.
+
 The [refrigerant riser example](Oregon/Building/README.md#refrigerant-risers)
 uses `refrigerantReview` per fact. Its `crossings` object supplies the
 `definite` and `possible` counts. Mass and volume readings each contain
@@ -456,6 +461,8 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | ductLeakage26 | 2026 ORSC | Leakage to outdoors per conditioned area served by this duct system | determination |
 | ductBlower26 | 2026 ORSC | Building air leakage test for the selected exterior duct route | determination |
 | ductCooling26 | 2026 ORSC | Compatibility of exterior duct and split system cooling exceptions | determination |
+| fanEfficacy26 | 2026 ORSC | Listed bathroom or whole-house fan efficiency at a verified operating point | determination |
+| fanSupply26 | 2026 ORSC | Source of supply air for whole-house ventilation | determination |
 | showerFlow | 2026 OPSC | Single showerhead or body spray flow at its rated test pressure | determination |
 | showerReduction | 2026 OPSC | Conformity of an installed temperature-actuated flow reduction device | determination |
 | showerValve | 2026 OPSC | Use of a flow reduction device as the sole shower temperature safeguard | determination |

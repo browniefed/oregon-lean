@@ -321,6 +321,86 @@ class Building(unittest.TestCase):
             {"shaftRated", "shaftCharge", "shaftExterior", "shaftWater", "shaftTested"},
         )
 
+    def test_residential_fan(self):
+        cases, expected = [], []
+
+        def point(flow, power, ef=0, ep=0, **changes):
+            return {
+                "procedure": "AMCA 210/ASHRAE 51",
+                "listed": True,
+                "outdoorTotal": True,
+                "flowMilliCfm": {"value": flow, "error": ef},
+                "powerMilliW": {"value": power, "error": ep},
+                **changes,
+            }
+
+        def check(state, kind, points, rule="fanEfficacy26", **changes):
+            cases.append(
+                {
+                    "rule": rule,
+                    "unit": "determination",
+                    "subject": "PRIVATE",
+                    "edition": "2026 ORSC",
+                    "evidenceRef": "PRIVATE",
+                    "scopeConfirmed": True,
+                    "exceptionsCleared": True,
+                    "coverageConfirmed": True,
+                    "residentialFanReview": {
+                        "recordRef": "PRIVATE",
+                        "recordConfirmed": True,
+                        "inventoryConfirmed": True,
+                        "prescriptive": True,
+                        "service": "wholeHouse",
+                        "kind": kind,
+                        "points": points,
+                        **changes,
+                    },
+                }
+            )
+            expected.append(state)
+
+        for kind, flow, power in [
+            ("inline", 114000, 30000),
+            ("otherExhaust", 84000, 30000),
+            ("otherExhaust", 91000, 26000),
+            ("otherExhaust", 200000, 50000),
+            ("balanced", 160000, 100000),
+            ("hrv", 170000, 100000),
+            ("erv", 170000, 100000),
+        ]:
+            method = "CSA C439" if kind in ("hrv", "erv") else "AMCA 210/ASHRAE 51"
+            for change, error, state in [
+                (0, 0, MET),
+                (0, 1, REVIEW),
+                (1, 0, FAIL),
+                (-1, 1, MET),
+            ]:
+                check(
+                    state,
+                    kind,
+                    [point(flow, power + change, ep=error, procedure=method)],
+                )
+        for flow, power in [(90000, 30000), (200000, 55000)]:
+            check(MET, "otherExhaust", [point(flow - 1, power)])
+            check(FAIL, "otherExhaust", [point(flow, power)])
+            check(REVIEW, "otherExhaust", [point(flow, power, ef=1)])
+        high, low = point(80000, 10000), point(80000, 40000)
+        check(MET, "inline", [low, high])
+        check(MISSING, "inline", [low, {}])
+        check(REVIEW, "inline", [low, point(80000, 10000, procedure="other")])
+        check(MISSING, "inline", [])
+        check(MISSING, "inline", [point(80000, 0)])
+        check(MISSING, "inline", [high], inventoryConfirmed=False)
+        check(MISSING, "inline", [point(80000, 10000, listed=False)])
+        check(MISSING, "balanced", [point(80000, 10000, outdoorTotal=False)])
+        check(REVIEW, "hrv", [high])
+        check(REVIEW, "other", [low])
+        check(MISSING, "inline", None, "fanSupply26")
+        check(FAIL, None, None, "fanSupply26", centralSupply=True)
+        check(MET, None, None, "fanSupply26", centralSupply=False)
+        check("inapplicable", None, None, "fanSupply26", service="bathroom")
+        self.assertEqual(statuses(cases), expected)
+
     def test_ducts26(self):
         cases, expected = [], []
 
@@ -465,7 +545,8 @@ class Building(unittest.TestCase):
         self.assertEqual(sum(r["unresolved"] for r in rows), 4)
         self.assertEqual(
             {k for r in rows for k in r["rules"]},
-            {k for k in ADVICE if k.startswith("duct") and k.endswith("26")},
+            {k for k in ADVICE if k.startswith("duct") and k.endswith("26")}
+            | {"fanEfficacy26", "fanSupply26"},
         )
         self.assertTrue(
             all(
@@ -6173,7 +6254,7 @@ class Building(unittest.TestCase):
             registry = [
                 row for row in csv.DictReader(f) if row["status"] == "experimental"
             ]
-        self.assertEqual(len(registry), 273)
+        self.assertEqual(len(registry), 275)
         self.assertEqual(set(ADVICE), {r["rule"] for r in registry})
         examples = [{"rule": row["rule"], "subject": "inventory"} for row in registry]
         result = query({"action": "building", "facts": examples})
@@ -8994,6 +9075,65 @@ END-""",
         check(1, MISSING)
         a["500".zfill(22)]["route"] = "water"
         check(4, MISSING)
+        self.assertEqual(statuses(cases), expected)
+
+    def test_ifc_residential_fan(self):
+        path = DATA / "fans26.ifc"
+        src = path.read_text()
+        self.manifest = json.loads(path.with_suffix(".json").read_text())
+        for qualitative in (True, False):
+            rows = review(
+                path,
+                self.manifest,
+                qualitative=qualitative,
+                findings_only=not qualitative,
+            )["findings"]
+            self.assertEqual(
+                (rows[0]["rule"], rows[0]["status"]), ("applianceDepth", MISSING)
+            )
+            rows = rows[1:]
+            self.assertEqual(
+                [r["status"] for r in rows],
+                [
+                    MET,
+                    "inapplicable",
+                    FAIL,
+                    MET,
+                    MET,
+                    MET,
+                    MET,
+                    MET,
+                    FAIL,
+                    MET,
+                    REVIEW,
+                    FAIL,
+                ],
+            )
+            self.assertNotRegex(json.dumps(rows), r"PRIVATE|00000000000000000001")
+            if qualitative:
+                self.assertNotRegex(json.dumps(rows), r"30001|100000|powerMilliW")
+            else:
+                self.assertEqual([r["meets"] for r in rows[0]["ratings"]], [0, 1])
+        cases, expected = [], []
+
+        def check(i, state, old="", new=""):
+            self.assertIn(old, src)
+            facts, _ = self.changed(src.replace(old, new) if old else src)
+            cases.append(facts[i + 1])
+            expected.append(state)
+
+        check(0, FAIL, "IFCINTEGER(26000)", "IFCINTEGER(26001)")
+        check(0, MISSING, "OregonFanPoint.2", "OregonFanPoint.1")
+        check(2, MISSING, "IFCINTEGER(114000)", "IFCREAL(114000.)")
+        check(6, REVIEW, "CSA C439", "different")
+        check(
+            4,
+            MISSING,
+            "'OutdoorTotal',$,IFCBOOLEAN(.T.)",
+            "'OutdoorTotal',$,IFCBOOLEAN(.F.)",
+        )
+        self.manifest["residentialFanReviews"][str(100).zfill(22)]["ratings"].pop("2")
+        check(0, MISSING)
         self.assertEqual(statuses(cases), expected)
 
     def test_ifc_ducts26(self):

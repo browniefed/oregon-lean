@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 273 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 275 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and five additional checks on supplied facts. | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -114,8 +114,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-54 stored models with 60 manifests and 15 generated models. Each of the
-273 rules reaches at least one `conditionMet` or `conditionFailed`
+55 stored models with 61 manifests and 15 generated models. Each of the
+275 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Some examples rely on inspection records, product
 ratings and reviewer assertions. This audit measures execution of the
 registered rules. It cannot measure the percentage of each code covered,
@@ -1706,6 +1706,41 @@ of integers, keeping both the flow and served area uncertainties.
 The [proof](Duct.lean) bounds the resulting rate conditional on the
 provided intervals. Field tests, IFC geometry and classification remain
 external evidence.
+
+### Residential ventilation fans
+
+Run the [2026 fan example](../../tools/fixtures/building/fans26.json) with
+the [prescriptive checks](ResidentialFan.lean) for [N1105.6 and N1105.7](https://www.oregon.gov/bcd/codes-stand/Documents/26orsc-ch11.pdf#page=16).
+
+```sh
+dist/ifc-env/bin/python tools/building_ifc.py tools/fixtures/building/fans26.ifc tools/fixtures/building/fans26.json --qualitative
+```
+
+Key `residentialFanReviews` by the GlobalId of an IfcFan,
+IfcAirToAirHeatRecovery or IfcUnitaryEquipment occurrence representing
+the reviewed unit. Include the common review flags, `prescriptive`,
+`recordRef`, `recordConfirmed` and `inventoryConfirmed`. Verify that the
+inventory includes every listed rating and all relevant fans.
+The `OregonResidentialFan` occurrence set carries the matching `RecordRef`,
+`Service` (`bathroom`, `wholeHouse` or `both`), `Kind` (`hrv`, `erv`,
+`balanced` without recovery, `inline` or `otherExhaust`) and
+`CentralSupply`. The last field records whether a central furnace or
+air handler supplies whole-house ventilation. Confirm the actual role
+from the system design. An IFC class alone cannot establish it.
+
+For each listed operating point, provide a distinct `OregonFanPoint.<key>`
+set with the same identifier, `Listed`, `Procedure` (`CSA C439` or
+`AMCA 210/ASHRAE 51`), `FlowMilliCfm` and `PowerMilliW`. For balanced
+units including heat and energy recovery, confirm `OutdoorTotal` only
+after matching outdoor airflow with combined fan power. Each
+`ratings` entry in the manifest maps the point key to absolute errors
+`flowMilliCfm` and `powerMilliW`. Pair concurrent quantities from a
+single rating. Lean compares exact integer products and requests review
+if a range straddles an airflow band. One verified qualifying point
+suffices. A failure requires a complete set of definite shortfalls.
+Actual ventilation delivery and installation remain separate reviews.
+The sample air handler also triggers the mechanical clearance check.
+It lacks a service survey, so that finding remains open.
 
 ### Refrigerant risers
 
