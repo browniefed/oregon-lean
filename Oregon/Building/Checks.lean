@@ -15,7 +15,7 @@ inductive Rule where
   | pdxHydrantWidth | pdxDeadEndWidth | pdxLaneSigns | pdxGateWidth | pdxGateMotion
   | loftRungWidth | loftPitchMin | loftPitchMax | loftPitchSpread | loftIncline | loftRungRating
   | loftFloorArea | loftHighArea | loftBelow | loftHeadroom | loftRoomShare
-  | applianceService
+  | applianceService | ignitionHeight | garageHeight | applianceGrade
   | applianceOpeningShort | applianceOpeningLong | atticFloorWidth | underfloorLining
   | applianceRouteWidth | applianceRouteHeight | applianceRouteLength
   | limitedShort | limitedLong | rearDepth
@@ -180,6 +180,15 @@ def spec : Rule → Spec
   | .applianceRouteLength => ⟨"2025 OMSC", "306.3–306.4",
     "Attic or underfloor passage centerline from opening to appliance",
     "Removal fit, access opening, service space and other installation rules", "um", 0, true⟩
+  | .ignitionHeight => ⟨"2025 OMSC", "304.3",
+    "Lowest verified ignition source above the governing floor",
+    "Garage separation, appliance impact and equipment suitability", "um", 0, false⟩
+  | .garageHeight => ⟨"2025 OMSC", "304.6 or 304.7",
+    "Appliance bottom in a verified vehicle area, with overhead traffic constraints where applicable",
+    "Ignition source, impact exception, anchorage and nonvertical clearances", "um", 0, false⟩
+  | .applianceGrade => ⟨"2025 OMSC", "304.10",
+    "Raised support top or suspended appliance bottom above adjoining grade",
+    "Structural capacity, flood elevation, drainage and equipment listing", "um", 0, false⟩
   | .applianceService => ⟨"2025 OMSC", "306.1, 306.3 or 306.4",
     "Largest clear square at the verified service point on one level working surface",
     "Other sides, passage and removal, manufacturer clearances, floor loading and ORSC installations",
@@ -366,6 +375,7 @@ structure Facts where
   footprintConfirmed : Option Bool := none
   systemsClassified : Option Bool := none
   probeUm : Option Nat := none
+  mounting : Option Access.Mounting := none
   serviceRects : Option (List Access.Footprint) := none
   serviceSideConfirmed : Option Bool := none
   levelConfirmed : Option Bool := none
@@ -698,6 +708,41 @@ def fireFacts (f : Facts) : Facts :=
   | .pdxLaneSigns, some a => { f with measured := a.signedSides, uncertainty := some 0 }
   | _, _ => f
 
+def Rule.elevation : Rule → Bool
+  | .applianceGrade | .ignitionHeight | .garageHeight => true
+  | _ => false
+
+def vehicleOverhead (f : Facts) (m : Access.Mounting) : Bool :=
+  f.rule == Rule.garageHeight && m.kind == some "public" && m.vehicleBelow == some true
+
+def elevationSpec (s : Spec) (f : Facts) : Spec := Id.run do
+  let si := f.unitBasis == some "SI"
+  let some m := f.mounting | return s
+  return match f.rule with
+  | .ignitionHeight => { s with limit := if si then 457000 else inches 18 }
+  | .garageHeight =>
+    if m.kind == some "private" then
+      { s with citation := "304.7", limit := if si then 1829000 else inches 72 }
+    else if m.kind == some "public" then
+      let limit := if vehicleOverhead f m then
+        Access.overhead si (m.manufacturerMinimumUm.getD 0) (m.doorHeightsUm.getD [])
+        else Access.garageBase si
+      { s with citation := "304.6", limit }
+    else s
+  | .applianceGrade =>
+    if m.kind == some "pad" then { s with limit := if si then 76000 else inches 3 }
+    else { s with limit := if si then 152000 else inches 6 }
+  | _ => s
+
+def elevationFacts (f : Facts) : Facts :=
+  if !f.rule.elevation then f else
+  let error := do
+    let m ← f.mounting
+    let e ← m.gapErrorUm
+    if vehicleOverhead f m then return e + (← m.doorErrorUm)
+    return e
+  { f with measured := f.mounting.bind (·.gapUm), uncertainty := error }
+
 def selectedSpec (f : Facts) : Spec :=
   let s := spec f.rule
   if f.rule == Rule.gravityLoad then
@@ -730,6 +775,7 @@ def selectedSpec (f : Facts) : Spec :=
     | some "attic" => { s with citation := "306.3" }
     | some "underfloor" => { s with citation := "306.4" }
     | _ => s
+  else if f.rule.elevation then elevationSpec s f
   else if f.rule.accessCheck then routeSpec s f
   else if f.rule == .panelDepth then { s with limit := depthLimit f }
   else if f.rule == .panelWidth then { s with limit := widthLimit f }
@@ -1194,6 +1240,52 @@ def serviceFacts (f : Facts) : Facts :=
   if f.rule != .applianceService then f else
   { f with measured := f.serviceRects.map Access.square, uncertainty := f.profileErrorUm }
 
+def elevationStop (f : Facts) : Option (Stop × String) := Id.run do
+  if !f.rule.elevation then return none
+  let some m := f.mounting | return some (.missing, "Supply the installation survey.")
+  if f.unitBasis.isNone || m.kind.isNone then
+    return some (.missing, "Confirm installation type and unit basis.")
+  if f.unitBasis != some "US" && f.unitBasis != some "SI" then
+    return some (.review, "Review the selected unit system.")
+  if f.rule == .ignitionHeight then
+    if !m.kind.any (["hazardous", "public", "private", "repair", "fuel", "parking", "communicating"].contains ·) then
+      return some (.review, "Classify the hazard or garage connection and dwelling boundaries.")
+    if m.vaporResistantListing.isNone then
+      return some (.missing, "Verify the appliance listing for ignition resistance.")
+    if m.vaporResistantListing == some true then
+      return some (.outside, "Documented vapor-resistant listing excludes this ignition elevation check.")
+    if m.sourcesConfirmed != some true then
+      return some (.missing, "Identify the lowest point across all ignition sources.")
+  else if f.rule == .garageHeight then
+    if !m.kind.any (["public", "private"].contains ·) then
+      return some (.review, "Confirm which garage or vehicle-area branch applies.")
+    if m.impactException.isNone then
+      return some (.missing, "Resolve any impact protection exception.")
+    if m.impactException == some true then
+      return some (.review, "Verify impact protection, ignition compliance and Figure 304.6 together.")
+    if m.kind == some "public" && m.vehicleBelow.isNone then
+      return some (.missing, "Determine whether vehicles can pass under this appliance.")
+    if vehicleOverhead f m then
+      if m.doorsConfirmed != some true || m.doorErrorUm.isNone ||
+          !m.doorHeightsUm.any (fun ds => !ds.isEmpty && ds.all (· > 0)) then
+        return some (.missing, "Verify every vehicle opening height and the survey error.")
+      if m.instructionsConfirmed != some true || m.manufacturerMinimumUm.isNone then
+        return some (.missing, "Verify manufacturer clearance relative to the floor.")
+  else
+    if !m.kind.any (["pad", "suspended"].contains ·) then
+      return some (.review, "Determine whether the appliance is supported or suspended at grade.")
+    if m.supportConfirmed != some true || m.instructionsConfirmed != some true then
+      return some (.missing, "Verify the support arrangement against the installation instructions.")
+    if m.kind == some "pad" && (f.levelConfirmed != some true || m.materialConfirmed != some true) then
+      return some (.missing, "Verify a level pad and concrete or other approved material.")
+  if m.datumConfirmed != some true || f.coverageConfirmed != some true ||
+      m.gapUm.isNone || m.gapErrorUm.isNone then
+    return some (.missing, "Verify the entire installation and the floor or adjoining grade datum.")
+  let computed := elevationFacts f
+  if f.measured != computed.measured || f.uncertainty != computed.uncertainty then
+    return some (.review, "Use the clearance and combined uncertainty from the survey.")
+  return none
+
 def serviceStop (f : Facts) : Option (Stop × String) := Id.run do
   if f.rule != .applianceService then return none
   let some loc := f.applianceLocation | return some (.missing, "Identify the control, attic or underfloor survey.")
@@ -1294,6 +1386,7 @@ def preflight (f : Facts) : Option (Stop × String) :=
     some (.missing, "Check exceptions and alternate methods.")
   else if f.exceptionsCleared != some true then
     some (.review, "Possible exception or alternate method.")
+  else if (elevationStop f).isSome then elevationStop f
   else if (serviceStop f).isSome then serviceStop f
   else if (routeStop f).isSome then routeStop f
   else if (specialSpaceStop f).isSome then specialSpaceStop f
@@ -1412,12 +1505,13 @@ def report (facts : Array Facts) : Except String Json := do
   if facts.isEmpty then throw "Supply at least one building check"
   let findings := facts.map fun f =>
     let f := serviceFacts (escapeFacts (fireFacts (loftFacts (passageFacts f))))
+    let f := elevationFacts f
     let (status, reason) := evaluate f
     let reason := if f.rule == Rule.escapeOpenings && status == conditionFailed then
       escapeReason ((f.escape.bind (·.candidates)).getD []) else reason
     let metadata := if f.rule.accessCheck && (routeStop f).isSome then
       toJson (spec f.rule) else toJson (selectedSpec f)
-    let hideService := f.rule == Rule.applianceService && (gate f).isSome
+    let hideService := (f.rule == Rule.applianceService || f.rule.elevation) && (gate f).isSome
     let metadata := if hideService || ((f.rule.protection || f.rule.loftCheck || f.rule.pdxFire || f.rule.grade || f.rule == Rule.escapeOpenings) && (gate f).isSome) ||
         (cleanoutStop f).isSome || (f.rule.limited && (specialSpaceStop f).isSome) ||
         (f.rule == Rule.dedicatedHeight && (dedicatedStop f).isSome) ||
@@ -1428,6 +1522,19 @@ def report (facts : Array Facts) : Except String Json := do
         (f.rule == Rule.parkingAisleWidth && f.vanAisle.isNone) ||
         (f.rule.lotCheck && (f.lot.isNone || (parkingStop f).isSome)) then
       metadata.setObjVal! "limit" Json.null else metadata
+    let metadata := if f.rule == Rule.garageHeight && (gate f).isNone then
+      let someMount := f.mounting.getD {}
+      if vehicleOverhead f someMount then
+        let door := (someMount.doorHeightsUm.getD []).max?.getD 0
+        let si := f.unitBasis == some "SI"
+        let limit := (selectedSpec f).limit
+        let basis := if limit == door + Access.doorMargin si then "opening"
+          else if limit == Access.garageBase si then "floor" else "manufacturer"
+        metadata.setObjVal! "overhead" (Json.mkObj [
+          ("basis", toJson basis), ("gapErrorUm", toJson someMount.gapErrorUm),
+          ("doorErrorUm", toJson someMount.doorErrorUm)])
+      else metadata
+      else metadata
     let metadata := if f.rule.passage && (gate f).isNone then
       let required := passageRequired f
       (metadata.setObjVal! "widthUm" (toJson required.widthUm)).setObjVal!

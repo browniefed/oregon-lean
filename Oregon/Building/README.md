@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | Sixty-five experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | Sixty-eight experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and five additional checks on supplied facts. | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -409,6 +409,72 @@ between their rectangular projections. Supply `distanceErrorUm` separately
 from angle uncertainty. Test each door and applicable workspace pairing
 separately. The example has a 7,610 mm gap, inside 25 ft but outside 7.6 m.
 The opening check excludes exit hardware and other means-of-egress rules.
+
+### Appliance installation heights
+
+Run [the installation survey](../../tools/fixtures/building/mounting.json)
+against [the synthetic IFC4 model](../../tools/fixtures/building/mounting.ifc).
+
+```sh
+dist/ifc-env/bin/python tools/building_ifc.py tools/fixtures/building/mounting.ifc tools/fixtures/building/mounting.json --findings-only
+```
+
+Use `applianceElevations` keyed by the IfcUnitaryEquipment GlobalId and
+then rule name. Supply a scoped equipment record and a private source
+reference per check. Select `unitBasis` (US or SI) and give `gapErrorUm`
+for the entire vertical difference, including model and survey error.
+Set `datumConfirmed` only after checking the applicable floor or adjoining
+grade and appliance extent. A survey of a sloped floor, varying grade,
+nonrectangular equipment or ambiguous openings needs separate review.
+Use the [Oregon sample](https://shop.iccsafe.org/media/wysiwyg/material/5130L25-Sample.pdf#page=3)
+and check [issued corrections](https://www.oregon.gov/bcd/codes-stand/Documents/25omsc-errata.pdf).
+Resolve OMSC scope first, including the boundary with ORSC.
+
+**Ignition sources.** For §304.3 set `kind` to `hazardous`, `public`,
+`private`, `repair`, `fuel`, `parking` or `communicating`. The last
+classification needs a separate determination about nonliving space and
+direct communication with a private garage. Confirm the listing determination
+with `vaporResistantListing`. Only a qualifying listing excludes the check.
+Otherwise set `sourcesConfirmed` after identifying every ignition source.
+Use the supporting floor IfcSlab as `datum` and list in `sources` the
+IfcBuildingElementProxy markers with ObjectType `ApplianceIgnitionSource`.
+Their bases represent the lowest source elevations. The adapter checks that
+every intersecting marker is listed and wholly inside the appliance. The
+lowest governs. A model cannot determine whether all actual sources were tagged.
+
+**Garages.** Use the garage floor IfcSlab as `datum`. Select `kind` of
+`public` for the §304.6 vehicle-area branch or `private` for the §304.7
+garage or carport branch. Resolve `impactException` explicitly. A claimed
+exception requires review of physical protection, §304.3 and Figure 304.6.
+For the public branch confirm `vehicleBelow`. When true, provide all of
+the following.
+
+* Enter the documented floor-based `manufacturerMinimumUm` and set
+  `instructionsConfirmed`. Resolve other manufacturer limits separately.
+* Supply each clear opening in `doors` as a USERDEFINED IfcSpace with
+  ObjectType `GarageVehicleOpening` sharing the floor datum. This profile
+  supports one garage per survey. Every tagged opening must be included.
+  Set `doorsConfirmed` after matching the complete vehicle opening schedule.
+* Provide `doorErrorUm` bounding the error in each height. Lean uses the
+  largest of the base requirement, the manufacturer value and the tallest
+  opening with the prescribed margin. Adding the opening error to the
+  appliance gap error gives a conservative comparison even if the governing
+  opening changes. The example has a 3,000 mm clearance and a 3,055 mm
+  minimum. With 2 mm opening uncertainty the measured target is 3,057 mm.
+
+**At grade.** For §304.10 use a USERDEFINED IfcSpace with ObjectType
+`AdjoiningGrade` as `datum`. Its base represents the verified horizontal
+grade plane spanning the footprint. Confirm `supportConfirmed` and
+`instructionsConfirmed` against the actual installation. Select `suspended`
+for a suspended appliance and `pad` for direct bearing. In the latter case
+identify the `pad` IfcSlab, which must span and touch the equipment base.
+Confirm `levelConfirmed` and `materialConfirmed` for a level slab of concrete
+or other approved material. This check excludes structural design.
+
+The adapter adds one micrometre to the applicable error for fractional
+measurements. Unsupported or incomplete named geometry blocks the numerical
+check. These vertical checks use specific surveyed objects. They cannot
+establish general collision clearance or validate the entire installation.
 
 ### Appliance service footprints
 

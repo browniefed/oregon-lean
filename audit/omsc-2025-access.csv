@@ -39,7 +39,7 @@ identifier,page,printedPage,topic,rules,gap
 303.9,3,31,Care occupancy,,Check group and fireplace conditions
 304.1,3,31,Instructions,,Record listing and applicable installation directions
 304.2,3,31,Conflicts,,Resolve stricter equipment and code constraints
-304.3,3,31,Ignition,,Confirm hazard or garage use and connected spaces plus listing
+304.3,3,31,Ignition,ignitionHeight,Confirm hazard or garage use and connected spaces plus listing
 304.3.1,3,31,Separation,,Review vestibule and door alternatives
 304.4,3,31,Prohibited zones,,Verify vapor and ignition exposure
 304.5,3,31,Hydrogen,,Classify facility and selected ventilation method
@@ -48,11 +48,11 @@ identifier,page,printedPage,topic,rules,gap
 304.5.1.2,3,31,Screens,,Confirm free area and rating
 304.5.2,4,32,Powered ventilation,,Verify flow and system operation
 304.5.3,4,32,Engineered solution,,Review approved design
-304.6,4,32,Vehicle areas,,Confirm clearance and impact exception plus equipment instructions
-304.7,5,33,Private garages,,Verify use including carports and review impact protection
+304.6,4,32,Vehicle areas,garageHeight,Confirm clearance and impact exception plus equipment instructions
+304.7,5,33,Private garages,garageHeight,Verify use including carports and review impact protection
 304.8,5,33,Plant rooms,,Check construction and protective ratings
 304.9,5,33,Combustibles,,Verify clearances including projections
-304.10,5,33,Grade,,Check support configuration and manufacturer requirements
+304.10,5,33,Grade,applianceGrade,Check support configuration and manufacturer requirements
 304.11,5,33,Edge protection,,Check height and distance triggers plus anchor exceptions
 304.12,5,33,Multiple areas,,Reconcile equipment location and service limitations
 305.1,5,33,Piping,,Verify structural support and alignment

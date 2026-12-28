@@ -1511,6 +1511,193 @@ def spans_panel(plane, board):
     return 2 * abs(dx) + w <= width and 2 * abs(dy) + d <= depth
 
 
+def appliance_elevations(entries, products, boxes, scale, context, confirmed, items):
+    """Survey named installation datums. No thresholds enter IFC extraction."""
+    facts, details = [], {}
+    if not entries:
+        return facts, details
+    # This profile covers a single surveyed garage and any number of appliances.
+    door_ids = {
+        g
+        for g, obj in products.items()
+        if obj.is_a("IfcSpace") and obj.ObjectType == "GarageVehicleOpening"
+    }
+    source_ids = {
+        g
+        for g, obj in products.items()
+        if obj.is_a("IfcBuildingElementProxy")
+        and obj.ObjectType == "ApplianceIgnitionSource"
+    }
+    for guid, checks in sorted(entries.items()):
+        require(
+            guid in items and products[guid].is_a("IfcUnitaryEquipment") and checks,
+            "identify appliance and installation checks",
+        )
+        equipment = items[guid]
+        details[guid] = {}
+        for rule, a in sorted(checks.items()):
+            require(
+                rule in ("garageHeight", "ignitionHeight", "applianceGrade"),
+                "unsupported installation rule",
+            )
+            detail = details[guid][rule] = {}
+            covered = (
+                confirmed
+                and a.get("edition") == equipment.get("edition")
+                and equipment.get("scopeConfirmed") is True
+                and bool(str(equipment.get("source") or "").strip())
+            )
+            f = base_fact(a, guid, rule, "um", covered)
+            m = {
+                k: a.get(k)
+                for k in (
+                    "kind",
+                    "datumConfirmed",
+                    "vaporResistantListing",
+                    "sourcesConfirmed",
+                    "impactException",
+                    "vehicleBelow",
+                    "doorsConfirmed",
+                    "manufacturerMinimumUm",
+                    "instructionsConfirmed",
+                    "supportConfirmed",
+                    "materialConfirmed",
+                )
+            }
+            f.update(
+                mounting=m,
+                unitBasis=a.get("unitBasis"),
+                levelConfirmed=a.get("levelConfirmed"),
+            )
+            try:
+                unit = boxes[guid]
+                low = unit[2]
+                ref = a["datum"]
+                detail["datum"] = ref
+                if rule == "applianceGrade":
+                    obj = products[ref]
+                    require(
+                        obj.is_a("IfcSpace")
+                        and obj.ObjectType == "AdjoiningGrade"
+                        and obj.PredefinedType == "USERDEFINED",
+                        "identify the adjoining grade survey",
+                    )
+                    survey = box(obj, scale, context)
+                    require(
+                        spans_panel(survey, unit),
+                        "grade survey must span appliance footprint",
+                    )
+                    base = survey[2]
+                    if m["kind"] == "pad":
+                        pad = boxes[a["pad"]]
+                        detail["pad"] = a["pad"]
+                        require(
+                            products[a["pad"]].is_a("IfcSlab")
+                            and spans_panel(pad, unit)
+                            and spans_panel(survey, pad)
+                            and pad[2] + pad[6] == low,
+                            "identify the surveyed pad bearing directly under the appliance",
+                        )
+                else:
+                    floor = boxes[ref]
+                    require(
+                        products[ref].is_a("IfcSlab") and spans_panel(floor, unit),
+                        "floor must span appliance footprint",
+                    )
+                    base = floor[2] + floor[6]
+                    require(unit[2] >= base, "appliance extends below its floor")
+                    if (
+                        rule == "ignitionHeight"
+                        and m["vaporResistantListing"] is not True
+                    ):
+                        ids = a["sources"]
+                        require(
+                            isinstance(ids, list) and ids and len(set(ids)) == len(ids),
+                            "identify ignition sources",
+                        )
+                        require(
+                            source_ids <= boxes.keys(),
+                            "unresolved ignition source geometry",
+                        )
+                        linked = {
+                            g
+                            for _, _, g, _ in intrusions(
+                                unit, {k: boxes[k] for k in source_ids}
+                            )
+                        }
+                        require(
+                            set(ids) == linked,
+                            "reconcile all ignition markers in the appliance",
+                        )
+                        elevations = {}
+                        for key in ids:
+                            obj = products[key]
+                            point = boxes[key]
+                            require(
+                                obj.is_a("IfcBuildingElementProxy")
+                                and obj.ObjectType == "ApplianceIgnitionSource"
+                                and spans_panel(unit, point)
+                                and unit[2] <= point[2]
+                                and point[2] + point[6] <= unit[2] + unit[6],
+                                "source must lie inside the assigned appliance",
+                            )
+                            elevations[key] = point[2]
+                        low = min(elevations.values())
+                        detail["sourceBasesUm"] = {
+                            k: str(v) for k, v in elevations.items()
+                        }
+                    if (
+                        rule == "garageHeight"
+                        and m["kind"] == "public"
+                        and m["vehicleBelow"] is True
+                    ):
+                        ids = a["doors"]
+                        require(
+                            isinstance(ids, list) and ids and len(set(ids)) == len(ids),
+                            "identify all vehicle openings",
+                        )
+                        require(
+                            set(ids) == door_ids, "reconcile all tagged garage openings"
+                        )
+                        heights = {}
+                        for key in ids:
+                            obj = products[key]
+                            require(
+                                obj.is_a("IfcSpace")
+                                and obj.PredefinedType == "USERDEFINED"
+                                and obj.ObjectType == "GarageVehicleOpening",
+                                "identify a clear vehicle opening survey",
+                            )
+                            opening = box(obj, scale, context)
+                            require(
+                                opening[2] == base, "opening must share the floor datum"
+                            )
+                            heights[key] = opening[6]
+                        error = a["doorErrorUm"]
+                        require(
+                            type(error) is int and error >= 0,
+                            "supply door height uncertainty",
+                        )
+                        m["doorHeightsUm"] = [int(h) for h in heights.values()]
+                        m["doorErrorUm"] = error + int(
+                            any(int(h) != h for h in heights.values())
+                        )
+                        detail["doorsUm"] = {k: str(v) for k, v in heights.items()}
+                gap = low - base
+                error = a["gapErrorUm"]
+                require(
+                    gap >= 0 and type(error) is int and error >= 0,
+                    "verify elevation order and clearance error",
+                )
+                detail.update(baseUm=str(base), lowUm=str(low))
+                m.update(gapUm=int(gap), gapErrorUm=error + int(int(gap) != gap))
+            except (KeyError, ValueError, TypeError, AttributeError, IndexError) as exc:
+                detail["problem"] = str(exc)
+                f["coverageConfirmed"] = False
+            facts.append(f)
+    return facts, details
+
+
 def ceiling_zones(deck, ids, products, boxes):
     """Clip horizontal ceiling rectangles to the deck. Require an exact partition."""
     x, y, z, t, w, d, h = deck
@@ -2662,6 +2849,16 @@ def extract(path, assertions):
     )
     facts.extend(residential)
     facts.extend(loft_ladder_facts(lofts, residential, by_id, boxes, loft_details))
+    elevations, elevation_details = appliance_elevations(
+        assertions.get("applianceElevations", {}),
+        by_id,
+        boxes,
+        scale,
+        context,
+        confirmed,
+        items,
+    )
+    facts.extend(elevations)
     service, service_details = appliance_service(
         assertions.get("applianceService", {}),
         by_id,
@@ -2761,6 +2958,7 @@ def extract(path, assertions):
         },
         "escapeRooms": escape_details,
         "sleepingLofts": loft_details,
+        "applianceElevations": elevation_details,
         "applianceService": service_details,
         "applianceRoutes": route_details,
         "applianceOpenings": aperture_details,

@@ -98,4 +98,40 @@ theorem no_footprint (rs : List Footprint) (side error : Nat)
     (fits_one_footprint rs _ (by omega)).mpr ⟨r, hr, by omega, by omega⟩
   omega
 
+/-! 2025 OMSC §§304.3, 304.6–7, 304.10. Gap and survey errors are in µm.
+Manufacturer minimum is a documented clearance above the same floor datum. -/
+structure Mounting where
+  kind : Option String := none
+  datumConfirmed : Option Bool := none
+  gapUm : Option Nat := none
+  gapErrorUm : Option Nat := none
+  vaporResistantListing : Option Bool := none
+  sourcesConfirmed : Option Bool := none
+  impactException : Option Bool := none
+  vehicleBelow : Option Bool := none
+  doorsConfirmed : Option Bool := none
+  doorHeightsUm : Option (List Nat) := none
+  doorErrorUm : Option Nat := none
+  manufacturerMinimumUm : Option Nat := none
+  instructionsConfirmed : Option Bool := none
+  supportConfirmed : Option Bool := none
+  materialConfirmed : Option Bool := none
+  deriving FromJson, ToJson
+
+def garageBase (si : Bool) : Nat := if si then 2438000 else 2438400
+def doorMargin (si : Bool) : Nat := if si then 305000 else 304800
+
+def overhead (si : Bool) (manufacturer : Nat) (doors : List Nat) : Nat :=
+  max (garageBase si) (max manufacturer (doors.max?.getD 0 + doorMargin si))
+
+theorem overhead_bounds (si : Bool) (m h err : Nat) (ds : List Nat)
+    (ok : overhead si m ds + err ≤ h) :
+    garageBase si + err ≤ h ∧ m + err ≤ h ∧ ∀ d ∈ ds, d + doorMargin si + err ≤ h := by
+  unfold overhead at ok
+  refine ⟨by omega, by omega, ?_⟩
+  intro d hd
+  have bound : d ≤ ds.max?.getD 0 := by
+    exact List.le_max?_getD_of_mem hd
+  omega
+
 end Oregon.Building.Access

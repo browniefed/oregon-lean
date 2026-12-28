@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "sha256": "f8b29073d5bc725e45eda53b75b20fc88e622aaeaf676f24fdcb725ffd12e1c6",
+  "coverageConfirmed": true,
+  "disciplines": [
+    "architecture",
+    "structure",
+    "electrical",
+    "mechanical",
+    "plumbing",
+    "fire"
+  ],
+  "equipment": {
+    "0000000000000000000020": {
+      "source": "Synthetic equipment plan",
+      "edition": "2025 OMSC",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "face": "+Y",
+      "stripConfirmed": true,
+      "probeUm": 2000000,
+      "uncertainty": 1000
+    },
+    "0000000000000000000060": {
+      "source": "Synthetic equipment plan",
+      "edition": "2025 OMSC",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "face": "+Y",
+      "stripConfirmed": true,
+      "probeUm": 2000000,
+      "uncertainty": 1000
+    },
+    "0000000000000000000090": {
+      "source": "Synthetic equipment plan",
+      "edition": "2025 OMSC",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "face": "+Y",
+      "stripConfirmed": true,
+      "probeUm": 2000000,
+      "uncertainty": 1000
+    }
+  },
+  "applianceElevations": {
+    "0000000000000000000020": {
+      "garageHeight": {
+        "edition": "2025 OMSC",
+        "unitBasis": "SI",
+        "scopeConfirmed": true,
+        "exceptionsCleared": true,
+        "datumConfirmed": true,
+        "source": "Synthetic installation schedule",
+        "gapErrorUm": 0,
+        "datum": "0000000000000000000030",
+        "kind": "public",
+        "impactException": false,
+        "vehicleBelow": true,
+        "doorErrorUm": 2000,
+        "doors": [
+          "0000000000000000000040",
+          "0000000000000000000050"
+        ],
+        "doorsConfirmed": true,
+        "instructionsConfirmed": true,
+        "manufacturerMinimumUm": 2850000
+      }
+    },
+    "0000000000000000000060": {
+      "ignitionHeight": {
+        "edition": "2025 OMSC",
+        "unitBasis": "SI",
+        "scopeConfirmed": true,
+        "exceptionsCleared": true,
+        "datumConfirmed": true,
+        "source": "Synthetic installation schedule",
+        "gapErrorUm": 0,
+        "datum": "0000000000000000000030",
+        "kind": "repair",
+        "sourcesConfirmed": true,
+        "sources": [
+          "0000000000000000000070",
+          "0000000000000000000080"
+        ],
+        "vaporResistantListing": false
+      }
+    },
+    "0000000000000000000090": {
+      "applianceGrade": {
+        "edition": "2025 OMSC",
+        "unitBasis": "SI",
+        "scopeConfirmed": true,
+        "exceptionsCleared": true,
+        "datumConfirmed": true,
+        "source": "Synthetic installation schedule",
+        "gapErrorUm": 0,
+        "datum": "0000000000000000000110",
+        "kind": "pad",
+        "pad": "0000000000000000000100",
+        "supportConfirmed": true,
+        "instructionsConfirmed": true,
+        "levelConfirmed": true,
+        "materialConfirmed": true
+      }
+    }
+  }
+}

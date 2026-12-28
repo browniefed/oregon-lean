@@ -232,6 +232,9 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | applianceDepth | 2025 OMSC | Control-side service depth | um |
 | applianceWidth | 2025 OMSC | Control-side service width | um |
 | applianceRouteWidth | 2025 OMSC | Continuous clear passage width | um |
+| ignitionHeight | 2025 OMSC | Lowest verified ignition source relative to the floor | um |
+| garageHeight | 2025 OMSC | Bottom of a vehicle-area appliance relative to the floor | um |
+| applianceGrade | 2025 OMSC | Support top or suspended appliance base above grade | um |
 | applianceService | 2025 OMSC | Largest clear square at one verified service point | um |
 | applianceRouteHeight | 2025 OMSC | Headroom over the surveyed passage | um |
 | applianceRouteLength | 2025 OMSC | Centerline length for attics and underfloor passages | um |
@@ -280,6 +283,17 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | energyCredits | 2025 OEESC | Single-use table row selected by `useType` and `climateZone` | credits |
 | gravityLoad | 2025 OSSC (April 2026) | Proposed design gravity force on one existing element | N |
 | roofLayerWeight | 2025 OSSC (April 2026) | Second covering weight, exception cap only | milli-lb/ft2 |
+
+For [installation heights](Oregon/Building/README.md#appliance-installation-heights)
+supply a `mounting` object containing `gapUm`, `gapErrorUm`, `datumConfirmed`,
+`kind` and branch evidence. Keep `unitBasis` and any `levelConfirmed` at
+the top level. The overhead vehicle branch also needs `doorHeightsUm`
+and `doorErrorUm`. The private `spec.overhead` identifies a controlling
+constraint and separates the two error bounds. The combined comparison
+uses their sum. Lean derives the measurement and uncertainty from `mounting`.
+For IFC, the [example manifest](tools/fixtures/building/mounting.json) uses
+flat entries per equipment ID and rule. The adapter builds `mounting` from
+the named objects and documented assertions.
 
 For [appliance service footprints](Oregon/Building/README.md#appliance-service-footprints)
 supply `serviceRects` as a nonempty list of paired `widthUm` and `depthUm`

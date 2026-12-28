@@ -825,6 +825,121 @@ class Building(unittest.TestCase):
         )["findings"][0]
         self.assertEqual(report["change"], "Increase by 0.01412 mm")
 
+    def test_installation_heights(self):
+        base = {
+            "subject": "AHU",
+            "evidenceRef": "installation review",
+            "edition": "2025 OMSC",
+            "scopeConfirmed": True,
+            "coverageConfirmed": True,
+            "exceptionsCleared": True,
+            "unit": "um",
+            "levelConfirmed": True,
+            "measured": 1,
+            "uncertainty": 1234,
+        }
+        public = {"kind": "public", "impactException": False, "vehicleBelow": False}
+        private = {"kind": "private", "impactException": False}
+        over = dict(
+            public,
+            vehicleBelow=True,
+            doorsConfirmed=True,
+            doorHeightsUm=[2800000, 2200000],
+            doorErrorUm=0,
+            instructionsConfirmed=True,
+            manufacturerMinimumUm=2700000,
+        )
+        ign = {
+            "kind": "repair",
+            "vaporResistantListing": False,
+            "sourcesConfirmed": True,
+        }
+        pad = {
+            "kind": "pad",
+            "instructionsConfirmed": True,
+            "supportConfirmed": True,
+            "materialConfirmed": True,
+        }
+        suspended = {
+            "kind": "suspended",
+            "instructionsConfirmed": True,
+            "supportConfirmed": True,
+        }
+        checks = []
+
+        def add(rule, m, gap, status, basis="SI", error=0, **flags):
+            settings = {"gapUm": gap, "gapErrorUm": error, "datumConfirmed": True, **m}
+            f = dict(base, rule=rule, mounting=settings, unitBasis=basis)
+            f.update(flags)
+            checks.append((f, status))
+
+        for rule, m, si, us in [
+            ("garageHeight", public, 2438000, 2438400),
+            ("garageHeight", private, 1829000, 1828800),
+            ("garageHeight", over, 3105000, 3104800),
+            (
+                "garageHeight",
+                dict(over, manufacturerMinimumUm=3200000),
+                3200000,
+                3200000,
+            ),
+            (
+                "garageHeight",
+                dict(over, doorHeightsUm=[1800000], manufacturerMinimumUm=0),
+                2438000,
+                2438400,
+            ),
+            ("ignitionHeight", ign, 457000, 457200),
+            ("applianceGrade", pad, 76000, 76200),
+            ("applianceGrade", suspended, 152000, 152400),
+        ]:
+            for basis, limit in [("SI", si), ("US", us)]:
+                for delta, error, status in [
+                    (-1, 0, FAIL),
+                    (0, 0, MET),
+                    (0, 1, REVIEW),
+                    (1, 1, MET),
+                ]:
+                    add(rule, m, limit + delta, status, basis, error)
+            add(rule, dict(m, datumConfirmed=False), si, MISSING)
+            add(rule, m, si, REVIEW, "invalid")
+        for key in (
+            "doorsConfirmed",
+            "doorErrorUm",
+            "instructionsConfirmed",
+            "manufacturerMinimumUm",
+            "doorHeightsUm",
+            "impactException",
+            "vehicleBelow",
+        ):
+            add("garageHeight", dict(over, **{key: None}), 4000000, MISSING)
+        for ds in [[], [1000000, 0]]:
+            add("garageHeight", dict(over, doorHeightsUm=ds), 4000000, MISSING)
+        add("garageHeight", dict(over, doorErrorUm=1000), 3106000, REVIEW, error=1)
+        add("garageHeight", dict(over, doorErrorUm=1000), 3106001, MET, error=1)
+        add("garageHeight", dict(public, impactException=True), 0, REVIEW)
+        add("garageHeight", dict(public, kind="PRIVATE_SENTINEL"), 0, REVIEW)
+        add("ignitionHeight", dict(ign, vaporResistantListing=True), 0, "inapplicable")
+        add("ignitionHeight", dict(ign, vaporResistantListing=None), 0, MISSING)
+        add("ignitionHeight", dict(ign, sourcesConfirmed=False), 457000, MISSING)
+        add("applianceGrade", pad, 76000, MISSING, levelConfirmed=False)
+        add("applianceGrade", dict(pad, materialConfirmed=False), 76000, MISSING)
+        add("applianceGrade", dict(suspended, supportConfirmed=False), 152000, MISSING)
+        add(
+            "applianceGrade",
+            dict(suspended, instructionsConfirmed=False),
+            152000,
+            MISSING,
+        )
+        results = query({"action": "building", "facts": [f for f, _ in checks]})[
+            "findings"
+        ]
+        for (f, status), result in zip(checks, results):
+            self.assertEqual(result["status"], status, f)
+            if status == "inapplicable" or status == MISSING:
+                self.assertIsNone(result["measured"])
+                self.assertIsNone(result["spec"]["limit"])
+
     def test_appliance_service(self):
         rect = {"widthUm": 762000, "depthUm": 762000}
         base = {
@@ -1524,7 +1639,7 @@ class Building(unittest.TestCase):
             registry = [
                 row for row in csv.DictReader(f) if row["status"] == "experimental"
             ]
-        self.assertEqual(len(registry), 65)
+        self.assertEqual(len(registry), 68)
         self.assertEqual(set(ADVICE), {r["rule"] for r in registry})
         examples = [{"rule": row["rule"], "subject": "inventory"} for row in registry]
         result = query({"action": "building", "facts": examples})
@@ -1887,6 +2002,70 @@ class IFC(unittest.TestCase):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
         self.path = Path(folder.name) / "example.ifc"
+
+    def test_ifc_installations(self):
+        path = DATA / "mounting.ifc"
+        self.manifest = json.loads(path.with_suffix(".json").read_text())
+        src = path.read_text()
+        group = self.manifest["applianceElevations"]
+        garage = group[HVAC]["garageHeight"]
+        garage.update(gapUm=9999999, source="PRIVATE_SENTINEL", doorHeightsUm=[1])
+        report = review(path, self.manifest, findings_only=True)
+        for token in (
+            "PRIVATE_SENTINEL",
+            HVAC,
+            "AHU",
+            "GarageVehicleOpening",
+            "applianceElevations",
+        ):
+            self.assertNotIn(token, json.dumps(report))
+        overhead, ignition, pad = report["findings"][-3:]
+        self.assertEqual(overhead["status"], FAIL)
+        self.assertIn("tallest", overhead["why"])
+        self.assertEqual(overhead["target"], "3057 mm")
+        self.assertEqual(overhead["change"], "Increase by 57 mm")
+        self.assertEqual(ignition["status"], MET)
+        self.assertEqual(pad["status"], MET)
+        facts, ev = extract(path, self.manifest)
+        self.assertEqual(facts[-3]["mounting"]["doorHeightsUm"], [2350000, 2750000])
+        self.assertEqual(facts[-2]["mounting"]["gapUm"], 457000)
+        self.assertEqual(facts[-1]["mounting"]["gapUm"], 80000)
+        self.assertEqual(
+            ev["applianceElevations"][HVAC]["garageHeight"]["lowUm"], "3000000"
+        )
+        checks = []
+
+        def check(text, index, status):
+            f = self.changed(text)[0][index]
+            checks.append((f, status))
+            return f
+
+        check(src.replace("4000.,0.,3000.", "4000.,0.,3057."), -3, MET)
+        check(src.replace("4000.,0.,3000.", "4000.,0.,3056."), -3, REVIEW)
+        gap = check(src.replace("2750.);", "2750.0001);"), -3, FAIL)
+        self.assertEqual(gap["mounting"]["doorErrorUm"], 2001)
+        check(src.replace("4500.,-5000.,0.", "4500.,-5000.,1."), -3, MISSING)
+        check(src.replace("-4000.,0.,457.", "-4000.,0.,456."), -2, FAIL)
+        check(src.replace("-4000.,0.,457.", "-3000.,0.,457."), -2, MISSING)
+        check(src.replace("15000.,0.,80.", "15000.,0.,81."), -1, MISSING)
+        check(src.replace("1700.,1700.", "900.,900."), -1, MISSING)
+        check(src.replace("15000.,0.,0.", "15000.,0.,5."), -1, MISSING)
+        taller = garage["doors"].pop()
+        check(src, -3, MISSING)
+        garage["doors"].append(taller)
+        sources = group[str(60).zfill(22)]["ignitionHeight"]["sources"]
+        lower = sources.pop()
+        check(src, -2, MISSING)
+        sources.append(lower)
+        garage["doors"] *= 2
+        check(src, -3, MISSING)
+        outdoor = group[str(90).zfill(22)]["applianceGrade"]
+        outdoor.update(kind="suspended")
+        del outdoor["pad"]
+        suspended = src.replace("15000.,0.,80.", "15000.,0.,152.")
+        check(suspended, -1, MET)
+        check(suspended.replace("152.", "151."), -1, FAIL)
+        self.assertEqual(statuses([f for f, _ in checks]), [s for _, s in checks])
 
     def test_ifc_service_profile(self):
         path = DATA / "service-area.ifc"

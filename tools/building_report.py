@@ -47,6 +47,9 @@ ADVICE = {
     "highVoltageLighting": "Review lighting coverage and safe maintenance access. Verify the floor average again.",
     "applianceOpeningShort": "Increase the smaller clear opening dimension and check the complete removal path.",
     "applianceOpeningLong": "Increase the larger clear opening dimension and verify removal fit.",
+    "garageHeight": "Review a higher mounting position or a different vehicle path. Recheck the tallest opening, impact protection and manufacturer requirements.",
+    "ignitionHeight": "Review raising or relocating the appliance. Verify the lowest ignition source and the equipment listing.",
+    "applianceGrade": "Review raising the approved support or suspension. Recheck drainage, anchorage and installation instructions.",
     "applianceService": "Clear or extend the same level footprint in both directions at the service point. Verify the usable floor and recheck the working volume.",
     "atticFloorWidth": "Review the continuous deck width and its support along the attic passage.",
     "underfloorLining": "Review both wall tops against adjoining grade and verify lateral support with the designer.",
@@ -138,7 +141,14 @@ def explain(finding, item, sources, facts):
             "pdxGateMotion",
         )
         or rule.startswith(("loft", "applianceRoute", "applianceOpening"))
-        or rule in ("atticFloorWidth", "underfloorLining")
+        or rule
+        in (
+            "atticFloorWidth",
+            "underfloorLining",
+            "ignitionHeight",
+            "applianceGrade",
+            "garageHeight",
+        )
     ):
         result["basis"] = {"US": "US customary", "SI": "SI"}[facts["unitBasis"]]
     value, error = finding["measured"], finding["uncertainty"]
@@ -149,6 +159,21 @@ def explain(finding, item, sources, facts):
             f"The proposed load of {value} ± {error} N stays within the 5% increase "
             "even at the lowest supported existing load. Capacity needs a separate check."
         )
+    elif rule == "garageHeight" and "overhead" in spec:
+        overhead = spec["overhead"]
+        basis = {
+            "floor": "garage floor minimum",
+            "manufacturer": "manufacturer clearance",
+            "opening": "tallest vehicle opening plus its required margin",
+        }[overhead["basis"]]
+        result["why"] = (
+            f'The appliance is {quantity(value,unit)} above the floor (±{quantity(overhead["gapErrorUm"],unit)}). '
+            f"The {basis} sets a minimum of {quantity(limit,unit)}. "
+            f'The comparison also allows ±{quantity(overhead["doorErrorUm"],unit)} for door height.'
+        )
+        if failed:
+            result["target"] = quantity(limit + error, unit)
+            result["change"] = "Increase by " + quantity(limit + error - value, unit)
     elif rule == "applianceService":
         result["why"] = (
             f"The largest clear square at the verified service point has sides of {quantity(value,unit)} ± {quantity(error,unit)}. "
