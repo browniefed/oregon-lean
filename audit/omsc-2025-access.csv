@@ -28,15 +28,15 @@ identifier,page,printedPage,topic,rules,gap
 302.4,2,30,Trusses,trussApproval trussLoad,Require design and alteration evidence
 302.5,2,30,Steel framing,coldFormedCut,Check member cuts and reinforcement
 302.5.1,2,30,Steel members,steelAlteration,Verify structural design approval
-303.1,2,30,Location,,Resolve placement and cross-references
-303.2,2,30,Hazards,,Check classification and equipment suitability
-303.3,2,30,Fuel appliances,,Review room connectivity and combustion exceptions
-303.4,2,30,Damage,,Review physical protection for equipment location
-303.5,3,31,Indoor,,Confirm enclosure and use
-303.6,3,31,Weather,,Verify outdoor listing and protection
+303.1,2,30,Location,locationConditions,Resolve placement and cross-references
+303.2,2,30,Hazards,hazardLocation,Check classification and equipment suitability
+303.3,2,30,Fuel appliances,fuelRoom combustionSource,Review room connectivity and combustion exceptions
+303.4,2,30,Damage,damageBarrier,Review physical protection for equipment location
+303.5,3,31,Indoor,enclosureListing,Confirm enclosure and use
+303.6,3,31,Weather,outdoorLocation,Verify outdoor listing and protection
 303.7,3,31,Pit,pitFloor pitSides pitControl pitLining pitSafeguards,Review irregular excavations and engineering evidence
-303.8,3,31,Shaft,,Verify elevator function and applicable exceptions
-303.9,3,31,Care occupancy,,Check group and fireplace conditions
+303.8,3,31,Shaft,shaftIntrusion,Verify all system components and shaft boundaries
+303.9,3,31,Care occupancy,careAppliance,Check group and fireplace conditions
 304.1,3,31,Instructions,,Record listing and applicable installation directions
 304.2,3,31,Conflicts,,Resolve stricter equipment and code constraints
 304.3,3,31,Ignition,ignitionHeight,Confirm hazard or garage use and connected spaces plus listing

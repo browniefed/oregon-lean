@@ -1151,6 +1151,235 @@ EQUIPMENT_FLAGS = {
 }
 
 
+LOCATION_RULES = (
+    "locationConditions",
+    "hazardLocation",
+    "fuelRoom",
+    "combustionSource",
+    "damageBarrier",
+    "enclosureListing",
+    "outdoorLocation",
+    "shaftIntrusion",
+    "careAppliance",
+)
+
+
+def location_probe(space, region, obj, boxes):
+    """Signed distances to the six room planes. Lean checks the error band."""
+    x, y, z, w, d, h = local_box(region, boxes[obj.GlobalId])
+    width, depth, height = region[4:]
+    margin = min((width - w) / 2 - abs(x), (depth - d) / 2 - abs(y), z, height - z - h)
+    overlap = min((width + w) / 2 - abs(x), (depth + d) / 2 - abs(y), z + h, height - z)
+    links = obj.ContainedInStructure
+    require(len(links) <= 1, "ambiguous spatial containment")
+    return {
+        "marginUm": int(margin),
+        "overlapUm": int(overlap),
+        "assigned": any(link.RelatingStructure == space for link in links),
+    }, int(margin != int(margin) or overlap != int(overlap))
+
+
+def enclosure_doors(space, region, boxes, refs, trace, error):
+    doors = [
+        r
+        for r in space.BoundedBy
+        if r.RelatedBuildingElement and r.RelatedBuildingElement.is_a("IfcDoor")
+    ]
+    require(
+        isinstance(refs, dict)
+        and sorted(refs) == sorted(r.RelatedBuildingElement.GlobalId for r in doors),
+        "reconcile enclosure door inventory",
+    )
+    records = []
+    for rel in sorted(doors, key=lambda r: r.RelatedBuildingElement.GlobalId):
+        door = rel.RelatedBuildingElement
+        key = door.GlobalId
+        info = trace[key] = {"relationship": rel.GlobalId}
+        x, y, z, w, d, h = local_box(region, boxes[key])
+        width, depth, height = region[4:]
+        # A door must cross a vertical room face, not just share a boundary label.
+        across = (
+            abs(2 * abs(x) - width) + 2 * error <= w
+            and 2 * abs(y) + 2 * error < depth + d
+        )
+        along = (
+            abs(2 * abs(y) - depth) + 2 * error <= d
+            and 2 * abs(x) + 2 * error < width + w
+        )
+        require(
+            rel.PhysicalOrVirtualBoundary == "PHYSICAL"
+            and (across or along)
+            and z + h > error
+            and height - z > error,
+            "verify physical enclosure access",
+        )
+        record, _ = inspection_record(
+            door,
+            "OregonEnclosureDoor",
+            refs[key],
+            dict.fromkeys(("Solid", "WeatherStripped", "ApprovedCloser"), "IfcBoolean"),
+            info,
+        )
+        records.append(record)
+    return records
+
+
+def combustion_intakes(obj, a, detail):
+    """A reviewed upstream link identifies an intake, not the nearest grille."""
+    connections = [
+        rel
+        for rel in (*obj.ConnectedFrom, *obj.ConnectedTo)
+        if rel.Name == "CombustionAirSource"
+    ]
+    ids = a.get("intakes")
+    require(
+        isinstance(ids, list)
+        and len(ids) == len(set(ids))
+        and sorted(ids) == sorted(rel.RelatingElement.GlobalId for rel in connections)
+        and all(
+            rel.RelatedElement == obj and rel.RelatingElement.is_a("IfcAirTerminal")
+            for rel in connections
+        ),
+        "reconcile combustion-air sources",
+    )
+    ordered = sorted(connections, key=lambda rel: rel.RelatingElement.GlobalId)
+    detail["intakes"] = [
+        {"id": rel.RelatingElement.GlobalId, "relationship": rel.GlobalId}
+        for rel in ordered
+    ]
+    return [rel.RelatingElement for rel in ordered]
+
+
+def location_reviews(entries, products, boxes, scale, context, confirmed):
+    facts, details = [], {}
+    if not entries:
+        return facts, details
+    spaces = {k: o for k, o in products.items() if o.is_a("IfcSpace")}
+    fields = dict.fromkeys(
+        (
+            "LocationConditions",
+            "OtherLocationRules",
+            "HazardListed",
+            "HazardApproved",
+            "DirectVent",
+            "DirectAirPath",
+            "ManufacturerAir",
+            "Chapter7Air",
+            "DamageExposure",
+            "ApprovedBarrier",
+            "EnclosureListed",
+            "OutdoorListed",
+            "OutdoorLabeled",
+            "CareVerified",
+        ),
+        "IfcBoolean",
+    )
+    fields.update(Kind="IfcLabel", Fuel="IfcLabel")
+    room_fields = dict.fromkeys(
+        ("Hazardous", "CareCondition", "Dedicated"), "IfcBoolean"
+    )
+    room_fields["RoomUse"] = "IfcLabel"
+    for guid, a in sorted(entries.items()):
+        require(
+            guid in products and products[guid].is_a("IfcDistributionElement"),
+            "identify a mechanical distribution element",
+        )
+        obj = products[guid]
+        detail = details[guid] = {"rooms": {}}
+        complete = False
+        try:
+            record, _ = inspection_record(
+                obj, "OregonLocationReview", a.get("recordRef"), fields, detail
+            )
+            require(
+                not obj.is_a("IfcBoiler") or record.get("kind") == "boiler",
+                "verify boiler classification",
+            )
+            refs = a["spaceRefs"]
+            error = a["boundaryErrorUm"]
+            require(
+                type(error) is int
+                and error >= 0
+                and spaces
+                and isinstance(refs, dict)
+                and spaces.keys() == refs.keys(),
+                "verify room inventory and relative error",
+            )
+            record.update(
+                recordRef=a["recordRef"],
+                recordConfirmed=a.get("recordConfirmed"),
+                rooms=[],
+            )
+            rounding = 0
+            regions = {}
+            for key, space in sorted(spaces.items()):
+                info = detail["rooms"][key] = {}
+                room, _ = inspection_record(
+                    space, "OregonLocationSpace", refs[key], room_fields, info
+                )
+                outdoor = room.get("roomUse") == "outdoor"
+                require(
+                    space.PredefinedType != "GFA"
+                    and not (space.PredefinedType == "INTERNAL" and outdoor)
+                    and not (space.PredefinedType == "EXTERNAL" and not outdoor),
+                    "resolve contradictory or aggregate room classification",
+                )
+                region = regions[key] = box(space, scale, context)
+                room["body"], extra = location_probe(space, region, obj, boxes)
+                rounding = max(rounding, extra)
+                if room.get("dedicated") is True:
+                    info["doors"] = {}
+                    try:
+                        room["doors"] = enclosure_doors(
+                            space,
+                            region,
+                            boxes,
+                            a["doorRefs"][key],
+                            info["doors"],
+                            error,
+                        )
+                    except (
+                        KeyError,
+                        ValueError,
+                        TypeError,
+                        AttributeError,
+                        IndexError,
+                    ) as exc:
+                        info["doorProblem"] = str(exc)
+                record["rooms"].append(room)
+            if a.get("airInventoryConfirmed") is True:
+                try:
+                    sources = combustion_intakes(obj, a, detail)
+                    for key, room in zip(sorted(spaces), record["rooms"]):
+                        room["intakes"] = []
+                        for source in sources:
+                            pair, extra = location_probe(
+                                spaces[key], regions[key], source, boxes
+                            )
+                            room["intakes"].append(pair)
+                            rounding = max(rounding, extra)
+                    record["intakeCount"] = len(sources)
+                except (
+                    KeyError,
+                    ValueError,
+                    TypeError,
+                    AttributeError,
+                    IndexError,
+                ) as exc:
+                    detail["airProblem"] = str(exc)
+            detail["roundingUm"] = rounding
+            record["errorUm"] = error + rounding
+            complete = confirmed and a.get("inventoryConfirmed") is True
+        except (KeyError, ValueError, TypeError, AttributeError, IndexError) as exc:
+            detail["problem"] = str(exc)
+            record = {}
+        for rule in LOCATION_RULES:
+            fact = base_fact(a, guid, rule, "determination", complete)
+            fact["locationReview"] = record
+            facts.append(fact)
+    return facts, details
+
+
 STRUCTURE_RULES = (
     "structureSafety",
     "assemblyProtection",
@@ -2380,7 +2609,7 @@ def mechanical_records(entries, model, products, surveyed):
     return facts, details
 
 
-def hydrogen_local(region, solid):
+def local_box(region, solid):
     x, y, z, t, _, _, _ = region
     ox, oy, oz, ot, w, d, h = solid
     cx, cy = rotate(ox - x, oy - y, -t)
@@ -2398,7 +2627,7 @@ def hydrogen_markers(region, products, boxes, ids, role):
     label = "Exhaust" if role == "exhaust" else role
     for key, solid in boxes.items():
         if key not in ids and products[key].ObjectType == label:
-            x, y, z, w, d, h = hydrogen_local(region, solid)
+            x, y, z, w, d, h = local_box(region, solid)
             require(
                 2 * abs(x) >= region[4] + w
                 or 2 * abs(y) >= region[5] + d
@@ -2447,8 +2676,8 @@ def hydrogen_aperture(region, entry, products, boxes, scale, context, upper):
         products[wall].is_a("IfcWall") and entry.get("exteriorConfirmed") is True,
         "verify exterior wall",
     )
-    x, y, z, w, d, h = hydrogen_local(region, box(obj, scale, context))
-    wx, wy, wz, ww, wd, wh = hydrogen_local(region, boxes[wall])
+    x, y, z, w, d, h = local_box(region, box(obj, scale, context))
+    wx, wy, wz, ww, wd, wh = local_box(region, boxes[wall])
     rw, rd, rh = region[4:]
     if wd > ww:
         x, y, w, d, wx, wy, ww, wd, rw, rd = y, x, d, w, wy, wx, wd, ww, rd, rw
@@ -4605,6 +4834,7 @@ def extract(path, assertions):
         or rooms
         or assertions.get("adaFacilities")
         or assertions.get("adaAisles")
+        or assertions.get("locationReviews")
         or assertions.get("structureReviews")
         or assertions.get("equipmentReviews")
         or assertions.get("mechanicalRecords")
@@ -4738,6 +4968,10 @@ def extract(path, assertions):
         assertions.get("mechanicalRecords", {}), model, by_id, surveyed
     )
     facts.extend(records)
+    locations, location_details = location_reviews(
+        assertions.get("locationReviews", {}), by_id, boxes, scale, context, confirmed
+    )
+    facts.extend(locations)
     structures, structure_details = structure_reviews(
         assertions.get("structureReviews", {}), by_id, boxes, scale, context, confirmed
     )
@@ -4892,6 +5126,7 @@ def extract(path, assertions):
         "sleepingLofts": loft_details,
         "mechanicalRecords": record_details,
         "equipmentReviews": inspection_details,
+        "locationReviews": location_details,
         "structureReviews": structure_details,
         "hydrogenRooms": hydrogen_details,
         "guardSurveys": guard_details,

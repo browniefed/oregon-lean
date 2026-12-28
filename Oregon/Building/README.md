@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 145 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 154 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and five additional checks on supplied facts. | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -1067,6 +1067,121 @@ Set `ratingsConfirmed` only with evidence covering every rung as installed.
 The software compares declared load ratings and performs no capacity analysis.
 Missing ratings leave the geometric comparisons available. Review handholds,
 supports, approach, landing and general egress requirements separately.
+
+### Appliance locations and combustion air
+
+The [2025 OMSC sample, printed pages 30–31](https://shop.iccsafe.org/media/wysiwyg/material/5130L25-Sample.pdf#page=2)
+covers equipment placement and several distinct location checks.
+[Location.lean](Location.lean) compares the surveyed appliance and each
+combustion-air intake with the room inventory. The existing pit checks
+address §303.7 separately. Listings, occupancy, air supply, approvals,
+physical protection and other referenced provisions still need independent
+review. In particular, §303.9 relies on a reviewed §901.4 determination.
+
+Run the [IFC4 example](../../tools/fixtures/building/location.ifc)
+with its [manifest](../../tools/fixtures/building/location.json).
+
+```sh
+dist/ifc-env/bin/python tools/building_ifc.py tools/fixtures/building/location.ifc tools/fixtures/building/location.json --qualitative
+```
+
+The boiler occupies an ordinary closet with an enclosure listing. One
+intake is outside and another draws from a bathroom. The placement passes
+the restricted-room comparison, while the intake check fails. The impact
+protection record also fails. A separate duct crosses into an elevator
+shaft even though its center is outside the shaft. Use `--findings-only`
+to see the one-based failing intake positions. The private trace links
+positions to terminal IDs in ascending GlobalId order.
+
+#### Survey and geometry
+
+* Add a `locationReviews` entry for each surveyed IfcDistributionElement
+  using its GlobalId. Supply the usual edition, source, scope, exception
+  and coverage confirmations. Add `recordRef`, `recordConfirmed`,
+  `inventoryConfirmed`, `spaceRefs` and `boundaryErrorUm`. Include every
+  affected system component to assess shaft intrusion along the route.
+  Each result covers one nominated component.
+* Map every IfcSpace ID in the file to its reviewed record ID in
+  `spaceRefs`. Include shaft volumes and explicit outdoor survey zones.
+  Confirm the complete scope against the coordinated model and site survey.
+  Use a dedicated export if other IfcSpace objects represent overlapping
+  clearance volumes. Resolve any conflicting INTERNAL or EXTERNAL
+  classification. Gross floor area spaces are unsupported.
+  The profile requires upright rectangular extrusions,
+  cardinal rotations and metre or millimetre project units.
+* The adapter transforms each body into each room's local frame. For each
+  axis let the room interval be [a, b] and the body interval be [c, d].
+  `marginUm` is the minimum of c − a and b − d over all axes.
+  `overlapUm` is the minimum of d − a and b − c over all axes.
+  These signed distances are in micrometres. Set `boundaryErrorUm`
+  to an integer upper bound on the relative face errors. Fractional
+  micrometres add one micrometre to the shared bound for rounding.
+* Lean requires one room containing the whole body within the error bound
+  and separation from all others. An explicit spatial assignment to a
+  different room blocks a positive placement determination. Missing
+  volumes, mixed room uses and uncertain assignments need review.
+  Shaft intrusion uses a separate test for positive interior overlap
+  beyond uncertainty. Exact tangency with zero error counts as clear.
+  No room is inferred from a product label or the absence of walls.
+
+#### Installation and space records
+
+Use direct occurrence IfcPropertySet records with one `RecordRef`
+IfcIdentifier matching the private references. Each field uses
+IfcPropertySingleValue without a unit override. Use IfcLabel for
+`Kind`, `Fuel` and `RoomUse`. All observations use IfcBoolean.
+Omit unknowns. A false value records a confirmed negative determination.
+
+On each appliance or component attach `OregonLocationReview`.
+
+| Field | Meaning |
+| --- | --- |
+| `Kind` | `boiler`, `furnace`, `fireplace`, `appliance` for another appliance, or `component` for the shaft check alone |
+| `Fuel` | `none`, `solid` or `other` for other fuel firing |
+| `LocationConditions`, `OtherLocationRules` | Review of listing conditions and other placement provisions |
+| `HazardListed`, `HazardApproved` | Listing and approval specific to the hazardous installation |
+| `DamageExposure`, `ApprovedBarrier` | Exposure and the approved protection actually provided |
+| `EnclosureListed` | Listing for the particular closet or alcove |
+| `OutdoorListed`, `OutdoorLabeled` | Separate outdoor listing and label determinations |
+| `CareVerified` | Review of the applicable care occupancy appliance requirements |
+
+On each space attach `OregonLocationSpace` with a reviewed `RoomUse`
+of `sleeping`, `bathroom`, `toilet`, `storageCloset`, `surgical`,
+`closet`, `alcove`, `ordinary`, `outdoor` or `shaft`. Use `shaft` for
+elevator shafts. Confirm the storage distinction before selecting a closet
+category. Supply `Hazardous`, `CareCondition` (Group I-2, Condition 2)
+and `Dedicated` for the applicable location and enclosure reviews.
+
+#### Air inventory and exceptions
+
+For each fuel-fired appliance include `airInventoryConfirmed` and the
+complete `intakes` list of IfcAirTerminal IDs. Link each terminal as
+RelatingElement to the appliance as RelatedElement with one
+IfcRelConnectsElements named `CombustionAirSource`. This convention
+represents the reviewed source of air. Confirm it by tracing all air
+paths, including indirect supplies and room air. A discharge grille or
+the nearest terminal cannot establish origin. Unresolved sources prevent
+either fuel check from passing.
+
+The appliance record includes the following exception evidence.
+
+* `DirectVent` and `DirectAirPath` cover the vent type and direct routing.
+  Lean also requires every source to be in a reviewed outdoor volume.
+* For solid fuel, `ManufacturerAir` records conformity of the air supply
+  with the manufacturer's instructions.
+* The enclosure path requires `Dedicated` on the host, direct outdoor
+  supply from every source, `Chapter7Air` and a complete door inventory.
+  Supply `doorRefs` keyed by room ID, then by door ID with its review
+  reference. Each door needs a physical IfcRelSpaceBoundary at that
+  enclosure, geometry crossing a vertical boundary and an
+  `OregonEnclosureDoor` record with `Solid`, `WeatherStripped` and
+  `ApprovedCloser`. Verify all access points before confirming coverage.
+
+For a restricted location, one established exception returns
+`inapplicable` for that comparison. A negative finding requires all
+three paths to be ruled out. An unresolved path leaves the issue open.
+The general `exceptionsCleared` flag addresses additional exceptions or
+alternate methods outside those evaluated here.
 
 ### Mechanical alterations to structures
 

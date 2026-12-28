@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "sha256": "f14b2db6bf37e0b75f5d7996877f76c3487eb6ab72ff8d6a88fc557522d2c1bb",
+  "coverageConfirmed": true,
+  "locationReviews": {
+    "0000000000000000000050": {
+      "source": "Synthetic room and intake survey",
+      "edition": "2025 OMSC",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "inventoryConfirmed": true,
+      "recordConfirmed": true,
+      "recordRef": "PRIVATE-50",
+      "spaceRefs": {
+        "0000000000000000000010": "PRIVATE-10",
+        "0000000000000000000020": "PRIVATE-20",
+        "0000000000000000000030": "PRIVATE-30",
+        "0000000000000000000040": "PRIVATE-40"
+      },
+      "doorRefs": {
+        "0000000000000000000010": {
+          "0000000000000000000080": "PRIVATE-80"
+        }
+      },
+      "boundaryErrorUm": 1000,
+      "airInventoryConfirmed": true,
+      "intakes": [
+        "0000000000000000000070",
+        "0000000000000000000060"
+      ]
+    },
+    "0000000000000000000090": {
+      "source": "Synthetic room and intake survey",
+      "edition": "2025 OMSC",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "inventoryConfirmed": true,
+      "recordConfirmed": true,
+      "recordRef": "PRIVATE-90",
+      "spaceRefs": {
+        "0000000000000000000010": "PRIVATE-10",
+        "0000000000000000000020": "PRIVATE-20",
+        "0000000000000000000030": "PRIVATE-30",
+        "0000000000000000000040": "PRIVATE-40"
+      },
+      "doorRefs": {
+        "0000000000000000000010": {
+          "0000000000000000000080": "PRIVATE-80"
+        }
+      },
+      "boundaryErrorUm": 1000
+    }
+  }
+}

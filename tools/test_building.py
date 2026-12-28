@@ -1275,6 +1275,227 @@ class Building(unittest.TestCase):
         )["findings"][0]
         self.assertEqual(report["change"], "Increase by 0.01412 mm")
 
+    def test_location_reviews(self):
+        inside = {"marginUm": 10, "overlapUm": 100}
+        away = {"marginUm": -100, "overlapUm": -10}
+        outside = "inapplicable"
+        cases, expected = [], []
+
+        def add(
+            rule, status, use="ordinary", *, source="outdoor", host=None, **changes
+        ):
+            room = {
+                "roomUse": use,
+                "body": inside,
+                "intakes": [away],
+                "dedicated": False,
+            }
+            room.update(host or {})
+            record = {
+                "recordRef": "PRIVATE-REF",
+                "recordConfirmed": True,
+                "kind": "boiler",
+                "fuel": "other",
+                "directVent": False,
+                "directAirPath": True,
+                "errorUm": 10,
+                "intakeCount": 1,
+                "rooms": [room, {"roomUse": source, "body": away, "intakes": [inside]}],
+            }
+            record.update(changes)
+            cases.append(
+                {
+                    "subject": "PRIVATE-ID",
+                    "evidenceRef": "PRIVATE-SOURCE",
+                    "rule": rule,
+                    "edition": "2025 OMSC",
+                    "scopeConfirmed": True,
+                    "exceptionsCleared": True,
+                    "unit": "determination",
+                    "coverageConfirmed": True,
+                    "measured": 1,
+                    "uncertainty": 0,
+                    "locationReview": record,
+                }
+            )
+            expected.append(status)
+
+        for patch in [
+            {"recordRef": ""},
+            {"recordConfirmed": False},
+            {"errorUm": None},
+            {"rooms": []},
+            {"rooms": [{"roomUse": "shaft"}]},
+        ]:
+            add("shaftIntrusion", MISSING, **patch)
+        add("shaftIntrusion", REVIEW, "PRIVATE-USE")
+        add("shaftIntrusion", MET, source="shaft")
+        add("shaftIntrusion", REVIEW, source="shaft", errorUm=11)
+        for depth, status in [
+            (-10, MET),
+            (-9, REVIEW),
+            (0, REVIEW),
+            (10, REVIEW),
+            (11, FAIL),
+        ]:
+            add(
+                "shaftIntrusion",
+                status,
+                "shaft",
+                host={"body": {"marginUm": -50, "overlapUm": depth}},
+            )
+        add(
+            "outdoorLocation",
+            REVIEW,
+            "outdoor",
+            errorUm=11,
+            outdoorListed=True,
+            outdoorLabeled=True,
+        )
+        add(
+            "outdoorLocation",
+            REVIEW,
+            "outdoor",
+            rooms=[{"roomUse": "outdoor", "body": inside}] * 2,
+        )
+        add("locationConditions", MET, locationConditions=True, otherLocationRules=True)
+        add(
+            "locationConditions",
+            FAIL,
+            locationConditions=False,
+            otherLocationRules=True,
+        )
+        add("locationConditions", MISSING, locationConditions=True)
+        add("hazardLocation", outside, host={"hazardous": False})
+        add("hazardLocation", MISSING)
+        add("damageBarrier", outside, damageExposure=False)
+        add("outdoorLocation", outside)
+        for v, status in [(None, MISSING), (True, MET), (False, FAIL)]:
+            add(
+                "hazardLocation",
+                status,
+                host={"hazardous": True},
+                hazardApproved=True,
+                hazardListed=v,
+            )
+            add(
+                "hazardLocation",
+                status,
+                host={"hazardous": True},
+                hazardApproved=v,
+                hazardListed=True,
+            )
+            add("damageBarrier", status, damageExposure=True, approvedBarrier=v)
+            for use in ["storageCloset", "closet", "alcove"]:
+                for kind in ["boiler", "furnace"]:
+                    add("enclosureListing", status, use, kind=kind, enclosureListed=v)
+            add(
+                "outdoorLocation",
+                status,
+                "outdoor",
+                outdoorListed=True,
+                outdoorLabeled=v,
+            )
+            add(
+                "outdoorLocation",
+                status,
+                "outdoor",
+                outdoorListed=v,
+                outdoorLabeled=True,
+            )
+            add("careAppliance", status, host={"careCondition": True}, careVerified=v)
+            add(
+                "careAppliance",
+                status,
+                host={"careCondition": True},
+                kind="fireplace",
+                fuel="none",
+                careVerified=v,
+                intakeCount=0,
+            )
+        add("careAppliance", outside, host={"careCondition": False})
+        add(
+            "careAppliance",
+            outside,
+            host={"careCondition": True},
+            fuel="none",
+            intakeCount=0,
+        )
+        add("enclosureListing", outside, "alcove", kind="appliance")
+        add("fuelRoom", outside, "sleeping", fuel="none", intakeCount=0)
+        add("fuelRoom", REVIEW, "sleeping", fuel="none")
+        add("fuelRoom", REVIEW, "sleeping", fuel="PRIVATE-FUEL")
+        add("fuelRoom", MISSING, "sleeping", intakeCount=0)
+        add("fuelRoom", MISSING, "sleeping", intakeCount=2)
+        add("combustionSource", MISSING, host={"intakes": None})
+        add("combustionSource", REVIEW, host={"intakes": [inside]})
+        for use in ["sleeping", "bathroom", "toilet", "storageCloset", "surgical"]:
+            add("fuelRoom", FAIL, use)
+            add("combustionSource", MET, use)
+            add("fuelRoom", MET, source=use)
+            add("combustionSource", FAIL, source=use, directVent=True)
+            add("fuelRoom", outside, use, directVent=True)
+            add("fuelRoom", FAIL, use, directVent=True, directAirPath=False)
+            add("fuelRoom", MISSING, use, directVent=None)
+            add("fuelRoom", MISSING, use, directVent=True, directAirPath=None)
+            add(
+                "combustionSource",
+                outside,
+                source=use,
+                fuel="solid",
+                manufacturerAir=True,
+            )
+            add("combustionSource", MISSING, source=use, fuel="solid")
+            add(
+                "combustionSource",
+                FAIL,
+                source=use,
+                fuel="solid",
+                manufacturerAir=False,
+            )
+        good = {"solid": True, "weatherStripped": True, "approvedCloser": True}
+        for doors, status in [(None, MISSING), ([], MISSING), ([good, good], outside)]:
+            add(
+                "fuelRoom",
+                status,
+                "sleeping",
+                host={"dedicated": True, "doors": doors},
+                chapter7Air=True,
+            )
+        for key in good:
+            for v, status in [(None, MISSING), (False, FAIL)]:
+                add(
+                    "fuelRoom",
+                    status,
+                    "sleeping",
+                    chapter7Air=True,
+                    host={"dedicated": True, "doors": [good, {**good, key: v}]},
+                )
+        add(
+            "fuelRoom",
+            FAIL,
+            "sleeping",
+            chapter7Air=False,
+            host={"dedicated": True, "doors": [good]},
+        )
+        add(
+            "fuelRoom",
+            FAIL,
+            "sleeping",
+            source="ordinary",
+            chapter7Air=True,
+            host={"dedicated": True, "doors": [good]},
+        )
+        for action in ("buildingReport", "buildingNotice"):
+            rows = query({"action": action, "facts": cases})["findings"]
+            self.assertEqual([row["status"] for row in rows], expected)
+            encoded = json.dumps(rows)
+            self.assertNotIn("PRIVATE", encoded)
+            if action == "buildingNotice":
+                self.assertNotRegex(encoded, "failedIntakes|marginUm|overlapUm")
+            else:
+                self.assertIn('"failedIntakes": [1]', encoded)
+
     def test_structure_reviews(self):
         facts, expected = [], []
         outside = "inapplicable"
@@ -3442,7 +3663,7 @@ class Building(unittest.TestCase):
             registry = [
                 row for row in csv.DictReader(f) if row["status"] == "experimental"
             ]
-        self.assertEqual(len(registry), 145)
+        self.assertEqual(len(registry), 154)
         self.assertEqual(set(ADVICE), {r["rule"] for r in registry})
         examples = [{"rule": row["rule"], "subject": "inventory"} for row in registry]
         result = query({"action": "building", "facts": examples})
@@ -3886,6 +4107,112 @@ class IFC(unittest.TestCase):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
         self.path = Path(folder.name) / "example.ifc"
+
+    def test_ifc_location_reviews(self):
+        path = DATA / "location.ifc"
+        src = path.read_text()
+        self.manifest = json.loads(path.with_suffix(".json").read_text())
+        boiler, duct = self.manifest["locationReviews"].values()
+        facts, detail = self.changed(src)
+        outside = "inapplicable"
+        expected = (
+            [MET, outside, MET, FAIL, FAIL, MET, outside, MET, outside]
+            + [outside] * 7
+            + [FAIL, outside]
+        )
+        self.assertEqual(len(facts), len(expected))
+        self.assertEqual(
+            facts[2]["locationReview"]["rooms"][0]["body"]["marginUm"], 200000
+        )
+        self.assertEqual(
+            facts[16]["locationReview"]["rooms"][3]["body"]["overlapUm"], 50000
+        )
+        intake_ids = detail["locationReviews"][str(50).zfill(22)]["intakes"]
+        self.assertEqual([r["id"] for r in intake_ids], sorted(boiler["intakes"]))
+        for qualitative in (False, True):
+            rows = review(
+                path,
+                self.manifest,
+                findings_only=not qualitative,
+                qualitative=qualitative,
+            )["findings"]
+            self.assertEqual([r["status"] for r in rows], expected)
+            self.assertEqual(rows[3]["citation"], "303.3")
+            self.assertTrue(rows[3]["source"].endswith("#page=2"))
+            self.assertTrue(rows[16]["source"].endswith("#page=3"))
+            self.assertNotRegex(
+                json.dumps(rows), r"PRIVATE|000000000000|Synthetic room|50000"
+            )
+            if qualitative:
+                self.assertNotIn("failedIntakes", json.dumps(rows))
+            else:
+                self.assertEqual(rows[3]["failedIntakes"], [1])
+
+        def check(text, index, status):
+            facts.append(self.changed(text)[0][index])
+            expected.append(status)
+
+        # One outdoor intake cannot excuse a second source inside a bathroom.
+        direct = src.replace(
+            "'DirectVent',$,IFCBOOLEAN(.F.)", "'DirectVent',$,IFCBOOLEAN(.T.)"
+        )
+        check(direct, 3, FAIL)
+        check(src.replace("#60,#50);", "#50,#60);"), 3, MISSING)
+        check(src.replace("#60,#50);", "#70,#50);"), 3, MISSING)
+        check(src.replace("5000.,200.,2000.", "6500.,200.,2000."), 3, REVIEW)
+        check(src.replace("5000.,200.,2000.", "8500.,200.,2000."), 3, REVIEW)
+        check(src.replace("5000.,200.,2000.", "9000.,200.,2000."), 3, MET)
+        check(src.replace("(#50),#10);", "(#50),#20);"), 2, REVIEW)
+        check(src.replace("(5000.,0.,0.)", "(0.,0.,0.)"), 2, REVIEW)
+        check(src.replace("PRIVATE-20", "PRIVATE-21"), 3, MISSING)
+        check(
+            src.replace("#31,$,.ELEMENT.,.NOTDEFINED.", "#31,$,.ELEMENT.,.INTERNAL."),
+            3,
+            MISSING,
+        )
+        check(
+            src.replace("#21,$,.ELEMENT.,.NOTDEFINED.", "#21,$,.ELEMENT.,.EXTERNAL."),
+            3,
+            MISSING,
+        )
+        check(
+            src.replace("#31,$,.ELEMENT.,.NOTDEFINED.", "#31,$,.ELEMENT.,.EXTERNAL."),
+            3,
+            FAIL,
+        )
+        check(src.replace("IFCLABEL('boiler')", "IFCLABEL('component')"), 2, MISSING)
+        check(src.replace("IFCLABEL('closet')", "IFCLABEL('mystery')"), 2, REVIEW)
+        check(src.replace("13450.,0.,2400.", "13401.,0.,2400."), 16, REVIEW)
+        check(src.replace("13450.,0.,2400.", "13399.,0.,2400."), 16, MET)
+        check(src.replace("13450.,0.,2400.", "13402.,0.,2400."), 16, FAIL)
+        fractional = src.replace("13450.,0.,2400.", "13401.0005,0.,2400.")
+        check(fractional, 16, REVIEW)
+        self.assertEqual(facts[-1]["locationReview"]["errorUm"], 1001)
+        enclosed = src.replace("IFCLABEL('closet')", "IFCLABEL('sleeping')").replace(
+            "5000.,200.,2000.", "9000.,200.,2000."
+        )
+        check(enclosed, 2, outside)
+        check(
+            enclosed.replace(
+                "'ApprovedCloser',$,IFCBOOLEAN(.T.)",
+                "'ApprovedCloser',$,IFCBOOLEAN(.F.)",
+            ),
+            2,
+            FAIL,
+        )
+        check(enclosed.replace(".PHYSICAL.", ".VIRTUAL."), 2, MISSING)
+        check(enclosed.replace("0.,1500.,0.", "0.,1100.,0."), 2, MISSING)
+        check(enclosed.replace("PRIVATE-80", "PRIVATE-81"), 2, MISSING)
+        boiler["intakes"].pop()
+        check(src, 3, MISSING)
+        check(src, 5, MET)
+        boiler["airInventoryConfirmed"] = False
+        check(src, 3, MISSING)
+        boiler["inventoryConfirmed"] = False
+        check(src, 4, MISSING)
+        duct["spaceRefs"].pop(str(40).zfill(22))
+        check(src, 16, MISSING)
+        self.assertEqual(statuses(facts), expected)
 
     def test_ifc_structure_reviews(self):
         path = DATA / "structure.ifc"

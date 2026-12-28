@@ -311,6 +311,15 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | loftHeadroom | 2023 ORSC | Least finished height above the sleeping loft | um |
 | loftBelow | 2023 ORSC | Least clear height below the loft floor assembly | um |
 | loftRoomShare | 2023 ORSC | Single-loft room area exception | um2 |
+| locationConditions | 2025 OMSC | Review of placement conditions in the listing and other applicable provisions | determination |
+| hazardLocation | 2025 OMSC | Listing and approval for the specific hazardous installation | determination |
+| fuelRoom | 2025 OMSC | Fuel-fired appliance placement and documented combustion exceptions | determination |
+| combustionSource | 2025 OMSC | Room of origin for every identified combustion-air intake | determination |
+| damageBarrier | 2025 OMSC | Approved physical protection at exposed appliance locations | determination |
+| enclosureListing | 2025 OMSC | Listing for a furnace or boiler in a closet or alcove | determination |
+| outdoorLocation | 2025 OMSC | Listing and label for outdoor appliance installation | determination |
+| shaftIntrusion | 2025 OMSC | Mechanical component overlap with inventoried elevator shaft volumes | determination |
+| careAppliance | 2025 OMSC | Fuel-burning appliance or fireplace review in the applicable care occupancy | determination |
 | structureSafety | 2025 OMSC | Structural integrity and final condition after mechanical work | determination |
 | assemblyProtection | 2025 OMSC | Protection review of mechanical penetrations in applicable assemblies | determination |
 | woodAlteration | 2025 OMSC | Wood framing alteration review against the building code | determination |
@@ -538,6 +547,17 @@ the same loft scope and a top-level `ladder` object with `complete`,
 `angleErrorMilliDegrees`. For load capacity add `ratings` in the same rung
 order, `ratingUnit` (`g` or `milli-lb`) and `ratingsConfirmed`. Lean derives
 the comparison values from the survey.
+
+For [appliance location and combustion air](Oregon/Building/README.md#appliance-locations-and-combustion-air)
+use the [locationReview record](Oregon/Building/Location.lean). Each room
+has one `body` measurement pair and an `intakes` array in the same
+source order across all rooms. The signed values and `errorUm` use
+micrometres. This synthetic boiler is in an ordinary room. Its only
+combustion-air source is inside a bathroom.
+
+```json
+{"action":"buildingReport","facts":[{"rule":"combustionSource","unit":"determination","edition":"2025 OMSC","subject":"Boiler A","evidenceRef":"Synthetic air inventory","scopeConfirmed":true,"exceptionsCleared":true,"coverageConfirmed":true,"locationReview":{"recordRef":"Survey A","recordConfirmed":true,"kind":"boiler","fuel":"other","errorUm":1000,"intakeCount":1,"rooms":[{"roomUse":"ordinary","body":{"marginUm":200000,"overlapUm":800000},"intakes":[{"marginUm":-650000,"overlapUm":-450000}]},{"roomUse":"bathroom","body":{"marginUm":-800000,"overlapUm":-200000},"intakes":[{"marginUm":450000,"overlapUm":650000}]}]}}]}
+```
 
 For [mechanical alterations to structures](Oregon/Building/README.md#mechanical-alterations-to-structures)
 use the [structureReview record](Oregon/Building/Structure.lean). The

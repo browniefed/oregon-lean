@@ -4,6 +4,15 @@ import csv
 from pathlib import Path
 
 ADVICE = {
+    "locationConditions": "Have the designer reconcile the proposed position with the listing and outstanding location requirements.",
+    "hazardLocation": "Review the hazard classification and select a suitable approved installation or relocate the appliance.",
+    "fuelRoom": "Have the designer relocate the appliance or verify a permitted installation with all exception conditions.",
+    "combustionSource": "Have the mechanical designer reroute the intake to an allowed source and verify the entire air supply.",
+    "damageBarrier": "Relocate the appliance away from the exposure or have the designer specify approved protection.",
+    "enclosureListing": "Select equipment listed for the enclosure or move it to a suitable location.",
+    "outdoorLocation": "Verify the outdoor rating and label with the supplier or select an appliance intended for this exposure.",
+    "shaftIntrusion": "Coordinate a route outside the shaft and recheck all affected components.",
+    "careAppliance": "Have the designer review the appliance and fireplace requirements for this occupancy and correct the installation.",
     "structureSafety": "Have a structural engineer assess the affected work and design any necessary reinforcement or repairs.",
     "assemblyProtection": "Have the designer identify a suitable protection system for the assembly and verify its installation.",
     "woodAlteration": "Review the cut with the structural designer and revise the routing or framing detail.",
@@ -154,6 +163,15 @@ ADVICE = {
 # Written for a recipient who can consult the cited edition separately.
 # No interpolation of measurements, private reasons, limits or source excerpts.
 ISSUE = {
+    "locationConditions": "The selected location fails a recorded placement condition.",
+    "hazardLocation": "The hazardous installation lacks the necessary listing or approval.",
+    "fuelRoom": "A fuel-fired appliance occupies a restricted room without a qualifying exception.",
+    "combustionSource": "A combustion-air intake draws from a restricted room without a qualifying exception.",
+    "damageBarrier": "The exposed appliance lacks approved protection against mechanical damage.",
+    "enclosureListing": "The listing does not cover this closet or alcove installation.",
+    "outdoorLocation": "The outdoor installation lacks the required listing or labeling.",
+    "shaftIntrusion": "A mechanical component intrudes into an elevator shaft.",
+    "careAppliance": "The care occupancy appliance review identified a deficiency.",
     "structureSafety": "The installation weakens the structure or leaves it in an unsafe condition.",
     "assemblyProtection": "A mechanical penetration lacks the required assembly protection.",
     "woodAlteration": "The wood framing alteration failed the building code review.",
@@ -572,8 +590,19 @@ def explain(finding, item, sources, facts):
         "trussLoad",
         "coldFormedCut",
         "steelAlteration",
+        "locationConditions",
+        "hazardLocation",
+        "fuelRoom",
+        "combustionSource",
+        "damageBarrier",
+        "enclosureListing",
+        "outdoorLocation",
+        "shaftIntrusion",
+        "careAppliance",
     ]:
         result["why"] = finding["reason"]
+        if rule == "combustionSource" and failed:
+            result["failedIntakes"] = spec["failedIntakes"]
         if rule == "trussLoad":
             reserve = facts["structureReview"]["availableN"]
             result[

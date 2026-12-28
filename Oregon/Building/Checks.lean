@@ -2,6 +2,7 @@ import Lean
 import Oregon.Building.PipeSupport
 import Oregon.Building.Equipment
 import Oregon.Building.Structure
+import Oregon.Building.Location
 import Oregon.Building.Electrical
 import Oregon.Building.Mechanical
 import Oregon.Building.Guard
@@ -29,6 +30,8 @@ inductive Rule where
   | fuelSuitability | fuelConversion | fuelInput
   | vibrationRestraint | repairApproval | windSupport
   | floodProtection | coastalWalls | seismicSupport
+  | locationConditions | hazardLocation | fuelRoom | combustionSource | damageBarrier
+  | enclosureListing | outdoorLocation | shaftIntrusion | careAppliance
   | structureSafety | assemblyProtection | woodAlteration | engineeredWood
   | trussApproval | trussLoad | coldFormedCut | steelAlteration
   | hoodSuppression | gasTestPressure | gasTestDuration | gasTestDrop
@@ -287,6 +290,33 @@ def spec : Rule → Spec
   | .seismicSupport => ⟨"2025 OMSC", "301.18",
     "Design and installation of required seismic supports and anchorage",
     "Independent structural calculations under the building code", "determination", 1, false⟩
+  | .locationConditions => ⟨"2025 OMSC", "303.1",
+    "Review of placement conditions in the listing and other applicable provisions",
+    "Independent review of the listing and referenced requirements", "determination", 1, false⟩
+  | .hazardLocation => ⟨"2025 OMSC", "303.2",
+    "Listing and approval for the specific hazardous installation",
+    "Independent classification of hazards and zoning boundaries", "determination", 1, false⟩
+  | .fuelRoom => ⟨"2025 OMSC", "303.3",
+    "Fuel-fired appliance placement and documented combustion exceptions",
+    "Air sources checked separately and independent validation of exception records", "determination", 1, false⟩
+  | .combustionSource => ⟨"2025 OMSC", "303.3",
+    "Room of origin for every identified combustion-air intake",
+    "Airflow sizing and independent verification of routing or manufacturer directions", "determination", 1, false⟩
+  | .damageBarrier => ⟨"2025 OMSC", "303.4",
+    "Approved physical protection at exposed appliance locations",
+    "Independent impact assessment and barrier design", "determination", 1, false⟩
+  | .enclosureListing => ⟨"2025 OMSC", "303.5",
+    "Listing for a furnace or boiler in a closet or alcove",
+    "Other room restrictions and service clearances", "determination", 1, false⟩
+  | .outdoorLocation => ⟨"2025 OMSC", "303.6",
+    "Listing and label for outdoor appliance installation",
+    "Site loads and protection of associated components", "determination", 1, false⟩
+  | .shaftIntrusion => ⟨"2025 OMSC", "303.8",
+    "Mechanical component overlap with inventoried elevator shaft volumes",
+    "Unmodeled components and nonrectangular shaft geometry", "determination", 1, false⟩
+  | .careAppliance => ⟨"2025 OMSC", "303.9",
+    "Fuel-burning appliance or fireplace review in the applicable care occupancy",
+    "Independent occupancy classification and referenced appliance design", "determination", 1, false⟩
   | .structureSafety => ⟨"2025 OMSC", "302.1",
     "Structural integrity and final condition after mechanical work",
     "Independent load-path analysis and verification of construction", "determination", 1, false⟩
@@ -615,6 +645,7 @@ structure Facts where
   probeUm : Option Nat := none
   adaFacility : Option ADA.Facility := none
   adaBay : Option ADA.Bay := none
+  locationReview : Option Location.Record := none
   structureReview : Option Structure.Record := none
   equipmentReview : Option Equipment.Record := none
   mechanicalRecord : Option MechanicalRecord.Record := none
@@ -1008,6 +1039,40 @@ def adaFacts (f : Facts) : Facts :=
     | .adaSignHeight => b.signErrorUm
     | _ => some 0
   { f with measured := n, uncertainty := e }
+
+def Rule.locationCheck : Rule → Bool
+  | .locationConditions | .hazardLocation | .fuelRoom | .combustionSource | .damageBarrier
+  | .enclosureListing | .outdoorLocation | .shaftIntrusion | .careAppliance => true
+  | _ => false
+
+def locationResult (f : Facts) : Option Equipment.Finding := do
+  let r ← f.locationReview
+  let rooms ← r.rooms
+  let e ← r.errorUm
+  guard (!rooms.isEmpty && rooms.all (fun s => s.body.isSome && s.roomUse.isSome))
+  if !rooms.all Location.Room.known then return .review "Resolve unrecognized room uses."
+  if rooms.any (fun s => s.body.any (fun p => p.marginUm ≥ p.overlapUm)) then
+    return .review "Resolve inconsistent component margins."
+  if f.rule == .shaftIntrusion then return ← r.shaft
+  let kind ← r.kind
+  if kind == "component" then return .outside "Check this system component separately from appliances."
+  if !["boiler", "furnace", "fireplace", "appliance"].contains kind then
+    return .review "Verify the appliance classification."
+  let some host := Location.locate rooms e Location.Room.body |
+    return .review "Verify a unique containing room within the stated uncertainty."
+  match f.rule with
+  | .locationConditions => Location.general r host
+  | .hazardLocation => Location.hazard r host
+  | .fuelRoom | .combustionSource => r.combustion host (f.rule == .combustionSource)
+  | .damageBarrier => Location.damage r host
+  | .enclosureListing => Location.enclosure r host
+  | .outdoorLocation => Location.outdoor r host
+  | .careAppliance => Location.care r host
+  | _ => none
+
+def locationFacts (f : Facts) : Facts :=
+  if !f.rule.locationCheck then f else
+    { f with measured := (locationResult f).bind Equipment.Finding.value, uncertainty := some 0 }
 
 def Rule.structureCheck : Rule → Bool
   | .structureSafety | .assemblyProtection | .woodAlteration | .engineeredWood
@@ -1957,6 +2022,21 @@ def adaStop (f : Facts) : Option (Stop × String) := Id.run do
     return some (.review, "Use values derived from the federal survey.")
   return none
 
+def locationStop (f : Facts) : Option (Stop × String) := Id.run do
+  if !f.rule.locationCheck then return none
+  let some r := f.locationReview | return some (.missing, "Supply the mechanical location review.")
+  if f.coverageConfirmed != some true || r.recordConfirmed != some true ||
+      !r.recordRef.any (fun s => !s.trimAscii.isEmpty) then
+    return some (.missing, "Confirm the record and complete inventory of locations.")
+  match locationResult f with
+  | none => return some (.missing, "Complete the room survey and applicable location or exception evidence.")
+  | some (.outside reason) => return some (.outside, reason)
+  | some (.review reason) => return some (.review, reason)
+  | some result =>
+    if result.value != f.measured || f.uncertainty != some 0 then
+      return some (.review, "Use the location result derived from the survey.")
+    return none
+
 def structureStop (f : Facts) : Option (Stop × String) := Id.run do
   if !f.rule.structureCheck then return none
   let some r := f.structureReview | return some (.missing, "Supply a structural review.")
@@ -2302,6 +2382,7 @@ def preflight (f : Facts) : Option (Stop × String) :=
   else if f.exceptionsCleared != some true then
     some (.review, "Possible exception or alternate method.")
   else if (adaStop f).isSome then adaStop f
+  else if (locationStop f).isSome then locationStop f
   else if (structureStop f).isSome then structureStop f
   else if (equipmentReviewStop f).isSome then equipmentReviewStop f
   else if (recordStop f).isSome then recordStop f
@@ -2430,10 +2511,12 @@ def report (facts : Array Facts) : Except String Json := do
   let findings := facts.map fun f =>
     let f := serviceFacts (escapeFacts (fireFacts (loftFacts (passageFacts f))))
     let f := pipeFacts (equipmentFacts (electricalFacts (adaFacts (recordFacts f))))
-    let f := structureFacts f
+    let f := locationFacts (structureFacts f)
     let f := hydrogenFacts (guardFacts (pitFacts (elevationFacts f)))
     let (status, reason) := evaluate f
-    let reason := if f.rule.structureCheck && (status == conditionMet || status == conditionFailed) then
+    let reason := if f.rule.locationCheck && (status == conditionMet || status == conditionFailed) then
+      ((locationResult f).map Equipment.Finding.reason).getD reason
+    else if f.rule.structureCheck && (status == conditionMet || status == conditionFailed) then
       ((structureResult f).map Equipment.Finding.reason).getD reason
     else if f.rule.equipmentCheck && (status == conditionMet || status == conditionFailed) then
       ((equipmentResult f).map Equipment.Finding.reason).getD reason
@@ -2443,7 +2526,7 @@ def report (facts : Array Facts) : Except String Json := do
       toJson (spec f.rule) else toJson (selectedSpec f)
     let hideSurvey := (f.rule.pipeCheck || f.rule == Rule.applianceService || f.rule.elevation ||
       f.rule.pitCheck || f.rule.guardCheck || f.rule.hydrogenCheck || f.rule.recordCheck ||
-      f.rule.structureCheck || f.rule.equipmentCheck || f.rule.exitDevice || f.rule.lightRecord || f.rule.adaBay || f.rule.adaCountCheck) && (gate f).isSome
+      f.rule.locationCheck || f.rule.structureCheck || f.rule.equipmentCheck || f.rule.exitDevice || f.rule.lightRecord || f.rule.adaBay || f.rule.adaCountCheck) && (gate f).isSome
     let metadata := if hideSurvey || ((f.rule.protection || f.rule.loftCheck || f.rule.pdxFire || f.rule.grade || f.rule == Rule.escapeOpenings) && (gate f).isSome) ||
         (cleanoutStop f).isSome || (f.rule.limited && (specialSpaceStop f).isSome) ||
         (f.rule == Rule.dedicatedHeight && (dedicatedStop f).isSome) ||
@@ -2454,6 +2537,12 @@ def report (facts : Array Facts) : Except String Json := do
         (f.rule == Rule.parkingAisleWidth && f.vanAisle.isNone) ||
         (f.rule.lotCheck && (f.lot.isNone || (parkingStop f).isSome)) then
       metadata.setObjVal! "limit" Json.null else metadata
+    let metadata := if f.rule == Rule.combustionSource && status == conditionFailed then
+      let sources := (f.locationReview.bind Location.Record.sources).getD []
+      let failed := sources.zipIdx.filterMap fun (s : Location.Room × Nat) =>
+        if s.1.roomUse.any Location.restricted then some (s.2 + 1) else none
+      metadata.setObjVal! "failedIntakes" (toJson failed)
+    else metadata
     let metadata := if f.rule == Rule.trussLoad && (gate f).isNone then
       let r := f.structureReview.getD {}
       metadata.setObjVal! "demandN" (toJson (r.addedLoadsN.getD []).sum)
