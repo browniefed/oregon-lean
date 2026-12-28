@@ -31,6 +31,15 @@ amendment rows. Table 1-E can refer to a provision in the body of another
 row and repeats Article 100 for separate definitions. Always read the
 original document with its change markings.
 
+The [NEC working-space inventory](../../audit/nec-2026-working-space.csv)
+covers selected topics from the [local review](SOURCES.md#nec-verification).
+Search for `110.26` to see these alongside Oregon amendment locators.
+Each NEC entry reports a starting PDF ordinal, printed page, source hash,
+related experimental checks and the outstanding work. Multiple entries
+can share a citation. A partial check never closes the entire section.
+Follow the source through any page breaks and read both amendment and
+base-code references.
+
 The [OPSC identifier list](../../audit/opsc-2026-identifiers.txt) records
 numbered entries from the [2026 reader's contents](https://epubs.iapmo.org/2026/OPSC/)
 in order, without chapter prose. Check the identifiers against the printed

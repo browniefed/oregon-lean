@@ -116,6 +116,35 @@ def inventory(request):
             sources[name] = r["source"]
             for identifier, page in locators(name, r["text"]):
                 index.append((area, name, identifier, "source-locator", page))
+    nec = {}
+    if "electrical" in selected:
+        name = "NFPA 70 2026 selected provisions"
+        register = {
+            r["rule"]: r
+            for r in checks
+            if r["discipline"] == "electrical" and r["status"] == "experimental"
+        }
+        source = register["panelDepth"]
+        sources[name] = source["source"]
+        for r in rows("nec-2026-working-space.csv"):
+            rules = r["rules"].split()
+            if set(rules) - register.keys() or not r["gap"]:
+                raise ValueError("Invalid NEC coverage entry")
+            item = (
+                "electrical",
+                name,
+                r["identifier"],
+                "partial" if rules else "review",
+                int(r["page"]),
+            )
+            index.append(item)
+            nec[len(index) - 1] = {
+                "printedPage": r["printedPage"],
+                "topic": r["topic"],
+                "sha256": source["sha256"],
+                "rules": rules,
+                "gap": r["gap"],
+            }
     if "plumbing" in selected:
         raw = (AUDIT / "opsc-2026-identifiers.txt").read_bytes()
         if (
@@ -149,8 +178,13 @@ def inventory(request):
         if not isinstance(prefix, str) or not prefix.strip():
             raise ValueError("Supply a nonempty provision prefix")
         result["locators"] = [
-            dict(zip(("discipline", "source", "identifier", "scope", "page"), item))
-            for item in index
+            {
+                **dict(
+                    zip(("discipline", "source", "identifier", "scope", "page"), item)
+                ),
+                **nec.get(i, {}),
+            }
+            for i, item in enumerate(index)
             if item[2].startswith(prefix)
         ]
     return result

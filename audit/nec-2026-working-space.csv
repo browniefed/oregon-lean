@@ -1,0 +1,24 @@
+identifier,page,printedPage,topic,rules,gap
+90.9,29,70-26,Published units,panelDepth panelWidth panelHeight,Confirm project basis and applicable conversion qualifications
+100,64,70-61,Low-voltage qualification,,Check exposed parts and written authority approval
+100,68,70-65,Voltage to ground,panelDepth panelWidth panelHeight,Confirm grounding configuration and conductor selection
+110.26,73,70-70,Access and egress,,Check simultaneous equipment door positions and remaining passage
+110.26(A),73,70-70,Energized servicing,panelDepth panelWidth panelHeight,Confirm likelihood of energized work and written permissions
+110.26(A)(1),73,70-70,Measurement origin,panelDepth,Confirm enclosure front or opening and review exposed parts separately
+110.26(A)(1),74,70-71,Depth table,panelDepth panelWidth panelHeight,Confirm facing condition and any replacement exception
+110.26(A)(1)(a),73,70-70,Dead-front access,,Verify side and rear servicing needs before reducing space
+110.26(A)(1)(b),74,70-71,Opposing replacement equipment,,Check maintenance controls and personnel authorization
+110.26(A)(2),74,70-71,Front width,panelWidth,Review alternative footprints and limited-access locations
+110.26(A)(2),74,70-71,Panel door motion,,Evaluate doors and hinged panels independently
+110.26(A)(3),74,70-71,Standing clearance,panelHeight,Check permitted projections and dwelling and battery exceptions
+110.26(A)(4),74,70-71,Limited access,,Verify location necessity and special clearance requirements
+110.26(A)(5),74,70-71,Mixed voltage,,Determine when an effective barrier is needed
+110.26(A)(6),74,70-71,Standing surface,,Assess flatness and level across the footprint
+110.26(B),74,70-71,Use of workspace,,Check storage and servicing safeguards
+110.26(C)(1),74,70-71,General access,,Assess entrance and exit suitability
+110.26(C)(2),74,70-71,Large equipment,,Verify device grouping and escape route alternatives
+110.26(C)(3),75,70-72,Personnel doors,,Apply Oregon amendment on Table 1-E page 3 and check hardware
+110.26(D),75,70-72,Indoor illumination,panelLighting,Apply Oregon amendment on Table 1-E page 3 and check automatic controls
+110.26(E),75,70-72,Dedicated space,,Check foreign systems and ceiling or outdoor exceptions
+110.26(F),75,70-72,Restricted access,,Confirm qualified personnel access
+480.10(D),436,70-433,Open-rack batteries,,Confirm manufacturer overhead clearance

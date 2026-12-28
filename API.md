@@ -184,7 +184,12 @@ all the law applicable to an address.
 The offline `buildingInventory` action returns the [edition list](audit/building-editions.csv),
 source links, check register and counts of indexed provision identifiers. Omit
 `discipline` for all entries. Include a nonempty `prefix` for matching source
-locators. Counts include unimplemented provisions and repeated amendment rows.
+locators. For example, query
+`{"action":"buildingInventory","discipline":"electrical","prefix":"110.26(A)(2)"}`
+to see separate width and door-motion topics. Selected NEC locators include
+`printedPage`, `sha256`, `topic`, `rules` and `gap`. Their `scope` is
+`partial` for a related experimental check or `review` for unimplemented topics.
+Counts include unimplemented provisions and repeated amendment rows.
 A missing locator means the index is incomplete or the reference differs.
 The `structLean` action returns structural code identifiers and relationships.
 The `building` action evaluates a nonempty array in order. Each finding includes the

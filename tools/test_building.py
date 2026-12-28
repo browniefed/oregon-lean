@@ -194,8 +194,24 @@ class Building(unittest.TestCase):
             self.assertEqual({r["scope"] for r in matches}, {scope})
         rows = query(dict(base, discipline="electrical", prefix="110.26"))["locators"]
         self.assertEqual(
-            [(r["identifier"], r["page"]) for r in rows],
+            [
+                (r["identifier"], r["page"])
+                for r in rows
+                if r["source"] == "BCD 26oesc-table1-E"
+            ],
             [("110.26(C)(3)", 3), ("110.26(D)", 3)],
+        )
+        nec = [r for r in rows if r["source"].startswith("NFPA 70")]
+        self.assertEqual(len(nec), 19)
+        self.assertTrue(all(len(r["sha256"]) == 64 and r["gap"] for r in nec))
+        width = [r for r in nec if r["identifier"] == "110.26(A)(2)"]
+        self.assertEqual(
+            [(r["scope"], r["rules"]) for r in width],
+            [("partial", ["panelWidth"]), ("review", [])],
+        )
+        self.assertEqual({r["printedPage"] for r in width}, {"70-71"})
+        self.assertEqual(
+            query(dict(base, discipline="plumbing", prefix="110.26"))["locators"], []
         )
         with self.assertRaises(ValueError):
             query(dict(base, discipline="unknown"))
