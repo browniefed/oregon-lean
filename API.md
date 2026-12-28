@@ -232,6 +232,10 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | applianceDepth | 2025 OMSC | Control-side service depth | um |
 | applianceWidth | 2025 OMSC | Control-side service width | um |
 | applianceRouteWidth | 2025 OMSC | Continuous clear passage width | um |
+| guardPresent | 2025 OMSC | Guard at a surveyed edge | guard |
+| guardHeight | 2025 OMSC | Guard top above the walking surface | um |
+| guardEnds | 2025 OMSC | Shorter of both end extensions | um |
+| guardGap | 2025 OMSC | Largest clear aperture diameter, strict limit | um |
 | pitFloor | 2025 OMSC | Appliance above the pit floor | um |
 | pitSides | 2025 OMSC | Smallest of four setbacks | um |
 | pitControl | 2025 OMSC | Excavation on the appliance control side | um |
@@ -288,6 +292,17 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | energyCredits | 2025 OEESC | Single-use table row selected by `useType` and `climateZone` | credits |
 | gravityLoad | 2025 OSSC (April 2026) | Proposed design gravity force on one existing element | N |
 | roofLayerWeight | 2025 OSSC (April 2026) | Second covering weight, exception cap only | milli-lb/ft2 |
+
+For [edge guards](Oregon/Building/README.md#roof-edges-and-open-walking-surfaces)
+use an `edgeGuard` object per subject and exposed edge. Provide `kind`
+(`service` or `hatch`), `work`, `anchorage`, any private `exceptionRef`,
+`edgeConfirmed`, `distanceUm`, `distanceErrorUm`, `dropUm`, `dropErrorUm`,
+`guardConfirmed` and `present`. Dimensional checks use top-level
+`unitBasis` (SI or US), nested `errorUm` and respectively `heightUm`,
+two `endsUm` values or a nonempty `openingsUm` array of clear diameters.
+A solid panel uses `[0]` after verification. The evaluator computes
+measurements from these fields. Use `buildingReport` to omit private
+evidence and return the individual end adjustments.
 
 For [appliance pits](Oregon/Building/README.md#appliances-in-pits) use a
 `pit` object with `floorGapUm`, `perimeterUm` ordered +Y, −Y, +X, −X in the

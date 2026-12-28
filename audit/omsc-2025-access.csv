@@ -53,7 +53,7 @@ identifier,page,printedPage,topic,rules,gap
 304.8,5,33,Plant rooms,,Check construction and protective ratings
 304.9,5,33,Combustibles,,Verify clearances including projections
 304.10,5,33,Grade,applianceGrade,Check support configuration and manufacturer requirements
-304.11,5,33,Edge protection,,Check height and distance triggers plus anchor exceptions
+304.11,5,33,Edge protection,guardPresent guardHeight guardEnds guardGap,Review loading and complex openings plus boundary interpretation and exceptions
 304.12,5,33,Multiple areas,,Reconcile equipment location and service limitations
 305.1,5,33,Piping,,Verify structural support and alignment
 305.2,5,33,Support material,,Check design load and compatibility

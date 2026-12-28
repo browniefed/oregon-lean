@@ -4,6 +4,10 @@ import csv
 from pathlib import Path
 
 ADVICE = {
+    "guardPresent": "Review adding a guard along the exposed edge and verify its anchorage and loading.",
+    "guardHeight": "Review raising the guard top and recheck the openings and structural loads.",
+    "guardEnds": "Extend each deficient end along the edge and verify the revised supports.",
+    "guardGap": "Review reducing every oversized opening with additional rails or infill and check loading.",
     "pitFloor": "Review raising the appliance support above the pit floor and check stability and drainage.",
     "pitSides": "Review widening the excavation or relocating the appliance. Recheck every side and the control clearance.",
     "pitControl": "Review extending the excavation at the controls. Verify clear service access separately.",
@@ -148,6 +152,9 @@ def explain(finding, item, sources, facts):
         or rule.startswith(("loft", "applianceRoute", "applianceOpening"))
         or rule
         in (
+            "guardHeight",
+            "guardEnds",
+            "guardGap",
             "pitFloor",
             "pitSides",
             "pitControl",
@@ -168,6 +175,38 @@ def explain(finding, item, sources, facts):
             f"The proposed load of {value} ± {error} N stays within the 5% increase "
             "even at the lowest supported existing load. Capacity needs a separate check."
         )
+    elif rule == "guardPresent":
+        result["why"] = "The setback and drop trigger protection at this edge. " + (
+            "The survey confirms no guard is present."
+            if failed
+            else "A guard is documented."
+        )
+    elif rule == "guardEnds":
+        ends = facts["edgeGuard"]["endsUm"]
+        result["why"] = (
+            f"The two end extensions measure {quantity(ends[0],unit)} and {quantity(ends[1],unit)} "
+            f"(±{quantity(error,unit)} each). Each must reach {quantity(limit,unit)}."
+        )
+        if failed:
+            result["target"] = quantity(limit + error, unit) + " at each end"
+            result["change"] = (
+                "Increase the two extensions by "
+                + " and ".join(quantity(max(0, limit + error - n), unit) for n in ends)
+                + ", respectively."
+            )
+    elif rule == "guardGap":
+        result["why"] = (
+            f"The largest clear opening admits a diameter of {quantity(value,unit)} "
+            f"± {quantity(error,unit)}. It must be strictly below {quantity(limit+1,unit)}."
+        )
+        if failed:
+            if limit >= error:
+                result["target"] = quantity(limit - error, unit)
+                result["change"] = "Decrease by at least " + quantity(
+                    value - limit + error, unit
+                )
+            else:
+                result["change"] = "Reduce uncertainty before selecting a target."
     elif rule == "pitSafeguards":
         result["why"] = (
             "Both soil separation and approved flood protection are documented."

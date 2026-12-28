@@ -63,8 +63,21 @@ Review permissions for the actual copy, automation and intended distribution.
 The presence of a copy-enabled PDF does not resolve those questions.
 [NFPA’s copyright guidance](https://www.nfpa.org/en/forms/Copyright-Request)
 prohibits training AI on its content. Running these checks does not train a
-model. Check [ICC's terms](https://www.iccsafe.org/about/terms-of-use/) and each source's
-permissions. Keep restricted material outside the intake folder. Where authorized,
+model. [ICC's terms](https://www.iccsafe.org/about/terms-of-use/) restrict
+automated extraction, derivative uses and commercial use of covered electronic
+content. Confirm the terms for the actual copy before ingestion.
+[ASHRAE's AI policy](https://www.ashrae.org/technical-resources/standards-and-guidelines/read-only-versions-of-ashrae-standards)
+prohibits entering publication content into AI tools and requires express
+written permission to create AI derivatives. Keep restricted material
+outside the intake folder and AI prompts.
+
+For each edition, record the permitted uses for local reading, extraction,
+AI processing and redistribution separately. A findings-only export limits
+what leaves the evaluator. It cannot authorize how the source was acquired
+or processed. Review the public code and combined outputs for copied
+expression or reconstruction of tables before release.
+
+Where authorized,
 an independent reviewer can supply a rule record without the book text. Include
 the citation and page, applicability, input facts, comparison and original units,
 table selectors, exceptions, cross-references, effective dates, reviewer/date

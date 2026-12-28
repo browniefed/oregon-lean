@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "sha256": "832e93329f03a285f4d5ff20f98f21dd4a83cd838fa25f335f8987d5ffb30699",
+  "coverageConfirmed": true,
+  "disciplines": [
+    "architecture",
+    "structure",
+    "electrical",
+    "mechanical",
+    "plumbing",
+    "fire"
+  ],
+  "equipment": {
+    "0000000000000000000020": {
+      "source": "Synthetic roof appliance",
+      "edition": "2025 OMSC",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "face": "+Y",
+      "stripConfirmed": true,
+      "probeUm": 2000000,
+      "uncertainty": 1000
+    }
+  },
+  "guardSurveys": [
+    {
+      "subject": "0000000000000000000020",
+      "surface": "0000000000000000000030",
+      "below": "0000000000000000000040",
+      "edge": "+X",
+      "rails": [
+        "0000000000000000000050",
+        "0000000000000000000060"
+      ],
+      "edition": "2025 OMSC",
+      "unitBasis": "SI",
+      "source": "Synthetic roof survey",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "edgeConfirmed": true,
+      "guardConfirmed": true,
+      "work": "ordinary",
+      "anchorage": false,
+      "distanceErrorUm": 0,
+      "dropErrorUm": 0,
+      "errorUm": 0,
+      "serviceRequired": true
+    },
+    {
+      "subject": "0000000000000000000070",
+      "surface": "0000000000000000000030",
+      "below": "0000000000000000000040",
+      "edge": "+X",
+      "rails": [
+        "0000000000000000000050",
+        "0000000000000000000060"
+      ],
+      "edition": "2025 OMSC",
+      "unitBasis": "SI",
+      "source": "Synthetic roof survey",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "edgeConfirmed": true,
+      "guardConfirmed": true,
+      "work": "ordinary",
+      "anchorage": false,
+      "distanceErrorUm": 0,
+      "dropErrorUm": 0,
+      "errorUm": 0
+    }
+  ]
+}

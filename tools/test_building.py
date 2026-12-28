@@ -825,6 +825,92 @@ class Building(unittest.TestCase):
         )["findings"][0]
         self.assertEqual(report["change"], "Increase by 0.01412 mm")
 
+    def test_guard_rules(self):
+        base = {
+            "subject": "PRIVATE_SUBJECT",
+            "edition": "2025 OMSC",
+            "evidenceRef": "PRIVATE_SOURCE",
+            "scopeConfirmed": True,
+            "exceptionsCleared": True,
+            "coverageConfirmed": True,
+            "measured": 9999999,
+            "uncertainty": 150000,
+        }
+        guard = {
+            "kind": "service",
+            "work": "ordinary",
+            "anchorage": False,
+            "edgeConfirmed": True,
+            "distanceUm": 3047999,
+            "distanceErrorUm": 0,
+            "dropUm": 762001,
+            "dropErrorUm": 0,
+            "guardConfirmed": True,
+            "present": True,
+            "heightUm": 1067000,
+            "endsUm": [762000, 762000],
+            "openingsUm": [0, 532999],
+            "errorUm": 0,
+            "exceptionRef": "PRIVATE_RECORD",
+        }
+        cases = []
+
+        def add(rule, expected, basis="SI", **kw):
+            f = dict(
+                base,
+                rule=rule,
+                unit="guard" if rule == "guardPresent" else "um",
+                unitBasis=basis,
+                edgeGuard=dict(guard, **kw),
+            )
+            cases.append((f, expected))
+
+        outside = "inapplicable"
+        add("guardPresent", MET)
+        add("guardPresent", FAIL, present=False)
+        add("guardHeight", MISSING, present=False)
+        add("guardPresent", MISSING, guardConfirmed=None)
+        add("guardPresent", MISSING, edgeConfirmed=False)
+        add("guardPresent", MISSING, distanceErrorUm=None)
+        add("guardPresent", MISSING, anchorage=None)
+        add("guardPresent", MISSING, anchorage=True, exceptionRef=" ")
+        add("guardPresent", outside, anchorage=True)
+        add("guardPresent", outside, work="lawfulExisting")
+        add("guardPresent", REVIEW, kind="hatch", work="lawfulExisting")
+        add("guardPresent", REVIEW, distanceUm=3048000)
+        add("guardPresent", REVIEW, distanceErrorUm=1)
+        add("guardPresent", outside, distanceUm=3048001)
+        add("guardPresent", outside, dropUm=762000)
+        add("guardPresent", REVIEW, dropErrorUm=1)
+        add("guardEnds", MET)
+        add("guardEnds", MISSING, endsUm=[800000])
+        add("guardEnds", FAIL, endsUm=[761999, 999999])
+        add("guardEnds", FAIL, endsUm=[999999, 761999])
+        add("guardGap", MISSING, openingsUm=[])
+        add("guardHeight", REVIEW, "other")
+        for basis, h, gap in [("SI", 1067000, 533000), ("US", 1066800, 533400)]:
+            for delta, e, status in [
+                (-1, 0, FAIL),
+                (0, 0, MET),
+                (0, 1, REVIEW),
+                (1, 1, MET),
+            ]:
+                add("guardHeight", status, basis, heightUm=h + delta, errorUm=e)
+                add(
+                    "guardGap",
+                    status,
+                    basis,
+                    openingsUm=[gap - 1 - delta, 0],
+                    errorUm=e,
+                )
+        facts = [f for f, _ in cases]
+        self.assertEqual(statuses(facts), [s for _, s in cases])
+        r = query({"action": "buildingReport", "facts": facts})
+        self.assertNotIn("PRIVATE_", json.dumps(r))
+        self.assertIn("no guard", r["findings"][1]["why"])
+        self.assertEqual(r["findings"][-7]["target"], "533.399 mm")
+        self.assertIn("strictly below 533.4 mm", r["findings"][-7]["why"])
+
     def test_pit_rules(self):
         base = {
             "subject": "pit",
@@ -1757,7 +1843,7 @@ class Building(unittest.TestCase):
             registry = [
                 row for row in csv.DictReader(f) if row["status"] == "experimental"
             ]
-        self.assertEqual(len(registry), 73)
+        self.assertEqual(len(registry), 77)
         self.assertEqual(set(ADVICE), {r["rule"] for r in registry})
         examples = [{"rule": row["rule"], "subject": "inventory"} for row in registry]
         result = query({"action": "building", "facts": examples})
@@ -2120,6 +2206,51 @@ class IFC(unittest.TestCase):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
         self.path = Path(folder.name) / "example.ifc"
+
+    def test_ifc_guard(self):
+        path = DATA / "guard.ifc"
+        src = path.read_text()
+        self.manifest = json.loads(path.with_suffix(".json").read_text())
+        a, _b = self.manifest["guardSurveys"]
+        a.update(source="PRIVATE_SOURCE", endsUm=[1, 1], heightUm=1, present=False)
+        facts, trace = extract(path, self.manifest)
+        self.assertEqual(trace["guardSurveys"][0]["distanceUm"], "700000")
+        self.assertEqual(facts[-1]["edgeGuard"]["openingsUm"], [500000, 450000])
+        report = review(path, self.manifest, findings_only=True)
+        self.assertNotIn("PRIVATE_", json.dumps(report))
+        self.assertNotIn(HVAC, json.dumps(report))
+        findings = report["findings"][-8:]
+        self.assertEqual([r["status"] for r in findings], [MET] * 6 + [FAIL, MET])
+        self.assertIn("100 mm and 100 mm", findings[-2]["change"])
+        cases = []
+
+        def check(text, i, status):
+            cases.append((self.changed(text)[0][i], status))
+
+        check(src.replace("67.);", "66.);"), -7, FAIL)
+        check(src.replace("2950.,4500.", "2950.,4533."), -5, FAIL)
+        check(src.replace("2950.,4500.", "2950.,4532.9999"), -5, REVIEW)
+        check(src.replace("0.,2000.,4000.", "1.,2000.,4000."), -6, FAIL)
+        check(src.replace("0.,2000.,4000.", "0.,-349.,4000."), -8, "inapplicable")
+        check(src.replace("0.,0.,-200.", "0.,0.,3038."), -8, "inapplicable")
+        check(src.replace("2950.,4500.", "2951.,4500."), -8, MISSING)
+        check(src.replace(".GUARDRAIL.", ".HANDRAIL."), -8, MISSING)
+        check(src.replace("14000.,12000.", "14000.,5000."), -8, MISSING)
+        a["serviceRequired"] = False
+        check(src, -8, MISSING)
+        a["serviceRequired"] = True
+        a["rails"].pop()
+        check(src, -8, MISSING)
+        del a["rails"]
+        check(src, -8, MISSING)
+        a["rails"] = []
+        check(src, -8, MISSING)
+        empty = src.split("#50=")[0] + "#70=" + src.split("#70=")[1]
+        check(empty, -8, FAIL)
+        check(empty, -7, MISSING)
+        self.manifest["disciplines"] = ["architecture"]
+        check(empty, -8, MISSING)
+        self.assertEqual(statuses([f for f, _ in cases]), [s for _, s in cases])
 
     def test_ifc_pit(self):
         path = DATA / "pit.ifc"

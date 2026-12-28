@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | Seventy-three experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | Seventy-seven experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and five additional checks on supplied facts. | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -409,6 +409,52 @@ between their rectangular projections. Supply `distanceErrorUm` separately
 from angle uncertainty. Test each door and applicable workspace pairing
 separately. The example has a 7,610 mm gap, inside 25 ft but outside 7.6 m.
 The opening check excludes exit hardware and other means-of-egress rules.
+
+### Roof edges and open walking surfaces
+
+The [§304.11 example](../../tools/fixtures/building/guard.json) checks an
+air handler and a hatch against one guard on a rotated slab. The guard
+passes the end check for the air handler. Its two ends each need another
+100 mm for the wider hatch. Run the example with
+
+```sh
+dist/ifc-env/bin/python tools/building_ifc.py tools/fixtures/building/guard.ifc tools/fixtures/building/guard.json --findings-only
+```
+
+Each item in `guardSurveys` covers one subject and one exposed edge. Supply
+the six-discipline coverage declaration and the usual edition, scope,
+exception and source evidence. Confirm the following facts independently.
+
+- Identify an IfcUnitaryEquipment with `serviceRequired` true or the actual
+  hatch footprint using a USERDEFINED IfcSpace named by ObjectType
+  `RoofHatchOpening`. The hatch survey starts at the upper surface.
+- Identify the upper IfcSlab as `surface` and choose its solid's local
+  `edge` (+X, −X, +Y or −Y, using ASCII signs). The `below` slab must
+  span the edge and extend beyond it. Set `edgeConfirmed` only after
+  verifying exposure, walking level and the actual first surface below.
+  Supply `distanceErrorUm` and `dropErrorUm` separately.
+- Set `work` to `ordinary` or, for qualifying service equipment only,
+  `lawfulExisting` for maintenance, repair or replacement of equipment
+  lawfully installed at adoption. Set `anchorage` true only for verified
+  installed fall arrest or restraint connectors meeting ANSI/ASSP Z359.1.
+  Document either exception with a private `exceptionRef`. Review other
+  exceptions separately.
+- List every IfcRailing in `rails`. This adapter supports one continuous
+  run of flush GUARDRAIL strips with identical rectangular footprints
+  spanning the subject. Confirm the complete guard survey, including all
+  apertures, with `guardConfirmed`. An empty list requires verified absence.
+  Missing or unlisted rails cannot prove absence. Use `unitBasis` and an
+  `errorUm` bound covering all derived guard dimensions.
+
+The [Lean trigger](Guard.lean) uses the nearest horizontal setback and
+the vertical drop. A setback interval touching 10 ft goes to review
+unless the drop independently excludes the check. The opening check
+includes the gap at the walking surface. A sphere fitting exactly fails.
+The reported adjustment uses whole micrometres and assumes unchanged
+uncertainty. Obtain a practical construction tolerance from the designer.
+Review structural loading, post layouts, irregular openings, additional
+edges and other required protection separately. Confirm each exception
+independently of the model.
 
 ### Appliances in pits
 

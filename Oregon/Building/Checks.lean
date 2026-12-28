@@ -1,5 +1,6 @@
 import Lean
 import Oregon.Building.Mechanical
+import Oregon.Building.Guard
 import Oregon.Building.Passage
 import Oregon.Building.Residential
 import Oregon.Building.Fire
@@ -15,6 +16,7 @@ inductive Rule where
   | pdxHydrantWidth | pdxDeadEndWidth | pdxLaneSigns | pdxGateWidth | pdxGateMotion
   | loftRungWidth | loftPitchMin | loftPitchMax | loftPitchSpread | loftIncline | loftRungRating
   | loftFloorArea | loftHighArea | loftBelow | loftHeadroom | loftRoomShare
+  | guardPresent | guardHeight | guardEnds | guardGap
   | pitFloor | pitSides | pitControl | pitLining | pitSafeguards
   | applianceService | ignitionHeight | garageHeight | applianceGrade
   | applianceOpeningShort | applianceOpeningLong | atticFloorWidth | underfloorLining
@@ -181,6 +183,16 @@ def spec : Rule → Spec
   | .applianceRouteLength => ⟨"2025 OMSC", "306.3–306.4",
     "Attic or underfloor passage centerline from opening to appliance",
     "Removal fit, access opening, service space and other installation rules", "um", 0, true⟩
+  | .guardPresent => ⟨"2025 OMSC", "304.11",
+    "Guard documented at one exposed edge near a service component or roof hatch",
+    "Other edges, guard dimensions, loading and independent exception verification", "guard", 1, false⟩
+  | .guardHeight => ⟨"2025 OMSC", "304.11",
+    "Guard top above the adjacent walking surface", "Ends, openings, loading and other edges", "um", 0, false⟩
+  | .guardEnds => ⟨"2025 OMSC", "304.11",
+    "Shorter of two guard extensions parallel to the edge", "Height, openings, loading and other edges", "um", inches 30, false⟩
+  | .guardGap => ⟨"2025 OMSC", "304.11",
+    "Largest sphere that fits through a surveyed rectangular guard opening",
+    "Nonrectangular openings, height, loading, ends and other edges", "um", 0, true⟩
   | .pitFloor => ⟨"2025 OMSC", "303.7",
     "Appliance bottom above the pit floor", "Lateral gaps, flooding and support design", "um", 0, false⟩
   | .pitSides => ⟨"2025 OMSC", "303.7",
@@ -388,6 +400,7 @@ structure Facts where
   footprintConfirmed : Option Bool := none
   systemsClassified : Option Bool := none
   probeUm : Option Nat := none
+  edgeGuard : Option Guard.Survey := none
   pit : Option Access.Pit := none
   mounting : Option Access.Mounting := none
   serviceRects : Option (List Access.Footprint) := none
@@ -722,6 +735,28 @@ def fireFacts (f : Facts) : Facts :=
   | .pdxLaneSigns, some a => { f with measured := a.signedSides, uncertainty := some 0 }
   | _, _ => f
 
+def Rule.guardCheck : Rule → Bool
+  | .guardPresent | .guardHeight | .guardEnds | .guardGap => true
+  | _ => false
+
+def guardSpec (s : Spec) (f : Facts) : Spec :=
+  let si := f.unitBasis == some "SI"
+  match f.rule with
+  | .guardHeight => { s with limit := if si then 1067000 else inches 42 }
+  | .guardGap => { s with limit := Guard.sphere si - 1 }
+  | _ => s
+
+def guardFacts (f : Facts) : Facts :=
+  if !f.rule.guardCheck then f else
+  let g := f.edgeGuard.getD {}
+  let value := match f.rule with
+    | .guardPresent => g.present.map Bool.toNat
+    | .guardHeight => g.heightUm
+    | .guardEnds => g.endsUm.bind List.min?
+    | _ => g.openingsUm.bind List.max?
+  let error := if f.rule == Rule.guardPresent then some 0 else g.errorUm
+  { f with measured := value, uncertainty := error }
+
 def Rule.pitCheck : Rule → Bool
   | .pitFloor | .pitSides | .pitControl | .pitLining | .pitSafeguards => true
   | _ => false
@@ -817,6 +852,7 @@ def selectedSpec (f : Facts) : Spec :=
     | some "attic" => { s with citation := "306.3" }
     | some "underfloor" => { s with citation := "306.4" }
     | _ => s
+  else if f.rule.guardCheck then guardSpec s f
   else if f.rule.pitCheck then pitSpec s f
   else if f.rule.elevation then elevationSpec s f
   else if f.rule.accessCheck then routeSpec s f
@@ -1283,6 +1319,48 @@ def serviceFacts (f : Facts) : Facts :=
   if f.rule != .applianceService then f else
   { f with measured := f.serviceRects.map Access.square, uncertainty := f.profileErrorUm }
 
+def guardStop (f : Facts) : Option (Stop × String) := Id.run do
+  if !f.rule.guardCheck then return none
+  let some g := f.edgeGuard | return some (.missing, "Supply an edge and guard survey.")
+  if g.kind.isNone || g.work.isNone || g.anchorage.isNone then
+    return some (.missing, "Classify the subject, work and fall protection.")
+  if !g.kind.any (["hatch", "service"].contains ·) then
+    return some (.review, "Resolve the roof hatch or service component classification.")
+  if g.work != some "ordinary" && !(g.kind == some "service" && g.work == some "lawfulExisting") then
+    return some (.review, "Resolve the work type and prior lawful installation.")
+  if g.anchorage == some true || g.work == some "lawfulExisting" then
+    if !g.exceptionRef.any (fun r => !r.trimAscii.isEmpty) then
+      return some (.missing, "Document the anchorage or lawful existing equipment exception.")
+    return some (.outside, "A documented anchorage or existing equipment exception excludes this guard branch.")
+  if g.edgeConfirmed != some true || f.coverageConfirmed != some true then
+    return some (.missing, "Verify the open edge, adjacent walking surface and drop survey.")
+  match g.distanceUm, g.distanceErrorUm, g.dropUm, g.dropErrorUm with
+  | some x, some dx, some z, some dz =>
+    match Guard.trigger x dx z dz with
+    | .outside => return some (.outside, "The surveyed distance or drop is outside the guard trigger.")
+    | .review => return some (.review, "Resolve the proximity boundary or drop uncertainty.")
+    | .applies => pure ()
+  | _, _, _, _ => return some (.missing, "Measure the setback and drop with separate error bounds.")
+  if g.guardConfirmed != some true || g.present.isNone then
+    return some (.missing, "Verify guard presence and continuity against a complete survey.")
+  if f.rule != .guardPresent then
+    if g.present != some true then
+      return some (.missing, "No guard is documented at this edge. Review the presence finding first.")
+    if f.unitBasis.isNone || g.errorUm.isNone then
+      return some (.missing, "Supply the measurement basis and guard uncertainty.")
+    if f.unitBasis != some "SI" && f.unitBasis != some "US" then
+      return some (.review, "Resolve guard measurement units.")
+    if f.rule == .guardEnds && !g.endsUm.any (fun xs => xs.length == 2) then
+      return some (.missing, "Measure beyond both ends of the component parallel to this edge.")
+    if f.rule == .guardGap && !(g.openingsUm.any (fun xs => !xs.isEmpty)) then
+      return some (.missing, "Verify all clear apertures including the opening below the first rail.")
+  if f.measured.isNone || f.uncertainty.isNone then
+    return some (.missing, "Supply dimensions for the verified guard.")
+  let computed := guardFacts f
+  if f.measured != computed.measured || f.uncertainty != computed.uncertainty then
+    return some (.review, "Use the dimensions derived from the edge survey.")
+  return none
+
 def pitStop (f : Facts) : Option (Stop × String) := Id.run do
   if !f.rule.pitCheck then return none
   let some p := f.pit | return some (.missing, "Supply a documented appliance pit survey.")
@@ -1464,6 +1542,7 @@ def preflight (f : Facts) : Option (Stop × String) :=
     some (.missing, "Check exceptions and alternate methods.")
   else if f.exceptionsCleared != some true then
     some (.review, "Possible exception or alternate method.")
+  else if (guardStop f).isSome then guardStop f
   else if (pitStop f).isSome then pitStop f
   else if (elevationStop f).isSome then elevationStop f
   else if (serviceStop f).isSome then serviceStop f
@@ -1584,14 +1663,15 @@ def report (facts : Array Facts) : Except String Json := do
   if facts.isEmpty then throw "Supply at least one building check"
   let findings := facts.map fun f =>
     let f := serviceFacts (escapeFacts (fireFacts (loftFacts (passageFacts f))))
-    let f := pitFacts (elevationFacts f)
+    let f := guardFacts (pitFacts (elevationFacts f))
     let (status, reason) := evaluate f
     let reason := if f.rule == Rule.escapeOpenings && status == conditionFailed then
       escapeReason ((f.escape.bind (·.candidates)).getD []) else reason
     let metadata := if f.rule.accessCheck && (routeStop f).isSome then
       toJson (spec f.rule) else toJson (selectedSpec f)
-    let hideService := (f.rule == Rule.applianceService || f.rule.elevation || f.rule.pitCheck) && (gate f).isSome
-    let metadata := if hideService || ((f.rule.protection || f.rule.loftCheck || f.rule.pdxFire || f.rule.grade || f.rule == Rule.escapeOpenings) && (gate f).isSome) ||
+    let hideSurvey := (f.rule == Rule.applianceService || f.rule.elevation ||
+      f.rule.pitCheck || f.rule.guardCheck) && (gate f).isSome
+    let metadata := if hideSurvey || ((f.rule.protection || f.rule.loftCheck || f.rule.pdxFire || f.rule.grade || f.rule == Rule.escapeOpenings) && (gate f).isSome) ||
         (cleanoutStop f).isSome || (f.rule.limited && (specialSpaceStop f).isSome) ||
         (f.rule == Rule.dedicatedHeight && (dedicatedStop f).isSome) ||
         (f.rule == Rule.gravityLoad && (gate f).isSome) ||
@@ -1633,7 +1713,7 @@ def report (facts : Array Facts) : Except String Json := do
           ("uncertain", toJson (indices (Fire.Segment.uncertain percent)))])
       | _ => metadata
       else metadata
-    let countHidden := hideService || (f.rule.passage || f.rule.grade || f.rule == Rule.escapeOpenings) && (gate f).isSome
+    let countHidden := hideSurvey || (f.rule.passage || f.rule.grade || f.rule == Rule.escapeOpenings) && (gate f).isSome
     Json.mkObj [("subject", toJson f.subject), ("rule", toJson f.rule),
       ("spec", metadata), ("status", toJson status), ("reason", toJson reason),
       ("measured", if countHidden then Json.null else toJson f.measured),

@@ -1511,6 +1511,149 @@ def spans_panel(plane, board):
     return 2 * abs(dx) + w <= width and 2 * abs(dy) + d <= depth
 
 
+def guard_run(a, g, local, products, boxes, floor, width, depth, center, span):
+    """One flush, uniform run of horizontal strips with no intervening posts."""
+    ids = a.get("rails")
+    require(isinstance(ids, list) and len(ids) == len(set(ids)), "list each rail once")
+    require(
+        set(ids) == {k for k, p in products.items() if p.is_a("IfcRailing")},
+        "isolate one complete guard run and reconcile all railings",
+    )
+    intervals = []
+    profile = None
+    for key in ids:
+        require(
+            products[key].PredefinedType == "GUARDRAIL", "verify guard classification"
+        )
+        rx, ry, rz, rw, rd, rh = local(boxes[key])
+        require(
+            2 * ry + rd == depth
+            and rd <= depth
+            and 2 * abs(rx) + rw <= width
+            and rz >= floor
+            and rw >= rd,
+            "verify flush horizontal rail geometry",
+        )
+        require(
+            profile is None or profile == (rx, rw, rd), "split or unequal guard runs"
+        )
+        profile = rx, rw, rd
+        intervals.append((rz, rz + rh))
+    if profile is not None:
+        rx, rw, _ = profile
+        ends = [(rw - span) / 2 + offset for offset in (center - rx, rx - center)]
+        require(
+            min(ends) >= 0, "guard does not span the subject, review signed end offsets"
+        )
+        top = floor
+        gaps = []
+        for bottom, high in sorted(intervals):
+            gaps.append(min(rw, max(0, bottom - top)))
+            top = max(top, high)
+        height = top - floor
+        g.update(
+            heightUm=int(height),
+            endsUm=list(map(int, ends)),
+            openingsUm=list(map(int, gaps)),
+        )
+        e = a.get("errorUm")
+        if type(e) is int and e >= 0:
+            g["errorUm"] = e + int(any(x != int(x) for x in [height, *ends, *gaps]))
+    g.update(present=bool(ids), guardConfirmed=a.get("guardConfirmed"))
+
+
+def guard_surveys(entries, products, boxes, scale, context, surveyed):
+    facts, details = [], []
+    for a in entries:
+        guid = a["subject"]
+        require(guid in products, "unknown guard subject")
+        detail = {
+            "subject": guid,
+            "edge": a.get("edge"),
+            "surface": a.get("surface"),
+            "below": a.get("below"),
+            "rails": a.get("rails"),
+        }
+        details.append(detail)
+        g = {k: a.get(k) for k in ("work", "anchorage", "exceptionRef")}
+        covered = surveyed
+        try:
+            obj = products[guid]
+            if obj.is_a("IfcSpace"):
+                require(
+                    obj.PredefinedType == "USERDEFINED"
+                    and obj.ObjectType == "RoofHatchOpening",
+                    "verify hatch footprint",
+                )
+                subject = box(obj, scale, context)
+                g["kind"] = "hatch"
+            else:
+                require(
+                    obj.is_a("IfcUnitaryEquipment")
+                    and a.get("serviceRequired") is True,
+                    "confirm component service requirement",
+                )
+                subject = boxes[guid]
+                g["kind"] = "service"
+            require(
+                all(products[a[k]].is_a("IfcSlab") for k in ("surface", "below")),
+                "identify upper and lower slabs",
+            )
+            slab = boxes[a["surface"]]
+            x, y, z, t, w, d, h = slab
+            turn = {"+Y": 0, "-Y": 2, "+X": 3, "-X": 1}[a["edge"]]
+            t += turn
+            if turn % 2:
+                w, d = d, w
+            floor = z + h
+
+            def local(b, x=x, y=y, t=t):
+                ox, oy, oz, ot, ow, od, oh = b
+                across, out = rotate(ox - x, oy - y, -t)
+                if (ot - t) % 2:
+                    ow, od = od, ow
+                return across, out, oz, ow, od, oh
+
+            cx, cy, cz, cw, cd, _ = local(subject)
+            require(
+                spans_panel(slab, subject)
+                and cz >= floor
+                and (g["kind"] != "hatch" or cz == floor),
+                "verify subject placement on slab",
+            )
+            bx, by, bz, bw, bd, bh = local(boxes[a["below"]])
+            drop = floor - (bz + bh)
+            require(
+                drop > 0 and 2 * abs(bx) + w <= bw and 2 * by - bd <= d < 2 * by + bd,
+                "verify lower slab across exposed edge",
+            )
+            distance = (d - cd) / 2 - cy
+            g.update(
+                distanceUm=int(distance),
+                dropUm=int(drop),
+                edgeConfirmed=a.get("edgeConfirmed"),
+            )
+            detail.update(distanceUm=str(distance), dropUm=str(drop))
+            for key, value in (("distanceErrorUm", distance), ("dropErrorUm", drop)):
+                e = a.get(key)
+                if type(e) is int and e >= 0:
+                    g[key] = e + int(value != int(value))
+            try:
+                guard_run(a, g, local, products, boxes, floor, w, d, cx, cw)
+            except (KeyError, ValueError, TypeError, AttributeError, IndexError) as exc:
+                detail["guardProblem"] = str(exc)
+        except (KeyError, ValueError, TypeError, AttributeError, IndexError) as exc:
+            detail["problem"] = str(exc)
+            covered = False
+        for rule in ("guardPresent", "guardHeight", "guardEnds", "guardGap"):
+            f = base_fact(
+                a, guid, rule, "guard" if rule == "guardPresent" else "um", covered
+            )
+            f.update(unitBasis=a.get("unitBasis"), edgeGuard=g)
+            facts.append(f)
+    return facts, details
+
+
 def pit_rims(region, ids, products, boxes, detail):
     x, y, z, t, w, d, h = region
     require(
@@ -2868,6 +3011,7 @@ def extract(path, assertions):
         or fire
         or grades
         or rooms
+        or assertions.get("guardSurveys")
         or lofts,
         "no supported subjects",
     )
@@ -2983,6 +3127,10 @@ def extract(path, assertions):
     )
     facts.extend(residential)
     facts.extend(loft_ladder_facts(lofts, residential, by_id, boxes, loft_details))
+    guards, guard_details = guard_surveys(
+        assertions.get("guardSurveys", []), by_id, boxes, scale, context, surveyed
+    )
+    facts.extend(guards)
     pits, pit_details = appliance_pits(
         assertions.get("appliancePits", {}),
         by_id,
@@ -3102,6 +3250,7 @@ def extract(path, assertions):
         },
         "escapeRooms": escape_details,
         "sleepingLofts": loft_details,
+        "guardSurveys": guard_details,
         "appliancePits": pit_details,
         "applianceElevations": elevation_details,
         "applianceService": service_details,
