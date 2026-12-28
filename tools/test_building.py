@@ -131,6 +131,36 @@ class Building(unittest.TestCase):
         )
         self.assertEqual([r["spec"]["limit"] for r in result[-4:]], [None] * 4)
 
+    def test_inventory(self):
+        base = {"action": "buildingInventory"}
+        report = query(base)
+        self.assertFalse(report["complete"])
+        self.assertEqual(len(report["editions"]), 11)
+        self.assertTrue(
+            all(r["authority"] in report["sources"] for r in report["editions"])
+        )
+        self.assertEqual(report["locatorCounts"]["OPSC 2026 TOC"], 2056)
+        self.assertEqual(report["locatorCounts"]["BCD 25ossc-ch34-amendments"], 7)
+        self.assertEqual(report["locatorCounts"]["BCD 26oesc-table1-E"], 190)
+        for prefix, scope in [
+            ("707.9", "adopted-chapter"),
+            ("L ", "local-election"),
+            ("N ", "local-election"),
+            ("Q ", "outside-state-list"),
+        ]:
+            matches = query(dict(base, discipline="plumbing", prefix=prefix))[
+                "locators"
+            ]
+            self.assertTrue(matches)
+            self.assertEqual({r["scope"] for r in matches}, {scope})
+        rows = query(dict(base, discipline="electrical", prefix="110.26"))["locators"]
+        self.assertEqual(
+            [(r["identifier"], r["page"]) for r in rows],
+            [("110.26(C)(3)", 3), ("110.26(D)", 3)],
+        )
+        with self.assertRaises(ValueError):
+            query(dict(base, discipline="unknown"))
+
     def test_register(self):
         with (DATA.parents[2] / "audit/building-checks.csv").open() as f:
             registry = [

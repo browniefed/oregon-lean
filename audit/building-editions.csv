@@ -1,0 +1,12 @@
+discipline,edition,authority,reader,access,basis,gap
+electrical,2026 OESC,OAR 918-305-0100,https://www.nfpa.org/codes-and-standards/nfpa-70-standard-development/70,sign-in,NFPA 70 2026 with Table 1-E,NEC body and TIAs plus governing code election under 918-305-0020
+mechanical,2025 OMSC,OAR 918-440-0010,https://codes.iccsafe.org/content/ORMSC2025P1,browser,2024 IMC and IFGC as amended,Integrated requirements and errata plus 2022 phase-in through March 2026
+plumbing,2026 OPSC,OAR 918-750-0110,https://epubs.iapmo.org/2026/OPSC/,browser,2024 UPC fifth printing with Oregon changes,Confirm body and adopted appendices plus local L and N elections
+accessibility,2025 ORS,ORS 447.230,https://www.oregonlegislature.gov/bills_laws/ors/ors447.html,corpus,ORS 447.210–447.280,Reconcile state rules with OSSC and federal requirements
+accessibility,2025 OSSC chapter 11,OAR 918-460-0010,https://codes.iccsafe.org/content/ORSSC2025P1/chapter-11-accessibility,browser,OSSC accessibility and referenced ICC A117.1,Confirm standard edition and exceptions plus accessible egress and existing buildings
+fire,2025 OFC,OAR 837-040-0010,https://codes.iccsafe.org/content/ORFC2025P1,browser,2024 IFC as amended by OSFM,Local authority and modifications plus new construction review phase-in through March 2026
+energy,2025 OEESC,OAR 918-460-0500,https://www.oregon.gov/bcd/codes-stand/Documents/25oeesc.pdf,corpus,OSSC chapter 13 and Oregon amendments,2021 phase-in and incorporated Standard 90.1 requirements
+energy,90.1-2022,OAR 918-460-0500,https://www.ashrae.org/technical-resources/standards-and-guidelines/read-only-versions-of-ashrae-standards,restricted,ANSI/ASHRAE/IES 90.1-2022,Publisher use restrictions require a separate authorized review process
+structural,2025 OSSC,OAR 918-460-0010,https://codes.iccsafe.org/content/ORSSC2025P1,browser,2024 IBC and IEBC plus new construction IFC provisions as amended,Integrated requirements and referenced standards plus 2022 phase-in excluding chapter 1
+residential,2026 ORSC,OAR 918-480-0005,https://www.oregon.gov/bcd/codes-stand/Documents/26orsc-ch01.pdf,chapter-only,2024 IRC as amended,Confirm integrated edition and route low-rise plumbing and electrical to specialty codes
+residential,2023 ORSC,OAR 918-480-0005,https://codes.iccsafe.org/content/ORRC2023P1,browser,Transition reference,Check permit date and election through March 2027 excluding chapter 1

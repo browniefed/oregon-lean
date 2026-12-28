@@ -176,12 +176,18 @@ all the law applicable to an address.
 [Source and gap register](audit/building-checks.csv)
 
 ```jsonl
+{"action":"buildingInventory","discipline":"plumbing","prefix":"707."}
 {"action":"structLean"}
 {"action":"building","facts":[{"rule":"panelDepth","subject":"EP-03","edition":"2026 OESC","evidenceRef":"Synthetic survey A","scopeConfirmed":true,"exceptionsCleared":true,"coverageConfirmed":true,"voltsToGround":120,"unit":"um","probeUm":2000000,"measured":800000,"uncertainty":1000},{"rule":"applianceDepth","subject":"AHU-01","edition":"2025 OMSC","evidenceRef":"Synthetic survey B","scopeConfirmed":true,"exceptionsCleared":true,"coverageConfirmed":true,"unit":"um","probeUm":2000000,"measured":1000000,"uncertainty":1000}]}
 ```
 
-The first action returns StructLean structural code identifiers and relationships.
-The second evaluates a nonempty array in order. Each finding includes the
+The offline `buildingInventory` action returns the [edition list](audit/building-editions.csv),
+source links, check register and counts of indexed provision identifiers. Omit
+`discipline` for all entries. Include a nonempty `prefix` for matching source
+locators. Counts include unimplemented provisions and repeated amendment rows.
+A missing locator means the index is incomplete or the reference differs.
+The `structLean` action returns structural code identifiers and relationships.
+The `building` action evaluates a nonempty array in order. Each finding includes the
 supported edition, citation, numerical limit, scope and exclusions. The input
 facts are echoed in `assumptions.facts`. All listed rules support the [IFC profile](Oregon/Building/README.md#evidence-contract-for-the-ifc-adapter).
 

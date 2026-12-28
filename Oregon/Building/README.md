@@ -19,6 +19,25 @@ decision and IFC tests. Both highlighted the edition and geometry risks. The
 reviews covered the design only. No implementation or interpretation has been
 independently approved.
 
+## Finding provisions and source gaps
+
+Use the [edition inventory](../../audit/building-editions.csv) and the
+`buildingInventory` action in the [API](../../API.md#building-checks).
+The December 28, 2026 inventory references the checked-in October OAR
+snapshot, ORS 447 and BCD/OSFM documents. Search by provision prefix to
+locate candidate amendments. This is a partial index of headings and
+amendment rows. Table 1-E can refer to a provision in the body of another
+row and repeats Article 100 for separate definitions. Always read the
+original document with its change markings.
+
+The [OPSC identifier list](../../audit/opsc-2026-identifiers.txt) records
+numbered entries from the [2026 reader's contents](https://epubs.iapmo.org/2026/OPSC/)
+in order, without chapter prose. Check the identifiers against the printed
+code before relying on the index. The appendix labels follow OAR 918-750-0110.
+A local election requires its own evidence. The list includes entries outside
+the statewide adoption and may omit tables, exceptions and unnumbered items.
+No percentage of completed provisions can yet be computed.
+
 ## Reproduce the pilot
 
 Run from the checkout root. The examples need no SQLite index. For a focused

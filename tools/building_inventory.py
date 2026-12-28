@@ -1,0 +1,156 @@
+"""Offline source locators. Counts refer to indexed entries, never proven coverage."""
+
+import csv
+import hashlib
+import json
+import re
+from collections import Counter
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+AUDIT = ROOT / "audit"
+CORPUS = ROOT / "Portland/Corpus"
+
+
+def rows(name):
+    with (AUDIT / name).open(encoding="utf8") as source:
+        return list(csv.DictReader(source))
+
+
+def records(book, part):
+    with (CORPUS / book / f"{part}.jsonl").open(encoding="utf8") as source:
+        yield from map(json.loads, source)
+
+
+def locators(citation, body):
+    if citation == "BCD 26oesc-table1-E":
+        # The repeated Article 100 rows are different definitions.
+        page = None
+        for line in body.splitlines():
+            line = line.strip()
+            if line.startswith("Page "):
+                page = int(line.split()[1])
+            elif re.fullmatch(r"TIAs|100|700|\d{2,3}\.\d+(?:\(\w+\))*", line):
+                yield line, page
+    elif citation == "BCD 25oeesc":
+        for section in dict.fromkeys(
+            re.findall(r"^(E\d{3}(?:\.\d+)+)\b", body, re.MULTILINE)
+        ):
+            yield section, None
+        # Last top-level change letter for each E301 subsection, excluding nested lists.
+        for section, last in [
+            (2, "b"),
+            (3, "h"),
+            (4, "f"),
+            (5, "b"),
+            (6, "d"),
+            (7, "c"),
+        ]:
+            for index in range(ord("a"), ord(last) + 1):
+                yield f"E301.{section}({chr(index)})", None
+    elif citation in ("BCD 25omsc-errata", "BCD 25ossc-errata"):
+        for section in dict.fromkeys(
+            re.findall(r"^(?:Section |Table )([A-Z]?\d+(?:\.\d+)*)", body, re.MULTILINE)
+        ):
+            yield section, None
+    elif citation == "BCD 25ossc-ch34-amendments":
+        for section in re.findall(r"^(34\d+(?:\.\d+)+)\s+", body, re.MULTILINE):
+            yield section, None
+
+
+def plumbing_scope(identifier):
+    # OAR 918-750-0110(2)–(4). Inclusion here does not resolve amendments or applicability.
+    if identifier[0].isalpha():
+        if identifier[0] in "LN":
+            return "local-election"
+        return (
+            "adopted-appendix" if identifier[0] in "ABCDEKM" else "outside-state-list"
+        )
+    chapter = int(identifier.split(".")[0]) // 100
+    return (
+        "adopted-chapter"
+        if 1 <= chapter <= 11 or 13 <= chapter <= 17
+        else "outside-state-list"
+    )
+
+
+def inventory(request):
+    editions = rows("building-editions.csv")
+    discipline = request.get("discipline")
+    if discipline is not None:
+        editions = [e for e in editions if e["discipline"] == discipline]
+        if not editions:
+            raise ValueError("Unknown building discipline")
+    selected = {e["discipline"] for e in editions}
+    checks = [r for r in rows("building-checks.csv") if r["discipline"] in selected]
+    sources, index = {}, []
+    authorities = {e["authority"] for e in editions}
+    for part in ["070", "077"]:
+        for r in records("OctoberRules", part):
+            if r["citation"] in authorities:
+                sources[r["citation"]] = r["source"]
+    if "accessibility" in selected:
+        for r in records("Statutes", "027"):
+            if re.fullmatch(r"ORS 447\.2\d\d", r["citation"]) and len(r["heading"]) > 7:
+                sources[r["citation"]] = r["source"]
+                index.append(
+                    ("accessibility", r["citation"], r["citation"], "statute", None)
+                )
+    if authorities - sources.keys():
+        raise ValueError("Missing building adoption record")
+    books = {
+        "26oesc": "electrical",
+        "25omsc": "mechanical",
+        "25oeesc": "energy",
+        "25ossc": "structural",
+        "26orsc": "residential",
+        "23orsc": "residential",
+        "6-2025": "fire",
+    }
+    for r in records("BuildingStandards", "000"):
+        name = r["citation"]
+        area = books.get(
+            name.split()[1].split("-")[0] if name.startswith("BCD") else name.split()[1]
+        )
+        if area in selected:
+            sources[name] = r["source"]
+            for identifier, page in locators(name, r["text"]):
+                index.append((area, name, identifier, "source-locator", page))
+    if "plumbing" in selected:
+        raw = (AUDIT / "opsc-2026-identifiers.txt").read_bytes()
+        if (
+            hashlib.sha256(raw).hexdigest()
+            != "cb9762426570494f32bd880012b2f9b09ee7df8b6f4b9e8af609a2b3b85d4846"
+        ):
+            raise ValueError("Unexpected OPSC identifier snapshot")
+        sources["OPSC 2026 TOC"] = next(
+            e["reader"] for e in editions if e["discipline"] == "plumbing"
+        )
+        for identifier in raw.decode().splitlines():
+            index.append(
+                (
+                    "plumbing",
+                    "OPSC 2026 TOC",
+                    identifier,
+                    plumbing_scope(identifier),
+                    None,
+                )
+            )
+    prefix = request.get("prefix")
+    result = {
+        "editions": editions,
+        "sources": sources,
+        "checks": checks,
+        "locatorCounts": dict(Counter(i[1] for i in index)),
+        "complete": False,
+        "warning": "Partial index only. A locator does not establish adoption, text verification, or implementation.",
+    }
+    if prefix is not None:
+        if not isinstance(prefix, str) or not prefix.strip():
+            raise ValueError("Supply a nonempty provision prefix")
+        result["locators"] = [
+            dict(zip(("discipline", "source", "identifier", "scope", "page"), item))
+            for item in index
+            if item[2].startswith(prefix)
+        ]
+    return result

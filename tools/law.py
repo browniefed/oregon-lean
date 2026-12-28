@@ -484,6 +484,12 @@ THEOREMS = {
 def query(q):
     if not isinstance(q, dict):
         raise ValueError("Expected a JSON object")
+    if q["action"] == "buildingInventory":
+        if __package__:
+            from .building_inventory import inventory
+        else:
+            from building_inventory import inventory
+        return inventory(q)
     if q["action"] == "citationTriage":
         if __package__:
             from .triage import lookup
