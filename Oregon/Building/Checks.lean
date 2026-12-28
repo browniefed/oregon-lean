@@ -48,9 +48,9 @@ def spec : Rule → Spec
     "Portland fire access profile, absolute longitudinal grade at every surveyed segment",
     "Cross slope, transition angles, local modifications and unrecorded grade breaks",
     "steepSegments", 0, true⟩
-  | .yamhillFireGrade => ⟨"2025 OFC", "D103.2, Yamhill County fire agencies inspection form",
-    "Ordinary road under the Yamhill County May 2026 form, absolute longitudinal grade",
-    "Site slope, approvals, cross slope, turnarounds, intersections and other authorities",
+  | .yamhillFireGrade => ⟨"2025 OFC", "D103.2, Yamhill County fire access guide p8",
+    "Yamhill grade by road class and confirmed approval under the April 2026 guide",
+    "Site slope, cross slope, nonstandard alternatives and sufficiency of official approvals",
     "steepSegments", 0, true⟩
   | .pdxHydrantWidth => ⟨"2026 PFC", "D103.1",
     "Clear width of a Portland hydrant road excluding shoulders, US basis",
@@ -845,8 +845,10 @@ def specialSpaceStop (f : Facts) : Option (Stop × String) :=
 
 def gradeStop (f : Facts) : Option (Stop × String) := Id.run do
   let some p := f.fireProfile | return some (.missing, "Supply the fire access grade profile.")
+  if p.roadStandardsCleared == some false then
+    return some (.review, "Resolve superseding county or city road standards under ORS 368.039.")
   match Fire.gradeLimit (f.rule == Rule.pdxFireGrade) p with
-  | .missing => return some (.missing, "Confirm jurisdiction, adoption, road type and grade approvals.")
+  | .missing => return some (.missing, "Confirm jurisdiction, controlling road standards, adoption, road type and grade approvals.")
   | .outside => return some (.outside, "The survey is outside the selected fire jurisdiction.")
   | .review => return some (.review, "Resolve local adoption, road classification and any special grade approval.")
   | .limit percent =>

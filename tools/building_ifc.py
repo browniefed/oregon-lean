@@ -2285,6 +2285,11 @@ def fire_grade_facts(entries, profiles, confirmed):
                 "modification",
                 "kind",
                 "gradeApproval",
+                "roadStandardsCleared",
+                "approvedBasis",
+                "approvalRef",
+                "authorityConfirmed",
+                "pavedConfirmed",
                 "sprinklerApproved",
                 "profileConfirmed",
             )

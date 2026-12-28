@@ -1,0 +1,56 @@
+identifier,page,printedPage,topic,rules,gap
+ORS 476.030,1,2,Local enforcement,,Determine the fire district and check its requirements
+ORS 476.060,1,2,Local enforcement,,Verify authority for this site
+ORS 368.039,2,3,Road standards,yamhillFireGrade,Confirm which governing body has road jurisdiction and review controlling specifications
+112,2,3,Disputes,,Verify appeals path and timing
+501.1,4,5,Site access scope,,Resolve permits and applicability
+503.1.1,4,5,Alternative access,,Resolve barriers and official determinations
+503.1.1,5,6,Building approach,,Measure approved route around entire exterior
+503.2.5,5,6,Turning area,,Check length and alternative layouts
+D103.4,5,6,Dead end,,Verify length band and required clearance
+503.2.4,5,6,Turning radii,,Check reduced roads separately
+D104.3,6,7,Separation,,Check occupancy and geometry of both access points
+D106.4,6,7,Multifamily development,,Verify unit count and exceptions
+D107.2,6,7,Residential development,,Verify development scope and alternatives
+503.2.1,6,7,Clearance,fireRoadWidth fireRoadHeight,Distinguish driving surface from clear envelope and confirm road authority
+D103.1,6,7,Hydrant area,,Resolve official modifications
+Chapter 5,7,8,Turnouts,,Review spacing and visibility with local authority
+D103.2,7,8,Grade bands,yamhillFireGrade,Check road precedence and local approvals plus special designs above the listed bands
+ORS 455.610,7,8,Alternate construction,,Guide cites subsection 5. Reconcile with subsection 6 and OAR 918-480-0125 before applying any approval
+D105.2,8,9,Aerial apparatus,,Verify triggering height and usable frontage
+D102.1,8,9,Load rating,,Confirm engineered surface and specific apparatus loads
+503.2.6,9,10,Bridges,,Review written engineering approval
+503.4,9,10,Obstructions,,Verify maintained conditions
+503.5,9,10,Barriers,,Verify emergency access
+503.6,9,10,Security gates,,Verify local approval
+D103.5,9,10,Gate access,,Confirm motion and operating hardware
+503.3,10,11,Fire lane marking,,Check parking and jurisdiction
+D103.6,10,11,Signs,,Verify spacing and curb treatments
+501.4,10,11,Construction timing,,Review alternatives and operational status
+507.1,11,12,Water supply,,Verify availability and required capacity
+507.4,11,12,Flow tests,,Check witness records
+507.5.1,11,12,Hydrant locations,,Check access routes and sprinkler conditions
+507.5.2,11,12,Hydrant checks,,Verify maintenance and inspection evidence
+507.5.3,11,12,Private systems,,Verify water main records
+507.5.4,11,12,Access,,Check obstructions and operational condition
+507.5.5,12,13,Hydrant perimeter,,Verify local exceptions and equipment proximity
+507.5.6,12,13,Vehicle impact,,Confirm exposure and protection
+507.2.2,12,13,Nonmunicipal supply,,Verify method and referenced standards
+B105.1,12,13,Dwelling flow,,Verify area and construction class
+B105.2,12,13,Commercial flow,,Check reductions and duration
+B108.1,12,13,Rural flow,,Resolve inconsistent appendix references
+Dry hydrant,13,14,Connection design,,Draft page. Verify approval and final details
+507.2.1,14,15,Supply construction,,Draft page. Verify water main standard
+507.5.1.1,15,16,Standpipe coverage,,Draft page. Confirm adopted distances
+912.2,15,16,Department connections,,Draft page. Verify approved placement
+C102.1,15,16,Hydrant count,,Draft page. Reconcile flow basis
+C105.1,16,17,Distribution,,Draft page. Reconcile spacing and exceptions
+505.1,16,17,Address display,,Draft page. Verify size and visibility
+901.7,17,18,Impaired systems,,Draft page. Verify watch and notification
+901.7.6,17,18,Notifications,,Draft page. Verify procedure
+903.4.2,18,19,Monitoring,,Draft page. Verify section against adopted text
+903.4.3,18,19,Audible alarms,,Draft page. Verify section against adopted text
+906.4,18,19,Extinguishers,,Draft page. Confirm locations and context
+510.1.1,19,20,Radio coverage,,Draft page. Check exceptions and testing
+510.2,19,20,Existing buildings,,Draft page. Confirm compliance timing
+Definitions,20,21,Local terminology,,Draft page. Reconcile terms against adopted definitions

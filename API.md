@@ -258,7 +258,7 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | cleanoutExtension | 2026 OPSC | Length of a verified straight two-way fitting extension | um |
 | cleanoutHeight | 2026 OPSC | Vertical clearance on the cleanout route | um |
 | pdxFireGrade | 2026 PFC | Portland fire access profile | steepSegments |
-| yamhillFireGrade | 2025 OFC | Yamhill County ordinary fire road profile | steepSegments |
+| yamhillFireGrade | 2025 OFC | Yamhill access guide profile by road class and approval | steepSegments |
 | pdxHydrantWidth | 2026 PFC | Clear width at a hydrant | um |
 | pdxDeadEndWidth | 2026 PFC | Width for a verified dead-end length band | um |
 | pdxLaneSigns | 2026 PFC | Distinct sides with fire lane signs | sides |
@@ -282,11 +282,19 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 For [fire access grades](Oregon/Building/README.md#fire-access-grades)
 use a nested `fireProfile` object and the usual top-level evidence fields.
 Supply `jurisdiction` as `Portland, OR` or `Yamhill County, OR` matching
-the selected rule, `adoptionConfirmed`, `profileConfirmed` and
-`modification` of `none` for no separate modification. Set `kind` to
-`road` or, for Portland, `intersection` or `turnaround`. Explicitly supply
-`gradeApproval`. True selects an increased limit only for a Portland road
-with `sprinklerApproved` true. An unresolved approval requires review.
+the selected rule. Both checks require `adoptionConfirmed`,
+`roadStandardsCleared` and `profileConfirmed` true. Use `modification`
+of `none` only after excluding separate local modifications. Use `kind`
+of `road`, `intersection` or `turnaround`. Yamhill also recognizes `waterBar`.
+
+Set `gradeApproval` false for the ordinary limit. For an approved increase
+on a road, set it true, supply a nonblank private `approvalRef` and confirm
+the authority and terms with `authorityConfirmed`. Portland requires
+`sprinklerApproved` true. Yamhill requires `pavedConfirmed` true and
+`approvedBasis` of `paved` or `pavedSprinklered` matching the actual decision.
+The second basis requires `sprinklerApproved` true. Use a separate review for
+other alternatives. Do not supply a numerical limit. These evidence fields
+go directly on the corresponding `fireProfiles` entry for IFC extraction.
 
 Each entry of `fireProfile.segments` supplies four nonnegative integers in
 micrometres, `riseUm` (absolute change), `runUm` (horizontal distance),

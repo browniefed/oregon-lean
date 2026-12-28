@@ -161,6 +161,15 @@ def inventory(request):
         for r in records("OctoberRules", part):
             if r["citation"] in authorities:
                 sources[r["citation"]] = r["source"]
+    if "fire" in selected:
+        for book, part, citation in [
+            ("Statutes", "021", "ORS 368.039"),
+            ("Statutes", "028", "ORS 455.610"),
+            ("OctoberRules", "077", "OAR 918-480-0125"),
+        ]:
+            row = next(r for r in records(book, part) if r["citation"] == citation)
+            sources[citation] = row["source"]
+            index.append(("fire", citation, citation, "review", None))
     if "accessibility" in selected:
         for r in records("Statutes", "027"):
             if re.fullmatch(r"ORS 447\.2\d\d", r["citation"]) and len(r["heading"]) > 7:
@@ -190,6 +199,12 @@ def inventory(request):
                 index.append((area, name, identifier, "source-locator", page))
     topics = {}
     for area, name, filename, source_rule in [
+        (
+            "fire",
+            "Yamhill access and supply guide April 2026",
+            "yamhill-2026-guide.csv",
+            "yamhillFireGrade",
+        ),
         (
             "fire",
             "Yamhill fire agencies May 2026",

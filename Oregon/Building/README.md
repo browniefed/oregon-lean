@@ -679,15 +679,38 @@ precision. The reader takes the absolute vertical difference and horizontal
 plan distance. It adds one micrometre of uncertainty for each dimension
 truncated to whole micrometres. A vertical or duplicate pair needs review.
 
+Before using either grade check, confirm the road authority. Under
+[ORS 368.039](https://www.oregonlegislature.gov/bills_laws/ors/ors368.html)
+a city or county's adopted standards for a road under its jurisdiction can
+supersede fire code specifications. Set `roadStandardsCleared` true only
+when the selected grade rule still controls. Confirm approval terms and
+record the private reference for any increase. Independent verification
+is required for the road class, paving, installed sprinkler system and
+authority of the person who approved the design.
+
 For [Portland Exhibit B, page 29](https://efiles.portlandoregon.gov/record/18133808/file/document/#page=29)
-confirm the local adoption as above. Use separate profiles for intersections
-and turnarounds. An approved increase for an ordinary road also requires an
-approved automatic sprinkler installation. The
-[Yamhill branch](../../audit/yamhill-2026-access.csv) covers ordinary roads
-under the [May 2026 fire agencies form](https://www.yamhillcounty.gov/DocumentCenter/View/20312/Fire-Dept-Driveway-Inspection-Form-PDF).
-The December 28, 2026 download matched the registered hash. Verify the
-applicable revision with the local authority.
-Check site slope and any alternate design with that authority separately.
+confirm local adoption as above. Separate intersection and turnaround
+profiles from other portions. An increase for an ordinary road also
+requires an approved automatic sprinkler installation.
+
+The [Yamhill guide inventory](../../audit/yamhill-2026-guide.csv) covers
+55 selected references. The [April guide](https://www.yamhillcounty.gov/DocumentCenter/View/20313/Fire-Access-and-Water-Supply-Fire-Conditions-Guide-PDF#page=7)
+distinguishes ordinary roads from intersections, turnarounds and water
+bars. The [May inspection form](https://www.yamhillcounty.gov/DocumentCenter/View/20312/Fire-Dept-Driveway-Inspection-Form-PDF)
+confirms the ordinary limit. Verify the applicable revisions with the
+fire district. The guide's final eight PDF pages carry draft dates and
+remain review items. Grade calculations use PDF page 7, printed page 8.
+
+The guide refers to ORS 455.610(5) for alternatives. In the
+[2025 statute](https://www.oregonlegislature.gov/bills_laws/ors/ors455.html)
+the alternate-construction language appears in subsection (6). Resolve
+this discrepancy before confirming any decision. For qualifying dwellings,
+check [OAR 918-480-0125](https://secure.sos.state.or.us/oard/viewSingleRule.action?ruleVrsnRsn=228419)
+and the [state technical bulletin](https://www.oregon.gov/bcd/codes-stand/Documents/uacs-techb.pdf).
+The fire official's site assessment and the building official's selection
+of alternate construction standards are separate. The checker cannot
+grant either. Route bespoke approvals, grades above the modeled approval
+bands and alternate suppression methods to individual review.
 
 [Lean](Fire.lean) compares each interval by integer cross multiplication.
 The whole profile meets the selected grade only if every upper bound fits.

@@ -1193,9 +1193,21 @@ class Building(unittest.TestCase):
             "adoptionConfirmed": True,
             "profileConfirmed": True,
             "gradeApproval": False,
+            "roadStandardsCleared": True,
         }
         county = dict(base, rule="yamhillFireGrade", edition="2025 OFC")
         yamhill = dict(profile, jurisdiction="Yamhill County, OR")
+        paved = dict(
+            yamhill,
+            gradeApproval=True,
+            pavedConfirmed=True,
+            approvedBasis="paved",
+            approvalRef="PRIVATE",
+            authorityConfirmed=True,
+        )
+        protected = dict(
+            paved, approvedBasis="pavedSprinklered", sprinklerApproved=True
+        )
 
         def seg(rise, run=1000000, e=0, r=0):
             return {"riseUm": rise, "runUm": run, "riseErrorUm": e, "runErrorUm": r}
@@ -1205,8 +1217,23 @@ class Building(unittest.TestCase):
             (base, profile, 15),
             (base, dict(profile, kind="intersection"), 6),
             (base, dict(profile, kind="turnaround"), 6),
-            (base, dict(profile, gradeApproval=True, sprinklerApproved=True), 18),
+            (
+                base,
+                dict(
+                    profile,
+                    gradeApproval=True,
+                    sprinklerApproved=True,
+                    authorityConfirmed=True,
+                    approvalRef="Portland decision",
+                ),
+                18,
+            ),
             (county, yamhill, 10),
+            (county, dict(yamhill, kind="turnaround"), 5),
+            (county, dict(yamhill, kind="intersection"), 5),
+            (county, dict(yamhill, kind="waterBar"), 5),
+            (county, paved, 12),
+            (county, protected, 15),
         ]:
             bound = percent * 10000
             for segments, expect in [
@@ -1233,6 +1260,18 @@ class Building(unittest.TestCase):
             (base, dict(profile, kind="curve"), REVIEW),
             (base, dict(profile, profileConfirmed=False), MISSING),
             (base, dict(profile, gradeApproval=None), MISSING),
+            (base, dict(profile, gradeApproval=True, sprinklerApproved=True), MISSING),
+            (
+                base,
+                dict(
+                    profile,
+                    gradeApproval=True,
+                    sprinklerApproved=True,
+                    authorityConfirmed=False,
+                    approvalRef="A",
+                ),
+                REVIEW,
+            ),
             (base, dict(profile, gradeApproval=True), MISSING),
             (base, dict(profile, gradeApproval=True, sprinklerApproved=False), REVIEW),
             (
@@ -1245,8 +1284,24 @@ class Building(unittest.TestCase):
                 ),
                 REVIEW,
             ),
-            (county, dict(yamhill, gradeApproval=True, sprinklerApproved=True), REVIEW),
-            (county, dict(yamhill, kind="turnaround"), REVIEW),
+            (
+                county,
+                dict(yamhill, gradeApproval=True, sprinklerApproved=True),
+                MISSING,
+            ),
+            (county, dict(protected, kind="turnaround"), REVIEW),
+            (county, dict(protected, gradeApproval=False), REVIEW),
+            (county, dict(protected, authorityConfirmed=None), MISSING),
+            (county, dict(protected, authorityConfirmed=False), REVIEW),
+            (county, dict(protected, approvalRef="   "), MISSING),
+            (county, dict(protected, approvedBasis="custom"), REVIEW),
+            (county, dict(protected, pavedConfirmed=False), REVIEW),
+            (county, dict(protected, pavedConfirmed=None), MISSING),
+            (county, dict(protected, sprinklerApproved=None), MISSING),
+            (county, dict(protected, sprinklerApproved=False), REVIEW),
+            (county, dict(yamhill, roadStandardsCleared=None), MISSING),
+            (base, dict(profile, roadStandardsCleared=False), REVIEW),
+            (base, dict(profile, approvedBasis="paved"), REVIEW),
             (county, profile, "inapplicable"),
             (base, yamhill, "inapplicable"),
             (dict(base, edition="2025 OFC"), profile, REVIEW),
@@ -1278,6 +1333,32 @@ class Building(unittest.TestCase):
         out = query({"action": "buildingReport", "facts": examples})["findings"]
         self.assertIn("149.997 mm", out[0]["target"])
         self.assertNotIn("target", out[1])
+
+    def test_county_guide(self):
+        entries = query(
+            {"action": "buildingInventory", "discipline": "fire", "prefix": "D103.2"}
+        )
+        source = "Yamhill access and supply guide April 2026"
+        self.assertEqual(entries["locatorCounts"][source], 55)
+        self.assertTrue(
+            {"ORS 368.039", "ORS 455.610", "OAR 918-480-0125"}
+            <= entries["sources"].keys()
+        )
+        guide = [r for r in entries["locators"] if r["source"] == source]
+        self.assertEqual(len(guide), 1)
+        self.assertEqual(
+            (guide[0]["page"], guide[0]["printedPage"], guide[0]["rules"]),
+            (7, "8", ["yamhillFireGrade"]),
+        )
+        draft = query(
+            {"action": "buildingInventory", "discipline": "fire", "prefix": "505.1"}
+        )["locators"]
+        self.assertTrue(
+            any(
+                r["source"] == source and r["scope"] == "review" and "Draft" in r["gap"]
+                for r in draft
+            )
+        )
 
     def test_register(self):
         with (DATA.parents[2] / "audit/building-checks.csv").open() as f:
@@ -1694,8 +1775,14 @@ class IFC(unittest.TestCase):
         check(src.replace("5000.,590.", "5000."), MISSING)
         check(src.replace("Curve3D", "Curve2D"), MISSING)
         check(src.replace("#16,#7,#8", "#16,#8,#7"), MISSING)
-        entry.update(gradeApproval=True, sprinklerApproved=True)
+        entry.update(
+            gradeApproval=True,
+            sprinklerApproved=True,
+            authorityConfirmed=True,
+            approvalRef="Portland decision",
+        )
         check(src, MET)
+        del entry["approvalRef"]
         entry.update(
             rule="yamhillFireGrade",
             edition="2025 OFC",
@@ -1703,6 +1790,23 @@ class IFC(unittest.TestCase):
             gradeApproval=False,
         )
         check(src, FAIL)
+        entry.update(
+            gradeApproval=True,
+            approvedBasis="paved",
+            approvalRef="PRIVATE_DOCUMENT",
+            authorityConfirmed=True,
+            pavedConfirmed=True,
+        )
+        at_limit = src.replace("590.", "600.")
+        check(at_limit, FAIL)
+        entry.update(approvedBasis="pavedSprinklered")
+        check(at_limit, MET)
+        public = review(self.path, self.manifest, findings_only=True)
+        self.assertNotIn("PRIVATE_DOCUMENT", json.dumps(public))
+        self.assertIn("15%", public["findings"][0]["why"])
+        entry["roadStandardsCleared"] = False
+        check(at_limit, REVIEW)
+        entry["roadStandardsCleared"] = True
         del entry["riseErrorUm"]
         check(src, MISSING)
         self.assertEqual(statuses([f for f, _ in cases]), [s for _, s in cases])

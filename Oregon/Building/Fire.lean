@@ -1,6 +1,6 @@
 import Lean
 
-/-! Portland ordinance 192231, Exhibit B. Customary dimensions in micrometres.
+/-! Portland and Yamhill fire access. Customary dimensions in micrometres.
 These selectors require independent confirmation of the local amendment and
 project-specific decisions. They do not select a jurisdiction from geometry. -/
 namespace Oregon.Building.Fire
@@ -107,35 +107,104 @@ structure Profile where
   modification : Option String := none
   kind : Option String := none
   gradeApproval : Option Bool := none
+  roadStandardsCleared : Option Bool := none
+  approvedBasis : Option String := none
+  approvalRef : Option String := none
+  authorityConfirmed : Option Bool := none
+  pavedConfirmed : Option Bool := none
   sprinklerApproved : Option Bool := none
   profileConfirmed : Option Bool := none
   segments : Option (List Segment) := none
   deriving FromJson, ToJson
 
-/-- Portland Exhibit B p29 and May 2026 Yamhill fire agencies form p1.
-The Yamhill branch is confined to ordinary roads. Neither source establishes a
-relaxation for intersections or turnarounds in this implementation. -/
-def gradeLimit (portland : Bool) (p : Profile) : Selection :=
-  if p.jurisdiction.isNone || p.adoptionConfirmed.isNone || p.modification.isNone then .missing
-  else if p.jurisdiction != some (if portland then "Portland, OR" else "Yamhill County, OR") then .outside
-  else if p.adoptionConfirmed != some true || p.modification != some "none" then .review
-  else if p.kind.isNone || p.gradeApproval.isNone then .missing
-  else if !portland then
-    if p.kind == some "road" && p.gradeApproval == some false then .limit 10 else .review
+/-- April 2026 Yamhill guide, PDF p7. Confirm the actual decision and the
+basis of approval. No automatic increase for paving or sprinklers alone. -/
+def countyApproval (p : Profile) : Selection :=
+  if p.approvedBasis.isNone || p.pavedConfirmed.isNone || p.authorityConfirmed.isNone ||
+      !p.approvalRef.any (fun s => !s.trimAscii.isEmpty) then .missing
+  else if p.authorityConfirmed != some true || p.pavedConfirmed != some true then .review
+  else if p.approvedBasis == some "paved" then .limit 12
+  else if p.approvedBasis != some "pavedSprinklered" then .review
+  else if p.sprinklerApproved.isNone then .missing
+  else if p.sprinklerApproved == some true then .limit 15
+  else .review
+
+def countyGrade (p : Profile) : Selection :=
+  if p.gradeApproval == some true then
+    if p.kind == some "road" then countyApproval p else .review
+  else if p.gradeApproval != some false then .missing
+  else if p.approvedBasis.isSome || p.approvalRef.isSome then .review
+  else if p.kind == some "road" then .limit 10
+  else if p.kind.any (["intersection", "turnaround", "waterBar"].contains ·) then .limit 5
+  else .review
+
+theorem county_approval_required (p : Profile) (n : Nat) (higher : 10 < n)
+    (h : countyGrade p = .limit n) :
+    p.gradeApproval = some true ∧ p.kind = some "road" ∧
+    p.authorityConfirmed = some true ∧ p.pavedConfirmed = some true ∧
+    (n = 12 ∨ (n = 15 ∧ p.sprinklerApproved = some true)) := by
+  unfold countyGrade at h
+  split at h
+  · split at h
+    · unfold countyApproval at h
+      repeat' first | contradiction | split at h
+      all_goals simp_all
+    · contradiction
+  · repeat' first | contradiction | split at h
+    all_goals cases h <;> omega
+
+theorem county_maximum (p : Profile) (h : countyGrade p = .limit 18) : False := by
+  have := (county_approval_required p 18 (by decide) h).2.2.2.2
+  omega
+
+def portlandGrade (p : Profile) : Selection :=
+  if p.approvedBasis.isSome then .review
   else if p.kind == some "intersection" || p.kind == some "turnaround" then
     if p.gradeApproval == some false then .limit 6 else .review
   else if p.kind != some "road" then .review
   else if p.gradeApproval == some false then .limit 15
   else if p.sprinklerApproved.isNone then .missing
-  else if p.gradeApproval == some true && p.sprinklerApproved == some true then .limit 18
+  else if p.gradeApproval == some true && p.sprinklerApproved == some true then
+    if p.authorityConfirmed.isNone || !p.approvalRef.any (fun s => !s.trimAscii.isEmpty) then .missing
+    else if p.authorityConfirmed == some true then .limit 18 else .review
   else .review
+
+/-- Portland Exhibit B p29 and Yamhill access guide p8. ORS 368.039
+requires checking governing road specifications before either comparison. -/
+def gradeLimit (portland : Bool) (p : Profile) : Selection :=
+  if p.jurisdiction.isNone || p.adoptionConfirmed.isNone || p.modification.isNone then .missing
+  else if p.jurisdiction != some (if portland then "Portland, OR" else "Yamhill County, OR") then .outside
+  else if p.adoptionConfirmed != some true || p.modification != some "none" then .review
+  else if p.kind.isNone || p.gradeApproval.isNone then .missing
+  else if p.roadStandardsCleared.isNone then .missing
+  else if p.roadStandardsCleared != some true then .review
+  else if !portland then countyGrade p
+  else portlandGrade p
+
+theorem grade_requires_road_review (portland : Bool) (p : Profile) (n : Nat)
+    (h : gradeLimit portland p = .limit n) : p.roadStandardsCleared = some true := by
+  cases portland <;> simp only [gradeLimit, Bool.not_false, Bool.not_true, Bool.false_eq_true,
+    ↓reduceIte] at h
+  all_goals
+    repeat' first | contradiction | split at h
+    simp_all
 
 theorem higher_grade_approval (portland : Bool) (p : Profile)
     (h : gradeLimit portland p = .limit 18) :
-    portland = true ∧ p.gradeApproval = some true ∧ p.sprinklerApproved = some true := by
-  unfold gradeLimit at h
-  repeat' first | contradiction | split at h
-  all_goals simp_all
+    portland = true ∧ p.authorityConfirmed = some true ∧
+    p.gradeApproval = some true ∧ p.sprinklerApproved = some true := by
+  cases portland with
+  | false =>
+    simp only [gradeLimit, Bool.not_false, ↓reduceIte] at h
+    repeat' first | contradiction | split at h
+    exact False.elim (county_maximum p h)
+  | true =>
+    simp only [gradeLimit, Bool.not_true, Bool.false_eq_true, ↓reduceIte] at h
+    repeat' first | contradiction | split at h
+    unfold portlandGrade at h
+    repeat' first | contradiction | split at h
+    simp only [true_and, Bool.and_eq_true, beq_iff_eq] at *
+    exact ⟨by assumption, by assumption⟩
 
 /-- Compare by cross multiplication. Never compare a rounded percent. -/
 def Segment.clear (percent : Nat) (s : Segment) : Bool :=
