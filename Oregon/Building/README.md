@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 275 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 286 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and five additional checks on supplied facts. | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -114,8 +114,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-55 stored models with 61 manifests and 15 generated models. Each of the
-275 rules reaches at least one `conditionMet` or `conditionFailed`
+56 stored models with 62 manifests and 15 generated models. Each of the
+286 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Some examples rely on inspection records, product
 ratings and reviewer assertions. This audit measures execution of the
 registered rules. It cannot measure the percentage of each code covered,
@@ -1741,6 +1741,49 @@ suffices. A failure requires a complete set of definite shortfalls.
 Actual ventilation delivery and installation remain separate reviews.
 The sample air handler also triggers the mechanical clearance check.
 It lacks a service survey, so that finding remains open.
+
+### Residential temperature and humidity controls
+
+The [2026 control checks](Climate.lean) cover selected conditions on
+[Chapter 11 page 15](https://www.oregon.gov/bcd/codes-stand/Documents/26orsc-ch11.pdf#page=15).
+The [four example systems](../../tools/fixtures/building/controls26.json)
+include combined and cooling-only thermostats and a system without controls.
+
+```sh
+dist/ifc-env/bin/python tools/building_ifc.py tools/fixtures/building/controls26.ifc tools/fixtures/building/controls26.json --qualitative
+```
+
+Each `climateReviews` key is the GlobalId of one separate HVAC
+IfcDistributionSystem classified as HEATING, AIRCONDITIONING or VENTILATION.
+Supply the common scope and coverage fields, `recordConfirmed`,
+`recordRef`, `inventoryConfirmed` and `prescriptive`. List every assigned
+distribution element in `members`. Key `controls` by the GlobalId of each
+directly assigned IfcUnitaryControlElement. Give its `type` as THERMOSTAT
+or HUMIDISTAT and include `errors` for each measured property. Resolve
+shared, nested or unclassified controllers before using this profile.
+Confirm that the export includes every relevant device. With a verified
+inventory, an empty control list can establish an absence.
+
+Use the same `RecordRef` identifier on the system's `OregonControlScope`
+and each device's `OregonControlReview` occurrence set. The system records
+`AddsMoisture` and `NewConstruction`. The adapter counts thermostats,
+humidistats and the subset controlling addition. A missing assignment
+record cannot establish that a controller is absent.
+
+| Device | Properties | Evidence |
+| --- | --- | --- |
+| Thermostat | `Mode` of `heat`, `cool` or `both`, `Scale` of `F` or `C`, `MinMilli`, `MaxMilli` | Selectable endpoints in nonnegative thousandths of the indicated degree. Confirm full intervening capability separately. |
+| Combined control | `Sequential`, `BandMilli`, `OutputVerified` | Sequencing and width of the interval in which output is off or minimized. Verify that function before entering the width. |
+| Setback | `SetbackException`, `Automatic`, `Accessible`, `PassiveReset` | Verify automatic energy reduction and accessibility. Check separately that lowering a heating target consumes no energy to achieve the reduced setting. |
+| Smart control | `SmartException`, `EnergyStarCriteria`, `Occupancy`, `Geofence`, `ApprovedEquivalent` | In new construction verify product criteria and at least one qualifying feature. Confirm integral sensing and actual approvals. |
+| Humidistat | `ControlsAddition`, `ControlsRemoval`, `AdditionCutoff`, `RemovalCutoff` | Selectable energy cutoffs in thousandths of a relative humidity percentage point. Verify each device's assigned functions. |
+
+Use lower camel case for absolute error keys. For direct JSON, use
+`climateReview` with the corresponding lower camel case fields,
+`thermostatCount`, `humidistatCount`, `additionCount` and integer
+`value` and `error` pairs. Claimed smart or setback exceptions go to
+review. Check supplemental heat, zone and floor coverage, exceptions,
+product certifications and actual control sequences independently.
 
 ### Refrigerant risers
 

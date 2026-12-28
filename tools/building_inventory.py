@@ -496,6 +496,17 @@ def inventory(request):
                 "Recheck the ORSC energy locators against the reviewed chapter"
             )
         energy_links = {
+            "N1105.4.1": [
+                "thermostat26",
+                "temperatureLow26",
+                "temperatureHigh26",
+                "temperatureSequence26",
+                "temperatureBand26",
+            ],
+            "N1105.4.3": ["thermostat26"],
+            "N1105.4.1.1": ["temperatureSetback26", "temperatureReset26"],
+            "N1105.4.1.2": ["smartThermostat26"],
+            "N1105.4.2": ["humidistat26", "humidityUpper26", "humidityLower26"],
             "N1105.6": ["fanEfficacy26"],
             "N1105.7": ["fanSupply26"],
             "N1102.3.1": ["ductMeasures26", "ductCooling26"],

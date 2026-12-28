@@ -13,6 +13,7 @@ import Oregon.Building.EnergyHVAC
 import Oregon.Building.Refrigerant
 import Oregon.Building.Duct
 import Oregon.Building.ResidentialFan
+import Oregon.Building.Climate
 import Oregon.Building.Shower
 import Oregon.Building.EnergyForms
 import Oregon.Building.EnergyProject
@@ -81,6 +82,7 @@ inductive Rule where
   | ductCrawlFloor26 | ductSeamOverlap26 | ductSeamSeal26 | ductMeasures26 | ductVapor26
   | ductTest26 | ductReport26 | ductLeakage26 | ductBlower26 | ductCooling26
   | fanEfficacy26 | fanSupply26
+  | thermostat26 | temperatureLow26 | temperatureHigh26 | temperatureSequence26 | temperatureBand26 | temperatureSetback26 | temperatureReset26 | smartThermostat26 | humidistat26 | humidityUpper26 | humidityLower26
   | showerFlow | showerReduction | showerValve | showerCurb
   | showerOpening | showerFloodDepth | showerFloodTime | showerFloodBarrier
   | showerFloodPlug | showerWatertight
@@ -724,6 +726,39 @@ def spec : Rule → Spec
   | .fanSupply26 => ⟨"2026 ORSC", "N1105.7",
     "Source of supply air for whole-house ventilation",
     "Duct topology, required outdoor airflow and system commissioning", "determination", 1, false⟩
+  | .thermostat26 => ⟨"2026 ORSC", "N1105.4.1 and N1105.4.3",
+    "At least one thermostat assigned to the separate HVAC system",
+    "Zone coverage, wiring and actual operation", "determination", 1, false⟩
+  | .temperatureLow26 => ⟨"2026 ORSC", "N1105.4.1",
+    "Lower endpoint of the selectable temperature range",
+    "Continuity and accuracy across the full range", "determination", 1, false⟩
+  | .temperatureHigh26 => ⟨"2026 ORSC", "N1105.4.1",
+    "Upper endpoint of the selectable temperature range",
+    "Continuity and accuracy across the full range", "determination", 1, false⟩
+  | .temperatureSequence26 => ⟨"2026 ORSC", "N1105.4.1",
+    "Sequential operation of a combined thermostat",
+    "Control commissioning and actual loads", "determination", 1, false⟩
+  | .temperatureBand26 => ⟨"2026 ORSC", "N1105.4.1",
+    "Available interval of minimum or zero output on combined controls",
+    "Actual zone response and simultaneous load exceptions", "determination", 1, false⟩
+  | .temperatureSetback26 => ⟨"2026 ORSC", "N1105.4.1.1",
+    "Accessible automatic energy reduction during reduced demand",
+    "Exceptions and actual building savings", "determination", 1, false⟩
+  | .temperatureReset26 => ⟨"2026 ORSC", "N1105.4.1.1",
+    "Energy use when lowering a heating target",
+    "Transient operation and commissioning", "determination", 1, false⟩
+  | .smartThermostat26 => ⟨"2026 ORSC", "N1105.4.1.2",
+    "New construction smart thermostat criteria and control feature",
+    "Product verification and approved exceptions", "determination", 1, false⟩
+  | .humidistat26 => ⟨"2026 ORSC", "N1105.4.2",
+    "Humidity controller for active moisture addition",
+    "Humidifier design and zone assignments", "determination", 1, false⟩
+  | .humidityUpper26 => ⟨"2026 ORSC", "N1105.4.2",
+    "Selectable upper humidity cutoff for moisture addition",
+    "Control configuration and zone conditions", "determination", 1, false⟩
+  | .humidityLower26 => ⟨"2026 ORSC", "N1105.4.2",
+    "Selectable lower humidity cutoff for controlled moisture removal",
+    "Control configuration and zone conditions", "determination", 1, false⟩
   | .showerFlow => ⟨"2026 OPSC", "408.3",
     "Single showerhead or body spray flow at its rated test pressure",
     "Aggregate flow, field pressure and product listing", "determination", 1, false⟩
@@ -1052,6 +1087,7 @@ structure Facts where
   refrigerantReview : Option Refrigerant.Record := none
   ductReview : Option Duct.Record := none
   residentialFanReview : Option ResidentialFan.Record := none
+  climateReview : Option Climate.Record := none
   showerReview : Option Shower.Record := none
   energyFormReview : Option EnergyForms.Record := none
   energyProjectReview : Option EnergyProject.Record := none
@@ -1522,6 +1558,27 @@ def residentialFanResult (f : Facts) : Option Equipment.Finding := do
 def residentialFanFacts (f : Facts) : Facts :=
   if f.rule.residentialFanKind.isNone then f
   else { f with measured := (residentialFanResult f).bind Equipment.Finding.value, uncertainty := some 0 }
+
+def Rule.climateKind : Rule → Option Climate.Check
+  | .thermostat26 => some .presence
+  | .temperatureLow26 => some .low
+  | .temperatureHigh26 => some .high
+  | .temperatureSequence26 => some .sequence
+  | .temperatureBand26 => some .band
+  | .temperatureSetback26 => some .setback
+  | .temperatureReset26 => some .reset
+  | .smartThermostat26 => some .smart
+  | .humidistat26 => some .humidity
+  | .humidityUpper26 => some .upper
+  | .humidityLower26 => some .lower
+  | _ => none
+
+def climateResult (f : Facts) : Option Equipment.Finding := do
+  Climate.evaluate (← f.rule.climateKind) (← f.climateReview)
+
+def climateFacts (f : Facts) : Facts :=
+  if f.rule.climateKind.isNone then f
+  else { f with measured := (climateResult f).bind Equipment.Finding.value, uncertainty := some 0 }
 
 def Rule.showerKind : Rule → Option Shower.Check
   | .showerFlow => some .flow
@@ -2769,6 +2826,19 @@ def residentialFanStop (f : Facts) : Option (Stop × String) := Id.run do
       return some (.review, "Use the determination derived from the residential fan evidence.")
     return none
 
+def climateStop (f : Facts) : Option (Stop × String) := Id.run do
+  if f.rule.climateKind.isNone then return none
+  if f.coverageConfirmed != some true then
+    return some (.missing, "Verify the complete climate inventory.")
+  match climateResult f with
+  | none => return some (.missing, "Complete the climate control record for this check.")
+  | some (.outside reason) => return some (.outside, reason)
+  | some (.review reason) => return some (.review, reason)
+  | some result =>
+    if result.value != f.measured || f.uncertainty != some 0 then
+      return some (.review, "Use the determination derived from the climate evidence.")
+    return none
+
 def showerStop (f : Facts) : Option (Stop × String) := Id.run do
   if f.rule.showerKind.isNone then return none
   if f.coverageConfirmed != some true then
@@ -3297,6 +3367,7 @@ def preflight (f : Facts) : Option (Stop × String) :=
   else if (refrigerantStop f).isSome then refrigerantStop f
   else if (ductStop f).isSome then ductStop f
   else if (residentialFanStop f).isSome then residentialFanStop f
+  else if (climateStop f).isSome then climateStop f
   else if (showerStop f).isSome then showerStop f
   else if (energyFormStop f).isSome then energyFormStop f
   else if (energyProjectStop f).isSome then energyProjectStop f
@@ -3443,6 +3514,7 @@ def report (facts : Array Facts) : Except String Json := do
     let f := refrigerantFacts f
     let f := ductFacts f
     let f := residentialFanFacts f
+    let f := climateFacts f
     let f := showerFacts f
     let f := energyFormFacts f
     let f := energyProjectFacts f
@@ -3457,6 +3529,8 @@ def report (facts : Array Facts) : Except String Json := do
       ((ductResult f).map Equipment.Finding.reason).getD reason
     else if f.rule.residentialFanKind.isSome && (status == conditionMet || status == conditionFailed) then
       ((residentialFanResult f).map Equipment.Finding.reason).getD reason
+    else if f.rule.climateKind.isSome && (status == conditionMet || status == conditionFailed) then
+      ((climateResult f).map Equipment.Finding.reason).getD reason
     else if f.rule.showerKind.isSome && (status == conditionMet || status == conditionFailed) then
       ((showerResult f).map Equipment.Finding.reason).getD reason
     else if f.rule.energyFormKind.isSome && (status == conditionMet || status == conditionFailed) then
@@ -3489,7 +3563,7 @@ def report (facts : Array Facts) : Except String Json := do
       toJson (spec f.rule) else toJson (selectedSpec f)
     let hideSurvey := (f.rule.pipeCheck || f.rule == Rule.applianceService || f.rule.elevation ||
       f.rule.pitCheck || f.rule.guardCheck || f.rule.hydrogenCheck || f.rule.recordCheck ||
-      f.rule.refrigerantKind.isSome || f.rule.ductKind.isSome || f.rule.residentialFanKind.isSome || f.rule.showerKind.isSome || f.rule.energyFormKind.isSome || f.rule.energyProjectKind.isSome || f.rule.lightingKind.isSome || f.rule.energySystemKind.isSome || f.rule.energyHVACKind.isSome || f.rule.garageKind.isSome || f.rule.repairCheck || f.rule.interfaceKind.isSome || f.rule.serviceAccess || f.rule.installationCheck || f.rule.locationCheck || f.rule.structureCheck || f.rule.equipmentCheck || f.rule.exitDevice || f.rule.lightRecord || f.rule.adaBay || f.rule.adaCountCheck) && (gate f).isSome
+      f.rule.refrigerantKind.isSome || f.rule.ductKind.isSome || f.rule.residentialFanKind.isSome || f.rule.climateKind.isSome || f.rule.showerKind.isSome || f.rule.energyFormKind.isSome || f.rule.energyProjectKind.isSome || f.rule.lightingKind.isSome || f.rule.energySystemKind.isSome || f.rule.energyHVACKind.isSome || f.rule.garageKind.isSome || f.rule.repairCheck || f.rule.interfaceKind.isSome || f.rule.serviceAccess || f.rule.installationCheck || f.rule.locationCheck || f.rule.structureCheck || f.rule.equipmentCheck || f.rule.exitDevice || f.rule.lightRecord || f.rule.adaBay || f.rule.adaCountCheck) && (gate f).isSome
     let metadata := if hideSurvey || ((f.rule.protection || f.rule.loftCheck || f.rule.pdxFire || f.rule.grade || f.rule == Rule.escapeOpenings) && (gate f).isSome) ||
         (cleanoutStop f).isSome || (f.rule.limited && (specialSpaceStop f).isSome) ||
         (f.rule == Rule.dedicatedHeight && (dedicatedStop f).isSome) ||
@@ -3516,6 +3590,12 @@ def report (facts : Array Facts) : Except String Json := do
       | some k, some r =>
         if status == conditionMet || status == conditionFailed then
           metadata.setObjVal! "residentialFan" (ResidentialFan.metrics k r)
+        else metadata
+      | _, _ => metadata
+    let metadata := match f.rule.climateKind, f.climateReview with
+      | some k, some r =>
+        if status == conditionMet || status == conditionFailed then
+          metadata.setObjVal! "climate" (Climate.metrics k r)
         else metadata
       | _, _ => metadata
     let metadata := match f.rule.showerKind, f.showerReview with

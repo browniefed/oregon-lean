@@ -1,0 +1,109 @@
+{
+  "schema": 1,
+  "sha256": "e81d37c30011fb1df8a64ef8fe4dd8b332d68a7a4b543346091d5c63bc82fade",
+  "coverageConfirmed": true,
+  "climateReviews": {
+    "0000000000000000000100": {
+      "source": "PRIVATE",
+      "edition": "2026 ORSC",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordRef": "PRIVATE-CONTROL-1",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "prescriptive": true,
+      "members": [
+        "0000000000000000000110",
+        "0000000000000000000120",
+        "0000000000000000000150"
+      ],
+      "controls": {
+        "0000000000000000000120": {
+          "type": "THERMOSTAT",
+          "errors": {
+            "minMilli": 0,
+            "maxMilli": 0,
+            "bandMilli": 0
+          }
+        },
+        "0000000000000000000150": {
+          "type": "HUMIDISTAT",
+          "errors": {
+            "additionCutoff": 0,
+            "removalCutoff": 0
+          }
+        }
+      }
+    },
+    "0000000000000000000200": {
+      "source": "PRIVATE",
+      "edition": "2026 ORSC",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordRef": "PRIVATE-CONTROL-2",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "prescriptive": true,
+      "members": [
+        "0000000000000000000210",
+        "0000000000000000000220",
+        "0000000000000000000250"
+      ],
+      "controls": {
+        "0000000000000000000220": {
+          "type": "THERMOSTAT",
+          "errors": {
+            "minMilli": 0,
+            "maxMilli": 0,
+            "bandMilli": 0
+          }
+        },
+        "0000000000000000000250": {
+          "type": "HUMIDISTAT",
+          "errors": {
+            "additionCutoff": 0,
+            "removalCutoff": 0
+          }
+        }
+      }
+    },
+    "0000000000000000000300": {
+      "source": "PRIVATE",
+      "edition": "2026 ORSC",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordRef": "PRIVATE-CONTROL-3",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "prescriptive": true,
+      "members": [
+        "0000000000000000000310",
+        "0000000000000000000320"
+      ],
+      "controls": {
+        "0000000000000000000320": {
+          "type": "THERMOSTAT",
+          "errors": {
+            "minMilli": 0,
+            "maxMilli": 0,
+            "bandMilli": 0
+          }
+        }
+      }
+    },
+    "0000000000000000000400": {
+      "source": "PRIVATE",
+      "edition": "2026 ORSC",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordRef": "PRIVATE-CONTROL-4",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "prescriptive": true,
+      "members": [
+        "0000000000000000000410"
+      ],
+      "controls": {}
+    }
+  }
+}

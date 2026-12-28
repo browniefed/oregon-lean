@@ -401,6 +401,122 @@ class Building(unittest.TestCase):
         check("inapplicable", None, None, "fanSupply26", service="bathroom")
         self.assertEqual(statuses(cases), expected)
 
+    def test_climate(self):
+        cases, expected = [], []
+        outside = "inapplicable"
+
+        def check(rule, state, **fields):
+            cases.append(
+                {
+                    "rule": rule + "26",
+                    "edition": "2026 ORSC",
+                    "unit": "determination",
+                    "subject": "PRIVATE",
+                    "evidenceRef": "PRIVATE",
+                    "scopeConfirmed": True,
+                    "exceptionsCleared": True,
+                    "coverageConfirmed": True,
+                    "climateReview": {
+                        "recordConfirmed": True,
+                        "recordRef": "PRIVATE",
+                        "inventoryConfirmed": True,
+                        "prescriptive": True,
+                        "mode": "both",
+                        "thermostatCount": 1,
+                        "humidistatCount": 1,
+                        "addsMoisture": True,
+                        **fields,
+                    },
+                }
+            )
+            expected.append(state)
+
+        def limit(rule, key, value, direction, **extra):
+            for delta, error, state in [
+                (0, 0, MET),
+                (0, 1, REVIEW),
+                (1, 1, MET),
+                (-1, 0, FAIL),
+                (-1, 1, REVIEW),
+            ]:
+                check(
+                    rule,
+                    state,
+                    **{key: {"value": value + direction * delta, "error": error}},
+                    **extra,
+                )
+            check(rule, MISSING, **extra)
+
+        for scale, mode, low, high in [
+            ("F", "heat", 55, 75),
+            ("C", "heat", 13, 24),
+            ("F", "cool", 70, 85),
+            ("C", "cool", 21, 29),
+            ("F", "both", 55, 85),
+            ("C", "both", 13, 29),
+        ]:
+            limit("temperatureLow", "minMilli", low * 1000, -1, scale=scale, mode=mode)
+            limit("temperatureHigh", "maxMilli", high * 1000, 1, scale=scale, mode=mode)
+        for scale, band in [("F", 5000), ("C", 2800)]:
+            limit(
+                "temperatureBand",
+                "bandMilli",
+                band,
+                1,
+                scale=scale,
+                outputVerified=True,
+            )
+        limit("humidityUpper", "additionCutoff", 30000, -1, controlsAddition=True)
+        limit("humidityLower", "removalCutoff", 60000, 1, controlsRemoval=True)
+        check(
+            "humidityLower",
+            REVIEW,
+            controlsRemoval=True,
+            removalCutoff={"value": 100001, "error": 0},
+        )
+        check("humidityUpper", REVIEW, controlsAddition=True, addsMoisture=False)
+        check("humidityLower", outside, controlsRemoval=False)
+        check("humidistat", FAIL, additionCount=0)
+        check("humidistat", MISSING, additionCount=2)
+        check("thermostat", MISSING, inventoryConfirmed=False)
+        check("thermostat", REVIEW, prescriptive=False)
+        check(
+            "temperatureLow",
+            REVIEW,
+            scale="F",
+            minMilli={"value": 75000, "error": 0},
+            maxMilli={"value": 55000, "error": 0},
+        )
+        check("temperatureSequence", MISSING)
+        check(
+            "temperatureBand", MISSING, scale="F", bandMilli={"value": 5000, "error": 0}
+        )
+        check("temperatureSequence", outside, mode="heat")
+        check("temperatureReset", outside, mode="cool")
+        check("temperatureSetback", REVIEW, setbackException=True)
+        check("temperatureSetback", MISSING, setbackException=False, automatic=True)
+        check("smartThermostat", outside, newConstruction=False)
+        check("smartThermostat", REVIEW, newConstruction=True, smartException=True)
+        for state, props in [
+            (MET, {"occupancy": True}),
+            (MET, {"approvedEquivalent": True}),
+            (MET, {"geofence": True}),
+            (MISSING, {"occupancy": False, "geofence": False}),
+            (
+                FAIL,
+                {"occupancy": False, "geofence": False, "approvedEquivalent": False},
+            ),
+        ]:
+            check(
+                "smartThermostat",
+                state,
+                newConstruction=True,
+                smartException=False,
+                energyStarCriteria=True,
+                **props,
+            )
+        self.assertEqual(statuses(cases), expected)
+
     def test_ducts26(self):
         cases, expected = [], []
 
@@ -545,8 +661,14 @@ class Building(unittest.TestCase):
         self.assertEqual(sum(r["unresolved"] for r in rows), 4)
         self.assertEqual(
             {k for r in rows for k in r["rules"]},
-            {k for k in ADVICE if k.startswith("duct") and k.endswith("26")}
-            | {"fanEfficacy26", "fanSupply26"},
+            {
+                r["rule"]
+                for r in query(
+                    {"action": "buildingInventory", "discipline": "residential"}
+                )["checks"]
+                if r["edition"] == "2026 ORSC"
+                and r["source"].split("#")[0].endswith("26orsc-ch11.pdf")
+            },
         )
         self.assertTrue(
             all(
@@ -6254,7 +6376,7 @@ class Building(unittest.TestCase):
             registry = [
                 row for row in csv.DictReader(f) if row["status"] == "experimental"
             ]
-        self.assertEqual(len(registry), 275)
+        self.assertEqual(len(registry), 286)
         self.assertEqual(set(ADVICE), {r["rule"] for r in registry})
         examples = [{"rule": row["rule"], "subject": "inventory"} for row in registry]
         result = query({"action": "building", "facts": examples})
@@ -9134,6 +9256,79 @@ END-""",
         )
         self.manifest["residentialFanReviews"][str(100).zfill(22)]["ratings"].pop("2")
         check(0, MISSING)
+        self.assertEqual(statuses(cases), expected)
+
+    def test_ifc_climate(self):
+        path = DATA / "controls26.ifc"
+        src = path.read_text()
+        self.manifest = json.loads(path.with_suffix(".json").read_text())
+        outside = "inapplicable"
+        for qualitative in (True, False):
+            rows = review(
+                path,
+                self.manifest,
+                qualitative=qualitative,
+                findings_only=not qualitative,
+            )["findings"]
+            self.assertEqual(
+                [r["status"] for r in rows],
+                [MET] * 13
+                + [FAIL] * 9
+                + [
+                    MET,
+                    outside,
+                    MET,
+                    MET,
+                    outside,
+                    outside,
+                    MET,
+                    outside,
+                    MET,
+                    FAIL,
+                    FAIL,
+                ],
+            )
+            self.assertNotRegex(json.dumps(rows), r"PRIVATE|00000000000000000001")
+            if qualitative:
+                self.assertNotRegex(json.dumps(rows), r"13001|55000|30001|comparison")
+            else:
+                self.assertEqual(rows[2]["comparison"]["maximum"], 55000)
+                self.assertEqual(rows[14]["comparison"]["minimum"], 29000)
+        cases, expected = [], []
+
+        def check(i, state, old="", new=""):
+            self.assertIn(old, src)
+            facts, _ = self.changed(src.replace(old, new) if old else src)
+            cases.append(facts[i])
+            expected.append(state)
+
+        check(
+            1,
+            FAIL,
+            "'ControlsAddition',$,IFCBOOLEAN(.T.)",
+            "'ControlsAddition',$,IFCBOOLEAN(.F.)",
+        )
+        check(1, MISSING, "OregonControlReview", "Missing")
+        check(0, MISSING, ".THERMOSTAT.", ".HUMIDISTAT.")
+        check(
+            31,
+            MISSING,
+            src,
+            src.replace("IFCFAN(", "IFCCONTROLLER(").replace(
+                ".TUBEAXIAL.", ".PROGRAMMABLE."
+            ),
+        )
+        check(2, MISSING, "IFCINTEGER(55000)", "IFCREAL(55000.)")
+        check(2, MISSING, "OregonControlScope", "Missing")
+        check(
+            4, FAIL, "'Sequential',$,IFCBOOLEAN(.T.)", "'Sequential',$,IFCBOOLEAN(.F.)"
+        )
+        a = self.manifest["climateReviews"][str(100).zfill(22)]
+        a["controls"][str(120).zfill(22)]["errors"]["minMilli"] = 1
+        check(2, REVIEW)
+        a["members"].pop()
+        check(0, MISSING)
+        check(2, MISSING)
         self.assertEqual(statuses(cases), expected)
 
     def test_ifc_ducts26(self):

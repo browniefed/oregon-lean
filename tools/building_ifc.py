@@ -1569,6 +1569,166 @@ def residential_fan_reviews(entries, products, confirmed):
     return facts, details
 
 
+CLIMATE_TYPES = {"HEATING", "AIRCONDITIONING", "VENTILATION"}
+THERMOSTAT_RULES = (
+    "temperatureLow26",
+    "temperatureHigh26",
+    "temperatureSequence26",
+    "temperatureBand26",
+    "temperatureSetback26",
+    "temperatureReset26",
+    "smartThermostat26",
+)
+CLIMATE_FIELDS = {
+    "THERMOSTAT": {
+        "Mode": "IfcLabel",
+        "Scale": "IfcLabel",
+        **dict.fromkeys(("MinMilli", "MaxMilli", "BandMilli"), "IfcInteger"),
+        **dict.fromkeys(
+            (
+                "OutputVerified",
+                "Sequential",
+                "SetbackException",
+                "Accessible",
+                "Automatic",
+                "PassiveReset",
+                "SmartException",
+                "EnergyStarCriteria",
+                "Occupancy",
+                "Geofence",
+                "ApprovedEquivalent",
+            ),
+            "IfcBoolean",
+        ),
+    },
+    "HUMIDISTAT": {
+        "ControlsAddition": "IfcBoolean",
+        "ControlsRemoval": "IfcBoolean",
+        "AdditionCutoff": "IfcInteger",
+        "RemovalCutoff": "IfcInteger",
+    },
+}
+
+
+def climate_reviews(entries, model, products, confirmed):
+    facts, details = [], {}
+    if not entries:
+        return facts, details
+    systems = [
+        s for s in model.by_type("IfcDistributionSystem") if s.GlobalId in entries
+    ]
+    require(
+        len(systems) == len(entries)
+        and {s.GlobalId for s in systems} == entries.keys()
+        and not products.keys() & entries.keys(),
+        "verify unique climate system identifiers",
+    )
+    for system in sorted(systems, key=lambda s: s.GlobalId):
+        guid = system.GlobalId
+        a = entries[guid]
+        trace = details[guid] = {}
+        common = {}
+        readings = {}
+        try:
+            require(
+                system.PredefinedType in CLIMATE_TYPES, "verify separate HVAC system"
+            )
+            members = [m for rel in system.IsGroupedBy for m in rel.RelatedObjects]
+            ids = [m.GlobalId for m in members]
+            require(
+                ids
+                and len(set(ids)) == len(ids)
+                and sorted(ids) == sorted(a["members"])
+                and all(
+                    m.is_a("IfcDistributionFlowElement")
+                    or m.is_a("IfcUnitaryControlElement")
+                    for m in members
+                ),
+                "reconcile equipment and identify any unsupported control devices",
+            )
+            devices = {
+                m.GlobalId: m for m in members if m.is_a("IfcUnitaryControlElement")
+            }
+            require(devices.keys() == a["controls"].keys(), "reconcile system controls")
+            scope, _ = inspection_record(
+                system,
+                "OregonControlScope",
+                a["recordRef"],
+                {"AddsMoisture": "IfcBoolean", "NewConstruction": "IfcBoolean"},
+                trace,
+            )
+            for key, obj in sorted(devices.items()):
+                kind = obj.PredefinedType
+                require(
+                    kind in CLIMATE_FIELDS and a["controls"][key]["type"] == kind,
+                    "verify controller type",
+                )
+                assignments = [
+                    rel.RelatingGroup
+                    for rel in obj.HasAssignments
+                    if rel.is_a("IfcRelAssignsToGroup")
+                    and rel.RelatingGroup.is_a("IfcDistributionSystem")
+                    and rel.RelatingGroup.PredefinedType in CLIMATE_TYPES
+                ]
+                require(assignments == [system], "resolve shared control assignments")
+            common = dict(
+                scope,
+                recordRef=a["recordRef"],
+                recordConfirmed=a.get("recordConfirmed"),
+                inventoryConfirmed=a.get("inventoryConfirmed"),
+                prescriptive=a.get("prescriptive"),
+                thermostatCount=sum(
+                    m.PredefinedType == "THERMOSTAT" for m in devices.values()
+                ),
+                humidistatCount=sum(
+                    m.PredefinedType == "HUMIDISTAT" for m in devices.values()
+                ),
+            )
+            adding = []
+            for key, obj in sorted(devices.items()):
+                detail = trace[key] = {}
+                try:
+                    fields = CLIMATE_FIELDS[obj.PredefinedType]
+                    item, _ = inspection_record(
+                        obj, "OregonControlReview", a["recordRef"], fields, detail
+                    )
+                    for label, typ in fields.items():
+                        field = label[0].lower() + label[1:]
+                        if typ == "IfcInteger" and field in item:
+                            item[field] = energy_point(
+                                item[field], a["controls"][key]["errors"][field]
+                            )
+                    readings[key] = item
+                except VENTILATION_ERRORS as exc:
+                    detail["problem"] = str(exc)
+                if obj.PredefinedType == "HUMIDISTAT":
+                    adding.append(readings.get(key, {}).get("controlsAddition"))
+            if None not in adding:
+                common["additionCount"] = sum(adding)
+        except VENTILATION_ERRORS as exc:
+            trace["problem"] = str(exc)
+            common = {}
+        targets = [(guid, ("thermostat26", "humidistat26"))]
+        for key, c in sorted(a["controls"].items()):
+            require(c["type"] in CLIMATE_FIELDS, "identify control role")
+            targets.append(
+                (
+                    key,
+                    (
+                        THERMOSTAT_RULES
+                        if c["type"] == "THERMOSTAT"
+                        else ("humidityUpper26", "humidityLower26")
+                    ),
+                )
+            )
+        for key, rules in targets:
+            for rule in rules:
+                fact = base_fact(a, key, rule, "determination", confirmed)
+                fact["climateReview"] = {**common, **readings.get(key, {})}
+                facts.append(fact)
+    return facts, details
+
+
 def duct_spaces(ids, products, scale, context, trace):
     require(
         isinstance(ids, list) and ids and len(ids) == len(set(ids)),
@@ -7873,6 +8033,7 @@ def extract(path, assertions):
         or assertions.get("adaAisles")
         or assertions.get("refrigerantReviews")
         or assertions.get("residentialFanReviews")
+        or assertions.get("climateReviews")
         or assertions.get("ductReviews")
         or assertions.get("showerReviews")
         or assertions.get("energyFormReviews")
@@ -8044,6 +8205,10 @@ def extract(path, assertions):
         assertions.get("residentialFanReviews", {}), by_id, confirmed
     )
     facts.extend(fans)
+    controls, climate_details = climate_reviews(
+        assertions.get("climateReviews", {}), model, by_id, confirmed
+    )
+    facts.extend(controls)
     ducts, duct_details = duct_reviews(
         assertions.get("ductReviews", {}), model, by_id, scale, context, confirmed
     )
@@ -8261,6 +8426,7 @@ def extract(path, assertions):
         "equipmentReviews": inspection_details,
         "refrigerantReviews": refrigerant_details,
         "residentialFanReviews": fan_details,
+        "climateReviews": climate_details,
         "ductReviews": duct_details,
         "showerReviews": shower_details,
         "energyFormReviews": form_details,

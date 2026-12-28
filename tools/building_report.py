@@ -4,6 +4,17 @@ import csv
 from pathlib import Path
 
 ADVICE = {
+    "thermostat26": "Provide a thermostat for this system and document its control assignment.",
+    "temperatureLow26": "Verify configured limits or select a thermostat with a lower available setpoint.",
+    "temperatureHigh26": "Verify configured limits or select a thermostat with a higher available setpoint.",
+    "temperatureSequence26": "Configure and verify sequential operation for both modes.",
+    "temperatureBand26": "Expand the control deadband or select controls supporting the required range.",
+    "temperatureSetback26": "Provide accessible automatic setback or document an applicable exception.",
+    "temperatureReset26": "Revise the sequence so lowering the heating target does not call for active cooling.",
+    "smartThermostat26": "Verify product qualifications and enable occupancy sensing, geofencing or an approved equivalent.",
+    "humidistat26": "Assign and commission a humidistat for controlled moisture addition.",
+    "humidityUpper26": "Adjust the upper cutoff or specify a humidistat with a suitable control range.",
+    "humidityLower26": "Raise the selectable lower cutoff or specify a suitable humidity controller.",
     "fanEfficacy26": "Select a listed unit with adequate airflow per watt and confirm the test method and complete fan input power.",
     "fanSupply26": "Provide a separate suitable ventilation supply and verify the revised air distribution design.",
     "ductWrap26": "Select a suitable insulation system for the chosen route and check every segment.",
@@ -284,6 +295,17 @@ ADVICE = {
 # Written for a recipient who can consult the cited edition separately.
 # No interpolation of measurements, private reasons, limits or source excerpts.
 ISSUE = {
+    "thermostat26": "The reviewed HVAC system has no assigned thermostat.",
+    "temperatureLow26": "The thermostat cannot reach the required low setting.",
+    "temperatureHigh26": "The thermostat cannot reach the required high setting.",
+    "temperatureSequence26": "Combined heating and cooling cannot operate in sequence.",
+    "temperatureBand26": "The available low-output interval is too narrow.",
+    "temperatureSetback26": "Automatic setback is unavailable or inaccessible.",
+    "temperatureReset26": "The system expends energy to reach the reduced heating setting.",
+    "smartThermostat26": "The thermostat lacks the required performance or occupancy control capability.",
+    "humidistat26": "No humidistat serves the reviewed moisture addition system.",
+    "humidityUpper26": "The humidification energy cutoff cannot be set sufficiently low.",
+    "humidityLower26": "The dehumidification energy cutoff cannot be set sufficiently high.",
     "fanEfficacy26": "Every listed fan rating falls short for its airflow and system type.",
     "fanSupply26": "Whole-house ventilation relies on a central furnace or air handler for supply.",
     "ductWrap26": "The lowest verified segment insulation falls short for this route.",
@@ -789,6 +811,20 @@ DUCT_RULES = {
 
 RESIDENTIAL_FAN_RULES = {"fanEfficacy26", "fanSupply26"}
 
+CLIMATE_RULES = {
+    "thermostat26",
+    "temperatureLow26",
+    "temperatureHigh26",
+    "temperatureSequence26",
+    "temperatureBand26",
+    "temperatureSetback26",
+    "temperatureReset26",
+    "smartThermostat26",
+    "humidistat26",
+    "humidityUpper26",
+    "humidityLower26",
+}
+
 SHOWER_RULES = {
     "showerFlow",
     "showerReduction",
@@ -1071,6 +1107,9 @@ def explain(finding, item, sources, facts):
     elif rule in RESIDENTIAL_FAN_RULES:
         result["why"] = failure_reason(rule, spec) if failed else finding["reason"]
         result.update(spec["residentialFan"])
+    elif rule in CLIMATE_RULES:
+        result["why"] = failure_reason(rule, spec) if failed else finding["reason"]
+        result.update(spec["climate"])
     elif rule in SHOWER_RULES:
         result["why"] = failure_reason(rule, spec) if failed else finding["reason"]
         result.update(spec["shower"])

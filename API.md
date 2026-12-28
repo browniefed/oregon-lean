@@ -197,6 +197,11 @@ use `residentialFanReview`. Provide `points` as an array of paired airflow
 and power readings from individual listed ratings. Use `centralSupply`
 for the separate whole-house supply restriction.
 
+The [residential control checks](Oregon/Building/README.md#residential-temperature-and-humidity-controls)
+use `climateReview`. Supply a separate determination for each HVAC
+system's inventory and for each device capability. A humidistat used
+only for moisture removal does not count toward `additionCount`.
+
 The [refrigerant riser example](Oregon/Building/README.md#refrigerant-risers)
 uses `refrigerantReview` per fact. Its `crossings` object supplies the
 `definite` and `possible` counts. Mass and volume readings each contain
@@ -463,6 +468,17 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | ductCooling26 | 2026 ORSC | Compatibility of exterior duct and split system cooling exceptions | determination |
 | fanEfficacy26 | 2026 ORSC | Listed bathroom or whole-house fan efficiency at a verified operating point | determination |
 | fanSupply26 | 2026 ORSC | Source of supply air for whole-house ventilation | determination |
+| thermostat26 | 2026 ORSC | At least one thermostat assigned to the separate HVAC system | determination |
+| temperatureLow26 | 2026 ORSC | Lower endpoint of the selectable temperature range | determination |
+| temperatureHigh26 | 2026 ORSC | Upper endpoint of the selectable temperature range | determination |
+| temperatureSequence26 | 2026 ORSC | Sequential operation of a combined thermostat | determination |
+| temperatureBand26 | 2026 ORSC | Available interval of minimum or zero output on combined controls | determination |
+| temperatureSetback26 | 2026 ORSC | Accessible automatic energy reduction during reduced demand | determination |
+| temperatureReset26 | 2026 ORSC | Energy use when lowering a heating target | determination |
+| smartThermostat26 | 2026 ORSC | New construction smart thermostat criteria and control feature | determination |
+| humidistat26 | 2026 ORSC | Humidity controller for active moisture addition | determination |
+| humidityUpper26 | 2026 ORSC | Selectable upper humidity cutoff for moisture addition | determination |
+| humidityLower26 | 2026 ORSC | Selectable lower humidity cutoff for controlled moisture removal | determination |
 | showerFlow | 2026 OPSC | Single showerhead or body spray flow at its rated test pressure | determination |
 | showerReduction | 2026 OPSC | Conformity of an installed temperature-actuated flow reduction device | determination |
 | showerValve | 2026 OPSC | Use of a flow reduction device as the sole shower temperature safeguard | determination |
