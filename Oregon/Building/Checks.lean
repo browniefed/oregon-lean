@@ -85,7 +85,7 @@ inductive Rule where
   | cleanoutHeight | fireRoadHeight | applianceWidth
   | adaRampSlope | adaRampCross | adaRampRise
   | elevatorPitMaterial | elevatorPitOpenings | elevatorPitHeight
-  | adaDoorWidth | adaDoorThreshold
+  | adaDoorWidth | adaDoorThreshold | adaDoorHardware | adaDoorCloser | adaDoorSpring | adaDoorForce
   | fixtureSettingSide | fixtureSettingFront | fixtureSettingSpacing
   | liftDisconnectDoor | liftDisconnectGroup | liftDisconnectControl | liftDisconnectController | liftDisconnectSight | liftDisconnectRunway | liftDisconnectSwing
   | liftPowerGfci | liftPowerRemote | liftPowerOpening | liftPowerAutoClose | liftPowerRestore
@@ -622,6 +622,18 @@ def spec : Rule → Spec
   | .elevatorPitHeight => ⟨"2024 Oregon Elevator Specialty Code", "Table 2-L 2.2.3.1",
     "Lowest guard top relative to the higher of the adjacent pit floors",
     "Uneven floors and discontinuous guards", "determination", 1, false⟩
+  | .adaDoorHardware => ⟨"2010 ADA", "404.2.7",
+    "Height of an individual operable door part above the finished surface",
+    "Review all other operable parts and section 309.4 independently", "determination", 1, false⟩
+  | .adaDoorCloser => ⟨"2010 ADA", "404.2.8.1",
+    "Elapsed time through the tested door closer arc",
+    "Verify starting and ending angles and the installed device", "determination", 1, false⟩
+  | .adaDoorSpring => ⟨"2010 ADA", "404.2.8.2",
+    "Elapsed time from the spring hinge test position to closure",
+    "Verify spring hinge selection and the full test arc", "determination", 1, false⟩
+  | .adaDoorForce => ⟨"2010 ADA", "404.2.9",
+    "Sustained opening force for an interior hinged door without a fire rating",
+    "Exclude release and inertia. Refer fire doors and exterior openings to separate review.", "determination", 1, false⟩
   | .adaDoorWidth => ⟨"2010 ADA", "404.2.3",
     "Clear opening of one new manual swinging door on an accessible route",
     "Other leaves, projections requiring separate review and maneuvering space", "determination", 1, false⟩
@@ -1922,6 +1934,10 @@ def elevatorPitFacts (f : Facts) : Facts :=
   else { f with measured := (elevatorPitResult f).bind Equipment.Finding.value, uncertainty := some 0 }
 
 def Rule.adaDoorKind : Rule → Option AccessibleDoor.Check
+  | .adaDoorHardware => some .hardware
+  | .adaDoorCloser => some .closer
+  | .adaDoorSpring => some .spring
+  | .adaDoorForce => some .force
   | .adaDoorWidth => some .width
   | .adaDoorThreshold => some .threshold
   | _ => none

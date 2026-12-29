@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 358 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 362 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and five additional checks on supplied facts. | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -149,8 +149,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-70 stored models with 81 manifests and 114 generated models. Each of the
-358 rules reaches at least one `conditionMet` or `conditionFailed`
+71 stored models with 82 manifests and 117 generated models. Each of the
+362 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad` and `liftPowerOpening`. For those two,
 the contrary examples require review. See `gravity_never_failed` in
@@ -688,6 +688,26 @@ rectangular envelope cannot verify a bevel. Uncertain depth near the
 wider opening trigger needs a width sufficient for both possible cases
 to pass. Unmodeled projections require review. The sample width passes
 and the threshold fails. Survey maneuvering space separately.
+
+The [commissioning example](../../tools/fixtures/building/door-tested.ifc)
+uses an independent [record manifest](../../tools/fixtures/building/door-tested.json)
+for [DOJ §§404.2.7–404.2.9](https://www.ada.gov/assets/pdfs/2010-design-standards.pdf#page=129).
+Bind `adaDoorTests` to one single-swing IfcDoor with an occurrence
+property set `ADA2010DoorTest` and matching `RecordRef`. Direct JSON
+uses `adaDoorReview`. These are measurements entered by a reviewer.
+
+* Confirm one operating point above the finished surface. Check each
+  other part and the separate operation requirements independently.
+* Record the device type, actual angle endpoints and elapsed milliseconds.
+  A closer test runs from 90 to 12 degrees. A spring hinge test runs from
+  70 degrees to closed. Mixed mechanisms need review.
+* For an interior hinged door, report sustained opening force excluding
+  inertia and release forces. Select `mN` for SI or `milliLbf` for US.
+  Fire doors go to independent review.
+
+All readings need a matching absolute error in the same unit. The
+`heavy-fast-door`, `spring-door` and `fast-spring` variations exercise
+the contrary readings and both devices.
 
 ### Heating boiler clearance
 

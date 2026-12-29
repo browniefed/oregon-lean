@@ -4,6 +4,10 @@ import csv
 from pathlib import Path
 
 ADVICE = {
+    "adaDoorHardware": "Reposition the operable part within the height limits and check the hardware again.",
+    "adaDoorCloser": "Adjust the closer and repeat the timed test.",
+    "adaDoorSpring": "Adjust the spring hinge and retest closure.",
+    "adaDoorForce": "Adjust the hardware and measure the sustained force again.",
     "liftPowerGfci": "Verify the location and sump exception, then provide a listed receptacle of the required protection class.",
     "liftPowerRemote": "Have a qualified designer remove the conflicting control and verify local operation.",
     "liftPowerOpening": "Verify the elevator, sprinkler locations, timing and fire alarm review before relying on the sequence.",
@@ -356,6 +360,10 @@ ADVICE = {
 # Written for a recipient who can consult the cited edition separately.
 # No interpolation of measurements, private reasons, limits or source excerpts.
 ISSUE = {
+    "adaDoorHardware": "The surveyed operating point lies outside the accessible height band.",
+    "adaDoorCloser": "The closer moves through the measured arc too quickly.",
+    "adaDoorSpring": "The spring hinge closes too quickly.",
+    "adaDoorForce": "The sustained opening force exceeds the applicable limit.",
     "liftPowerGfci": "The receptacle record does not establish the required listed ground fault protection.",
     "liftPowerRemote": "A remote control provision is recorded outside the sprinkler sequence.",
     "liftPowerOpening": "The sprinkler sequence needs a separate fire alarm determination.",
@@ -1344,7 +1352,14 @@ def explain(finding, item, sources, facts):
     elif rule in ("elevatorPitMaterial", "elevatorPitOpenings", "elevatorPitHeight"):
         result["why"] = failure_reason(rule, spec) if failed else finding["reason"]
         result.update(spec["elevatorPit"])
-    elif rule in ("adaDoorWidth", "adaDoorThreshold"):
+    elif rule in (
+        "adaDoorWidth",
+        "adaDoorThreshold",
+        "adaDoorHardware",
+        "adaDoorCloser",
+        "adaDoorSpring",
+        "adaDoorForce",
+    ):
         result["why"] = failure_reason(rule, spec) if failed else finding["reason"]
         result.update(spec["adaDoor"])
     elif rule in ("fixtureSettingSide", "fixtureSettingFront", "fixtureSettingSpacing"):

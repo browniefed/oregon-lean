@@ -3311,6 +3311,68 @@ class Building(unittest.TestCase):
         )
         check("elevatorPitHeight", FAIL, topAboveHigherFloorUm=read(2003000))
         check("elevatorPitHeight", MET, topAboveHigherFloorUm=read(2006600))
+        record = {
+            "recordRef": "PRIVATE",
+            "recordConfirmed": True,
+            "operatingPointConfirmed": True,
+            "interior": True,
+            "fireDoor": False,
+            "sustainedOnly": True,
+        }
+        for basis, lo, hi, unit, limit in [
+            ("US", 863600, 1219200, "milliLbf", 5000),
+            ("SI", 865000, 1220000, "mN", 22200),
+        ]:
+            for n, status in [(lo - 1, FAIL), (lo, MET), (hi, MET), (hi + 1, FAIL)]:
+                check(
+                    "adaDoorHardware",
+                    status,
+                    unitBasis=basis,
+                    hardwareHeightUm=read(n),
+                    **record,
+                )
+            for n, error, status in [
+                (limit, 0, MET),
+                (limit + 1, 0, FAIL),
+                (limit, 1, REVIEW),
+            ]:
+                check(
+                    "adaDoorForce",
+                    status,
+                    unitBasis=basis,
+                    openingForce=read(n, error),
+                    forceUnit=unit,
+                    **record,
+                )
+        for check_name, device, start, end, minimum in [
+            ("adaDoorCloser", "closer", 90, 12, 5000),
+            ("adaDoorSpring", "spring", 70, 0, 1500),
+        ]:
+            for n, error, state in [
+                (minimum, 0, MET),
+                (minimum - 1, 0, FAIL),
+                (minimum, 1, REVIEW),
+            ]:
+                check(
+                    check_name,
+                    state,
+                    closerType=device,
+                    testStartDegrees=start,
+                    testEndDegrees=end,
+                    closingMs=read(n, error),
+                    **record,
+                )
+            check(
+                check_name,
+                MISSING,
+                closerType=device,
+                testStartDegrees=start - 1,
+                testEndDegrees=end,
+                closingMs=read(minimum),
+                **record,
+            )
+        check("adaDoorForce", REVIEW, fireDoor=True)
+        check("adaDoorForce", MISSING, openingForce=read(1), forceUnit="mN", **record)
         check("adaDoorWidth", MISSING, openNinetyConfirmed=False)
         for status, d in [
             (MET, read(609600)),
@@ -3348,7 +3410,14 @@ class Building(unittest.TestCase):
         )["locators"]
         self.assertEqual(
             [(r["page"], r["rules"]) for r in rows if r["rules"]],
-            [(123, ["adaDoorWidth"]), (128, ["adaDoorThreshold"])],
+            [
+                (123, ["adaDoorWidth"]),
+                (128, ["adaDoorThreshold"]),
+                (129, ["adaDoorHardware"]),
+                (130, ["adaDoorCloser"]),
+                (130, ["adaDoorSpring"]),
+                (130, ["adaDoorForce"]),
+            ],
         )
 
     def test_elevator(self):
@@ -3813,6 +3882,10 @@ class Building(unittest.TestCase):
                 "adaRampRise",
                 "adaDoorWidth",
                 "adaDoorThreshold",
+                "adaDoorHardware",
+                "adaDoorCloser",
+                "adaDoorSpring",
+                "adaDoorForce",
             },
         )
         self.assertTrue(
@@ -7542,7 +7615,7 @@ class Building(unittest.TestCase):
             registry = [
                 row for row in csv.DictReader(f) if row["status"] == "experimental"
             ]
-        self.assertEqual(len(registry), 358)
+        self.assertEqual(len(registry), 362)
         self.assertEqual(set(ADVICE), {r["rule"] for r in registry})
         examples = [{"rule": row["rule"], "subject": "inventory"} for row in registry]
         result = query({"action": "building", "facts": examples})
@@ -8106,6 +8179,32 @@ class IFC(unittest.TestCase):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
         self.path = Path(folder.name) / "example.ifc"
+
+    def test_ifc_door_operation(self):
+        path = DATA / "door-tested.ifc"
+        src = path.read_text()
+        self.manifest = json.loads(path.with_suffix(".json").read_text())
+        rows = review(path, self.manifest, findings_only=True)["findings"]
+        self.assertNotIn("PRIVATE", json.dumps(rows))
+        self.assertEqual(
+            [row["status"] for row in rows], [MET, MET, "inapplicable", MET]
+        )
+        self.assertEqual(rows[-1]["comparison"]["unit"], "mN")
+        cases = []
+        for old, new, i, state in [
+            ("PRIVATE-TEST", "UNKNOWN", 0, MISSING),
+            ("IFCINTEGER(910000)", "IFCINTEGER(830000)", 0, FAIL),
+            ("IFCINTEGER(5200)", "IFCINTEGER(5000)", 1, REVIEW),
+            ("IFCINTEGER(90)", "IFCINTEGER(89)", 1, MISSING),
+            ("IFCINTEGER(22000)", "IFCINTEGER(23000)", 3, FAIL),
+            ("'mN'", "'milliLbf'", 3, MISSING),
+            ("'ForceError'", "'Unverified'", 3, MISSING),
+            ("'FireDoor',$,IFCBOOLEAN(.F.)", "'FireDoor',$,IFCBOOLEAN(.T.)", 3, REVIEW),
+        ]:
+            self.assertIn(old, src)
+            facts, _ = self.changed(src.replace(old, new))
+            cases.append((facts[i], state))
+        self.assertEqual(statuses([f for f, _ in cases]), [s for _, s in cases])
 
     def test_ifc_pit_and_door(self):
         cases = []

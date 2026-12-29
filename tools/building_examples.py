@@ -67,6 +67,21 @@ def _cases():
     yield from residential_examples.cases(load)
     yield from manufactured_examples.cases(load, _properties)
 
+    m, a = load("door-tested")
+    _properties(m, 100, HardwareHeightUm=1230000, ClosingMs=4800, OpeningForce=22500)
+    yield "heavy-fast-door", m, a
+    for name, ms in (("spring-door", 1700), ("fast-spring", 1300)):
+        m, a = load("door-tested")
+        _properties(
+            m,
+            100,
+            CloserType="spring",
+            TestStartDegrees=70,
+            TestEndDegrees=0,
+            ClosingMs=ms,
+        )
+        yield name, m, a
+
     m, a = load("lift-power")
     _properties(
         m,

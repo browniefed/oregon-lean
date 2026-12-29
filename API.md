@@ -497,6 +497,10 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | elevatorPitMaterial | 2024 Oregon Elevator Specialty Code | Presence and material of the guard between adjacent elevator pits | determination |
 | elevatorPitOpenings | 2024 Oregon Elevator Specialty Code | Opening and access door survey of the elevator pit guard | determination |
 | elevatorPitHeight | 2024 Oregon Elevator Specialty Code | Lowest guard top relative to the higher of the adjacent pit floors | determination |
+| adaDoorHardware | 2010 ADA | Height of an individual operable door part above the finished surface | determination |
+| adaDoorCloser | 2010 ADA | Elapsed time through the tested door closer arc | determination |
+| adaDoorSpring | 2010 ADA | Elapsed time from the spring hinge test position to closure | determination |
+| adaDoorForce | 2010 ADA | Sustained opening force for an interior hinged door without a fire rating | determination |
 | adaDoorWidth | 2010 ADA | Clear opening of one new manual swinging door on an accessible route | determination |
 | adaDoorThreshold | 2010 ADA | Threshold height and bevel of a new manual swinging door on an accessible route | determination |
 | fixtureSettingSide | 2026 OPSC | Fixture center to nearest qualifying side wall, partition or obstruction | determination |

@@ -2505,6 +2505,76 @@ def accessible_door_measurements(guid, a, products, boxes, trace):
     }
 
 
+def accessible_door_tests(entries, products, confirmed):
+    """Occurrence-level commissioning evidence, independent of the open-leaf survey."""
+    require(
+        isinstance(entries, dict) and set(entries) <= products.keys(),
+        "unknown door test subject",
+    )
+    pairs = (
+        ("hardwareHeightUm", "hardwareHeightErrorUm"),
+        ("closingMs", "closingErrorMs"),
+        ("openingForce", "forceError"),
+    )
+    types = {
+        "OperatingPointConfirmed": "IfcBoolean",
+        "CloserType": "IfcLabel",
+        "TestStartDegrees": "IfcInteger",
+        "TestEndDegrees": "IfcInteger",
+        "Interior": "IfcBoolean",
+        "FireDoor": "IfcBoolean",
+        "SustainedOnly": "IfcBoolean",
+        "ForceUnit": "IfcLabel",
+        **{key[0].upper() + key[1:]: "IfcInteger" for pair in pairs for key in pair},
+    }
+    facts, details = [], {}
+    for guid, a in sorted(entries.items()):
+        door = products[guid]
+        require(isinstance(a, dict) and door.is_a("IfcDoor"), "identify a tested door")
+        trace = details[guid] = {}
+        record = {
+            k: a.get(k)
+            for k in (
+                "recordRef",
+                "recordConfirmed",
+                "unitBasis",
+                "newConstruction",
+                "accessibleRoute",
+                "userPassage",
+                "manualSwinging",
+                "singleLeaf",
+            )
+        }
+        try:
+            require(
+                door.PredefinedType == "DOOR"
+                and door.OperationType in ("SINGLE_SWING_LEFT", "SINGLE_SWING_RIGHT"),
+                "verify single swinging door type",
+            )
+            fields, _ = inspection_record(
+                door, "ADA2010DoorTest", a["recordRef"], types, trace
+            )
+            for key, error_key in pairs:
+                value = fields.pop(key, None)
+                error = fields.pop(error_key, None)
+                if value is not None and error is not None:
+                    record[key] = {"value": value, "error": error}
+            record.update(fields)
+        except (ValueError, AttributeError, TypeError, KeyError, IndexError) as exc:
+            trace["problem"] = str(exc)
+        for kind in ("Hardware", "Closer", "Spring", "Force"):
+            f = base_fact(
+                a,
+                guid,
+                "adaDoor" + kind,
+                "determination",
+                confirmed and "problem" not in trace,
+            )
+            f["adaDoorReview"] = record
+            facts.append(f)
+    return facts, details
+
+
 def accessible_doors(entries, products, boxes, surveyed):
     facts, details = [], {}
     require(set(entries) <= products.keys(), "unknown accessible door")
@@ -9219,6 +9289,7 @@ def extract(path, assertions):
         or assertions.get("liftPowerReviews")
         or assertions.get("liftDisconnects")
         or assertions.get("fixtureSettings")
+        or assertions.get("adaDoorTests")
         or assertions.get("adaDoors")
         or assertions.get("elevatorSpaces")
         or assertions.get("heatingBoilers")
@@ -9468,6 +9539,10 @@ def extract(path, assertions):
             assertions["fixtureSettings"], by_id, boxes, surveyed
         )
         facts.extend(setting_facts)
+    door_tests, test_details = accessible_door_tests(
+        assertions.get("adaDoorTests", {}), by_id, confirmed
+    )
+    facts.extend(door_tests)
     door_facts, door_details = accessible_doors(
         assertions.get("adaDoors", {}), by_id, boxes, surveyed
     )
@@ -9722,6 +9797,7 @@ def extract(path, assertions):
         "liftPowerReviews": power_details,
         "liftDisconnects": lift_details,
         "fixtureSettings": setting_details,
+        "adaDoorTests": test_details,
         "adaDoors": door_details,
         "elevatorSpaces": elevator_details,
         "heatingBoilers": boiler_details,

@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "sha256": "ce9e064a65ec69fb6ede0273faa51a0927aac844f332554bf176274c3e63d8a7",
+  "coverageConfirmed": true,
+  "adaDoorTests": {
+    "0000000000000000000010": {
+      "recordRef": "PRIVATE-TEST",
+      "recordConfirmed": true,
+      "source": "PRIVATE-SURVEY",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "edition": "2010 ADA",
+      "unitBasis": "SI",
+      "newConstruction": true,
+      "accessibleRoute": true,
+      "userPassage": true,
+      "manualSwinging": true,
+      "singleLeaf": true
+    }
+  }
+}

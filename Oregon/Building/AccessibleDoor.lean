@@ -1,6 +1,6 @@
-import Oregon.Building.Garage
+import Oregon.Building.Measurement
 
-/-! DOJ 2010 ADA §§404.2.3, 404.2.5 with §§303.2, 303.3. A new, single-leaf,
+/-! DOJ 2010 ADA §§404.2.3, 404.2.5 and 404.2.7 through 404.2.9 with §§303.2, 303.3. A new, single-leaf,
     manually operated swinging door on an accessible route. Lengths and absolute
     errors are in µm. The record selects the published US or SI dimensions. -/
 namespace Oregon.Building.AccessibleDoor
@@ -8,7 +8,7 @@ open Lean Equipment
 open Garage (Reading)
 
 inductive Check where
-  | width | threshold
+  | width | threshold | hardware | closer | spring | force
   deriving DecidableEq
 
 structure Record where
@@ -30,6 +30,19 @@ structure Record where
   thresholdHeightUm : Option Reading := none
   /-- The rise above the vertical allowance is beveled no steeper than 1:2. -/
   bevelConfirmed : Option Bool := none
+  recordRef : Option String := none
+  recordConfirmed : Option Bool := none
+  operatingPointConfirmed : Option Bool := none
+  hardwareHeightUm : Option Reading := none
+  closerType : Option String := none
+  testStartDegrees : Option Nat := none
+  testEndDegrees : Option Nat := none
+  closingMs : Option Reading := none
+  interior : Option Bool := none
+  fireDoor : Option Bool := none
+  sustainedOnly : Option Bool := none
+  forceUnit : Option String := none
+  openingForce : Option Reading := none
   deriving FromJson, ToJson, Inhabited
 
 structure Limits where
@@ -92,6 +105,32 @@ theorem thresholdHeight_sound (l : Limits) (height : Reading) (bevel : Option Bo
     | exact ⟨by omega, fun _ => by omega⟩
     | exact ⟨by assumption, fun _ => rfl⟩
 
+/-- Inspection readings have independent absolute errors. Never infer a force
+    unit or closing device from the length scale or IFC operation type. -/
+def testRange (k : Check) (r : Record) : Option Measurement.Range := do
+  guard (r.recordConfirmed == some true && r.recordRef.any (fun ref => !ref.trimAscii.isEmpty))
+  let us := (← r.unitBasis) == "US"
+  match k with
+  | .hardware =>
+    guard (r.operatingPointConfirmed == some true)
+    return ⟨← r.hardwareHeightUm, "um", if us then 863600 else 865000,
+            some (if us then 1219200 else 1220000)⟩
+  | .closer | .spring =>
+    let closer := k == .closer
+    guard (r.closerType == some (if closer then "closer" else "spring"))
+    guard (r.testStartDegrees == some (if closer then 90 else 70) &&
+           r.testEndDegrees == some (if closer then 12 else 0))
+    return ⟨← r.closingMs, "ms", if closer then 5000 else 1500, none⟩
+  | .force =>
+    guard (r.interior == some true && r.fireDoor == some false && r.sustainedOnly == some true)
+    let unit := if us then "milliLbf" else "mN"
+    guard (r.forceUnit == some unit)
+    return ⟨← r.openingForce, unit, 0, some (if us then 5000 else 22200)⟩
+  | _ => none
+
+theorem missing_test_record (k : Check) (r : Record) (h : r.recordConfirmed ≠ some true) :
+    testRange k r = none := by simp [testRange, guard, h]
+
 def evaluate (k : Check) (r : Record) : Option Finding := do
   if !(← r.accessibleRoute) then return .outside "Review doors outside the federal accessible route separately."
   if !(← r.userPassage) then return .outside "Review openings without user passage separately."
@@ -111,6 +150,17 @@ def evaluate (k : Check) (r : Record) : Option Finding := do
     if !(← r.thresholdProvided) then return .met "The doorway has no threshold."
     thresholdHeight l (← r.thresholdHeightUm) r.bevelConfirmed
 
+  | .hardware | .closer | .spring | .force =>
+    if k == .force then
+      if ← r.fireDoor then return .review "Confirm the fire door force with the authority."
+      if !(← r.interior) then return .outside "This check covers interior hinged doors."
+    if k == .closer || k == .spring then
+      let device ← r.closerType
+      if !["closer","spring","none"].contains device then return .review "Confirm the installed closing devices."
+      if device != (if k == .closer then "closer" else "spring") then
+        return .outside "This closing device was not recorded."
+    return (← testRange k r).decideReading
+
 def metrics (k : Check) (r : Record) : Json :=
   let l := r.unitBasis.bind limits
   match k with
@@ -122,6 +172,8 @@ def metrics (k : Check) (r : Record) : Json :=
   | .threshold => Json.mkObj [("thresholdHeightUm",toJson r.thresholdHeightUm),
       ("maximumThresholdUm",toJson (l.map (·.threshold))),
       ("verticalAllowanceUm",toJson (l.map (·.vertical))), ("unitBasis",toJson r.unitBasis)]
+
+  | _ => Json.mkObj [("comparison", toJson (testRange k r))]
 
 /-! Tests. -/
 private def base : Record where
@@ -141,6 +193,20 @@ private def base : Record where
 private def value (k : Check) (r : Record) := (evaluate k r).bind (·.value)
 private def isReview : Option Finding → Bool | some (.review _) => true | _ => false
 private def isOutside : Option Finding → Bool | some (.outside _) => true | _ => false
+
+private def inspected : Record :=
+  { base with recordRef := some "A", recordConfirmed := some true, operatingPointConfirmed := some true,
+              closerType := some "closer", testStartDegrees := some 90, testEndDegrees := some 12,
+              interior := some true, fireDoor := some false, sustainedOnly := some true,
+              forceUnit := some "milliLbf" }
+#guard value .hardware { inspected with hardwareHeightUm := some ⟨863600,0⟩ } == some 1
+#guard value .hardware { inspected with hardwareHeightUm := some ⟨1219201,0⟩ } == some 0
+#guard isReview (evaluate .closer { inspected with closingMs := some ⟨5000,1⟩ })
+#guard value .spring { inspected with closerType := some "spring", testStartDegrees := some 70,
+                                      testEndDegrees := some 0, closingMs := some ⟨1499,0⟩ } == some 0
+#guard value .force { inspected with openingForce := some ⟨5000,0⟩ } == some 1
+#guard isReview (evaluate .force { inspected with fireDoor := some true })
+#guard (evaluate .force { inspected with forceUnit := some "mN", openingForce := some ⟨1,0⟩ }).isNone
 
 -- Width: US and SI limits, exact boundaries, uncertainty.
 #guard value .width base == some 1
