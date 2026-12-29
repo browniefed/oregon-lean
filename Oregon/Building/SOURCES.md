@@ -98,6 +98,18 @@ book text. Include the page, printing, date, assumptions and applicable
 corrections. Keep each question open until the referenced provision is
 available and verified.
 
+## Residential administration
+
+The [Chapter 1 index](../../audit/orsc-2026-provisions.csv) records 141
+headings, 78 cross-references and 12 statute or rule reprints from
+[2026 ORSC Chapter 1](https://www.oregon.gov/bcd/codes-stand/Documents/26orsc-ch01.pdf).
+It cross-checks 138 section and subsection headings against the separate
+corpus extraction. A blue number indicates an Oregon addition and purple
+indicates new model language. Neither color establishes scope. Check
+reserved or excluded sections and verify reprints against their original
+authorities. Run `python tools/orsc_2026_locators.py 26orsc-ch01=path/to/26orsc-ch01.pdf`
+to verify the source and the page index without exporting text.
+
 ## Residential duct sources
 
 The [residential duct checks](README.md#residential-hvac-ducts) refer to

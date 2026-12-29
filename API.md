@@ -281,6 +281,10 @@ A boiler or elevator row marked `not-adopted` is excluded under that amendment t
 Query `{"action":"buildingInventory","discipline":"boiler","prefix":"3.3.4"}`
 for the [heating boiler checks](Oregon/Building/README.md#heating-boiler-clearance).
 See the [source checklist](Oregon/Building/SOURCES.md#boiler-and-elevator-sources).
+In the 2026 ORSC Chapter 1 index, filter `marker` by `heading`,
+`cross-reference` or `reprint`. For example, `R110` is cited on page 5
+and starts on page 14. `marking` describes the color of the printed
+identifier only. Check the [source notes](Oregon/Building/SOURCES.md#residential-administration).
 For manufactured dwellings, query
 `{"action":"buildingInventory","discipline":"manufactured","prefix":"10-2"}`.
 Use `source` to distinguish the 2010 installation code from the separate 2002

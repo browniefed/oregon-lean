@@ -13,6 +13,7 @@ if __package__:
         ada_locators,
         manufactured_locators,
         opsc_locators,
+        orsc_2026_locators,
         orsc_energy_locators,
         orsc_summary_locators,
         ossc_appendix_q,
@@ -22,6 +23,7 @@ else:
     import ada_locators
     import manufactured_locators
     import opsc_locators
+    import orsc_2026_locators
     import orsc_energy_locators
     import orsc_summary_locators
     import ossc_appendix_q
@@ -445,6 +447,43 @@ def inventory(request):
         )
         if area in selected:
             sources[name] = r["source"]
+            if name == "BCD 26orsc-ch01":
+                manifest = CORPUS / "BuildingStandards" / "manifest.json"
+                document = "26orsc-ch01"
+                digest = orsc_2026_locators.DOCUMENTS[document][0]
+                if (
+                    r["source"] != orsc_2026_locators.url(document)
+                    or json.loads(manifest.read_text())["sources"][r["source"]]
+                    != digest
+                ):
+                    raise ValueError(
+                        "Recheck the ORSC administration snapshot against the corpus"
+                    )
+                chapter = [
+                    x for x in orsc_2026_locators.load() if x.document == document
+                ]
+                headings = {
+                    (x.identifier, x.page)
+                    for x in chapter
+                    if x.marker == "heading" and x.kind in ("section", "subsection")
+                }
+                if headings != set(locators(name, r["text"])):
+                    raise ValueError(
+                        "ORSC administration headings differ from the corpus"
+                    )
+                for row in chapter:
+                    topics[len(index)] = {
+                        "kind": row.kind,
+                        "marker": row.marker,
+                        "marking": row.marking,
+                        "sha256": digest,
+                        "rules": [],
+                        "gap": "Verify adoption, reserved sections and current authority. References and reprints are not independent code requirements.",
+                    }
+                    index.append(
+                        (area, name, row.identifier, "source-locator", row.page)
+                    )
+                continue
             if name == "BCD 23orsc-errata":
                 manifest = CORPUS / "BuildingStandards" / "manifest.json"
                 orsc_hash = json.loads(manifest.read_text())["sources"][r["source"]]

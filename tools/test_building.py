@@ -2801,7 +2801,7 @@ class Building(unittest.TestCase):
             [
                 (r["source"], r["page"])
                 for r in find("residential", "R110")
-                if r["identifier"] == "R110"
+                if r["identifier"] == "R110" and r.get("marker") != "cross-reference"
             ],
             [("BCD 26orsc-ch01", 14), ("ORSC 2023 amendment summary", 13)],
         )
