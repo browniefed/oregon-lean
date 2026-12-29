@@ -256,6 +256,8 @@ plumbing,cleanoutWidth,cleanout-width.json,extra/narrow-cleanout-width.json,,,
 plumbing,fixtureSettingFront,fixture-setting.json,extra/tight-stalls.json,,,
 plumbing,fixtureSettingSide,extra/tight-stalls.json fixture-setting.json,extra/tight-stalls.json,,,
 plumbing,fixtureSettingSpacing,fixture-setting.json,extra/tight-stalls.json,,,
+plumbing,kitchenRate26,fixture-efficiency26.json,fixture-efficiency26.json,,,
+plumbing,lavatoryRate26,fixture-efficiency26.json,fixture-efficiency26.json,,,
 plumbing,nailExtension,extra/thin-nail-plate.json,shield.plumbing.json,,,
 plumbing,nailThickness,shield.plumbing.json,extra/thin-nail-plate.json,,,
 plumbing,showerCurb,showers.json,extra/curbed-shower-retest.json,,,extra/curbless-test.json extra/unverified-curbless-barrier.json
@@ -268,6 +270,7 @@ plumbing,showerOpening,extra/curbless-test.json extra/unverified-curbless-barrie
 plumbing,showerReduction,extra/curbless-test.json extra/unverified-curbless-barrier.json showers.json,extra/curbed-shower-retest.json,,,
 plumbing,showerValve,extra/curbed-shower-retest.json,extra/curbless-test.json extra/unverified-curbless-barrier.json showers.json,,,
 plumbing,showerWatertight,extra/curbless-test.json extra/unverified-curbless-barrier.json showers.json,extra/curbed-shower-retest.json,,,
+plumbing,urinalVolume26,fixture-efficiency26.json,fixture-efficiency26.json,,,
 residential,airAttic26,air-barrier26.json,air-barrier26.json,,,air-barrier26.json
 residential,airBath26,air-barrier26.json,air-barrier26.json,,,air-barrier26.json
 residential,airBlower26,air-barrier26.json,air-barrier26.json,,,air-barrier26.json

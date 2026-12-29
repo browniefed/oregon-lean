@@ -581,6 +581,9 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | insulationDam26 | 2026 ORSC | Permanent retention of loose fill at access points | determination |
 | insulationDoor26 | 2026 ORSC | Vertical access door U-factor against the verified exterior door requirement | determination |
 | insulationStair26 | 2026 ORSC | Pull-down stair thermal rating, framed area and perimeter seal | determination |
+| lavatoryRate26 | 2026 OPSC | New-building lavatory faucet rating at the specified pressure for matching use and occupancy classifications | determination |
+| urinalVolume26 | 2026 OPSC | Average consumption and verified WaterSense status of a flushing urinal in a new building | determination |
+| kitchenRate26 | 2026 OPSC | Ordinary kitchen faucet flow at the specified pressure in a new building | determination |
 | mdDuctListing | 2010 OMDISC | Underfloor HVAC duct product listing | determination |
 | mdDuctInsulation | 2010 OMDISC | Insulation rating of manufactured dwelling duct material | determination |
 | mdDuctVapor | 2010 OMDISC | Permeance rating of the duct vapor retarder | determination |

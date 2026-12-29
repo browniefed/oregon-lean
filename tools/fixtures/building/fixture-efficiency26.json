@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "sha256": "2518c00705641192445dc99479e1fef72aff13a5e92674a5e0b0b8dde1a376d9",
+  "coverageConfirmed": true,
+  "fixtureEfficiencyReviews": {
+    "0000000000000000000020": {
+      "recordRef": "PRIVATE-20",
+      "source": "PRIVATE-FIXTURE-EFFICIENCY",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "edition": "2026 OPSC"
+    },
+    "0000000000000000000030": {
+      "recordRef": "PRIVATE-30",
+      "source": "PRIVATE-FIXTURE-EFFICIENCY",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "edition": "2026 OPSC"
+    },
+    "0000000000000000000040": {
+      "recordRef": "PRIVATE-40",
+      "source": "PRIVATE-FIXTURE-EFFICIENCY",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "edition": "2026 OPSC"
+    },
+    "0000000000000000000050": {
+      "recordRef": "PRIVATE-50",
+      "source": "PRIVATE-FIXTURE-EFFICIENCY",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "edition": "2026 OPSC"
+    },
+    "0000000000000000000060": {
+      "recordRef": "PRIVATE-60",
+      "source": "PRIVATE-FIXTURE-EFFICIENCY",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "edition": "2026 OPSC"
+    },
+    "0000000000000000000070": {
+      "recordRef": "PRIVATE-70",
+      "source": "PRIVATE-FIXTURE-EFFICIENCY",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "edition": "2026 OPSC"
+    }
+  }
+}

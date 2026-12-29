@@ -7671,7 +7671,7 @@ class Building(unittest.TestCase):
             registry = [
                 row for row in csv.DictReader(f) if row["status"] == "experimental"
             ]
-        self.assertEqual(len(registry), 419)
+        self.assertEqual(len(registry), 422)
         self.assertEqual(set(ADVICE), {r["rule"] for r in registry})
         examples = [{"rule": row["rule"], "subject": "inventory"} for row in registry]
         result = query({"action": "building", "facts": examples})
@@ -8236,7 +8236,7 @@ class IFC(unittest.TestCase):
         self.addCleanup(folder.cleanup)
         self.path = Path(folder.name) / "example.ifc"
 
-    def check_energy_records(self, name):
+    def check_inspection_records(self, name):
         path = DATA / (name + "26.ifc")
         self.manifest = json.loads(path.with_suffix(".json").read_text())
         rows = review(path, self.manifest, findings_only=True)["findings"]
@@ -8249,7 +8249,7 @@ class IFC(unittest.TestCase):
         return path.read_text()
 
     def test_ifc_fenestration(self):
-        src = self.check_energy_records("fenestration")
+        src = self.check_inspection_records("fenestration")
         cases = []
         for old, new, state in [
             ("'RateError',$,IFCINTEGER(0)", "'RateError',$,IFCINTEGER(1)", REVIEW),
@@ -8273,7 +8273,7 @@ class IFC(unittest.TestCase):
         self.assertEqual(statuses([f for f, _ in cases]), [s for _, s in cases])
 
     def test_ifc_backup(self):
-        src = self.check_energy_records("backup")
+        src = self.check_inspection_records("backup")
         cases = []
         for old, new, i, state in [
             ("'resistance'", "'unknown'", 0, REVIEW),
@@ -8302,7 +8302,7 @@ class IFC(unittest.TestCase):
         self.assertEqual(statuses([f for f, _ in cases]), [s for _, s in cases])
 
     def test_ifc_air(self):
-        src = self.check_energy_records("air-barrier")
+        src = self.check_inspection_records("air-barrier")
         cases = []
         for old, new, rule, state in [
             ("'table'", "'blowerDoor'", "airGeneral26", "inapplicable"),
@@ -8330,7 +8330,7 @@ class IFC(unittest.TestCase):
         self.assertNotIn("PRIVATE", json.dumps(export))
 
     def test_ifc_simulation(self):
-        src = self.check_energy_records("simulation")
+        src = self.check_inspection_records("simulation")
         cases = []
         for old, new, state in [
             ("IFCINTEGER(84000)", "IFCINTEGER(85000)", REVIEW),
@@ -8423,7 +8423,7 @@ class IFC(unittest.TestCase):
         self.assertEqual(statuses([f for f, _ in cases]), [s for _, s in cases])
 
     def test_ifc_envelope(self):
-        src = self.check_energy_records("envelope-openings")
+        src = self.check_inspection_records("envelope-openings")
         facts, _ = self.changed(src)
         record = facts[0]["envelopeOpeningsReview"]
         cases = []
@@ -8474,7 +8474,7 @@ class IFC(unittest.TestCase):
         self.assertEqual(statuses([f for f, _ in cases]), [s for _, s in cases])
 
     def test_ifc_insulation(self):
-        src = self.check_energy_records("insulation")
+        src = self.check_inspection_records("insulation")
         facts, _ = self.changed(src)
         record = facts[0]["insulationReview"]
         cases = []
@@ -8513,6 +8513,37 @@ class IFC(unittest.TestCase):
                     state,
                 )
             )
+        self.assertEqual(statuses([f for f, _ in cases]), [s for _, s in cases])
+
+    def test_ifc_fixture_efficiency(self):
+        src = self.check_inspection_records("fixture-efficiency")
+        facts, _ = self.changed(src)
+        cases = []
+        for rule, fields, state in [
+            ("kitchenRate26", {"temporaryBoost": True}, REVIEW),
+            ("kitchenRate26", {"metering": True}, REVIEW),
+            ("kitchenRate26", {"metering": None}, MISSING),
+            ("urinalVolume26", {"flushVolume": {"value": 0, "error": 0}}, MISSING),
+            ("kitchenRate26", {"ors447145Exception": None}, MISSING),
+            (
+                "lavatoryRate26",
+                {"useClass": "public", "occupancyClass": "residential"},
+                REVIEW,
+            ),
+            ("lavatoryRate26", {"metering": True}, REVIEW),
+            ("lavatoryRate26", {"ratedPressure": {"value": 60, "error": 1}}, REVIEW),
+            ("urinalVolume26", {"nonwaterUrinal": True}, "inapplicable"),
+            ("urinalVolume26", {"watersenseUrinal": None}, MISSING),
+            ("urinalVolume26", {"ors447145Exception": True}, REVIEW),
+        ]:
+            fact = next(f for f in facts if f["rule"] == rule)
+            record = {**fact["fixtureEfficiencyReview"], **fields}
+            cases.append((dict(fact, fixtureEfficiencyReview=record), state))
+        self.assertIn(".WASHHANDBASIN.", src)
+        changed, _ = self.changed(src.replace(".WASHHANDBASIN.", ".SINK."))
+        for before, after in zip(facts, changed):
+            if before["rule"] == "lavatoryRate26":
+                cases.append((after, MISSING))
         self.assertEqual(statuses([f for f, _ in cases]), [s for _, s in cases])
 
     def test_ifc_energy_rating(self):

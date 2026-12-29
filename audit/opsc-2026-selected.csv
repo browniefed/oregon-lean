@@ -9,3 +9,7 @@ identifier,page,printedPage,topic,rules,gap
 408.6,28,28,Finished dam or curb and exit opening,showerCurb showerOpening,Check accessible scope and remaining receptor details
 408.8.5,28,28,Receptor water test,showerFloodDepth showerFloodTime showerFloodBarrier showerFloodPlug showerWatertight,Verify applicability and the complete witnessed test record
 402.5,25,25,Fixture side and front distances and neighbor spacing,fixtureSettingSide fixtureSettingFront fixtureSettingSpacing,Verify the integrated edition and applicable exceptions plus accessible fixture arrangements
+401.3.1,25,25,New-building fixture water use,lavatoryRate26 urinalVolume26 kitchenRate26 showerFlow,Verify all fixture types and notes and other water efficiency requirements
+407.2.1,26,26,Lavatory faucet rating,lavatoryRate26,Check public use and occupancy classifications plus statutory exceptions
+412.1,29,29,Flushing urinal volume and qualification,urinalVolume26,Check matching product standards and independent nonwater requirements
+420.2,30,30,Ordinary kitchen faucet rating,kitchenRate26,Confirm sink classification and any peak operation allowance

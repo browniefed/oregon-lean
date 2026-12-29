@@ -25,7 +25,7 @@ Certification programs and data sources may require separate checks.
 | 1 | NFPA 70, 2026 NEC | Copy located. Verify the printing, corrections and TIAs 26-1 through 26-5, 26-7 and 26-9 as identified by Oregon Table 1-E. |
 | 2 | 2025 Oregon Mechanical Specialty Code | Chapters 1–3 including §§304 and 306, chapters 4–6 and 11, fuel gas appendix and referenced standards. |
 | 3 | 2025 Oregon Structural Specialty Code | Chapters 1–3, 10–11, 16–23, 34 and 35. Chapter 35 is especially useful for identifying the exact editions of other standards. |
-| 4 | 2026 Oregon Plumbing Specialty Code | Chapters 1–2 and 7 including §707, all tables and adopted appendices. Preserve local-option appendices separately. |
+| 4 | 2026 Oregon Plumbing Specialty Code | Chapters 1–2, 4 and 7 including §§401, 407, 408, 411, 412, 420 and 707, all tables and adopted appendices. Preserve local-option appendices separately. |
 | 5 | 2025 Oregon Fire Code | Chapters 1–2 and 5 including §§503 and 507, fire apparatus access appendices, adoption notes and local changes. |
 | 6 | ICC A117.1 | Confirm the edition against OSSC chapter 35. The [state development matrix](https://www.oregon.gov/bcd/codes-stand/Documents/2025-ossc-matrix.pdf#page=10) points to 2017. Start with routes, parking, doors, maneuvering clearances and toilet rooms. |
 | 7 | ANSI/ASHRAE/IES 90.1-2022 | Start with independently authorized findings on §11.5.1, Table 11.5.1-1 footnotes, project adjustments, eligibility and exceptions. Observe the [publisher's AI restrictions](https://www.ashrae.org/technical-resources/standards-and-guidelines/read-only-versions-of-ashrae-standards). |

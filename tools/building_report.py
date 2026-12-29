@@ -4,6 +4,9 @@ import csv
 from pathlib import Path
 
 ADVICE = {
+    "lavatoryRate26": "Choose a faucet with a lower verified flow at the required test pressure and confirm product eligibility.",
+    "urinalVolume26": "Verify the matching fixture and flush device and select a qualifying water-efficient combination.",
+    "kitchenRate26": "Select a qualifying lower-flow fitting and verify the rating under the required test conditions.",
     "insulationAttic26": "Review the application method and attic geometry and document a qualifying installation.",
     "insulationDepth26": "Correct the marker layout and lettering or obtain the required installed foam certification.",
     "insulationVent26": "Have a qualified installer restore the clearance and permanent noncombustible sleeve.",
@@ -417,6 +420,9 @@ ADVICE = {
 # Written for a recipient who can consult the cited edition separately.
 # No interpolation of measurements, private reasons, limits or source excerpts.
 ISSUE = {
+    "lavatoryRate26": "The lavatory flow interval exceeds the limit for the confirmed use and occupancy.",
+    "urinalVolume26": "Average flush volume exceeds the limit or the flushing urinal fails the required efficiency specification.",
+    "kitchenRate26": "The kitchen faucet rating exceeds the ordinary flow limit.",
     "insulationAttic26": "The attic survey identifies a venting, slope or headroom deficiency.",
     "insulationDepth26": "The depth markers or foam certification fail a checked requirement.",
     "insulationVent26": "The clearance or sleeve at an unlisted vent is inadequate.",
@@ -1581,6 +1587,9 @@ def explain(finding, item, sources, facts):
     ):
         result["why"] = failure_reason(rule, spec) if failed else finding["reason"]
         result.update(spec["insulation"])
+    elif rule in ("lavatoryRate26", "urinalVolume26", "kitchenRate26"):
+        result["why"] = failure_reason(rule, spec) if failed else finding["reason"]
+        result.update(spec["fixtureEfficiency"])
     elif rule in (
         "mdDuctListing",
         "mdDuctInsulation",

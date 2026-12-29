@@ -2352,6 +2352,32 @@ LIFT_POWER_PROFILES = {
 # Each profile lists the supported IFC classes, occurrence set, fixed selectors
 # and typed fields. Interval values need an explicit error in the same unit.
 INSPECTION_PROFILES = {
+    "fixtureEfficiency": [
+        (
+            ("IfcSanitaryTerminal",),
+            "OregonFixtureEfficiency",
+            ("lavatoryRate26", "urinalVolume26", "kitchenRate26"),
+            (
+                "NewBuilding",
+                "Ors447145Exception",
+                "OtherException",
+                "Metering",
+                "TemporaryBoost",
+                "NonwaterUrinal",
+                "WatersenseUrinal",
+            ),
+            (
+                "Fixture",
+                "UseClass",
+                "OccupancyClass",
+                "UnitBasis",
+                "FlowUnit",
+                "PressureUnit",
+                "FlushUnit",
+            ),
+            ("FlowRate", "RatedPressure", "FlushVolume"),
+        ),
+    ],
     "insulation": [
         (
             ("IfcBuilding",),
@@ -2743,6 +2769,18 @@ def profile_records(entries, products, confirmed, key):
         )
         require(isinstance(a, dict) and profile, "unsupported inspection record object")
         _, pset, rules, flags, labels, quantities = profile
+        if key == "fixtureEfficiency":
+            targets = {
+                "WASHHANDBASIN": ("lavatory", "lavatoryRate26"),
+                "SINK": ("kitchenSink", "kitchenRate26"),
+                "URINAL": ("urinal", "urinalVolume26"),
+            }
+            require(
+                product.PredefinedType in targets,
+                "identify the supported sanitary terminal",
+            )
+            fixture, rule = targets[product.PredefinedType]
+            rules = (rule,)
         types = dict.fromkeys(flags, "IfcBoolean")
         types.update(dict.fromkeys(labels, "IfcLabel"))
         for name in quantities:
@@ -2750,6 +2788,11 @@ def profile_records(entries, products, confirmed, key):
         trace = details[guid] = {}
         try:
             record, _ = inspection_record(product, pset, a["recordRef"], types, trace)
+            if key == "fixtureEfficiency":
+                require(
+                    record.get("fixture") == fixture,
+                    "match terminal type to fixture records",
+                )
             if key == "fenestration" and "product" in record:
                 products_by_class = {
                     "IfcWindow": ("window", "skylight"),

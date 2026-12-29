@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 419 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 422 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and five additional checks on supplied facts. | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -149,8 +149,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-79 stored models with 90 manifests and 117 generated models. Each of the
-419 rules reaches at least one `conditionMet` or `conditionFailed`
+80 stored models with 91 manifests and 117 generated models. Each of the
+422 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad` and `liftPowerOpening`. For those two,
 the contrary examples require review. See `gravity_never_failed` in
@@ -2598,6 +2598,24 @@ the framing controls. Mechanical projection is measured above a sole member
 or below a top member. With the same geometry as in the example, a plumbing
 review on the SI basis would report a 3 mm shortfall on each side. A centered
 plate would need 6 mm more total length to address this dimension.
+
+### 2026 plumbing fixture efficiency
+
+The [fixture example](../../tools/fixtures/building/fixture-efficiency26.json)
+uses `fixtureEfficiencyReviews` on `IfcSanitaryTerminal` occurrences.
+Match the `OregonFixtureEfficiency` record to the terminal type and
+check the statutory exceptions in [ORS 447.145](https://www.oregonlegislature.gov/bills_laws/ors/ors447.html)
+before evaluation. Verify new-building scope and the published unit
+basis. Use the flow and volume units in [FixtureEfficiency](FixtureEfficiency.lean),
+plus a separate absolute error for each quantity. Rated pressure is a
+whole number in psi or kPa and must match the selected test point.
+
+The [marked Oregon summary](https://www.oregon.gov/bcd/codes-stand/Documents/26opsc-change-summary.pdf#page=25)
+supports selected installation checks. Resolve conflicting classifications,
+metering faucets and temporary boosts separately. For flushing urinals,
+verify the matched product's WaterSense status and average water use.
+These checks leave the integrated code, product test standards and
+separate appliance sales requirements for independent review.
 
 ### Plumbing fixture setting
 
