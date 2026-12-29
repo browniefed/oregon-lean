@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 563 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 568 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and [IFC examples for each registered check](#ifc-examples-by-rule). | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -168,8 +168,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-107 stored models with 118 manifests and 120 generated models. Each of the
-563 rules reaches at least one `conditionMet` or `conditionFailed`
+108 stored models with 119 manifests and 120 generated models. Each of the
+568 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad`, `liftPowerOpening`, `accessAffected`,
 `accessElevatorRequired` and `osscAssemblyPrimary`. For these triggers,
@@ -4607,3 +4607,18 @@ The [Lean evaluator](AlternativeApproval.lean) requires the recorded findings
 on suitability, intent and equivalence. It cannot waive another check.
 An approval in a different jurisdiction or for a different use needs its own
 evidence. An unresolved statewide ruling remains outside this check.
+
+## Instantaneous domestic water heaters
+
+[Tankless](Tankless.lean) checks trade permit coverage and approved circuit
+separation for the reviewed installation. For the [IFC example](../../tools/fixtures/building/tankless.json),
+bind tanklessReviews to OregonTankless records on WATER IfcBoiler objects.
+Confirm instantaneous operation and whether the unit heats stored water.
+A small unheated buffer alone does not establish heated storage.
+
+Record the domestic service, space heating use, fuel and permit inventory.
+For combination systems classify the heating loop as potable or nonpotable.
+The isolated loop mechanical check is limited to gas-fired equipment with
+confirmed approved separation. Missing permit evidence leaves a check open.
+Only verified negative evidence can establish a coverage deficiency.
+Review electrical work, boiler jurisdiction and other permits separately.

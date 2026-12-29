@@ -88,6 +88,11 @@ ADVICE = {
     "altMechanical": "Check the prohibition and decision record. Use a prescribed design or obtain a valid local determination for a revised proposal.",
     "altStructural": "Check the prohibition and decision record. Use a prescribed design or obtain a valid local determination for a revised proposal.",
     "altResidential": "Check the prohibition and decision record. Use a prescribed design or obtain a valid local determination for a revised proposal.",
+    "tanklessDomestic": "Verify the plumbing permit includes the domestic piping and any combination heater installation.",
+    "tanklessCombustion": "Verify mechanical permit coverage for the gas piping, combustion air and vent work.",
+    "tanklessPotableLoop": "Check that plumbing permit documents include the potable heating loop.",
+    "tanklessIsolatedLoop": "Verify that the mechanical permit includes the isolated heating circuit.",
+    "tanklessBackflow": "Review the isolation design and document an approved backflow device or other approved method.",
     "homeOutdoorSupport": "Provide a suitable foundation or pad. Verify grade clearance, support capacity and installation instructions.",
     "homeOutdoorAttachment": "Check the installed model and revision, then correct the support and fastening to match its installation instructions.",
     "hpwhInstructions": "Correct the drain installation against the instructions for the installed water heater.",
@@ -645,6 +650,11 @@ ISSUE = {
     "altMechanical": "The mechanical alternative is prohibited or has been declined.",
     "altStructural": "The structural alternative is prohibited or has been declined.",
     "altResidential": "The residential alternative is prohibited or has been declined.",
+    "tanklessDomestic": "The plumbing permit inventory does not cover the domestic work.",
+    "tanklessCombustion": "The mechanical permit inventory does not cover the gas installation.",
+    "tanklessPotableLoop": "Plumbing coverage for the potable space heating loop is missing.",
+    "tanklessIsolatedLoop": "Mechanical coverage for the isolated space heating circuit is missing.",
+    "tanklessBackflow": "The nonpotable circuit lacks approved isolation.",
     "homeOutdoorSupport": "The inspected outdoor equipment lacks a supporting foundation or pad.",
     "homeOutdoorAttachment": "The inspected installation lacks the required support or fastening.",
     "hpwhInstructions": "The general condensate installation differs from the reviewed instructions.",
@@ -2010,6 +2020,9 @@ def explain(finding, item, sources, facts):
     elif "alternativeApproval" in spec:
         result["why"] = finding["reason"]
         result.update(spec["alternativeApproval"])
+    elif "tankless" in spec:
+        result["why"] = finding["reason"]
+        result.update(spec["tankless"])
     elif rule in ("homeOutdoorSupport", "homeOutdoorAttachment"):
         result["why"] = finding["reason"]
     elif rule in (

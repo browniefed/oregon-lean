@@ -357,6 +357,11 @@ plumbing,tankPanDrain,plumbing-safety26.json,plumbing-safety26.json,,,
 plumbing,tankPanSize,plumbing-safety26.json,plumbing-safety26.json,,,
 plumbing,tankRestraint,plumbing-safety26.json,plumbing-safety26.json,,,
 plumbing,tankUpperStrap,plumbing-safety26.json tank-geometry.json,plumbing-safety26.json tank-geometry.json,,,
+plumbing,tanklessBackflow,tankless.json,tankless.json,,,tankless.json
+plumbing,tanklessCombustion,tankless.json,tankless.json,,,
+plumbing,tanklessDomestic,tankless.json,tankless.json,,,
+plumbing,tanklessIsolatedLoop,tankless.json,tankless.json,tankless.json,,tankless.json
+plumbing,tanklessPotableLoop,tankless.json,tankless.json,,,tankless.json
 plumbing,urinalVolume26,fixture-efficiency26.json,fixture-efficiency26.json,,,
 residential,airAttic26,air-barrier26.json,air-barrier26.json,,,air-barrier26.json
 residential,airBath26,air-barrier26.json,air-barrier26.json,,,air-barrier26.json

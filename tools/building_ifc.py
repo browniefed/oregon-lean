@@ -2811,6 +2811,37 @@ INSPECTION_PROFILES = {
             (),
         ),
     ],
+    "tankless": [
+        (
+            (
+                "IfcBoiler",
+            ),
+            "OregonTankless",
+            (
+                "tanklessDomestic",
+                "tanklessCombustion",
+                "tanklessPotableLoop",
+                "tanklessIsolatedLoop",
+                "tanklessBackflow",
+            ),
+            (
+                "Instantaneous",
+                "HeatedStorage",
+                "DomesticPotable",
+                "SpaceHeating",
+                "PlumbingCoverage",
+                "MechanicalCoverage",
+                "LoopPlumbingCoverage",
+                "LoopMechanicalCoverage",
+                "IsolationApproved",
+            ),
+            (
+                "Fuel",
+                "Loop",
+            ),
+            (),
+        ),
+    ],
     "outdoorSupport": [
         (
             ("IfcCondenser", "IfcUnitaryEquipment", "IfcChiller"),
@@ -3630,6 +3661,8 @@ def profile_records(entries, products, confirmed, key):
                     or (product.is_a("IfcDoor") and kind == "glazedDoor"),
                     "verify the surveyed fenestration product type",
                 )
+            if key == "tankless":
+                require(product.PredefinedType == "WATER", "verify a water heating unit")
             if key == "plumbingSafety":
                 service = record.get("service")
                 require(

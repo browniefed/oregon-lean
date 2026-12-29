@@ -364,3 +364,15 @@ rendered tables, especially the inspection frequency columns.
 (record 73, page 1) identifies the decision maker and equivalence findings.
 Use the listed code editions. Recheck later residential editions and any
 separate ruling under ORS 455.060.
+
+### Domestic water heater decisions
+
+[Interpretation 14-01](https://www.oregon.gov/bcd/codes-stand/Documents/interp-14-01-instantaneous-and-tankless-water-heaters.pdf)
+(record 53, page 1) addresses trade coverage and isolation under the 2026
+OPSC. Confirm equipment classification against page 2. The separate boiler
+exemption analysis is outside these checks.
+
+[Record 61](https://www.oregon.gov/bcd/codes-stand/Documents/interp-2002-replacementexistingwaterheater.pdf)
+references the 2023 OPSC despite its October 2026 update. Confirm applicability
+before relying on it for current replacement work. A discretionary deviation
+requires an individual determination.

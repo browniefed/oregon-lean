@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "sha256": "fb0c2324629dabf0bc5439a3a4bf9e7a9413ae7c7c52096294da291d9d536b3a",
+  "coverageConfirmed": true,
+  "tanklessReviews": {
+    "0000000000000000000022": {
+      "edition": "2026 OPSC",
+      "recordRef": "PRIVATE-HEATER-22",
+      "source": "PRIVATE-PERMIT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true
+    },
+    "0000000000000000000035": {
+      "edition": "2026 OPSC",
+      "recordRef": "PRIVATE-HEATER-35",
+      "source": "PRIVATE-PERMIT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true
+    },
+    "0000000000000000000048": {
+      "edition": "2026 OPSC",
+      "recordRef": "PRIVATE-HEATER-48",
+      "source": "PRIVATE-PERMIT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true
+    },
+    "0000000000000000000062": {
+      "edition": "2026 OPSC",
+      "recordRef": "PRIVATE-HEATER-62",
+      "source": "PRIVATE-PERMIT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true
+    },
+    "0000000000000000000076": {
+      "edition": "2026 OPSC",
+      "recordRef": "PRIVATE-HEATER-76",
+      "source": "PRIVATE-PERMIT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true
+    }
+  }
+}
