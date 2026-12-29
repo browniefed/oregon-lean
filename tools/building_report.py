@@ -367,6 +367,12 @@ ADVICE = {
     "recallControlPlacement": "Relocate restricted alarm equipment and wiring or obtain review of the specific division approval.",
     "recallControlSeparate": "Verify the existing system limitations and isolate the eligible devices or review a different supervision design.",
     "recallControlAnnunciator": "Relocate the affected annunciator and verify visibility and audibility at its new location.",
+    "vesselInstallClearance": "Reconfigure the surrounding space and verify operating, maintenance and internal and external inspection access.",
+    "vesselInstallPlates": "Restore access to the affected plates and verify each after installation or insulation work.",
+    "vesselInstallWeights": "Update the nozzle load review to include pipe and contents weights.",
+    "vesselInstallExpansion": "Document both expansion effects and the wind and seismic assessment at the connected nozzles.",
+    "vesselInstallVibration": "Include vibration effects at each connected nozzle in the engineering review.",
+    "vesselInstallInstallation": "Resolve the independent piping inspection findings and document the new determination.",
     "homeOutdoorSupport": "Provide a suitable foundation or pad. Verify grade clearance, support capacity and installation instructions.",
     "homeOutdoorAttachment": "Check the installed model and revision, then correct the support and fastening to match its installation instructions.",
     "hpwhInstructions": "Correct the drain installation against the instructions for the installed water heater.",
@@ -1208,6 +1214,12 @@ ISSUE = {
     "recallControlPlacement": "The reviewed machine room or control space contains restricted alarm equipment or wiring.",
     "recallControlSeparate": "The claim for a separate unit does not meet the existing system criteria.",
     "recallControlAnnunciator": "Visibility or audibility is inadequate at a reviewed annunciator.",
+    "vesselInstallClearance": "The vessel review identifies a deficiency in working space or inspection access.",
+    "vesselInstallPlates": "The vessel or a relief device has an inaccessible plate.",
+    "vesselInstallWeights": "The nozzle load review omits a weight contribution.",
+    "vesselInstallExpansion": "The nozzle review omits an expansion or environmental load consideration.",
+    "vesselInstallVibration": "The review omits vibration effects on vessel connections.",
+    "vesselInstallInstallation": "The independent piping review records a deficiency under the Oregon specialty code.",
     "homeOutdoorSupport": "The inspected outdoor equipment lacks a supporting foundation or pad.",
     "homeOutdoorAttachment": "The inspected installation lacks the required support or fastening.",
     "hpwhInstructions": "The general condensate installation differs from the reviewed instructions.",
@@ -2750,6 +2762,9 @@ def explain(finding, item, sources, facts):
     elif "recallControl" in spec:
         result["why"] = finding["reason"]
         result.update(spec["recallControl"])
+    elif "vesselInstall" in spec:
+        result["why"] = finding["reason"]
+        result.update(spec["vesselInstall"])
     elif rule in ("homeOutdoorSupport", "homeOutdoorAttachment"):
         result["why"] = finding["reason"]
     elif rule in (

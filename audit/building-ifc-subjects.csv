@@ -422,6 +422,7 @@ underfloor.json,IfcSpace,USERDEFINED,,,applianceOpenings applianceRoutes equipme
 underfloor.json,IfcUnitaryEquipment,AIRHANDLER,,,applianceOpenings applianceRoutes equipment,applianceDepth
 underfloor.residential.json,IfcSpace,USERDEFINED,,,applianceOpenings applianceRoutes equipment,homeLining homeOpeningLong homeOpeningShort homeRouteHeight homeRouteLength homeRouteWidth
 urinal-geometry.json,IfcSanitaryTerminal,URINAL,,,urinalGeometry,adaUrinalDepth adaUrinalHeight
+vessel-install.json,IfcTank,PRESSUREVESSEL,OregonVesselInstall OregonVesselPlate,,vesselInstallReviews,vesselInstallClearance vesselInstallExpansion vesselInstallInstallation vesselInstallPlates vesselInstallVibration vesselInstallWeights
 vessel.json,IfcBoiler,WATER,OregonVessel,,vesselReviews,vesselFarmBoiler vesselInstantaneous
 vessel.json,IfcTank,NOTDEFINED,OregonVessel,,vesselReviews,vesselAssembly vesselFarmTank vesselLowPressure vesselSmall vesselStorage
 wet-vent.json,IfcSanitaryTerminal,TOILETPAN,OregonWetVent,,wetVentReviews,wetVentLastConnection

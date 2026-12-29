@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "sha256": "080b92e6fdf054788daaf547d226397c6269348160b9c19f8c2ddf45fd8f58b4",
+  "coverageConfirmed": true,
+  "vesselInstallReviews": {
+    "0000000000000000000022": {
+      "edition": "2024 OBPVSC",
+      "recordRef": "PRIVATE-VESSEL-22",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "nozzles": {
+        "0000000000000000000023": "0000000000000000000024",
+        "0000000000000000000028": "0000000000000000000029",
+        "0000000000000000000036": "0000000000000000000037"
+      },
+      "connectionsConfirmed": true
+    },
+    "0000000000000000000068": {
+      "edition": "2024 OBPVSC",
+      "recordRef": "PRIVATE-VESSEL-68",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "nozzles": {
+        "0000000000000000000069": "0000000000000000000070",
+        "0000000000000000000074": "0000000000000000000075",
+        "0000000000000000000082": "0000000000000000000083"
+      },
+      "connectionsConfirmed": true
+    }
+  }
+}

@@ -4629,6 +4629,42 @@ INSPECTION_PROFILES = {
             (),
         ),
     ],
+    "vesselInstall": [
+        (
+            (
+                "IfcTank",
+            ),
+            "OregonVesselInstall",
+            (
+                "vesselInstallClearance",
+                "vesselInstallPlates",
+                "vesselInstallWeights",
+                "vesselInstallExpansion",
+                "vesselInstallVibration",
+                "vesselInstallInstallation",
+            ),
+            (
+                "AppealOrAlternate",
+                "PressureVessel",
+                "InstallationWork",
+                "InsulationAdded",
+                "OperationClearance",
+                "MaintenanceClearance",
+                "InternalInspectionClearance",
+                "ExternalInspectionClearance",
+                "PipeWeightConsidered",
+                "ContentsWeightConsidered",
+                "TemperatureExpansionConsidered",
+                "PressureExpansionConsidered",
+                "WindConsidered",
+                "SeismicConsidered",
+                "VibrationConsidered",
+                "ObpvscInstallationConforms",
+            ),
+            (),
+            (),
+        ),
+    ],
     "outdoorSupport": [
         (
             ("IfcCondenser", "IfcUnitaryEquipment", "IfcChiller"),
@@ -5927,6 +5963,13 @@ def profile_records(entries, products, confirmed, key, surveyed_boxes=None):
                     or all(item["role"] != "panel" for item in trace["components"]),
                     "reconcile the building alarm panel review with the circuit inventory",
                 )
+            if key == "vesselInstall":
+                if __package__:
+                    from .vessel_install_ifc import vessel_install
+                else:
+                    from vessel_install_ifc import vessel_install
+
+                record.update(vessel_install(product, a, trace))
             if key == "wiringSupport":
                 if __package__:
                     from .wiring_support_ifc import supports

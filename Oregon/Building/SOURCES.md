@@ -843,3 +843,10 @@ to NFPA 72. The outdoor lobby qualification and operation check come from
 in [RecallControl](RecallControl.lean) under paragraphs (b) through (e).
 Verify fault operation, approved alternatives, the complete equipment
 inventory and the unamended base standards separately.
+
+[Oregon Table 2-B, page 1](https://www.oregon.gov/bcd/codes-stand/Documents/24obpvsc-table2B.pdf#page=1)
+Part 1 §4.3.2(a) supplies the qualitative vessel access check and the
+plate review trigger for installation or added insulation. [Page 2](https://www.oregon.gov/bcd/codes-stand/Documents/24obpvsc-table2B.pdf#page=2)
+§4.3.3 covers piping effects and refers to the specialty code for
+installation. Verify remaining NBIC provisions and the applicable piping
+standard independently.

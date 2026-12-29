@@ -88,6 +88,15 @@ class Specialty(unittest.TestCase):
         }
         self.assertIn("OSSC Chapter 10", amendments["1.6.3"]["gap"])
         self.assertEqual(amendments["4.2.1"]["scope"], "review")
+        self.assertEqual(
+            amendments["4.3.2(a)"]["rules"],
+            ["vesselInstallClearance", "vesselInstallPlates"],
+        )
+        self.assertEqual(
+            amendments["4.3.3"]["rules"],
+            ["vesselInstallWeights", "vesselInstallExpansion", "vesselInstallVibration",
+             "vesselInstallInstallation"],
+        )
         self.assertEqual(amendments["3.3.4(a)"]["scope"], "partial")
         self.assertEqual(
             amendments["2.3.3(a)"]["rules"], ["boilerBankPowerSide", "boilerBankPowerBank"]
