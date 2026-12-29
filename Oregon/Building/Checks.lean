@@ -62,6 +62,7 @@ inductive Rule where
   | homeOpeningShort | homeOpeningLong | homeRouteWidth | homeRouteHeight | homeRouteLength | homeAtticDeck | homeLining | homeService
   | applianceOpeningShort | applianceOpeningLong | atticFloorWidth | underfloorLining
   | hvacEnergy | gasInterface | electricalInterface | plumbingInterface | rodentEntry
+  | homeRemoval | homeAtticPower | homeUnderfloorPower
   | serviceDisruption | removalFit | dwellingAccess | atticElectrical
   | applianceRouteWidth | applianceRouteHeight | applianceRouteLength
   | limitedShort | limitedLong | rearDepth
@@ -327,6 +328,15 @@ def spec : Rule → Spec
   | .dwellingAccess => ⟨"2025 OMSC", "306.2 exception",
     "Selected dwelling access alternative with the door open",
     "Ordinary room access, general working width and alternative removal plans", "determination", 1, false⟩
+  | .homeRemoval => ⟨"2023 ORSC", "M1305.1.2 and M1305.1.3",
+    "Fixed orientation of the largest residential appliance through a straight passage and opening",
+    "New construction with an ordinary passage. Check field access, alternative orientations and applicable electrical requirements independently.", "determination", 1, false⟩
+  | .homeAtticPower => ⟨"2023 ORSC", "M1305.1.2.1",
+    "Residential attic opening switch, nearby light and power outlet",
+    "New construction with an ordinary passage. Check field access, alternative orientations and applicable electrical requirements independently.", "determination", 1, false⟩
+  | .homeUnderfloorPower => ⟨"2023 ORSC", "M1305.1.3.3",
+    "Residential underfloor opening switch, nearby light and power outlet",
+    "New construction with an ordinary passage. Check field access, alternative orientations and applicable electrical requirements independently.", "determination", 1, false⟩
   | .atticElectrical => ⟨"2025 OMSC", "306.3.1",
     "Attic opening switch, controlled light, power outlet and electrical review",
     "Independent electrical compliance and interpretation of device proximity", "determination", 1, false⟩
@@ -1956,6 +1966,7 @@ def interfaceFacts (f : Facts) : Facts :=
   else { f with measured := (interfaceResult f).bind Equipment.Finding.value, uncertainty := some 0 }
 
 def Rule.serviceAccess : Rule → Bool
+  | .homeRemoval | .homeAtticPower | .homeUnderfloorPower => true
   | .serviceDisruption | .removalFit | .dwellingAccess | .atticElectrical => true
   | _ => false
 
@@ -1963,8 +1974,10 @@ def accessResult (f : Facts) : Option Equipment.Finding := do
   let r ← f.accessReview
   match f.rule with
   | .serviceDisruption => ServiceAccess.continuity r
+  | .homeAtticPower => ServiceAccess.lighting r f.applianceLocation
+  | .homeUnderfloorPower => ServiceAccess.lighting r f.applianceLocation "underfloor"
   | .atticElectrical => ServiceAccess.lighting r f.applianceLocation
-  | .removalFit | .dwellingAccess =>
+  | .homeRemoval | .removalFit | .dwellingAccess =>
     ServiceAccess.pathCheck r f.applianceLocation f.unitBasis (f.rule == Rule.dwellingAccess)
   | _ => none
 
@@ -2308,7 +2321,8 @@ def pipeFacts (f : Facts) : Facts :=
 
 def selectedSpec (f : Facts) : Spec :=
   let s := spec f.rule
-  if f.rule == Rule.removalFit && f.applianceLocation == some "attic" then { s with citation := "306.3" }
+  if f.rule == Rule.homeRemoval then { s with citation := homeCitation f s.citation }
+  else if f.rule == Rule.removalFit && f.applianceLocation == some "attic" then { s with citation := "306.3" }
   else if f.rule == Rule.removalFit && f.applianceLocation == some "underfloor" then { s with citation := "306.4" }
   else if f.rule == Rule.combustibleGap then
     let c := f.installationReview.bind Installation.Record.clearance
@@ -3220,6 +3234,14 @@ def interfaceStop (f : Facts) : Option (Stop × String) := Id.run do
 
 def accessReviewStop (f : Facts) : Option (Stop × String) := Id.run do
   if !f.rule.serviceAccess then return none
+  if f.rule == .homeRemoval || f.rule == .homeAtticPower || f.rule == .homeUnderfloorPower then
+    if f.newStructure.isNone || f.directAccessException.isNone || f.applianceLocation.isNone then
+      return some (.missing, "Verify construction status, appliance location and direct service eligibility.")
+    if f.newStructure != some true || f.directAccessException != some false then
+      return some (.review, "Review existing construction or direct service through the opening separately.")
+    if (f.rule == .homeAtticPower && f.applianceLocation != some "attic") ||
+        (f.rule == .homeUnderfloorPower && f.applianceLocation != some "underfloor") then
+      return some (.review, "Match the appliance location to the residential electrical check.")
   let some r := f.accessReview | return some (.missing, "Supply the service access record.")
   if f.coverageConfirmed != some true || r.recordConfirmed != some true ||
       !r.recordRef.any (fun s => !s.trimAscii.isEmpty) then
@@ -3999,7 +4021,7 @@ def report (facts : Array Facts) : Except String Json := do
       let r := f.accessReview.getD {}
       let issues := match f.rule with
         | .serviceDisruption => ServiceAccess.planIssues (r.plans.getD [])
-        | .atticElectrical =>
+        | .homeAtticPower | .homeUnderfloorPower | .atticElectrical =>
           let e := r.electrical.getD {}
           let linked := ServiceAccess.controlled (e.switchesAtOpening.getD [])
             (e.nearbyLights.getD []) (e.controls.getD [])
@@ -4007,7 +4029,7 @@ def report (facts : Array Facts) : Except String Json := do
            if !(e.nearbyOutlets.getD []).contains true then some "outlet" else none,
            if e.electricalReview == some false then some "electrical" else none].filterMap id
         | _ => []
-      if f.rule == Rule.removalFit || f.rule == Rule.dwellingAccess then
+      if f.rule == Rule.homeRemoval || f.rule == Rule.removalFit || f.rule == Rule.dwellingAccess then
         match r.path with
         | none => metadata
         | some p =>

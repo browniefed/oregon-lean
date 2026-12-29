@@ -523,6 +523,8 @@ def inventory(request):
             gap = "Check the marked changes, later corrections and applicability against the integrated edition."
             if rules and kind == "table":
                 gap = "Check the heating measure footnote and water heater alternatives against the integrated text. See the errata for rating pairs."
+            elif rules and identifier in ("M1305.1.2.1", "M1305.1.3.3"):
+                gap = "Verify the applicable electrical code, actual switch operation and device proximity."
             elif rules:
                 gap = "New construction only. Check the continuation on page 164, removal path, all service sides, electrical provisions and interpretation 08-02."
             topics[len(index)] = {

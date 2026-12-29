@@ -107,9 +107,9 @@ def continuity (r : Record) : Option Finding := do
   return .failed ("No reviewed plan preserves the required access for " ++
     String.intercalate ", " missing ++ ".")
 
-def lighting (r : Record) (location : Option String) : Option Finding := do
+def lighting (r : Record) (location : Option String) (requiredLocation : String := "attic") : Option Finding := do
   let loc ← location
-  if loc != "attic" then
+  if loc != requiredLocation then
     if ["room", "underfloor"].contains loc then return .outside "This check applies to attic access."
     return .review "Identify the location of the appliance."
   let e ← r.electrical

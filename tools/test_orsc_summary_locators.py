@@ -74,10 +74,14 @@ class Summary(unittest.TestCase):
             route, electrical = search("M1305.1." + n)
             self.assertEqual(
                 (route["page"], route["scope"], len(route["rules"])),
-                (163, "partial", 7),
+                (163, "partial", 8),
             )
             self.assertIn(rule, route["rules"])
-            self.assertEqual((electrical["scope"], electrical["rules"]), ("review", []))
+            self.assertIn("homeRemoval", route["rules"])
+            self.assertEqual(
+                (electrical["scope"], electrical["rules"]),
+                ("partial", ["homeAtticPower" if n == "2" else "homeUnderfloorPower"]),
+            )
         self.assertEqual(
             {r["kind"] for r in search("M1307.3.1")}, {"figure", "subsection"}
         )

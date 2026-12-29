@@ -4333,7 +4333,15 @@ def interface_reviews(entries, products, confirmed):
     return facts, details
 
 
-ACCESS_RULES = ("serviceDisruption", "removalFit", "dwellingAccess", "atticElectrical")
+ACCESS_RULES = (
+    "serviceDisruption",
+    "removalFit",
+    "dwellingAccess",
+    "atticElectrical",
+    "homeRemoval",
+    "homeAtticPower",
+    "homeUnderfloorPower",
+)
 
 
 def access_plans(obj, refs, detail):
@@ -4387,7 +4395,7 @@ def access_space(products, key, role):
     return obj
 
 
-def attic_devices(obj, a, products, detail):
+def access_devices(obj, a, products, detail):
     """Only reviewed control edges qualify. Proximity is a field determination."""
     opening = access_space(products, a["opening"], "ApplianceAccessOpening")
     devices = {
@@ -4410,7 +4418,11 @@ def attic_devices(obj, a, products, detail):
         field = "AtOpening" if switch else "NearAppliance"
         record, _ = inspection_record(
             d,
-            "OregonAtticDevice",
+            (
+                "OregonUnderfloorDevice"
+                if a["applianceLocation"] == "underfloor"
+                else "OregonAtticDevice"
+            ),
             refs[key],
             {
                 field: "IfcBoolean",
@@ -4592,13 +4604,20 @@ def access_reviews(entries, products, boxes, scale, context, confirmed, surveyed
                 if rule == "serviceDisruption":
                     record["plans"] = access_plans(obj, a["taskRefs"], detail)
                     record["alternativesComplete"] = review.get("alternativesComplete")
-                elif rule == "atticElectrical":
-                    if a.get("applianceLocation") == "attic":
+                elif rule in (
+                    "atticElectrical",
+                    "homeAtticPower",
+                    "homeUnderfloorPower",
+                ):
+                    location = (
+                        "underfloor" if rule == "homeUnderfloorPower" else "attic"
+                    )
+                    if a.get("applianceLocation") == location:
                         require(
                             review["openingId"] == a["opening"],
                             "verify the reviewed passage opening",
                         )
-                        e = attic_devices(obj, a, products, detail)
+                        e = access_devices(obj, a, products, detail)
                         for key in (
                             "locationsConfirmed",
                             "connectionsConfirmed",
@@ -4635,6 +4654,8 @@ def access_reviews(entries, products, boxes, scale, context, confirmed, surveyed
                 covered = False
             fact = base_fact(a, guid, rule, "determination", covered)
             fact.update(
+                newStructure=a.get("newStructure"),
+                directAccessException=a.get("directAccessException"),
                 accessReview=record,
                 applianceLocation=a.get("applianceLocation"),
                 unitBasis=a.get("unitBasis"),

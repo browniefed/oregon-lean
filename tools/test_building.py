@@ -6804,7 +6804,7 @@ class Building(unittest.TestCase):
             registry = [
                 row for row in csv.DictReader(f) if row["status"] == "experimental"
             ]
-        self.assertEqual(len(registry), 320)
+        self.assertEqual(len(registry), 323)
         self.assertEqual(set(ADVICE), {r["rule"] for r in registry})
         examples = [{"rule": row["rule"], "subject": "inventory"} for row in registry]
         result = query({"action": "building", "facts": examples})
@@ -7443,6 +7443,74 @@ class IFC(unittest.TestCase):
         )
         self.manifest["interfaceReviews"][HVAC]["portRefs"].pop(str(100).zfill(22))
         check(src, MISSING)
+        self.assertEqual(statuses(cases), expected)
+
+    def test_ifc_home_power(self):
+        cases, expected = [], []
+        for name, suffix, states, location in [
+            ("access", ".residential.json", [MET, FAIL], "attic"),
+            ("home-access", ".json", [FAIL, MET], "underfloor"),
+        ]:
+            path = DATA / (name + ".ifc")
+            src = path.read_text()
+            self.manifest = json.loads(path.with_suffix(suffix).read_text())
+            entry = self.manifest["accessReviews"][HVAC]
+            attic = location == "attic"
+            for qualitative in (True, False):
+                rows = review(
+                    path,
+                    self.manifest,
+                    qualitative=qualitative,
+                    findings_only=not qualitative,
+                )["findings"]
+                self.assertEqual([r["status"] for r in rows], states)
+                self.assertNotRegex(json.dumps(rows), r"PRIVATE|00000000000000000")
+                self.assertEqual(
+                    [r["citation"] for r in rows],
+                    (
+                        ["M1305.1.2", "M1305.1.2.1"]
+                        if attic
+                        else ["M1305.1.3", "M1305.1.3.3"]
+                    ),
+                )
+                self.assertTrue(
+                    rows[1]["source"].endswith("#page=163" if attic else "#page=164")
+                )
+                if attic:
+                    self.assertIn("opening switch", rows[1]["nextStep"])
+                    self.assertNotIn("outlet", rows[1]["nextStep"])
+                elif qualitative:
+                    self.assertNotRegex(json.dumps(rows), r"799|800|corrections")
+                    self.assertIn("wide", rows[0]["why"])
+                else:
+                    self.assertEqual(rows[0]["corrections"][0]["increase"], "1 mm")
+            facts, _ = self.changed(src)
+            for changes, state in [
+                ({"directAccessException": None}, MISSING),
+                ({"directAccessException": True}, REVIEW),
+                ({"newStructure": False}, REVIEW),
+                ({"edition": "2026 ORSC"}, REVIEW),
+                ({"applianceLocation": "room"}, REVIEW),
+            ]:
+                cases.extend(dict(f, **changes) for f in facts)
+                expected.extend([state, state])
+            if attic:
+                cases.append(self.changed(src.replace("#70,#100);", "#70,#80);"))[0][1])
+                expected.append(MET)
+            else:
+                for old, new, i, state in [
+                    ("650.,799.", "650.,800.", 0, MET),
+                    ("650.,799.", "650.,799.9995", 0, REVIEW),
+                    ("#70,#80);", "#70,#100);", 1, FAIL),
+                    (".POWEROUTLET.", ".DATAOUTLET.", 1, FAIL),
+                    ("OregonUnderfloorDevice", "OregonAtticDevice", 1, MISSING),
+                ]:
+                    self.assertIn(old, src)
+                    cases.append(self.changed(src.replace(old, new))[0][i])
+                    expected.append(state)
+            entry["deviceRefs"].clear()
+            cases.append(self.changed(src)[0][1])
+            expected.append(MISSING)
         self.assertEqual(statuses(cases), expected)
 
     def test_ifc_service_access(self):

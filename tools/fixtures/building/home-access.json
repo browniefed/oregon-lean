@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "sha256": "68a6ea17396592c1d57c2ad3c1bdc358b3a632f23fa92853092218901945c7b3",
+  "coverageConfirmed": true,
+  "disciplines": [
+    "architecture",
+    "structure",
+    "electrical",
+    "mechanical",
+    "plumbing",
+    "fire"
+  ],
+  "accessReviews": {
+    "0000000000000000000020": {
+      "source": "PRIVATE coordinated review",
+      "edition": "2023 ORSC",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "inventoryConfirmed": true,
+      "recordConfirmed": true,
+      "recordRef": "PRIVATE-20",
+      "checks": [
+        "homeRemoval",
+        "homeUnderfloorPower"
+      ],
+      "unitBasis": "US",
+      "applianceLocation": "underfloor",
+      "opening": "0000000000000000000060",
+      "route": "0000000000000000000040",
+      "plane": "XY",
+      "widthAxis": "X",
+      "errorUm": 0,
+      "deviceRefs": {
+        "0000000000000000000070": "PRIVATE-70",
+        "0000000000000000000080": "PRIVATE-80",
+        "0000000000000000000090": "PRIVATE-90",
+        "0000000000000000000100": "PRIVATE-100"
+      },
+      "directAccessException": false,
+      "newStructure": true
+    }
+  }
+}

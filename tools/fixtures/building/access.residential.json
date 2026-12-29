@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "sha256": "681fb70c9160dac32ab86ee128ac37911e4873fcdae5a94898c28b5ee830edd4",
+  "coverageConfirmed": true,
+  "disciplines": [
+    "architecture",
+    "structure",
+    "electrical",
+    "mechanical",
+    "plumbing",
+    "fire"
+  ],
+  "accessReviews": {
+    "0000000000000000000020": {
+      "source": "PRIVATE coordinated review",
+      "edition": "2023 ORSC",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "inventoryConfirmed": true,
+      "recordConfirmed": true,
+      "recordRef": "PRIVATE-20",
+      "checks": [
+        "homeRemoval",
+        "homeAtticPower"
+      ],
+      "unitBasis": "US",
+      "applianceLocation": "attic",
+      "opening": "0000000000000000000060",
+      "route": "0000000000000000000040",
+      "plane": "XY",
+      "widthAxis": "X",
+      "errorUm": 0,
+      "deviceRefs": {
+        "0000000000000000000070": "PRIVATE-70",
+        "0000000000000000000080": "PRIVATE-80",
+        "0000000000000000000090": "PRIVATE-90",
+        "0000000000000000000100": "PRIVATE-100"
+      },
+      "directAccessException": false,
+      "newStructure": true
+    }
+  }
+}

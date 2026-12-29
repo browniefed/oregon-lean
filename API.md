@@ -189,6 +189,12 @@ passage, opening or service survey fields. Confirm the rough frame with
 `roughFrameConfirmed` for underfloor openings. Use `homeAccess` only as
 an IFC equipment selector. The Lean API takes the individual rules below.
 
+For [residential removal and electrical evidence](Oregon/Building/README.md#residential-removal-and-electrical-evidence)
+supply `accessReview.path` for `homeRemoval` and `accessReview.electrical`
+for `homeAtticPower` or `homeUnderfloorPower`. Use the same evidence fields
+as `removalFit` and `atticElectrical` below with explicit location,
+`newStructure` true and `directAccessException` false.
+
 The [residential duct survey](Oregon/Building/README.md#residential-hvac-ducts)
 uses `ductReview` for each determination. Search for `N1105.` using
 `buildingInventory` with discipline `residential` to see the Oregon
@@ -404,6 +410,9 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | serviceDisruption | 2025 OMSC | Access plans for inspection, service, repair and replacement | determination |
 | removalFit | 2025 OMSC | Fixed orientation of the largest appliance through a straight passage and opening | determination |
 | dwellingAccess | 2025 OMSC | Selected dwelling access alternative with the door open | determination |
+| homeRemoval | 2023 ORSC | Fixed orientation of the largest residential appliance through a straight passage and opening | determination |
+| homeAtticPower | 2023 ORSC | Residential attic opening switch, nearby light and power outlet | determination |
+| homeUnderfloorPower | 2023 ORSC | Residential underfloor opening switch, nearby light and power outlet | determination |
 | atticElectrical | 2025 OMSC | Attic opening switch, controlled light, power outlet and electrical review | determination |
 | installationTerms | 2025 OMSC | Installation conditions and availability of instructions at inspection | determination |
 | garageSeparation | 2025 OMSC | One reviewed parking garage connection to a fuel appliance room | determination |

@@ -650,6 +650,14 @@ for residential, dimension in HOME_ACCESS.items():
     ADVICE[residential] = ADVICE[dimension]
 
 
+ADVICE["homeRemoval"] = ADVICE["removalFit"]
+ISSUE["homeRemoval"] = ISSUE["removalFit"]
+for power in ("homeAtticPower", "homeUnderfloorPower"):
+    ADVICE[power] = ADVICE["atticElectrical"]
+    ISSUE[power] = (
+        "The residential appliance lighting, outlet or electrical review falls short."
+    )
+
 NOTICE_SCOPE = {
     "garageFanPower": "Combined garage fan demand at the reviewed operating point",
     "loftIncline": "Inclination of the sleeping loft ladder",
@@ -1086,7 +1094,15 @@ def failure_reason(rule, spec):
         issues = spec.get("interfaceIssues", [])
         if issues and all(issue in INTERFACE_CAUSES for issue in issues):
             return " ".join(INTERFACE_CAUSES[issue] for issue in issues)
-    if rule in ("serviceDisruption", "atticElectrical", "removalFit", "dwellingAccess"):
+    if rule in (
+        "serviceDisruption",
+        "atticElectrical",
+        "removalFit",
+        "dwellingAccess",
+        "homeRemoval",
+        "homeAtticPower",
+        "homeUnderfloorPower",
+    ):
         issues = spec.get("accessIssues", [])
         if issues and all(issue in ACCESS_CAUSES for issue in issues):
             return " ".join(ACCESS_CAUSES[issue] for issue in issues)
@@ -1112,7 +1128,7 @@ def failure_advice(rule, spec):
         issues = spec.get("interfaceIssues", [])
         if issues and all(issue in INTERFACE_FIXES for issue in issues):
             return " ".join(INTERFACE_FIXES[issue] for issue in issues)
-    if rule == "atticElectrical":
+    if rule in ("atticElectrical", "homeAtticPower", "homeUnderfloorPower"):
         fixes = {
             "light": "Have the electrician connect the opening switch to a nearby light and verify operation.",
             "outlet": "Have the electrician provide a qualifying power outlet near the appliance.",
@@ -1408,6 +1424,9 @@ def explain(finding, item, sources, facts):
         "plumbingInterface",
         "rodentEntry",
         "serviceDisruption",
+        "homeRemoval",
+        "homeAtticPower",
+        "homeUnderfloorPower",
         "removalFit",
         "dwellingAccess",
         "atticElectrical",
@@ -1430,7 +1449,7 @@ def explain(finding, item, sources, facts):
         result["why"] = finding["reason"]
         if (rule == "serviceDisruption" or rule in INTERFACE_RULES) and failed:
             result["why"] = failure_reason(rule, spec)
-        if rule in ("removalFit", "dwellingAccess") and failed:
+        if rule in ("removalFit", "homeRemoval", "dwellingAccess") and failed:
             result["why"] = failure_reason(rule, spec)
             if spec.get("deficits"):
                 result["corrections"] = [

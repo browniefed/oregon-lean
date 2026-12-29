@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 320 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 323 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and five additional checks on supplied facts. | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -136,8 +136,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-60 stored models with 70 manifests and 15 generated models. Each of the
-320 rules reaches at least one `conditionMet` or `conditionFailed`
+61 stored models with 72 manifests and 15 generated models. Each of the
+323 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Some examples rely on inspection records, product
 ratings and reviewer assertions. This audit measures execution of the
 registered rules. It cannot measure the percentage of each code covered,
@@ -1164,8 +1164,30 @@ uses the geometry conventions below with these residential conditions.
   confirming a level service area with access open. The service area
   remains subject to review even if no passage is required.
 
-These dimensions do not establish complete access. Review removal fit,
-lighting, switching, outlets and alternative methods independently.
+#### Residential removal and electrical evidence
+
+Use [accessReviews](#appliance-removal-maintenance-and-attic-lighting)
+for the largest appliance and its electrical devices. Require
+`newStructure` true and `directAccessException` false. The
+[attic example](../../tools/fixtures/building/access.residential.json)
+pairs with `access.ifc`. The opening switch controls a remote light.
+In the [underfloor example](../../tools/fixtures/building/home-access.json)
+with `home-access.ifc`, the switch controls the local light, but the
+appliance misses the nominated hatch width by one millimetre.
+
+* `homeRemoval` compares the verified transport orientation to the
+  passage and the clear hatch or door. A nominally adequate rough
+  opening does not establish a usable removal path. Verify the turn
+  or lift at the opening independently.
+* `homeAtticPower` and `homeUnderfloorPower` trace the connection from
+  the opening switch to a nearby light. Both require a nearby power
+  outlet and a separate affirmative electrical review. Underfloor
+  devices use `OregonUnderfloorDevice` in place of `OregonAtticDevice`
+  with identical fields. The proximity evidence comes from inspection.
+  Review actual switch operation, safety and wiring separately.
+
+These examples screen individual access conditions. Review alternative
+methods and remaining installation requirements independently.
 
 ### Appliance access routes
 
