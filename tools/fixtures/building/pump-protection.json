@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "sha256": "02e90019afed33b0f451e5a02639f332ebb0095b4fc12d2eaca225adab2ad83e",
+  "coverageConfirmed": true,
+  "pumpProtectionReviews": {
+    "0000000000000000000022": {
+      "edition": "2026 OESC",
+      "recordRef": "PRIVATE-PUMP-0",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "feed": "0000000000000000000023",
+      "wiringConfirmed": true
+    },
+    "0000000000000000000040": {
+      "edition": "2026 OESC",
+      "recordRef": "PRIVATE-PUMP-1",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "feed": "0000000000000000000041",
+      "wiringConfirmed": true
+    },
+    "0000000000000000000058": {
+      "edition": "2026 OESC",
+      "recordRef": "PRIVATE-PUMP-2",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "feed": "0000000000000000000059",
+      "wiringConfirmed": true
+    },
+    "0000000000000000000081": {
+      "edition": "2026 OESC",
+      "recordRef": "PRIVATE-PUMP-3",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "feed": "0000000000000000000082",
+      "wiringConfirmed": true
+    }
+  }
+}

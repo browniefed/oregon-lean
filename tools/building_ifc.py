@@ -4909,6 +4909,58 @@ INSPECTION_PROFILES = {
             ),
         ),
     ],
+    "outletProduct": [
+        (
+            (
+                "IfcOutlet",
+            ),
+            "OregonOutletProduct",
+            (
+                "outletProductDamp",
+                "outletProductWet",
+                "outletProductIdentification",
+                "outletProductTamper",
+            ),
+            (
+                "ApplicableDateConfirmed",
+                "Nonlocking",
+                "TamperExceptionsCleared",
+                "CertifiedTamperResistant",
+                "CertifiedWeatherResistant",
+                "IdentifiedWeatherResistant",
+            ),
+            (
+                "ApplicableDate",
+            ),
+            (
+                "RatedVolts",
+                "RatedAmps",
+            ),
+        ),
+    ],
+    "pumpProtection": [
+        (
+            (
+                "IfcPump",
+            ),
+            "OregonPumpProtection",
+            (
+                "pumpProtectionAppliance",
+                "pumpProtectionReceptacle",
+            ),
+            (
+                "ExceptionClaimed",
+                "ClassAProtected",
+            ),
+            (
+                "Phase",
+            ),
+            (
+                "MilliVoltsToGround",
+                "MilliAmps",
+            ),
+        ),
+    ],
     "outdoorSupport": [
         (
             ("IfcCondenser", "IfcUnitaryEquipment", "IfcChiller"),
@@ -6292,6 +6344,20 @@ def profile_records(entries, products, confirmed, key, surveyed_boxes=None):
                     )
                     if mains:
                         record["individualRatingMilliA"] = mains[0]["ratingMilliA"]
+            if key == "outletProduct":
+                if __package__:
+                    from .outlet_product_ifc import outlet_product
+                else:
+                    from outlet_product_ifc import outlet_product
+
+                record.update(outlet_product(product, a, trace))
+            if key == "pumpProtection":
+                if __package__:
+                    from .pump_protection_ifc import pump_protection
+                else:
+                    from pump_protection_ifc import pump_protection
+
+                record.update(pump_protection(product, a, trace))
             if key == "wiringSupport":
                 if __package__:
                     from .wiring_support_ifc import supports

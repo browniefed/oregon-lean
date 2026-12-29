@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "sha256": "1656f85c041f39b79688b8103bcac16f994034467f715c20ea0f9c8061298393",
+  "coverageConfirmed": true,
+  "outletProductReviews": {
+    "0000000000000000000023": {
+      "edition": "2026 OESC",
+      "recordRef": "PRIVATE-OUTLET-0",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "space": "0000000000000000000022"
+    },
+    "0000000000000000000047": {
+      "edition": "2026 OESC",
+      "recordRef": "PRIVATE-OUTLET-1",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "space": "0000000000000000000046"
+    },
+    "0000000000000000000071": {
+      "edition": "2026 OESC",
+      "recordRef": "PRIVATE-OUTLET-2",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "space": "0000000000000000000070"
+    },
+    "0000000000000000000095": {
+      "edition": "2026 OESC",
+      "recordRef": "PRIVATE-OUTLET-3",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "space": "0000000000000000000094"
+    },
+    "0000000000000000000119": {
+      "edition": "2026 OESC",
+      "recordRef": "PRIVATE-OUTLET-4",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "space": "0000000000000000000118"
+    },
+    "0000000000000000000143": {
+      "edition": "2026 OESC",
+      "recordRef": "PRIVATE-OUTLET-5",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "space": "0000000000000000000142"
+    }
+  }
+}

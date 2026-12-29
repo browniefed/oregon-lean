@@ -126,11 +126,95 @@ class Paths(unittest.TestCase):
         )
         self.compare(cases)
 
+    def test_products(self):
+        def rated(x, error=0):
+            return {"value": x, "error": error}
+
+        def outlet(check="Wet", **changes):
+            record = {
+                "applicableDate": "2027-09-30",
+                "applicableDateConfirmed": True,
+                "nonlocking": True,
+                "occupancy": "museum",
+                "publicAccess": False,
+                "commonArea": True,
+                "occupancyApproved": True,
+                "commonAreaScopeConfirmed": True,
+                "tamperExceptionsCleared": True,
+                "certifiedTamperResistant": True,
+                "weatherScope": "wet",
+                "certifiedWeatherResistant": True,
+                "ratedVolts": rated(125),
+                "ratedAmps": rated(20),
+            }
+            return fact("outletProduct", check, **{**record, **changes})
+
+        def pump(check="Appliance", **changes):
+            record = {
+                "pump": "sewage",
+                "connection": "receptacle",
+                "exceptionClaimed": True,
+                "classAProtected": False,
+                "phase": "three",
+                "singleReceptacle": True,
+                "labelVerified": True,
+                "milliVoltsToGround": rated(150000),
+                "milliAmps": rated(60000),
+            }
+            return fact("pumpProtection", check, **{**record, **changes})
+
+        self.compare(
+            [
+                (outlet(), MET),
+                (outlet("Identification"), MISSING),
+                (outlet(applicableDate="2027-10-01"), OUT),
+                (outlet(applicableDate="2026-09-30"), OUT),
+                (outlet(applicableDate="2027-02-29"), MISSING),
+                (outlet(applicableDateConfirmed=False), MISSING),
+                (outlet(ratedVolts=rated(250)), OUT),
+                (outlet(nonlocking=False), OUT),
+                (outlet(ratedVolts=rated(125, 1)), REVIEW),
+                (outlet(ratedAmps=rated(16)), OUT),
+                (
+                    outlet(
+                        "Tamper", ratedVolts=rated(250), applicableDate="2027-10-01"
+                    ),
+                    MET,
+                ),
+                (outlet("Tamper", commonArea=False), OUT),
+                (outlet("Tamper", occupancyApproved=None), MISSING),
+                (outlet("Tamper", occupancyApproved=False), REVIEW),
+                (outlet("Tamper", commonAreaScopeConfirmed=False), REVIEW),
+                (outlet("Tamper", publicAccess=True, commonAreaScopeConfirmed=None), MET),
+                (outlet("Tamper", publicAccess=None), MISSING),
+                (outlet("Tamper", tamperExceptionsCleared=False), REVIEW),
+                (pump(), REVIEW),
+                (pump(exceptionClaimed=False), FAIL),
+                (pump(classAProtected=True), MET),
+                (pump("Receptacle"), MET),
+                (pump("Receptacle", singleReceptacle=False), FAIL),
+                (pump("Receptacle", connection="hardwired"), FAIL),
+                (pump("Receptacle", labelVerified=None), MISSING),
+                (pump(milliAmps=rated(60001)), OUT),
+                (pump(milliVoltsToGround=rated(150001)), OUT),
+                (pump(milliVoltsToGround=rated(150000, 1)), REVIEW),
+                (pump(milliAmps=rated(60000, 1)), REVIEW),
+                (pump(phase="two"), MISSING),
+            ]
+        )
+
     def test_locators(self):
-        for provision, count in (("440.14", 5), ("408.36", 8)):
+        for provision, count in (
+            ("440.14", 5),
+            ("408.36", 8),
+            ("406.26", 1),
+            ("422.5(A)", 2),
+            ("406.9(A)", 1),
+            ("406.9(B)", 2),
+        ):
             data = inventory({"discipline": "electrical", "prefix": provision})
             (row,) = data["locators"]
-            self.assertEqual(row["page"], 14)
+            self.assertEqual(row["page"], 13 if provision.startswith("406.9") else 14)
             self.assertEqual(len(row["rules"]), count)
 
 
@@ -154,7 +238,14 @@ class Models(unittest.TestCase):
         return [
             f
             for f in facts
-            if f["rule"].startswith(("panelProtection", "ductlessDisconnect"))
+            if f["rule"].startswith(
+                (
+                    "panelProtection",
+                    "ductlessDisconnect",
+                    "outletProduct",
+                    "pumpProtection",
+                )
+            )
         ]
 
     def test_complete(self):
@@ -202,3 +293,30 @@ class Models(unittest.TestCase):
         self.assertTrue(all(f["coverageConfirmed"] is False for f in facts))
         rows = query({"action": "buildingReport", "facts": facts})["findings"]
         self.assertEqual({r["status"] for r in rows}, {MISSING})
+
+    def test_room_and_pump(self):
+        facts = self.read("outlet-product") + self.read("pump-protection")
+        self.assertEqual(len(facts), 32)
+        rows = query({"action": "buildingReport", "facts": facts})["findings"]
+        self.assertNotIn("PRIVATE", json.dumps(rows))
+        self.assertEqual(
+            [r["status"] for r in rows[-8:]],
+            [MET, OUT, FAIL, OUT, REVIEW, MET, REVIEW, FAIL],
+        )
+        for rule in {f["rule"] for f in facts}:
+            self.assertTrue(
+                {MET, FAIL} <= {r["status"] for r in rows if r["rule"] == rule}, rule
+            )
+        for slug, group, field, n in [
+            ("outlet-product", "outletProductReviews", "space", 4),
+            ("pump-protection", "pumpProtectionReviews", "feed", 2),
+        ]:
+
+            def mismatch(m, name=group, key=field):
+                first, second, *_ = m[name].values()
+                first[key] = second[key]
+
+            changed = self.read(slug, mutate=mismatch)
+            self.assertEqual(
+                [f["coverageConfirmed"] for f in changed[: n + 1]], [False] * n + [True]
+            )

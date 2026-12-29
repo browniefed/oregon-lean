@@ -959,12 +959,15 @@ def inventory(request):
                     }
                 elif name == "BCD 26oesc-table1-E" and identifier in (
                     "315.40", "332.30", "334.30", "348.30(A)", "350.30(A)", "362.30(A)",
-                    "408.36", "440.14",
+                    "408.36", "440.14", "422.5(A)", "406.26", "406.9(A)(1)(c)", "406.9(B)(1)(d)",
                 ):
+                    provision = {"406.26": "406.26(10)", "422.5(A)": "422.5(A)(6)"}.get(identifier, identifier)
                     matches = [
                         row for row in checks
-                        if row["rule"].startswith(("wiring", "panelProtection", "ductlessDisconnect"))
-                        and row["provision"].split()[0] == identifier
+                        if row["rule"].startswith((
+                            "wiring", "panelProtection", "ductlessDisconnect", "outletProduct", "pumpProtection",
+                        ))
+                        and row["provision"].split()[0] == provision
                     ]
                     manifest = CORPUS / "BuildingStandards" / "manifest.json"
                     digest = json.loads(manifest.read_text())["sources"][r["source"]]

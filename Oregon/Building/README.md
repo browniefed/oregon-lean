@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 905 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 911 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and [IFC examples for each registered check](#ifc-examples-by-rule). | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -198,8 +198,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-164 stored models with 177 manifests and 120 generated models. Each of the
-905 rules reaches at least one `conditionMet` or `conditionFailed`
+166 stored models with 179 manifests and 120 generated models. Each of the
+911 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad`, `liftPowerOpening`, `accessAffected`,
 `accessElevatorRequired` and `osscAssemblyPrimary`. For these triggers,
@@ -6220,3 +6220,41 @@ and [manifest](../../tools/fixtures/building/panel-protection.json).
   and only the mains inside the panel. Multipole fuse sets inside need
   review. For `existingResidential`, supply ExistingPanelboard,
   ServiceEquipment and IndividualResidentialOccupancy.
+
+### Pump protection and receptacle products
+
+[PumpProtection](PumpProtection.lean) checks Class A protection for one sump
+or sewage pump and separately tests a claim about its receptacle. See the
+[model](../../tools/fixtures/building/pump-protection.ifc) and
+[manifest](../../tools/fixtures/building/pump-protection.json).
+
+- Key `pumpProtectionReviews` by IfcPump (SUMPPUMP or USERDEFINED with
+  ObjectType SewagePump). Confirm `wiringConfirmed` and identify `feed`.
+  One nested ELECTRICAL cable sink must connect directly to the named
+  POWEROUTLET or DISTRIBUTIONBOARD source. The latter represents a
+  confirmed hardwired connection. Verify the complete wiring diagram.
+- OregonPumpProtection carries Phase (single or three), MilliVoltsToGround
+  and MilliAmps with their Error values, ExceptionClaimed and
+  ClassAProtected. Match the RecordRef at the outlet's OregonPumpOutlet
+  with SingleReceptacle and LabelVerified. Check the exact warning against
+  the amendment. An unprotected pump with a claimed exception needs review
+  even when the receptacle condition is met.
+
+[OutletProduct](OutletProduct.lean) screens a surveyed POWEROUTLET in an
+IfcSpace. See the [model](../../tools/fixtures/building/outlet-product.ifc)
+and [manifest](../../tools/fixtures/building/outlet-product.json).
+
+- Match `space` in `outletProductReviews` to the room containing that outlet.
+  The room's OregonOutletLocation supplies WeatherScope (damp, wet or
+  other), Occupancy (library, museum, agricultural or other), PublicAccess
+  and CommonArea. A reviewer confirms the specific location and exposure
+  provisions. Use the same RecordRef on room and outlet. Set
+  OccupancyApproved only after matching use and classification to the
+  approved design documents under 90.4(D). Restricted shared rooms need
+  a separate CommonAreaScopeConfirmed determination.
+- OregonOutletProduct supplies ApplicableDate, ApplicableDateConfirmed,
+  RatedAmps, RatedVolts, both Error values and Nonlocking. Verify product
+  evidence for CertifiedWeatherResistant, IdentifiedWeatherResistant and
+  CertifiedTamperResistant. Resolve TamperExceptionsCleared explicitly.
+  Nameplate uncertainties require review. The two weather amendments stop
+  on October 1, 2027. Recheck the underlying provisions at that point.

@@ -3127,6 +3127,14 @@ class Building(unittest.TestCase):
         )
         mechanical += refrigerant
         mechanical += find("mechanical", "BCD interpretation ")
+        louvers = find("mechanical", "BOD 19-08 ")
+        self.assertEqual(len(louvers), 7)
+        self.assertEqual(
+            [row["identifier"] for row in louvers if not row["rules"]],
+            ["BOD 19-08 G"],
+        )
+        self.assertTrue(all(row["source"] == "Portland BOD 19-08" for row in louvers))
+        mechanical += louvers
         self.assertEqual({r["scope"] for r in mechanical}, {"partial", "review"})
         expected = {
             r["rule"]
@@ -7368,7 +7376,8 @@ class Building(unittest.TestCase):
         )["locators"]
         self.assertEqual(
             {r for row in records for r in row["rules"]},
-            {case["rule"] for case, _ in tests} | {"pdxFireGrade", "yamhillFireGrade"},
+            {case["rule"] for case, _ in tests}
+            | {"pdxFireGrade", "yamhillFireGrade", "pdxTurnInside", "pdxTurnOutside"},
         )
         self.assertTrue(all(row["gap"] and row["sha256"] for row in records))
 
@@ -7728,7 +7737,7 @@ class Building(unittest.TestCase):
             registry = [
                 row for row in csv.DictReader(f) if row["status"] == "experimental"
             ]
-        self.assertEqual(len(registry), 905)
+        self.assertEqual(len(registry), 911)
         self.assertEqual(set(ADVICE), {r["rule"] for r in registry})
         examples = [{"rule": row["rule"], "subject": "inventory"} for row in registry]
         result = query({"action": "building", "facts": examples})

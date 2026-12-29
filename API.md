@@ -1070,6 +1070,12 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | panelProtectionDualRating | 2026 OESC | Combined main rating | determination |
 | panelProtectionDeviceCount | 2026 OESC | Panel protective device count | determination |
 | panelProtectionExistingResidential | 2026 OESC | Existing residential service panel eligibility | determination |
+| outletProductDamp | 2026 OESC | Damp location receptacle certification | determination |
+| outletProductWet | 2026 OESC | Wet location receptacle certification | determination |
+| outletProductIdentification | 2026 OESC | Wet location receptacle identification | determination |
+| outletProductTamper | 2026 OESC | Tamper resistance in public and common areas | determination |
+| pumpProtectionAppliance | 2026 OESC | Class A protection for sump and sewage pumps | determination |
+| pumpProtectionReceptacle | 2026 OESC | Pump receptacle exception eligibility | determination |
 | homeOutdoorSupport | 2023 ORSC | Support for independent outdoor ground-supported equipment | determination |
 | homeOutdoorAttachment | 2023 ORSC | Attachment required by the manufacturer | determination |
 | hpwhInstructions | 2025 OMSC | Heat pump water heater drain installation instructions | determination |

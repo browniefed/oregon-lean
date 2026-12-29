@@ -201,8 +201,12 @@ electrical,lightingService,extra/unlocked-vault.json,electrical.high-voltage.jso
 electrical,limitedLong,special.json,extra/tight-crawl-hatch.json,,,
 electrical,limitedShort,special.json,extra/tight-crawl-hatch.json,,,
 electrical,openPassage,passages.json,extra/deep-leaves.json,,,
+electrical,outletProductDamp,outlet-product.json,outlet-product.json,,,outlet-product.json
+electrical,outletProductIdentification,outlet-product.json,outlet-product.json,,,outlet-product.json
+electrical,outletProductTamper,outlet-product.json,outlet-product.json,,,outlet-product.json
+electrical,outletProductWet,outlet-product.json,outlet-product.json,,,outlet-product.json
 electrical,panelControls,electrical.json extra/balanced-door.json,extra/short-push-pad.json,,,
-electrical,panelDepth,dedicated.json extra/clear-control-side.json extra/high-duct.json extra/low-fire-clearance.json extra/tight-crawl-hatch.json fire-height.json openings.json panel.json service-width.json special.json,cleanout-height.json extra/blocked-panel-front.json extra/low-cleanout-height.json service.json,,ductless-disconnect.json extra/deep-leaves.json panel-protection.json passages.json service-current.json,extra/tight-crawl-hatch.json special.json
+electrical,panelDepth,dedicated.json extra/clear-control-side.json extra/high-duct.json extra/low-fire-clearance.json extra/tight-crawl-hatch.json fire-height.json openings.json panel.json service-width.json special.json,cleanout-height.json extra/blocked-panel-front.json extra/low-cleanout-height.json service.json,,ductless-disconnect.json extra/deep-leaves.json panel-protection.json passages.json pump-protection.json service-current.json,extra/tight-crawl-hatch.json special.json
 electrical,panelHeight,openings.json panel.json,extra/blocked-panel-front.json,,,
 electrical,panelLighting,electrical.json extra/balanced-door.json lighting.json,extra/short-push-pad.json,,,
 electrical,panelOpening,extra/deep-leaves.json openings.json passages.json,extra/blocked-panel-front.json,,,
@@ -217,6 +221,8 @@ electrical,panelProtectionServiceEligibility,panel-protection.json,panel-protect
 electrical,panelWidth,openings.json panel.json,extra/blocked-panel-front.json,,,
 electrical,personnelHardware,electrical.battery.json electrical.high-voltage.json electrical.json electrical.vault.json extra/balanced-door.json extra/short-push-pad.json,extra/unlocked-vault.json,,,
 electrical,personnelOpening,extra/short-push-pad.json,electrical.battery.json electrical.json electrical.vault.json extra/balanced-door.json extra/blocked-panel-front.json openings.json,,electrical.high-voltage.json extra/unlocked-vault.json,
+electrical,pumpProtectionAppliance,pump-protection.json,pump-protection.json,pump-protection.json,,
+electrical,pumpProtectionReceptacle,pump-protection.json,pump-protection.json,,,pump-protection.json
 electrical,rearDepth,extra/tight-crawl-hatch.json,special.json,,,
 electrical,receptacleAlcove,receptacle-geometry.json receptacle26.json,receptacle-geometry.json receptacle26.json,,,
 electrical,receptacleHallway,receptacle-geometry.json receptacle26.json,receptacle-geometry.json receptacle26.json,,,receptacle-geometry.json

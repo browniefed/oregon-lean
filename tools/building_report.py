@@ -425,6 +425,12 @@ ADVICE = {
     "panelProtectionDualRating": "Reconcile the sum of the two main ratings with the panel rating.",
     "panelProtectionDeviceCount": "Review the pole count and redistribute protected circuits or use another protection arrangement.",
     "panelProtectionExistingResidential": "Document existing equipment serving an individual residential occupancy or provide another protection path.",
+    "outletProductDamp": "Select a receptacle certified for weather resistance and verify its product documentation.",
+    "outletProductWet": "Verify certification for weather resistance or select a suitably certified device.",
+    "outletProductIdentification": "Check weather resistance identification on the installed product and replace an unsuitable device.",
+    "outletProductTamper": "Confirm the tamper resistance certification or select a certified tamper-resistant device.",
+    "pumpProtectionAppliance": "Verify a suitable Class A protection arrangement for the pump and document where it is provided.",
+    "pumpProtectionReceptacle": "Check the single receptacle and its warning label or use the ordinary protection path.",
     "homeOutdoorSupport": "Provide a suitable foundation or pad. Verify grade clearance, support capacity and installation instructions.",
     "homeOutdoorAttachment": "Check the installed model and revision, then correct the support and fastening to match its installation instructions.",
     "hpwhInstructions": "Correct the drain installation against the instructions for the installed water heater.",
@@ -1324,6 +1330,12 @@ ISSUE = {
     "panelProtectionDualRating": "The combined rating of the mains exceeds the panel rating.",
     "panelProtectionDeviceCount": "The panel contains too many protective devices for this exception.",
     "panelProtectionExistingResidential": "The installation fails an existing residential service panel condition.",
+    "outletProductDamp": "The damp location receptacle lacks weather resistance certification.",
+    "outletProductWet": "The wet location receptacle lacks weather resistance certification.",
+    "outletProductIdentification": "The wet location receptacle lacks weather resistance identification.",
+    "outletProductTamper": "The selected receptacle lacks tamper resistance certification.",
+    "pumpProtectionAppliance": "The pump lacks Class A personnel protection and no exception is claimed.",
+    "pumpProtectionReceptacle": "The claimed pump exception lacks a qualifying single receptacle or the required warning.",
     "homeOutdoorSupport": "The inspected outdoor equipment lacks a supporting foundation or pad.",
     "homeOutdoorAttachment": "The inspected installation lacks the required support or fastening.",
     "hpwhInstructions": "The general condensate installation differs from the reviewed instructions.",
@@ -2884,6 +2896,12 @@ def explain(finding, item, sources, facts):
     elif "panelProtection" in spec:
         result["why"] = finding["reason"]
         result.update(spec["panelProtection"])
+    elif "outletProduct" in spec:
+        result["why"] = finding["reason"]
+        result.update(spec["outletProduct"])
+    elif "pumpProtection" in spec:
+        result["why"] = finding["reason"]
+        result.update(spec["pumpProtection"])
     elif rule in ("homeOutdoorSupport", "homeOutdoorAttachment"):
         result["why"] = finding["reason"]
     elif rule in (

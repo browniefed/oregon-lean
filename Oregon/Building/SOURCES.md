@@ -952,3 +952,10 @@ alongside 230.71 on pages 7–8. Resolve the governing date under
 OAR 918-305-0020. Verify 408.14, the rest of Article 408 and ordinary
 440.14 requirements independently. [Interpretation 09-01](https://www.oregon.gov/bcd/codes-stand/Documents/interp-09-01-el-hvac-disconnect.pdf)
 addresses an earlier edition. Its indoor switch analysis is separate.
+
+For outlet and pump checks compare [Table 1-E, pages 13 and 14](https://www.oregon.gov/bcd/codes-stand/Documents/26oesc-table1-E.pdf#page=13)
+visually. Both weather rows delete the higher voltage rating. The tamper
+resistance row retains it. Confirm Oregon product certification under
+90.4(D) on page 1, the remaining exceptions and all other covered locations.
+Check 210.8, any special occupancy rules and the permitted protection
+methods separately from the pump exception under 422.5(A)(6).
