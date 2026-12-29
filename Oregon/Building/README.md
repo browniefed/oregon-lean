@@ -2413,8 +2413,12 @@ The IFC profile covers same-row IfcSanitaryTerminal toilet pans. In
 all surrounding solids and the nearest boundaries. The `objects` map
 classifies every other solid. Explicitly verify any grab bar or paper
 dispenser exclusion. Resolve uncertain accessories before comparing.
-The rectangular envelopes and reviewed vertical limits must capture
-all relevant obstructions. Verify the `dwelling` flag before applying
+Set `floorOffsetUm` and `surveyTopUm` relative to the pan base and
+affirm `verticalLimitsConfirmed` for the full obstruction survey. The
+example height is a survey choice. Side accessories need an explicit
+classification. A corner obstruction narrowing the approach, a pair
+across a room wall or a mixed row needs separate review. A flush front
+obstruction is a measured zero. Verify the `dwelling` flag before applying
 the residential front limit. The `tight-stalls` variation moves the
 second fixture and front wall to exercise failures in all three checks.
 

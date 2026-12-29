@@ -11245,6 +11245,29 @@ END-""",
         check(src.replace("800.,0.,0.", "740.,0.,0."), [MET, MET, FAIL])
         check(src.replace("-500.,350.", "-481.,350."), [REVIEW, MET, MET])
         check(src.replace(".TOILETPAN.", ".BIDET."), [MISSING] * 3)
+        check(src.replace("400.,1150.", "400.,450."), [MET, FAIL, MET])
+        record["verticalLimitsConfirmed"] = False
+        check(src, [MISSING] * 3)
+        record["verticalLimitsConfirmed"] = True
+        roles = record["objects"]
+        roles[str(24).zfill(22)] = "wall"
+        check(src, [MISSING] * 3)
+        roles[str(24).zfill(22)] = "partition"
+        roles[str(11).zfill(22)] = "obstruction"
+        check(src, [MISSING] * 3)
+        roles[str(11).zfill(22)] = "waterCloset"
+        # Reuse a proxy as a cabinet beside and above the front edge.
+        roles[str(41).zfill(22)] = "obstruction"
+        for position, expected in [
+            ("270.,600.,100.", [MISSING] * 3),
+            ("0.,600.,760.", [MET, FAIL, MET]),
+            ("290.,175.,850.", [FAIL, MET, MET]),
+            ("0.,600.,2200.", [MET] * 3),
+        ]:
+            check(src.replace("470.,175.,450.", position), expected)
+        roles[str(41).zfill(22)] = "paperDispenser"
+        check(src.replace("470.,175.,450.", "0.,600.,760."), [MISSING] * 3)
+        check(src.replace("PaperDispenser", "Cabinet"), [MISSING] * 3)
         record["exclusionsConfirmed"] = False
         check(src, [MISSING] * 3)
         record["exclusionsConfirmed"] = True

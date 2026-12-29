@@ -20,7 +20,6 @@ ROLES = frozenset(
     }
 )
 EXCLUDABLE_ROLES = frozenset({"grabBar", "paperDispenser"})
-REAL_BOUNDARY_ROLES = frozenset({"wall", "partition", "obstruction", "waterCloset"})
 WALL_CLASSES = ("IfcWall", "IfcCurtainWall")
 PARTITION_CLASSES = (
     "IfcWall",
@@ -29,17 +28,8 @@ PARTITION_CLASSES = (
     "IfcBuildingElementProxy",
     "IfcFurnishingElement",
 )
-GRAB_BAR_CLASSES = (
-    "IfcRailing",
-    "IfcBuildingElementProxy",
-    "IfcDiscreteAccessory",
-    "IfcFurnishingElement",
-)
-DISPENSER_CLASSES = (
-    "IfcBuildingElementProxy",
-    "IfcDiscreteAccessory",
-    "IfcFurnishingElement",
-)
+GRAB_BAR_CLASSES = ("IfcRailing", "IfcDiscreteAccessory")
+DISPENSER_CLASSES = ("IfcBuildingElementProxy", "IfcDiscreteAccessory")
 
 
 def _exact(value, require):
@@ -73,6 +63,10 @@ def _is_toilet_pan(obj):
 
 
 def _check_role_class(obj, role, require):
+    require(
+        not obj.is_a("IfcSanitaryTerminal") or role == "waterCloset",
+        "separate mixed or unclassified fixtures for review",
+    )
     if role == "waterCloset":
         require(
             _is_toilet_pan(obj),
@@ -95,7 +89,8 @@ def _check_role_class(obj, role, require):
         )
     elif role == "paperDispenser":
         require(
-            any(obj.is_a(kind) for kind in DISPENSER_CLASSES),
+            any(obj.is_a(kind) for kind in DISPENSER_CLASSES)
+            and obj.ObjectType == "PaperDispenser",
             "paperDispenser classification does not match IFC element class",
         )
     else:
@@ -168,20 +163,8 @@ def measure(guid, a, products, boxes, trace=None):
         "classify every other solid in objects with a supported role",
     )
 
-    has_excludable = any(role in EXCLUDABLE_ROLES for role in roles.values())
-    exclusions = a.get("exclusionsConfirmed")
-    if has_excludable:
-        require(
-            isinstance(exclusions, bool),
-            "confirm review of grab bar and paper dispenser exclusions",
-        )
-        exclude_accessories = exclusions
-    else:
-        require(
-            exclusions is None or isinstance(exclusions, bool),
-            "exclusionsConfirmed must be boolean",
-        )
-        exclude_accessories = bool(exclusions)
+    if any(role in EXCLUDABLE_ROLES for role in roles.values()):
+        require(a.get("exclusionsConfirmed") is True, "verify all excluded accessories")
 
     similar_ids = {key for key, role in roles.items() if role == "waterCloset"}
     require(
@@ -200,6 +183,16 @@ def measure(guid, a, products, boxes, trace=None):
     half_w = width / 2
     half_d = depth / 2
 
+    floor = a.get("floorOffsetUm")
+    top = a.get("surveyTopUm")
+    require(
+        a.get("verticalLimitsConfirmed") is True
+        and type(floor) is int
+        and type(top) is int
+        and floor <= 0
+        and top > height,
+        "confirm floor and full vertical survey limits relative to the pan base",
+    )
     projected = {}
     for key in sorted(other_ids):
         role = roles[key]
@@ -216,42 +209,17 @@ def measure(guid, a, products, boxes, trace=None):
                 and x1 > -half_w
                 and y0 < half_d
                 and y1 > -half_d
-                and z0 < height
-                and z1 > 0
+                and z0 < top
+                and z1 > floor
             ),
-            "solid overlaps subject fixture",
+            "review the obstruction above, below or inside the fixture footprint",
         )
         projected[key] = (solid, cx, cy, x0, x1, y0, y1, z0, z1)
 
-    for key, (_, _, _, x0, x1, y0, y1, z0, z1) in projected.items():
-        if roles[key] != "obstruction" or not _is_toilet_pan(products[key]):
-            continue
-        if not (z0 < height and z1 > 0 and y0 < half_d and y1 > -half_d):
-            continue
-        separated = False
-        for barrier_id, (_, _, _, bx0, bx1, by0, by1, bz0, bz1) in projected.items():
-            if barrier_id == key or roles[barrier_id] not in (
-                "wall",
-                "partition",
-                "obstruction",
-            ):
-                continue
-            if not (bz0 < height and bz1 > 0 and by0 < half_d and by1 > -half_d):
-                continue
-            if (x0 >= half_w and bx1 > half_w and bx0 < x0) or (
-                x1 <= -half_w and bx0 < -half_w and bx1 > x1
-            ):
-                separated = True
-                break
-        require(
-            separated,
-            "reconcile adjacent toilet pan with waterCloset classification",
-        )
-
-    left_real = right_real = front_real = None
-    left_eff = right_eff = front_eff = None
-    spacing = None
+    left = right = front = spacing = None
     excluded = []
+    corners = []
+    walls = []
 
     for key in sorted(other_ids):
         role = roles[key]
@@ -278,41 +246,50 @@ def measure(guid, a, products, boxes, trace=None):
             )
             spacing = _pick(spacing, (abs(cx), key))
 
-        if z0 >= height or z1 <= 0:
+        if z0 >= top or z1 <= floor:
             continue
-
-        is_accessory = role in EXCLUDABLE_ROLES
-        if is_accessory and exclude_accessories:
+        across_pan = x0 < half_w and x1 > -half_w
+        beside_pan = y0 < half_d and y1 > -half_d
+        if role in EXCLUDABLE_ROLES:
+            require(
+                beside_pan and not across_pan,
+                "verify accessories outside the side exclusion profile",
+            )
             excluded.append(key)
             continue
-
-        target_label = "obstruction" if role == "waterCloset" else role
-        priority = 0 if role in REAL_BOUNDARY_ROLES else 1
-
-        if y0 < half_d and y1 > -half_d:
+        if beside_pan:
+            if role == "wall":
+                walls.append((x0, x1))
+            target = "obstruction" if role == "waterCloset" else role
             if x1 <= -half_w:
-                cand = (-x1, priority, target_label, key)
-                left_eff = _pick(left_eff, cand)
-                if not is_accessory:
-                    left_real = _pick(left_real, cand)
+                left = _pick(left, (-x1, target, key))
             elif x0 >= half_w:
-                cand = (x0, priority, target_label, key)
-                right_eff = _pick(right_eff, cand)
-                if not is_accessory:
-                    right_real = _pick(right_real, cand)
+                right = _pick(right, (x0, target, key))
+        if y0 >= half_d:
+            if across_pan:
+                front = _pick(front, (y0 - half_d, key))
+            else:
+                corners.append((x0, x1, y0 - half_d))
 
-        if x0 < half_w and x1 > -half_w and y0 >= half_d:
-            cand = (y0 - half_d, priority, key)
-            front_eff = _pick(front_eff, cand)
-            if not is_accessory:
-                front_real = _pick(front_real, cand)
-
-    require(left_real is not None, "missing real side boundary on left side")
-    require(right_real is not None, "missing real side boundary on right side")
-    require(front_real is not None, "missing real front boundary")
+    require(left is not None and right is not None, "verify both side boundaries")
+    require(front is not None, "missing front boundary")
     require(spacing is not None, "missing similar neighboring water closet")
-
-    side_best = _pick(left_eff, right_eff)
+    for key in similar_ids:
+        center = projected[key][1]
+        require(
+            not any(x0 < max(0, center) and x1 > min(0, center) for x0, x1 in walls),
+            "do not pair fixtures across a room wall",
+        )
+    # A front corner outside the pan width can narrow the approach. There
+    # is no assumed statutory corridor width in this measurement profile.
+    require(
+        not any(
+            x0 < right[0] and x1 > -left[0] and gap < front[0]
+            for x0, x1, gap in corners
+        ),
+        "review the front corner obstruction within the side boundaries",
+    )
+    side_best = min(left, right)
 
     def reading(value):
         require(value >= 0, "negative measurement")
@@ -323,22 +300,28 @@ def measure(guid, a, products, boxes, trace=None):
         trace.update(
             serviceFace=face,
             serviceAngleQuarterTurns=angle,
-            leftBoundary=left_eff[3],
-            leftDistanceUm=str(left_eff[0]),
-            rightBoundary=right_eff[3],
-            rightDistanceUm=str(right_eff[0]),
-            sideBoundary=side_best[3],
-            sideTarget=side_best[2],
-            frontBoundary=front_eff[2],
+            leftBoundary=left[2],
+            leftDistanceUm=str(left[0]),
+            rightBoundary=right[2],
+            rightDistanceUm=str(right[0]),
+            sideBoundary=side_best[2],
+            sideTarget=side_best[1],
+            frontBoundary=front[1],
             neighborFixture=spacing[1],
+            frontDistanceUm=str(front[0]),
+            spacingUm=str(spacing[0]),
+            neighborFaces=neighbor_faces,
+            floorOffsetUm=floor,
+            surveyTopUm=top,
+            frameUm=[str(x) for x in frame],
             excludedObjects=excluded,
         )
 
     return {
         "fixture": "waterCloset",
-        "sideTarget": side_best[2],
+        "sideTarget": side_best[1],
         "sideUm": reading(side_best[0]),
-        "frontUm": reading(front_eff[0]),
+        "frontUm": reading(front[0]),
         "hasNeighbor": True,
         "neighbor": "waterCloset",
         "spacingUm": reading(spacing[0]),

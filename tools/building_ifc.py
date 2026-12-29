@@ -2331,13 +2331,6 @@ def fixture_settings(entries, products, boxes, surveyed):
         }
         try:
             require(surveyed, "verify fixture survey and obstruction inventory")
-            if any(
-                role in ("grabBar", "paperDispenser") for role in a["objects"].values()
-            ):
-                require(
-                    a.get("exclusionsConfirmed") is True,
-                    "verify all excluded accessories",
-                )
             record.update(measure_setting(guid, a, products, boxes, trace))
         except (TypeError, ValueError, KeyError, IndexError, AttributeError) as exc:
             trace["problem"] = str(exc)

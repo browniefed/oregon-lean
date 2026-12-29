@@ -117,7 +117,7 @@ def scope (k : Check) (r : Record) : Option Scope := do
     return .compare (applies == .yes) ⟨← positive r.sideUm, "um", least, none⟩
   | .front =>
     guard (r.frontEdgeConfirmed == some true)
-    return .compare true ⟨← positive r.frontUm, "um", least, none⟩
+    return .compare true ⟨← r.frontUm, "um", least, none⟩
   | .spacing =>
     if !(← r.hasNeighbor) then return .excluded "No neighboring fixture is recorded."
     guard (r.centerConfirmed == some true)
@@ -263,6 +263,8 @@ private def isOutside : Option Finding → Bool | some (.outside _) => true | _ 
 #guard value .side { urinal with sideTarget := some "obstruction" } == some 1
 -- Front: general and dwelling limits in both unit pairs.
 #guard value .front base == some 1
+-- A flush obstruction is a measured zero, distinct from a missing reading.
+#guard value .front { base with frontUm := some ⟨0,1000⟩ } == some 0
 #guard value .front { base with frontUm := some ⟨609600,0⟩ } == some 1
 #guard value .front { base with frontUm := some ⟨609599,0⟩ } == some 0
 #guard value .front { si with frontUm := some ⟨609600,0⟩ } == some 0
