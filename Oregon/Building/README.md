@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 346 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 353 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and five additional checks on supplied facts. | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -149,8 +149,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-68 stored models with 79 manifests and 22 generated models. Each of the
-346 rules reaches at least one `conditionMet` or `conditionFailed`
+69 stored models with 80 manifests and 23 generated models. Each of the
+353 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Some examples rely on inspection records, product
 ratings and reviewer assertions. This audit measures execution of the
 registered rules. It cannot measure the percentage of each code covered,
@@ -562,6 +562,34 @@ For §110.34(D), add IfcBoolean `MaintenanceSafe` from the assessment of
 exposure to live parts and other equipment during lighting service.
 The records represent human findings. IFC geometry cannot prove control
 behavior, ongoing lock use or maintenance safety.
+
+### Lift disconnects
+
+The [survey](../../tools/fixtures/building/lift-disconnect.json) links
+`liftDisconnects` to individual IfcSwitchingDevice IDs in the
+[model](../../tools/fixtures/building/lift-disconnect.ifc). The seven
+checks cover selected Oregon changes in
+[Table 1-E, pp. 17–18](https://www.oregon.gov/bcd/codes-stand/Documents/26oesc-table1-E.pdf#page=17).
+Confirm the desk review, equipment function, footprint, `unitBasis`,
+uncertainty and applicable exceptions. Direct facts use `liftDisconnectReview`
+with `basis` set to `US` or `SI`.
+
+* `door` measures the gap from the disconnect to the reviewed open
+  side of a rectangular single-swing door. Confirm the latch side in
+  the door solid's local frame. Plan measurements need overlapping
+  elevations. For grouped devices, identify the first disconnect.
+* `platformLift` needs a verified motor controller link. A nearest-point
+  distance can establish a failure. A farthest-corner distance in 3D
+  can establish a pass. Inconclusive spans need review. Use the
+  `controllerSpan` and `measurementBasis` fields in the example.
+* Control area, group adjacency, sight, runway location and door arc
+  are reviewer findings. Confirm all working spaces separately. A dual
+  room designation, reliance on clearance relief for the swing check,
+  residential lift or chairlift needs further review for affected checks.
+
+The `remote-disconnects` example changes both placements and the reviewed
+site findings. Qualified access, device operation, residential exceptions
+and other base code requirements remain outside these comparisons.
 
 ### Elevator equipment spaces
 

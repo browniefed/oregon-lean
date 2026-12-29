@@ -1255,6 +1255,102 @@ class Building(unittest.TestCase):
             {case["rule"] for case in cases},
         )
 
+    def test_lift_disconnect(self):
+        cases = []
+
+        def check(kind, state, **changes):
+            record = {
+                "recordRef": "PRIVATE",
+                "recordConfirmed": True,
+                "basis": "US",
+                "disconnectConfirmed": True,
+                "machineRoom": True,
+                "controlArea": False,
+                "multiCar": True,
+                "firstDisconnect": True,
+                "openSideConfirmed": True,
+                "nearestEdgeConfirmed": True,
+                "lift": "platformLift",
+                "residential": False,
+                "occupancyConfirmed": True,
+                "doorSwingsInward": True,
+                "clearanceRelief": False,
+                "workingSpaceConfirmed": True,
+            }
+            record.update(changes)
+            cases.append(
+                (
+                    {
+                        "rule": "liftDisconnect" + kind,
+                        "edition": "2026 OESC",
+                        "scopeConfirmed": True,
+                        "exceptionsCleared": True,
+                        "coverageConfirmed": True,
+                        "subject": "PRIVATE",
+                        "evidenceRef": "PRIVATE",
+                        "unit": "determination",
+                        "liftDisconnectReview": record,
+                    },
+                    state,
+                )
+            )
+
+        def point(n, error=0):
+            return {"value": n, "error": error}
+
+        for basis, door, controller in [
+            ("US", 609600, 1828800),
+            ("SI", 610000, 1830000),
+        ]:
+            check("Door", MET, basis=basis, doorGapUm=point(door))
+            check("Door", FAIL, basis=basis, doorGapUm=point(door + 1))
+            check("Door", REVIEW, basis=basis, doorGapUm=point(door, 1))
+            for span, at, above in [
+                ("nearest", REVIEW, FAIL),
+                ("farthest", MET, REVIEW),
+            ]:
+                for delta, expected in [(0, at), (1, above)]:
+                    check(
+                        "Controller",
+                        expected,
+                        basis=basis,
+                        controllerGapUm=point(controller + delta),
+                        controllerSpan=span,
+                    )
+        check("Door", MISSING, openSideConfirmed=False, doorGapUm=point(1))
+        check("Door", "inapplicable", firstDisconnect=False)
+        check("Group", REVIEW, controlArea=True, groupAdjacent=True)
+        check("Control", REVIEW, controlArea=True, inControlArea=True)
+        check("Sight", REVIEW, residential=True, sightOfLift=True)
+        check("Sight", MISSING, sightOfLift=False)
+        check("Runway", REVIEW, lift="stairwayChairlift")
+        check("Swing", REVIEW, clearanceRelief=True)
+        for ok, state in [(True, MET), (False, FAIL)]:
+            check("Swing", state, arcEncroaches=not ok)
+            check(
+                "Control", state, machineRoom=False, controlArea=True, inControlArea=ok
+            )
+            check("Group", state, groupAdjacent=ok)
+            check("Sight", state, sightOfLift=ok, sightOfController=False)
+            check("Runway", state, inRunwayEnclosure=not ok)
+        report = query({"action": "buildingReport", "facts": [f for f, _ in cases]})
+        self.assertNotIn("PRIVATE", json.dumps(report))
+        self.assertEqual(
+            [r["status"] for r in report["findings"]], [s for _, s in cases]
+        )
+        self.assertEqual(report["findings"][0]["comparison"]["maximum"], 609600)
+        rows = query(
+            {
+                "action": "buildingInventory",
+                "discipline": "electrical",
+                "prefix": "620.",
+            }
+        )["locators"]
+        self.assertEqual(
+            {k for row in rows for k in row.get("rules", [])},
+            {f["rule"] for f, _ in cases},
+        )
+
     def test_fixture_setting(self):
         cases = []
 
@@ -7340,7 +7436,7 @@ class Building(unittest.TestCase):
             registry = [
                 row for row in csv.DictReader(f) if row["status"] == "experimental"
             ]
-        self.assertEqual(len(registry), 346)
+        self.assertEqual(len(registry), 353)
         self.assertEqual(set(ADVICE), {r["rule"] for r in registry})
         examples = [{"rule": row["rule"], "subject": "inventory"} for row in registry]
         result = query({"action": "building", "facts": examples})
@@ -11081,6 +11177,50 @@ END-""",
         groups["400".zfill(22)]["errors"]["seamUm"] = 200
         check(15, REVIEW)
         self.assertEqual(statuses(cases), expected)
+
+    def test_ifc_lift_disconnect(self):
+        path = DATA / "lift-disconnect.ifc"
+        self.manifest = json.loads(path.with_suffix(".json").read_text())
+        src = path.read_text()
+        rows = review(path, self.manifest, findings_only=True)["findings"]
+        self.assertNotIn("PRIVATE", json.dumps(rows))
+        self.assertEqual(
+            rows[0]["comparison"]["reading"], {"value": 350000, "error": 1000}
+        )
+        self.assertEqual(
+            rows[10]["comparison"]["reading"], {"value": 1552417, "error": 1001}
+        )
+        door, ctrl = [
+            self.manifest["liftDisconnects"][str(i).zfill(22)] for i in (20, 30)
+        ]
+        cases = []
+
+        def check(text, index, state):
+            facts, _ = self.changed(text)
+            cases.append((facts[index], state))
+
+        check(src, 0, MET)
+        check(src.replace("950.,150.", "1209.6,150."), 0, REVIEW)
+        check(src.replace("950.,150.", "1211.,150."), 0, FAIL)
+        check(src.replace(".SINGLE_SWING_LEFT.", ".DOUBLE_SWING_LEFT."), 0, MISSING)
+        door["latchSide"] = "-X"
+        check(src, 0, MISSING)
+        door["latchSide"] = "+X"
+        door["doorGapUm"] = {"value": 1, "error": 0}
+        check(src, 0, MISSING)
+        check(src, 10, MET)
+        distant = src.replace("1050.,4050.", "2400.,4050.")
+        check(distant, 10, REVIEW)
+        ctrl["measurementBasis"] = "plan"
+        check(src, 10, MISSING)
+        ctrl["measurementBasis"] = "3d"
+        ctrl["controllerSpan"] = "nearest"
+        check(src, 10, REVIEW)
+        check(distant, 10, FAIL)
+        check(src.replace("1050.,4050.", "0.,4050."), 10, MISSING)
+        ctrl["controllerConfirmed"] = False
+        check(src, 10, MISSING)
+        self.assertEqual(statuses([f for f, _ in cases]), [state for _, state in cases])
 
     def test_ifc_fixture_setting(self):
         path = DATA / "fixture-setting.ifc"

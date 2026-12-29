@@ -31,6 +31,20 @@ def _cases():
             (FIXTURES / (name + ".json")).read_text()
         )
 
+    m, a = load("lift-disconnect")
+    m[27].Coordinates = [1350.0, 150.0, 1200.0]
+    m[47].Coordinates = [2400.0, 4050.0, 1000.0]
+    door, controller = (a["liftDisconnects"][m[i].GlobalId] for i in (20, 30))
+    door.update(groupAdjacent=False, arcEncroaches=True)
+    controller.update(
+        inControlArea=False,
+        controllerSpan="nearest",
+        sightOfLift=False,
+        sightOfController=False,
+        inRunwayEnclosure=True,
+    )
+    yield "remote-disconnects", m, a
+
     m, a = load("fixture-setting")
     m[27].Coordinates = [740.0, 0.0, 0.0]
     m[67].Coordinates = [400.0, 1030.0, 0.0]

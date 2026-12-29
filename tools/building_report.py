@@ -4,6 +4,13 @@ import csv
 from pathlib import Path
 
 ADVICE = {
+    "liftDisconnectDoor": "Relocate the first or only disconnect closer to the open side and verify access.",
+    "liftDisconnectGroup": "Place the disconnects together and recheck the first device at the door.",
+    "liftDisconnectControl": "Locate the disconnect in the reviewed control area and verify access.",
+    "liftDisconnectController": "Move the disconnect closer to its controller and verify the full span.",
+    "liftDisconnectSight": "Reposition the disconnect for verified sight of the controller or lift.",
+    "liftDisconnectRunway": "Relocate it outside the runway and recheck distance and visibility.",
+    "liftDisconnectSwing": "Adjust the swing or layout to preserve all required working spaces.",
     "fixtureSettingSide": "Move the fixture or obstruction and check both sides and adjacent fixture spacing.",
     "fixtureSettingFront": "Move the facing obstruction or adjust the fixture position and remeasure from its front edge.",
     "fixtureSettingSpacing": "Separate the fixture centers and recheck the side walls and adjacent fixtures.",
@@ -344,6 +351,13 @@ ADVICE = {
 # Written for a recipient who can consult the cited edition separately.
 # No interpolation of measurements, private reasons, limits or source excerpts.
 ISSUE = {
+    "liftDisconnectDoor": "The disconnect edge is too far from the verified door opening.",
+    "liftDisconnectGroup": "The reviewed group has separated disconnects.",
+    "liftDisconnectControl": "The disconnect lies outside the designated control area.",
+    "liftDisconnectController": "Even the nearest points exceed the controller distance limit.",
+    "liftDisconnectSight": "Neither the lift nor its controller satisfies the sight requirement.",
+    "liftDisconnectRunway": "The disconnect is inside the runway enclosure.",
+    "liftDisconnectSwing": "The door swings into a required working space.",
     "fixtureSettingSide": "The verified side distance is too short for this fixture.",
     "fixtureSettingFront": "The space in front of the fixture is too shallow.",
     "fixtureSettingSpacing": "The centers of these fixtures are too close together.",
@@ -1326,6 +1340,17 @@ def explain(finding, item, sources, facts):
     elif rule in ("fixtureSettingSide", "fixtureSettingFront", "fixtureSettingSpacing"):
         result["why"] = failure_reason(rule, spec) if failed else finding["reason"]
         result.update(spec["fixtureSetting"])
+    elif rule in (
+        "liftDisconnectDoor",
+        "liftDisconnectGroup",
+        "liftDisconnectControl",
+        "liftDisconnectController",
+        "liftDisconnectSight",
+        "liftDisconnectRunway",
+        "liftDisconnectSwing",
+    ):
+        result["why"] = failure_reason(rule, spec) if failed else finding["reason"]
+        result.update(spec["liftDisconnect"])
     elif rule in (
         "mdDuctListing",
         "mdDuctInsulation",

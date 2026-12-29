@@ -598,6 +598,23 @@ def inventory(request):
                             else "Verify section scope and egress. OSSC installation checks require independent confirmation of the controlling provision."
                         ),
                     }
+                elif name == "BCD 26oesc-table1-E" and identifier in (
+                    "620.6",
+                    "620.51(C)",
+                    "620.51(C)(4)",
+                ):
+                    scope = "partial"
+                    matched = [
+                        row
+                        for row in checks
+                        if row["rule"].startswith("liftDisconnect")
+                        and row["provision"] == identifier
+                    ]
+                    topics[len(index)] = {
+                        "rules": [row["rule"] for row in matched],
+                        "sha256": matched[0]["sha256"],
+                        "gap": "Verify qualified access, working spaces, exceptions, residential installations and other elevator requirements.",
+                    }
                 elif name == "BCD 25oeesc" and identifier in ENERGY_TOPICS:
                     page, gap = ENERGY_TOPICS[identifier]
                     matched = [

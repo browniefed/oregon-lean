@@ -502,6 +502,13 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | fixtureSettingSide | 2026 OPSC | Fixture center to nearest qualifying side wall, partition or obstruction | determination |
 | fixtureSettingFront | 2026 OPSC | Clear space from the front edge of the fixture under the selected occupancy | determination |
 | fixtureSettingSpacing | 2026 OPSC | Center spacing of a pair of qualifying neighboring fixtures | determination |
+| liftDisconnectDoor | 2026 OESC | Distance from the first or sole disconnect to the open side of the machine room door | determination |
+| liftDisconnectGroup | 2026 OESC | Adjacency of required disconnects serving a multi-car group | determination |
+| liftDisconnectControl | 2026 OESC | Location of the required disconnect in the control room or space | determination |
+| liftDisconnectController | 2026 OESC | Nonresidential platform lift disconnect distance to motor controller | determination |
+| liftDisconnectSight | 2026 OESC | Reviewed sight from the platform lift disconnect to the lift or controller | determination |
+| liftDisconnectRunway | 2026 OESC | Exclusion of the platform lift disconnect from the runway enclosure | determination |
+| liftDisconnectSwing | 2026 OESC | Inward machine room door arc against established working spaces | determination |
 | mdDuctListing | 2010 OMDISC | Underfloor HVAC duct product listing | determination |
 | mdDuctInsulation | 2010 OMDISC | Insulation rating of manufactured dwelling duct material | determination |
 | mdDuctVapor | 2010 OMDISC | Permeance rating of the duct vapor retarder | determination |

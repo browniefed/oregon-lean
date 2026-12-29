@@ -9138,6 +9138,7 @@ def extract(path, assertions):
         or assertions.get("homeLightReviews")
         or assertions.get("heatMeasureReviews")
         or assertions.get("elevatorPits")
+        or assertions.get("liftDisconnects")
         or assertions.get("fixtureSettings")
         or assertions.get("adaDoors")
         or assertions.get("elevatorSpaces")
@@ -9367,6 +9368,17 @@ def extract(path, assertions):
             assertions["elevatorPits"], by_id, boxes, scale, context, surveyed
         )
         facts.extend(pit_guard_facts)
+    lift_details = {}
+    if assertions.get("liftDisconnects"):
+        if __package__:
+            from .lift_disconnect_ifc import lift_disconnects
+        else:
+            from lift_disconnect_ifc import lift_disconnects
+
+        lift_facts, lift_details = lift_disconnects(
+            assertions["liftDisconnects"], by_id, boxes, surveyed
+        )
+        facts.extend(lift_facts)
     setting_details = {}
     if assertions.get("fixtureSettings"):
         setting_facts, setting_details = fixture_settings(
@@ -9624,6 +9636,7 @@ def extract(path, assertions):
         "homeLightReviews": home_light_details,
         "heatMeasureReviews": heat_measure_details,
         "elevatorPits": pit_guard_details,
+        "liftDisconnects": lift_details,
         "fixtureSettings": setting_details,
         "adaDoors": door_details,
         "elevatorSpaces": elevator_details,

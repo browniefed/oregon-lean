@@ -36,6 +36,13 @@ electrical,exitListing,,electrical.high-voltage.json electrical.json extra/balan
 electrical,highVoltageControls,electrical.high-voltage.json,,,,
 electrical,highVoltageLighting,electrical.high-voltage.json,,,,
 electrical,largeAccess,,passages.json,,,
+electrical,liftDisconnectControl,lift-disconnect.json,extra/remote-disconnects.json,,,extra/remote-disconnects.json lift-disconnect.json
+electrical,liftDisconnectController,lift-disconnect.json,extra/remote-disconnects.json,,,extra/remote-disconnects.json lift-disconnect.json
+electrical,liftDisconnectDoor,lift-disconnect.json,extra/remote-disconnects.json,,,extra/remote-disconnects.json lift-disconnect.json
+electrical,liftDisconnectGroup,lift-disconnect.json,extra/remote-disconnects.json,,,extra/remote-disconnects.json lift-disconnect.json
+electrical,liftDisconnectRunway,lift-disconnect.json,extra/remote-disconnects.json,,,extra/remote-disconnects.json lift-disconnect.json
+electrical,liftDisconnectSight,lift-disconnect.json,extra/remote-disconnects.json,,,extra/remote-disconnects.json lift-disconnect.json
+electrical,liftDisconnectSwing,lift-disconnect.json,extra/remote-disconnects.json,,,extra/remote-disconnects.json lift-disconnect.json
 electrical,lightingService,,electrical.high-voltage.json,,,
 electrical,limitedLong,special.json,,,,
 electrical,limitedShort,special.json,,,,
