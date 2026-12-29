@@ -355,6 +355,21 @@ extraction. For example, with those values in shell variables, run
 python3 tools/building_page_lookup.py "$PDF_SHA256" 304.1 306.1 306.3 --expected-output "$OUTPUT_SHA256"
 ```
 
+To scan for possible section headings in one pass, select a publisher
+index instead of individual citations. For a locally authorized 2025 OMSC
+extraction, run
+
+```sh
+python3 tools/building_page_lookup.py "$PDF_SHA256" --contents 5130L25 --expected-output "$OUTPUT_SHA256"
+```
+
+Choose the matching SKU from the [publisher index](#publisher-section-index).
+This selects a comparison list without verifying the identity of your book.
+The private result groups possible PDF pages under `possibleHeadingPages`
+and flags sections with no heading match in `withoutHeadingCandidate`.
+Reserved placeholders are skipped. OCR errors can hide headings and page
+numbers or contents entries can resemble them. Verify each match visually.
+
 The [lookup tool](../../tools/building_page_lookup.py) reads the local
 JSONL file without contacting a publisher. It returns hashes, page count,
 sparse-page numbers and candidate PDF ordinals for the supplied identifiers.

@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from building_page_lookup import locate
+from building_page_lookup import locate, scan_contents
 
 
 class PageLookup(unittest.TestCase):
@@ -53,6 +53,50 @@ class PageLookup(unittest.TestCase):
         self.write()
         with self.assertRaises(ValueError):
             locate(self.root, self.source, list(expected), h)
+
+    def test_contents_headings(self):
+        self.lines[0]["blocks"] = [
+            {"text": "PRIVATE 306\nSECTION 304\n304 PRIVATE\n304.1 PRIVATE\n§ C-A101"},
+            {"text": "304\nC406.4.1 PRIVATE\n4040\n113 PRIVATE"},
+        ]
+        self.lines[1]["blocks"] = [
+            {"text": "  Section 304—PRIVATE\n§306\nC406 PRIVATE"}
+        ]
+        self.write()
+        h = hashlib.sha256(self.path.read_bytes()).hexdigest()
+        result = scan_contents(self.root, self.source, "5130L25", h)
+        self.assertEqual(result["status"], "reviewOnly")
+        hits = result["possibleHeadingPages"]
+        self.assertEqual(len(hits), 241)
+        self.assertEqual(
+            {k: v for k, v in hits.items() if v},
+            {"304": [1, 2], "306": [2], "C-A101": [1], "C406": [2]},
+        )
+        self.assertNotIn("113", hits)
+        self.assertIn("404", result["withoutHeadingCandidate"])
+        self.assertNotIn("PRIVATE", json.dumps(result))
+        self.assertNotIn(self.path.name, json.dumps(result))
+        self.assertEqual(
+            locate(self.root, self.source, ["C-A101"])["candidatePages"],
+            {"C-A101": [1]},
+        )
+        self.path.with_suffix(".sha256").write_text(h)
+        self.lines.pop()
+        self.write()
+        with self.assertRaises(ValueError):
+            scan_contents(self.root, self.source, "5130L25")
+
+    def test_contents_selection(self):
+        for sku in ("unknown", "5130L25-TOC.pdf", "../"):
+            with self.assertRaises(ValueError):
+                scan_contents(self.root, self.source, sku)
+        with self.assertRaises(ValueError):
+            scan_contents(self.root, self.source, "5110L23", "0" * 64)
+        self.lines[0]["blocks"] = [{"text": "NF1116 PRIVATE\nNA1109\nN1109\nR103"}]
+        self.write()
+        result = scan_contents(self.root, self.source, "5110L23")
+        hits = result["possibleHeadingPages"]
+        self.assertEqual([k for k, v in hits.items() if v], ["NA1109", "NF1116"])
 
     def test_invalid(self):
         for source, keys in [
