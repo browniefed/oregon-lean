@@ -837,6 +837,8 @@ centerline, seat reference, absolute measurement error and complete survey.
 Nominate distinct rear and side walls, floor, seat and grab bars. Record a
 missing bar as absent only when verified. The reader uses cardinal solids,
 with no inference of a seat top or a centerline from an arbitrary mesh.
+An intervening solid in the fixture or bar measurement regions blocks
+the survey. Contact at the boundary alone leaves the measurement intact.
 Review operation, approach, grab bar suitability and any exceptions
 separately. Use a single evidence source per fixture. The geometry reader
 does not establish the whole clearance footprint, control location or
@@ -2906,6 +2908,14 @@ heater. Enter dimensions and absolute errors in micrometres. Confirm
   physical trap location separately in `TrapAboveFloor`. Verify
   cabinet access and room classification independently.
 
+When combining a geometry survey and an occurrence inspection on the same
+tank, standpipe or receptacle space, select distinct checks. Bind any
+corresponding Oregon inspection property set to its own review entry.
+The private references may differ. Shared classifications, units, readings,
+error bounds, edition, scope and exceptions must agree. Unresolved records
+withhold findings for that subject until the reviewer reconciles them.
+The private trace identifies the source of the conflict.
+
 #### Storage heater strap geometry
 
 The [storage heater model](../../tools/fixtures/building/tank-geometry.ifc)
@@ -2914,7 +2924,10 @@ vertical IfcTank and markers for both straps and the controls on its
 local +Y face. Identify each marker in `tankGeometry`. Confirm the base
 and top, the full extent of each strap, and the vertical clearance
 protocol for controls directly below the lower strap. Supply an absolute
-error per reading. The interval includes each strap's full vertical
+error per reading. The reader excludes other solids placed relative to
+the tank and checks all four side faces for competing solids out to the
+deepest marker projection. Even an adjacent wall inside that distance
+requires a separate survey. The interval includes each strap's full vertical
 extent so a strap crossing a zone boundary goes to review. This does
 not establish the strength of a fastening or determine the seismic
 category from the model. Check those separately.

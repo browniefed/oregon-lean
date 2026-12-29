@@ -57,6 +57,25 @@ class ToiletGeometry(unittest.TestCase):
         self.assertEqual(self.source.count(old), count, old)
         return self.source.replace(old, new)
 
+    def extra_solid(self, center_base, size, *, flooring=False):
+        kind, subtype = (
+            ("IFCCOVERING", "FLOORING") if flooring else ("IFCWALL", "STANDARD")
+        )
+        x, y, z = map(float, center_base)
+        w, d, h = map(float, size)
+        return self.move(
+            "ENDSEC;\nEND-ISO",
+            f"#900={kind}('0000000000000000000900',$,'Extra',$,$,#905,#901,$,.{subtype}.);\n"
+            "#901=IFCPRODUCTDEFINITIONSHAPE($,$,(#902));\n"
+            "#902=IFCSHAPEREPRESENTATION(#2,'Body','SweptSolid',(#903));\n"
+            f"#903=IFCEXTRUDEDAREASOLID(#904,#4,#7,{h});\n"
+            f"#904=IFCRECTANGLEPROFILEDEF(.AREA.,$,$,{w},{d});\n"
+            "#905=IFCLOCALPLACEMENT(#8,#906);\n"
+            "#906=IFCAXIS2PLACEMENT3D(#907,$,$);\n"
+            f"#907=IFCCARTESIANPOINT(({x},{y},{z}));\n"
+            "ENDSEC;\nEND-ISO",
+        )
+
     def expect(self, expected, problem=None, **changes):
         facts, trace = self.changed(**changes)
         if problem is None:
@@ -145,6 +164,50 @@ class ToiletGeometry(unittest.TestCase):
         record = self.expect(MET, text=self.move(wall, "(-530.0005,650.,0.)"))
         self.assertEqual(record["centerlineUm"], {"value": 430000, "error": 1001})
         self.expect(MET, errorUm=0)
+        self.finish()
+
+    def test_competing_geometry(self):
+        for subject, position, size, flooring in [
+            (A, (-300, 650, 0), (50, 2000, 2400), False),
+            (A, (470, 550, 0), (2200, 2200, 80), True),
+            # Narrow returns behind each bar, beyond the pan footprint.
+            (A, (-410, 900, 0), (20, 100, 1000), False),
+            (A, (550, -330, 0), (100, 20, 1000), False),
+            # Room B faces world -X with the side wall toward world +Y.
+            (B, (5350, 300, 0), (2000, 50, 2400), False),
+            (B, (5450, -445, 0), (2200, 2250, 80), True),
+        ]:
+            with self.subTest(subject=subject, position=position):
+                text = self.extra_solid(position, size, flooring=flooring)
+                record = self.expect(MISSING, "competing", subject=subject, text=text)
+                self.assertNotIn("centerlineUm", record)
+                self.assertNotIn("seatTopUm", record)
+                if subject == A:
+                    self.expect(FAIL, subject=B, text=text)
+                else:
+                    self.expect(MET, subject=A, text=text)
+        self.finish()
+
+    def test_measurement_boundaries(self):
+        # The finish and wall may be flush. Even a fractional micrometre
+        # inside the survey spans changes the reference face.
+        for offset, expected, problem in [(0, MET, None), (0.0005, MISSING, "competing")]:
+            self.expect(
+                expected,
+                problem,
+                text=self.extra_solid((-455 + offset, 0, 0), (50, 100, 2400)),
+            )
+            self.expect(
+                expected,
+                problem,
+                text=self.extra_solid(
+                    (0, 0, -80 + offset), (400, 700, 80), flooring=True
+                ),
+            )
+        # A wall on the open side just touches the pan footprint.
+        self.expect(MET, text=self.extra_solid((225, 0, 0), (50, 100, 2400)))
+        # In the same room but forward of the pan and clear of both bars.
+        self.expect(MET, text=self.extra_solid((0, 400, 0), (100, 100, 2400)))
         self.finish()
 
     def test_inspection_context(self):

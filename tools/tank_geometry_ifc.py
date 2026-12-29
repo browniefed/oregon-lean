@@ -4,10 +4,12 @@ A vertical storage heater's bottom and top define the tank datum and height.
 In its local +Y face, each reviewed horizontal strap proxy spans the full
 width and includes both vertical edges. The controls proxy covers the entire
 control assembly below the lower strap. Their common footprint supports a
-vertical minimum from controls top to lower strap bottom. Each stated error
-covers the combined survey error of that reading in micrometres. We add strap
-half-width and rounding here. Lean decides the three checks. This survey
-does not establish anchorage or resistance.
+vertical minimum from controls top to lower strap bottom. No other solid may
+be placed from the tank or come within the parts' projection of any side
+face, so an unreviewed controls or strap proxy cannot hide on another face.
+Each stated error covers the combined survey error of that reading in
+micrometres. We add strap half-width and rounding here. Lean decides the
+three checks. This survey does not establish anchorage or resistance.
 """
 
 from collections import Counter
@@ -144,19 +146,28 @@ def _survey(guid, a, products, boxes, counts, trace):
         controls[1] <= lower[0] and lower[1] < upper[0],
         "verify separate ordered straps above the controls",
     )
-    # Exclude additional components on the surveyed face, competing tank
-    # volumes and obstructions in the vertical measurement corridor.
+    # Straps and controls may sit on any side face, so the reviewed parts
+    # must be the only geometry within the surveyed projection of all four
+    # faces over the tank height, and the only solids placed from the tank.
+    # Contact with the base or top alone (floor, flue) is left to inventory.
+    origin = products[guid].ObjectPlacement
     for key, other in boxes.items():
         if key == guid or key in refs.values():
             continue
+        placement = products[key].ObjectPlacement
+        while placement is not None:
+            require(
+                placement != origin,
+                "resolve unreviewed geometry placed relative to the tank",
+            )
+            placement = placement.PlacementRelTo
         x, y, z, w, d, h = local_box(tank, other)
         require(
-            2 * abs(x) >= width + w
-            or 2 * y + d <= -depth
-            or 2 * y - d >= depth + 2 * projection
+            2 * abs(x) >= width + w + 2 * projection
+            or 2 * abs(y) >= depth + d + 2 * projection
             or z + h <= 0
             or z >= height,
-            "resolve competing geometry at the tank or surveyed face",
+            "resolve competing geometry at the tank or its side faces",
         )
 
     gap = lower[0] - controls[1]

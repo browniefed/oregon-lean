@@ -764,8 +764,8 @@ def appliance_routes(entries, products, boxes, scale, context, surveyed, items):
     return facts, details
 
 
-def occurrence_set(product, name, kind):
-    """Require a single named occurrence definition. Never fall back to type defaults."""
+def occurrence_definitions(product, name):
+    """Find all matching occurrence definitions, including grouped sets."""
     matches = []
     for relation in product.IsDefinedBy:
         definition = relation.RelatingPropertyDefinition
@@ -775,6 +775,12 @@ def occurrence_set(product, name, kind):
             else (definition,)
         )
         matches.extend(d for d in definitions if d.Name == name)
+    return matches
+
+
+def occurrence_set(product, name, kind):
+    """Require a single named occurrence definition. Never fall back to type defaults."""
+    matches = occurrence_definitions(product, name)
     require(len(matches) == 1 and matches[0].is_a(kind), f"expected one {name} {kind}")
     return matches[0]
 
@@ -3555,6 +3561,56 @@ def room_accessories(entries, products, boxes, confirmed):
         f["roomAccessoryReview"] = record
         facts.append(f)
     return facts, details
+
+
+def reconcile_surveys(profile, products, records, readings, details, trace):
+    """A complementary record may select other rules but cannot change shared facts."""
+    review = profile + "Review"
+    pset = INSPECTION_PROFILES[profile][0][1]
+    by_id = {}
+    for fact in records:
+        if review in fact:
+            by_id.setdefault(fact["subject"], []).append(fact)
+    measured = {}
+    for fact in readings:
+        measured.setdefault(fact["subject"], []).append(fact)
+    for guid, group in measured.items():
+        other = by_id.get(guid, [])
+        if not other and not occurrence_definitions(products[guid], pset):
+            continue
+        reason = None
+        if not other:
+            reason = f"Review the {pset} record with this survey."
+        else:
+            # Each adapter shares one record among the checks on a subject.
+            a, b = group[0], other[0]
+            if not (a["coverageConfirmed"] and b["coverageConfirmed"]):
+                reason = "Complete both surveys before combining their evidence."
+            elif any(
+                a[key] != b[key]
+                for key in ("edition", "scopeConfirmed", "exceptionsCleared")
+            ):
+                reason = "Reconcile the survey editions, scope and exceptions."
+            else:
+                left, right = a[review], b[review]
+                # Separate source references are expected. Every shared reading
+                # and classification must agree, including its uncertainty.
+                conflicts = sorted(
+                    k
+                    for k in left.keys() & right.keys()
+                    if k != "recordRef" and left[k] != right[k]
+                )
+                if conflicts:
+                    reason = "Reconcile shared survey fields: " + ", ".join(conflicts)
+        if reason:
+            trace[guid].setdefault("problem", reason)
+            if other:
+                details[profile + "Reviews"][guid].setdefault("problem", reason)
+            for fact in group + other:
+                # Invalidate scope as well, so contradictory evidence cannot
+                # produce an exemption before Lean checks coverage.
+                fact.update(coverageConfirmed=False, scopeConfirmed=None)
+                fact[review] = {}
 
 
 def inspection_profiles(assertions, products, confirmed):
@@ -10818,6 +10874,10 @@ def extract(path, assertions):
         require(
             not any((f["subject"], f["rule"]) in measured for f in record_facts),
             "choose one source for each measured condition",
+        )
+        profile = "receptacle" if key == "receptacleGeometry" else "plumbingSafety"
+        reconcile_surveys(
+            profile, by_id, record_facts, readings, profile_details, trace
         )
         facts.extend(readings)
         return trace

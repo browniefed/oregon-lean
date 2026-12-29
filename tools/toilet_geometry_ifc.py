@@ -61,10 +61,12 @@ def _is_bar(obj):
     )
 
 
-def _spans(frame, solid, local_box):
-    """Low and high faces on the lateral, forward and vertical service axes."""
-    cx, cy, cz, w, d, h = local_box(frame, solid)
-    return (cx - w / 2, cx + w / 2), (cy - d / 2, cy + d / 2), (cz, cz + h)
+def _exact_box(solid, require):
+    x, y, z, turns, *size = solid
+    require(type(turns) is int, "expected integer quarter-turns")
+    size = [_exact(n) for n in size]
+    require(min(size) > 0, "nonpositive box dimension")
+    return (_exact(x), _exact(y), _exact(z), turns % 4, *size)
 
 
 def _overlap(a, b):
@@ -162,21 +164,18 @@ def _survey(guid, a, products, boxes, trace, require, local_box):
             "check openings and assembled parts separately",
         )
 
-    solids = {}
-    for key in ids:
-        x, y, z, turns, *size = boxes[key]
-        require(type(turns) is int, "expected integer quarter-turns")
-        size = [_exact(n) for n in size]
-        require(min(size) > 0, "nonpositive box dimension")
-        solids[key] = (_exact(x), _exact(y), _exact(z), turns % 4, *size)
-    pan = solids[guid]
+    pan = _exact_box(boxes[guid], require)
     frame = (*pan[:3], (pan[3] + FACES[a["face"]]) % 4, *pan[4:])
     sign = SIDES[a["wallSide"]] * (1 if a["face"] == "+Y" else -1)
-    spans = {}
-    for key, role in ids.items():
-        (x0, x1), forward, vertical = _spans(frame, solids[key], local_box)
+
+    def service_spans(key):
+        solid = pan if key == guid else _exact_box(boxes[key], require)
+        x, y, z, w, d, h = local_box(frame, solid)
         # Lateral distances increase from the fixture centerline toward the side wall.
-        spans[role] = ((x0, x1) if sign > 0 else (-x1, -x0)), forward, vertical
+        t = sign * x
+        return (t - w / 2, t + w / 2), (y - d / 2, y + d / 2), (z, z + h)
+
+    spans = {role: service_spans(key) for key, role in ids.items()}
     roles = list(spans)
     require(
         not any(
@@ -230,6 +229,24 @@ def _survey(guid, a, products, boxes, trace, require, local_box):
         "verify both walls from the finished floor to above the seat",
     )
 
+    # Check the pan footprint out to both wall faces, plus the strips from
+    # the bars to their reference faces. Shared boundaries do not intrude.
+    regions = [((-half, wall), (rear, front), (level, seat_z[1]))]
+    if "sideBar" in spans:
+        t, y, z = spans["sideBar"]
+        regions.append(((t[0], wall), (rear, y[1]), (level, z[1])))
+    if "rearBar" in spans:
+        t, y, z = spans["rearBar"]
+        regions.append((t, (rear, y[1]), (level, z[1])))
+    for key in boxes:
+        if key in ids:
+            continue
+        other = service_spans(key)
+        require(
+            not any(_overlap(other, region) for region in regions),
+            "resolve competing geometry in the fixture measurement spans",
+        )
+
     def reading(value):
         require(value >= 0, "negative measurement")
         whole = int(value)
@@ -256,8 +273,7 @@ def _survey(guid, a, products, boxes, trace, require, local_box):
             for key, obj in products.items():
                 if key in ids or key not in boxes or not _is_bar(obj):
                     continue
-                (x0, x1), forward, _ = _spans(frame, boxes[key], local_box)
-                lateral = (x0, x1) if sign > 0 else (-x1, -x0)
+                lateral, forward, _ = service_spans(key)
                 require(
                     not _overlap((lateral, forward), corner),
                     "classify every grab bar in front of the fixture walls",

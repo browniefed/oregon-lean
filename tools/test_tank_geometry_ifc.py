@@ -7,7 +7,7 @@ import unittest
 from fractions import Fraction
 from pathlib import Path
 
-from building_ifc import DISCIPLINES, box
+from building_ifc import DISCIPLINES, box, rotate
 from tank_geometry_ifc import CONFIRMATIONS, _reading, measure
 
 MODEL = Path(__file__).parent / "fixtures" / "building" / "tank-geometry.ifc"
@@ -151,6 +151,7 @@ class TankGeometry(SurveyCase):
         (unit,) = project.UnitsInContext.Units
         self.assertEqual((unit.Name, unit.Prefix), ("METRE", "MILLI"))
         (context,) = project.RepresentationContexts
+        self.context = context
         self.products = {p.GlobalId: p for p in self.model.by_type("IfcProduct")}
         self.boxes = {
             p.GlobalId: box(p, 1000, context) for p in self.model.by_type("IfcElement")
@@ -294,6 +295,131 @@ class TankGeometry(SurveyCase):
         self.rejected("competing", boxes={**self.boxes, B: self.boxes[A]})
         obstruction = (550000, 753000, 400000, 0, 10000, 6000, 10000)
         self.rejected("competing", boxes={**self.boxes, CONTROLS_B: obstruction})
+
+    def place(self, tank, relative, local, size, kind=("IfcController", "HeaterControls")):
+        """Add an unreviewed solid at tank-local millimetres, placed from the
+        tank itself or from the building with the tank's orientation."""
+        new = self.model.create_entity
+        origin = self.products[tank].ObjectPlacement
+        x, y, z = local
+        w, d, h = size
+        if relative:
+            parent, axes = origin, (None, None)
+        else:
+            frame = origin.RelativePlacement
+            parent, axes = origin.PlacementRelTo, (frame.Axis, frame.RefDirection)
+            ox, oy, oz = (v / 1000 for v in self.boxes[tank][:3])
+            x, y = rotate(x, y, self.boxes[tank][3])
+            x, y, z = x + ox, y + oy, z + oz
+        point = new("IfcCartesianPoint", Coordinates=(float(x), float(y), float(z)))
+        body = self.products[tank].Representation.Representations[0].Items[0]
+        solid = new(
+            "IfcExtrudedAreaSolid",
+            SweptArea=new(
+                "IfcRectangleProfileDef",
+                ProfileType="AREA",
+                XDim=float(w),
+                YDim=float(d),
+            ),
+            Position=body.Position,
+            ExtrudedDirection=body.ExtrudedDirection,
+            Depth=float(h),
+        )
+        shape = new(
+            "IfcShapeRepresentation",
+            ContextOfItems=self.context,
+            RepresentationIdentifier="Body",
+            RepresentationType="SweptSolid",
+            Items=[solid],
+        )
+        guid = f"{900 + len(self.products):022}"
+        obj = new(
+            kind[0],
+            GlobalId=guid,
+            ObjectType=kind[1],
+            ObjectPlacement=new(
+                "IfcLocalPlacement",
+                PlacementRelTo=parent,
+                RelativePlacement=new("IfcAxis2Placement3D", point, *axes),
+            ),
+            Representation=new("IfcProductDefinitionShape", Representations=[shape]),
+            PredefinedType="USERDEFINED",
+        )
+        self.products[guid] = obj
+        self.boxes[guid] = box(obj, 1000, self.context)
+        return guid
+
+    def survey(self, tank):
+        facts, details = measure(
+            {tank: self.entries[tank]}, self.products, self.boxes, True
+        )
+        return facts, details[tank]
+
+    def test_unreviewed_side_geometry(self):
+        strap = ("IfcDiscreteAccessory", "LowerHeaterStrap")
+        proxy = ("IfcBuildingElementProxy", "Unlabelled")
+        # Tank-local centre and size in millimetres; tanks are 600 x 500.
+        # z0 puts the solid across each tank's lower strap band.
+        for label, (x, y, dz), size, kind in (
+            ("-Y flush", (0, -275, 0), (180, 50, 120), None),
+            ("+X flush", (325, 0, 0), (50, 180, 120), None),
+            ("-X flush", (-325, 0, 0), (50, 180, 120), None),
+            ("+Y beside reviewed controls", (-200, 275, 0), (100, 50, 120), None),
+            ("-Y gapped inside projection", (0, -300, 0), (180, 50, 120), None),
+            ("+X gapped inside projection", (350, 0, 0), (50, 180, 120), None),
+            ("corner contact", (325, -275, 0), (50, 50, 120), None),
+            ("below the controls", (-325, 0, -250), (50, 180, 20), None),
+            ("unlabelled proxy", (0, -275, 0), (180, 50, 120), proxy),
+            ("strap on -Y", (0, -253, 0), (600, 6, 40), strap),
+            ("strap on +X", (303, 0, 400), (6, 500, 40), strap),
+            ("strap ring", (0, 0, 400), (612, 512, 40), strap),
+        ):
+            for tank, z0 in ((A, 300), (B, 540)):
+                for relative in (True, False):
+                    with self.subTest(label, tank=tank, relative=relative):
+                        args = [tank, relative, (x, y, z0 + dz), size]
+                        guid = self.place(*args, *([kind] if kind else []))
+                        problem = "placed relative" if relative else "competing"
+                        facts, trace = self.survey(tank)
+                        self.assertIn(problem, trace["problem"])
+                        for fact in facts:
+                            self.assertIs(fact["coverageConfirmed"], False)
+                            self.assertEqual(fact["plumbingSafetyReview"], {})
+                        del self.products[guid], self.boxes[guid]
+
+    def test_benign_surroundings(self):
+        baseline = {tank: self.survey(tank) for tank in (A, B)}
+        for label, local, size in (
+            ("-Y at the projection", (0, -325, 300), (180, 50, 120)),
+            ("+X at the projection", (375, 0, 300), (50, 180, 120)),
+            ("-X at the projection", (-375, 0, 300), (50, 180, 120)),
+            ("+Y beyond the parts", (0, 325, 300), (180, 50, 120)),
+            ("floor", (0, 0, -100), (2000, 2000, 100)),
+            ("flue on top", (0, 0, 1500), (100, 100, 300)),
+        ):
+            for tank in (A, B):
+                with self.subTest(label, tank=tank):
+                    guid = self.place(tank, False, local, size)
+                    self.assertEqual(self.survey(tank), baseline[tank])
+                    del self.products[guid], self.boxes[guid]
+                    # The same solid placed from the tank joins its assembly.
+                    guid = self.place(tank, True, local, size)
+                    self.assertIn("placed relative", self.survey(tank)[1]["problem"])
+                    del self.products[guid], self.boxes[guid]
+        for label, local, size in (
+            ("floor into the base", (0, 0, -99), (2000, 2000, 100)),
+            ("flue into the top", (0, 0, 1499), (100, 100, 300)),
+            ("-Y just inside the projection", (0, -324, 300), (180, 50, 120)),
+        ):
+            for tank in (A, B):
+                with self.subTest(label, tank=tank):
+                    guid = self.place(tank, False, local, size)
+                    self.assertIn("competing", self.survey(tank)[1]["problem"])
+                    del self.products[guid], self.boxes[guid]
+        # Each fixture tank and its parts are the other's adjacent unit.
+        facts, details = measure(self.entries, self.products, self.boxes, True)
+        self.assertTrue(all(f["coverageConfirmed"] for f in facts))
+        self.assertFalse(any("problem" in d for d in details.values()))
 
     def test_touching_controls(self):
         x, y, z, t, w, d, h = self.boxes[LOWER]
