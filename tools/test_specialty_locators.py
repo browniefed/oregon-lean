@@ -87,7 +87,15 @@ class Specialty(unittest.TestCase):
             row["identifier"]: row for row in rows if row.get("kind") == "amendment"
         }
         self.assertIn("OSSC Chapter 10", amendments["1.6.3"]["gap"])
-        self.assertEqual(amendments["4.2.1"]["scope"], "review")
+        self.assertIn("Items one through six", amendments["4.2.1"]["gap"])
+        for key, rules in [
+            ("1.7", ["pressureHistoryScrap"]),
+            ("2.3.6.11", ["pressureHistoryCycles"]),
+            ("4.2.1", ["pressureHistoryRemote"]),
+            ("3.4.1", ["pressureHistoryAlteration", "pressureHistoryRerating"]),
+        ]:
+            self.assertEqual(amendments[key]["scope"], "partial")
+            self.assertEqual(amendments[key]["rules"], rules)
         self.assertEqual(
             amendments["4.3.2(a)"]["rules"],
             ["vesselInstallClearance", "vesselInstallPlates"],

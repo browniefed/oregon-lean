@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "sha256": "c3e5f56aef2ff48fb64f4f9d2e70d2d68091302dee15f45add5fa2fd1b69b80b",
+  "coverageConfirmed": true,
+  "pressureHistoryReviews": {
+    "0000000000000000000027": {
+      "edition": "2024 OBPVSC",
+      "recordRef": "PRIVATE-HISTORY-27",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "ratingsConfirmed": true
+    },
+    "0000000000000000000041": {
+      "edition": "2024 OBPVSC",
+      "recordRef": "PRIVATE-HISTORY-41",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "ratingsConfirmed": true
+    },
+    "0000000000000000000055": {
+      "edition": "2024 OBPVSC",
+      "recordRef": "PRIVATE-HISTORY-55",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "ratingsConfirmed": true
+    },
+    "0000000000000000000076": {
+      "edition": "2024 OBPVSC",
+      "recordRef": "PRIVATE-HISTORY-76",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "ratingsConfirmed": true
+    },
+    "0000000000000000000097": {
+      "edition": "2024 OBPVSC",
+      "recordRef": "PRIVATE-HISTORY-97",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "ratingsConfirmed": true
+    },
+    "0000000000000000000115": {
+      "edition": "2024 OBPVSC",
+      "recordRef": "PRIVATE-HISTORY-115",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "ratingsConfirmed": true
+    }
+  }
+}

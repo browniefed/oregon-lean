@@ -108,10 +108,6 @@ REFERRALS = {
         "1.6.3",
     ): "Check OSSC Chapter 10. The former boiler room exit test is struck.",
     ("1", "1.6.4"): "Review OAR Chapter 437 Division 2 for ladders and runways.",
-    (
-        "2",
-        "4.2.1",
-    ): "Items 1–6 are excluded. Review remote examination and inspector acceptance separately.",
 }
 
 
@@ -185,6 +181,10 @@ def catalog(selected, rules, sources, index, topics, checks=()):
                 and (
                     c["provision"] == provision
                     or (
+                        provision == "Table 2-B Part 2 4.2.1"
+                        and c["provision"] == provision + "(c)"
+                    )
+                    or (
                         provision in ("Table 2-L 2.8.1", "Table 2-L 5.3.3")
                         and c["provision"].startswith(provision + ".")
                     )
@@ -209,6 +209,8 @@ def catalog(selected, rules, sources, index, topics, checks=()):
                     rules=[c["rule"] for c in active],
                     gap=" | ".join(dict.fromkeys(c["next"] for c in active)),
                 )
+            if not active and area == "boiler" and key == ("2", "4.2.1"):
+                topic["gap"] = "Items 1–6 are excluded. " + topic["gap"]
         index.append((area, table, r["identifier"], scope, int(r["page"])))
 
 

@@ -4665,6 +4665,43 @@ INSPECTION_PROFILES = {
             (),
         ),
     ],
+    "pressureHistory": [
+        (
+            (
+                "IfcTank",
+                "IfcBoiler",
+            ),
+            "OregonPressureHistory",
+            (
+                "pressureHistoryScrap",
+                "pressureHistoryCycles",
+                "pressureHistoryRemote",
+                "pressureHistoryAlteration",
+                "pressureHistoryRerating",
+            ),
+            (
+                "AppealOrAlternate",
+                "Scrapped",
+                "CodeMarkDefaced",
+                "CodeMarkClearlyMarked",
+                "CodeMarkRetained",
+                "InspectionPressureBasisConfirmed",
+                "FixedCycleDesign",
+                "CycleRecordsKept",
+                "InspectorVerifiedCycleRecords",
+                "RemoteVisualUsed",
+                "OwnerAgreed",
+                "InspectorAcceptedProcess",
+                "JurisdictionAcceptanceRequired",
+                "JurisdictionAcceptedProcess",
+                "InspectorAcceptedEquipmentResults",
+                "TreatedAsAlteration",
+                "NbicPart3Section34Verified",
+            ),
+            (),
+            (),
+        ),
+    ],
     "outdoorSupport": [
         (
             ("IfcCondenser", "IfcUnitaryEquipment", "IfcChiller"),
@@ -5970,6 +6007,13 @@ def profile_records(entries, products, confirmed, key, surveyed_boxes=None):
                     from vessel_install_ifc import vessel_install
 
                 record.update(vessel_install(product, a, trace))
+            if key == "pressureHistory":
+                if __package__:
+                    from .pressure_history_ifc import pressure_history
+                else:
+                    from pressure_history_ifc import pressure_history
+
+                record.update(pressure_history(product, a, trace))
             if key == "wiringSupport":
                 if __package__:
                     from .wiring_support_ifc import supports

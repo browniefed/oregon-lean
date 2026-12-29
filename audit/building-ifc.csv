@@ -104,6 +104,11 @@ boiler,boilerBankPowerBank,boiler-bank.json,boiler-bank.json,,,boiler-bank.json
 boiler,boilerBankPowerSide,boiler-bank.json,boiler-bank.json,,,boiler-bank.json
 boiler,boilerSides,extra/lower-beam.json,boiler.json,,,
 boiler,boilerTop,boiler.json,extra/lower-beam.json,,,
+boiler,pressureHistoryAlteration,pressure-history.json,pressure-history.json,,pressure-history.json,
+boiler,pressureHistoryCycles,pressure-history.json,pressure-history.json,,,pressure-history.json
+boiler,pressureHistoryRemote,pressure-history.json,pressure-history.json,,,pressure-history.json
+boiler,pressureHistoryRerating,pressure-history.json,pressure-history.json,,pressure-history.json,
+boiler,pressureHistoryScrap,pressure-history.json,pressure-history.json,,,pressure-history.json
 boiler,vesselAssembly,vessel.json,vessel.json,,,
 boiler,vesselFarmBoiler,vessel.json,vessel.json,,,
 boiler,vesselFarmTank,vessel.json,vessel.json,,,

@@ -1018,6 +1018,11 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | vesselInstallExpansion | 2024 OBPVSC | Pressure vessel piping expansion and environmental loads | determination |
 | vesselInstallVibration | 2024 OBPVSC | Piping vibration at vessel nozzles | determination |
 | vesselInstallInstallation | 2024 OBPVSC | Vessel piping installation review | determination |
+| pressureHistoryScrap | 2024 OBPVSC | Scrapped pressure equipment identification | determination |
+| pressureHistoryCycles | 2024 OBPVSC | Cycle records for high pressure vessels | determination |
+| pressureHistoryRemote | 2024 OBPVSC | Remote visual inspection process and equipment | determination |
+| pressureHistoryAlteration | 2024 OBPVSC | Pressure reduction alteration classification | determination |
+| pressureHistoryRerating | 2024 OBPVSC | Pressure reduction conformity review | determination |
 | homeOutdoorSupport | 2023 ORSC | Support for independent outdoor ground-supported equipment | determination |
 | homeOutdoorAttachment | 2023 ORSC | Attachment required by the manufacturer | determination |
 | hpwhInstructions | 2025 OMSC | Heat pump water heater drain installation instructions | determination |

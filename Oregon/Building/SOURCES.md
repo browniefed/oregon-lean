@@ -850,3 +850,14 @@ plate review trigger for installation or added insulation. [Page 2](https://www.
 §4.3.3 covers piping effects and refers to the specialty code for
 installation. Verify remaining NBIC provisions and the applicable piping
 standard independently.
+
+[Oregon Table 2-B, page 2](https://www.oregon.gov/bcd/codes-stand/Documents/24obpvsc-table2B.pdf#page=2)
+supports the pressure history checks. Part 2 §1.7 covers retention and
+marking at scrapping. Section 2.3.6.11(b)(1) concerns cycle records for
+designs with a fixed count, with an inclusive 10,000 psi threshold.
+Confirm the inspection pressure basis against the applicable NBIC edition.
+For §4.2.1(c), omit excluded items 1 through 6 and retain the separate
+equipment results review. Part 3 §3.4.1 concerns reductions in MAWP.
+Confirm compliance with the referenced NBIC provisions independently.
+See [NIST Appendix B.8](https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8)
+for pressure unit conversions.

@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 853 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 858 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and [IFC examples for each registered check](#ifc-examples-by-rule). | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -198,8 +198,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-158 stored models with 171 manifests and 120 generated models. Each of the
-853 rules reaches at least one `conditionMet` or `conditionFailed`
+159 stored models with 172 manifests and 120 generated models. Each of the
+858 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad`, `liftPowerOpening`, `accessAffected`,
 `accessElevatorRequired` and `osscAssemblyPrimary`. For these triggers,
@@ -6016,3 +6016,34 @@ Document the weight of the pipe and contents, expansion from temperature
 and pressure, wind, seismic and vibration effects at all connected
 nozzles. A considered effect can have a documented negligible contribution.
 Verify installation conformity independently.
+
+### Pressure inspection and rating history
+
+[PressureHistory](PressureHistory.lean) checks identification on scrapped
+equipment, cycle records, remote visual examination and reductions in maximum
+allowable working pressure (MAWP). See the [IFC4 model](../../tools/fixtures/building/pressure-history.ifc)
+and [manifest](../../tools/fixtures/building/pressure-history.json).
+
+Use one IfcTank PRESSUREVESSEL or IfcBoiler WATER or STEAM per record.
+The `pressureHistoryReviews` entry and the two occurrence property sets
+OregonPressureHistory and OregonPressureRatings must share the same
+private record reference. Set `ratingsConfirmed` after reviewing the
+gauge or absolute basis of each reading and confirming comparable old
+and new ratings.
+
+- Record PreviousMawp, RevisedMawp and InspectionPressure independently
+  in OregonPressureRatings. Use only the pairs relevant to the record.
+  Each value needs a companion property with the suffix Error.
+- Use IfcPressureMeasure with the same explicit unit for each pair.
+  The reader accepts Pa, kPa, MPa or a verified psi conversion. It
+  widens the measurement bounds for conversion and rounding and passes
+  integer thousandths of psi to Lean. Never substitute a working pressure
+  rating for missing inspection evidence.
+- OregonPressureHistory records the disposition, cycle design, pressure
+  basis and inspection findings. For remote visual inspection, confirm
+  owner agreement, inspector acceptance, any required jurisdictional
+  acceptance and the results from all equipment used.
+- A definite MAWP decrease triggers separate checks of alteration
+  classification and independent conformity review. If the intervals
+  allow both a reduction and no reduction, resolve the uncertainty.
+  A missing comparison does not establish that the rating stayed the same.

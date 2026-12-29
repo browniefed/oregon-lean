@@ -373,6 +373,11 @@ ADVICE = {
     "vesselInstallExpansion": "Document both expansion effects and the wind and seismic assessment at the connected nozzles.",
     "vesselInstallVibration": "Include vibration effects at each connected nozzle in the engineering review.",
     "vesselInstallInstallation": "Resolve the independent piping inspection findings and document the new determination.",
+    "pressureHistoryScrap": "Confirm the scrapping disposition and preserve the marked identification in place for inspection.",
+    "pressureHistoryCycles": "Complete the cycle history and document inspector verification of record keeping.",
+    "pressureHistoryRemote": "Address the rejected equipment results with the inspector and repeat the affected examination.",
+    "pressureHistoryAlteration": "Process the reduction as an alteration and verify the applicable records and approvals.",
+    "pressureHistoryRerating": "Resolve the findings under the referenced alteration standard and document independent verification.",
     "homeOutdoorSupport": "Provide a suitable foundation or pad. Verify grade clearance, support capacity and installation instructions.",
     "homeOutdoorAttachment": "Check the installed model and revision, then correct the support and fastening to match its installation instructions.",
     "hpwhInstructions": "Correct the drain installation against the instructions for the installed water heater.",
@@ -1220,6 +1225,11 @@ ISSUE = {
     "vesselInstallExpansion": "The nozzle review omits an expansion or environmental load consideration.",
     "vesselInstallVibration": "The review omits vibration effects on vessel connections.",
     "vesselInstallInstallation": "The independent piping review records a deficiency under the Oregon specialty code.",
+    "pressureHistoryScrap": "The scrapping record identifies a marking or retention deficiency.",
+    "pressureHistoryCycles": "Required cycle records or inspector verification are deficient.",
+    "pressureHistoryRemote": "The inspector did not accept all remote visual equipment results.",
+    "pressureHistoryAlteration": "The pressure rating decrease was not treated as an alteration.",
+    "pressureHistoryRerating": "The alteration review identifies a deficiency in the pressure rating reduction.",
     "homeOutdoorSupport": "The inspected outdoor equipment lacks a supporting foundation or pad.",
     "homeOutdoorAttachment": "The inspected installation lacks the required support or fastening.",
     "hpwhInstructions": "The general condensate installation differs from the reviewed instructions.",
@@ -2765,6 +2775,9 @@ def explain(finding, item, sources, facts):
     elif "vesselInstall" in spec:
         result["why"] = finding["reason"]
         result.update(spec["vesselInstall"])
+    elif "pressureHistory" in spec:
+        result["why"] = finding["reason"]
+        result.update(spec["pressureHistory"])
     elif rule in ("homeOutdoorSupport", "homeOutdoorAttachment"):
         result["why"] = finding["reason"]
     elif rule in (
