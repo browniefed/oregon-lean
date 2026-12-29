@@ -3640,6 +3640,17 @@ def profile_records(entries, products, confirmed, key):
                     "reconcile IFC class and reviewed opening type",
                 )
             pack_readings(record, quantities)
+            if key == "accessScope" and ("elevators" in a or "elevatorsConfirmed" in a):
+                from access_elevators import evidence
+
+                # Conflicting model evidence must not erase independent scope facts.
+                observed = record.pop("elevatorProvided", None)
+                try:
+                    present = evidence(product, a, trace)
+                    require(observed is None or observed == present, "resolve elevator inventory conflict")
+                    record["elevatorProvided"] = present
+                except (TypeError, ValueError, KeyError, AttributeError, IndexError) as exc:
+                    trace["elevatorProblem"] = str(exc)
             if key == "r3Expansion":
                 from r3_spatial import inventory
 

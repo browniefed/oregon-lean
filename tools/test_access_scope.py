@@ -94,3 +94,10 @@ class Scope(unittest.TestCase):
             [MET] * 5 + [FAIL] + [OUT] * 3 + [REVIEW] * 3 + [OUT, MET, MET],
         )
         self.assertNotIn("PRIVATE", json.dumps(rows))
+        guid, entry = next(iter(manifest["accessScopeReviews"].items()))
+        entry["elevators"] = ["PRIVATE-WRONG"]
+        facts, trace = extract(MODEL, manifest)
+        self.assertIn("elevatorProblem", trace["accessScopeReviews"][guid])
+        rows = query({"action": "buildingReport", "facts": facts[:3]})["findings"]
+        self.assertEqual([r["status"] for r in rows], [MET, MET, MISSING])
+        self.assertNotIn("PRIVATE", json.dumps(rows))

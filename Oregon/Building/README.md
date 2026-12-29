@@ -4580,3 +4580,13 @@ Pair each reading with its absolute Error property.
 
 The model binds evidence to a reviewed building. It cannot substitute for
 sampling, a field inspection or the complete special inspection schedule.
+
+### Direct elevator evidence
+
+For positive elevator evidence, set elevatorsConfirmed and list the reviewed
+GlobalIds under elevators on the building entry. The [adapter](../../tools/access_elevators.py)
+verifies each IfcTransportElement's ELEVATOR designation and traces a unique
+containment path to the building. Missing, ambiguous or conflicting evidence
+blocks the presence finding without changing the independent scope triggers.
+An empty list cannot establish absence. Use an explicit inspected inventory
+for negative evidence. Presence alone says nothing about floors served.

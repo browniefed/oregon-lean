@@ -1,9 +1,11 @@
 {
   "schema": 1,
-  "sha256": "7ff37ed150eb52193686a213bd00eb3ed40e1c860a241ccb42401e8fa5c75244",
+  "sha256": "dc71249ffe114d4e6b24a2e7f89a5c585f7cb661e21b0fe9acc0e95ab6195052",
   "coverageConfirmed": true,
   "accessScopeReviews": {
     "0000000000000000000100": {
+      "elevators": ["0000000000000000000120"],
+      "elevatorsConfirmed": true,
       "edition": "2025 ORS",
       "recordRef": "PRIVATE-ACCESS-100",
       "source": "PRIVATE-INSPECTION",
