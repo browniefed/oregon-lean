@@ -4,6 +4,11 @@ import csv
 from pathlib import Path
 
 ADVICE = {
+    "receptacleAlcove": "Install a receptacle within the alcove and recheck the hallway outlet count separately.",
+    "receptacleHallway": "Provide the required hallway outlets without relying on the alcove outlet.",
+    "receptacleOutdoor": "Provide a receptacle accessible from the space or document the exclusion that applies.",
+    "receptacleHeight": "Lower the receptacle or add one within the permitted height.",
+    "receptacleHvac": "Add a service receptacle near the replaced equipment or identify a qualifying existing outlet on the same level.",
     "tankRestraint": "Provide a suitable restraint and verify its attachment with the design professional.",
     "tankUpperStrap": "Check the base datum and relocate the upper strap into the required zone.",
     "tankLowerStrap": "Relocate the lower strap within its zone while maintaining control clearance.",
@@ -491,6 +496,11 @@ ADVICE = {
 # Written for a recipient who can consult the cited edition separately.
 # No interpolation of measurements, private reasons, limits or source excerpts.
 ISSUE = {
+    "receptacleAlcove": "The defined alcove has no receptacle of its own.",
+    "receptacleHallway": "The alcove outlet is also counted toward the required hallway outlets.",
+    "receptacleOutdoor": "No receptacle is accessible from the balcony, deck or porch.",
+    "receptacleHeight": "The receptacle is too high above the walking surface.",
+    "receptacleHvac": "The existing outlet relied on is missing, on another level or too far from the equipment.",
     "tankRestraint": "The selected equipment lacks a verified restraint against horizontal movement.",
     "tankUpperStrap": "The upper restraint falls outside the upper third of the heater.",
     "tankLowerStrap": "The lower restraint falls outside the lower third of the heater.",
@@ -1832,6 +1842,15 @@ def explain(finding, item, sources, facts):
     ):
         result["why"] = failure_reason(rule, spec) if failed else finding["reason"]
         result.update(spec["plumbingSafety"])
+    elif rule in (
+        "receptacleAlcove",
+        "receptacleHallway",
+        "receptacleOutdoor",
+        "receptacleHeight",
+        "receptacleHvac",
+    ):
+        result["why"] = failure_reason(rule, spec) if failed else finding["reason"]
+        result.update(spec["receptacle"])
     elif rule in (
         "mdDuctListing",
         "mdDuctInsulation",

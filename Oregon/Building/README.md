@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 493 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 498 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and [IFC examples for each registered check](#ifc-examples-by-rule). | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -149,8 +149,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-93 stored models with 104 manifests and 117 generated models. Each of the
-493 rules reaches at least one `conditionMet` or `conditionFailed`
+94 stored models with 105 manifests and 117 generated models. Each of the
+498 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad` and `liftPowerOpening`. For those two,
 the contrary examples require review. See `gravity_never_failed` in
@@ -356,6 +356,29 @@ IfcSpace volumes describe regions and never act as physical obstructions.
 * The JSON report includes the original assertions, product classes, model
   hash, measurement facts, face frames, geometry errors and nearest blocker IDs.
   Python extraction and caller assertions remain outside the Lean proof.
+
+### Oregon receptacle records
+
+See the [2026 OESC amendments](https://www.oregon.gov/bcd/codes-stand/Documents/26oesc-table1-E.pdf#page=6)
+and Article 100 on page 1. Use the [inspection example](../../tools/fixtures/building/receptacle26.ifc)
+and [manifest](../../tools/fixtures/building/receptacle26.json). Name the
+`checks` under `receptacleReviews`, link each `OregonReceptacle` record
+and verify the related outlet inventory. Each paired threshold is decided
+only if both published values agree across the input interval. Differences
+go to review. Report lengths in micrometres and areas in square millimetres.
+
+* An IfcSpace marked `alcove` needs its own surveyed depth, length, host
+  and common-wall classification. Check that the hallway requirement is
+  independently satisfied. This does not count the required hallway outlets.
+* For an `outdoorSpace`, supply horizontal gap and accessible outlet status.
+  Use the area for decks or porches at grade. Above grade measure from
+  exterior wall face to outer framing face. Neither exclusion is applied
+  to balconies. Check outlet height from the walking surface.
+* Use `hvacReplacement` on an IfcUnitaryEquipment, IfcFan or IfcBoiler
+  only for a reviewed HVAC replacement relying on an existing outlet.
+  Confirm both the level and distance. Failure concerns this allowance.
+  Review the underlying service outlet obligation, disconnect wiring,
+  location restrictions and any cooler exception separately.
 
 ### Panel working spaces
 

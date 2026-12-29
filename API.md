@@ -662,6 +662,11 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | standpipeTrap | 2026 OPSC | Washer trap rough-in height above the floor | determination |
 | standpipeAccess | 2026 OPSC | Washer receptor approval, capacity and service access | determination |
 | standpipeRoom | 2026 OPSC | Washer standpipe room and cabinet placement | determination |
+| receptacleAlcove | 2026 OESC | Dwelling alcove receptacle | determination |
+| receptacleHallway | 2026 OESC | Alcove outlet kept apart from the hallway count | determination |
+| receptacleOutdoor | 2026 OESC | Balcony, deck or porch receptacle near a dwelling unit | determination |
+| receptacleHeight | 2026 OESC | Outdoor receptacle height above the walking surface | determination |
+| receptacleHvac | 2026 OESC | Existing outlet relied on when replacing heating or cooling equipment | determination |
 | mdDuctListing | 2010 OMDISC | Underfloor HVAC duct product listing | determination |
 | mdDuctInsulation | 2010 OMDISC | Insulation rating of manufactured dwelling duct material | determination |
 | mdDuctVapor | 2010 OMDISC | Permeance rating of the duct vapor retarder | determination |

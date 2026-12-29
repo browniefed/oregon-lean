@@ -2352,6 +2352,40 @@ LIFT_POWER_PROFILES = {
 # Each profile lists the supported IFC classes, occurrence set, fixed selectors
 # and typed fields. Interval values need an explicit error in the same unit.
 INSPECTION_PROFILES = {
+    "receptacle": [
+        (
+            ("IfcSpace", "IfcUnitaryEquipment", "IfcBoiler", "IfcFan"),
+            "OregonReceptacle",
+            (
+                "receptacleAlcove",
+                "receptacleHallway",
+                "receptacleOutdoor",
+                "receptacleHeight",
+                "receptacleHvac",
+            ),
+            (
+                "DwellingUnit",
+                "ReturnsToCommonWall",
+                "AlcoveReceptacle",
+                "HallwayIndependent",
+                "AccessibleReceptacle",
+                "ReplacingExisting",
+                "RelianceOnExisting",
+                "ExistingReceptacle",
+                "SameLevel",
+            ),
+            ("Subject", "Adjoins", "Space", "Grade"),
+            (
+                "AlcoveDepthUm",
+                "AlcoveLengthUm",
+                "GapUm",
+                "AreaMm2",
+                "ProjectionUm",
+                "ReceptacleHeightUm",
+                "DistanceUm",
+            ),
+        ),
+    ],
     "plumbingSafety": [
         (
             ("IfcTank", "IfcBoiler", "IfcPipeSegment"),
@@ -3152,24 +3186,19 @@ def profile_records(entries, products, confirmed, key):
         )
         require(isinstance(a, dict) and profile, "unsupported inspection record object")
         _, pset, rules, flags, labels, quantities = profile
-        if key == "thermalProduct":
+        if key in ("thermalProduct", "plumbingSafety", "receptacle"):
             checks = a.get("checks")
+            message = {
+                "thermalProduct": "thermal product",
+                "plumbingSafety": "plumbing installation",
+                "receptacle": "receptacle",
+            }[key]
             require(
                 isinstance(checks, list)
                 and checks
                 and all(name in rules for name in checks)
                 and len(set(checks)) == len(checks),
-                "select distinct thermal product checks",
-            )
-            rules = checks
-        if key == "plumbingSafety":
-            checks = a.get("checks")
-            require(
-                isinstance(checks, list)
-                and checks
-                and all(name in rules for name in checks)
-                and len(set(checks)) == len(checks),
-                "select distinct plumbing installation checks",
+                f"select distinct {message} checks",
             )
             rules = checks
         if key == "fixtureEfficiency":
@@ -3229,6 +3258,16 @@ def profile_records(entries, products, confirmed, key):
                         and service in ("washerStandpipe", "reliefDischarge")
                     ),
                     "verify the plumbing service and IFC class",
+                )
+            if key == "receptacle":
+                subject = record.get("subject")
+                require(
+                    (product.is_a("IfcSpace") and subject in ("alcove", "outdoorSpace"))
+                    or (
+                        product.is_a() in ("IfcUnitaryEquipment", "IfcFan", "IfcBoiler")
+                        and subject == "hvacReplacement"
+                    ),
+                    "verify the receptacle survey and IFC subject",
                 )
             if key == "heatPumpDrain":
                 require(

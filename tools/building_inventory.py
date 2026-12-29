@@ -645,6 +645,23 @@ def inventory(request):
                         ),
                     }
                 elif name == "BCD 26oesc-table1-E" and identifier in (
+                    "210.52(J)",
+                    "210.52(E)(3)",
+                    "210.63(A)",
+                ):
+                    scope = "partial"
+                    matched = [
+                        row
+                        for row in checks
+                        if row["rule"].startswith("receptacle")
+                        and row["provision"].split()[0] == identifier
+                    ]
+                    topics[len(index)] = {
+                        "rules": [row["rule"] for row in matched],
+                        "sha256": matched[0]["sha256"],
+                        "gap": "Check the full branch circuit requirements, applicable exceptions and any other required outlets.",
+                    }
+                elif name == "BCD 26oesc-table1-E" and identifier in (
                     "620.6",
                     "620.7(A)",
                     "620.51(B)",

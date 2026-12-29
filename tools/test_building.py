@@ -7707,7 +7707,7 @@ class Building(unittest.TestCase):
             registry = [
                 row for row in csv.DictReader(f) if row["status"] == "experimental"
             ]
-        self.assertEqual(len(registry), 493)
+        self.assertEqual(len(registry), 498)
         self.assertEqual(set(ADVICE), {r["rule"] for r in registry})
         examples = [{"rule": row["rule"], "subject": "inventory"} for row in registry]
         result = query({"action": "building", "facts": examples})
@@ -8742,6 +8742,74 @@ class IFC(unittest.TestCase):
         remote, _ = self.changed(src.replace("-900.,0.,1190.", "-2100.,0.,1190."))
         self.assertEqual(
             statuses(facts + [bad[0], remote[0]]), [REVIEW] + [MISSING] * 5
+        )
+
+    def test_ifc_receptacles(self):
+        src = self.check_inspection_records("receptacle")
+        facts, _ = self.changed(src)
+        self.assertEqual(len(facts), 10)
+        cases, expected = [], []
+
+        def point(x, e=0):
+            return {"value": x, "error": e}
+
+        def check(kind, state, **values):
+            base = next(f for f in facts if f["rule"] == "receptacle" + kind)
+            cases.append(
+                dict(base, receptacleReview=dict(base["receptacleReview"], **values))
+            )
+            expected.append(state)
+
+        outside = "inapplicable"
+        for k in ("Alcove", "Hallway", "Outdoor", "Height", "Hvac"):
+            check(k, MISSING, recordConfirmed=False)
+            check(k, MISSING, inventoryConfirmed=None)
+        check("Alcove", outside, adjoins="other")
+        check("Alcove", outside, alcoveDepthUm=point(599999))
+        check("Alcove", REVIEW, alcoveDepthUm=point(600000))
+        check("Alcove", REVIEW, alcoveLengthUm=point(914400, 1))
+        check("Hallway", outside, alcoveReceptacle=False)
+        check("Hallway", MISSING, hallwayIndependent=None)
+        check("Outdoor", outside, areaMm2=point(1858060))
+        check("Outdoor", REVIEW, areaMm2=point(1858061))
+        check("Outdoor", MET, areaMm2=point(1900000))
+        check(
+            "Outdoor",
+            FAIL,
+            space="balcony",
+            areaMm2=point(1),
+            accessibleReceptacle=False,
+        )
+        check("Outdoor", REVIEW, gapUm=point(102000))
+        check("Outdoor", outside, gapUm=point(102001))
+        check("Height", outside, projectionUm=point(304000))
+        check("Height", REVIEW, projectionUm=point(304800))
+        check("Height", REVIEW, receptacleHeightUm=point(2000000))
+        check("Hvac", outside, replacingExisting=False)
+        check("Hvac", MISSING, relianceOnExisting=None)
+        check("Hvac", FAIL, sameLevel=False)
+        check("Hvac", REVIEW, distanceUm=point(23000000))
+        check("Hvac", REVIEW, distanceUm=point(22860000, 1))
+        self.assertEqual(statuses(cases), expected)
+        wrong, _ = self.changed(src.replace("'hvacReplacement'", "'alcove'"))
+        self.assertEqual(
+            statuses([f for f in wrong if f["rule"] == "receptacleHvac"]), [MISSING] * 2
+        )
+        locators = query(
+            {
+                "action": "buildingInventory",
+                "discipline": "electrical",
+                "prefix": "210.",
+            }
+        )["locators"]
+        self.assertEqual(
+            {
+                r
+                for l in locators
+                for r in l.get("rules", [])
+                if r.startswith("receptacle")
+            },
+            {f["rule"] for f in facts},
         )
 
     def test_ifc_plumbing_safety(self):
