@@ -1094,13 +1094,13 @@ def spec : Rule → Spec
     "Review mixed placements separately and confirm the seat datum.", "determination", 1, false⟩
   | .adaShowerSpray => ⟨"2010 ADA", "608.6",
     "Shower spray functions, hose and support",
-    "Review any fixed-head exception separately.", "determination", 1, false⟩
+    "Verify facility use and installation. A fixed head claim checks only eligibility and height.", "determination", 1, false⟩
   | .adaShowerWater => ⟨"2010 ADA", "608.6",
     "Delivered shower water temperature",
     "Verify the measurement protocol and other plumbing limits.", "determination", 1, false⟩
   | .adaShowerThreshold => ⟨"2010 ADA", "608.7",
     "Shower threshold height and profile",
-    "Review existing slab exceptions and section 303 separately.", "determination", 1, false⟩
+    "Verify structural evidence for existing slabs and review section 303 separately.", "determination", 1, false⟩
   | .adaShowerEnclosure => ⟨"2010 ADA", "608.8",
     "Shower enclosure access and transfer",
     "Review the open and closed positions in use.", "determination", 1, false⟩

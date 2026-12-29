@@ -359,7 +359,9 @@ def ada_chapters(checks, sources, index, topics):
         if kind == "subsection" and number in dimensions:
             matches = dimensions.pop(number)
             if note or any(
-                r["source"] != f"{ada_locators.URL}#page={page}" for r in matches
+                # The clearance sentence starts on the page after the §608.2.1 heading.
+                r["source"] != f"{ada_locators.URL}#page={page + (r['rule'] == 'adaTransferClearance')}"
+                for r in matches
             ):
                 raise ValueError(f"Reconcile the DOJ dimension reference at {number}")
             rules = [r["rule"] for r in matches]

@@ -57,6 +57,17 @@ structure Record where
   controlLowestUm : Option Reading := none
   controlHighestUm : Option Reading := none
   controlOffsetUm : Option Reading := none
+  fixedHeadException : Option Bool := none
+  medicalCare : Option Bool := none
+  longTermCare : Option Bool := none
+  transientGuestRoom : Option Bool := none
+  residentialDwelling : Option Bool := none
+  slabException : Option Bool := none
+  existingFacility : Option Bool := none
+  reinforcementDisturbed : Option Bool := none
+  enclosurePresent : Option Bool := none
+  asBuilt : Option Bool := none
+  fixedHeadHeightUm : Option Reading := none
   fixedAndHandheld : Option Bool := none
   nonPositiveShutoff : Option Bool := none
   adjustableVerticalBar : Option Bool := none
@@ -102,6 +113,7 @@ def dimensionName : String → String
   | "controlLowestUm" => "the lowest control or fitting"
   | "controlHighestUm" => "the highest control or fitting"
   | "controlOffsetUm" => "the farthest horizontal reach"
+  | "fixedHeadHeightUm" => "fixed head height above the shower finish floor"
   | "hoseUm" => "shower hose length"
   | "waterMilliDegrees" => "outlet temperature"
   | "seatHeightUm" => "seat top height"
@@ -236,6 +248,10 @@ def evidence (k : Check) (r : Record) (kind : String) (us : Bool) : Option Evide
     return { ranges := ("controlOffsetUm", cap (← r.controlOffsetUm) offset) :: heights
              inspections := flags }
   | .showerSpray =>
+    if r.fixedHeadException == some true then
+      let height ← r.fixedHeadHeightUm
+      guard (height.low > 0)
+      return { ranges := [("fixedHeadHeightUm", ⟨height, "um", 0, some (d 48 1220)⟩)] }
     let bar ← if ← r.adjustableVerticalBar then do
         pure [("grab bar access", ← r.barUseClear)]
       else pure []
@@ -249,6 +265,8 @@ def evidence (k : Check) (r : Record) (kind : String) (us : Bool) : Option Evide
     return { ranges := [("waterMilliDegrees", ⟨x, if us then "milliF" else "milliC", 0, some limit⟩)] }
   | .showerThreshold =>
     let x ← r.thresholdUm
+    if r.slabException == some true then
+      return { ranges := [("thresholdUm", ⟨x, "um", 0, some (d 2 51)⟩)] }
     let limit := if us then 12700 else 13000
     let checks ← if x.high == 0 then pure []
       else if kind == "transfer" then do
@@ -275,6 +293,21 @@ def evaluate (k : Check) (r : Record) : Option Finding := do
   if !applies k kind then return .outside "This dimension belongs to another shower configuration."
   let units ← r.unitBasis
   if !["US", "SI"].contains units then return .review "Select the published unit basis."
+  if k == .showerEnclosure && r.enclosurePresent == some false then
+    return .outside "No enclosure is installed."
+  if k == .showerSpray && r.fixedHeadException == some true then
+    if r.mobilityGuestRoom == some true || r.fixedAndHandheld == some true then
+      return .review "Reconcile the room use and spray selection with the fixed head claim."
+    let excluded := [← r.medicalCare, ← r.longTermCare, ← r.transientGuestRoom, ← r.residentialDwelling]
+    if excluded.contains true then
+      return .review "The fixed head exception is unavailable here. Review the ordinary spray requirements."
+  if k == .showerThreshold && r.slabException == some true then
+    if kind != "transfer" then return .review "The slab exception only concerns transfer showers."
+    if !(← r.existingFacility) then return .review "Use the ordinary threshold check in a new facility."
+    if !(← r.reinforcementDisturbed) then return .review "Verify the ordinary threshold and floor construction."
+  if (k == .rollInControls || k == .alternateControls) &&
+      r.seatType == some "none" && r.mobilityGuestRoom == some true then
+    return .review "Resolve the missing required seat before selecting the control location."
   if k == .rollInClearance then
     if ← r.lavatoryOverlap then return .review "Verify any lavatory overlap and the surrounding layout."
   if [.seatHeight, .seatPosition, .seatRectangle, .seatLShape, .seatStrength].contains k then
@@ -291,7 +324,11 @@ def evaluate (k : Check) (r : Record) : Option Finding := do
     if !["none", "folding", "fixed"].contains seat then return .review "Confirm the seat type."
     if kind != "transfer" && seat == "none" then
       if !(← r.mobilityGuestRoom) then return .outside "No seat is required by the selected shower seat check."
-  return (← evidence k r kind (units == "US")).verdict
+  let result := (← evidence k r kind (units == "US")).verdict
+  if r.asBuilt == some true && (k == .transferSize || k == .alternateSize) &&
+      result.value == some 0 then
+    return .review "Evaluate applicable field tolerances before treating a nominal size deviation as a deficiency."
+  return result
 
 theorem unconfirmed (k : Check) (r : Record) (h : r.recordConfirmed ≠ some true) :
     evaluate k r = none := by simp [evaluate, guard, h]

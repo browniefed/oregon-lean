@@ -283,6 +283,135 @@ class AccessibleShower(unittest.TestCase):
                 next(iter(row["adjustments"].values()))["target"], expected
             )
 
+    def test_special_routes(self):
+        cases = []
+        exclusions = (
+            "medicalCare",
+            "longTermCare",
+            "transientGuestRoom",
+            "residentialDwelling",
+        )
+        head = {"fixedHeadException": True, **dict.fromkeys(exclusions, False)}
+        slab = {
+            "slabException": True,
+            "existingFacility": True,
+            "reinforcementDisturbed": True,
+        }
+        for basis, headMax, threshold in [
+            ("SI", 1220000, 51000),
+            ("US", 1219200, 50800),
+        ]:
+            for delta, error, outcome in [
+                (0, 0, MET),
+                (1, 0, FAIL),
+                (0, 1, REVIEW),
+                (-1, 1, MET),
+            ]:
+                cases.extend(
+                    [
+                        (
+                            fact(
+                                "ShowerSpray",
+                                basis=basis,
+                                fixedHeadHeightUm=read(headMax + delta, error),
+                                **head
+                            ),
+                            outcome,
+                        ),
+                        (
+                            fact(
+                                "ShowerThreshold",
+                                basis=basis,
+                                thresholdUm=read(threshold + delta, error),
+                                **slab
+                            ),
+                            outcome,
+                        ),
+                    ]
+                )
+        for key in (*exclusions, "mobilityGuestRoom", "fixedAndHandheld"):
+            cases.append(
+                (
+                    fact(
+                        "ShowerSpray",
+                        fixedHeadHeightUm=read(1200000),
+                        **{**head, key: True}
+                    ),
+                    REVIEW,
+                )
+            )
+        for key in exclusions:
+            cases.append(
+                (
+                    fact(
+                        "ShowerSpray",
+                        fixedHeadHeightUm=read(1200000),
+                        **{**head, key: None}
+                    ),
+                    MISSING,
+                )
+            )
+        for key in ("existingFacility", "reinforcementDisturbed"):
+            for value, status in [(False, REVIEW), (None, MISSING)]:
+                cases.append(
+                    (
+                        fact(
+                            "ShowerThreshold",
+                            thresholdUm=read(40000),
+                            **{**slab, key: value}
+                        ),
+                        status,
+                    )
+                )
+        for kind in (ROLL, ALT):
+            cases.append(
+                (fact("ShowerThreshold", kind, thresholdUm=read(40000), **slab), REVIEW)
+            )
+        cases.extend(
+            [
+                (fact("ShowerEnclosure", enclosurePresent=False), OUT),
+                (
+                    fact(
+                        "RollInControls", ROLL, seatType="none", mobilityGuestRoom=True
+                    ),
+                    REVIEW,
+                ),
+                (
+                    fact(
+                        "ShowerWater",
+                        medicalCare=True,
+                        fixedHeadException=True,
+                        waterMilliDegrees=read(49001),
+                    ),
+                    FAIL,
+                ),
+                (
+                    fact(
+                        "TransferSize",
+                        acrossUm=read(914999),
+                        inwardUm=read(915000),
+                        centerpointsConfirmed=True,
+                        asBuilt=True,
+                    ),
+                    REVIEW,
+                ),
+            ]
+        )
+        self.check_cases(cases)
+        facts = [
+            fact("ShowerSpray", fixedHeadHeightUm=read(1240000), **head),
+            fact("ShowerSeat", ROLL, seatType="fixed"),
+            fact("TransferClearance"),
+        ]
+        for action in ("buildingReport", "buildingNotice"):
+            spray, seat, clearance = query({"action": action, "facts": facts})[
+                "findings"
+            ]
+            self.assertIn("fixed", spray["nextStep"])
+            self.assertNotIn("hose", spray["nextStep"])
+            self.assertTrue(seat["relatedSource"].endswith("#page=187"))
+            self.assertTrue(clearance["source"].endswith("#page=179"))
+
     def test_seat_edges(self):
         cases = []
         for basis, height, entry, rear, front, gap, arm, end in [

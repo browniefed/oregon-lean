@@ -1020,6 +1020,24 @@ A provided seat must fold even when optional under §608.4. A transfer seat
 may be fixed or folding. For a verified optional unseated roll-in, the
 enclosure check still screens access to the controls and spray unit.
 
+Set AsBuilt for a field survey. A deviation in a transfer or alternate
+compartment size then requires review of §104.1.1 tolerances. The default
+compares design dimensions as drawn. No construction allowance is added.
+Set EnclosurePresent to false to record that no enclosure is installed.
+
+Use the following claims independently. Reserve ExceptionOrAlternate for
+other unresolved exceptions affecting the whole survey.
+
+* FixedHeadException selects the fixed head height check under §608.6.
+  Confirm MedicalCare, LongTermCare, TransientGuestRoom and
+  ResidentialDwelling are all false. Report FixedHeadHeightUm above the
+  shower finish floor and FixedHeadHeightUmError. The water temperature
+  and controls remain separate checks.
+* SlabException selects the transfer threshold exception under §608.7.
+  Confirm ExistingFacility and document that meeting the usual threshold
+  would disturb floor slab reinforcement (ReinforcementDisturbed).
+  Separately review the transition detail and other requirements.
+
 For the [seat checks under §§610.3–610.4](https://www.ada.gov/assets/pdfs/2010-design-standards.pdf#page=187),
 record the installed seat type. Seat absence goes to the separate presence
 check. Measure SeatHeightUm from the finished bathroom floor. Measure

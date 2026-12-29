@@ -1257,6 +1257,11 @@ def quantity(n, unit):
     return f"{number} {DISPLAY[unit]}"
 
 
+def fixed_head_check(rule, spec):
+    spans = spec.get("accessibleShower", {}).get("comparisons", {})
+    return rule == "adaShowerSpray" and "fixedHeadHeightUm" in spans
+
+
 def header(finding, item, sources):
     spec = finding["spec"]
     rule, status = finding["rule"], finding["status"]
@@ -1272,6 +1277,11 @@ def header(finding, item, sources):
         "outsideCheck": spec["excluded"],
         "source": sources[rule],
     }
+    if rule == "adaShowerSeat" and "accessibleShower" in spec:
+        result["relatedCitation"] = "610.3"
+        result["relatedSource"] = sources[rule].split("#")[0] + "#page=187"
+    if fixed_head_check(rule, spec):
+        result["checkScope"] = "Eligibility and installed height under the fixed shower head exception"
     if spec.get("lpScope") is True:
         result["scopeCitation"] = "Oregon BCD interpretation 93-79, OMSC C202"
         result["scopeSource"] = (
@@ -1597,6 +1607,8 @@ FORM_CAUSES = {
 
 
 def failure_reason(rule, spec):
+    if fixed_head_check(rule, spec):
+        return "The fixed shower head is too high for the selected exception."
     # Never echo unknown codes or free-form review notes.
     if rule == "mdDuctCondition":
         issues = spec.get("manufacturedDuct", {}).get("issues", [])
@@ -1674,6 +1686,8 @@ def failure_reason(rule, spec):
 
 
 def failure_advice(rule, spec):
+    if fixed_head_check(rule, spec):
+        return "Review the fixed head mounting height or select a qualifying handheld unit."
     if rule == "personnelHardware" and spec["citation"].startswith("450.43(C)"):
         return "Have the door designer specify compatible fire exit hardware and verify egress."
     if rule == "leakageException":
