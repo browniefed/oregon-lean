@@ -1,0 +1,119 @@
+{
+  "schema": 1,
+  "sha256": "d3ef325dd98ac0f7e7438cf7b21b86f9f60752a1efa9b1695254031edb86c7d9",
+  "coverageConfirmed": true,
+  "gasPipeReviews": {
+    "0000000000000000000029": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-PIPE-0",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "group": "0000000000000000000039",
+      "footprints": [
+        "0000000000000000000037"
+      ],
+      "surveyConfirmed": true,
+      "materialClass": "plastic",
+      "positionErrorUm": 100
+    },
+    "0000000000000000000077": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-PIPE-1",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "group": "0000000000000000000087",
+      "footprints": [
+        "0000000000000000000085"
+      ],
+      "surveyConfirmed": true,
+      "materialClass": "plastic",
+      "positionErrorUm": 100
+    },
+    "0000000000000000000125": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-PIPE-2",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "group": "0000000000000000000135",
+      "footprints": [
+        "0000000000000000000133"
+      ],
+      "surveyConfirmed": true,
+      "materialClass": "plastic",
+      "positionErrorUm": 100
+    },
+    "0000000000000000000175": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-PIPE-3",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "group": "0000000000000000000185",
+      "footprints": [
+        "0000000000000000000183"
+      ],
+      "surveyConfirmed": true,
+      "materialClass": "plastic",
+      "positionErrorUm": 100
+    },
+    "0000000000000000000225": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-PIPE-4",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "group": "0000000000000000000235",
+      "footprints": [
+        "0000000000000000000233"
+      ],
+      "surveyConfirmed": true,
+      "materialClass": "steel",
+      "positionErrorUm": 100
+    },
+    "0000000000000000000285": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-PIPE-5",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "group": "0000000000000000000295",
+      "footprints": [
+        "0000000000000000000293"
+      ],
+      "surveyConfirmed": true,
+      "materialClass": "steel",
+      "positionErrorUm": 100
+    },
+    "0000000000000000000345": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-PIPE-6",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "group": "0000000000000000000355",
+      "footprints": [
+        "0000000000000000000353"
+      ],
+      "surveyConfirmed": true,
+      "materialClass": "steel",
+      "positionErrorUm": 100
+    }
+  }
+}

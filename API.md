@@ -1399,6 +1399,20 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | gasHoldPressure | 2023 ORSC | Recorded minimum pressure for the reviewed segment | determination |
 | gasHoldDuration | 2023 ORSC | Recorded pressure hold duration | determination |
 | gasHoldDrop | 2023 ORSC | Lower band nonwelded pressure loss observation | determination |
+| gasPipeBonding | 2023 ORSC | Electrical bonding review for gas piping | determination |
+| gasPipeMarking | 2023 ORSC | Manufacturer identification on a pipe length | determination |
+| gasPipeStandards | 2023 ORSC | Piping material standards and performance | determination |
+| gasPipeSizing | 2023 ORSC | Documented gas pipe sizing method | determination |
+| gasPipeSealant | 2023 ORSC | Threaded joint sealant presence | determination |
+| gasPipeSealProperties | 2023 ORSC | Threaded joint sealant compatibility | determination |
+| gasPipeConcealed | 2023 ORSC | Concealed fitting type or listing | determination |
+| gasPipeZinc | 2023 ORSC | Underground steel protection beyond zinc alone | determination |
+| gasPipeCorrosion | 2023 ORSC | Underground steel corrosion protection route | determination |
+| gasPipePlasticLocation | 2023 ORSC | Outdoor and underground location for plastic gas pipe | determination |
+| gasPipeFootprint | 2023 ORSC | Plastic gas pipe below a building or slab | determination |
+| gasPipePressure | 2023 ORSC | Plastic pipe operating pressure for the reviewed fuel | determination |
+| gasPipeSupports | 2023 ORSC | Support selection and capacity | determination |
+| gasPipeVibration | 2023 ORSC | Support spacing and vibration control | determination |
 | homeOutdoorSupport | 2023 ORSC | Support for independent outdoor ground-supported equipment | determination |
 | homeOutdoorAttachment | 2023 ORSC | Attachment required by the manufacturer | determination |
 | hpwhInstructions | 2025 OMSC | Heat pump water heater drain installation instructions | determination |

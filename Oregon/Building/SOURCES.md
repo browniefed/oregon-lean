@@ -1293,3 +1293,23 @@ for inspection and service activation to the reviewing authority. Resolve
 the gauge scale wording separately from the pressure and duration bands.
 Lower-band gauge scale, ambiguous service pressures and pressure-loss
 observations on welded or higher-pressure runs require independent review.
+
+## Residential fuel gas pipe sources
+
+The [2023 residential amendment summary](https://www.oregon.gov/bcd/codes-stand/Documents/23orsc-summaryofamendments.pdf#page=183)
+identifies the G2411.1 electrical cross-reference on PDF page 183. Page 184
+covers identification, material standards, sizing, joint sealant and concealed
+fittings. Use the numbered G2414.8.3 provision despite the conflicting number
+in the explanatory callout. Follow the [adopted column on page 185](https://www.oregon.gov/bcd/codes-stand/Documents/23orsc-summaryofamendments.pdf#page=185)
+for G2415.11.1 and G2415.11.2. The adjacent rescinded amendment explains
+the second G2415.11 heading in the locator index. Its former burial and
+riser dimensions have no role in these checks. The underground corrosion
+survey covers steel exposed to corrosive conditions. Verify other materials
+and remaining clauses independently.
+
+Also review G2415.17.1 on page 185 and G2418.2 on page 186. The summary
+omits exceptions to G2412.9 and G2415.17.1 and part of the support provision.
+Confirm them against the applicable integrated edition before clearing the
+exception and scope gates. The [LP delivery boundary](#residential-lp-regulator-sources)
+applies to these records. Verify actual electrical bonding, installation
+approvals, sizing design, listings, inspection and maintenance independently.

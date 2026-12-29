@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 1172 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 1186 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and [IFC examples for each registered check](#ifc-examples-by-rule). | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -198,8 +198,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-198 stored models with 211 manifests and 120 generated models. Each of the
-1172 rules reaches at least one `conditionMet` or `conditionFailed`
+199 stored models with 212 manifests and 120 generated models. Each of the
+1186 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad`, `liftPowerOpening`, `accessAffected`,
 `accessElevatorRequired` and `osscAssemblyPrimary`. For these triggers,
@@ -6966,3 +6966,38 @@ conflicting task evidence blocks a finding.
   For mechanical gauges in the upper band, ScalePsi distinguishes a
   documented `100` scale from a confirmed `other` scale. Leave it absent
   when unknown. Review listing, calibration and isolation separately.
+
+### Residential fuel gas pipe segments
+
+See [GasPipe](GasPipe.lean), the [source notes](SOURCES.md#residential-fuel-gas-pipe-sources)
+and [example manifest](../../tools/fixtures/building/gas-pipe.json).
+For each homogeneous permanent segment use one OregonGasPipe occurrence
+on a rigid IfcPipeSegment. Select Fuel `natural` or `lp`. Establish the LP
+boundary as for regulators. Confirm ChapterApplies and screen exceptions.
+Use a separate record for each different joint and concealed fitting.
+
+The IFC4 survey requires a direct IfcMaterial whose Category agrees with
+the reviewed materialClass (`plastic`, `steel` or `other`). Use an exclusive
+GasPipe group for the pipe and all base or floor slabs in footprints. The
+pipe body must be a straight horizontal outer envelope with a square cross
+section. The reviewed rectangular slab projections must together represent
+all relevant building and slab footprints. Confirm this with surveyConfirmed
+and bound relative positional error on each axis using positionErrorUm.
+The reader verifies the run lies below every slab before comparing plan
+intervals. Ambiguous edge contact, assigning a different material or
+omitting a group member blocks a decision.
+
+- For plastic pipe, OperatingMilliPsi is the maximum operating gauge pressure
+  in thousandths of a psi on the US basis. OperatingPa uses pascals for SI.
+  Supply only the selected reading and its error. The footprint comparison
+  is separate from the outdoor and burial determinations.
+- JointMethod accepts `threaded`, `brazed`, `welded` or `other`. FittingKind
+  distinguishes `elbow`, `tee`, `coupling`, `plug`, `cap` and `other`.
+  Check LC1 and LC4 listings against the referenced editions. A confirmed
+  negative requires ruling out every alternative. The sizing review
+  follows the same principle.
+- For exposed underground steel, verify that any material relied upon is
+  corrosion resistant in its actual environment. The coating route needs
+  factory insulation and confirmation of joint protection. The cathodic
+  route needs the system, an approved program, monitoring and maintenance.
+  A finding on reliance on zinc alone leaves these routes to their own check.

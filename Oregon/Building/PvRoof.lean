@@ -1,3 +1,4 @@
+import Oregon.Building.Alternatives
 import Oregon.Building.PvAttachment
 
 /-! Oregon residential PV equipment and roof surveys. Prescriptive
@@ -66,16 +67,8 @@ structure Record where
   nailingVerified : Option Bool := none
   deriving FromJson, ToJson, Inhabited
 
-/-- Unknown alternatives cannot establish a negative finding. -/
-def eitherRoute (options : List (Option Bool)) (item : String) : Option Finding := do
-  if options.contains (some true) then return .met ("A reviewed route qualifies for " ++ item ++ ".")
-  guard (options.all (· == some false))
-  return .failed ("No reviewed route qualifies for " ++ item ++ ".")
-
-def both (a b : Option Bool) : Option Bool :=
-  if a == some false || b == some false then some false
-  else if a == some true && b == some true then some true
-  else none
+abbrev eitherRoute := Alternatives.eitherRoute
+abbrev both := Alternatives.both
 
 def positive (value : Option Reading) : Option Reading := do
   let x ← value

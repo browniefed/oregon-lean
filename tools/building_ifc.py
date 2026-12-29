@@ -6131,6 +6131,76 @@ INSPECTION_PROFILES = {
             ),
         ),
     ],
+    "gasPipe": [
+        (
+            ("IfcPipeSegment",),
+            "OregonGasPipe",
+            (
+                "gasPipeBonding",
+                "gasPipeMarking",
+                "gasPipeStandards",
+                "gasPipeSizing",
+                "gasPipeSealant",
+                "gasPipeSealProperties",
+                "gasPipeConcealed",
+                "gasPipeZinc",
+                "gasPipeCorrosion",
+                "gasPipePlasticLocation",
+                "gasPipeFootprint",
+                "gasPipePressure",
+                "gasPipeSupports",
+                "gasPipeVibration",
+            ),
+            (
+                "ChapterApplies",
+                "FirstStageConfirmed",
+                "OtherException",
+                "BondingVerified",
+                "MarkingException",
+                "ManufacturerMarked",
+                "StandardsVerified",
+                "CodeSizing",
+                "ListedSystem",
+                "SizingInstructions",
+                "ApprovedSizing",
+                "Threaded",
+                "SealantUsed",
+                "Nonhardening",
+                "ChemicalResistance",
+                "Compatible",
+                "ConcealedFitting",
+                "ListedLC1",
+                "ListedLC4",
+                "Underground",
+                "Corrosive",
+                "ZincOnly",
+                "ResistantMaterial",
+                "FactoryInsulation",
+                "JointCoating",
+                "Cathodic",
+                "ApprovedProgram",
+                "Monitored",
+                "Maintained",
+                "PlasticException",
+                "Outdoors",
+                "SupportsSuitable",
+                "SupportStrength",
+                "SupportQuality",
+                "VibrationControlled",
+            ),
+            (
+                "Fuel",
+                "LpSegment",
+                "FittingKind",
+                "JointMethod",
+                "Basis",
+            ),
+            (
+                "OperatingMilliPsi",
+                "OperatingPa",
+            ),
+        ),
+    ],
     "outdoorSupport": [
         (
             ("IfcCondenser", "IfcUnitaryEquipment", "IfcChiller"),
@@ -7595,6 +7665,15 @@ def profile_records(entries, products, confirmed, key, surveyed_boxes=None):
                 hold = gas_hold(product, a, trace)
                 require(bool(hold), "verify the completed pressure hold task and actual times")
                 record.update(hold)
+            if key == "gasPipe":
+                if __package__:
+                    from .gas_pipe_ifc import gas_pipe
+                else:
+                    from gas_pipe_ifc import gas_pipe
+
+                survey = gas_pipe(product, a, trace)
+                require(bool(survey), "verify the pipe material and complete building and slab survey")
+                record.update(survey)
             if key == "solarReady":
                 if __package__:
                     from .solar_ready_ifc import solar_ready

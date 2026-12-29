@@ -692,6 +692,20 @@ ADVICE = {
     "gasHoldPressure": "Refer the recorded minimum, service classification and welded status to the inspector.",
     "gasHoldDuration": "Refer the actual hold timestamps and test record to the inspector.",
     "gasHoldDrop": "Refer the pressure loss observation and supporting record to the responsible official.",
+    "gasPipeBonding": "Resolve the documented finding with the electrical reviewer under the applicable electrical edition.",
+    "gasPipeMarking": "Verify the identification exception or obtain an accepted identification record for the pipe length.",
+    "gasPipeStandards": "Reconcile the product certification and performance record against G2414 with the reviewer.",
+    "gasPipeSizing": "Provide the applicable sizing calculation, listed system instructions or approved sizing method.",
+    "gasPipeSealant": "Refer the joint detail to the installer and obtain a verified correction.",
+    "gasPipeSealProperties": "Check the product data for hardening, gas resistance and compatibility with both joined materials.",
+    "gasPipeConcealed": "Obtain the fitting listing or have the installer revise the concealed fitting detail.",
+    "gasPipeZinc": "Refer the corrosion protection design to the reviewer for an independent qualifying method.",
+    "gasPipeCorrosion": "Review material suitability, coating details or the monitored cathodic protection program with the designer.",
+    "gasPipePlasticLocation": "Reconcile the segment location and exception review with the responsible designer.",
+    "gasPipeFootprint": "Check the exception record and have the designer resolve the conflicting route.",
+    "gasPipePressure": "Reconcile the service record and material selection with the responsible designer.",
+    "gasPipeSupports": "Have the designer verify the support selection and capacity for this pipe.",
+    "gasPipeVibration": "Obtain a corrected support layout and verify vibration control with the reviewer.",
     "homeOutdoorSupport": "Provide a suitable foundation or pad. Verify grade clearance, support capacity and installation instructions.",
     "homeOutdoorAttachment": "Check the installed model and revision, then correct the support and fastening to match its installation instructions.",
     "hpwhInstructions": "Correct the drain installation against the instructions for the installed water heater.",
@@ -1858,6 +1872,20 @@ ISSUE = {
     "gasHoldPressure": "The documented minimum pressure falls short for the assigned branch.",
     "gasHoldDuration": "The completed hold interval was too short for the assigned branch.",
     "gasHoldDrop": "The completed record reports a perceptible pressure drop.",
+    "gasPipeBonding": "The electrical review identified a bonding deficiency.",
+    "gasPipeMarking": "The reviewed pipe length lacks manufacturer identification.",
+    "gasPipeStandards": "The material review found a standards deficiency.",
+    "gasPipeSizing": "No reviewed sizing route qualifies.",
+    "gasPipeSealant": "The reviewed threaded joint lacks sealing material.",
+    "gasPipeSealProperties": "A sealant property failed the compatibility review.",
+    "gasPipeConcealed": "The concealed fitting has no qualifying method or listing.",
+    "gasPipeZinc": "The recorded protection relies on zinc alone.",
+    "gasPipeCorrosion": "The underground steel protection has no verified qualifying route.",
+    "gasPipePlasticLocation": "The reviewed plastic segment fails an outdoor or burial condition.",
+    "gasPipeFootprint": "The surveyed pipe overlaps a building or slab footprint from below.",
+    "gasPipePressure": "The operating pressure interval exceeds the applicable plastic pipe limit.",
+    "gasPipeSupports": "The reviewed supports failed a suitability, strength or quality check.",
+    "gasPipeVibration": "The support spacing review identifies excessive vibration.",
     "homeOutdoorSupport": "The inspected outdoor equipment lacks a supporting foundation or pad.",
     "homeOutdoorAttachment": "The inspected installation lacks the required support or fastening.",
     "hpwhInstructions": "The general condensate installation differs from the reviewed instructions.",
@@ -2466,7 +2494,8 @@ def header(finding, item, sources):
     if fixed_head_check(rule, spec):
         result["checkScope"] = "Eligibility and installed height under the fixed shower head exception"
     if spec.get("lpScope") is True or "gasRegulator" in spec:
-        provision = "ORSC G2403" if "gasRegulator" in spec or "gasHold" in spec else "OMSC C202"
+        residential = any(key in spec for key in ("gasRegulator", "gasHold", "gasPipe"))
+        provision = "ORSC G2403" if residential else "OMSC C202"
         result["scopeCitation"] = f"Oregon BCD interpretation 93-79, {provision}"
         result["scopeSource"] = (
             "https://www.oregon.gov/bcd/codes-stand/Documents/"
@@ -3562,6 +3591,9 @@ def explain(finding, item, sources, facts):
     elif "gasHold" in spec:
         result["why"] = finding["reason"]
         result.update(spec["gasHold"])
+    elif "gasPipe" in spec:
+        result["why"] = finding["reason"]
+        result.update(spec["gasPipe"])
     elif rule in ("homeOutdoorSupport", "homeOutdoorAttachment"):
         result["why"] = finding["reason"]
     elif rule in (
