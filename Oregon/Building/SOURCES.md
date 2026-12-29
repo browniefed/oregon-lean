@@ -263,3 +263,28 @@ and writes per-page text blocks with coordinates and hashes under
 Page numbers are PDF ordinals. Verify printed pagination, column order, units,
 footnotes, figures, change markings and exceptions against the original. The
 output is private working material. It never marks a provision verified.
+
+### Look up a citation without printing book text
+
+After authorized extraction, use the source digest from intake to select one
+book. Pass the original output digest to detect a changed or truncated
+extraction. For example, with those values in shell variables, run
+
+```sh
+python3 tools/building_page_lookup.py "$PDF_SHA256" 304.1 306.1 306.3 --expected-output "$OUTPUT_SHA256"
+```
+
+The [lookup tool](../../tools/building_page_lookup.py) reads the local
+JSONL file without contacting a publisher. It returns hashes, page count,
+sparse-page numbers and candidate PDF ordinals for the supplied identifiers.
+It omits filenames, titles and extracted text. Keep the results private
+unless cleared for release. Without the optional output digest the tool
+checks page order and embedded source identifiers but cannot detect missing
+trailing pages or authenticate the source.
+
+Quote identifiers containing parentheses, for example `'110.26(A)(1)'`.
+Searches are case-sensitive and distinguish a parent from its subsections.
+An index, cross-reference or deleted text can match. OCR errors, line wraps
+and split blocks can hide matches. A hit does not establish applicability
+and an empty result does not prove the provision is absent. Check the page,
+its continuation, exceptions and adopted edition before changing a rule.
