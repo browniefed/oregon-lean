@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "sha256": "a5539d060d96a3314634231e6a78867acf86c2a1dfbfefa506c05b3b2804e5a3",
+  "coverageConfirmed": true,
+  "stationaryGeneratorReviews": {
+    "0000000000000000000029": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-STATIONARY-0",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "engine": "0000000000000000000037",
+      "assignmentConfirmed": true
+    },
+    "0000000000000000000056": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-STATIONARY-1",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "engine": "0000000000000000000064",
+      "assignmentConfirmed": true
+    },
+    "0000000000000000000083": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-STATIONARY-2",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "engine": "0000000000000000000091",
+      "assignmentConfirmed": true
+    }
+  }
+}

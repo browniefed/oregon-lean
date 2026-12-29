@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 1017 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 1021 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and [IFC examples for each registered check](#ifc-examples-by-rule). | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -198,8 +198,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-181 stored models with 194 manifests and 120 generated models. Each of the
-1017 rules reaches at least one `conditionMet` or `conditionFailed`
+182 stored models with 195 manifests and 120 generated models. Each of the
+1021 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad`, `liftPowerOpening`, `accessAffected`,
 `accessElevatorRequired` and `osscAssemblyPrimary`. For these triggers,
@@ -6610,3 +6610,23 @@ connections separately before relying on this assignment-only profile.
 A linked component alone cannot establish
 operation. Missing, conflicting or unsupported evidence prevents a
 positive finding.
+
+### Stationary engine generators
+
+[StationaryGenerator](StationaryGenerator.lean) checks 2023 ORSC R330.1
+separately from the general M1903.1 product checks. Use the
+[IFC4 example](../../tools/fixtures/building/stationary-generator.ifc)
+and [manifest](../../tools/fixtures/building/stationary-generator.json).
+Each stationaryGeneratorReviews entry names one generator and its assigned
+engine. Supply OregonStationaryGenerator on the generator occurrence.
+Verify StationaryEngineGenerator and document any alternative installation.
+The engine assignment supplies the drive type. A turbine requires review
+under this profile even when its M1903.1 evidence is complete.
+
+Record LocationApproved, InstalledPerListing, InstalledPerInstructions
+and ElectricalVerified independently. The last field records the outcome
+of a separate electrical review against the applicable edition. Omit the
+field when that review is unavailable. A negative determination means
+that review identified a discrepancy. Retain the underlying findings
+under the record reference. This check does not run the electrical code
+against the model.

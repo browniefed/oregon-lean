@@ -4,12 +4,13 @@ import importlib.util
 import json
 import unittest
 from copy import deepcopy
+from functools import partial
 from pathlib import Path
 
 if __package__:
-    from .appliance_links_ifc import oil_vent, powered_equipment
+    from .appliance_links_ifc import generator_drive, oil_vent
 else:
-    from appliance_links_ifc import oil_vent, powered_equipment
+    from appliance_links_ifc import generator_drive, oil_vent
 
 FIXTURES = Path(__file__).parent / "fixtures" / "building"
 
@@ -380,7 +381,7 @@ class PoweredEquipment(Links):
     stem, key, adapter = (
         "powered-equipment",
         "poweredEquipmentReviews",
-        powered_equipment,
+        partial(generator_drive, survey="OregonPoweredEquipment"),
     )
     PISTON, TURBINE = 29, 55
 

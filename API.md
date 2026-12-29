@@ -1244,6 +1244,10 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | poweredEquipmentListed | 2023 ORSC | Powered equipment listing | determination |
 | poweredEquipmentLabeled | 2023 ORSC | Powered equipment label | determination |
 | poweredEquipmentInstallation | 2023 ORSC | Powered equipment installation | determination |
+| stationaryGeneratorLocation | 2023 ORSC | Stationary generator location approval | determination |
+| stationaryGeneratorListing | 2023 ORSC | Generator installation under the listing | determination |
+| stationaryGeneratorInstructions | 2023 ORSC | Generator installation instructions | determination |
+| stationaryGeneratorElectrical | 2023 ORSC | Generator electrical conformance review | determination |
 | homeOutdoorSupport | 2023 ORSC | Support for independent outdoor ground-supported equipment | determination |
 | homeOutdoorAttachment | 2023 ORSC | Attachment required by the manufacturer | determination |
 | hpwhInstructions | 2025 OMSC | Heat pump water heater drain installation instructions | determination |

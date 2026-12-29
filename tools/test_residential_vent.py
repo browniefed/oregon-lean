@@ -33,6 +33,10 @@ def reviewed(key, suffix, **changes):
             "intersectedRooms": 1,
             "uncertainRooms": 0,
         },
+        "stationaryGenerator": {
+            "stationaryEngineGenerator": True,
+            "drive": "internalCombustion",
+        },
         "poweredEquipment": {"permanent": True, "drive": "internalCombustion"},
     }
     record = {"otherException": False, **defaults[key], **changes}
@@ -52,6 +56,9 @@ class ResidentialVents(unittest.TestCase):
 
         def generator(**changes):
             return reviewed("poweredEquipment", "Listed", **changes)
+
+        def stationary(**changes):
+            return reviewed("stationaryGenerator", "Electrical", **changes)
 
         missing = height()
         missing["combustionAirReview"]["recordRef"] = " "
@@ -86,6 +93,13 @@ class ResidentialVents(unittest.TestCase):
             (generator(drive="electric", equipmentListed=True), MISSING),
             (generator(drive="turbine", equipmentListed=True), MET),
             (generator(equipmentListed=False), FAIL),
+            (stationary(), MISSING),
+            (stationary(electricalVerified=False), FAIL),
+            (stationary(electricalVerified=True), MET),
+            (stationary(otherException=True, electricalVerified=True), REVIEW),
+            (stationary(stationaryEngineGenerator=False), OUT),
+            (stationary(drive="turbine", electricalVerified=True), REVIEW),
+            (stationary(drive=None, electricalVerified=True), MISSING),
         ]
         for action in ("buildingReport", "buildingNotice"):
             rows = query({"action": action, "facts": [f for f, _ in cases]})["findings"]
@@ -158,6 +172,16 @@ class VentModels(unittest.TestCase):
                 [r["status"] for r in rows if r["rule"] == key], states, key
             )
 
+    def test_stationary_survey(self):
+        facts = self.read("stationary-generator")
+        self.assertEqual(len(facts), 12)
+        rows = query({"action": "buildingReport", "facts": facts})["findings"]
+        self.assertNotIn("PRIVATE", json.dumps(rows))
+        for suffix in ("Location", "Listing", "Instructions", "Electrical"):
+            matches = [r for r in rows if r["rule"] == "stationaryGenerator" + suffix]
+            self.assertEqual([r["status"] for r in matches], [MET, FAIL, REVIEW])
+            self.assertTrue(matches[1]["why"] and matches[1]["nextStep"])
+
     def test_invalid_evidence(self):
         invalid = []
         for stem, patch, change in [
@@ -165,6 +189,13 @@ class VentModels(unittest.TestCase):
             ("vent-enclosure", {"spaces": []}, None),
             ("powered-equipment", {"drive": "internalCombustion"}, None),
             ("powered-equipment", {"engine": None}, None),
+            ("stationary-generator", {"electricalVerified": True}, None),
+            ("stationary-generator", {"engine": None}, None),
+            (
+                "stationary-generator",
+                None,
+                ("OregonStationaryGenerator", "OregonPoweredEquipment"),
+            ),
             ("oil-vent", {"device": None}, None),
             ("oil-vent", {"device": "0000000000000000000067"}, None),
             ("oil-vent", {"manualReset": True}, None),

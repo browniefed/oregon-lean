@@ -537,6 +537,10 @@ ADVICE = {
     "poweredEquipmentListed": "Select equipment listed for the intended application and verify the listing record.",
     "poweredEquipmentLabeled": "Obtain correctly labeled equipment and confirm the marking covers the intended application.",
     "poweredEquipmentInstallation": "Reconcile the permanent equipment installation with the manufacturer instructions and reinspect.",
+    "stationaryGeneratorLocation": "Obtain approval for the proposed location or relocate the generator to an approved site.",
+    "stationaryGeneratorListing": "Reconcile the installation with the applicable listing and document the corrected arrangement.",
+    "stationaryGeneratorInstructions": "Have the installer correct the documented discrepancies and confirm the applicable instructions.",
+    "stationaryGeneratorElectrical": "Resolve the electrical findings with the responsible electrical professional and record the follow-up inspection.",
     "homeOutdoorSupport": "Provide a suitable foundation or pad. Verify grade clearance, support capacity and installation instructions.",
     "homeOutdoorAttachment": "Check the installed model and revision, then correct the support and fastening to match its installation instructions.",
     "hpwhInstructions": "Correct the drain installation against the instructions for the installed water heater.",
@@ -1548,6 +1552,10 @@ ISSUE = {
     "poweredEquipmentListed": "The powered equipment lacks the applicable listing.",
     "poweredEquipmentLabeled": "The powered equipment label is deficient.",
     "poweredEquipmentInstallation": "The installation conflicts with product instructions.",
+    "stationaryGeneratorLocation": "The surveyed generator location lacks approval.",
+    "stationaryGeneratorListing": "The installation conflicts with the generator listing.",
+    "stationaryGeneratorInstructions": "The installation departs from the generator instructions.",
+    "stationaryGeneratorElectrical": "The electrical review identified a discrepancy in the installation.",
     "homeOutdoorSupport": "The inspected outdoor equipment lacks a supporting foundation or pad.",
     "homeOutdoorAttachment": "The inspected installation lacks the required support or fastening.",
     "hpwhInstructions": "The general condensate installation differs from the reviewed instructions.",
@@ -3159,6 +3167,9 @@ def explain(finding, item, sources, facts):
     elif "poweredEquipment" in spec:
         result["why"] = finding["reason"]
         result.update(spec["poweredEquipment"])
+    elif "stationaryGenerator" in spec:
+        result["why"] = finding["reason"]
+        result.update(spec["stationaryGenerator"])
     elif rule in ("homeOutdoorSupport", "homeOutdoorAttachment"):
         result["why"] = finding["reason"]
     elif rule in (

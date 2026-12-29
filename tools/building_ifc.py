@@ -5448,6 +5448,30 @@ INSPECTION_PROFILES = {
             (),
         ),
     ],
+    "stationaryGenerator": [
+        (
+            (
+                "IfcElectricGenerator",
+            ),
+            "OregonStationaryGenerator",
+            (
+                "stationaryGeneratorLocation",
+                "stationaryGeneratorListing",
+                "stationaryGeneratorInstructions",
+                "stationaryGeneratorElectrical",
+            ),
+            (
+                "OtherException",
+                "StationaryEngineGenerator",
+                "LocationApproved",
+                "InstalledPerListing",
+                "InstalledPerInstructions",
+                "ElectricalVerified",
+            ),
+            (),
+            (),
+        ),
+    ],
     "outdoorSupport": [
         (
             ("IfcCondenser", "IfcUnitaryEquipment", "IfcChiller"),
@@ -6887,14 +6911,16 @@ def profile_records(entries, products, confirmed, key, surveyed_boxes=None):
                     from vent_enclosure_ifc import vent_enclosure
 
                 record.update(vent_enclosure(product, a, trace))
-            if key in ("oilVent", "poweredEquipment"):
+            if key in ("oilVent", "poweredEquipment", "stationaryGenerator"):
                 if __package__:
-                    from .appliance_links_ifc import oil_vent, powered_equipment
+                    from .appliance_links_ifc import generator_drive, oil_vent
                 else:
-                    from appliance_links_ifc import oil_vent, powered_equipment
+                    from appliance_links_ifc import generator_drive, oil_vent
 
-                adapter = oil_vent if key == "oilVent" else powered_equipment
-                record.update(adapter(product, a, trace))
+                if key == "oilVent":
+                    record.update(oil_vent(product, a, trace))
+                else:
+                    record.update(generator_drive(product, a, trace, pset))
             if key == "ductInstallation":
                 if __package__:
                     from .duct_installation_ifc import duct_installation

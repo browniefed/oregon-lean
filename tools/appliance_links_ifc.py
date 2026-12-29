@@ -87,14 +87,14 @@ def oil_vent(product, entry, trace):
     return {"devicePresent": True, **record}
 
 
-def powered_equipment(product, entry, trace):
+def generator_drive(product, entry, trace, survey):
     require(
         product.is_a() == "IfcElectricGenerator"
         and product.PredefinedType in ("STANDALONE", "ENGINEGENERATOR"),
         "identify the surveyed generator",
     )
     drive = _assignment(
-        product, entry, "engine", "OregonPoweredEquipment", _identified(product.file)
+        product, entry, "engine", survey, _identified(product.file)
     )
     require(
         drive is not None and drive.is_a() == "IfcEngine",
