@@ -787,6 +787,7 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | parkLightAutomatic | 2002 OMD&P | Park photocell controls | determination |
 | parkLightResident | 2002 OMD&P | Park lighting resident control restriction | determination |
 | parkLightMaintenance | 2002 OMD&P | Park lighting maintenance control restriction | determination |
+| parkLotCoverage | 2002 OMD&P | Occupied share of a park lot | determination |
 | homeOutdoorSupport | 2023 ORSC | Support for independent outdoor ground-supported equipment | determination |
 | homeOutdoorAttachment | 2023 ORSC | Attachment required by the manufacturer | determination |
 | hpwhInstructions | 2025 OMSC | Heat pump water heater drain installation instructions | determination |

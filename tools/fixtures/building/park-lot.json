@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "sha256": "03bfa61ed087ada552a1fc8ed01fc49bd5e3775786cc0828d58b4f72341c5602",
+  "coverageConfirmed": true,
+  "parkLotReviews": {
+    "0000000000000000000021": {
+      "edition": "2002 OMD&P",
+      "recordRef": "PRIVATE-LOT-21",
+      "source": "PRIVATE-SURVEY",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "lotBoundary": "0000000000000000000029",
+      "dwellingFootprints": [
+        "0000000000000000000037"
+      ],
+      "accessoryFootprints": [
+        "0000000000000000000045"
+      ],
+      "lotAndFootprintsConfirmed": true,
+      "lotErrorMm2": 15000,
+      "occupiedErrorMm2": 15000
+    },
+    "0000000000000000000055": {
+      "edition": "2002 OMD&P",
+      "recordRef": "PRIVATE-LOT-55",
+      "source": "PRIVATE-SURVEY",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "lotBoundary": "0000000000000000000063",
+      "dwellingFootprints": [
+        "0000000000000000000071"
+      ],
+      "accessoryFootprints": [
+        "0000000000000000000079"
+      ],
+      "lotAndFootprintsConfirmed": true,
+      "lotErrorMm2": 15000,
+      "occupiedErrorMm2": 15000
+    },
+    "0000000000000000000089": {
+      "edition": "2002 OMD&P",
+      "recordRef": "PRIVATE-LOT-89",
+      "source": "PRIVATE-SURVEY",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "lotBoundary": "0000000000000000000097",
+      "dwellingFootprints": [
+        "0000000000000000000105"
+      ],
+      "accessoryFootprints": [
+        "0000000000000000000113"
+      ],
+      "lotAndFootprintsConfirmed": true,
+      "lotErrorMm2": 15000,
+      "occupiedErrorMm2": 15000
+    }
+  }
+}

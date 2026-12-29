@@ -247,6 +247,7 @@ manufactured,parkLightAverage,park-lighting.json,park-lighting.json,park-lightin
 manufactured,parkLightMaintenance,park-lighting.json,park-lighting.json,,,
 manufactured,parkLightResident,park-lighting.json,park-lighting.json,,,
 manufactured,parkLightUniformity,park-lighting.json,park-lighting.json,,,
+manufactured,parkLotCoverage,park-lot.json,park-lot.json,park-lot.json,,
 manufactured,parkServiceAccessory,park-service.json,park-service.json,park-service.json,,
 manufactured,parkServiceCapacity,park-service.json,park-service.json,park-service.json,,
 manufactured,parkServiceFlood,park-service.json,park-service.json,park-service.json,,

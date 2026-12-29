@@ -3390,6 +3390,26 @@ INSPECTION_PROFILES = {
             (),
         ),
     ],
+    "parkLot": [
+        (
+            (
+                "IfcSite",
+            ),
+            "OregonParkLot",
+            (
+                "parkLotCoverage",
+            ),
+            (
+                "ParkScope",
+                "AmendmentsConfirmed",
+                "AlternateOrException",
+                "NewWork",
+                "AreaBasisConfirmed",
+            ),
+            (),
+            (),
+        ),
+    ],
     "outdoorSupport": [
         (
             ("IfcCondenser", "IfcUnitaryEquipment", "IfcChiller"),
@@ -4447,6 +4467,13 @@ def profile_records(entries, products, confirmed, key):
                     "reconcile IFC class and reviewed opening type",
                 )
             pack_readings(record, quantities)
+            if key == "parkLot":
+                if __package__:
+                    from .park_lot_ifc import lot_areas
+                else:
+                    from park_lot_ifc import lot_areas
+
+                record.update(lot_areas(product, a, trace))
             if key == "parkLighting":
                 require(
                     product.PredefinedType == "USERDEFINED"
@@ -11873,7 +11900,10 @@ def extract(path, assertions):
         try:
             if (
                 product.is_a("IfcAnnotation")
-                and product.ObjectType in ("ParkingFinishGrid", "FireAccessTurn", "AerialAccessHeight")
+                and product.ObjectType in (
+                    "ParkingFinishGrid", "FireAccessTurn", "AerialAccessHeight",
+                    "ParkLotBoundary", "ParkDwellingFootprint", "ParkAccessoryFootprint",
+                )
             ):
                 continue  # Nonphysical survey annotations are measured separately.
             if product.GlobalId in grades and product.is_a("IfcAnnotation"):

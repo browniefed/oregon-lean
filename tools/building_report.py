@@ -164,6 +164,7 @@ ADVICE = {
     "parkLightAutomatic": "Verify the photocell and correct dusk and dawn operation.",
     "parkLightResident": "Remove individual resident control of park lighting.",
     "parkLightMaintenance": "Restrict overrides to maintenance by the park owner, operator or contracting utility.",
+    "parkLotCoverage": "Review the lot and footprint boundaries and reduce the total occupied area to the allowed share.",
     "homeOutdoorSupport": "Provide a suitable foundation or pad. Verify grade clearance, support capacity and installation instructions.",
     "homeOutdoorAttachment": "Check the installed model and revision, then correct the support and fastening to match its installation instructions.",
     "hpwhInstructions": "Correct the drain installation against the instructions for the installed water heater.",
@@ -802,6 +803,7 @@ ISSUE = {
     "parkLightAutomatic": "The automatic photocell controls fail the operating requirements.",
     "parkLightResident": "An individual resident can control the park lights.",
     "parkLightMaintenance": "An override is available for an unauthorized purpose or operator.",
+    "parkLotCoverage": "The dwelling and accessory footprints together exceed the allowed share of the lot.",
     "homeOutdoorSupport": "The inspected outdoor equipment lacks a supporting foundation or pad.",
     "homeOutdoorAttachment": "The inspected installation lacks the required support or fastening.",
     "hpwhInstructions": "The general condensate installation differs from the reviewed instructions.",
@@ -2242,6 +2244,9 @@ def explain(finding, item, sources, facts):
     elif "parkLighting" in spec:
         result["why"] = finding["reason"]
         result.update(spec["parkLighting"])
+    elif "parkLot" in spec:
+        result["why"] = finding["reason"]
+        result.update(spec["parkLot"])
     elif rule in ("homeOutdoorSupport", "homeOutdoorAttachment"):
         result["why"] = finding["reason"]
     elif rule in (

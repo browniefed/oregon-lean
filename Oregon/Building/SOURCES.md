@@ -525,3 +525,11 @@ surfaces. Verify that classification and the scope of the photometric
 survey. Confirm the maintenance purpose and whether control is limited
 to the owner, operator or contracted utility. Check existing installations
 and applicable amendments separately.
+
+### Park lot coverage
+
+[10-3.5, printed page 145](https://www.oregon.gov/bcd/codes-stand/Documents/md-2002-mdparks-code.pdf#page=286)
+covers the occupied share of an individual lot in a manufactured dwelling,
+mobile home or combination park. Confirm the applicable footprint definition
+and inclusion of all accessory buildings and structures. Treat a shared
+horizontal footprint as a single occupied area only on that verified basis.
