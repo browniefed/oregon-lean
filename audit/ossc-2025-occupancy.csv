@@ -1,13 +1,37 @@
 identifier,page,printedPage,topic,rules,gap
+301.1,1,65,Scope,,Identify the spaces and uses covered
+302.1,1,65,Occupancy determination,,Review mixed and unlisted uses
+302.2,1,65,Use within a group,,Identify requirements specific to each use
+303.1,1,65,Assembly,,Resolve the assembly category and exclusions
 303.1.1,1,65,Building or tenant space,osscClaimTenantLoad,Verify the complete assembly use
+303.1.2,1,65,Accessory assembly,,Evaluate the load and area alternatives separately
 303.1.2(1),1,65,Accessory room load,osscClaimRoomLoad,Review the independent area alternative
 303.1.2(2),1,65,Accessory room area,osscClaimRoomArea,Review the independent load alternative
+303.1.3,1,65,Educational assembly,,Review association with educational occupancy
 303.1.4,1,65,Worship accessory,osscClaimWorshipLoad,Confirm the setting and separate occupancy scope
+303.1.5,1,65,Amusements,,Review the special amusement rules
+303.2,1,65,Assembly A-1,,Verify activities and seating
+303.3,1,65,Assembly A-2,,Review food and drink uses including associated kitchens
+303.4,2,66,Assembly A-3,,Check the specific activities
+303.5,2,66,Assembly A-4,,Verify indoor spectator use
+303.6,2,66,Assembly A-5,,Verify outdoor spectator use
+304.1,2,66,Business group,,Review uses and continuation on printed page 67
 304.1,3,67,Kitchen business claim,osscClaimKitchenBusiness,Exclude associated dining facilities
+304.2,3,67,Air traffic facilities,,Review tower requirements
+304.3,3,67,Outpatient treatment,,Review ambulatory care requirements
+304.4,3,67,University laboratories,,Review specialized laboratory provisions
+304.5,3,67,Lockups,,Verify separation and suppression and detection
 304.5(4),3,67,Holding cells,osscClaimLockupLoad,Verify the statutory definition and remaining safety conditions
 305.1,3,67,Education,osscClaimEducationCount,Verify grade and actual simultaneous use
 305.1.1,3,67,Religious education,osscClaimWorshipEducation,Confirm accessory status
 305.2,3,67,Day care,osscClaimDayCareCount,Verify ages and duration and other classifications
+305.2.1,3,67,Religious day care,,Review care during services
 305.2.2,3,67,Small day care,osscClaimDayCareSmall,Verify primary occupancy and exceptions
+305.2.3,3,67,Exempt home care,,Verify licensing exemption and dwelling context
+305.2.4,3,67,Licensed home care,,Verify licensing and dwelling context
+306.1,3,67,Industrial activities,,Verify factory classification and exclusions
+306.2,3,67,Factory F-1,,Review uses continuing on printed page 68
 306.2,4,68,Factory criteria,osscClaimKitchenFactory osscClaimBeverageModerate,Review manufacturing use and hazards and confirm the measurement basis
+306.2.1,4,68,Aircraft production,,Review special facility provisions
 306.3,5,69,Low hazard beverage,osscClaimBeverageLow,Verify measurement basis and all other hazards
+307.1,5,69,High hazard use,,Obtain the complete provisions and tables before classifying materials

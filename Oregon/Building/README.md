@@ -72,6 +72,17 @@ can share a citation. A partial check never closes the entire section.
 Follow the source through any page breaks and read both amendment and
 base-code references.
 
+The [fire](../../audit/ofc-2025-sample.csv) and
+[structural](../../audit/ossc-2025-occupancy.csv) sample inventories include
+the numbered headings on the six available pages of each publisher sample.
+Some sections have separate entries for an item or continuation page.
+Use the page and section together. A review row marks work outside the
+listed checks. The samples omit the rest of each book and do not establish
+the completeness of any chapter. The inventory checks links against each
+sample digest and page. With the two PDFs in the optional source cache,
+`PYTHONPATH=tools python -m unittest test_building_samples` also compares
+the indexed headings to the PDFs locally.
+
 The [mechanical inventory](../../audit/omsc-2025-access.csv) covers the
 numbered provisions, figure and table located on printed pages 29–34 of the
 [2025 Oregon sample](https://shop.iccsafe.org/media/wysiwyg/material/5130L25-Sample.pdf).

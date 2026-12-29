@@ -617,6 +617,53 @@ def edition_coverage(editions, checks, evidence):
     return result
 
 
+# The publisher samples cover only the specified six-page excerpts.
+SAMPLES = {
+    "ofc-2025-sample.csv": (
+        "5141", 188, "2025 OFC",
+        "403dee2daceb96dd703c849c937327374764b21be26a84b591a2a53f3382688c",
+    ),
+    "ossc-2025-occupancy.csv": (
+        "5102", 64, "2025 OSSC",
+        "6501f08137a0f2bea19674e51580a8f680d33c55d350883e2ac98c691a869ac4",
+    ),
+}
+
+
+def sample_links(filename, locators, register):
+    """Reconcile all implemented claims against the specific page of the sample."""
+    product, offset, edition, digest = SAMPLES[filename]
+    url = f"https://shop.iccsafe.org/media/wysiwyg/material/{product}L25-Sample.pdf"
+    expected = {
+        rule for rule, r in register.items()
+        if r["source"].partition("#")[0] == url
+    }
+    seen = set()
+    locations = set()
+    for row in locators:
+        page = int(row["page"])
+        key = (row["identifier"], page)
+        if (
+            key in locations or not row["topic"] or not row["gap"]
+            or not 1 <= page <= 6 or int(row["printedPage"]) != offset + page
+        ):
+            raise ValueError(f"Invalid sample locator in {filename}")
+        locations.add(key)
+        for rule in row["rules"].split():
+            if rule in seen or rule not in expected:
+                raise ValueError(f"Invalid sample link for {rule}")
+            r = register[rule]
+            if (
+                r["edition"] != edition or r["sha256"] != digest
+                or r["source"] != f"{url}#page={page}"
+                or r["provision"] != row["identifier"]
+            ):
+                raise ValueError(f"Recheck {rule} against the registered sample")
+            seen.add(rule)
+    if seen != expected or not seen:
+        raise ValueError(f"Missing sample links in {filename}")
+
+
 def inventory(request):
     editions = rows("building-editions.csv")
     discipline = request.get("discipline")
@@ -1449,7 +1496,10 @@ def inventory(request):
         }
         source = register[source_rule]
         sources[name] = source["source"].split("#page=")[0]
-        for r in rows(filename):
+        locators_for_source = rows(filename)
+        if filename in SAMPLES:
+            sample_links(filename, locators_for_source, register)
+        for r in locators_for_source:
             rules = r["rules"].split()
             if set(rules) - register.keys() or not r["gap"]:
                 raise ValueError(f"Invalid coverage entry in {filename}")

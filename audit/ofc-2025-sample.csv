@@ -1,4 +1,10 @@
 identifier,page,printedPage,topic,rules,gap
+1001.1,1,189,Scope,,Check new work and residential exception before applying design provisions
+1001.2,1,189,Alterations,,Compare required and retained capacity and exit count
+1001.3,1,189,Unsafe egress,,Review state abatement process and the applicable construction code
+1001.4,1,189,Maintenance,,Review the existing building and maintenance provisions
+1001.4.1,1,189,Emergency planning,,Verify plan requirements and contents
+1002.1,1,189,Terminology,,Resolve the term list on printed pages 189 and 190 against chapter two
 1003.1,3,191,Applicability,,Identify all components and additional requirements with the authority
 1003.2,3,191,Flat ceiling,ofcPathCeiling,Review special locations and other ceiling types
 1003.3,3,191,Path projections,,Verify the full set of objects and applicable conditions
