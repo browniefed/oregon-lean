@@ -646,6 +646,32 @@ ADVICE = {
     "pvPathCombiner": "Relocate the combiner box clear of all required paths.",
     "pvPathGutters": "Reroute the electrical gutter outside the required paths.",
     "pvPathRaceways": "Reroute raceways outside required paths or verify appropriate bridges on a flat roof.",
+    "pvRoofModuleListing": "Verify the approved module listing and labeling combination or select a conforming product.",
+    "pvRoofInverter": "Select a listed and labeled inverter and retain the product record.",
+    "pvRoofRack": "Document a recognized certification and installation, professional design, approved field evaluation or official approval.",
+    "pvRoofCorrosion": "Specify approved corrosion-resistant components for exposed locations.",
+    "pvRoofSnow": "Obtain a site-specific structural design review.",
+    "pvRoofExposure": "Confirm the site exposure and use the engineered route where necessary.",
+    "pvRoofFraming": "Verify the framing layout and obtain a structural review if the spacing exceeds the prescriptive limit.",
+    "pvRoofStructure": "Review light framing, spans, bracing, hips, valleys and material assumptions with the structural designer.",
+    "pvRoofCovering": "Verify the covering and layers or obtain a site-specific design.",
+    "pvRoofLoad": "Confirm the complete installed weight and obtain a structural design for the proposed load.",
+    "pvRoofHeight": "Review module standoff and support geometry with the designer.",
+    "pvRoofInstallation": "Verify the applicable mounting detail and attachment design or submit an engineered alternative.",
+    "pvRoofDirect": "Coordinate the attachment layout with verified framing or blocking.",
+    "pvRoofSpacing": "Recheck edge zones, snow and wind, then revise the attachment layout or obtain a structural design.",
+    "pvRoofSeam": "Verify the seam and clamp arrangement with the roof designer.",
+    "pvRoofClampRange": "Revise the clamp layout and check the spacing along each seam.",
+    "pvRoofClampArea": "Reduce the spacing in the controlling clamp bay and recheck uplift capacity.",
+    "pvRoofUplift": "Check the allowable uplift rating at the proposed spacing and select an adequate clamp.",
+    "pvRoofSteel": "Verify the roof panel material and minimum steel thickness.",
+    "pvRoofPanelWidth": "Verify panel width and the structural attachment design.",
+    "pvRoofFasteners": "Check the roof panel screw size and spacing against the applicable detail.",
+    "pvRoofSheathing": "Verify nominal sheathing thickness and edge and field fastening.",
+    "pvRoofLoadCases": "Verify dead, snow and applicable live loads for the affected roof portions.",
+    "pvRoofWind": "Recheck the site conditions and wind resistance of the modules and supports.",
+    "pvRoofFire": "Verify the required roof classification and select an appropriate PV assembly.",
+    "pvRoofPenetrations": "Correct the flashing and sealing and verify each penetration.",
     "homeOutdoorSupport": "Provide a suitable foundation or pad. Verify grade clearance, support capacity and installation instructions.",
     "homeOutdoorAttachment": "Check the installed model and revision, then correct the support and fastening to match its installation instructions.",
     "hpwhInstructions": "Correct the drain installation against the instructions for the installed water heater.",
@@ -1766,6 +1792,32 @@ ISSUE = {
     "pvPathCombiner": "A combiner box occupies a required route.",
     "pvPathGutters": "An electrical gutter occupies a required route.",
     "pvPathRaceways": "A raceway crossing conflicts with the reviewed roof condition.",
+    "pvRoofModuleListing": "The module listing and label review found no qualifying route.",
+    "pvRoofInverter": "The inverter lacks a verified listing or label.",
+    "pvRoofRack": "The reviewed rack lacks an accepted approval route.",
+    "pvRoofCorrosion": "A weather-exposed component lacks approved corrosion resistance.",
+    "pvRoofSnow": "Snow loading exceeds the prescriptive roof limit.",
+    "pvRoofExposure": "Wind exposure is outside the prescriptive categories.",
+    "pvRoofFraming": "A measured rafter interval exceeds the corrected prescriptive maximum.",
+    "pvRoofStructure": "The existing framing review found a deficiency.",
+    "pvRoofCovering": "The roof material or layer count falls outside the prescriptive route.",
+    "pvRoofLoad": "The panel and rack weight exceeds the prescriptive limit.",
+    "pvRoofHeight": "The top of the module exceeds the prescriptive height limit.",
+    "pvRoofInstallation": "The reviewed mounting detail does not match an accepted prescriptive arrangement.",
+    "pvRoofDirect": "The direct fastening review found an unsupported attachment.",
+    "pvRoofSpacing": "The measured attachment spacing exceeds the applicable limit.",
+    "pvRoofSeam": "The reviewed clamps do not attach directly to a qualifying standing seam system.",
+    "pvRoofClampRange": "The along-seam clamp spacing falls outside the prescriptive range.",
+    "pvRoofClampArea": "The product of the two clamp spacings exceeds the allowed area.",
+    "pvRoofUplift": "The clamp rating is insufficient for its spacing.",
+    "pvRoofSteel": "The reviewed metal panel fails the steel thickness requirement.",
+    "pvRoofPanelWidth": "A metal roofing panel exceeds the prescriptive width limit.",
+    "pvRoofFasteners": "The panel fastener review found a deficiency.",
+    "pvRoofSheathing": "The wood panel or nailing review found a deficiency.",
+    "pvRoofLoadCases": "A required roof load case failed its structural review.",
+    "pvRoofWind": "The wind design review found a deficiency.",
+    "pvRoofFire": "The installation fails the applicable roof fire classification review.",
+    "pvRoofPenetrations": "An affected penetration lacks compliant weather protection.",
     "homeOutdoorSupport": "The inspected outdoor equipment lacks a supporting foundation or pad.",
     "homeOutdoorAttachment": "The inspected installation lacks the required support or fastening.",
     "hpwhInstructions": "The general condensate installation differs from the reviewed instructions.",
@@ -2353,6 +2405,11 @@ def header(finding, item, sources):
         "outsideCheck": spec["excluded"],
         "source": sources[rule],
     }
+    if rule == "pvRoofFraming" and "pvRoof" in spec:
+        result["relatedCitation"] = "R324.4.1 Exception 1.3, 2023 ORSC issued errata"
+        result["relatedSource"] = (
+            "https://www.oregon.gov/bcd/codes-stand/Documents/23orsc-errata.pdf#page=1"
+        )
     if rule in ("solarReadyReservation", "solarReadyLabel") and "solarReady" in spec:
         result["relatedCitation"] = "R324.7.4, 2023 ORSC issued errata"
         result["relatedSource"] = (
@@ -3455,6 +3512,9 @@ def explain(finding, item, sources, facts):
     elif "pvPath" in spec:
         result["why"] = finding["reason"]
         result.update(spec["pvPath"])
+    elif "pvRoof" in spec:
+        result["why"] = finding["reason"]
+        result.update(spec["pvRoof"])
     elif rule in ("homeOutdoorSupport", "homeOutdoorAttachment"):
         result["why"] = finding["reason"]
     elif rule in (

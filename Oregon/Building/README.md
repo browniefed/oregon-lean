@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 1126 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 1152 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and [IFC examples for each registered check](#ifc-examples-by-rule). | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -198,8 +198,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-195 stored models with 208 manifests and 120 generated models. Each of the
-1126 rules reaches at least one `conditionMet` or `conditionFailed`
+196 stored models with 209 manifests and 120 generated models. Each of the
+1152 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad`, `liftPowerOpening`, `accessAffected`,
 `accessElevatorRequired` and `osscAssemblyPrimary`. For these triggers,
@@ -6876,3 +6876,34 @@ for mixed arrays, divided attics, grouping or unverified geometry.
 - The [pathway rules](SOURCES.md#pv-firefighter-access-sources) report
   each condition for the selected route. The model does not determine
   official waivers, inspect structural support or find every path.
+
+### Residential PV products and roof attachments
+
+The [PV roof fixture](../../tools/fixtures/building/pv-roof.json) groups
+one IfcSolarDevice SOLARPANEL and every supporting IfcMember RAFTER in
+one PvRoof group. Confirm the complete rafter list, common run, relationship
+to the panel and combined error in adjacent centerline spacing. The IFC4
+adapter accepts simple horizontal parallel rectangular extrusions aligned
+with the world axes. It sorts the members across the run and uses the
+largest adjacent gap. A framing finding does not verify capacity or bracing.
+
+- For product checks, each module standard field records both listing
+  and labeling. Review both parts of the paired standard. RackCertified
+  records the laboratory certification route and requires a separate
+  installation review. Other independent routes are professional design,
+  an approved field evaluation and official approval. Missing alternatives
+  cannot support a negative finding unless every route is ruled out.
+- PrescriptiveExisting selects the existing roof exception. Confirm
+  conventional construction, the dwelling type and the US checklist basis.
+  Record ground snow and installed weight in thousandths of a pound per
+  square foot, wind in thousandths of a mile per hour, and lengths in
+  micrometres. Document the exposure category, nearest attachment distance
+  from any relevant edge, hip, eave or ridge and maximum spacing in any
+  direction. A distance exactly on the edge boundary needs review if the
+  choice affects the outcome.
+- Select `direct` for attachment to framing or blocking and `seam` for
+  standing seam clamps. Use one record per uniform clamp arrangement.
+  AlongUm and AcrossUm refer to the same clamp bay. UpliftMilliLb is
+  allowable capacity in thousandths of a pound. Verify all layouts and
+  conditions independently. A failed [prescriptive condition](SOURCES.md#residential-pv-roof-sources)
+  calls for a revised detail or an appropriate design review.

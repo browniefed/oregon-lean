@@ -1240,3 +1240,23 @@ automatically. A valley distance equal to the exclusion boundary and
 raceway crossings on a low-slope roof without a flat-roof determination
 require review. Confirm whether the proposed measurement and intermediate
 path arrangement are acceptable to the authority.
+
+### Residential PV roof sources
+
+Use the [2023 Oregon residential summary, pages 72–75](https://www.oregon.gov/bcd/codes-stand/Documents/23orsc-summaryofamendments.pdf#page=72),
+[issued errata, page 1](https://www.oregon.gov/bcd/codes-stand/Documents/23orsc-errata.pdf#page=1)
+and [BCD residential checklist 440-5952, May 2024](https://www.oregon.gov/bcd/Formslibrary/5952.pdf)
+for the [survey](README.md#residential-pv-products-and-roof-attachments).
+The two-page checklist reviewed here has SHA-256
+`690f908de5225054993ef732cbe53d0b2e0551a37e39c948394c1817ab86c01b`.
+The corrected rafter limit is a maximum. The checklist uses customary
+units and excludes manufactured dwellings. No automatic conversion of
+published alternatives is assumed. Page 74 continues the R324.4.1
+sheathing and height requirements introduced on page 73.
+
+Verify R324.3.1 product routes and laboratory credentials, applicable
+Chapter 8 and R301 design checks, mounting figures, R902 classification
+and Chapter 9 weather protection separately. Include installed panel
+weight in the covered roof load review. Keep structural, electrical,
+site plan and R324.6 reviews independent. The survey makes no decision
+about submission waivers or permit authorization.

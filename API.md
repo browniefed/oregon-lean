@@ -1353,6 +1353,32 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | pvPathCombiner | 2023 ORSC | PV combiner location outside access routes | determination |
 | pvPathGutters | 2023 ORSC | PV electrical gutter location outside access routes | determination |
 | pvPathRaceways | 2023 ORSC | PV raceways on required paths | determination |
+| pvRoofModuleListing | 2023 ORSC | PV module listing and label | determination |
+| pvRoofInverter | 2023 ORSC | PV inverter listing and label | determination |
+| pvRoofRack | 2023 ORSC | PV racking and attachment authorization | determination |
+| pvRoofCorrosion | 2023 ORSC | Weather-exposed PV components | determination |
+| pvRoofSnow | 2023 ORSC | Prescriptive PV ground snow limit | determination |
+| pvRoofExposure | 2023 ORSC | Prescriptive PV wind exposure | determination |
+| pvRoofFraming | 2023 ORSC | Existing PV roof rafter spacing | determination |
+| pvRoofStructure | 2023 ORSC | PV roof framing and bracing review | determination |
+| pvRoofCovering | 2023 ORSC | Prescriptive PV roof covering eligibility | determination |
+| pvRoofLoad | 2023 ORSC | Combined PV dead load on the roof | determination |
+| pvRoofHeight | 2023 ORSC | Prescriptive PV module height | determination |
+| pvRoofInstallation | 2023 ORSC | Reviewed prescriptive PV installation detail | determination |
+| pvRoofDirect | 2023 ORSC | PV fastening to roof framing or blocking | determination |
+| pvRoofSpacing | 2023 ORSC | PV direct attachment spacing under site conditions | determination |
+| pvRoofSeam | 2023 ORSC | Standing seam PV mounting method | determination |
+| pvRoofClampRange | 2023 ORSC | Standing seam clamp spacing range | determination |
+| pvRoofClampArea | 2023 ORSC | Area served by a standing seam clamp | determination |
+| pvRoofUplift | 2023 ORSC | Standing seam clamp uplift capacity | determination |
+| pvRoofSteel | 2023 ORSC | Standing seam steel thickness | determination |
+| pvRoofPanelWidth | 2023 ORSC | Standing seam roofing panel width | determination |
+| pvRoofFasteners | 2023 ORSC | Standing seam panel fasteners | determination |
+| pvRoofSheathing | 2023 ORSC | Standing seam sheathing and nailing | determination |
+| pvRoofLoadCases | 2023 ORSC | Covered and uncovered roof load review | determination |
+| pvRoofWind | 2023 ORSC | PV component and cladding wind review | determination |
+| pvRoofFire | 2023 ORSC | PV fire classification | determination |
+| pvRoofPenetrations | 2023 ORSC | PV roof penetration flashing and sealing | determination |
 | homeOutdoorSupport | 2023 ORSC | Support for independent outdoor ground-supported equipment | determination |
 | homeOutdoorAttachment | 2023 ORSC | Attachment required by the manufacturer | determination |
 | hpwhInstructions | 2025 OMSC | Heat pump water heater drain installation instructions | determination |

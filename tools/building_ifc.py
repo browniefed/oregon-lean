@@ -5948,6 +5948,94 @@ INSPECTION_PROFILES = {
             ),
         ),
     ],
+    "pvRoof": [
+        (
+            (
+                "IfcSolarDevice",
+            ),
+            "OregonPvRoof",
+            (
+                "pvRoofModuleListing",
+                "pvRoofInverter",
+                "pvRoofRack",
+                "pvRoofCorrosion",
+                "pvRoofSnow",
+                "pvRoofExposure",
+                "pvRoofFraming",
+                "pvRoofStructure",
+                "pvRoofCovering",
+                "pvRoofLoad",
+                "pvRoofHeight",
+                "pvRoofInstallation",
+                "pvRoofDirect",
+                "pvRoofSpacing",
+                "pvRoofSeam",
+                "pvRoofClampRange",
+                "pvRoofClampArea",
+                "pvRoofUplift",
+                "pvRoofSteel",
+                "pvRoofPanelWidth",
+                "pvRoofFasteners",
+                "pvRoofSheathing",
+                "pvRoofLoadCases",
+                "pvRoofWind",
+                "pvRoofFire",
+                "pvRoofPenetrations",
+            ),
+            (
+                "RooftopPv",
+                "OtherException",
+                "Module1703",
+                "Module61730Part1",
+                "Module61730Part2",
+                "Inverter1741",
+                "RackCertified",
+                "InstructionsFollowed",
+                "ProfessionalDesign",
+                "ApprovedFieldEvaluation",
+                "OfficialApproval",
+                "Exposed",
+                "CorrosionApproved",
+                "CoveredLoadsVerified",
+                "UncoveredLoadsVerified",
+                "WindDesignVerified",
+                "FireClassVerified",
+                "RoofPenetrations",
+                "Flashed",
+                "Sealed",
+                "PrescriptiveExisting",
+                "ManufacturedDwelling",
+                "LightFrame",
+                "FramingReview",
+                "CoveringReview",
+                "DetailVerified",
+                "FramingOrBlocking",
+                "StandingSeam",
+                "UniformBay",
+                "SteelVerified",
+                "ScrewsVerified",
+                "SheathingVerified",
+                "NailingVerified",
+            ),
+            (
+                "Basis",
+                "ExposureCategory",
+                "Method",
+            ),
+            (
+                "GroundSnowMilliPsf",
+                "WeightMilliPsf",
+                "HeightUm",
+                "AttachmentUm",
+                "WindMilliMph",
+                "EdgeDistanceUm",
+                "AlongUm",
+                "AcrossUm",
+                "UpliftMilliLb",
+                "PanelWidthUm",
+            ),
+        ),
+    ],
     "outdoorSupport": [
         (
             ("IfcCondenser", "IfcUnitaryEquipment", "IfcChiller"),
@@ -7387,6 +7475,13 @@ def profile_records(entries, products, confirmed, key, surveyed_boxes=None):
                     from pv_path_ifc import pv_path
 
                 record.update(pv_path(product, a, trace))
+            if key == "pvRoof":
+                if __package__:
+                    from .pv_roof_ifc import pv_roof
+                else:
+                    from pv_roof_ifc import pv_roof
+
+                record.update(pv_roof(product, a, trace))
             if key == "solarReady":
                 if __package__:
                     from .solar_ready_ifc import solar_ready

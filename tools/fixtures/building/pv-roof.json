@@ -1,0 +1,109 @@
+{
+  "schema": 1,
+  "sha256": "5688cb2e9a30b09d07dc895f33d2a8b94c2ff2b33be9f3f93a752f448d9476b4",
+  "coverageConfirmed": true,
+  "pvRoofReviews": {
+    "0000000000000000000029": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-PV-0",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "group": "0000000000000000000055",
+      "rafters": [
+        "0000000000000000000037",
+        "0000000000000000000045",
+        "0000000000000000000053"
+      ],
+      "framingConfirmed": true,
+      "spacingErrorUm": 0
+    },
+    "0000000000000000000110": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-PV-1",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "group": "0000000000000000000136",
+      "rafters": [
+        "0000000000000000000118",
+        "0000000000000000000126",
+        "0000000000000000000134"
+      ],
+      "framingConfirmed": true,
+      "spacingErrorUm": 0
+    },
+    "0000000000000000000191": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-PV-2",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "group": "0000000000000000000217",
+      "rafters": [
+        "0000000000000000000199",
+        "0000000000000000000207",
+        "0000000000000000000215"
+      ],
+      "framingConfirmed": true,
+      "spacingErrorUm": 1000
+    },
+    "0000000000000000000272": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-PV-3",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "group": "0000000000000000000298",
+      "rafters": [
+        "0000000000000000000280",
+        "0000000000000000000288",
+        "0000000000000000000296"
+      ],
+      "framingConfirmed": true,
+      "spacingErrorUm": 0
+    },
+    "0000000000000000000360": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-PV-4",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "group": "0000000000000000000386",
+      "rafters": [
+        "0000000000000000000368",
+        "0000000000000000000376",
+        "0000000000000000000384"
+      ],
+      "framingConfirmed": true,
+      "spacingErrorUm": 0
+    },
+    "0000000000000000000448": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-PV-5",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "group": "0000000000000000000474",
+      "rafters": [
+        "0000000000000000000456",
+        "0000000000000000000464",
+        "0000000000000000000472"
+      ],
+      "framingConfirmed": true,
+      "spacingErrorUm": 0
+    }
+  }
+}

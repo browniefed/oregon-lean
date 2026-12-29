@@ -1150,6 +1150,13 @@ def inventory(request):
                             else "Verify Appendix C scope, test procedure, unresolved service pressure boundary and LP-gas alternatives."
                         ),
                     }
+                elif name == "BCD 23orsc-errata" and identifier == "R324.4.1":
+                    scope = "partial"
+                    topics[len(index)] = {
+                        "rules": ["pvRoofFraming"],
+                        "sha256": orsc_hash,
+                        "gap": "Apply the corrected maximum spacing and verify the framing and bracing conditions separately.",
+                    }
                 elif name == "BCD 23orsc-errata" and identifier == "R324.7.4":
                     scope = "partial"
                     topics[len(index)] = {
@@ -1230,6 +1237,11 @@ def inventory(request):
                     "table" if part.startswith("Table ") else "subsection",
                     start,
                 )
+                # Height and sheathing continue on page 74 under the page 73 heading.
+                if check["rule"] in ("pvRoofHeight", "pvRoofSheathing"):
+                    if key != ("R324.4.1", "subsection", 74):
+                        raise ValueError("Recheck the PV structural continuation")
+                    key = ("R324.4.1", "subsection", 73)
                 linked_summary.setdefault(key, []).append(check["rule"])
             # One gas/liquid connection finding serves both printed provisions.
             if check["rule"] in ("commonVentPilot", "commonVentEntry"):
@@ -1243,7 +1255,7 @@ def inventory(request):
             if rules:
                 found.add(key)
             gap = "Check the marked changes, later corrections and applicability against the integrated edition."
-            if rules and identifier.startswith(("M15", "M16", "M17", "M18", "M19", "M20", "M21", "M22", "M23", "R324.6.", "R324.7.", "R330.")):
+            if rules and identifier.startswith(("M15", "M16", "M17", "M18", "M19", "M20", "M21", "M22", "M23", "R324.", "R330.")):
                 gap = " ".join(dict.fromkeys(
                     check["next"] for check in checks if check["rule"] in rules
                 ))
