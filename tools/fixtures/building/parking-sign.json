@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "sha256": "b2bb8609d3f790e68d562f8accbed5504d416d0ce87e175f1669faa909f5f9fe",
+  "coverageConfirmed": true,
+  "parkingSignReviews": {
+    "0000000000000000000021": {
+      "edition": "2025 ORS",
+      "recordRef": "PRIVATE-STALL-21",
+      "source": "PRIVATE-SURVEY",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "signPanelsConfirmed": true,
+      "signPanels": {
+        "R7-8": "0000000000000000000028",
+        "R7-8P": "0000000000000000000035",
+        "OR7-8c": "0000000000000000000042"
+      },
+      "signErrorUm": 1000
+    },
+    "0000000000000000000060": {
+      "edition": "2025 ORS",
+      "recordRef": "PRIVATE-STALL-60",
+      "source": "PRIVATE-SURVEY",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "signPanelsConfirmed": true,
+      "signPanels": {
+        "R7-8": "0000000000000000000067",
+        "R7-8P": "0000000000000000000074",
+        "OR7-8c": "0000000000000000000081"
+      },
+      "signErrorUm": 1000
+    },
+    "0000000000000000000099": {
+      "edition": "2025 ORS",
+      "recordRef": "PRIVATE-STALL-99",
+      "source": "PRIVATE-SURVEY",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "signPanelsConfirmed": true,
+      "signPanels": {
+        "R7-8": "0000000000000000000106",
+        "R7-8P": "0000000000000000000113"
+      },
+      "signErrorUm": 1000
+    },
+    "0000000000000000000130": {
+      "edition": "2025 ORS",
+      "recordRef": "PRIVATE-STALL-130",
+      "source": "PRIVATE-SURVEY",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "signPanelsConfirmed": true,
+      "signPanels": {
+        "R7-8": "0000000000000000000137"
+      },
+      "signErrorUm": 1000
+    }
+  }
+}

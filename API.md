@@ -811,6 +811,13 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | accessAltStatutes | 2025 OSSC chapter 11 | Statutory duties preserved by the alternate | determination |
 | accessAltGrounds | 2025 OSSC chapter 11 | Grounds for claimed technical infeasibility | determination |
 | accessAltFeasible | 2025 OSSC chapter 11 | Maximum technically feasible access in the alteration | determination |
+| stallSignMain | 2025 ORS | Accessible stall sign and permit reservation | determination |
+| stallSignVisible | 2025 ORS | Stall sign visibility | determination |
+| stallSignVan | 2025 ORS | Van parking panel and legend | determination |
+| stallSignBelow | 2025 ORS | Van panel position below the primary sign | determination |
+| stallSignChair | 2025 ORS | Wheelchair reservation panel and legend | determination |
+| stallSignReflective | 2025 ORS | Stall sign retroreflectivity under OTC section 3 | determination |
+| stallSignPost | 2025 ORS | Common post for multiple stall signs under OTC section 4 | determination |
 | homeOutdoorSupport | 2023 ORSC | Support for independent outdoor ground-supported equipment | determination |
 | homeOutdoorAttachment | 2023 ORSC | Attachment required by the manufacturer | determination |
 | hpwhInstructions | 2025 OMSC | Heat pump water heater drain installation instructions | determination |

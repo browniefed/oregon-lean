@@ -580,3 +580,15 @@ The five related checks use this ruling only. Obtain the integrated
 2025 OSSC, confirm the adopted technical standard and resolve the applicable
 federal and state duties independently. The coverage report identifies
 the ruling URL in `checksBySource` under the related chapter.
+
+### Oregon parking signs
+
+[ORS 447.233(2)(e)–(f)](https://www.oregonlegislature.gov/bills_laws/ors/ors447.html)
+provides the stall sign requirements. Confirm applicability under subsections
+(1) and (6), including the Portland International Airport long-term parking
+exception. Use the [September 2023 OTC standards, PDF pages 4–6](https://www.oregon.gov/odot/ada/technical/ADA_Standards-Accessible-Parking.pdf#page=4)
+for new construction and restriping, sign identification, retroreflectivity
+and common post use. Resolve mounting heights, lateral placement, aisle and
+arrow signs, right-of-way hardware, maintenance, prior plan approval and
+the governing federal requirements separately. A panel name is a survey
+identifier. It cannot establish the actual sign face or language.

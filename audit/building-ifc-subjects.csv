@@ -331,6 +331,7 @@ park-lot.json,IfcSite,,OregonParkLot,,parkLotReviews,parkLotCoverage
 park-play.json,IfcSite,,OregonParkPlay,,parkPlayReviews,parkPlayAggregate parkPlayDedicated parkPlaySmallest
 park-service.json,IfcProtectiveDevice,CIRCUITBREAKER,OregonParkService Pset_ElectricalDeviceCommon,,parkServiceReviews,parkServiceAccessory parkServiceCapacity parkServiceFlood parkServiceUpgrade
 park-walk.json,IfcSlab,USERDEFINED,OregonParkWalk,,parkWalkReviews,parkWalkCross parkWalkObstruction parkWalkRoad parkWalkRunning parkWalkSeparation parkWalkSurface parkWalkWidth
+parking-sign.json,IfcSpace,PARKING,OregonParkingSign,,parkingSignReviews,stallSignBelow stallSignChair stallSignMain stallSignPost stallSignReflective stallSignVan stallSignVisible
 parking.json,IfcGroup,,,,parkingAisles parkingLots spaces,parkingCount parkingReservedCount parkingVanCount
 parking.json,IfcSpace,PARKING,,,parkingAisles parkingLots spaces,parkingIntrusions parkingWidth
 parking.json,IfcSpace,USERDEFINED,,,parkingAisles parkingLots spaces,parkingAisleSide parkingAisleWidth parkingIntrusions

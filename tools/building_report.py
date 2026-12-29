@@ -184,6 +184,13 @@ ADVICE = {
     "accessAltStatutes": "Restore the affected statutory protections and have the revised proposal reviewed.",
     "accessAltGrounds": "Review full compliance and document any qualifying structural or site constraint with the designer.",
     "accessAltFeasible": "Revise the design to include all technically feasible access and recheck independent duties.",
+    "stallSignMain": "Provide the required main sign with the access symbol and permit reservation.",
+    "stallSignVisible": "Relocate the sign or remove obstructions to the parking driver's view.",
+    "stallSignVan": "Provide the van designation panel with the verified legend.",
+    "stallSignBelow": "Mount the full van panel below the primary sign and remeasure both edges.",
+    "stallSignChair": "Provide the designated wheelchair user reservation panel and verify its wording.",
+    "stallSignReflective": "Provide retroreflective faces for the surveyed parking signs.",
+    "stallSignPost": "Mount the required stall panels on the same post and verify aisle signs separately.",
     "homeOutdoorSupport": "Provide a suitable foundation or pad. Verify grade clearance, support capacity and installation instructions.",
     "homeOutdoorAttachment": "Check the installed model and revision, then correct the support and fastening to match its installation instructions.",
     "hpwhInstructions": "Correct the drain installation against the instructions for the installed water heater.",
@@ -842,6 +849,13 @@ ISSUE = {
     "accessAltStatutes": "The reviewed proposal would displace a statutory accessibility duty.",
     "accessAltGrounds": "The reviewed conditions do not support technical infeasibility.",
     "accessAltFeasible": "The proposed alteration leaves technically feasible accessibility work undone.",
+    "stallSignMain": "The primary parking sign or required content is missing.",
+    "stallSignVisible": "The parking driver lacks a clear view of the sign.",
+    "stallSignVan": "The van panel or its required legend is missing.",
+    "stallSignBelow": "The van panel extends above the bottom of the primary sign.",
+    "stallSignChair": "The wheelchair reservation panel or legend is missing.",
+    "stallSignReflective": "The inspected stall signs lack required retroreflectivity.",
+    "stallSignPost": "The required stall panels do not share one post.",
     "homeOutdoorSupport": "The inspected outdoor equipment lacks a supporting foundation or pad.",
     "homeOutdoorAttachment": "The inspected installation lacks the required support or fastening.",
     "hpwhInstructions": "The general condensate installation differs from the reviewed instructions.",
@@ -2297,6 +2311,9 @@ def explain(finding, item, sources, facts):
     elif "accessAlternate" in spec:
         result["why"] = finding["reason"]
         result.update(spec["accessAlternate"])
+    elif "parkingSign" in spec:
+        result["why"] = finding["reason"]
+        result.update(spec["parkingSign"])
     elif rule in ("homeOutdoorSupport", "homeOutdoorAttachment"):
         result["why"] = finding["reason"]
     elif rule in (

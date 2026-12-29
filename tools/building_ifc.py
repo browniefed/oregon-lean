@@ -3543,6 +3543,41 @@ INSPECTION_PROFILES = {
             (),
         ),
     ],
+    "parkingSign": [
+        (
+            (
+                "IfcSpace",
+            ),
+            "OregonParkingSign",
+            (
+                "stallSignMain",
+                "stallSignVisible",
+                "stallSignVan",
+                "stallSignBelow",
+                "stallSignChair",
+                "stallSignReflective",
+                "stallSignPost",
+            ),
+            (
+                "AffectedBuilding",
+                "PdxLongTerm",
+                "NewOrRestriped",
+                "AlternateOrException",
+                "AccessSymbol",
+                "PermitReservation",
+                "VisibleToDriver",
+                "VanLegend",
+                "ChairLegend",
+                "Retroreflective",
+                "PostMounted",
+                "CommonPost",
+            ),
+            (
+                "Designation",
+            ),
+            (),
+        ),
+    ],
     "outdoorSupport": [
         (
             ("IfcCondenser", "IfcUnitaryEquipment", "IfcChiller"),
@@ -4626,6 +4661,24 @@ def profile_records(entries, products, confirmed, key):
                     record.update(travel_costs(product, a, trace))
                 except ValueError as exc:
                     trace["costProblem"] = str(exc)
+            if key == "parkingSign":
+                if __package__:
+                    from .parking_sign_ifc import sign_panels
+                else:
+                    from parking_sign_ifc import sign_panels
+
+                if product.ObjectType is not None:
+                    roles = {
+                        "Accessible": "accessible",
+                        "VanAccessible": "van",
+                        "WheelchairUserOnly": "wheelchair",
+                    }
+                    require(
+                        product.ObjectType in roles
+                        and roles[product.ObjectType] == record.get("designation"),
+                        "reconcile stall classification and sign review",
+                    )
+                record.update(sign_panels(product, a, trace))
             if key == "parkExtent":
                 if __package__:
                     from .park_extent_ifc import dimensions
@@ -12086,6 +12139,7 @@ def extract(path, assertions):
                 and product.ObjectType in (
                     "ParkingFinishGrid", "FireAccessTurn", "AerialAccessHeight",
                     "ParkLotBoundary", "ParkDwellingFootprint", "ParkAccessoryFootprint",
+                    "ParkPlayArea", "ParkStreetBoundary", "ParkSpaceBoundary",
                 )
             ):
                 continue  # Nonphysical survey annotations are measured separately.

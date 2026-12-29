@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 664 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 671 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and [IFC examples for each registered check](#ifc-examples-by-rule). | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -187,8 +187,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-127 stored models with 140 manifests and 120 generated models. Each of the
-664 rules reaches at least one `conditionMet` or `conditionFailed`
+128 stored models with 141 manifests and 120 generated models. Each of the
+671 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad`, `liftPowerOpening`, `accessAffected`,
 `accessElevatorRequired` and `osscAssemblyPrimary`. For these triggers,
@@ -5199,3 +5199,30 @@ or because site constraints prevent the necessary compliant work. An
 unsupported claim cannot establish maximum feasible access. The latter
 check also requires confirmation of technical infeasibility. None of
 these findings approves a proposed alternative.
+
+### Accessible parking signs in Oregon
+
+[ParkingSign](ParkingSign.lean) reviews individual accessible stalls serving
+affected buildings under the 2025 ORS. Confirm the new construction or
+restriping scope, stall designation and airport exception. The Oregon
+sign checks apply independently of the federal parking sign screens.
+
+Use the [IFC4 sign manifest](../../tools/fixtures/building/parking-sign.json)
+with OregonParkingSign occurrence properties on each reviewed PARKING
+IfcSpace. Set `designation` to accessible, van or wheelchair. A supplied
+space ObjectType must match Accessible, VanAccessible or WheelchairUserOnly.
+Confirm the panel inventory with `signPanelsConfirmed` and map designations
+R7-8, R7-8P and OR7-8c to their respective GlobalIds under `signPanels`.
+Use an empty mapping only after verifying absence. Each surveyed panel
+is a directly contained USERDEFINED IfcBuildingElementProxy with ObjectType
+ParkingSign and the corresponding sign code as its Name. Supply upright
+rectangular extrusions in metres or millimetres and nonnegative elevations.
+
+The importer derives panel presence and compares elevations through Lean.
+For direct `parkingSignReview` facts, `vanTopUm` and `baseBottomUm` are
+the upper van edge and lower primary edge. Each has absolute uncertainty
+`signErrorUm`, including model precision in IFC mode. Touching edges are
+accepted only when the entire supported interval preserves vertical order.
+Verify identification, visibility, legends, reflectivity and post use by
+inspection. Check [mounting and other duties](SOURCES.md#oregon-parking-signs)
+separately.

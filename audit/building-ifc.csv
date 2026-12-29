@@ -85,6 +85,13 @@ accessibility,parkingIntrusions,ada.json extra/aisle-in-roadway.json extra/angle
 accessibility,parkingReservedCount,ada.json extra/aisle-in-roadway.json extra/angled-van.json extra/clear-van-route.json extra/driver-side-van.json extra/five-foot-van-aisle.json extra/missing-van-legend.json extra/undesignated-lot.json parking.json,extra/all-accessible-lot.json,,,
 accessibility,parkingVanCount,ada.json extra/aisle-in-roadway.json extra/all-accessible-lot.json extra/angled-van.json extra/clear-van-route.json extra/driver-side-van.json extra/five-foot-van-aisle.json extra/missing-van-legend.json parking.json,extra/undesignated-lot.json,,,
 accessibility,parkingWidth,ada.json extra/aisle-in-roadway.json extra/angled-van.json extra/clear-van-route.json extra/driver-side-van.json extra/five-foot-van-aisle.json extra/missing-van-legend.json parking.json,ada.json extra/aisle-in-roadway.json extra/angled-van.json extra/clear-van-route.json extra/driver-side-van.json extra/five-foot-van-aisle.json extra/missing-van-legend.json,,,
+accessibility,stallSignBelow,parking-sign.json,parking-sign.json,parking-sign.json,,parking-sign.json
+accessibility,stallSignChair,parking-sign.json,parking-sign.json,,,parking-sign.json
+accessibility,stallSignMain,parking-sign.json,parking-sign.json,,,
+accessibility,stallSignPost,parking-sign.json,parking-sign.json,,,parking-sign.json
+accessibility,stallSignReflective,parking-sign.json,parking-sign.json,,,
+accessibility,stallSignVan,parking-sign.json,parking-sign.json,,,parking-sign.json
+accessibility,stallSignVisible,parking-sign.json,parking-sign.json,,,
 accessibility,travelBasis,access-travel.json,access-travel.json,,,access-travel.json
 accessibility,travelClaim,access-travel.json,access-travel.json,access-travel.json,,access-travel.json
 accessibility,travelDocuments,access-travel.json,access-travel.json,,,access-travel.json
