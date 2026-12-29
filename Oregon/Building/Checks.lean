@@ -46,6 +46,7 @@ import Oregon.Building.AccessibleShower
 import Oregon.Building.R3Expansion
 import Oregon.Building.AccessScope
 import Oregon.Building.StructuralErrata
+import Oregon.Building.AlternativeApproval
 import Oregon.Building.OutdoorSupport
 import Oregon.Building.HeatPumpDrain
 import Oregon.Building.RooftopReplacement
@@ -141,6 +142,7 @@ inductive Rule where
   | accessAffected | accessElevatorRequired | accessElevatorProvided
   | osscAssemblyPrimary | osscSfrmThickness | osscErcesBackbone | osscErcesConnection
   | osscWeldInspection
+  | altMechanical | altStructural | altResidential
   | homeOutdoorSupport | homeOutdoorAttachment
   | hpwhInstructions | hpwhDisposal | hpwhFreeze | hpwhOutlet | hpwhCold
   | rtuWeight | rtuDimensions | rtuSupport | rtuPosition | rtuCurb | rtuDocuments
@@ -1161,6 +1163,15 @@ def spec : Rule → Spec
   | .osscWeldInspection => ⟨"2025 OSSC", "Table 1705.2 rows 5 and 6",
     "Periodic inspection of selected fillet and deck welds",
     "Selected corrected conditions only. Verify remaining OSSC provisions, inspection scope and supporting evidence.", "determination", 1, false⟩
+  | .altMechanical => ⟨"2025 OMSC", "BCD interpretation 94-05 104.2.3",
+    "Local approval of a mechanical alternative",
+    "One local alternative for the stated use only. Confirm all other requirements and any separate statewide ruling.", "determination", 1, false⟩
+  | .altStructural => ⟨"2025 OSSC", "BCD interpretation 94-05 104.2.3",
+    "Local approval of a structural alternative",
+    "One local alternative for the stated use only. Confirm all other requirements and any separate statewide ruling.", "determination", 1, false⟩
+  | .altResidential => ⟨"2023 ORSC", "BCD interpretation 94-05 R104.11",
+    "Local approval of a residential alternative",
+    "One local alternative for the stated use only. Confirm all other requirements and any separate statewide ruling.", "determination", 1, false⟩
   | .homeOutdoorSupport => ⟨"2023 ORSC", "BCD interpretation 25-02 answer 1",
     "Foundation or pad for independent outdoor ground-supported mechanical equipment",
     "Verify the support design, grade clearance, permit edition and structural loads separately.", "determination", 1, false⟩
@@ -2028,6 +2039,7 @@ structure Facts where
   r3ExpansionReview : Option R3Expansion.Record := none
   accessScopeReview : Option AccessScope.Record := none
   structuralErrataReview : Option StructuralErrata.Record := none
+  alternativeApprovalReview : Option AlternativeApproval.Record := none
   outdoorSupportReview : Option OutdoorSupport.Record := none
   heatPumpDrainReview : Option HeatPumpDrain.Record := none
   rooftopReplacementReview : Option RooftopReplacement.Record := none
@@ -2950,6 +2962,12 @@ def Rule.structuralErrataKind : Rule → Option StructuralErrata.Check
   | .osscWeldInspection => some .weldInspection
   | _ => none
 
+def Rule.alternativeApprovalKind : Rule → Option AlternativeApproval.Check
+  | .altMechanical => some .mechanical
+  | .altStructural => some .structural
+  | .altResidential => some .residential
+  | _ => none
+
 def Rule.outdoorSupportKind : Rule → Option OutdoorSupport.Check
   | .homeOutdoorSupport => some .support
   | .homeOutdoorAttachment => some .attachment
@@ -2972,6 +2990,9 @@ def accessScopeResult (f : Facts) : Option Equipment.Finding := do
 def structuralErrataResult (f : Facts) : Option Equipment.Finding := do
   StructuralErrata.evaluate (← f.rule.structuralErrataKind) (← f.structuralErrataReview)
 
+def alternativeApprovalResult (f : Facts) : Option Equipment.Finding := do
+  AlternativeApproval.evaluate (← f.rule.alternativeApprovalKind) (← f.alternativeApprovalReview)
+
 def outdoorSupportResult (f : Facts) : Option Equipment.Finding := do
   OutdoorSupport.evaluate (← f.rule.outdoorSupportKind) (← f.outdoorSupportReview)
 
@@ -2986,6 +3007,10 @@ def accessScopeFacts (f : Facts) : Facts :=
 def structuralErrataFacts (f : Facts) : Facts :=
   if f.rule.structuralErrataKind.isNone then f
   else { f with measured := (structuralErrataResult f).bind Equipment.Finding.value, uncertainty := some 0 }
+
+def alternativeApprovalFacts (f : Facts) : Facts :=
+  if f.rule.alternativeApprovalKind.isNone then f
+  else { f with measured := (alternativeApprovalResult f).bind Equipment.Finding.value, uncertainty := some 0 }
 
 def outdoorSupportFacts (f : Facts) : Facts :=
   if f.rule.outdoorSupportKind.isNone then f
@@ -4742,6 +4767,19 @@ def structuralErrataStop (f : Facts) : Option (Stop × String) := Id.run do
       return some (.review, "Use the determination derived from the structural errata evidence.")
     return none
 
+def alternativeApprovalStop (f : Facts) : Option (Stop × String) := Id.run do
+  if f.rule.alternativeApprovalKind.isNone then return none
+  if f.coverageConfirmed != some true then
+    return some (.missing, "Verify the complete alternative approval survey.")
+  match alternativeApprovalResult f with
+  | none => return some (.missing, "Complete the alternative approval record for this check.")
+  | some (.outside reason) => return some (.outside, reason)
+  | some (.review reason) => return some (.review, reason)
+  | some result =>
+    if result.value != f.measured || f.uncertainty != some 0 then
+      return some (.review, "Use the determination derived from the alternative approval evidence.")
+    return none
+
 def outdoorSupportStop (f : Facts) : Option (Stop × String) := Id.run do
   if f.rule.outdoorSupportKind.isNone then return none
   if f.coverageConfirmed != some true then
@@ -5490,6 +5528,7 @@ def preflight (f : Facts) : Option (Stop × String) :=
   else if (r3ExpansionStop f).isSome then r3ExpansionStop f
   else if (accessScopeStop f).isSome then accessScopeStop f
   else if (structuralErrataStop f).isSome then structuralErrataStop f
+  else if (alternativeApprovalStop f).isSome then alternativeApprovalStop f
   else if (outdoorSupportStop f).isSome then outdoorSupportStop f
   else if (heatPumpDrainStop f).isSome then heatPumpDrainStop f
   else if (rooftopReplacementStop f).isSome then rooftopReplacementStop f
@@ -5680,6 +5719,7 @@ def report (facts : Array Facts) : Except String Json := do
     let f := r3ExpansionFacts f
     let f := accessScopeFacts f
     let f := structuralErrataFacts f
+    let f := alternativeApprovalFacts f
     let f := outdoorSupportFacts f
     let f := heatPumpDrainFacts f
     let f := rooftopReplacementFacts f
@@ -5754,6 +5794,8 @@ def report (facts : Array Facts) : Except String Json := do
       ((accessScopeResult f).map Equipment.Finding.reason).getD reason
     else if f.rule.structuralErrataKind.isSome && (status == conditionMet || status == conditionFailed) then
       ((structuralErrataResult f).map Equipment.Finding.reason).getD reason
+    else if f.rule.alternativeApprovalKind.isSome && (status == conditionMet || status == conditionFailed) then
+      ((alternativeApprovalResult f).map Equipment.Finding.reason).getD reason
     else if f.rule.outdoorSupportKind.isSome && (status == conditionMet || status == conditionFailed) then
       ((outdoorSupportResult f).map Equipment.Finding.reason).getD reason
     else if f.rule.heatPumpDrainKind.isSome && (status == conditionMet || status == conditionFailed) then
@@ -5810,7 +5852,7 @@ def report (facts : Array Facts) : Except String Json := do
     let hideSurvey := (f.rule.boilerCheck || f.rule == Rule.elevatorPath || f.rule == Rule.elevatorAccess ||
       f.rule == Rule.elevatorDrains || f.rule.pipeCheck || f.rule.accessBase == Rule.applianceService || f.rule.elevation ||
       f.rule.pitCheck || f.rule.guardCheck || f.rule.hydrogenCheck || f.rule.recordCheck ||
-      f.rule.refrigerantKind.isSome || f.rule.ductKind.isSome || f.rule.residentialFanKind.isSome || f.rule.climateKind.isSome || f.rule.splitKind.isSome || f.rule.pipeInsulationKind.isSome || f.rule.rampKind.isSome || f.rule.elevatorPitKind.isSome || f.rule.adaDoorKind.isSome || f.rule.fixtureSettingKind.isSome || f.rule.liftDisconnectKind.isSome || f.rule.liftPowerKind.isSome || f.rule.energyRatingKind.isSome || f.rule.fenestrationKind.isSome || f.rule.supplementalHeatKind.isSome || f.rule.airBarrierKind.isSome || f.rule.simulationKind.isSome || f.rule.envelopeOpeningsKind.isSome || f.rule.insulationKind.isSome || f.rule.fixtureEfficiencyKind.isSome || f.rule.roomAccessoryKind.isSome || f.rule.accessibleToiletKind.isSome || f.rule.accessibleBasinKind.isSome || f.rule.accessibleUrinalKind.isSome || f.rule.accessibleShowerKind.isSome || f.rule.r3ExpansionKind.isSome || f.rule.accessScopeKind.isSome || f.rule.structuralErrataKind.isSome || f.rule.outdoorSupportKind.isSome || f.rule.heatPumpDrainKind.isSome || f.rule.rooftopReplacementKind.isSome || f.rule.thermalProductKind.isSome || f.rule.plumbingSafetyKind.isSome || f.rule.receptacleKind.isSome || f.rule.legacyWiringKind.isSome || f.rule.manufacturedDuctKind.isSome || f.rule.homeLightKind.isSome || f.rule.heatMeasureKind.isSome || f.rule.showerKind.isSome || f.rule.energyFormKind.isSome || f.rule.energyProjectKind.isSome || f.rule.lightingKind.isSome || f.rule.energySystemKind.isSome || f.rule.energyHVACKind.isSome || f.rule.garageKind.isSome || f.rule.repairCheck || f.rule.interfaceKind.isSome || f.rule.serviceAccess || f.rule.installationCheck || f.rule.locationCheck || f.rule.structureCheck || f.rule.equipmentCheck || f.rule.exitDevice || f.rule.lightRecord || f.rule.adaBay || f.rule.adaCountCheck) && (gate f).isSome
+      f.rule.refrigerantKind.isSome || f.rule.ductKind.isSome || f.rule.residentialFanKind.isSome || f.rule.climateKind.isSome || f.rule.splitKind.isSome || f.rule.pipeInsulationKind.isSome || f.rule.rampKind.isSome || f.rule.elevatorPitKind.isSome || f.rule.adaDoorKind.isSome || f.rule.fixtureSettingKind.isSome || f.rule.liftDisconnectKind.isSome || f.rule.liftPowerKind.isSome || f.rule.energyRatingKind.isSome || f.rule.fenestrationKind.isSome || f.rule.supplementalHeatKind.isSome || f.rule.airBarrierKind.isSome || f.rule.simulationKind.isSome || f.rule.envelopeOpeningsKind.isSome || f.rule.insulationKind.isSome || f.rule.fixtureEfficiencyKind.isSome || f.rule.roomAccessoryKind.isSome || f.rule.accessibleToiletKind.isSome || f.rule.accessibleBasinKind.isSome || f.rule.accessibleUrinalKind.isSome || f.rule.accessibleShowerKind.isSome || f.rule.r3ExpansionKind.isSome || f.rule.accessScopeKind.isSome || f.rule.structuralErrataKind.isSome || f.rule.alternativeApprovalKind.isSome || f.rule.outdoorSupportKind.isSome || f.rule.heatPumpDrainKind.isSome || f.rule.rooftopReplacementKind.isSome || f.rule.thermalProductKind.isSome || f.rule.plumbingSafetyKind.isSome || f.rule.receptacleKind.isSome || f.rule.legacyWiringKind.isSome || f.rule.manufacturedDuctKind.isSome || f.rule.homeLightKind.isSome || f.rule.heatMeasureKind.isSome || f.rule.showerKind.isSome || f.rule.energyFormKind.isSome || f.rule.energyProjectKind.isSome || f.rule.lightingKind.isSome || f.rule.energySystemKind.isSome || f.rule.energyHVACKind.isSome || f.rule.garageKind.isSome || f.rule.repairCheck || f.rule.interfaceKind.isSome || f.rule.serviceAccess || f.rule.installationCheck || f.rule.locationCheck || f.rule.structureCheck || f.rule.equipmentCheck || f.rule.exitDevice || f.rule.lightRecord || f.rule.adaBay || f.rule.adaCountCheck) && (gate f).isSome
     let metadata := if hideSurvey || ((f.rule.protection || f.rule.loftCheck || f.rule.pdxFire || f.rule.grade || f.rule == Rule.escapeOpenings) && (gate f).isSome) ||
         (cleanoutStop f).isSome || (f.rule.limited && (specialSpaceStop f).isSome) ||
         (f.rule == Rule.dedicatedHeight && (dedicatedStop f).isSome) ||
@@ -5841,6 +5883,12 @@ def report (facts : Array Facts) : Except String Json := do
       | some k, some r =>
         if status == conditionMet || status == conditionFailed then
           metadata.setObjVal! "structuralErrata" (StructuralErrata.metrics k r)
+        else metadata
+      | _, _ => metadata
+    let metadata := match f.rule.alternativeApprovalKind, f.alternativeApprovalReview with
+      | some k, some r =>
+        if status == conditionMet || status == conditionFailed then
+          metadata.setObjVal! "alternativeApproval" (AlternativeApproval.metrics k r)
         else metadata
       | _, _ => metadata
     let metadata := match f.rule.refrigerantKind, f.refrigerantReview with

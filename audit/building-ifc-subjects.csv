@@ -12,6 +12,7 @@ ada.json,IfcGroup,,,,adaAisles adaFacilities parkingAisles parkingLots spaces,ad
 ada.json,IfcSpace,PARKING,,,adaAisles adaFacilities parkingAisles parkingLots spaces,adaAisleSide adaFinish adaHeadroom adaLayout adaLength adaLevel adaOpenings adaOverhang adaSignContent adaSignHeight adaSlope adaWidths parkingIntrusions parkingWidth
 ada.json,IfcSpace,USERDEFINED,,,adaAisles adaFacilities parkingAisles parkingLots spaces,parkingAisleSide parkingAisleWidth parkingIntrusions
 air-barrier26.json,IfcBuilding,,OregonAirBarrier,,airBarrierReviews,airAttic26 airBath26 airBlower26 airBoots26 airBoxes26 airCeiling26 airContinuity26 airDuctTest26 airFloor26 airGarage26 airGeneral26 airJoints26 airKnee26 airLights26 airPlate26 airRim26 airSealant26 airShaft26 airWalls26
+alternative-approval.json,IfcBuilding,,OregonAlternativeApproval,,alternativeApprovalReviews,altMechanical altResidential altStructural
 attic.json,IfcSpace,USERDEFINED,,,applianceOpenings applianceRoutes equipment,applianceOpeningLong applianceOpeningShort applianceRouteHeight applianceRouteLength applianceRouteWidth atticFloorWidth
 attic.json,IfcUnitaryEquipment,AIRHANDLER,,,applianceOpenings applianceRoutes equipment,applianceDepth
 attic.residential.json,IfcSpace,USERDEFINED,,,applianceOpenings applianceRoutes equipment,homeAtticDeck homeOpeningLong homeOpeningShort homeRouteHeight homeRouteLength homeRouteWidth

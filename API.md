@@ -697,6 +697,9 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | osscErcesBackbone | 2025 OSSC | Emergency responder communication system backbone protection | determination |
 | osscErcesConnection | 2025 OSSC | Emergency responder communication system connection protection | determination |
 | osscWeldInspection | 2025 OSSC | Periodic inspection of selected fillet and deck welds | determination |
+| altMechanical | 2025 OMSC | Local approval of a mechanical alternative | determination |
+| altStructural | 2025 OSSC | Local approval of a structural alternative | determination |
+| altResidential | 2023 ORSC | Local approval of a residential alternative | determination |
 | homeOutdoorSupport | 2023 ORSC | Support for independent outdoor ground-supported equipment | determination |
 | homeOutdoorAttachment | 2023 ORSC | Attachment required by the manufacturer | determination |
 | hpwhInstructions | 2025 OMSC | Heat pump water heater drain installation instructions | determination |

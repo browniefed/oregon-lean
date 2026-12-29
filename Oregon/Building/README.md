@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 560 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 563 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and [IFC examples for each registered check](#ifc-examples-by-rule). | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -168,8 +168,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-106 stored models with 117 manifests and 120 generated models. Each of the
-560 rules reaches at least one `conditionMet` or `conditionFailed`
+107 stored models with 118 manifests and 120 generated models. Each of the
+563 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad`, `liftPowerOpening`, `accessAffected`,
 `accessElevatorRequired` and `osscAssemblyPrimary`. For these triggers,
@@ -4590,3 +4590,20 @@ containment path to the building. Missing, ambiguous or conflicting evidence
 blocks the presence finding without changing the independent scope triggers.
 An empty list cannot establish absence. Use an explicit inspected inventory
 for negative evidence. Presence alone says nothing about floors served.
+
+## Local approval of alternatives
+
+Use [alternativeApprovalReviews](../../tools/fixtures/building/alternative-approval.json)
+for one decision, jurisdiction, application and discipline at a time.
+Bind the local determination to the IfcBuilding using OregonAlternativeApproval
+and match CodeEdition to the manifest. The supported editions are 2025 OMSC,
+2025 OSSC and 2023 ORSC. AuthorityConfirmed and SameUse must establish
+that the responsible official's decision applies to this project and use.
+Decision takes approved or denied. An open ruling or an approval with
+contradictory supporting findings needs review. Neither a manufacturer's
+claim nor the existence of a listing establishes local approval.
+
+The [Lean evaluator](AlternativeApproval.lean) requires the recorded findings
+on suitability, intent and equivalence. It cannot waive another check.
+An approval in a different jurisdiction or for a different use needs its own
+evidence. An unresolved statewide ruling remains outside this check.

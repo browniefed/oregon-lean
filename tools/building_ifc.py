@@ -2778,6 +2778,39 @@ INSPECTION_PROFILES = {
             ),
         ),
     ],
+    "alternativeApproval": [
+        (
+            (
+                "IfcBuilding",
+            ),
+            "OregonAlternativeApproval",
+            (
+                "altMechanical",
+                "altStructural",
+                "altResidential",
+            ),
+            (
+                "Alternative",
+                "RulingUnresolved",
+                "Prohibited",
+                "AuthorityConfirmed",
+                "SameUse",
+                "Satisfactory",
+                "CodeIntent",
+                "Quality",
+                "Strength",
+                "Effectiveness",
+                "FireResistance",
+                "Durability",
+                "Safety",
+            ),
+            (
+                "CodeEdition",
+                "Decision",
+            ),
+            (),
+        ),
+    ],
     "outdoorSupport": [
         (
             ("IfcCondenser", "IfcUnitaryEquipment", "IfcChiller"),
@@ -3544,6 +3577,14 @@ def profile_records(entries, products, confirmed, key):
                 f"select distinct {message} checks",
             )
             rules = checks
+        if key == "alternativeApproval":
+            proposal = {
+                "2025 OMSC": "altMechanical",
+                "2025 OSSC": "altStructural",
+                "2023 ORSC": "altResidential",
+            }.get(a.get("edition"))
+            require(proposal in rules, "select the discipline and edition of the alternative")
+            rules = (proposal,)
         if key == "fixtureEfficiency":
             targets = {
                 "WASHHANDBASIN": ("lavatory", "lavatoryRate26"),

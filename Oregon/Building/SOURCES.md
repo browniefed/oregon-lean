@@ -357,3 +357,10 @@ with the integrated edition. Page 2 supports the assembly classification and
 emergency responder communications checks. Page 3 supports the individual
 fireproofing and weld inspection checks. Verify struck entries against the
 rendered tables, especially the inspection frequency columns.
+
+### Alternative products and agencies
+
+[Interpretation 94-05](https://www.oregon.gov/bcd/codes-stand/Documents/interp-94-05-productapprovals.pdf)
+(record 73, page 1) identifies the decision maker and equivalence findings.
+Use the listed code editions. Recheck later residential editions and any
+separate ruling under ORS 455.060.
