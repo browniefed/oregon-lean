@@ -271,6 +271,20 @@ applying those mechanical checks. An empty list says nothing about
 whether a requirement applies. To regenerate the index from the matching agency list
 cache, run `python3 tools/building_supplements.py --write`.
 
+For the City of Portland, search the separate [building official
+determination index](audit/portland-determinations.csv) offline.
+
+```json
+{"action":"portlandDeterminations","search":"19-08 dryer"}
+```
+
+Omit `search` to list all 37 entries. Each term must occur in the identifier
+or topic. The result includes local source links, PDF hashes and
+`experimentalChecks` matched by both PDF URL and hash. An empty check list
+leaves that determination for review. Verify local applicability even
+when checks are available. Use the exact selector in `buildingInventory`
+to find its IFC examples.
+
 When `mechanicalRecord.lpGas` is true, the three recorded gas-test checks
 require `firstStageConfirmed` and `lpSegment` in that record. Use
 `upstream`, `regulator`, `downstream` or `mixed`. The public report and

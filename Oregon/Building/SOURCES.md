@@ -743,3 +743,18 @@ garage exception. The checks use the dimensional criteria on page 1 for
 a reviewed 2025 OSSC permit. Confirm continued applicability, the relevant
 head edge and any required city or fire approvals. Keep accessible route
 and vehicle clearance reviews separate.
+
+### Portland determination index
+
+The [local register](../../audit/portland-determinations.csv) covers the
+37 unique identifiers on [Portland's Building Official Determinations
+page](https://www.portland.gov/ppd/code-policy/building-official-determinations).
+Search with `portlandDeterminations`. City determinations can describe
+optional arrangements and can predate the project code edition. A source
+match identifies the reviewed document only.
+
+Run `python tools/portland_determinations.py` to verify the cached listing,
+detail pages and PDF identities against the register. Use `--fetch` to
+populate missing private files. Check changes independently before
+updating the snapshot hash. Only metadata and original check logic belong
+in the public index and rules.
