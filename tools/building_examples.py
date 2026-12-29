@@ -52,6 +52,18 @@ def _cases():
     yield from residential_examples.cases(load)
     yield from manufactured_examples.cases(load, _properties)
 
+    m, a = load("lift-power")
+    _properties(
+        m,
+        100,
+        RemoteProvision=True,
+        OpensBeforeWater=False,
+        AutoCloseProvision=True,
+        ManualRestoreOnly=False,
+    )
+    _properties(m, 200, ClassA=False)
+    yield "lift-control-conflict", m, a
+
     m, a = load("lift-disconnect")
     m[27].Coordinates = [1350.0, 150.0, 1200.0]
     m[47].Coordinates = [2400.0, 4050.0, 1000.0]

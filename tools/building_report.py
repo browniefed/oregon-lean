@@ -4,6 +4,11 @@ import csv
 from pathlib import Path
 
 ADVICE = {
+    "liftPowerGfci": "Verify the location and sump exception, then provide a listed receptacle of the required protection class.",
+    "liftPowerRemote": "Have a qualified designer remove the conflicting control and verify local operation.",
+    "liftPowerOpening": "Verify the elevator, sprinkler locations, timing and fire alarm review before relying on the sequence.",
+    "liftPowerAutoClose": "Remove automatic closing from the design and document the verified operating sequence.",
+    "liftPowerRestore": "Require a manual restoration step and verify the sequence for all supply paths.",
     "liftDisconnectDoor": "Relocate the first or only disconnect closer to the open side and verify access.",
     "liftDisconnectGroup": "Place the disconnects together and recheck the first device at the door.",
     "liftDisconnectControl": "Locate the disconnect in the reviewed control area and verify access.",
@@ -351,6 +356,11 @@ ADVICE = {
 # Written for a recipient who can consult the cited edition separately.
 # No interpolation of measurements, private reasons, limits or source excerpts.
 ISSUE = {
+    "liftPowerGfci": "The receptacle record does not establish the required listed ground fault protection.",
+    "liftPowerRemote": "A remote control provision is recorded outside the sprinkler sequence.",
+    "liftPowerOpening": "The sprinkler sequence needs a separate fire alarm determination.",
+    "liftPowerAutoClose": "An automatic closing provision is recorded.",
+    "liftPowerRestore": "The reviewed sequence allows power to return without manual intervention.",
     "liftDisconnectDoor": "The disconnect edge is too far from the verified door opening.",
     "liftDisconnectGroup": "The reviewed group has separated disconnects.",
     "liftDisconnectControl": "The disconnect lies outside the designated control area.",
@@ -1351,6 +1361,15 @@ def explain(finding, item, sources, facts):
     ):
         result["why"] = failure_reason(rule, spec) if failed else finding["reason"]
         result.update(spec["liftDisconnect"])
+    elif rule in (
+        "liftPowerGfci",
+        "liftPowerRemote",
+        "liftPowerOpening",
+        "liftPowerAutoClose",
+        "liftPowerRestore",
+    ):
+        result["why"] = failure_reason(rule, spec) if failed else finding["reason"]
+        result.update(spec["liftPower"])
     elif rule in (
         "mdDuctListing",
         "mdDuctInsulation",

@@ -509,6 +509,11 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | liftDisconnectSight | 2026 OESC | Reviewed sight from the platform lift disconnect to the lift or controller | determination |
 | liftDisconnectRunway | 2026 OESC | Exclusion of the platform lift disconnect from the runway enclosure | determination |
 | liftDisconnectSwing | 2026 OESC | Inward machine room door arc against established working spaces | determination |
+| liftPowerGfci | 2026 OESC | Reviewed receptacle protection in a qualifying location at the specified ratings | determination |
+| liftPowerRemote | 2026 OESC | Absence of unpermitted remote operating provisions at the disconnect | determination |
+| liftPowerOpening | 2026 OESC | Reviewed sprinkler opening sequence for the affected elevator | determination |
+| liftPowerAutoClose | 2026 OESC | Absence of an automatic closing provision for the disconnect | determination |
+| liftPowerRestore | 2026 OESC | Manual restoration of power following disconnect operation | determination |
 | mdDuctListing | 2010 OMDISC | Underfloor HVAC duct product listing | determination |
 | mdDuctInsulation | 2010 OMDISC | Insulation rating of manufactured dwelling duct material | determination |
 | mdDuctVapor | 2010 OMDISC | Permeance rating of the duct vapor retarder | determination |

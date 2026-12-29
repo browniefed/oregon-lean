@@ -43,6 +43,11 @@ electrical,liftDisconnectGroup,lift-disconnect.json,extra/remote-disconnects.jso
 electrical,liftDisconnectRunway,lift-disconnect.json,extra/remote-disconnects.json,,,extra/remote-disconnects.json lift-disconnect.json
 electrical,liftDisconnectSight,lift-disconnect.json,extra/remote-disconnects.json,,,extra/remote-disconnects.json lift-disconnect.json
 electrical,liftDisconnectSwing,lift-disconnect.json,extra/remote-disconnects.json,,,extra/remote-disconnects.json lift-disconnect.json
+electrical,liftPowerAutoClose,lift-power.json,extra/lift-control-conflict.json,,,
+electrical,liftPowerGfci,lift-power.json,extra/lift-control-conflict.json,,,
+electrical,liftPowerOpening,lift-power.json,,extra/lift-control-conflict.json,,
+electrical,liftPowerRemote,lift-power.json,extra/lift-control-conflict.json,,,
+electrical,liftPowerRestore,lift-power.json,extra/lift-control-conflict.json,,,
 electrical,lightingService,extra/unlocked-vault.json,electrical.high-voltage.json,,,
 electrical,limitedLong,special.json,extra/tight-crawl-hatch.json,,,
 electrical,limitedShort,special.json,extra/tight-crawl-hatch.json,,,

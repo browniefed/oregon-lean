@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "sha256": "1d3bb9bdcac46af3f9ed9ad26374fad38fc308f91bbaea39809a1ac98bd7c5c4",
+  "coverageConfirmed": true,
+  "liftPowerReviews": {
+    "0000000000000000000020": {
+      "recordRef": "PRIVATE-20",
+      "source": "PRIVATE-POWER",
+      "recordConfirmed": true,
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "edition": "2026 OESC"
+    },
+    "0000000000000000000030": {
+      "recordRef": "PRIVATE-30",
+      "source": "PRIVATE-POWER",
+      "recordConfirmed": true,
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "edition": "2026 OESC"
+    }
+  }
+}

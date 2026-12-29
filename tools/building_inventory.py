@@ -600,6 +600,8 @@ def inventory(request):
                     }
                 elif name == "BCD 26oesc-table1-E" and identifier in (
                     "620.6",
+                    "620.7(A)",
+                    "620.51(B)",
                     "620.51(C)",
                     "620.51(C)(4)",
                 ):
@@ -607,7 +609,7 @@ def inventory(request):
                     matched = [
                         row
                         for row in checks
-                        if row["rule"].startswith("liftDisconnect")
+                        if row["rule"].startswith(("liftDisconnect", "liftPower"))
                         and row["provision"] == identifier
                     ]
                     topics[len(index)] = {

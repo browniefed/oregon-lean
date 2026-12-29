@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 353 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 358 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and five additional checks on supplied facts. | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -149,8 +149,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-69 stored models with 80 manifests and 62 generated models. Each of the
-353 rules reaches at least one `conditionMet` or `conditionFailed`
+70 stored models with 81 manifests and 63 generated models. Each of the
+358 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Some examples rely on inspection records, product
 ratings and reviewer assertions. This audit measures execution of the
 registered rules. It cannot measure the percentage of each code covered,
@@ -562,6 +562,32 @@ For §110.34(D), add IfcBoolean `MaintenanceSafe` from the assessment of
 exposure to live parts and other equipment during lighting service.
 The records represent human findings. IFC geometry cannot prove control
 behavior, ongoing lock use or maintenance safety.
+
+### Elevator receptacles and power control
+
+The [property example](../../tools/fixtures/building/lift-power.ifc)
+and [manifest](../../tools/fixtures/building/lift-power.json) cover five
+checks under [Oregon Table 1-E §§620.7(A) and 620.51(B)](https://www.oregon.gov/bcd/codes-stand/Documents/26oesc-table1-E.pdf#page=17).
+Supply `liftPowerReviews` keyed by the product GlobalId and matching
+`RecordRef`. Only the named occurrence sets and typed fields are accepted.
+Use `liftPowerReview` for direct JSON facts.
+
+* An IfcOutlet of type POWEROUTLET takes `OregonLiftReceptacle`. Confirm
+  the rating, location, listing and device protection class. Review sump
+  pump status and whether this is the single additional receptacle before
+  invoking that exception. An ordinary car and unamended room provisions
+  need further review.
+* An IfcSwitchingDevice of type SWITCHDISCONNECTOR takes
+  `OregonLiftOperation`. Record other remote controls separately from
+  sprinkler opening. The opening check requires independent confirmation
+  of the adopted fire alarm provisions and the verified sequence. Unresolved
+  sprinkler eligibility needs review. Automatic closing and manual
+  restoration have separate findings.
+
+These IFC properties are signed-off design inputs. They do not establish
+the actual operation of equipment, a product listing or NFPA 72 compliance.
+The `lift-control-conflict` variation tests contrary control and listing
+evidence.
 
 ### Lift disconnects
 

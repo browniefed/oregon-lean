@@ -1255,6 +1255,107 @@ class Building(unittest.TestCase):
             {case["rule"] for case in cases},
         )
 
+    def test_lift_power(self):
+        cases = []
+        outside = "inapplicable"
+
+        def check(kind, state, **changes):
+            r = {
+                "recordRef": "PRIVATE",
+                "recordConfirmed": True,
+                "receptacleConfirmed": True,
+                "ratedVolts": 125,
+                "ratedAmps": 15,
+                "singlePhase": True,
+                "location": "pit",
+                "locationConfirmed": True,
+                "sumpPump": False,
+                "gfciType": True,
+                "listed": True,
+                "classA": True,
+                "disconnectConfirmed": True,
+                "remoteProvision": False,
+                "sprinklerOpening": True,
+                "sprinklersInstalled": True,
+                "servesElevator": True,
+                "fireAlarmConfirmed": True,
+                "opensBeforeWater": True,
+                "autoCloseProvision": False,
+                "manualRestoreOnly": True,
+                **changes,
+            }
+            cases.append(
+                (
+                    {
+                        "rule": "liftPower" + kind,
+                        "edition": "2026 OESC",
+                        "unit": "determination",
+                        "liftPowerReview": r,
+                        "scopeConfirmed": True,
+                        "coverageConfirmed": True,
+                        "exceptionsCleared": True,
+                        "subject": "PRIVATE",
+                        "evidenceRef": "PRIVATE",
+                    },
+                    state,
+                )
+            )
+
+        for kind in ("Gfci", "Remote", "Opening", "AutoClose", "Restore"):
+            check(kind, MET)
+            check(kind, MISSING, recordConfirmed=False)
+        check("Gfci", FAIL, listed=False, ratedAmps=20)
+        check("Gfci", outside, ratedAmps=30)
+        check(
+            "Gfci",
+            outside,
+            sumpPump=True,
+            singleReceptacle=True,
+            additionalToRequired=True,
+            listed=False,
+        )
+        check("Gfci", MISSING, sumpPump=True, gfciType=False)
+        check(
+            "Gfci",
+            FAIL,
+            sumpPump=True,
+            singleReceptacle=False,
+            additionalToRequired=True,
+            gfciType=False,
+        )
+        check("Gfci", REVIEW, location="car")
+        check("Gfci", REVIEW, location="machineRoom")
+        check("Gfci", MISSING, locationConfirmed=False)
+        check("Remote", FAIL, remoteProvision=True)
+        check("Opening", REVIEW, opensBeforeWater=False)
+        check("Opening", REVIEW, fireAlarmConfirmed=False)
+        check("Opening", outside, sprinklerOpening=False)
+        check("Opening", MISSING, fireAlarmConfirmed=None)
+        check("AutoClose", FAIL, autoCloseProvision=True)
+        check("Restore", FAIL, manualRestoreOnly=False)
+        report = query({"action": "buildingReport", "facts": [f for f, _ in cases]})
+        self.assertNotIn("PRIVATE", json.dumps(report))
+        self.assertEqual(
+            [r["status"] for r in report["findings"]], [s for _, s in cases]
+        )
+        self.assertEqual(report["findings"][0]["ratedVolts"], 125)
+        rows = query(
+            {
+                "action": "buildingInventory",
+                "discipline": "electrical",
+                "prefix": "620.",
+            }
+        )["locators"]
+        self.assertEqual(
+            {
+                k
+                for row in rows
+                for k in row.get("rules", [])
+                if k.startswith("liftPower")
+            },
+            {f["rule"] for f, _ in cases},
+        )
+
     def test_lift_disconnect(self):
         cases = []
 
@@ -1347,7 +1448,12 @@ class Building(unittest.TestCase):
             }
         )["locators"]
         self.assertEqual(
-            {k for row in rows for k in row.get("rules", [])},
+            {
+                k
+                for row in rows
+                for k in row.get("rules", [])
+                if k.startswith("liftDisconnect")
+            },
             {f["rule"] for f, _ in cases},
         )
 
@@ -7436,7 +7542,7 @@ class Building(unittest.TestCase):
             registry = [
                 row for row in csv.DictReader(f) if row["status"] == "experimental"
             ]
-        self.assertEqual(len(registry), 353)
+        self.assertEqual(len(registry), 358)
         self.assertEqual(set(ADVICE), {r["rule"] for r in registry})
         examples = [{"rule": row["rule"], "subject": "inventory"} for row in registry]
         result = query({"action": "building", "facts": examples})
@@ -11177,6 +11283,39 @@ END-""",
         groups["400".zfill(22)]["errors"]["seamUm"] = 200
         check(15, REVIEW)
         self.assertEqual(statuses(cases), expected)
+
+    def test_ifc_lift_power(self):
+        path = DATA / "lift-power.ifc"
+        self.manifest = json.loads(path.with_suffix(".json").read_text())
+        src = path.read_text()
+        result = review(path, self.manifest, findings_only=True)
+        self.assertNotIn("PRIVATE", json.dumps(result))
+        self.assertEqual([row["status"] for row in result["findings"]], [MET] * 5)
+        cases = []
+
+        def check(old, new, index, state):
+            self.assertIn(old, src)
+            fs, _ = self.changed(src.replace(old, new))
+            cases.append((fs[index], state))
+
+        check(".POWEROUTLET.", ".DATAOUTLET.", 4, MISSING)
+        check("IFCINTEGER(125)", "IFCINTEGER(120)", 4, "inapplicable")
+        check("IFCINTEGER(125)", "IFCLABEL('125')", 4, MISSING)
+        check("'ClassA',$,IFCBOOLEAN(.T.)", "'ClassA',$,IFCBOOLEAN(.F.)", 4, FAIL)
+        check(
+            "'FireAlarmConfirmed',$,IFCBOOLEAN(.T.)",
+            "'FireAlarmConfirmed',$,IFCBOOLEAN(.F.)",
+            1,
+            REVIEW,
+        )
+        check(
+            "'ManualRestoreOnly',$,IFCBOOLEAN(.T.)",
+            "'ManualRestoreOnly',$,IFCBOOLEAN(.F.)",
+            3,
+            FAIL,
+        )
+        check("PRIVATE-20", "UNVERIFIED", 2, MISSING)
+        self.assertEqual(statuses([f for f, _ in cases]), [s for _, s in cases])
 
     def test_ifc_lift_disconnect(self):
         path = DATA / "lift-disconnect.ifc"

@@ -2302,6 +2302,91 @@ def duct_survey(group, a, products, scale, context, trace):
     return survey
 
 
+LIFT_POWER_PROFILES = {
+    "IfcOutlet": (
+        "POWEROUTLET",
+        "OregonLiftReceptacle",
+        ("Gfci",),
+        {
+            "RatedVolts": "IfcInteger",
+            "RatedAmps": "IfcInteger",
+            "Location": "IfcLabel",
+            **dict.fromkeys(
+                (
+                    "ReceptacleConfirmed",
+                    "SinglePhase",
+                    "LocationConfirmed",
+                    "SumpPump",
+                    "SingleReceptacle",
+                    "AdditionalToRequired",
+                    "GfciType",
+                    "Listed",
+                    "ClassA",
+                ),
+                "IfcBoolean",
+            ),
+        },
+    ),
+    "IfcSwitchingDevice": (
+        "SWITCHDISCONNECTOR",
+        "OregonLiftOperation",
+        ("Remote", "Opening", "AutoClose", "Restore"),
+        dict.fromkeys(
+            (
+                "DisconnectConfirmed",
+                "RemoteProvision",
+                "SprinklerOpening",
+                "SprinklersInstalled",
+                "ServesElevator",
+                "OpensBeforeWater",
+                "FireAlarmConfirmed",
+                "AutoCloseProvision",
+                "ManualRestoreOnly",
+            ),
+            "IfcBoolean",
+        ),
+    ),
+}
+
+
+def lift_power_reviews(entries, products, confirmed):
+    require(
+        isinstance(entries, dict) and set(entries) <= products.keys(),
+        "unknown lift power product",
+    )
+    facts, details = [], {}
+    for guid, a in sorted(entries.items()):
+        product = products[guid]
+        require(
+            isinstance(a, dict) and product.is_a() in LIFT_POWER_PROFILES,
+            "identify an outlet or disconnect",
+        )
+        predefined, pset, kinds, types = LIFT_POWER_PROFILES[product.is_a()]
+        trace = details[guid] = {}
+        try:
+            require(
+                product.PredefinedType == predefined, "verify the power device type"
+            )
+            record, _ = inspection_record(product, pset, a["recordRef"], types, trace)
+        except (TypeError, ValueError, KeyError, AttributeError, IndexError) as exc:
+            trace["problem"] = str(exc)
+            record = {}
+        record.update(
+            recordRef=a.get("recordRef"), recordConfirmed=a.get("recordConfirmed")
+        )
+        for kind in kinds:
+            fact = base_fact(
+                a,
+                guid,
+                "liftPower" + kind,
+                "determination",
+                confirmed and "problem" not in trace,
+            )
+            fact["liftPowerReview"] = record
+            facts.append(fact)
+    return facts, details
+
+
 def fixture_settings(entries, products, boxes, surveyed):
     if __package__:
         from .fixture_setting_ifc import measure as measure_setting
@@ -9131,6 +9216,7 @@ def extract(path, assertions):
         or assertions.get("homeLightReviews")
         or assertions.get("heatMeasureReviews")
         or assertions.get("elevatorPits")
+        or assertions.get("liftPowerReviews")
         or assertions.get("liftDisconnects")
         or assertions.get("fixtureSettings")
         or assertions.get("adaDoors")
@@ -9361,6 +9447,10 @@ def extract(path, assertions):
             assertions["elevatorPits"], by_id, boxes, scale, context, surveyed
         )
         facts.extend(pit_guard_facts)
+    power_facts, power_details = lift_power_reviews(
+        assertions.get("liftPowerReviews", {}), by_id, confirmed
+    )
+    facts.extend(power_facts)
     lift_details = {}
     if assertions.get("liftDisconnects"):
         if __package__:
@@ -9629,6 +9719,7 @@ def extract(path, assertions):
         "homeLightReviews": home_light_details,
         "heatMeasureReviews": heat_measure_details,
         "elevatorPits": pit_guard_details,
+        "liftPowerReviews": power_details,
         "liftDisconnects": lift_details,
         "fixtureSettings": setting_details,
         "adaDoors": door_details,
