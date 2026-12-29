@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 968 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 994 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and [IFC examples for each registered check](#ifc-examples-by-rule). | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -198,8 +198,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-173 stored models with 186 manifests and 120 generated models. Each of the
-968 rules reaches at least one `conditionMet` or `conditionFailed`
+175 stored models with 188 manifests and 120 generated models. Each of the
+994 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad`, `liftPowerOpening`, `accessAffected`,
 `accessElevatorRequired` and `osscAssemblyPrimary`. For these triggers,
@@ -6474,3 +6474,51 @@ air under selected parts of M1503. Start with the
   uncertainties in the same units. Establish capacity independently of
   the operating flow. The reviewer confirms approximate balance, damper
   qualification, duct construction and installation from project records.
+
+### 2023 residential duct installation
+
+The [above-ground checks](DuctInstallation.lean) screen selected M1601.4
+conditions and the M1603.1 referral. See the [model](../../tools/fixtures/building/duct-installation.ifc)
+and [sidecar](../../tools/fixtures/building/duct-installation.json).
+Use separate untyped RIGIDSEGMENT IfcDuctSegment occurrences for
+above-ground and underground work. Each needs its own occurrence record
+with a matching RecordRef and the applicable review confirmations.
+
+- Key `ductInstallationReviews` by the duct. The `group` is one IfcGroup
+  with ObjectType DuctInstallation, directly assigning the run, all
+  `supports` and the `earth` surface if present. List supports by GlobalId.
+  Use an empty list for no supports and null for no earth survey.
+- The [adapter](../../tools/duct_installation_ifc.py) uses exact rectangular
+  boxes with the horizontal run along world X. USERDEFINED IfcDiscreteAccessory
+  contact patches span the run across Y and touch its lower face. Use
+  DuctStrap or DuctWire as ObjectType. Model level earth under the entire
+  duct as a USERDEFINED IfcBuildingElementProxy of ObjectType EarthSurface.
+  Set `positionErrorUm` per box and confirm `layoutConfirmed` after reviewing
+  actual contact, completeness and orientation. Mixed supports, bends,
+  uneven terrain and hanger end conditions need separate review.
+- Lean compares the largest adjacent centre spacing, smallest strap width
+  and vertical earth gap with the selected US or SI limits. One support
+  cannot establish an interval. Record the material, alternate approval
+  route and gauge separately on OregonDuctInstallation. Set
+  ApprovedCoverBetween only for approved groundcover under the run.
+- Record metal sealing tape and its use exclusively at replaceable equipment
+  connections separately from tape-only transitions. Verify fastening,
+  sealing products and listed or fabricated duct support standards on site.
+  LocationVerified, FloodCompliance and MechanicalProtectionVerified
+  document separate reviews of N1105.3, R322.1.6 and OMSC 607. Apply
+  BeyondResidentialScope only to the rated penetrations referred to OMSC
+  by M1603.1. These flags do not evaluate those referenced provisions.
+
+The [underground checks](BuriedDuct.lean) use the
+[model](../../tools/fixtures/building/buried-duct.ifc) and
+[manifest](../../tools/fixtures/building/buried-duct.json) for M1601.1.2.
+Key `buriedDuctReviews` by the run and record the evidence on
+OregonBuriedDuct. Material is concrete, clay, metal, plastic or other.
+Record PlasticFittings separately on nonplastic runs. DesignTemperature
+is a nonnegative reading in thousandths of °F (US) or °C (SI).
+ConcreteThicknessUm is the minimum verified thickness of the complete
+enclosure. Report uncertainties in the same units. Verify protection
+approval, the applicable installation instructions, drainage, materials
+and records of sealing, securing and testing before cover independently.
+This adapter extracts those inspection records from the IFC. Geometry
+alone cannot establish the construction sequence or product approvals.

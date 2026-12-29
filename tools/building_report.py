@@ -488,6 +488,32 @@ ADVICE = {
     "cookingExhaustMakeup": "Design and document a makeup air path for the system capacity.",
     "cookingExhaustBalance": "Reconcile the design flows and verify the installed balance.",
     "cookingExhaustMakeupDamper": "Document a damper meeting M1503.6.2 and verify the installation.",
+    "ductInstallationFastening": "Secure each connection using the applicable construction standard and reinspect.",
+    "ductInstallationSealing": "Seal the affected joints and seams with a compatible permitted system.",
+    "ductInstallationTape": "Use a permitted seal at metal joints and verify the replacement connection exception separately.",
+    "ductInstallationSpacing": "Reduce the unsupported interval or obtain review of an alternative support method.",
+    "ductInstallationStrap": "Provide wider qualifying metal straps and confirm the narrowest bearing width.",
+    "ductInstallationGauge": "Verify 18-gauge metal straps or document an approved alternative.",
+    "ductInstallationWire": "Provide galvanized 12-gauge support wire or an approved alternative.",
+    "ductInstallationFactory": "Match supports to the UL 181 listed duct instructions and record the installation.",
+    "ductInstallationFibrous": "Reconcile supports with the applicable SMACNA or NAIMA fiberglass construction standard.",
+    "ductInstallationWeather": "Protect outdoor ductwork against exposure and verify the installed system.",
+    "ductInstallationFireblock": "Revise the covering detail at the wall or floor and recheck fireblocking.",
+    "ductInstallationEarth": "Increase the clear gap and verify whether approved groundcover qualifies for the reduced limit.",
+    "ductInstallationFlood": "Coordinate the duct elevation or protection with the administrator and recheck R322.1.6.",
+    "ductInstallationEnvelope": "Move the duct inside the envelope or verify a qualifying N1105.3 exception.",
+    "ductInstallationProtection": "Review the penetration under OMSC 607 where R302.4 does not govern and revise the detail.",
+    "buriedDuctMaterial": "Specify an approved underground duct material and document its acceptance.",
+    "buriedDuctPlasticHeat": "Reduce the design temperature or select another approved system.",
+    "buriedDuctCorrosion": "Obtain approval for corrosion protection or provide full concrete encasement with adequate cover.",
+    "buriedDuctInstructions": "Reconcile construction with the applicable duct or coating instructions and reinspect.",
+    "buriedDuctPlasticClass": "Verify cell class 12454-B under the specified ASTM route and replace unsuitable material.",
+    "buriedDuctPlasticLoading": "Review ASTM D2412 evidence and provide a suitable product.",
+    "buriedDuctDrainSlope": "Correct the slope and verify drainage along the run.",
+    "buriedDuctDrainAccess": "Provide access to the drainage point and document its location.",
+    "buriedDuctSealed": "Arrange inspection of the concealed work and verify sealing before cover.",
+    "buriedDuctSecured": "Review the buried work with the inspector and verify fastening before cover.",
+    "buriedDuctTested": "Coordinate remedial testing with the inspector and document the sequence.",
     "homeOutdoorSupport": "Provide a suitable foundation or pad. Verify grade clearance, support capacity and installation instructions.",
     "homeOutdoorAttachment": "Check the installed model and revision, then correct the support and fastening to match its installation instructions.",
     "hpwhInstructions": "Correct the drain installation against the instructions for the installed water heater.",
@@ -1450,6 +1476,32 @@ ISSUE = {
     "cookingExhaustMakeup": "The system exceeds the makeup air trigger and lacks a supply.",
     "cookingExhaustBalance": "The reviewed makeup air rate does not approximately balance the exhaust.",
     "cookingExhaustMakeupDamper": "The makeup system lacks a qualifying damper.",
+    "ductInstallationFastening": "Duct joint fastening is deficient.",
+    "ductInstallationSealing": "A duct connection lacks an adequate seal.",
+    "ductInstallationTape": "A metal duct connection relies on restricted tape use.",
+    "ductInstallationSpacing": "Surveyed metal duct supports are too far apart.",
+    "ductInstallationStrap": "A support strap is too narrow.",
+    "ductInstallationGauge": "A support strap misses the required gauge.",
+    "ductInstallationWire": "The support wire specification is deficient.",
+    "ductInstallationFactory": "A listed factory duct has incorrect support.",
+    "ductInstallationFibrous": "Fiberglass duct supports miss the reviewed standard.",
+    "ductInstallationWeather": "Outdoor duct protection is deficient.",
+    "ductInstallationFireblock": "A duct covering crosses a fireblocked assembly.",
+    "ductInstallationEarth": "The surveyed duct is too close to earth.",
+    "ductInstallationFlood": "The flood protection review identified a deficiency.",
+    "ductInstallationEnvelope": "A supply or return run fails the location review.",
+    "ductInstallationProtection": "Protection at a rated assembly fails the referenced review.",
+    "buriedDuctMaterial": "The underground duct lacks a qualifying approved material.",
+    "buriedDuctPlasticHeat": "The design temperature exceeds the plastic system limit.",
+    "buriedDuctCorrosion": "The buried metal lacks qualifying corrosion protection.",
+    "buriedDuctInstructions": "The surveyed installation conflicts with the product instructions.",
+    "buriedDuctPlasticClass": "Plastic material classification is deficient.",
+    "buriedDuctPlasticLoading": "Required external loading properties are deficient.",
+    "buriedDuctDrainSlope": "The duct lacks fall to drainage.",
+    "buriedDuctDrainAccess": "The drainage point lacks access.",
+    "buriedDuctSealed": "The duct lacked a seal before cover.",
+    "buriedDuctSecured": "The duct was unsecured before cover.",
+    "buriedDuctTested": "The required test did not precede cover.",
     "homeOutdoorSupport": "The inspected outdoor equipment lacks a supporting foundation or pad.",
     "homeOutdoorAttachment": "The inspected installation lacks the required support or fastening.",
     "hpwhInstructions": "The general condensate installation differs from the reviewed instructions.",
@@ -3037,6 +3089,12 @@ def explain(finding, item, sources, facts):
     elif "cookingExhaust" in spec:
         result["why"] = finding["reason"]
         result.update(spec["cookingExhaust"])
+    elif "ductInstallation" in spec:
+        result["why"] = finding["reason"]
+        result.update(spec["ductInstallation"])
+    elif "buriedDuct" in spec:
+        result["why"] = finding["reason"]
+        result.update(spec["buriedDuct"])
     elif rule in ("homeOutdoorSupport", "homeOutdoorAttachment"):
         result["why"] = finding["reason"]
     elif rule in (

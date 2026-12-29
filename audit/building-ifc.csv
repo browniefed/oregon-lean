@@ -696,6 +696,17 @@ residential,airWalls26,air-barrier26.json,air-barrier26.json,,,air-barrier26.jso
 residential,altResidential,alternative-approval.json,alternative-approval.json,,,
 residential,backupEvent26,backup26.json,backup26.json,,,
 residential,backupLockout26,backup26.json,backup26.json,,,
+residential,buriedDuctCorrosion,buried-duct.json,buried-duct.json,,,buried-duct.json
+residential,buriedDuctDrainAccess,buried-duct.json,buried-duct.json,,,
+residential,buriedDuctDrainSlope,buried-duct.json,buried-duct.json,,,
+residential,buriedDuctInstructions,buried-duct.json,buried-duct.json,,,buried-duct.json
+residential,buriedDuctMaterial,buried-duct.json,buried-duct.json,,,
+residential,buriedDuctPlasticClass,buried-duct.json,buried-duct.json,,,buried-duct.json
+residential,buriedDuctPlasticHeat,buried-duct.json,buried-duct.json,,,buried-duct.json
+residential,buriedDuctPlasticLoading,buried-duct.json,buried-duct.json,,,buried-duct.json
+residential,buriedDuctSealed,buried-duct.json,buried-duct.json,,,
+residential,buriedDuctSecured,buried-duct.json,buried-duct.json,,,
+residential,buriedDuctTested,buried-duct.json,buried-duct.json,,,
 residential,combustionMeasure23,heat-measures.2023.json,heat-measures.2023.json,,,heat-measures.2023.json
 residential,combustionMeasure26,heat-measures.json,heat-measures.json,,,heat-measures.json
 residential,cookingExhaustAirtight,cooking-exhaust.json,cooking-exhaust.json,,,cooking-exhaust.json
@@ -745,6 +756,21 @@ residential,ductDepthMarkers,extra/duct-routes.json,ducts.json,,,
 residential,ductDepthMarkers26,extra/duct-routes26.json,ducts26.json,,,
 residential,ductFill,ducts.json extra/duct-routes.json,ducts.json extra/duct-routes.json,,,
 residential,ductFill26,ducts26.json extra/duct-routes26.json,ducts26.json extra/duct-routes26.json,,,
+residential,ductInstallationEarth,duct-installation.json,duct-installation.json,,,
+residential,ductInstallationEnvelope,duct-installation.json,duct-installation.json,,,
+residential,ductInstallationFactory,duct-installation.json,duct-installation.json,,,duct-installation.json
+residential,ductInstallationFastening,duct-installation.json,duct-installation.json,,,
+residential,ductInstallationFibrous,duct-installation.json,duct-installation.json,,,duct-installation.json
+residential,ductInstallationFireblock,duct-installation.json,duct-installation.json,,,
+residential,ductInstallationFlood,duct-installation.json,duct-installation.json,,,
+residential,ductInstallationGauge,duct-installation.json,duct-installation.json,,,duct-installation.json
+residential,ductInstallationProtection,duct-installation.json,duct-installation.json,,,
+residential,ductInstallationSealing,duct-installation.json,duct-installation.json,,,
+residential,ductInstallationSpacing,duct-installation.json,duct-installation.json,,,duct-installation.json
+residential,ductInstallationStrap,duct-installation.json,duct-installation.json,,,duct-installation.json
+residential,ductInstallationTape,duct-installation.json,duct-installation.json,,,
+residential,ductInstallationWeather,duct-installation.json,duct-installation.json,,,
+residential,ductInstallationWire,duct-installation.json,duct-installation.json,,,duct-installation.json
 residential,ductLeakage26,ducts26.json extra/duct-routes26.json,ducts26.json extra/duct-routes26.json,extra/duct-routes26.json,,
 residential,ductMeasures,ducts.json extra/duct-routes.json,ducts.json extra/duct-routes.json,,,
 residential,ductMeasures26,ducts26.json extra/duct-routes26.json,ducts26.json extra/duct-routes26.json,,,

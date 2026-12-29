@@ -1233,7 +1233,7 @@ def inventory(request):
             if rules:
                 found.add(key)
             gap = "Check the marked changes, later corrections and applicability against the integrated edition."
-            if rules and identifier.startswith("M15"):
+            if rules and identifier.startswith(("M15", "M16")):
                 gap = " ".join(dict.fromkeys(
                     check["next"] for check in checks if check["rule"] in rules
                 ))

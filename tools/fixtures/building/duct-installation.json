@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "sha256": "0537418049c26983888eec15e143cc07935cd7e2a7729a1960ee0827621c6f21",
+  "coverageConfirmed": true,
+  "ductInstallationReviews": {
+    "0000000000000000000029": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-SUPPORT-0",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "group": "0000000000000000000062",
+      "supports": [
+        "0000000000000000000037",
+        "0000000000000000000045",
+        "0000000000000000000053"
+      ],
+      "earth": "0000000000000000000061",
+      "layoutConfirmed": true,
+      "positionErrorUm": 10
+    },
+    "0000000000000000000098": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-SUPPORT-1",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "group": "0000000000000000000131",
+      "supports": [
+        "0000000000000000000106",
+        "0000000000000000000114",
+        "0000000000000000000122"
+      ],
+      "earth": "0000000000000000000130",
+      "layoutConfirmed": true,
+      "positionErrorUm": 10
+    },
+    "0000000000000000000167": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-SUPPORT-2",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "group": "0000000000000000000200",
+      "supports": [
+        "0000000000000000000175",
+        "0000000000000000000183",
+        "0000000000000000000191"
+      ],
+      "earth": "0000000000000000000199",
+      "layoutConfirmed": true,
+      "positionErrorUm": 10
+    },
+    "0000000000000000000237": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-SUPPORT-3",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "group": "0000000000000000000270",
+      "supports": [
+        "0000000000000000000245",
+        "0000000000000000000253",
+        "0000000000000000000261"
+      ],
+      "earth": "0000000000000000000269",
+      "layoutConfirmed": true,
+      "positionErrorUm": 10
+    },
+    "0000000000000000000307": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-SUPPORT-4",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "group": "0000000000000000000316",
+      "supports": [],
+      "earth": "0000000000000000000315",
+      "layoutConfirmed": true,
+      "positionErrorUm": 10
+    },
+    "0000000000000000000352": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-SUPPORT-5",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "group": "0000000000000000000361",
+      "supports": [],
+      "earth": "0000000000000000000360",
+      "layoutConfirmed": true,
+      "positionErrorUm": 10
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "sha256": "e2147de15f46099f624088c24505291edaac3c2e9b3efb4f666f9f1298883a50",
+  "coverageConfirmed": true,
+  "buriedDuctReviews": {
+    "0000000000000000000029": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-BURIED-0",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true
+    },
+    "0000000000000000000056": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-BURIED-1",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true
+    },
+    "0000000000000000000083": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-BURIED-2",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true
+    },
+    "0000000000000000000110": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-BURIED-3",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true
+    },
+    "0000000000000000000137": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-BURIED-4",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true
+    }
+  }
+}

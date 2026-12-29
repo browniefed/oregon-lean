@@ -1195,6 +1195,32 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | cookingExhaustMakeup | 2023 ORSC | Cooking exhaust makeup air | determination |
 | cookingExhaustBalance | 2023 ORSC | Cooking makeup air balance | determination |
 | cookingExhaustMakeupDamper | 2023 ORSC | Cooking makeup air damper | determination |
+| ductInstallationFastening | 2023 ORSC | Duct joint fastening | determination |
+| ductInstallationSealing | 2023 ORSC | Duct joint sealing | determination |
+| ductInstallationTape | 2023 ORSC | Tape at metal duct connections | determination |
+| ductInstallationSpacing | 2023 ORSC | Metal duct hanger intervals | determination |
+| ductInstallationStrap | 2023 ORSC | Metal hanger strap width | determination |
+| ductInstallationGauge | 2023 ORSC | Metal hanger strap gauge | determination |
+| ductInstallationWire | 2023 ORSC | Metal duct support wire | determination |
+| ductInstallationFactory | 2023 ORSC | Listed factory duct supports | determination |
+| ductInstallationFibrous | 2023 ORSC | Fabricated fiberglass duct supports | determination |
+| ductInstallationWeather | 2023 ORSC | Duct weather protection | determination |
+| ductInstallationFireblock | 2023 ORSC | Duct covering at fireblocks | determination |
+| ductInstallationEarth | 2023 ORSC | Duct clearance above earth | determination |
+| ductInstallationFlood | 2023 ORSC | Flood protection for ducts | determination |
+| ductInstallationEnvelope | 2023 ORSC | Duct location review | determination |
+| ductInstallationProtection | 2023 ORSC | Duct penetration protection referral | determination |
+| buriedDuctMaterial | 2023 ORSC | Underground duct material | determination |
+| buriedDuctPlasticHeat | 2023 ORSC | Plastic duct design temperature | determination |
+| buriedDuctCorrosion | 2023 ORSC | Buried metal duct corrosion protection | determination |
+| buriedDuctInstructions | 2023 ORSC | Buried duct installation instructions | determination |
+| buriedDuctPlasticClass | 2023 ORSC | Buried plastic material classification | determination |
+| buriedDuctPlasticLoading | 2023 ORSC | Buried plastic load properties | determination |
+| buriedDuctDrainSlope | 2023 ORSC | Underground duct fall to drain | determination |
+| buriedDuctDrainAccess | 2023 ORSC | Underground duct drainage access | determination |
+| buriedDuctSealed | 2023 ORSC | Underground duct sealing before cover | determination |
+| buriedDuctSecured | 2023 ORSC | Underground duct fastening before cover | determination |
+| buriedDuctTested | 2023 ORSC | Underground duct test before cover | determination |
 | homeOutdoorSupport | 2023 ORSC | Support for independent outdoor ground-supported equipment | determination |
 | homeOutdoorAttachment | 2023 ORSC | Attachment required by the manufacturer | determination |
 | hpwhInstructions | 2025 OMSC | Heat pump water heater drain installation instructions | determination |

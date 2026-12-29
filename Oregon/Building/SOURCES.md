@@ -1107,3 +1107,16 @@ alternatives separately. The makeup air trigger is strict. Review other
 equipment options, duct material, M1503.5 fan sizing and its M1505.5
 reference, M1503.6.1–2 installation details and other ventilation
 obligations separately. These records cover domestic cooking only.
+
+### Residential duct installation sources
+
+See [2023 ORSC marked changes, pages 172–173](https://www.oregon.gov/bcd/codes-stand/Documents/23orsc-summaryofamendments.pdf#page=172)
+and the [duct installation profiles](README.md#2023-residential-duct-installation).
+M1601.1.2 retains pre-cover testing. The deleted tightness cross-reference
+does not supply a test threshold. Under M1601.4.4 the metal route uses
+a centre-spacing survey convention and treats the stated strap width as
+a minimum. Confirm both conventions and any alternate support approval.
+Check M1601.4.6 insulation under N1105.2 separately. The
+[May errata, page 4](https://www.oregon.gov/bcd/codes-stand/Documents/23orsc-errata.pdf#page=4)
+correct a dryer penetration reference to the M1601.1.1 table. That
+correction does not establish duct material or penetration compliance.

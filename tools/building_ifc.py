@@ -5202,6 +5202,106 @@ INSPECTION_PROFILES = {
             ),
         ),
     ],
+    "ductInstallation": [
+        (
+            (
+                "IfcDuctSegment",
+            ),
+            "OregonDuctInstallation",
+            (
+                "ductInstallationFastening",
+                "ductInstallationSealing",
+                "ductInstallationTape",
+                "ductInstallationSpacing",
+                "ductInstallationStrap",
+                "ductInstallationGauge",
+                "ductInstallationWire",
+                "ductInstallationFactory",
+                "ductInstallationFibrous",
+                "ductInstallationWeather",
+                "ductInstallationFireblock",
+                "ductInstallationEarth",
+                "ductInstallationFlood",
+                "ductInstallationEnvelope",
+                "ductInstallationProtection",
+            ),
+            (
+                "AboveGround",
+                "OtherException",
+                "Metal",
+                "JointsFastened",
+                "JointsSealed",
+                "MetalTapeUsed",
+                "OnlyReplacementConnections",
+                "TapeOnlyTransition",
+                "AlternateSupports",
+                "StrapGaugeConfirmed",
+                "GalvanizedTwelveGauge",
+                "ListedFactoryDuct",
+                "SupportedPerInstructions",
+                "FabricatedGlassDuct",
+                "FibrousStandardVerified",
+                "Outdoors",
+                "WeatherProtected",
+                "CoveringThroughFireblock",
+                "ApprovedCoverBetween",
+                "FloodHazard",
+                "FloodCompliance",
+                "SupplyOrReturn",
+                "LocationVerified",
+                "BeyondResidentialScope",
+                "MechanicalProtectionVerified",
+            ),
+            ("Basis",),
+            (),
+        ),
+    ],
+    "buriedDuct": [
+        (
+            (
+                "IfcDuctSegment",
+            ),
+            "OregonBuriedDuct",
+            (
+                "buriedDuctMaterial",
+                "buriedDuctPlasticHeat",
+                "buriedDuctCorrosion",
+                "buriedDuctInstructions",
+                "buriedDuctPlasticClass",
+                "buriedDuctPlasticLoading",
+                "buriedDuctDrainSlope",
+                "buriedDuctDrainAccess",
+                "buriedDuctSealed",
+                "buriedDuctSecured",
+                "buriedDuctTested",
+            ),
+            (
+                "Underground",
+                "OtherException",
+                "MaterialApproved",
+                "PlasticFittings",
+                "CorrosionProtectionApproved",
+                "FullyEncased",
+                "ApprovedProtectiveCoating",
+                "InstalledPerInstructions",
+                "CellClassVerified",
+                "ExternalLoadingVerified",
+                "SlopesToDrain",
+                "DrainAccessible",
+                "SealedBeforeCover",
+                "SecuredBeforeCover",
+                "TestedBeforeCover",
+            ),
+            (
+                "Material",
+                "Basis",
+            ),
+            (
+                "DesignTemperature",
+                "ConcreteThicknessUm",
+            ),
+        ),
+    ],
     "outdoorSupport": [
         (
             ("IfcCondenser", "IfcUnitaryEquipment", "IfcChiller"),
@@ -6613,6 +6713,36 @@ def profile_records(entries, products, confirmed, key, surveyed_boxes=None):
                     from motor_protection_ifc import motor_protection
 
                 record.update(motor_protection(product, a, trace))
+            if key == "ductInstallation":
+                if __package__:
+                    from .duct_installation_ifc import duct_installation
+                else:
+                    from duct_installation_ifc import duct_installation
+
+                require(
+                    not occurrence_definitions(product, "OregonBuriedDuct"),
+                    "separate above-ground and buried survey segments",
+                )
+                record.update(duct_installation(product, a, trace))
+            if key == "buriedDuct":
+                if __package__:
+                    from .ductless_disconnect_ifc import _local
+                    from .inspection_cycle_ifc import _identified
+                else:
+                    from ductless_disconnect_ifc import _local
+                    from inspection_cycle_ifc import _identified
+
+                unique = _identified(product.file)
+                require(
+                    product.file.schema == "IFC4"
+                    and product.PredefinedType == "RIGIDSEGMENT"
+                    and unique(product)
+                    and not product.IsTypedBy
+                    and a == review_context(a)
+                    and not occurrence_definitions(product, "OregonDuctInstallation"),
+                    "use a separate rigid underground duct and a confirmed occurrence record",
+                )
+                _local(product, pset, unique)
             if key == "cookingExhaust":
                 if __package__:
                     from .cooking_exhaust_ifc import cooking_exhaust
