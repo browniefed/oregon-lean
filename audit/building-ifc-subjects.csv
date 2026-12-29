@@ -34,6 +34,7 @@ credits.json,IfcBuilding,,OregonEnergyCredits,,quantities,energyCredits
 credits.office.json,IfcBuilding,,OregonEnergyCredits,,quantities,officeCredits
 dedicated.json,IfcElectricDistributionBoard,DISTRIBUTIONBOARD,,,dedicatedSpaces equipment,dedicatedHeight panelDepth
 door-ada.json,IfcDoor,DOOR,,,adaDoors,adaDoorThreshold adaDoorWidth
+door-default.json,IfcDoor,DOOR,OregonDoorDefault Pset_DoorCommon,,doorDefaultReviews,doorDefaultBreakMaterial doorDefaultCoating doorDefaultGap doorDefaultLite doorDefaultRating
 door-tested.json,IfcDoor,DOOR,ADA2010DoorTest,,adaDoorTests,adaDoorCloser adaDoorForce adaDoorHardware adaDoorSpring
 ducts.json,IfcGroup,,OregonDuctReview,,ductReviews,ductCover ductCrawlFloor ductDepthMarkers ductFill ductMeasures ductOutsideLength ductSeamOverlap ductSeamSeal ductVapor ductWrap
 ducts26.json,IfcGroup,,OregonDuctReview,,ductReviews,ductOutsideLength26 ductWrap26

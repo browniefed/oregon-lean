@@ -416,6 +416,11 @@ residential,backupEvent26,backup26.json,backup26.json,,,
 residential,backupLockout26,backup26.json,backup26.json,,,
 residential,combustionMeasure23,heat-measures.2023.json,heat-measures.2023.json,,,heat-measures.2023.json
 residential,combustionMeasure26,heat-measures.json,heat-measures.json,,,heat-measures.json
+residential,doorDefaultBreakMaterial,door-default.json,door-default.json,,,
+residential,doorDefaultCoating,door-default.json,door-default.json,,,
+residential,doorDefaultGap,door-default.json,door-default.json,,,
+residential,doorDefaultLite,door-default.json,door-default.json,door-default.json,,
+residential,doorDefaultRating,door-default.json,door-default.json,door-default.json,door-default.json,
 residential,ductBlower26,ducts26.json extra/duct-routes26.json,ducts26.json extra/duct-routes26.json,,,
 residential,ductCooling26,ducts26.json extra/duct-routes26.json,ducts26.json extra/duct-routes26.json,,,
 residential,ductCover,ducts.json extra/duct-routes.json,ducts.json extra/duct-routes.json,,,

@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "sha256": "90a34185c0415a8e0e5455824bdd1575e52be7a00ea851bdd3a0dfc5e078389e",
+  "coverageConfirmed": true,
+  "doorDefaultReviews": {
+    "0000000000000000000022": {
+      "edition": "2026 ORSC",
+      "recordRef": "PRIVATE-DOOR-22",
+      "source": "PRIVATE-SCHEDULE",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "glazingErrorPpm": 25
+    },
+    "0000000000000000000058": {
+      "edition": "2026 ORSC",
+      "recordRef": "PRIVATE-DOOR-58",
+      "source": "PRIVATE-SCHEDULE",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "glazingErrorPpm": 25
+    },
+    "0000000000000000000094": {
+      "edition": "2026 ORSC",
+      "recordRef": "PRIVATE-DOOR-94",
+      "source": "PRIVATE-SCHEDULE",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "glazingErrorPpm": 25
+    },
+    "0000000000000000000130": {
+      "edition": "2026 ORSC",
+      "recordRef": "PRIVATE-DOOR-130",
+      "source": "PRIVATE-SCHEDULE",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "glazingErrorPpm": 25
+    }
+  }
+}

@@ -450,3 +450,14 @@ the two dimensions. Confirm the effective integrated code and the local
 authority's acceptance of minimum radii before comparing either edge.
 Convert the printed customary values exactly. The difference between
 those values does not establish a separate road width requirement.
+
+### Glazed door default ratings
+
+For the 2026 residential code, confirm the manufacturer and production year
+under [N1112.1, page 24](https://www.oregon.gov/bcd/codes-stand/Documents/26orsc-ch11.pdf#page=24)
+and the assignment route under [N1114.2.1 and N1114.3, page 25](https://www.oregon.gov/bcd/codes-stand/Documents/26orsc-ch11.pdf#page=25).
+Verify the selected cell privately and check the associated
+[Table N1114.3(2) notes, page 28](https://www.oregon.gov/bcd/codes-stand/Documents/26orsc-ch11.pdf#page=28).
+Note f defines insulated construction with a break, while i and k address
+products without one. Confirm the latter route before applying a correction.
+Clarify unusual products, unavailable rows and undersized gaps separately.

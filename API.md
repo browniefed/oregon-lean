@@ -746,6 +746,11 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | summarySimulated | 2026 ORSC | Permit and occupancy simulation disclosures | determination |
 | pdxTurnInside | 2026 PFC | Inside fire access turn radius | determination |
 | pdxTurnOutside | 2026 PFC | Outside fire access turn radius | determination |
+| doorDefaultLite | 2026 ORSC | Glazed door column selection | determination |
+| doorDefaultGap | 2026 ORSC | Glazed door spacing and fill selection | determination |
+| doorDefaultCoating | 2026 ORSC | Glazed door coating eligibility | determination |
+| doorDefaultBreakMaterial | 2026 ORSC | Glazed door thermal break | determination |
+| doorDefaultRating | 2026 ORSC | Glazed door adjusted default rating | determination |
 | homeOutdoorSupport | 2023 ORSC | Support for independent outdoor ground-supported equipment | determination |
 | homeOutdoorAttachment | 2023 ORSC | Attachment required by the manufacturer | determination |
 | hpwhInstructions | 2025 OMSC | Heat pump water heater drain installation instructions | determination |

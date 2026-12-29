@@ -133,6 +133,11 @@ ADVICE = {
     "summarySimulated": "Include the verified information from both stages of the performance compliance reports.",
     "pdxTurnInside": "Revise the inside edge to meet the confirmed turn radius and recheck the outside edge.",
     "pdxTurnOutside": "Extend the outside edge from the confirmed center and verify the vehicle path.",
+    "doorDefaultLite": "Select the door column that matches the verified fraction of glazing.",
+    "doorDefaultGap": "Match the default row to the minimum pane spacing and documented gas fill.",
+    "doorDefaultCoating": "Verify the coating rating or use a supported emissivity category.",
+    "doorDefaultBreakMaterial": "Verify both conductivity and thickness before claiming the break.",
+    "doorDefaultRating": "Recalculate from the verified row including all applicable spacer, divider and break adjustments.",
     "homeOutdoorSupport": "Provide a suitable foundation or pad. Verify grade clearance, support capacity and installation instructions.",
     "homeOutdoorAttachment": "Check the installed model and revision, then correct the support and fastening to match its installation instructions.",
     "hpwhInstructions": "Correct the drain installation against the instructions for the installed water heater.",
@@ -740,6 +745,11 @@ ISSUE = {
     "summarySimulated": "The simulation information is incomplete for a required stage.",
     "pdxTurnInside": "The inside edge falls short of the confirmed turn radius.",
     "pdxTurnOutside": "The outside edge falls short of the confirmed turn radius.",
+    "doorDefaultLite": "The selected column conflicts with the door glazing fraction.",
+    "doorDefaultGap": "The selected row does not match the pane spacing and gas fill.",
+    "doorDefaultCoating": "The coating exceeds the emissivity limit for the selected category.",
+    "doorDefaultBreakMaterial": "The thermal break does not meet both material requirements.",
+    "doorDefaultRating": "The assigned rating does not reconcile with the verified default and adjustments.",
     "homeOutdoorSupport": "The inspected outdoor equipment lacks a supporting foundation or pad.",
     "homeOutdoorAttachment": "The inspected installation lacks the required support or fastening.",
     "hpwhInstructions": "The general condensate installation differs from the reviewed instructions.",
@@ -2165,6 +2175,9 @@ def explain(finding, item, sources, facts):
     elif "fireTurn" in spec:
         result["why"] = finding["reason"]
         result.update(spec["fireTurn"])
+    elif "doorDefault" in spec:
+        result["why"] = finding["reason"]
+        result.update(spec["doorDefault"])
     elif rule in ("homeOutdoorSupport", "homeOutdoorAttachment"):
         result["why"] = finding["reason"]
     elif rule in (

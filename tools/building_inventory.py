@@ -1093,7 +1093,15 @@ def inventory(request):
             "N1115.1": ["thermalFeature26"],
             "N1114.2": ["thermalSkyShare26", "thermalSkyBuild26"],
             "N1114.1": ["thermalTesting26"],
-            "N1114.2.1": ["thermalSkyDefault26"],
+            "N1114.2.1": ["thermalSkyDefault26", "doorDefaultRating"],
+            "N1114.3": ["doorDefaultRating"],
+            "N1114.3(2)": [
+                "doorDefaultLite",
+                "doorDefaultGap",
+                "doorDefaultCoating",
+                "doorDefaultBreakMaterial",
+                "doorDefaultRating",
+            ],
             "N1115.2.1": ["thermalWindowLabel26"],
             "N1115.3": ["thermalSkyLabel26"],
             "N1115.4": ["thermalSunLabel26"],
@@ -1207,7 +1215,7 @@ def inventory(request):
                     or (
                         kind == "table"
                         and identifier
-                        in ("N1105.6", "N1102.3(1)", "N1102.3(2)", "N1109.2", "N1104.8")
+                        in ("N1105.6", "N1102.3(1)", "N1102.3(2)", "N1109.2", "N1104.8", "N1114.3(2)")
                     )
                 )
                 else []

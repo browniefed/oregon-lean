@@ -3171,6 +3171,50 @@ INSPECTION_PROFILES = {
             (),
         ),
     ],
+    "doorDefault": [
+        (
+            (
+                "IfcDoor",
+            ),
+            "OregonDoorDefault",
+            (
+                "doorDefaultLite",
+                "doorDefaultGap",
+                "doorDefaultCoating",
+                "doorDefaultBreakMaterial",
+                "doorDefaultRating",
+            ),
+            (
+                "DefaultSelected",
+                "ProductionBasisConfirmed",
+                "AlternateOrException",
+                "FractionBasisConfirmed",
+                "ThermalBreak",
+                "NoBreakRouteConfirmed",
+                "InsulatedSpacer",
+                "RowVerified",
+            ),
+            (
+                "SelectedLite",
+                "Gas",
+                "SelectedGas",
+                "Coating",
+                "Material",
+                "Divider",
+            ),
+            (
+                "InstalledCount",
+                "GapUm",
+                "SelectedGapUm",
+                "EmissivityPpm",
+                "ConductivityMilli",
+                "ThicknessUm",
+                "DividerClearanceUm",
+                "BaseMilliU",
+                "AssignedMilliU",
+            ),
+        ),
+    ],
     "outdoorSupport": [
         (
             ("IfcCondenser", "IfcUnitaryEquipment", "IfcChiller"),
@@ -4228,6 +4272,18 @@ def profile_records(entries, products, confirmed, key):
                     "reconcile IFC class and reviewed opening type",
                 )
             pack_readings(record, quantities)
+            if key == "doorDefault":
+                if __package__:
+                    from .door_glazing_ifc import glazing_share
+                else:
+                    from door_glazing_ifc import glazing_share
+
+                require(product.PredefinedType == "DOOR", "identify a glazed door")
+                try:
+                    record["glazingPpm"] = glazing_share(product, a, trace)
+                except (TypeError, ValueError, KeyError, AttributeError, IndexError) as exc:
+                    # Spacing, coating and break checks do not depend on glazing area.
+                    trace["glazingProblem"] = str(exc)
             if key == "fireTurn":
                 if __package__:
                     from .fire_turn_ifc import measure
