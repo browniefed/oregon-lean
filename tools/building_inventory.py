@@ -800,6 +800,12 @@ def inventory(request):
                 "Recheck the ORSC energy locators against the reviewed chapter"
             )
         energy_links = {
+            "N1109.2": ["eriScore26"],
+            "N1109.3": ["eriEnvelope26"],
+            "N1109.4": ["eriVerification26"],
+            "N1109.5.1": ["eriSoftware26"],
+            "N1109.5.2.1": ["eriPermit26"],
+            "N1109.5.2.2": ["eriOccupancy26"],
             "N1105.4.1": [
                 "thermostat26",
                 "temperatureLow26",
@@ -873,7 +879,10 @@ def inventory(request):
                 if marker == "heading"
                 and (
                     kind == "subsection"
-                    or (kind == "table" and identifier in ("N1105.6", "N1102.3(2)"))
+                    or (
+                        kind == "table"
+                        and identifier in ("N1105.6", "N1102.3(2)", "N1109.2")
+                    )
                 )
                 else []
             )

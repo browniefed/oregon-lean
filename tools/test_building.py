@@ -945,6 +945,62 @@ class Building(unittest.TestCase):
         check(FAIL, "homeManual26", manualSwitch=False, dimmer=True)
         self.assertEqual(statuses(cases), expected)
 
+    def test_rating_path(self):
+        cases, expected = [], []
+
+        def check(rule, state, **values):
+            record = {
+                "recordConfirmed": True,
+                "recordRef": "PRIVATE",
+                "inventoryConfirmed": True,
+                "ratingPath": True,
+                "climateZone": "4C",
+                "indexMilli": {"value": 53000, "error": 0},
+                "powerExcluded": True,
+                "referenceVerified": True,
+            }
+            record.update(values)
+            cases.append(
+                {
+                    "rule": rule,
+                    "subject": "PRIVATE",
+                    "edition": "2026 ORSC",
+                    "unit": "determination",
+                    "evidenceRef": "PRIVATE",
+                    "scopeConfirmed": True,
+                    "coverageConfirmed": True,
+                    "exceptionsCleared": True,
+                    "energyRatingReview": record,
+                }
+            )
+            expected.append(state)
+
+        check("eriScore26", MET)
+        check("eriScore26", REVIEW, indexMilli={"value": 53000, "error": 1})
+        check("eriScore26", FAIL, indexMilli={"value": 53002, "error": 1})
+        check(
+            "eriScore26", MET, climateZone="5B", indexMilli={"value": 53002, "error": 1}
+        )
+        check("eriScore26", REVIEW, powerExcluded=False)
+        check("eriScore26", "inapplicable", ratingPath=False)
+        check("eriScore26", MISSING, inventoryConfirmed=None)
+        check("eriScore26", MISSING, recordRef=" ")
+        check(
+            "eriEnvelope26",
+            REVIEW,
+            proposedMilliUa={"value": 110, "error": 0},
+            prescriptiveMilliUa={"value": 100, "error": 1},
+            prescriptiveVerified=True,
+            uaUnit="W/K",
+        )
+        check(
+            "eriVerification26", MISSING, verifiedBy="agency", verificationComplete=True
+        )
+        check("eriSoftware26", FAIL, softwareApproved=False)
+        check("eriPermit26", "inapplicable", reportStage="occupancy")
+        check("eriOccupancy26", MISSING, reportStage="occupancy")
+        self.assertEqual(statuses(cases), expected)
+
     def test_ducts26(self):
         cases, expected = [], []
 
@@ -7615,7 +7671,7 @@ class Building(unittest.TestCase):
             registry = [
                 row for row in csv.DictReader(f) if row["status"] == "experimental"
             ]
-        self.assertEqual(len(registry), 362)
+        self.assertEqual(len(registry), 368)
         self.assertEqual(set(ADVICE), {r["rule"] for r in registry})
         examples = [{"rule": row["rule"], "subject": "inventory"} for row in registry]
         result = query({"action": "building", "facts": examples})
@@ -8179,6 +8235,35 @@ class IFC(unittest.TestCase):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
         self.path = Path(folder.name) / "example.ifc"
+
+    def test_ifc_energy_rating(self):
+        path = DATA / "energy-rating26.ifc"
+        self.manifest = json.loads(path.with_suffix(".json").read_text())
+        rows = review(path, self.manifest, findings_only=True)["findings"]
+        self.assertNotIn("PRIVATE", json.dumps(rows))
+        self.assertEqual(len(rows), 24)
+        for rule in (
+            "eriScore26",
+            "eriEnvelope26",
+            "eriVerification26",
+            "eriSoftware26",
+            "eriPermit26",
+            "eriOccupancy26",
+        ):
+            self.assertTrue(
+                {MET, FAIL} <= {r["status"] for r in rows if r["rule"] == rule}
+            )
+        src = path.read_text()
+        cases = []
+        for field in ("IndexMilliError", "IndexMilli", "ClimateZone"):
+            self.assertIn("'" + field + "'", src)
+            facts, _ = self.changed(src.replace("'" + field + "'", "'UnknownField'"))
+            cases.append(facts[0])
+        self.manifest = json.loads(path.with_suffix(".json").read_text())
+        for a in self.manifest["energyRatingReviews"].values():
+            a["recordRef"] = "WRONG"
+        cases += extract(path, self.manifest)[0]
+        self.assertEqual(statuses(cases), [MISSING] * len(cases))
 
     def test_ifc_door_operation(self):
         path = DATA / "door-tested.ifc"

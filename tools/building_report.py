@@ -4,6 +4,12 @@ import csv
 from pathlib import Path
 
 ADVICE = {
+    "eriScore26": "Improve the design and rerun the rating without on-site generation.",
+    "eriEnvelope26": "Reduce envelope heat transfer and recalculate both designs on the same basis.",
+    "eriVerification26": "Arrange verification through the building official or an approved inspection agency.",
+    "eriSoftware26": "Document approval or recalculate with an approved rating tool.",
+    "eriPermit26": "Complete the permit report and document the site or worst-case design basis.",
+    "eriOccupancy26": "Reconcile site records and complete the as-built report before occupancy review.",
     "adaDoorHardware": "Reposition the operable part within the height limits and check the hardware again.",
     "adaDoorCloser": "Adjust the closer and repeat the timed test.",
     "adaDoorSpring": "Adjust the spring hinge and retest closure.",
@@ -360,6 +366,12 @@ ADVICE = {
 # Written for a recipient who can consult the cited edition separately.
 # No interpolation of measurements, private reasons, limits or source excerpts.
 ISSUE = {
+    "eriScore26": "The dwelling index exceeds the ceiling for the stated climate zone.",
+    "eriEnvelope26": "Design envelope conductance exceeds the allowance.",
+    "eriVerification26": "Verification is incomplete or the named agency lacks approval.",
+    "eriSoftware26": "The rating tool lacks the required approval.",
+    "eriPermit26": "The proposed rating report lacks required content or a supported orientation basis.",
+    "eriOccupancy26": "The final rating report lacks required content or a site-specific basis.",
     "adaDoorHardware": "The surveyed operating point lies outside the accessible height band.",
     "adaDoorCloser": "The closer moves through the measured arc too quickly.",
     "adaDoorSpring": "The spring hinge closes too quickly.",
@@ -1385,6 +1397,16 @@ def explain(finding, item, sources, facts):
     ):
         result["why"] = failure_reason(rule, spec) if failed else finding["reason"]
         result.update(spec["liftPower"])
+    elif rule in (
+        "eriScore26",
+        "eriEnvelope26",
+        "eriVerification26",
+        "eriSoftware26",
+        "eriPermit26",
+        "eriOccupancy26",
+    ):
+        result["why"] = failure_reason(rule, spec) if failed else finding["reason"]
+        result.update(spec["energyRating"])
     elif rule in (
         "mdDuctListing",
         "mdDuctInsulation",

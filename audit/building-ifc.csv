@@ -297,6 +297,12 @@ residential,ductVapor,ducts.json extra/duct-routes.json,ducts.json extra/duct-ro
 residential,ductVapor26,ducts26.json extra/duct-routes26.json,ducts26.json extra/duct-routes26.json,,,
 residential,ductWrap,ducts.json extra/duct-routes.json,ducts.json extra/duct-routes.json,,,
 residential,ductWrap26,ducts26.json extra/duct-routes26.json,ducts26.json extra/duct-routes26.json,,,
+residential,eriEnvelope26,energy-rating26.json,energy-rating26.json,,,
+residential,eriOccupancy26,energy-rating26.json,energy-rating26.json,,,energy-rating26.json
+residential,eriPermit26,energy-rating26.json,energy-rating26.json,,,energy-rating26.json
+residential,eriScore26,energy-rating26.json,energy-rating26.json,,,
+residential,eriSoftware26,energy-rating26.json,energy-rating26.json,,,
+residential,eriVerification26,energy-rating26.json,energy-rating26.json,,,
 residential,escapeOpenings,extra/egress-window.json,escape.json,,,
 residential,fanEfficacy26,fans26.json,fans26.json,fans26.json,,
 residential,fanSupply26,fans26.json,fans26.json,,,fans26.json

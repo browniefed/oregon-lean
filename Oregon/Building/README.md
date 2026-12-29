@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 362 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 368 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and five additional checks on supplied facts. | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -149,8 +149,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-71 stored models with 82 manifests and 117 generated models. Each of the
-362 rules reaches at least one `conditionMet` or `conditionFailed`
+72 stored models with 83 manifests and 117 generated models. Each of the
+368 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad` and `liftPowerOpening`. For those two,
 the contrary examples require review. See `gravity_never_failed` in
@@ -1935,6 +1935,29 @@ Use the `Measures` integer for the number of distinct qualifying measures
 supported by compliance records. Set `measuresVerified` only after checking
 those records and their eligibility. A list of proposed measures alone
 is insufficient. Additions need separate review under N1101.3.
+
+#### 2026 energy rating path
+
+Use [the rating sample](../../tools/fixtures/building/energy-rating26.json)
+with the matching IFC. Each `energyRatingReviews` entry identifies an
+`IfcBuilding` representing one dwelling. Use the elected `2026 ORSC`
+edition, confirmed scope, exceptions, inventory and record. The
+`OregonEnergyRating` occurrence set must match the private `RecordRef`.
+The [record fields](EnergyRating.lean) use an initial capital in IFC.
+Booleans document reviewed facts. Labels identify the zone, UA unit,
+verifier and report stage. Pair each integer `IndexMilli`,
+`ProposedMilliUa` and `PrescriptiveMilliUa` with its own absolute
+`Error` suffix field. Both UA readings use thousandths of the same unit,
+`W/K` or `Btu/h-F`. The score uses thousandths of an index point.
+
+The [Chapter 11 checks](https://www.oregon.gov/bcd/codes-stand/Documents/26orsc-ch11.pdf#page=17)
+compare a supplied rating and two conductance totals. A reviewer still
+needs to validate the reference model, version-specific tool approval,
+certificate content and timely filing. For `permit`, confirm the site or
+worst-case orientation and configuration. For `occupancy`, confirm the
+site and address and verify installed features. Each stage has its own
+report check. The proposed certificate cross-reference to Table N1109.3
+remains unresolved. No such table is assumed.
 
 #### 2026 exterior ducts and test records
 

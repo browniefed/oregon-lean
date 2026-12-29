@@ -518,6 +518,12 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | liftPowerOpening | 2026 OESC | Reviewed sprinkler opening sequence for the affected elevator | determination |
 | liftPowerAutoClose | 2026 OESC | Absence of an automatic closing provision for the disconnect | determination |
 | liftPowerRestore | 2026 OESC | Manual restoration of power following disconnect operation | determination |
+| eriScore26 | 2026 ORSC | Reviewed energy rating against the climate zone limit without on-site generation | determination |
+| eriEnvelope26 | 2026 ORSC | Design envelope conductance relative to the verified prescriptive baseline | determination |
+| eriVerification26 | 2026 ORSC | Completion and authority of the rating verification | determination |
+| eriSoftware26 | 2026 ORSC | Approval status of the rating software | determination |
+| eriPermit26 | 2026 ORSC | Proposed dwelling rating report content and orientation basis | determination |
+| eriOccupancy26 | 2026 ORSC | Site-specific as-built dwelling rating report content | determination |
 | mdDuctListing | 2010 OMDISC | Underfloor HVAC duct product listing | determination |
 | mdDuctInsulation | 2010 OMDISC | Insulation rating of manufactured dwelling duct material | determination |
 | mdDuctVapor | 2010 OMDISC | Permeance rating of the duct vapor retarder | determination |

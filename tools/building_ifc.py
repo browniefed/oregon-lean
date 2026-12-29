@@ -2349,6 +2349,90 @@ LIFT_POWER_PROFILES = {
 }
 
 
+# Each profile lists the supported IFC classes, occurrence set, fixed selectors
+# and typed fields. Interval values need an explicit error in the same unit.
+RESIDENTIAL_RECORDS = {
+    "energyRating": [
+        (
+            ("IfcBuilding",),
+            "OregonEnergyRating",
+            (
+                "eriScore26",
+                "eriEnvelope26",
+                "eriVerification26",
+                "eriSoftware26",
+                "eriPermit26",
+                "eriOccupancy26",
+            ),
+            (
+                "RatingPath",
+                "PowerExcluded",
+                "ReferenceVerified",
+                "PrescriptiveVerified",
+                "AgencyApproved",
+                "VerificationComplete",
+                "SoftwareApproved",
+                "SiteIdentified",
+                "IndexDeclared",
+                "AnalystNamed",
+                "ToolVersioned",
+                "InputsDocumented",
+                "FeaturesCertified",
+                "SiteSpecific",
+                "WorstCase",
+                "Renewable",
+                "RenewableReported",
+            ),
+            ("ClimateZone", "UaUnit", "VerifiedBy", "ReportStage"),
+            ("IndexMilli", "ProposedMilliUa", "PrescriptiveMilliUa"),
+        ),
+    ],
+}
+
+
+def energy_records(entries, products, confirmed, key):
+    require(
+        isinstance(entries, dict) and set(entries) <= products.keys(),
+        "unknown energy record object",
+    )
+    facts, details = [], {}
+    for guid, a in sorted(entries.items()):
+        product = products[guid]
+        profile = next(
+            (row for row in RESIDENTIAL_RECORDS[key] if product.is_a() in row[0]), None
+        )
+        require(isinstance(a, dict) and profile, "unsupported energy record object")
+        _, pset, rules, flags, labels, quantities = profile
+        types = dict.fromkeys(flags, "IfcBoolean")
+        types.update(dict.fromkeys(labels, "IfcLabel"))
+        for name in quantities:
+            types[name] = types[name + "Error"] = "IfcInteger"
+        trace = details[guid] = {}
+        try:
+            record, _ = inspection_record(product, pset, a["recordRef"], types, trace)
+            for name in quantities:
+                field = name[0].lower() + name[1:]
+                value = record.pop(field, None)
+                error = record.pop(field + "Error", None)
+                if value is not None and error is not None:
+                    record[field] = {"value": value, "error": error}
+        except (TypeError, ValueError, KeyError, AttributeError, IndexError) as exc:
+            trace["problem"] = str(exc)
+            record = {}
+        record.update(
+            recordRef=a.get("recordRef"),
+            recordConfirmed=a.get("recordConfirmed"),
+            inventoryConfirmed=a.get("inventoryConfirmed"),
+        )
+        for rule in rules:
+            fact = base_fact(
+                a, guid, rule, "determination", confirmed and "problem" not in trace
+            )
+            fact[key + "Review"] = record
+            facts.append(fact)
+    return facts, details
+
+
 def lift_power_reviews(entries, products, confirmed):
     require(
         isinstance(entries, dict) and set(entries) <= products.keys(),
@@ -9286,6 +9370,7 @@ def extract(path, assertions):
         or assertions.get("homeLightReviews")
         or assertions.get("heatMeasureReviews")
         or assertions.get("elevatorPits")
+        or assertions.get("energyRatingReviews")
         or assertions.get("liftPowerReviews")
         or assertions.get("liftDisconnects")
         or assertions.get("fixtureSettings")
@@ -9518,6 +9603,10 @@ def extract(path, assertions):
             assertions["elevatorPits"], by_id, boxes, scale, context, surveyed
         )
         facts.extend(pit_guard_facts)
+    extra, energyrating_details = energy_records(
+        assertions.get("energyRatingReviews", {}), by_id, confirmed, "energyRating"
+    )
+    facts.extend(extra)
     power_facts, power_details = lift_power_reviews(
         assertions.get("liftPowerReviews", {}), by_id, confirmed
     )
@@ -9794,6 +9883,7 @@ def extract(path, assertions):
         "homeLightReviews": home_light_details,
         "heatMeasureReviews": heat_measure_details,
         "elevatorPits": pit_guard_details,
+        "energyRatingReviews": energyrating_details,
         "liftPowerReviews": power_details,
         "liftDisconnects": lift_details,
         "fixtureSettings": setting_details,

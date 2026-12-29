@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "sha256": "69938e18488c71dd67c6045e6275e693a0c2dccc0bc3fc1a41e460d0cba120d8",
+  "coverageConfirmed": true,
+  "energyRatingReviews": {
+    "0000000000000000000100": {
+      "recordRef": "PRIVATE-ERI-1",
+      "source": "PRIVATE-ERI",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "edition": "2026 ORSC"
+    },
+    "0000000000000000000200": {
+      "recordRef": "PRIVATE-ERI-2",
+      "source": "PRIVATE-ERI",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "edition": "2026 ORSC"
+    },
+    "0000000000000000000300": {
+      "recordRef": "PRIVATE-ERI-3",
+      "source": "PRIVATE-ERI",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "edition": "2026 ORSC"
+    },
+    "0000000000000000000400": {
+      "recordRef": "PRIVATE-ERI-4",
+      "source": "PRIVATE-ERI",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "edition": "2026 ORSC"
+    }
+  }
+}
