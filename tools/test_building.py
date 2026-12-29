@@ -8799,6 +8799,18 @@ class IFC(unittest.TestCase):
             {r for l in rows for r in l.get("rules", [])}, {f["rule"] for f in facts}
         )
 
+    def test_ifc_receptacle_geometry(self):
+        src = self.check_inspection_records("receptacle-geometry", suffix="")
+        guid = next(iter(self.manifest["receptacleGeometry"]))
+        self.manifest["receptacleGeometry"][guid]["outlets"] = []
+        facts, _ = self.changed(src)
+        self.assertEqual(
+            statuses([f for f in facts if f["subject"] == guid]), [MISSING] * 2
+        )
+        self.manifest["receptacleReviews"] = {guid: {"checks": ["receptacleAlcove"]}}
+        with self.assertRaisesRegex(ValueError, "one source"):
+            self.changed(src)
+
     def test_ifc_receptacles(self):
         src = self.check_inspection_records("receptacle")
         facts, _ = self.changed(src)

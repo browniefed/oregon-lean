@@ -1,0 +1,185 @@
+{
+  "schema": 1,
+  "sha256": "ec41280680fb69a7d6ed23050cfed0e7780a74304d2ac92b5e91e56659d89d8a",
+  "coverageConfirmed": true,
+  "disciplines": [
+    "architecture",
+    "structure",
+    "electrical",
+    "mechanical",
+    "plumbing",
+    "fire"
+  ],
+  "receptacleGeometry": {
+    "0000000000000000000020": {
+      "source": "PRIVATE-SYNTHETIC-SURVEY",
+      "edition": "2026 OESC",
+      "recordRef": "PRIVATE-RECEPTACLE-20",
+      "subject": "alcove",
+      "dwellingUnit": true,
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "surveyBodyConfirmed": true,
+      "outletLocationsConfirmed": true,
+      "outlets": [
+        "0000000000000000000120"
+      ],
+      "commonWallAlongXConfirmed": true,
+      "adjoins": "hallway",
+      "returnsToCommonWall": true,
+      "hallwayIndependent": true,
+      "errors": {
+        "lengthUm": 1000,
+        "depthUm": 500,
+        "locationUm": 2000
+      }
+    },
+    "0000000000000000000030": {
+      "source": "PRIVATE-SYNTHETIC-SURVEY",
+      "edition": "2026 OESC",
+      "recordRef": "PRIVATE-RECEPTACLE-30",
+      "subject": "alcove",
+      "dwellingUnit": true,
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "surveyBodyConfirmed": true,
+      "outletLocationsConfirmed": true,
+      "outlets": [
+        "0000000000000000000130"
+      ],
+      "commonWallAlongXConfirmed": true,
+      "adjoins": "hallway",
+      "returnsToCommonWall": true,
+      "hallwayIndependent": false,
+      "errors": {
+        "lengthUm": 1000,
+        "depthUm": 500,
+        "locationUm": 2000
+      }
+    },
+    "0000000000000000000040": {
+      "source": "PRIVATE-SYNTHETIC-SURVEY",
+      "edition": "2026 OESC",
+      "recordRef": "PRIVATE-RECEPTACLE-40",
+      "subject": "alcove",
+      "dwellingUnit": true,
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "surveyBodyConfirmed": true,
+      "outletLocationsConfirmed": true,
+      "outlets": [],
+      "commonWallAlongXConfirmed": true,
+      "adjoins": "hallway",
+      "returnsToCommonWall": true,
+      "hallwayIndependent": true,
+      "errors": {
+        "lengthUm": 1000,
+        "depthUm": 500,
+        "locationUm": 2000
+      }
+    },
+    "0000000000000000000050": {
+      "source": "PRIVATE-SYNTHETIC-SURVEY",
+      "edition": "2026 OESC",
+      "recordRef": "PRIVATE-RECEPTACLE-50",
+      "subject": "outdoorSpace",
+      "dwellingUnit": true,
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "surveyBodyConfirmed": true,
+      "outletLocationsConfirmed": true,
+      "outlets": [
+        "0000000000000000000150"
+      ],
+      "space": "deck",
+      "grade": "atGrade",
+      "walkingSurfaceAtBaseConfirmed": true,
+      "dwellingWall": "0000000000000000000080",
+      "dwellingWallFaceConfirmed": true,
+      "outletCenterConfirmed": true,
+      "accessibilityConfirmed": true,
+      "accessibleOutlets": [
+        "0000000000000000000150"
+      ],
+      "errors": {
+        "lengthUm": 1000,
+        "depthUm": 500,
+        "locationUm": 2000,
+        "gapUm": 1000,
+        "receptacleHeightUm": 1500
+      }
+    },
+    "0000000000000000000060": {
+      "source": "PRIVATE-SYNTHETIC-SURVEY",
+      "edition": "2026 OESC",
+      "recordRef": "PRIVATE-RECEPTACLE-60",
+      "subject": "outdoorSpace",
+      "dwellingUnit": true,
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "surveyBodyConfirmed": true,
+      "outletLocationsConfirmed": true,
+      "outlets": [
+        "0000000000000000000160"
+      ],
+      "space": "porch",
+      "grade": "aboveGrade",
+      "walkingSurfaceAtBaseConfirmed": true,
+      "dwellingWall": "0000000000000000000080",
+      "dwellingWallFaceConfirmed": true,
+      "outletCenterConfirmed": true,
+      "accessibilityConfirmed": true,
+      "accessibleOutlets": [
+        "0000000000000000000160"
+      ],
+      "outerFramingEdgeConfirmed": true,
+      "errors": {
+        "lengthUm": 1000,
+        "depthUm": 500,
+        "locationUm": 2000,
+        "gapUm": 1000,
+        "receptacleHeightUm": 1500
+      }
+    },
+    "0000000000000000000070": {
+      "source": "PRIVATE-SYNTHETIC-SURVEY",
+      "edition": "2026 OESC",
+      "recordRef": "PRIVATE-RECEPTACLE-70",
+      "subject": "outdoorSpace",
+      "dwellingUnit": true,
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "surveyBodyConfirmed": true,
+      "outletLocationsConfirmed": true,
+      "outlets": [
+        "0000000000000000000170"
+      ],
+      "space": "deck",
+      "grade": "atGrade",
+      "walkingSurfaceAtBaseConfirmed": true,
+      "dwellingWall": "0000000000000000000080",
+      "dwellingWallFaceConfirmed": true,
+      "outletCenterConfirmed": true,
+      "accessibilityConfirmed": true,
+      "accessibleOutlets": [],
+      "errors": {
+        "lengthUm": 1000,
+        "depthUm": 500,
+        "locationUm": 2000,
+        "gapUm": 1000
+      }
+    }
+  }
+}

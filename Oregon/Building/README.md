@@ -149,7 +149,7 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-95 stored models with 106 manifests and 117 generated models. Each of the
+96 stored models with 107 manifests and 117 generated models. Each of the
 508 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad` and `liftPowerOpening`. For those two,
@@ -379,6 +379,20 @@ go to review. Report lengths in micrometres and areas in square millimetres.
   Confirm both the level and distance. Failure concerns this allowance.
   Review the underlying service outlet obligation, disconnect wiring,
   location restrictions and any cooler exception separately.
+
+#### Measuring receptacles in surveyed spaces
+
+The [model](../../tools/fixtures/building/receptacle-geometry.ifc) and
+[manifest](../../tools/fixtures/building/receptacle-geometry.json)
+use `receptacleGeometry` on reviewed IfcSpace volumes. Align local X
+with the common wall. Outdoors use the walking surface as the base and
+face local −Y toward the dwelling wall. Include the reviewed framing
+extent for projections above grade. The reader checks IfcOutlet
+containment against the complete surveyed space and rejects outlets
+straddling its boundary. It measures the lowest accessible outlet center
+above the walking surface. Supply combined uncertainty for each reading.
+Confirm the center datum, outlet usability and independent hallway
+coverage separately. Do not combine survey sources for one measurement.
 
 ### Insulation around existing knob-and-tube wiring
 

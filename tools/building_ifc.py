@@ -10481,6 +10481,7 @@ def extract(path, assertions):
         or grades
         or rooms
         or assertions.get("tankGeometry")
+        or assertions.get("receptacleGeometry")
         or assertions.get("standpipeGeometry")
         or assertions.get("skylightGeometry")
         or assertions.get("toiletGeometry")
@@ -10785,12 +10786,12 @@ def extract(path, assertions):
     record_facts, profile_details = inspection_profiles(assertions, by_id, confirmed)
     facts.extend(record_facts)
 
-    def plumbing_geometry(key, measure):
-        readings, trace = measure(assertions[key], by_id, boxes, surveyed)
+    def survey_geometry(key, measure, *args):
+        readings, trace = measure(assertions[key], by_id, boxes, surveyed, *args)
         measured = {(f["subject"], f["rule"]) for f in readings}
         require(
             not any((f["subject"], f["rule"]) in measured for f in record_facts),
-            "choose one source for each plumbing dimension",
+            "choose one source for each measured condition",
         )
         facts.extend(readings)
         return trace
@@ -10801,13 +10802,22 @@ def extract(path, assertions):
             from .standpipe_geometry_ifc import measure as measure_standpipes
         else:
             from standpipe_geometry_ifc import measure as measure_standpipes
-        standpipe_details = plumbing_geometry("standpipeGeometry", measure_standpipes)
+        standpipe_details = survey_geometry("standpipeGeometry", measure_standpipes)
     if "tankGeometry" in assertions:
         if __package__:
             from .tank_geometry_ifc import measure as measure_tanks
         else:
             from tank_geometry_ifc import measure as measure_tanks
-        tank_details = plumbing_geometry("tankGeometry", measure_tanks)
+        tank_details = survey_geometry("tankGeometry", measure_tanks)
+    receptacle_details = {}
+    if "receptacleGeometry" in assertions:
+        if __package__:
+            from .receptacle_geometry_ifc import measure as measure_receptacles
+        else:
+            from receptacle_geometry_ifc import measure as measure_receptacles
+        receptacle_details = survey_geometry(
+            "receptacleGeometry", measure_receptacles, scale, context
+        )
     skylight_details = {}
     if "skylightGeometry" in assertions:
         if __package__:
@@ -11103,6 +11113,7 @@ def extract(path, assertions):
         "roomAccessories": accessory_details,
         "toiletGeometry": toilet_details,
         "tankGeometry": tank_details,
+        "receptacleGeometry": receptacle_details,
         "standpipeGeometry": standpipe_details,
         "skylightGeometry": skylight_details,
         "rooftopGeometry": rooftop_details,
