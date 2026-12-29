@@ -16,7 +16,7 @@ class SectionReview(unittest.TestCase):
     def test_book_totals(self):
         for sku, counts in {
             "5102L25": (436, 7, 18),
-            "5110L23": (274, 41, 305),
+            "5110L23": (274, 41, 309),
             "5130L25": (241, 10, 100),
             "5141L25": (506, 5, 27),
             "5145F26": (507, 3, 19),
@@ -61,6 +61,7 @@ class SectionReview(unittest.TestCase):
         for section, rule in (
             ("G2401", "gasHoldActivation"),
             ("M1307", "garageApplianceMechanicalIgnition"),
+            ("G2407", "gasMakeupDuct"),
             ("G2408", "garageApplianceGasIgnition"),
             ("G2415", "gasPipeFootprint"),
             ("G2417", "gasHoldDuration"),

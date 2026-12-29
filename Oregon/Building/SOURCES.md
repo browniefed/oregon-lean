@@ -1335,3 +1335,22 @@ gas paragraph. Resolve chapter selection and any conflict independently.
 Both provisions retain exception language omitted from the summary.
 Verify the integrated edition before clearing these gates. The impact
 exception to G2408.3 applies only to the appliance clearance check.
+
+## Residential fuel gas makeup air
+
+[Oregon's 2023 adoption summary, page 183](https://www.oregon.gov/bcd/codes-stand/Documents/23orsc-summaryofamendments.pdf#page=183)
+shows the parent G2407.4 paragraph alongside Oregon's added G2407.4.1.
+Check the [chapter scope on page 181](https://www.oregon.gov/bcd/codes-stand/Documents/23orsc-summaryofamendments.pdf#page=181)
+and the integrated edition before using these conditions. The May 2024
+errata and indexed supplements supplied no clarification of this trigger.
+
+For G2407.4 review interference even at low exhaust rates. For G2407.4.1
+review the building's combustion inventory, including fireplaces. Have the
+reviewer resolve which appliances count given their draft arrangements and
+separation from habitable space. Do not infer this from a fan type.
+The quantitative screen uses one exhaust appliance and its corresponding
+makeup air under the same operating conditions. It treats sufficient
+quantity as available capacity at least equal to exhaust demand. Excess
+capacity alone cannot establish safe operation or actual system balance.
+Check simultaneous exhaust, pressure effects, equivalent duct areas and
+the separate M1502 and M1503 requirements independently.

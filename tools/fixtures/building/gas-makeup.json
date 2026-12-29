@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "sha256": "446a1ed355cd75d066d8517e4778cafd8df31fda99329bec6f0f1b3afcff1262",
+  "coverageConfirmed": true,
+  "gasMakeupReviews": {
+    "0000000000000000000029": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-MAKEUP-0",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "group": "0000000000000000000039",
+      "duct": "0000000000000000000037",
+      "surveyConfirmed": true,
+      "dimensionErrorUm": 10
+    },
+    "0000000000000000000065": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-MAKEUP-1",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "group": "0000000000000000000075",
+      "duct": "0000000000000000000073",
+      "surveyConfirmed": true,
+      "dimensionErrorUm": 10
+    },
+    "0000000000000000000101": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-MAKEUP-2",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "group": "0000000000000000000111",
+      "duct": "0000000000000000000109",
+      "surveyConfirmed": true,
+      "dimensionErrorUm": 10
+    },
+    "0000000000000000000137": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-MAKEUP-3",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "group": "0000000000000000000147",
+      "duct": "0000000000000000000145",
+      "surveyConfirmed": true,
+      "dimensionErrorUm": 10
+    },
+    "0000000000000000000173": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-MAKEUP-4",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "group": "0000000000000000000183",
+      "duct": "0000000000000000000181",
+      "surveyConfirmed": true,
+      "dimensionErrorUm": 10
+    }
+  }
+}

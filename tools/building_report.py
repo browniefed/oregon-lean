@@ -717,6 +717,10 @@ ADVICE = {
     "garageApplianceDesignedAir": "Review the approved method and documented combustion, ventilation and dilution air with the designer.",
     "garageApplianceGasIgnition": "Verify the fuel gas exception and revised ignition elevation with the installer.",
     "garageApplianceClearance": "Review the measured appliance height and vehicle impact protection options with the building official.",
+    "gasMakeupInterference": "Provide makeup air and verify appliance operation under the reviewed exhaust conditions.",
+    "gasMakeupDestination": "Route makeup air to the affected area and confirm delivery.",
+    "gasMakeupQuantity": "Increase the available supply and verify the two flows under matching conditions.",
+    "gasMakeupDuct": "Increase the clear duct diameter or document an equivalent area for separate review.",
     "homeOutdoorSupport": "Provide a suitable foundation or pad. Verify grade clearance, support capacity and installation instructions.",
     "homeOutdoorAttachment": "Check the installed model and revision, then correct the support and fastening to match its installation instructions.",
     "hpwhInstructions": "Correct the drain installation against the instructions for the installed water heater.",
@@ -1908,6 +1912,10 @@ ISSUE = {
     "garageApplianceDesignedAir": "The combustion air review found a method or supply deficiency.",
     "garageApplianceGasIgnition": "The reviewed ignition source falls below the fuel gas minimum.",
     "garageApplianceClearance": "The unprotected appliance has insufficient clearance above the floor.",
+    "gasMakeupInterference": "The interfering exhaust lacks makeup air.",
+    "gasMakeupDestination": "The required makeup air does not reach the ventilated area.",
+    "gasMakeupQuantity": "The available makeup airflow falls short of exhaust demand.",
+    "gasMakeupDuct": "The round makeup air duct has too little clear diameter.",
     "homeOutdoorSupport": "The inspected outdoor equipment lacks a supporting foundation or pad.",
     "homeOutdoorAttachment": "The inspected installation lacks the required support or fastening.",
     "hpwhInstructions": "The general condensate installation differs from the reviewed instructions.",
@@ -3625,6 +3633,9 @@ def explain(finding, item, sources, facts):
     elif "garageAppliance" in spec:
         result["why"] = finding["reason"]
         result.update(spec["garageAppliance"])
+    elif "gasMakeup" in spec:
+        result["why"] = finding["reason"]
+        result.update(spec["gasMakeup"])
     elif rule in ("homeOutdoorSupport", "homeOutdoorAttachment"):
         result["why"] = finding["reason"]
     elif rule in (

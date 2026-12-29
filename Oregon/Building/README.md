@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 1197 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 1201 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and [IFC examples for each registered check](#ifc-examples-by-rule). | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -198,8 +198,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-200 stored models with 213 manifests and 120 generated models. Each of the
-1197 rules reaches at least one `conditionMet` or `conditionFailed`
+201 stored models with 214 manifests and 120 generated models. Each of the
+1201 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad`, `liftPowerOpening`, `accessAffected`,
 `accessElevatorRequired` and `osscAssemblyPrimary`. For these triggers,
@@ -7030,3 +7030,28 @@ The clearance check uses the appliance. Each ignition check uses the
 source. Product labels, approval, structure, ventilation and vehicle
 exposure remain reviewed inputs. Separate service access evidence can
 still be missing on a unit with known heights.
+
+### Fuel gas makeup air
+
+See the [source and scope notes](SOURCES.md#residential-fuel-gas-makeup-air)
+and [example survey](../../tools/fixtures/building/gas-makeup.json).
+Set GasApplies after chapter review. Record Interferes separately from
+QualifyingCombustion, the building-level determination for the special
+condition. IndividualVerified confirms matching operating conditions for
+one exhaust device. Report ExhaustFlow and SupplyFlow with their Error
+fields in thousandths of a cubic foot per minute for US or millilitres
+per second for SI. The special trigger is strict. At exact equality the
+interference check remains independent. A delivery issue blocks credit
+for capacity and duct size until the supply serves the affected area.
+
+Use gasMakeupReviews with an exclusive GasMakeup group containing an
+untyped IfcFan USERDEFINED IndividualExhaust carrying OregonGasMakeup
+and one untyped IfcDuctSegment RIGIDSEGMENT MakeupAir. Identify the group
+and duct by GlobalId. Set surveyConfirmed only after verifying the duct
+represents the limiting clear inside air passage. The reader measures the
+diameter of a single solid circular extrusion in a metre or millimetre
+model. Keep the placements aligned to coordinate axes. The reported
+error includes dimensionErrorUm plus model and rounding uncertainty.
+The reviewer supplies the flow evidence. An absent or unreadable survey
+blocks the IFC batch for this fan. Direct facts support interference
+review without geometry and route equivalent areas to separate review.

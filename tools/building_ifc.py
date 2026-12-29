@@ -6264,6 +6264,37 @@ INSPECTION_PROFILES = {
             ),
         ),
     ],
+    "gasMakeup": [
+        (
+            (
+                "IfcFan",
+            ),
+            "OregonGasMakeup",
+            (
+                "gasMakeupInterference",
+                "gasMakeupDestination",
+                "gasMakeupQuantity",
+                "gasMakeupDuct",
+            ),
+            (
+                "GasApplies",
+                "OtherException",
+                "Interferes",
+                "MakeupProvided",
+                "ServesArea",
+                "QualifyingCombustion",
+                "IndividualVerified",
+                "RoundDuct",
+            ),
+            (
+                "Basis",
+            ),
+            (
+                "ExhaustFlow",
+                "SupplyFlow",
+            ),
+        ),
+    ],
     "outdoorSupport": [
         (
             ("IfcCondenser", "IfcUnitaryEquipment", "IfcChiller"),
@@ -7746,6 +7777,15 @@ def profile_records(entries, products, confirmed, key, surveyed_boxes=None):
                 heights = garage_appliance(product, a, trace)
                 require(bool(heights), "resolve the garage floor, appliance and ignition source survey")
                 record.update(heights)
+            if key == "gasMakeup":
+                if __package__:
+                    from .gas_makeup_ifc import gas_makeup
+                else:
+                    from gas_makeup_ifc import gas_makeup
+
+                survey = gas_makeup(product, a, trace)
+                require(bool(survey), "verify the individual fan and its round makeup air passage")
+                record.update(survey)
             if key == "solarReady":
                 if __package__:
                     from .solar_ready_ifc import solar_ready

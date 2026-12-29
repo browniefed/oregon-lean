@@ -1424,6 +1424,10 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | garageApplianceDesignedAir | 2023 ORSC | Designed combustion air supply | determination |
 | garageApplianceGasIgnition | 2023 ORSC | Fuel gas garage ignition elevation | determination |
 | garageApplianceClearance | 2023 ORSC | Private garage appliance clearance | determination |
+| gasMakeupInterference | 2023 ORSC | Makeup air for interfering exhaust | determination |
+| gasMakeupDestination | 2023 ORSC | Makeup air delivery to the ventilated area | determination |
+| gasMakeupQuantity | 2023 ORSC | Makeup airflow for an individual exhaust appliance | determination |
+| gasMakeupDuct | 2023 ORSC | Clear diameter of a round makeup air duct | determination |
 | homeOutdoorSupport | 2023 ORSC | Support for independent outdoor ground-supported equipment | determination |
 | homeOutdoorAttachment | 2023 ORSC | Attachment required by the manufacturer | determination |
 | hpwhInstructions | 2025 OMSC | Heat pump water heater drain installation instructions | determination |

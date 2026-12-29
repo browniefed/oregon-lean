@@ -860,6 +860,10 @@ residential,gasHoldListing,gas-hold.json,gas-hold.json,,,
 residential,gasHoldPressure,gas-hold.json,gas-hold.json,,,
 residential,gasHoldRough,gas-hold.json,gas-hold.json,,,
 residential,gasHoldVisual,gas-hold.json,gas-hold.json,,,
+residential,gasMakeupDestination,gas-makeup.json,gas-makeup.json,,,gas-makeup.json
+residential,gasMakeupDuct,gas-makeup.json,gas-makeup.json,gas-makeup.json,,gas-makeup.json
+residential,gasMakeupInterference,gas-makeup.json,gas-makeup.json,,,gas-makeup.json
+residential,gasMakeupQuantity,gas-makeup.json,gas-makeup.json,gas-makeup.json,,gas-makeup.json
 residential,gasMeasure23,heat-measures.2023.json,heat-measures.2023.json,,,
 residential,gasMeasure26,heat-measures.json,heat-measures.json,,,
 residential,gasPipeBonding,gas-pipe.json,gas-pipe.json,,,
