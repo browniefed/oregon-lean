@@ -3926,22 +3926,42 @@ class Building(unittest.TestCase):
                 "prefix": "502.",
             }
         )
-        ada = {item["rule"] for item in inv["checks"] if item["edition"] == "2010 ADA"}
         self.assertEqual(
             {name for row in inv["locators"] for name in row["rules"]},
-            ada
-            - {
-                "adaCount",
-                "adaVanCount",
-                "adaRampSlope",
-                "adaRampCross",
-                "adaRampRise",
-                "adaDoorWidth",
-                "adaDoorThreshold",
-                "adaDoorHardware",
-                "adaDoorCloser",
-                "adaDoorSpring",
-                "adaDoorForce",
+            {
+                "adaWidths",
+                "adaLength",
+                "adaSlope",
+                "adaLevel",
+                "adaFinish",
+                "adaOpenings",
+                "adaOverhang",
+                "adaHeadroom",
+                "adaAisleSide",
+                "adaLayout",
+                "adaSignHeight",
+                "adaSignContent",
+            },
+        )
+        rooms = query(
+            {
+                "action": "buildingInventory",
+                "discipline": "accessibility",
+                "prefix": "60",
+            }
+        )
+        mapped = {
+            (row["identifier"], name)
+            for row in rooms["locators"]
+            if row["source"] == "DOJ 2010 ADA chapters"
+            for name in row["rules"]
+        }
+        self.assertEqual(
+            mapped,
+            {
+                (item["provision"], item["rule"])
+                for item in inv["checks"]
+                if item["edition"] == "2010 ADA" and item["provision"].startswith("60")
             },
         )
         self.assertTrue(
@@ -7671,7 +7691,7 @@ class Building(unittest.TestCase):
             registry = [
                 row for row in csv.DictReader(f) if row["status"] == "experimental"
             ]
-        self.assertEqual(len(registry), 422)
+        self.assertEqual(len(registry), 424)
         self.assertEqual(set(ADVICE), {r["rule"] for r in registry})
         examples = [{"rule": row["rule"], "subject": "inventory"} for row in registry]
         result = query({"action": "building", "facts": examples})
@@ -8545,6 +8565,29 @@ class IFC(unittest.TestCase):
             if before["rule"] == "lavatoryRate26":
                 cases.append((after, MISSING))
         self.assertEqual(statuses([f for f, _ in cases]), [s for _, s in cases])
+
+    def test_ifc_room_accessories(self):
+        path = DATA / "ada-accessories.ifc"
+        self.manifest = json.loads(path.with_suffix(".json").read_text())
+        src = path.read_text()
+        rows = review(path, self.manifest, findings_only=True)["findings"]
+        self.assertEqual([r["status"] for r in rows], [MET, FAIL, MET, FAIL])
+        self.assertNotIn("PRIVATE", json.dumps(rows))
+        mirror, other, shelf, low = self.manifest["roomAccessories"].values()
+        mirror.update(errorUm=1, heightUm={"value": 1, "error": 0})
+        del other["overLavatoryOrCounter"]
+        shelf["datumConfirmed"] = False
+        low["finishedFloor"] = str(20).zfill(22)
+        facts, trace = self.changed(src)
+        self.assertEqual(
+            facts[0]["roomAccessoryReview"]["heightUm"], {"value": 890000, "error": 1}
+        )
+        self.assertIn("problem", trace["roomAccessories"][facts[-1]["subject"]])
+        bad, _ = self.changed(src.replace("MirrorReflector", "OuterFrame"))
+        remote, _ = self.changed(src.replace("-900.,0.,1190.", "-2100.,0.,1190."))
+        self.assertEqual(
+            statuses(facts + [bad[0], remote[0]]), [REVIEW] + [MISSING] * 5
+        )
 
     def test_ifc_energy_rating(self):
         path = DATA / "energy-rating26.ifc"

@@ -2920,6 +2920,79 @@ def alteration_windows(entries, products, project, confirmed):
     return facts, details
 
 
+def room_accessories(entries, products, boxes, confirmed):
+    """Read only a confirmed reflecting panel or shelf board over a finished floor."""
+    require(
+        isinstance(entries, dict) and set(entries) <= products.keys(),
+        "unknown room accessory",
+    )
+    facts, details = [], {}
+    roles = {
+        "mirror": ("MirrorReflector", "adaMirrorHeight"),
+        "shelf": ("ShelfBoard", "adaShelfHeight"),
+    }
+    for guid, a in sorted(entries.items()):
+        require(
+            isinstance(a, dict) and a.get("role") in roles,
+            "identify the room accessory role",
+        )
+        role = a["role"]
+        expected, rule = roles[role]
+        trace = details[guid] = {}
+        record = {
+            k: a.get(k)
+            for k in (
+                "roomConfirmed",
+                "datumConfirmed",
+                "surfaceConfirmed",
+                "unitBasis",
+                "overLavatoryOrCounter",
+            )
+        }
+        try:
+            obj = products[guid]
+            floor = a["finishedFloor"]
+            slab = products[floor]
+            require(
+                obj.is_a("IfcBuildingElementProxy") and obj.ObjectType == expected,
+                "identify the reflecting panel or shelf board without trim",
+            )
+            require(
+                (slab.is_a("IfcSlab") and slab.PredefinedType == "FLOOR")
+                or (slab.is_a("IfcCovering") and slab.PredefinedType == "FLOORING"),
+                "identify a finished floor",
+            )
+            require(
+                not slab.HasOpenings and not obj.HasOpenings,
+                "check openings separately",
+            )
+            x, y, z, w, d, h = local_box(boxes[floor], boxes[guid])
+            width, depth, rise = boxes[floor][4:]
+            require(
+                2 * abs(x) + w <= width and 2 * abs(y) + d <= depth and z >= rise,
+                "confirm the floor below the entire accessory",
+            )
+            height = z - rise + (h if role == "shelf" else 0)
+            error = a.get("errorUm")
+            require(
+                type(error) is int and error >= 0,
+                "verify the combined absolute height error",
+            )
+            record["heightUm"] = {
+                "value": int(height),
+                "error": error + int(height != int(height)),
+            }
+            trace.update(finishedFloor=floor, heightUm=str(height), surface=expected)
+        except (KeyError, ValueError, TypeError, AttributeError) as exc:
+            trace["problem"] = str(exc)
+        f = base_fact(
+            a, guid, rule, "determination", confirmed and "problem" not in trace
+        )
+        f["roomAccessoryReview"] = record
+        facts.append(f)
+    return facts, details
+
+
 def inspection_profiles(assertions, products, confirmed):
     """Keep reviews on different buildings independent, including their elected paths."""
     facts, details, elections = [], {}, {}
@@ -9869,6 +9942,7 @@ def extract(path, assertions):
         or fire
         or grades
         or rooms
+        or assertions.get("roomAccessories")
         or assertions.get("adaFacilities")
         or assertions.get("adaRamps")
         or assertions.get("adaAisles")
@@ -10118,6 +10192,10 @@ def extract(path, assertions):
         assertions.get("alterationWindowReviews", {}), by_id, project, confirmed
     )
     facts.extend(window_facts)
+    accessories, accessory_details = room_accessories(
+        assertions.get("roomAccessories", {}), by_id, boxes, confirmed
+    )
+    facts.extend(accessories)
     record_facts, profile_details = inspection_profiles(assertions, by_id, confirmed)
     facts.extend(record_facts)
     power_facts, power_details = lift_power_reviews(
@@ -10397,6 +10475,7 @@ def extract(path, assertions):
         "heatMeasureReviews": heat_measure_details,
         "elevatorPits": pit_guard_details,
         "alterationWindowReviews": window_details,
+        "roomAccessories": accessory_details,
         **profile_details,
         "liftPowerReviews": power_details,
         "liftDisconnects": lift_details,

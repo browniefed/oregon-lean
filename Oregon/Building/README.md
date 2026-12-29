@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 422 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 424 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and five additional checks on supplied facts. | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -149,8 +149,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-80 stored models with 91 manifests and 117 generated models. Each of the
-422 rules reaches at least one `conditionMet` or `conditionFailed`
+81 stored models with 92 manifests and 117 generated models. Each of the
+424 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad` and `liftPowerOpening`. For those two,
 the contrary examples require review. See `gravity_never_failed` in
@@ -671,6 +671,21 @@ these facts. Enter a perforated guard's limiting sphere diameter as
 `largestOpeningUm` with `value` and `error`. Equality goes to review.
 If no recognized unit basis is provided, a numeric outcome requires
 agreement between the SI and US comparisons.
+
+### Accessible mirrors and shelves
+
+The [IFC example](../../tools/fixtures/building/ada-accessories.ifc)
+and [survey](../../tools/fixtures/building/ada-accessories.json) cover
+[DOJ §§603.3–603.4](https://www.ada.gov/assets/pdfs/2010-design-standards.pdf#page=164).
+For each selected accessory in `roomAccessories`, identify the finished
+floor slab or flooring and confirm the room, surface and datum. Model the
+reflecting panel alone as a `MirrorReflector` proxy or the shelf board as a
+`ShelfBoard` proxy. The adapter reads the panel bottom or board top over the
+floor from aligned rectangular extrusions. It requires full footprint
+support and adds rounding to the combined absolute error in micrometres.
+Specify whether a mirror is above a lavatory or counter. The direct JSON
+field is `roomAccessoryReview`. Select US or SI explicitly. Review required
+fixture counts, hooks and federal applicability separately.
 
 ### Accessible swinging doors
 

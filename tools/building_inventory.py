@@ -287,11 +287,11 @@ def ada_chapters(checks, sources, index, topics):
         and r["edition"] == "2010 ADA"
         and r["sha256"] == ada_locators.PDF_SHA256
     }
-    dimensions = {
-        r["provision"]: r
-        for r in checks
-        if r["rule"] in registered and r["rule"].startswith(("adaRamp", "adaDoor"))
-    }
+    parking_rules = {name for note in links.values() for name in note["rules"].split()}
+    dimensions = {}
+    for r in checks:
+        if r["rule"] in registered - parking_rules and r["status"] == "experimental":
+            dimensions.setdefault(r["provision"], []).append(r)
     for row in ada_locators.decode(ada_locators.SNAPSHOT.read_bytes()):
         number, kind, page = row["identifier"], row["kind"], int(row["page"])
         # Annotate only the provision, never a similarly numbered diagram or table.
@@ -303,10 +303,13 @@ def ada_chapters(checks, sources, index, topics):
             else "Review the provision, related exceptions and federal applicability."
         )
         if kind == "subsection" and number in dimensions:
-            dimension = dimensions.pop(number)
-            if dimension["source"] != f"{ada_locators.URL}#page={page}":
+            matches = dimensions.pop(number)
+            if note or any(
+                r["source"] != f"{ada_locators.URL}#page={page}" for r in matches
+            ):
                 raise ValueError(f"Reconcile the DOJ dimension reference at {number}")
-            rules, gap = [dimension["rule"]], dimension["next"]
+            rules = [r["rule"] for r in matches]
+            gap = " ".join(dict.fromkeys(r["next"] for r in matches))
         if note and (
             int(note["page"]) != page
             or int(note["printedPage"]) != page - 4

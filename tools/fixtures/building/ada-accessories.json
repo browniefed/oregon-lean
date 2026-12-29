@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "sha256": "19ec91f8ba8dc8073fa3660ec21d379b53f7d6d5f72cfdd9fda7797e188ccca0",
+  "coverageConfirmed": true,
+  "roomAccessories": {
+    "0000000000000000000020": {
+      "edition": "2010 ADA",
+      "role": "mirror",
+      "unitBasis": "SI",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "source": "PRIVATE-SURVEY",
+      "roomConfirmed": true,
+      "surfaceConfirmed": true,
+      "datumConfirmed": true,
+      "finishedFloor": "0000000000000000000010",
+      "errorUm": 0,
+      "overLavatoryOrCounter": false
+    },
+    "0000000000000000000030": {
+      "edition": "2010 ADA",
+      "role": "mirror",
+      "unitBasis": "SI",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "source": "PRIVATE-SURVEY",
+      "roomConfirmed": true,
+      "surfaceConfirmed": true,
+      "datumConfirmed": true,
+      "finishedFloor": "0000000000000000000010",
+      "errorUm": 0,
+      "overLavatoryOrCounter": true
+    },
+    "0000000000000000000040": {
+      "edition": "2010 ADA",
+      "role": "shelf",
+      "unitBasis": "SI",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "source": "PRIVATE-SURVEY",
+      "roomConfirmed": true,
+      "surfaceConfirmed": true,
+      "datumConfirmed": true,
+      "finishedFloor": "0000000000000000000010",
+      "errorUm": 0
+    },
+    "0000000000000000000050": {
+      "edition": "2010 ADA",
+      "role": "shelf",
+      "unitBasis": "SI",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "source": "PRIVATE-SURVEY",
+      "roomConfirmed": true,
+      "surfaceConfirmed": true,
+      "datumConfirmed": true,
+      "finishedFloor": "0000000000000000000010",
+      "errorUm": 0
+    }
+  }
+}
