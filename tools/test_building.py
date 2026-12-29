@@ -8391,6 +8391,37 @@ class IFC(unittest.TestCase):
             },
         )
 
+    def test_ifc_window_u(self):
+        path = DATA / "window-u26.ifc"
+        self.manifest = json.loads(path.with_suffix(".json").read_text())
+        src = path.read_text()
+        facts, _ = extract(path, self.manifest)
+        self.assertEqual(statuses(facts), [MET, FAIL])
+        rating = facts[0]["envelopeOpeningsReview"]["maxWindowMilliU"]
+        self.assertEqual(rating, {"value": 246, "error": 3})
+        cases = []
+        for old, new, state in [
+            ("MEASURE(1.4)", "MEASURE(1.533)", REVIEW),
+            ("MEASURE(1.4)", "MEASURE(0.)", MISSING),
+            ("THERMALTRANSMITTANCEMEASURE", "REAL", MISSING),
+            ("'ThermalTransmittance'", "'Other'", MISSING),
+            ("#42,-2", "#42,2", MISSING),
+            ("MEASURE(1.4),$", "MEASURE(1.4),#48", MET),
+        ]:
+            self.assertIn(old, src)
+            changed, _ = self.changed(src.replace(old, new))
+            cases.append((changed[0], state))
+        for field, value, state in [
+            ("wholeWindowConfirmed", False, MISSING),
+            ("errorMilliSI", None, MISSING),
+            ("alterationBasis", "architectural", MET),
+            ("prescriptive", False, REVIEW),
+        ]:
+            self.manifest = json.loads(path.with_suffix(".json").read_text())
+            self.manifest["alterationWindowReviews"][facts[1]["subject"]][field] = value
+            cases.append((extract(path, self.manifest)[0][1], state))
+        self.assertEqual(statuses([f for f, _ in cases]), [s for _, s in cases])
+
     def test_ifc_envelope(self):
         src = self.check_energy_records("envelope-openings")
         facts, _ = self.changed(src)

@@ -149,7 +149,7 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-78 stored models with 89 manifests and 117 generated models. Each of the
+79 stored models with 90 manifests and 117 generated models. Each of the
 419 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad` and `liftPowerOpening`. For those two,
@@ -2012,6 +2012,23 @@ source multipliers, prices, time-of-use assumptions, reference design,
 reports and tool capabilities independently. This check uses reviewed
 simulation outputs. The unresolved reference to Table N1110.4.2(1)
 and any trade-offs still require review.
+
+#### 2026 alteration windows from standard IFC properties
+
+The [window rating example](../../tools/fixtures/building/window-u26.json)
+uses `alterationWindowReviews` with ordinary `IfcWindow` occurrences.
+Each nominated window gets a separate decision. Verify that the selection
+covers the applicable windows and that the rating is for the whole product.
+The reader takes `ThermalTransmittance` from a single occurrence-level
+`Pset_WindowCommon`. Use `IfcThermalTransmittanceMeasure` with an explicit
+or project W/(m²·K) unit defined using watts, metres and kelvins.
+
+Supply an absolute `errorMilliSI` in thousandths of W/(m²·K) and select
+`table` or a separately justified `architectural` basis. The reader
+bounds the rounded [NIST conversion factor](https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b9)
+before rounding the reading outward in thousandths of Btu IT/(h·ft²·°F).
+Lean compares that interval with the selected limit. Type-only defaults,
+glazing-only values and unsupported units need independent evidence.
 
 #### 2026 opening labels, framing and slabs
 

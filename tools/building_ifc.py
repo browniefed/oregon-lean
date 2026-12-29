@@ -4,7 +4,7 @@ import argparse
 import hashlib
 import json
 from fractions import Fraction
-from math import atan2, degrees, isqrt
+from math import atan2, ceil, degrees, isqrt
 from pathlib import Path
 
 if __package__:
@@ -2779,6 +2779,101 @@ def profile_records(entries, products, confirmed, key):
             )
             fact[key + "Review"] = record
             facts.append(fact)
+    return facts, details
+
+
+def window_transmittance(window, project, error, trace):
+    """Bound a whole-window SI rating in thousandths of Btu_IT/(h ft² °F)."""
+    require(
+        type(error) is int and error >= 0,
+        "supply an absolute error in milliwatts per square metre kelvin",
+    )
+    pset = occurrence_set(window, "Pset_WindowCommon", "IfcPropertySet")
+    values = named_values(pset.HasProperties)
+    require(
+        sum(k.casefold() == "thermaltransmittance" for k in values) == 1,
+        "verify unique window rating",
+    )
+    prop = values["ThermalTransmittance"]
+    require(
+        prop.is_a("IfcPropertySingleValue")
+        and prop.NominalValue.is_a("IfcThermalTransmittanceMeasure"),
+        "verify window transmittance measure",
+    )
+    kind = "THERMALTRANSMITTANCEUNIT"
+    unit = prop.Unit
+    if unit is None:
+        (unit,) = [u for u in project.UnitsInContext.Units if u.UnitType == kind]
+    require(
+        unit.is_a("IfcDerivedUnit")
+        and unit.UnitType == kind
+        and len(unit.Elements) == 3
+        and all(
+            e.Unit.is_a("IfcSIUnit") and e.Unit.Prefix is None for e in unit.Elements
+        )
+        and {(e.Unit.UnitType, e.Unit.Name, e.Exponent) for e in unit.Elements}
+        == {
+            ("POWERUNIT", "WATT", 1),
+            ("LENGTHUNIT", "METRE", -2),
+            ("THERMODYNAMICTEMPERATUREUNIT", "KELVIN", -1),
+        },
+        "expected watts per square metre kelvin",
+    )
+    raw = Fraction(str(prop.NominalValue.wrappedValue)) * 1000
+    require(raw > error, "verify positive whole-window U-factor")
+    # NIST SP 811 B.9 prints 5.678263. Bound rounding in that conversion
+    # and round the resulting interval outward before taking a symmetric hull.
+    low = int((raw - error) / Fraction("5.678264"))
+    high = ceil((raw + error) / Fraction("5.678262"))
+    center = (low + high) // 2
+    trace.update(
+        definition=pset.GlobalId, step=prop.id(), unit=unit.id(), errorMilliSI=error
+    )
+    return {"value": center, "error": high - center}
+
+
+def alteration_windows(entries, products, project, confirmed):
+    require(
+        isinstance(entries, dict) and set(entries) <= products.keys(),
+        "unknown alteration window",
+    )
+    facts, details = [], {}
+    for guid, a in sorted(entries.items()):
+        window = products[guid]
+        require(
+            isinstance(a, dict) and window.is_a("IfcWindow"),
+            "identify the altered window",
+        )
+        trace = details[guid] = {}
+        try:
+            require(
+                window.PredefinedType == "WINDOW"
+                and a.get("wholeWindowConfirmed") is True,
+                "verify an ordinary window and whole-product rating",
+            )
+            reading = window_transmittance(
+                window, project, a.get("errorMilliSI"), trace
+            )
+        except (KeyError, ValueError, TypeError, AttributeError, IndexError) as exc:
+            trace["problem"] = str(exc)
+            reading = None
+        fact = base_fact(
+            a,
+            guid,
+            "envelopeAlteration26",
+            "determination",
+            confirmed and "problem" not in trace,
+        )
+        fact["envelopeOpeningsReview"] = {
+            "recordRef": a.get("source"),
+            "recordConfirmed": a.get("wholeWindowConfirmed"),
+            "inventoryConfirmed": a.get("inventoryConfirmed"),
+            "prescriptive": a.get("prescriptive"),
+            "alterationWindows": a.get("alterationWindows"),
+            "alterationBasis": a.get("alterationBasis"),
+            "maxWindowMilliU": reading,
+        }
+        facts.append(fact)
     return facts, details
 
 
@@ -9742,6 +9837,7 @@ def extract(path, assertions):
         or assertions.get("homeLightReviews")
         or assertions.get("heatMeasureReviews")
         or assertions.get("elevatorPits")
+        or assertions.get("alterationWindowReviews")
         or any(assertions.get(k + "Reviews") for k in INSPECTION_PROFILES)
         or assertions.get("liftPowerReviews")
         or assertions.get("liftDisconnects")
@@ -9975,6 +10071,10 @@ def extract(path, assertions):
             assertions["elevatorPits"], by_id, boxes, scale, context, surveyed
         )
         facts.extend(pit_guard_facts)
+    window_facts, window_details = alteration_windows(
+        assertions.get("alterationWindowReviews", {}), by_id, project, confirmed
+    )
+    facts.extend(window_facts)
     record_facts, record_details = inspection_profiles(assertions, by_id, confirmed)
     facts.extend(record_facts)
     power_facts, power_details = lift_power_reviews(
@@ -10253,6 +10353,7 @@ def extract(path, assertions):
         "homeLightReviews": home_light_details,
         "heatMeasureReviews": heat_measure_details,
         "elevatorPits": pit_guard_details,
+        "alterationWindowReviews": window_details,
         **record_details,
         "liftPowerReviews": power_details,
         "liftDisconnects": lift_details,

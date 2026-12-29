@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "coverageConfirmed": true,
+  "alterationWindowReviews": {
+    "0000000000000000000020": {
+      "source": "PRIVATE-WINDOW",
+      "edition": "2026 ORSC",
+      "errorMilliSI": 10,
+      "prescriptive": true,
+      "inventoryConfirmed": true,
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "alterationWindows": true,
+      "alterationBasis": "table",
+      "wholeWindowConfirmed": true
+    },
+    "0000000000000000000030": {
+      "source": "PRIVATE-WINDOW",
+      "edition": "2026 ORSC",
+      "errorMilliSI": 10,
+      "prescriptive": true,
+      "inventoryConfirmed": true,
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "alterationWindows": true,
+      "alterationBasis": "table",
+      "wholeWindowConfirmed": true
+    }
+  },
+  "sha256": "62b2555f5ee6a12348c9590fa938eaaf2489fd54cfc5f0271f2895f9a8b261ac"
+}
