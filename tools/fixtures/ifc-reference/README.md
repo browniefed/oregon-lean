@@ -10,3 +10,21 @@ context and do not count toward decision coverage.
 | --- | --- |
 | Building-Architecture.ifc | `8790a1e193e82b8e7e7f337ec2633cd40f2120590317a1443503a25b079e2e80` |
 | Building-Hvac.ifc | `2c17ecad2b0fbd3335420ee42ba48963b5a395294e86bcdcfc786ee559f9a344` |
+
+### Duct diagnostics
+
+Run `python tools/duct_profile_ifc.py MODEL.ifc DUCT_GLOBAL_ID ERROR_UM`
+in the IFC environment. Supply the absolute uncertainty of a dimension.
+The reader measures the modeled solid envelope of one rectangular segment.
+It reports sorted dimensions and file-local system STEP identifiers.
+A length requires ports on both end-face centers of exactly one axis.
+A branch tap alone cannot establish the run direction. No duct insulation,
+flow or nominal size is inferred.
+
+The buildingSMART duct is a hollow faceted tube and exercises rejection
+by the rectangular reader. For positive real-export regression, set
+`IFC_DUCT_SAMPLE` to the local path of
+[DigitalHub FM_LFT_DigitalHub_v1.ifc](https://github.com/RWTH-E3D/DigitalHub/blob/36565d52/Version_1/FM_LFT_DigitalHub_v1.ifc)
+(SHA-256 `8647e24ea0c0e2f4188fad6222662c1004de55978f9a0d0e1190445e149dbd6c`).
+Run `python tools/test_duct_profile_ifc.py` to exercise all 594 ducts.
+The rectangular profile was verified for 434. Review the other 160 separately.
