@@ -34,8 +34,12 @@ def fact(kind, **changes):
             "inventoryConfirmed": True,
             "ordinaryFlatPath": True,
             "authorityConfirmed": True,
+            "basisConfirmed": True,
+            "newConstruction": True,
+            "residentialException": False,
             "alternateOrException": False,
             "hasProjections": True,
+            "barriersConfirmed": True,
             "ceilingUm": reading(2286000),
             "ceilingMm2": reading(20000000),
             **changes,
@@ -46,7 +50,39 @@ def fact(kind, **changes):
 class Volume(unittest.TestCase):
     def test_limits(self):
         cases = [
+            (
+                fact(
+                    "Accessible",
+                    hasProjections=False,
+                    accessibleRoute=True,
+                    accessibleWidthPreserved=False,
+                ),
+                FAIL,
+            ),
+            (
+                fact(
+                    "Barrier",
+                    headroomUm=reading(1900000),
+                    barrierProvided=True,
+                    barriersConfirmed=False,
+                ),
+                MISSING,
+            ),
+            (
+                fact(
+                    "BarrierEdge",
+                    headroomUm=reading(1900000),
+                    barrierProvided=True,
+                    barrierEdgeUm=reading(0),
+                    basis="SI",
+                ),
+                REVIEW,
+            ),
             (fact("Ceiling", authorityConfirmed=False), MISSING),
+            (fact("Ceiling", newConstruction=False), REVIEW),
+            (fact("Ceiling", newConstruction=None), MISSING),
+            (fact("Ceiling", residentialException=True), OUT),
+            (fact("Ceiling", residentialException=None), MISSING),
             (fact("Ceiling", ordinaryFlatPath=False), REVIEW),
             (fact("Ceiling", alternateOrException=True), REVIEW),
             (fact("Accessible", accessibleRoute=False), OUT),
@@ -123,6 +159,10 @@ class Volume(unittest.TestCase):
             self.assertEqual([r["status"] for r in result["findings"]], expected)
             self.assertNotIn("PRIVATE", json.dumps(result))
         a, b, c, d = packet["egressVolumeReviews"].values()
+        c["barrierReviews"].popitem()
+        facts, _ = extract(MODEL, packet)
+        incomplete = [f for f in facts if f["rule"] == "ofcPathBarrier"][2]
+        self.assertFalse(incomplete["egressVolumeReview"]["barriersConfirmed"])
         a["projections"].pop()
         b["projectionsConfirmed"] = False
         c["headroomUm"] = 3000000

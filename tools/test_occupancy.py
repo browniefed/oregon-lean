@@ -32,6 +32,7 @@ def fact(kind, **changes):
             "recordRef": "PRIVATE-RECORD",
             "inventoryConfirmed": True,
             "authorityConfirmed": True,
+            "basisConfirmed": True,
             **changes,
         },
     }

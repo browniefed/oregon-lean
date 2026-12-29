@@ -32,6 +32,9 @@ def fact(kind, **changes):
             "recordRef": "PRIVATE-RECORD",
             "inventoryConfirmed": True,
             "authorityConfirmed": True,
+            "basisConfirmed": True,
+            "newConstruction": True,
+            "residentialException": False,
             **changes,
         },
     }
@@ -53,7 +56,9 @@ class EgressWidth(unittest.TestCase):
         packet = json.loads(MODEL.with_suffix(".json").read_text())
         for mode in ("qualitative", "findings_only"):
             result = review(MODEL, packet, **{mode: True})
-            self.assertEqual([r["status"] for r in result["findings"]], list(self.expected))
+            self.assertEqual(
+                [r["status"] for r in result["findings"]], list(self.expected)
+            )
             self.assertNotIn("PRIVATE", json.dumps(result))
         for row in packet["egressWidthReviews"].values():
             del row["errorUm"]
@@ -98,7 +103,22 @@ class EgressWidth(unittest.TestCase):
             return fact("Stair", **{**base, **changes})
 
         cases = [
+            (stair(basisConfirmed=False), MISSING),
+            (
+                fact(
+                    "Component",
+                    assemblyOrAlternate=False,
+                    componentMinimumConfirmed=True,
+                    componentMinimumUm=1,
+                    clearWidthUm=reading(500000),
+                ),
+                MISSING,
+            ),
             (stair(authorityConfirmed=False), MISSING),
+            (stair(newConstruction=False), REVIEW),
+            (stair(newConstruction=None), MISSING),
+            (stair(residentialException=True), OUT),
+            (stair(residentialException=None), MISSING),
             (stair(assemblyOrAlternate=True), REVIEW),
             (stair(isStair=False), OUT),
             (stair(servedLoad=0), MISSING),

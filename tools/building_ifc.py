@@ -3717,7 +3717,10 @@ INSPECTION_PROFILES = {
                 "ofcPathConveyance",
             ),
             (
+                "NewConstruction",
+                "ResidentialException",
                 "AuthorityConfirmed",
+                "BasisConfirmed",
                 "OrdinaryFlatPath",
                 "AlternateOrException",
                 "BarrierProvided",
@@ -3750,7 +3753,10 @@ INSPECTION_PROFILES = {
                 "ofcWidthContinuity",
             ),
             (
+                "NewConstruction",
+                "ResidentialException",
                 "AuthorityConfirmed",
+                "BasisConfirmed",
                 "AssemblyOrAlternate",
                 "IsStair",
                 "StoryBasisConfirmed",
@@ -3762,6 +3768,7 @@ INSPECTION_PROFILES = {
                 "MaintainedToPublicWay",
             ),
             (
+                "ComponentSection",
                 "Basis",
             ),
             (),
@@ -3781,7 +3788,10 @@ INSPECTION_PROFILES = {
                 "ofcLoadSign",
             ),
             (
+                "NewConstruction",
+                "ResidentialException",
                 "AuthorityConfirmed",
+                "BasisConfirmed",
                 "OrdinaryListedFunction",
                 "FixedSeats",
                 "ApprovedReduction",
@@ -3834,6 +3844,7 @@ INSPECTION_PROFILES = {
             ),
             (
                 "AuthorityConfirmed",
+                "BasisConfirmed",
                 "UseConfirmed",
                 "AlternateOrException",
                 "AlcoholBasisConfirmed",
@@ -3862,7 +3873,10 @@ INSPECTION_PROFILES = {
                 "ofcProjectionRail",
             ),
             (
+                "NewConstruction",
+                "ResidentialException",
                 "AuthorityConfirmed",
+                "BasisConfirmed",
                 "AlternateOrException",
             ),
             (
@@ -4968,6 +4982,13 @@ def profile_records(entries, products, confirmed, key):
                     from egress_volume_ifc import egress_volume
 
                 record.update(egress_volume(product, a, trace))
+                if record.get("barrierProvided") is True:
+                    reviewed = a.get("barrierReviews")
+                    record["barriersConfirmed"] = (
+                        isinstance(reviewed, dict)
+                        and set(reviewed) == set(a["projections"])
+                        and all(value is True for value in reviewed.values())
+                    )
             if key == "egressWidth":
                 if __package__:
                     from .egress_width_ifc import egress_width

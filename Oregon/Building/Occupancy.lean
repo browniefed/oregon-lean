@@ -25,6 +25,7 @@ structure Record where
   useConfirmed : Option Bool := none
   alternateOrException : Option Bool := none
   basis : Option String := none
+  basisConfirmed : Option Bool := none
   areaMm2 : Option Reading := none
   occupantLoad : Option Reading := none
   headcount : Option Reading := none
@@ -115,6 +116,7 @@ def evaluate (k : Check) (r : Record) : Option Finding := do
   if ← r.alternateOrException then return .review "Resolve exceptions, special uses and alternate methods."
   if !(← r.useConfirmed) then return .review "Confirm the use and setting the claimed provision describes."
   if isArea k then
+    guard (r.basisConfirmed == some true)
     if !["SI","US"].contains (← r.basis) then return .review "Select the governing published unit basis."
   let x ← survey k r
   if k == .beverageModerate || k == .beverageLow then

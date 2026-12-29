@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "sha256": "60ff0378398c689788e911dabbc4f92f0d0f10e7fe31dc97736ca0839ba1f416",
+  "sha256": "137e38c0afc84502e68f3d5e019a30b5792aac1b91e294e85b19d5fcf1e85be9",
   "coverageConfirmed": true,
   "egressVolumeReviews": {
     "0000000000000000000028": {
@@ -18,9 +18,9 @@
         "0000000000000000000044"
       ]
     },
-    "0000000000000000000066": {
+    "0000000000000000000069": {
       "edition": "2025 OFC",
-      "recordRef": "PRIVATE-PATH-66",
+      "recordRef": "PRIVATE-PATH-69",
       "source": "PRIVATE-SURVEY",
       "scopeConfirmed": true,
       "exceptionsCleared": true,
@@ -29,13 +29,13 @@
       "errorUm": 0,
       "projectionsConfirmed": true,
       "projections": [
-        "0000000000000000000074",
-        "0000000000000000000082"
+        "0000000000000000000077",
+        "0000000000000000000085"
       ]
     },
-    "0000000000000000000105": {
+    "0000000000000000000111": {
       "edition": "2025 OFC",
-      "recordRef": "PRIVATE-PATH-105",
+      "recordRef": "PRIVATE-PATH-111",
       "source": "PRIVATE-SURVEY",
       "scopeConfirmed": true,
       "exceptionsCleared": true,
@@ -44,13 +44,17 @@
       "errorUm": 0,
       "projectionsConfirmed": true,
       "projections": [
-        "0000000000000000000113",
-        "0000000000000000000121"
-      ]
+        "0000000000000000000119",
+        "0000000000000000000127"
+      ],
+      "barrierReviews": {
+        "0000000000000000000119": true,
+        "0000000000000000000127": true
+      }
     },
-    "0000000000000000000147": {
+    "0000000000000000000156": {
       "edition": "2025 OFC",
-      "recordRef": "PRIVATE-PATH-147",
+      "recordRef": "PRIVATE-PATH-156",
       "source": "PRIVATE-SURVEY",
       "scopeConfirmed": true,
       "exceptionsCleared": true,
@@ -59,9 +63,13 @@
       "errorUm": 0,
       "projectionsConfirmed": true,
       "projections": [
-        "0000000000000000000155",
-        "0000000000000000000163"
-      ]
+        "0000000000000000000164",
+        "0000000000000000000172"
+      ],
+      "barrierReviews": {
+        "0000000000000000000164": true,
+        "0000000000000000000172": true
+      }
     }
   }
 }

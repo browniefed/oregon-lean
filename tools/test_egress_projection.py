@@ -32,6 +32,9 @@ def fact(kind, **changes):
             "recordRef": "PRIVATE-RECORD",
             "inventoryConfirmed": True,
             "authorityConfirmed": True,
+            "basisConfirmed": True,
+            "newConstruction": True,
+            "residentialException": False,
             **changes,
         },
     }
@@ -107,5 +110,9 @@ class EgressProjection(unittest.TestCase):
             (check("post", 1500000, 102000, spanerr=1), REVIEW),
             (check("post", 1500000, basis=""), REVIEW),
             (check("horizontal", 1500000, authorityConfirmed=False), MISSING),
+            (check("horizontal", 1500000, newConstruction=False), REVIEW),
+            (check("horizontal", 1500000, newConstruction=None), MISSING),
+            (check("horizontal", 1500000, residentialException=True), OUT),
+            (check("horizontal", 1500000, residentialException=None), MISSING),
         ]
         self.compare(cases)

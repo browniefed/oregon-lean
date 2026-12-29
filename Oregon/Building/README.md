@@ -5309,6 +5309,11 @@ exceptions require review. See [source notes](SOURCES.md#wiring-supports).
 [2025 OFC §1003](EgressVolume.lean) screens ordinary flat paths on reviewed
 projects. Confirm the authority, new-work scope, applicable edition and
 coordination with the building code before setting `authorityConfirmed`.
+All OFC §§1003–1005 records require `newConstruction` and
+`residentialException` under §1001.1. Existing work needs review. Route
+qualifying residential projects to the residential provisions. For any
+published unit pair, supply the selected basis and `basisConfirmed`
+(including OSSC area claims).
 Select `ordinaryFlatPath` only after checking the location exclusions in
 [the sample source notes](SOURCES.md#oregon-fire-code-sample). Resolve
 door hardware, accessible elevators and any alternate or exception separately.
@@ -5326,7 +5331,11 @@ The adapter supplies `ceilingUm`, the lowest `headroomUm`, `ceilingMm2`,
 the plan union `reducedMm2` and `hasProjections` to `egressVolumeReview`.
 A barrier does not erase a headroom shortfall. Confirm that every low
 location is guarded and report the highest leading edge with uncertainty
-and an explicit SI or US basis. The OregonEgressVolume properties for
+and an explicit SI or US basis. When claiming a barrier is present, include
+`barrierReviews` in the sidecar, mapping every surveyed projection ID to
+true after verifying its barrier status, including those above the trigger.
+This sets `barriersConfirmed` for a complete review. Evaluate accessible
+width even if the overhead list is empty. The OregonEgressVolume properties for
 accessible width, walking surfaces, continuity and conveyances record
 reviewer observations. No automatic route tracing is assumed.
 
@@ -5340,7 +5349,8 @@ and narrowest location with `widthConfirmed` and provide a per-face
 `errorUm`. The adapter supplies `clearWidthUm` for `egressWidthReview`.
 
 OregonEgressWidth holds the assigned occupant count, explicit SI or US
-basis, verified component limit and reviewed scope. Confirm each stair
+basis, verified component limit, numeric dotted `ComponentSection`
+citation and reviewed scope. The reviewer verifies the cited minimum. Confirm each stair
 story separately. Group H or I-2 excludes the protected-building reduction.
 Set the sprinkler and voice flags only after verifying the referenced
 systems. Review continuity all the way to the public way independently.
@@ -5351,7 +5361,9 @@ outside this calculation.
 
 [OccupantLoad](OccupantLoad.lean) checks a single indoor use with a
 reviewer-confirmed numeric factor, area basis and design population.
-Supply the verified `factorFt2` from the applicable row. Fixed seating,
+Supply the verified `factorFt2` from the applicable row. The evaluator rejects unsupported factor and area basis
+pairs. Verify the function independently. Reconcile possible increases
+with a separate occupiable-area survey. Fixed seating,
 hybrid functions, exceptions and cumulative path loads need separate
 review. Avoid applying a space result directly as a stair load.
 

@@ -636,6 +636,12 @@ the building official's authority over construction, local amendments,
 project edition and the applicable OSSC provisions before use. The sample
 alone cannot establish enforcement authority or existing building scope.
 
+For §1001.1 (printed page 189), confirm new construction and review the
+residential exception for qualifying detached houses, duplexes, townhouses
+and accessory structures. Check height, separate egress and Oregon adoption.
+Existing construction needs separate review under §1032 and other
+applicable provisions.
+
 For §1003 (printed pages 191–192), review sloping ceilings, residential
 dwelling and sleeping units, stairs, ramps, doors, parking garages,
 mezzanines and special projection allowances outside the flat path survey.

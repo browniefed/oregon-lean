@@ -15,9 +15,12 @@ structure Record where
   recordConfirmed : Option Bool := none
   inventoryConfirmed : Option Bool := none
   authorityConfirmed : Option Bool := none
+  newConstruction : Option Bool := none
+  residentialException : Option Bool := none
   alternateOrException : Option Bool := none
   configuration : Option String := none
   basis : Option String := none
+  basisConfirmed : Option Bool := none
   spanUm : Option Reading := none
   edgeUm : Option Reading := none
   deriving FromJson, ToJson, Inhabited
@@ -77,11 +80,14 @@ theorem overhang_sound (e s : Reading) (a b lo hi n : Nat)
 def evaluate (k : Check) (r : Record) : Option Finding := do
   guard (r.recordConfirmed == some true && r.inventoryConfirmed == some true &&
     r.authorityConfirmed == some true && r.recordRef.any (fun ref => !ref.trimAscii.isEmpty))
+  if !(← r.newConstruction) then return .review "Check existing egress and alteration requirements."
+  if ← r.residentialException then return .outside "Use the residential egress provisions."
   if ← r.alternateOrException then return .review "Review the special projection or alternate."
   let configuration ← r.configuration
   if !["post","between","horizontal","rail"].contains configuration then
     return .review "Identify the projection configuration."
   if configuration != label k then return .outside "This check covers another configuration."
+  guard (r.basisConfirmed == some true)
   let basis ← r.basis
   if !["US","SI"].contains basis then return .review "Confirm the governing unit basis."
   let edge ← r.edgeUm

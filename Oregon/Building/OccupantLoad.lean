@@ -17,6 +17,8 @@ structure Record where
   recordConfirmed : Option Bool := none
   inventoryConfirmed : Option Bool := none
   authorityConfirmed : Option Bool := none
+  newConstruction : Option Bool := none
+  residentialException : Option Bool := none
   /-- One indoor function with an ordinary listed numeric factor.
       Excludes mixed, hybrid, special and unlisted calculations. -/
   ordinaryListedFunction : Option Bool := none
@@ -35,6 +37,7 @@ structure Record where
   /-- Approval covers the other code requirements at the proposed load. -/
   increaseApproved : Option Bool := none
   basis : Option String := none
+  basisConfirmed : Option Bool := none
   submissionRequired : Option Bool := none
   postingRequired : Option Bool := none
   /-- Approval of the layout documenting this increase. -/
@@ -94,9 +97,25 @@ theorem increase_sound (area : Reading) (limit load a : Nat)
   repeat' split
   all_goals simp_all [Finding.value] <;> omega
 
+/-- Reject unsupported input pairs. The function match remains an
+    independent review, including table notes and hybrid uses. -/
+def supported (areaBasis : String) (f : Nat) : Bool :=
+  match areaBasis with
+  | "net" => [5,7,15,20,30,35,40,50].contains f
+  | "gross" => [11,15,20,50,60,100,120,150,200,240,300,500].contains f
+  | _ => false
+
+/-- Even the smallest credible area needs fewer people than proposed. -/
+def possibleIncrease (r : Record) : Bool :=
+  match r.areaMm2, r.designLoad, r.factorFt2 with
+  | some a, some n, some f => n > 1 && (n - 1) * f * ft2Scaled ≥ 100 * a.low
+  | _, _, _ => false
+
 def evaluate (k : Check) (r : Record) : Option Finding := do
   guard (r.recordConfirmed == some true && r.inventoryConfirmed == some true &&
     r.authorityConfirmed == some true && r.recordRef.any (fun ref => !ref.trimAscii.isEmpty))
+  if !(← r.newConstruction) then return .review "Check existing egress and alteration requirements."
+  if ← r.residentialException then return .outside "Use the residential egress provisions."
   match k with
   | .minimum =>
     if !(← r.ordinaryListedFunction) then return .review "Review the function and calculation method."
@@ -109,19 +128,27 @@ def evaluate (k : Check) (r : Record) : Option Finding := do
     let area ← r.areaMm2
     let load ← r.designLoad
     guard (factor > 0 && area.low > 0 && load > 0)
+    if !supported (← r.areaBasis) factor then return .review "Verify the factor and area basis pair."
+    if possibleIncrease r && r.increaseRequested != some true then
+      return .review "Reconcile the possible increase and review the occupiable area limit."
     return minimum area factor load
   | .increase =>
-    if !(← r.increaseRequested) then return .outside "No load increase was requested."
+    if !(← r.increaseRequested) then
+      if possibleIncrease r then return .review "Reconcile the apparent load increase."
+      return .outside "No load increase was requested."
     if !(← r.increaseApproved) then return .review "Confirm approval for the increased design load."
     guard (r.areaBasisConfirmed == some true)
     if (← r.areaBasis) != "occupiable" then return .review "Survey the occupiable floor area."
+    guard (r.basisConfirmed == some true)
     let limit ← increaseLimit r.basis
     let area ← r.areaMm2
     let load ← r.designLoad
     guard (area.low > 0 && load > 0)
     return increase area limit load
   | .diagram =>
-    if !(← r.increaseRequested) then return .outside "No load increase was requested."
+    if !(← r.increaseRequested) then
+      if possibleIncrease r then return .review "Reconcile the apparent load increase."
+      return .outside "No load increase was requested."
     let submit ← r.submissionRequired
     let post ← r.postingRequired
     if !submit && !post then return .outside "The official requires neither diagram action."

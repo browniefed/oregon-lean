@@ -16,6 +16,8 @@ structure Record where
   recordConfirmed : Option Bool := none
   inventoryConfirmed : Option Bool := none
   authorityConfirmed : Option Bool := none
+  newConstruction : Option Bool := none
+  residentialException : Option Bool := none
   ordinaryFlatPath : Option Bool := none
   alternateOrException : Option Bool := none
   ceilingUm : Option Reading := none
@@ -23,9 +25,11 @@ structure Record where
   hasProjections : Option Bool := none
   headroomUm : Option Reading := none
   reducedMm2 : Option Reading := none
+  barriersConfirmed : Option Bool := none
   barrierProvided : Option Bool := none
   barrierEdgeUm : Option Reading := none
   basis : Option String := none
+  basisConfirmed : Option Bool := none
   accessibleRoute : Option Bool := none
   accessibleWidthPreserved : Option Bool := none
   slipResistant : Option Bool := none
@@ -73,6 +77,8 @@ def edgeLimit : Option String → Option Nat
 def evaluate (k : Check) (r : Record) : Option Finding := do
   guard (r.recordConfirmed == some true && r.inventoryConfirmed == some true &&
     r.authorityConfirmed == some true && r.recordRef.any (fun ref => !ref.trimAscii.isEmpty))
+  if !(← r.newConstruction) then return .review "Check existing egress and alteration requirements."
+  if ← r.residentialException then return .outside "Use the residential egress provisions."
   if !(← r.ordinaryFlatPath) then return .review "Review the special location or geometry."
   if ← r.alternateOrException then return .review "Resolve exceptions and alternate methods."
   match k with
@@ -85,15 +91,15 @@ def evaluate (k : Check) (r : Record) : Option Finding := do
     let x ← r.ceilingUm
     guard (x.low > 0)
     return minimum x 2286000
+  | .accessible =>
+    if !(← r.accessibleRoute) then return .outside "No accessible route here."
+    verify r.accessibleWidthPreserved "A projection reduces required accessible width."
   | _ =>
     if !(← r.hasProjections) then
       if r.headroomUm.isSome || r.reducedMm2.any (·.value > 0) then
         return .review "Reconcile the projection inventory."
       return .outside "No surveyed projections."
-    if k == .accessible then
-      if !(← r.accessibleRoute) then return .outside "No accessible route here."
-      verify r.accessibleWidthPreserved "A projection reduces required accessible width."
-    else if k == .reduced then
+    if k == .reduced then
       let p ← r.reducedMm2
       guard (p.value > 0)
       return area p (← r.ceilingMm2)
@@ -105,10 +111,13 @@ def evaluate (k : Check) (r : Record) : Option Finding := do
       if h.low ≥ 2032000 then return .outside "No low projection triggers a barrier."
       if h.high ≥ 2032000 then return .review "Resolve whether a barrier is needed."
       let provided ← r.barrierProvided
+      if provided then guard (r.barriersConfirmed == some true)
       if k == .barrier then return ← verify (some provided) "A low projection lacks a barrier."
       if !provided then return .outside "No barrier edge to measure."
+      guard (r.basisConfirmed == some true)
       let n ← edgeLimit r.basis
       let x ← r.barrierEdgeUm
+      if x.low == 0 then return .review "Verify the leading edge survey."
       if x.high ≤ n then return .met "The barrier edge is within the height limit."
       if x.low > n then return .failed "The barrier edge is too high."
       return .review "Resolve the barrier edge measurement."

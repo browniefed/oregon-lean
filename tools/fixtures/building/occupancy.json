@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "sha256": "f4275cb6f1254da73c53936db1cb077574541b90cd9f6372be6bf0ceedc67aae",
+  "sha256": "b75b2cf4c97d1dd2f531fe555cc2fcd937a42d002434e0ed440157c3b1306423",
   "coverageConfirmed": true,
   "occupancyReviews": {
     "0000000000000000000028": {
@@ -14,9 +14,9 @@
       "errorUm": 0,
       "areaConfirmed": true
     },
-    "0000000000000000000045": {
+    "0000000000000000000046": {
       "edition": "2025 OSSC",
-      "recordRef": "PRIVATE-PATH-45",
+      "recordRef": "PRIVATE-PATH-46",
       "source": "PRIVATE-SURVEY",
       "scopeConfirmed": true,
       "exceptionsCleared": true,
@@ -25,9 +25,9 @@
       "errorUm": 0,
       "areaConfirmed": true
     },
-    "0000000000000000000062": {
+    "0000000000000000000064": {
       "edition": "2025 OSSC",
-      "recordRef": "PRIVATE-PATH-62",
+      "recordRef": "PRIVATE-PATH-64",
       "source": "PRIVATE-SURVEY",
       "scopeConfirmed": true,
       "exceptionsCleared": true,
@@ -36,9 +36,9 @@
       "errorUm": 0,
       "areaConfirmed": true
     },
-    "0000000000000000000079": {
+    "0000000000000000000082": {
       "edition": "2025 OSSC",
-      "recordRef": "PRIVATE-PATH-79",
+      "recordRef": "PRIVATE-PATH-82",
       "source": "PRIVATE-SURVEY",
       "scopeConfirmed": true,
       "exceptionsCleared": true,
@@ -47,9 +47,9 @@
       "errorUm": 0,
       "areaConfirmed": true
     },
-    "0000000000000000000096": {
+    "0000000000000000000100": {
       "edition": "2025 OSSC",
-      "recordRef": "PRIVATE-PATH-96",
+      "recordRef": "PRIVATE-PATH-100",
       "source": "PRIVATE-SURVEY",
       "scopeConfirmed": true,
       "exceptionsCleared": true,
@@ -58,9 +58,9 @@
       "errorUm": 0,
       "areaConfirmed": true
     },
-    "0000000000000000000112": {
+    "0000000000000000000117": {
       "edition": "2025 OSSC",
-      "recordRef": "PRIVATE-PATH-112",
+      "recordRef": "PRIVATE-PATH-117",
       "source": "PRIVATE-SURVEY",
       "scopeConfirmed": true,
       "exceptionsCleared": true,
@@ -69,9 +69,9 @@
       "errorUm": 0,
       "areaConfirmed": true
     },
-    "0000000000000000000128": {
+    "0000000000000000000134": {
       "edition": "2025 OSSC",
-      "recordRef": "PRIVATE-PATH-128",
+      "recordRef": "PRIVATE-PATH-134",
       "source": "PRIVATE-SURVEY",
       "scopeConfirmed": true,
       "exceptionsCleared": true,
@@ -80,9 +80,9 @@
       "errorUm": 0,
       "areaConfirmed": true
     },
-    "0000000000000000000145": {
+    "0000000000000000000152": {
       "edition": "2025 OSSC",
-      "recordRef": "PRIVATE-PATH-145",
+      "recordRef": "PRIVATE-PATH-152",
       "source": "PRIVATE-SURVEY",
       "scopeConfirmed": true,
       "exceptionsCleared": true,
@@ -91,9 +91,9 @@
       "errorUm": 0,
       "areaConfirmed": true
     },
-    "0000000000000000000162": {
+    "0000000000000000000170": {
       "edition": "2025 OSSC",
-      "recordRef": "PRIVATE-PATH-162",
+      "recordRef": "PRIVATE-PATH-170",
       "source": "PRIVATE-SURVEY",
       "scopeConfirmed": true,
       "exceptionsCleared": true,
@@ -102,9 +102,9 @@
       "errorUm": 0,
       "areaConfirmed": true
     },
-    "0000000000000000000178": {
+    "0000000000000000000187": {
       "edition": "2025 OSSC",
-      "recordRef": "PRIVATE-PATH-178",
+      "recordRef": "PRIVATE-PATH-187",
       "source": "PRIVATE-SURVEY",
       "scopeConfirmed": true,
       "exceptionsCleared": true,
@@ -113,9 +113,9 @@
       "errorUm": 0,
       "areaConfirmed": true
     },
-    "0000000000000000000194": {
+    "0000000000000000000204": {
       "edition": "2025 OSSC",
-      "recordRef": "PRIVATE-PATH-194",
+      "recordRef": "PRIVATE-PATH-204",
       "source": "PRIVATE-SURVEY",
       "scopeConfirmed": true,
       "exceptionsCleared": true,
@@ -124,9 +124,9 @@
       "errorUm": 0,
       "areaConfirmed": true
     },
-    "0000000000000000000211": {
+    "0000000000000000000222": {
       "edition": "2025 OSSC",
-      "recordRef": "PRIVATE-PATH-211",
+      "recordRef": "PRIVATE-PATH-222",
       "source": "PRIVATE-SURVEY",
       "scopeConfirmed": true,
       "exceptionsCleared": true,
@@ -135,9 +135,9 @@
       "errorUm": 0,
       "areaConfirmed": true
     },
-    "0000000000000000000228": {
+    "0000000000000000000240": {
       "edition": "2025 OSSC",
-      "recordRef": "PRIVATE-PATH-228",
+      "recordRef": "PRIVATE-PATH-240",
       "source": "PRIVATE-SURVEY",
       "scopeConfirmed": true,
       "exceptionsCleared": true,
@@ -146,9 +146,9 @@
       "errorUm": 0,
       "areaConfirmed": true
     },
-    "0000000000000000000245": {
+    "0000000000000000000258": {
       "edition": "2025 OSSC",
-      "recordRef": "PRIVATE-PATH-245",
+      "recordRef": "PRIVATE-PATH-258",
       "source": "PRIVATE-SURVEY",
       "scopeConfirmed": true,
       "exceptionsCleared": true,
@@ -157,9 +157,9 @@
       "errorUm": 0,
       "areaConfirmed": true
     },
-    "0000000000000000000262": {
+    "0000000000000000000276": {
       "edition": "2025 OSSC",
-      "recordRef": "PRIVATE-PATH-262",
+      "recordRef": "PRIVATE-PATH-276",
       "source": "PRIVATE-SURVEY",
       "scopeConfirmed": true,
       "exceptionsCleared": true,
@@ -168,9 +168,9 @@
       "errorUm": 0,
       "areaConfirmed": true
     },
-    "0000000000000000000279": {
+    "0000000000000000000294": {
       "edition": "2025 OSSC",
-      "recordRef": "PRIVATE-PATH-279",
+      "recordRef": "PRIVATE-PATH-294",
       "source": "PRIVATE-SURVEY",
       "scopeConfirmed": true,
       "exceptionsCleared": true,
@@ -179,20 +179,9 @@
       "errorUm": 0,
       "areaConfirmed": true
     },
-    "0000000000000000000296": {
+    "0000000000000000000312": {
       "edition": "2025 OSSC",
-      "recordRef": "PRIVATE-PATH-296",
-      "source": "PRIVATE-SURVEY",
-      "scopeConfirmed": true,
-      "exceptionsCleared": true,
-      "recordConfirmed": true,
-      "inventoryConfirmed": true,
-      "errorUm": 0,
-      "areaConfirmed": true
-    },
-    "0000000000000000000313": {
-      "edition": "2025 OSSC",
-      "recordRef": "PRIVATE-PATH-313",
+      "recordRef": "PRIVATE-PATH-312",
       "source": "PRIVATE-SURVEY",
       "scopeConfirmed": true,
       "exceptionsCleared": true,
@@ -212,9 +201,9 @@
       "errorUm": 0,
       "areaConfirmed": true
     },
-    "0000000000000000000347": {
+    "0000000000000000000348": {
       "edition": "2025 OSSC",
-      "recordRef": "PRIVATE-PATH-347",
+      "recordRef": "PRIVATE-PATH-348",
       "source": "PRIVATE-SURVEY",
       "scopeConfirmed": true,
       "exceptionsCleared": true,
@@ -223,9 +212,9 @@
       "errorUm": 0,
       "areaConfirmed": true
     },
-    "0000000000000000000364": {
+    "0000000000000000000366": {
       "edition": "2025 OSSC",
-      "recordRef": "PRIVATE-PATH-364",
+      "recordRef": "PRIVATE-PATH-366",
       "source": "PRIVATE-SURVEY",
       "scopeConfirmed": true,
       "exceptionsCleared": true,
@@ -234,9 +223,9 @@
       "errorUm": 0,
       "areaConfirmed": true
     },
-    "0000000000000000000380": {
+    "0000000000000000000384": {
       "edition": "2025 OSSC",
-      "recordRef": "PRIVATE-PATH-380",
+      "recordRef": "PRIVATE-PATH-384",
       "source": "PRIVATE-SURVEY",
       "scopeConfirmed": true,
       "exceptionsCleared": true,
@@ -245,9 +234,9 @@
       "errorUm": 0,
       "areaConfirmed": true
     },
-    "0000000000000000000396": {
+    "0000000000000000000401": {
       "edition": "2025 OSSC",
-      "recordRef": "PRIVATE-PATH-396",
+      "recordRef": "PRIVATE-PATH-401",
       "source": "PRIVATE-SURVEY",
       "scopeConfirmed": true,
       "exceptionsCleared": true,
@@ -256,9 +245,9 @@
       "errorUm": 0,
       "areaConfirmed": true
     },
-    "0000000000000000000414": {
+    "0000000000000000000418": {
       "edition": "2025 OSSC",
-      "recordRef": "PRIVATE-PATH-414",
+      "recordRef": "PRIVATE-PATH-418",
       "source": "PRIVATE-SURVEY",
       "scopeConfirmed": true,
       "exceptionsCleared": true,
@@ -267,9 +256,9 @@
       "errorUm": 0,
       "areaConfirmed": true
     },
-    "0000000000000000000432": {
+    "0000000000000000000437": {
       "edition": "2025 OSSC",
-      "recordRef": "PRIVATE-PATH-432",
+      "recordRef": "PRIVATE-PATH-437",
       "source": "PRIVATE-SURVEY",
       "scopeConfirmed": true,
       "exceptionsCleared": true,
@@ -278,9 +267,20 @@
       "errorUm": 0,
       "areaConfirmed": true
     },
-    "0000000000000000000450": {
+    "0000000000000000000456": {
       "edition": "2025 OSSC",
-      "recordRef": "PRIVATE-PATH-450",
+      "recordRef": "PRIVATE-PATH-456",
+      "source": "PRIVATE-SURVEY",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "errorUm": 0,
+      "areaConfirmed": true
+    },
+    "0000000000000000000475": {
+      "edition": "2025 OSSC",
+      "recordRef": "PRIVATE-PATH-475",
       "source": "PRIVATE-SURVEY",
       "scopeConfirmed": true,
       "exceptionsCleared": true,

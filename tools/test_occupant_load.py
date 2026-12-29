@@ -32,6 +32,9 @@ def fact(kind, **changes):
             "recordRef": "PRIVATE-RECORD",
             "inventoryConfirmed": True,
             "authorityConfirmed": True,
+            "basisConfirmed": True,
+            "newConstruction": True,
+            "residentialException": False,
             **changes,
         },
     }
@@ -116,9 +119,26 @@ class OccupantLoad(unittest.TestCase):
         self.compare(
             [
                 (minimum(), MET),
+                (minimum(factorFt2=1000, designLoad=2), REVIEW),
+                (minimum(factorFt2=150, designLoad=1), REVIEW),
+                (minimum(designLoad=500, increaseRequested=False), REVIEW),
+                (
+                    fact(
+                        "Increase",
+                        areaMm2=reading(92903040),
+                        factorFt2=150,
+                        designLoad=500,
+                        increaseRequested=False,
+                    ),
+                    REVIEW,
+                ),
                 (minimum(areaMm2=reading(9290305)), FAIL),
                 (minimum(areaMm2=reading(9290304, 1)), REVIEW),
                 (minimum(authorityConfirmed=False), MISSING),
+                (minimum(newConstruction=False), REVIEW),
+                (minimum(newConstruction=None), MISSING),
+                (minimum(residentialException=True), OUT),
+                (minimum(residentialException=None), MISSING),
                 (minimum(fixedSeats=True), REVIEW),
                 (minimum(approvedReduction=True), REVIEW),
                 (minimum(factorConfirmed=False), MISSING),
