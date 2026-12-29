@@ -10118,7 +10118,7 @@ def extract(path, assertions):
         assertions.get("alterationWindowReviews", {}), by_id, project, confirmed
     )
     facts.extend(window_facts)
-    record_facts, record_details = inspection_profiles(assertions, by_id, confirmed)
+    record_facts, profile_details = inspection_profiles(assertions, by_id, confirmed)
     facts.extend(record_facts)
     power_facts, power_details = lift_power_reviews(
         assertions.get("liftPowerReviews", {}), by_id, confirmed
@@ -10397,7 +10397,7 @@ def extract(path, assertions):
         "heatMeasureReviews": heat_measure_details,
         "elevatorPits": pit_guard_details,
         "alterationWindowReviews": window_details,
-        **record_details,
+        **profile_details,
         "liftPowerReviews": power_details,
         "liftDisconnects": lift_details,
         "fixtureSettings": setting_details,

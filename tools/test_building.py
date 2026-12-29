@@ -9541,7 +9541,9 @@ class IFC(unittest.TestCase):
         gas.update(heldSeconds=900, minimumMilliPsig=0)
         facts, trace = extract(path, self.manifest)
         self.assertEqual(facts[2]["mechanicalRecord"]["heldSeconds"], 899)
-        self.assertEqual(len(trace["mechanicalRecords"]), 2)
+        self.assertEqual(
+            set(trace["mechanicalRecords"]), set(self.manifest["mechanicalRecords"])
+        )
         report = review(path, self.manifest, findings_only=True)
         self.assertNotIn("Synthetic-", json.dumps(report))
         self.assertNotIn(HVAC, json.dumps(report))
