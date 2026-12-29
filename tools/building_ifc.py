@@ -4301,6 +4301,36 @@ INSPECTION_PROFILES = {
             (),
         ),
     ],
+    "grayMark": [
+        (
+            (
+                "IfcPipeSegment",
+            ),
+            "OregonGrayMark",
+            (
+                "grayMarkDurability",
+                "grayMarkIdentification",
+                "grayMarkInterval",
+            ),
+            (
+                "SamChosen",
+                "SamConfirmed",
+                "AppealOrAlternate",
+                "CommercialOrIndustrial",
+                "Permanent",
+                "Distinct",
+                "Recognizable",
+                "PurplePipe",
+                "ContinuousPurpleTape",
+                "PurplePaint",
+                "NonpotableLegend",
+                "EquivalentSymbol",
+                "RepeatedMarks",
+            ),
+            (),
+            (),
+        ),
+    ],
     "outdoorSupport": [
         (
             ("IfcCondenser", "IfcUnitaryEquipment", "IfcChiller"),
@@ -5524,6 +5554,13 @@ def profile_records(entries, products, confirmed, key):
                     from smart_stat_ifc import smart_stat
 
                 record.update(smart_stat(product, a, trace))
+            if key == "grayMark":
+                if __package__:
+                    from .gray_mark_ifc import gray_mark
+                else:
+                    from gray_mark_ifc import gray_mark
+
+                record.update(gray_mark(product, a, trace))
             if key == "wiringSupport":
                 if __package__:
                     from .wiring_support_ifc import supports

@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 799 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 802 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and [IFC examples for each registered check](#ifc-examples-by-rule). | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -198,8 +198,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-148 stored models with 161 manifests and 120 generated models. Each of the
-799 rules reaches at least one `conditionMet` or `conditionFailed`
+149 stored models with 162 manifests and 120 generated models. Each of the
+802 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad`, `liftPowerOpening`, `accessAffected`,
 `accessElevatorRequired` and `osscAssemblyPrimary`. For these triggers,
@@ -5742,3 +5742,21 @@ evaluated together. Product criteria, qualifying features, compressor
 type, installation requirements, the installed product and official
 approval remain review evidence. A missing approval record cannot
 establish that the official denied the request.
+
+### Graywater pipe marking
+
+[GrayMark](GrayMark.lean) checks marking quality, identification and
+repeat intervals separately. Confirm the plumbing method, end use,
+collection sources and occupancy before setting `SamConfirmed`. The
+commercial or industrial flag addresses marking quality only. It cannot
+establish occupancy eligibility. A reviewer must inspect the identification
+method and resolve how to treat a continuously colored pipe.
+
+The [survey](../../tools/fixtures/building/gray-mark.json) pairs each
+IfcPipeSegment with its OregonGrayMark property set and a complete
+`marks` list. Use a straight 3D Axis polyline. Place GrayWaterMark
+annotations at surveyed stations relative to the pipe, including both
+endpoints. This endpoint convention establishes the survey extent.
+It imposes no additional marking rule. Provide `errorUm` per station
+and confirm `marksConfirmed`. The largest gap controls the result.
+Unsupported geometry, incomplete runs and missing evidence require review.

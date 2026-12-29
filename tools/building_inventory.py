@@ -284,7 +284,7 @@ def interpretation_links(checks, sources, index, topics):
         for r in checks
         if r["status"] == "experimental"
         and r["provision"].startswith(
-            ("BCD interpretation ", "SAM 26-02 ", "SAM 17-01 ", "SAM 07-01 ", "SAM 24-02 ")
+            ("BCD interpretation ", "SAM 26-02 ", "SAM 17-01 ", "SAM 07-01 ", "SAM 08-02 / 08-04 ", "SAM 24-02 ")
         )
     ]
     if not selected:
@@ -308,6 +308,8 @@ def interpretation_links(checks, sources, index, topics):
                 expected = "BCD interpretation 15-03 (index 15-02), "
         elif doc["id"] == 13 and doc["number"] == "07-01":
             expected = "SAM 07-01 "
+        elif doc["id"] == 15 and doc["number"] == "08-02":
+            expected = "SAM 08-02 / 08-04 "
         elif doc["id"] == 19 and doc["number"] == "17-01":
             expected = "SAM 17-01 "
         elif doc["id"] == 105 and doc["number"] == "24-02":
@@ -324,6 +326,13 @@ def interpretation_links(checks, sources, index, topics):
                 and r["discipline"] == "residential"
                 and r["edition"] == "2023 ORSC"
                 and page == "2"
+            )
+        elif doc["id"] == 15:
+            matches = (
+                "plumbing" in doc["disciplines"]
+                and r["discipline"] == "plumbing"
+                and r["edition"] == "2026 OPSC"
+                and page in ("2", "3")
             )
         elif doc["id"] == 13:
             matches = (

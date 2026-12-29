@@ -319,6 +319,9 @@ ADVICE = {
     "homeAAVProhibited": "Review the waste source and relocate the valve outside supply and return plenums.",
     "homeAAVStandards": "Verify the material standard and qualifying performance listing for this application.",
     "thermostat23Smart": "Verify the qualifying control feature and product criteria or document the required manufacturer control and approval.",
+    "grayMarkDurability": "Renew indistinct or temporary markings so they remain recognizable.",
+    "grayMarkIdentification": "Verify pipe color, continuous tape, paint, the prescribed legend or an equivalent international symbol.",
+    "grayMarkInterval": "Add markings along the run and verify the longest remaining gap.",
     "homeOutdoorSupport": "Provide a suitable foundation or pad. Verify grade clearance, support capacity and installation instructions.",
     "homeOutdoorAttachment": "Check the installed model and revision, then correct the support and fastening to match its installation instructions.",
     "hpwhInstructions": "Correct the drain installation against the instructions for the installed water heater.",
@@ -1112,6 +1115,9 @@ ISSUE = {
     "homeAAVProhibited": "The valve serves excluded waste or is located in a plenum.",
     "homeAAVStandards": "The valve record fails the applicable material or performance requirement.",
     "thermostat23Smart": "The reviewed control lacks a qualifying smart thermostat feature or product qualification and no selected alternative meets the conditions.",
+    "grayMarkDurability": "The inspected pipe markings lack durability or clarity.",
+    "grayMarkIdentification": "The pipe lacks a qualifying identification method.",
+    "grayMarkInterval": "A measured gap between markings exceeds the limit.",
     "homeOutdoorSupport": "The inspected outdoor equipment lacks a supporting foundation or pad.",
     "homeOutdoorAttachment": "The inspected installation lacks the required support or fastening.",
     "hpwhInstructions": "The general condensate installation differs from the reviewed instructions.",
@@ -2627,6 +2633,9 @@ def explain(finding, item, sources, facts):
     elif "smartStat" in spec:
         result["why"] = finding["reason"]
         result.update(spec["smartStat"])
+    elif "grayMark" in spec:
+        result["why"] = finding["reason"]
+        result.update(spec["grayMark"])
     elif rule in ("homeOutdoorSupport", "homeOutdoorAttachment"):
         result["why"] = finding["reason"]
     elif rule in (

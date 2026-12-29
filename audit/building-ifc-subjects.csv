@@ -296,6 +296,7 @@ garage.json,IfcSpace,NOTDEFINED,OregonGarageReview,,garageReviews,garageDetectio
 grade.json,IfcAnnotation,,,,fireProfiles,pdxFireGrade
 grade.yamhill.json,IfcAnnotation,,,,fireProfiles,yamhillFireGrade
 gravity.json,IfcBeam,BEAM,OregonDesignGravity,,quantities,gravityLoad
+gray-mark.json,IfcPipeSegment,RIGIDSEGMENT,OregonGrayMark,,grayMarkReviews,grayMarkDurability grayMarkIdentification grayMarkInterval
 guard.json,IfcSpace,USERDEFINED,,,equipment guardSurveys,guardEnds guardGap guardHeight guardPresent
 guard.json,IfcUnitaryEquipment,AIRHANDLER,,,equipment guardSurveys,applianceDepth guardEnds guardGap guardHeight guardPresent
 heat-measures.2023.json,IfcBoiler,WATER,OregonHeatMeasure,,heatMeasureReviews,combustionMeasure23 gasMeasure23 gasWaterMeasure23

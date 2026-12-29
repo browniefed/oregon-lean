@@ -788,3 +788,10 @@ references and N1105.4.1.2 for the operative heading on page 2. Confirm
 the 2023 ORSC provision before using the check. The SI route distinguishes
 an inclusive heating limit from a strict cooling limit. The published
 customary values require a separate basis review.
+
+[BCD plumbing SAM 08-02 / 08-04](https://www.oregon.gov/bcd/codes-stand/Documents/sam-08-02-08-04-greywaterreusesystems.pdf#page=3)
+combines two decisions. The [supplement index](../../audit/building-supplements.csv)
+lists it as 08-02 under record 15. Record 14 concerns traffic signals.
+Use the October 2026 revision for this 2026 OPSC review. Page 3 items
+17–19 supply the marking checks. The model review covers repeated markings
+on straight pipes with explicit evidence of the identification method.

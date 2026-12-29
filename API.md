@@ -960,6 +960,9 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | homeAAVProhibited | 2026 OPSC | Residential valve service and location | determination |
 | homeAAVStandards | 2026 OPSC | Residential valve standards evidence | determination |
 | thermostat23Smart | 2023 ORSC | Residential smart thermostat and manufacturer alternative | determination |
+| grayMarkDurability | 2026 OPSC | Commercial graywater marking quality | determination |
+| grayMarkIdentification | 2026 OPSC | Graywater piping identification | determination |
+| grayMarkInterval | 2026 OPSC | Graywater marking interval | determination |
 | homeOutdoorSupport | 2023 ORSC | Support for independent outdoor ground-supported equipment | determination |
 | homeOutdoorAttachment | 2023 ORSC | Attachment required by the manufacturer | determination |
 | hpwhInstructions | 2025 OMSC | Heat pump water heater drain installation instructions | determination |

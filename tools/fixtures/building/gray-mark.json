@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "sha256": "379b4c05708c58d47b25477eaaf9ed6805baa2b22cd3d87f58e8b35fd5e9f2cb",
+  "coverageConfirmed": true,
+  "grayMarkReviews": {
+    "0000000000000000000029": {
+      "edition": "2026 OPSC",
+      "recordRef": "PRIVATE-SURVEY-29",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "marks": [
+        "0000000000000000000033",
+        "0000000000000000000037",
+        "0000000000000000000041"
+      ],
+      "marksConfirmed": true,
+      "errorUm": 100
+    },
+    "0000000000000000000065": {
+      "edition": "2026 OPSC",
+      "recordRef": "PRIVATE-SURVEY-65",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "marks": [
+        "0000000000000000000069",
+        "0000000000000000000073",
+        "0000000000000000000077"
+      ],
+      "marksConfirmed": true,
+      "errorUm": 100
+    }
+  }
+}
