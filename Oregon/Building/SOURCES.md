@@ -376,3 +376,9 @@ exemption analysis is outside these checks.
 references the 2023 OPSC despite its October 2026 update. Confirm applicability
 before relying on it for current replacement work. A discretionary deviation
 requires an individual determination.
+
+The [storage heater seismic detail](https://www.oregon.gov/bcd/codes-stand/Documents/interp-15-02-waterheater-seismicstrap.pdf)
+has inconsistent identifiers. The heading on page 1 reads 15-03. The agency
+index and URL use 15-02. The register preserves both identifiers and links
+the original file by record 58 and SHA-256. Verify the correct enforcement
+citation with BCD. Only the selected 2026 OPSC strap detail is screened.

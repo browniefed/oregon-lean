@@ -364,6 +364,7 @@ supports.json,IfcDiscreteAccessory,USERDEFINED,OregonSupportReview,,pipeRuns,pip
 supports.json,IfcGroup,,OregonPipeRun,,pipeRuns,pipeContinuous pipeGuides pipeSpacing
 surface.json,IfcSpace,PARKING,,,adaAisles,adaAisleSide adaFinish adaHeadroom adaLayout adaLength adaLevel adaOpenings adaOverhang adaSignContent adaSignHeight adaSlope adaWidths
 tank-geometry.json,IfcTank,STORAGE,,,tankGeometry,tankControlGap tankLowerStrap tankUpperStrap
+tank-straps.json,IfcTank,NOTDEFINED,OregonPlumbingSafety,,plumbingSafetyReviews,tankAnchorLength tankStrapMaterial tankWashers tankWoodPenetration
 tankless.json,IfcBoiler,WATER,OregonTankless,,tanklessReviews,tanklessBackflow tanklessCombustion tanklessDomestic tanklessIsolatedLoop tanklessPotableLoop
 thermal-product26.json,IfcBuilding,,OregonThermalProduct,,thermalProductReviews,thermalSunLabel26 thermalSunroom26
 thermal-product26.json,IfcDoor,DOOR,OregonThermalProduct,,thermalProductReviews,thermalTesting26

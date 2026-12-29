@@ -296,17 +296,22 @@ def interpretation_links(checks, sources, index, topics):
     for r in selected:
         url, _, page = r["source"].partition("#page=")
         doc = documents.get(url)
+        # The PDF headings differ from the agency index for these records.
+        # Bind each discrepancy to its specific document and archived hash.
+        if doc is None:
+            raise ValueError(f'Reconcile agency interpretation for {r["rule"]}')
+        if doc["type"] == "Code interpretation":
+            expected = f'BCD interpretation {doc["number"]} '
+            if doc["id"] == 58 and doc["number"] == "15-02":
+                expected = "BCD interpretation 15-03 (index 15-02), "
+        elif doc["id"] == 117 and doc["number"] == "2026-02":
+            expected = "SAM 26-02 "
+        else:
+            raise ValueError(f'Unverified alternate method for {r["rule"]}')
         if (
-            not doc
-            or r["discipline"] not in doc["disciplines"]
+            r["discipline"] not in doc["disciplines"]
             or r["sha256"] != doc.get("sha256")
-            or not (
-                (doc["type"] == "Code interpretation"
-                 and r["provision"].startswith(f'BCD interpretation {doc["number"]} '))
-                or (doc["type"] == "Alternate method" and doc["id"] == 117
-                    and doc["number"] == "2026-02"
-                    and r["provision"].startswith("SAM 26-02 "))
-            )
+            or not r["provision"].startswith(expected)
             or not page.isdigit()
             or int(page) < 1
         ):

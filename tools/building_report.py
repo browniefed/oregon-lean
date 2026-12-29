@@ -22,6 +22,10 @@ ADVICE = {
     "tankRestraint": "Provide a suitable restraint and verify its attachment with the design professional.",
     "tankUpperStrap": "Check the base datum and relocate the upper strap into the required zone.",
     "tankLowerStrap": "Relocate the lower strap within its zone while maintaining control clearance.",
+    "tankStrapMaterial": "Use metal strapping or document equivalence for the proposed material.",
+    "tankWashers": "Have the installer address pull-through protection at every strap connection.",
+    "tankWoodPenetration": "Verify screw designation and actual penetration into framing at both ends of each strap.",
+    "tankAnchorLength": "Verify the anchor designation and specified length with the designer and installer.",
     "tankControlGap": "Increase separation from the controls and recheck the lower restraint zone.",
     "tankPan": "Provide a watertight corrosion-resistant pan beneath the heater.",
     "tankPanDepth": "Provide adequate pan depth and verify the drain and discharge point separately.",
@@ -584,6 +588,10 @@ ISSUE = {
     "tankRestraint": "The selected equipment lacks a verified restraint against horizontal movement.",
     "tankUpperStrap": "The upper restraint falls outside the upper third of the heater.",
     "tankLowerStrap": "The lower restraint falls outside the lower third of the heater.",
+    "tankStrapMaterial": "The reviewed strap material does not qualify for this detail.",
+    "tankWashers": "The strap connector inventory lacks required washers.",
+    "tankWoodPenetration": "The shallowest wood screw penetration is insufficient.",
+    "tankAnchorLength": "The shortest concrete anchor is too short for this detail.",
     "tankControlGap": "The lower strap is too close to the controls.",
     "tankPan": "The pan placement or protective construction is deficient.",
     "tankPanDepth": "The installed pan is too shallow.",
@@ -2064,6 +2072,10 @@ def explain(finding, item, sources, facts):
         "tankRestraint",
         "tankUpperStrap",
         "tankLowerStrap",
+        "tankStrapMaterial",
+        "tankWashers",
+        "tankWoodPenetration",
+        "tankAnchorLength",
         "tankControlGap",
         "tankPan",
         "tankPanDepth",
@@ -2083,6 +2095,8 @@ def explain(finding, item, sources, facts):
     ):
         result["why"] = failure_reason(rule, spec) if failed else finding["reason"]
         result.update(spec["plumbingSafety"])
+        if failed and result.get("comparison"):
+            result["adjustments"] = interval_changes({rule: result["comparison"]})
     elif rule in (
         "receptacleAlcove",
         "receptacleHallway",

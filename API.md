@@ -733,6 +733,10 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | tankRestraint | 2026 OPSC | Storage heater seismic restraint | determination |
 | tankUpperStrap | 2026 OPSC | Upper storage heater strap elevation | determination |
 | tankLowerStrap | 2026 OPSC | Lower storage heater strap elevation | determination |
+| tankStrapMaterial | 2026 OPSC | Storage heater strap material | determination |
+| tankWashers | 2026 OPSC | Washers at storage heater strap connections | determination |
+| tankWoodPenetration | 2026 OPSC | Minimum wood screw penetration at both strap ends | determination |
+| tankAnchorLength | 2026 OPSC | Minimum concrete anchor length for a storage heater strap | determination |
 | tankControlGap | 2026 OPSC | Lower restraint clearance to heater controls | determination |
 | tankPan | 2026 OPSC | Storage heater pan location and construction | determination |
 | tankPanDepth | 2026 OPSC | Storage heater pan depth | determination |

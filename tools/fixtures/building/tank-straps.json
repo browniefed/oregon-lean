@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "sha256": "d95ff8b12ad180ce28e775f4dc105d5602df1c933fafae1a4a96acb8034fc394",
+  "coverageConfirmed": true,
+  "plumbingSafetyReviews": {
+    "0000000000000000000022": {
+      "edition": "2026 OPSC",
+      "recordRef": "PRIVATE-TANK-22",
+      "source": "PRIVATE-INSPECTION",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "checks": [
+        "tankStrapMaterial",
+        "tankWashers",
+        "tankWoodPenetration",
+        "tankAnchorLength"
+      ]
+    },
+    "0000000000000000000036": {
+      "edition": "2026 OPSC",
+      "recordRef": "PRIVATE-TANK-36",
+      "source": "PRIVATE-INSPECTION",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "checks": [
+        "tankStrapMaterial",
+        "tankWashers",
+        "tankWoodPenetration",
+        "tankAnchorLength"
+      ]
+    },
+    "0000000000000000000050": {
+      "edition": "2026 OPSC",
+      "recordRef": "PRIVATE-TANK-50",
+      "source": "PRIVATE-INSPECTION",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "checks": [
+        "tankStrapMaterial",
+        "tankWashers",
+        "tankWoodPenetration",
+        "tankAnchorLength"
+      ]
+    },
+    "0000000000000000000064": {
+      "edition": "2026 OPSC",
+      "recordRef": "PRIVATE-TANK-64",
+      "source": "PRIVATE-INSPECTION",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "checks": [
+        "tankStrapMaterial",
+        "tankWashers",
+        "tankWoodPenetration",
+        "tankAnchorLength"
+      ]
+    }
+  }
+}

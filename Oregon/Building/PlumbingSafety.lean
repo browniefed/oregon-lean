@@ -8,6 +8,7 @@ open Garage (Reading)
 
 inductive Check where
   | restraint | upper | lower | controls
+  | strapMaterial | washers | woodPenetration | anchorLength
   | basin | depth | diameter | drain
   | bore | unobstructed | material | receiving | termination | endPoint | hazards
   | standpipe | trap | access | room
@@ -22,6 +23,12 @@ structure Record where
   dwelling : Option String := none
   seismicCategory : Option String := none
   restraint : Option String := none
+  bcdStrapMethod : Option Bool := none
+  metalOrEquivalent : Option Bool := none
+  washersVerified : Option Bool := none
+  connector : Option String := none
+  minPenetrationUm : Option Reading := none
+  minAnchorLengthUm : Option Reading := none
   resistanceVerified : Option Bool := none
   tankHeightUm : Option Reading := none
   upperUm : Option Reading := none
@@ -114,8 +121,40 @@ theorem lower_sound (h z : Reading) (height point : Nat) (hh : h.low ≤ height)
   · omega
   split at ok <;> contradiction
 
+/-- BCD record 58. Its PDF says 15-03, while the index says 15-02.
+    Compare only the selected installation detail, using the minimum over
+    the entire attachment inventory. Other fasteners require separate review. -/
+def strapReading (k : Check) (r : Record) : Option Measurement.Range := do
+  let x ← match k with
+    | .woodPenetration => r.minPenetrationUm
+    | .anchorLength => r.minAnchorLengthUm
+    | _ => none
+  return ⟨x, "um", 38100, none⟩
+
+def hardware (k : Check) (r : Record) : Option Finding := do
+  if !(← r.bcdStrapMethod) then return .outside "Review the selected restraint detail separately."
+  match k with
+  | .strapMaterial =>
+    assess "The strap material is documented as acceptable."
+      [(r.metalOrEquivalent, "metal tape or equivalent restraint material")]
+  | .washers =>
+    assess "The inspection confirms washers throughout the connection inventory."
+      [(r.washersVerified, "washers at strap connectors")]
+  | .woodPenetration | .anchorLength =>
+    let connector ← r.connector
+    if connector != "woodScrew12" && connector != "concreteAnchorQuarter" then
+      return .review "Verify this other or mixed attachment method separately."
+    if (k == .woodPenetration) != (connector == "woodScrew12") then
+      return .outside "This comparison belongs to the other attachment method."
+    return (← strapReading k r).decideReading
+  | _ => none
+
+theorem missing_hardware_method (k : Check) (r : Record) (h : r.bcdStrapMethod = none) :
+    hardware k r = none := by simp [hardware, h]
+
 def tank (k : Check) (r : Record) : Option Finding := do
-  if [Check.restraint,.upper,.lower,.controls].contains k then
+  let attachment := [Check.strapMaterial,.washers,.woodPenetration,.anchorLength].contains k
+  if attachment || [Check.restraint,.upper,.lower,.controls].contains k then
     let dwelling ← r.dwelling
     let cat ← r.seismicCategory
     guard (["oneOrTwoFamily","townhouse","other"].contains dwelling)
@@ -132,6 +171,7 @@ def tank (k : Check) (r : Record) : Option Finding := do
     else
       if mode == "none" then return .review "Resolve the missing restraint before checking the strap layout."
       if mode != "straps" then return .outside "Review the restraint method separately."
+      if attachment then return ← hardware k r
       if k == .controls then return (← limits k r).decideReading
       let h ← r.tankHeightUm
       guard (h.value > 0)
@@ -243,6 +283,7 @@ theorem missing_inventory (k : Check) (r : Record) (h : r.inventoryConfirmed ≠
 
 def metrics (k : Check) (r : Record) : Json :=
   match k with
+  | .woodPenetration | .anchorLength => Json.mkObj [("comparison", toJson (strapReading k r))]
   | .upper | .lower => Json.mkObj [("tankHeightUm",toJson r.tankHeightUm),
       ("aboveBaseUm",toJson (if k == .upper then r.upperUm else r.lowerUm))]
   | .bore => Json.mkObj [("outletSizeUm",toJson r.outletSizeUm),("minimumSizeUm",toJson r.minimumSizeUm)]

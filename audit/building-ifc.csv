@@ -349,6 +349,7 @@ plumbing,standpipeAccess,plumbing-safety26.json,plumbing-safety26.json,,,
 plumbing,standpipeHeight,plumbing-safety26.json standpipe-geometry.json,plumbing-safety26.json standpipe-geometry.json,,,
 plumbing,standpipeRoom,plumbing-safety26.json,plumbing-safety26.json,,,
 plumbing,standpipeTrap,plumbing-safety26.json standpipe-geometry.json,plumbing-safety26.json standpipe-geometry.json,,,
+plumbing,tankAnchorLength,tank-straps.json,tank-straps.json,,,tank-straps.json
 plumbing,tankControlGap,plumbing-safety26.json tank-geometry.json,plumbing-safety26.json tank-geometry.json,,,
 plumbing,tankLowerStrap,plumbing-safety26.json tank-geometry.json,plumbing-safety26.json tank-geometry.json,,,
 plumbing,tankPan,plumbing-safety26.json,plumbing-safety26.json,,,
@@ -356,7 +357,10 @@ plumbing,tankPanDepth,plumbing-safety26.json,plumbing-safety26.json,,,
 plumbing,tankPanDrain,plumbing-safety26.json,plumbing-safety26.json,,,
 plumbing,tankPanSize,plumbing-safety26.json,plumbing-safety26.json,,,
 plumbing,tankRestraint,plumbing-safety26.json,plumbing-safety26.json,,,
+plumbing,tankStrapMaterial,tank-straps.json,tank-straps.json,,,
 plumbing,tankUpperStrap,plumbing-safety26.json tank-geometry.json,plumbing-safety26.json tank-geometry.json,,,
+plumbing,tankWashers,tank-straps.json,tank-straps.json,,,
+plumbing,tankWoodPenetration,tank-straps.json,tank-straps.json,,,tank-straps.json
 plumbing,tanklessBackflow,tankless.json,tankless.json,,,tankless.json
 plumbing,tanklessCombustion,tankless.json,tankless.json,,,
 plumbing,tanklessDomestic,tankless.json,tankless.json,,,

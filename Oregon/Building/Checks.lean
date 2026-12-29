@@ -150,6 +150,7 @@ inductive Rule where
   | hpwhInstructions | hpwhDisposal | hpwhFreeze | hpwhOutlet | hpwhCold
   | rtuWeight | rtuDimensions | rtuSupport | rtuPosition | rtuCurb | rtuDocuments
   | thermalVolume26 | thermalSunroom26 | thermalFeature26 | thermalSkyShare26 | thermalTesting26 | thermalSkyBuild26 | thermalSkyDefault26 | thermalWindowLabel26 | thermalSkyLabel26 | thermalSunLabel26 | thermalSkyCalculated26 | thermalDistribution26
+  | tankStrapMaterial | tankWashers | tankWoodPenetration | tankAnchorLength
   | tankRestraint | tankUpperStrap | tankLowerStrap | tankControlGap | tankPan | tankPanDepth | tankPanSize | tankPanDrain | reliefSize | reliefPath | reliefMaterial | reliefDestination | reliefExterior | reliefEnd | reliefProtection | standpipeHeight | standpipeTrap | standpipeAccess | standpipeRoom
   | receptacleAlcove | receptacleHallway | receptacleOutdoor | receptacleHeight | receptacleHvac
   | legacySurvey | legacyRepairs | legacyWork | legacyInsulation | legacyFlame | legacySmoke | legacyEnclosure | legacySides | legacyHeight | legacyProtection
@@ -1274,6 +1275,18 @@ def spec : Rule → Spec
   | .tankLowerStrap => ⟨"2026 OPSC", "507.2",
     "Lower storage heater strap elevation",
     "Review attachment and control spacing separately.", "determination", 1, false⟩
+  | .tankStrapMaterial => ⟨"2026 OPSC", "BCD interpretation 15-03 (index 15-02), OPSC 507.2",
+    "Storage heater strap material",
+    "Only the selected strap detail. Verify the conflicting agency numbers, structural resistance, strap positions and other restraint methods.", "determination", 1, false⟩
+  | .tankWashers => ⟨"2026 OPSC", "BCD interpretation 15-03 (index 15-02), OPSC 507.2",
+    "Washers at storage heater strap connections",
+    "Only the selected strap detail. Verify the conflicting agency numbers, structural resistance, strap positions and other restraint methods.", "determination", 1, false⟩
+  | .tankWoodPenetration => ⟨"2026 OPSC", "BCD interpretation 15-03 (index 15-02), OPSC 507.2",
+    "Minimum wood screw penetration at both strap ends",
+    "Only the selected strap detail. Verify the conflicting agency numbers, structural resistance, strap positions and other restraint methods.", "determination", 1, false⟩
+  | .tankAnchorLength => ⟨"2026 OPSC", "BCD interpretation 15-03 (index 15-02), OPSC 507.2",
+    "Minimum concrete anchor length for a storage heater strap",
+    "Only the selected strap detail. Verify the conflicting agency numbers, structural resistance, strap positions and other restraint methods.", "determination", 1, false⟩
   | .tankControlGap => ⟨"2026 OPSC", "507.2",
     "Lower restraint clearance to heater controls",
     "Confirm the nearest controls and appropriate measurement direction.", "determination", 1, false⟩
@@ -3099,6 +3112,10 @@ def Rule.plumbingSafetyKind : Rule → Option PlumbingSafety.Check
   | .tankRestraint => some .restraint
   | .tankUpperStrap => some .upper
   | .tankLowerStrap => some .lower
+  | .tankStrapMaterial => some .strapMaterial
+  | .tankWashers => some .washers
+  | .tankWoodPenetration => some .woodPenetration
+  | .tankAnchorLength => some .anchorLength
   | .tankControlGap => some .controls
   | .tankPan => some .basin
   | .tankPanDepth => some .depth
