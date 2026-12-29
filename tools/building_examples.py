@@ -15,7 +15,7 @@ def _properties(model, step, **values):
         if key in props:
             props[key].NominalValue.wrappedValue = value
         else:
-            kind = "IfcBoolean" if isinstance(value, bool) else "IfcLabel"
+            kind = {bool: "IfcBoolean", int: "IfcInteger", str: "IfcLabel"}[type(value)]
             props[key] = model.createIfcPropertySingleValue(
                 key, None, model.create_entity(kind, value), None
             )
@@ -27,16 +27,28 @@ def _cases():
     from ifcopenshell.util.element import remove_deep2
 
     if __package__:
-        from . import manufactured_examples, residential_examples
+        from . import (
+            electrical_examples,
+            manufactured_examples,
+            mechanical_examples,
+            residential_examples,
+            site_examples,
+        )
     else:
+        import electrical_examples
         import manufactured_examples
+        import mechanical_examples
         import residential_examples
+        import site_examples
 
-    def load(name):
+    def load(name, manifest=None):
         return ifcopenshell.open(str(FIXTURES / (name + ".ifc"))), json.loads(
-            (FIXTURES / (name + ".json")).read_text()
+            (FIXTURES / ((manifest or name) + ".json")).read_text()
         )
 
+    yield from site_examples.cases(load)
+    yield from mechanical_examples.cases(load, _properties)
+    yield from electrical_examples.cases(load)
     yield from residential_examples.cases(load)
     yield from manufactured_examples.cases(load, _properties)
 

@@ -27,15 +27,15 @@ accessibility,parkingVanCount,ada.json extra/angled-van.json parking.json,,,,
 accessibility,parkingWidth,ada.json extra/angled-van.json parking.json,ada.json extra/angled-van.json,,,
 boiler,boilerSides,extra/lower-beam.json,boiler.json,,,
 boiler,boilerTop,boiler.json,extra/lower-beam.json,,,
-electrical,balancedPad,,extra/balanced-door.json,,,electrical.high-voltage.json electrical.json
-electrical,dedicatedHeight,,dedicated.json,,,
-electrical,electricalLocks,electrical.high-voltage.json,,,,
-electrical,exitActuator,electrical.high-voltage.json electrical.json extra/balanced-door.json,,,,
-electrical,exitForce,,electrical.high-voltage.json electrical.json extra/balanced-door.json,,,
-electrical,exitListing,,electrical.high-voltage.json electrical.json extra/balanced-door.json,,,
-electrical,highVoltageControls,electrical.high-voltage.json,,,,
-electrical,highVoltageLighting,electrical.high-voltage.json,,,,
-electrical,largeAccess,,passages.json,,,
+electrical,balancedPad,extra/short-push-pad.json,extra/balanced-door.json,,,electrical.high-voltage.json electrical.json extra/unlocked-vault.json
+electrical,dedicatedHeight,extra/high-duct.json,dedicated.json,,,
+electrical,electricalLocks,electrical.high-voltage.json,extra/unlocked-vault.json,,,
+electrical,exitActuator,electrical.high-voltage.json electrical.json extra/balanced-door.json,extra/short-push-pad.json,,,extra/unlocked-vault.json
+electrical,exitForce,extra/short-push-pad.json,electrical.high-voltage.json electrical.json extra/balanced-door.json,,,extra/unlocked-vault.json
+electrical,exitListing,extra/short-push-pad.json,electrical.high-voltage.json electrical.json extra/balanced-door.json,,,extra/unlocked-vault.json
+electrical,highVoltageControls,electrical.high-voltage.json,extra/unlocked-vault.json,,,
+electrical,highVoltageLighting,electrical.high-voltage.json,extra/unlocked-vault.json,,,
+electrical,largeAccess,extra/deep-leaves.json,passages.json,,,
 electrical,liftDisconnectControl,lift-disconnect.json,extra/remote-disconnects.json,,,extra/remote-disconnects.json lift-disconnect.json
 electrical,liftDisconnectController,lift-disconnect.json,extra/remote-disconnects.json,,,extra/remote-disconnects.json lift-disconnect.json
 electrical,liftDisconnectDoor,lift-disconnect.json,extra/remote-disconnects.json,,,extra/remote-disconnects.json lift-disconnect.json
@@ -43,20 +43,20 @@ electrical,liftDisconnectGroup,lift-disconnect.json,extra/remote-disconnects.jso
 electrical,liftDisconnectRunway,lift-disconnect.json,extra/remote-disconnects.json,,,extra/remote-disconnects.json lift-disconnect.json
 electrical,liftDisconnectSight,lift-disconnect.json,extra/remote-disconnects.json,,,extra/remote-disconnects.json lift-disconnect.json
 electrical,liftDisconnectSwing,lift-disconnect.json,extra/remote-disconnects.json,,,extra/remote-disconnects.json lift-disconnect.json
-electrical,lightingService,,electrical.high-voltage.json,,,
-electrical,limitedLong,special.json,,,,
-electrical,limitedShort,special.json,,,,
-electrical,openPassage,passages.json,,,,
-electrical,panelControls,electrical.json extra/balanced-door.json,,,,
-electrical,panelDepth,dedicated.json fire-height.json openings.json panel.json service-width.json special.json,cleanout-height.json service.json,,passages.json,special.json
-electrical,panelHeight,openings.json panel.json,,,,
-electrical,panelLighting,electrical.json extra/balanced-door.json lighting.json,,,,
-electrical,panelOpening,openings.json passages.json,,,,
-electrical,panelWidth,openings.json panel.json,,,,
-electrical,personnelHardware,electrical.high-voltage.json electrical.json extra/balanced-door.json,,,,
-electrical,personnelOpening,,electrical.json extra/balanced-door.json openings.json,,electrical.high-voltage.json,
-electrical,rearDepth,,special.json,,,
-electrical,replacementDepth,service.replacement.json,,,,
+electrical,lightingService,extra/unlocked-vault.json,electrical.high-voltage.json,,,
+electrical,limitedLong,special.json,extra/tight-crawl-hatch.json,,,
+electrical,limitedShort,special.json,extra/tight-crawl-hatch.json,,,
+electrical,openPassage,passages.json,extra/deep-leaves.json,,,
+electrical,panelControls,electrical.json extra/balanced-door.json,extra/short-push-pad.json,,,
+electrical,panelDepth,dedicated.json extra/high-duct.json extra/low-fire-clearance.json extra/tight-crawl-hatch.json fire-height.json openings.json panel.json service-width.json special.json,cleanout-height.json extra/blocked-panel-front.json service.json,,extra/deep-leaves.json passages.json,extra/tight-crawl-hatch.json special.json
+electrical,panelHeight,openings.json panel.json,extra/blocked-panel-front.json,,,
+electrical,panelLighting,electrical.json extra/balanced-door.json lighting.json,extra/short-push-pad.json,,,
+electrical,panelOpening,extra/deep-leaves.json openings.json passages.json,extra/blocked-panel-front.json,,,
+electrical,panelWidth,openings.json panel.json,extra/blocked-panel-front.json,,,
+electrical,personnelHardware,electrical.high-voltage.json electrical.json extra/balanced-door.json extra/short-push-pad.json,extra/unlocked-vault.json,,,
+electrical,personnelOpening,extra/short-push-pad.json,electrical.json extra/balanced-door.json extra/blocked-panel-front.json openings.json,,electrical.high-voltage.json extra/unlocked-vault.json,
+electrical,rearDepth,extra/tight-crawl-hatch.json,special.json,,,
+electrical,replacementDepth,service.replacement.json,extra/shallow-replacement.json,,,
 elevator,elevatorAccess,extra/narrow-approach.json,elevator.json,,,
 elevator,elevatorDrains,extra/narrow-approach.json,elevator.json,,,
 elevator,elevatorPath,elevator.json,extra/narrow-approach.json,,,
@@ -123,15 +123,15 @@ energy,sharedRecovery,extra/shared-ventilation.json,,,,energy-hvac.json
 energy,spaceApproval,energy-project.json,,,,
 energy,voltageDropBasis,,energy-systems.json,,,
 energy,zoneShutoff,,energy-hvac.json extra/shared-ventilation.json,,,
-fire,fireRoadHeight,fire-height.json,,,,
-fire,fireRoadWidth,fire-width.json,,,,
-fire,pdxDeadEndWidth,fire.json,,,,
-fire,pdxFireGrade,,grade.json,,,
-fire,pdxGateMotion,fire.json,,,,
-fire,pdxGateWidth,fire.json,,,,
-fire,pdxHydrantWidth,,fire.json,,,
-fire,pdxLaneSigns,fire.json,,,,
-fire,yamhillFireGrade,,grade.yamhill.json,,,
+fire,fireRoadHeight,fire-height.json,extra/low-fire-clearance.json,,,
+fire,fireRoadWidth,fire-width.json,extra/narrow-fire-road.json,,,
+fire,pdxDeadEndWidth,extra/wide-hydrant-road.json fire.json,extra/long-dead-end-fire.json,,,
+fire,pdxFireGrade,extra/gentle-pdx-grade.json,grade.json,,,
+fire,pdxGateMotion,extra/wide-hydrant-road.json fire.json,extra/long-dead-end-fire.json,,,
+fire,pdxGateWidth,extra/wide-hydrant-road.json fire.json,extra/long-dead-end-fire.json,,,
+fire,pdxHydrantWidth,extra/wide-hydrant-road.json,extra/long-dead-end-fire.json fire.json,,,
+fire,pdxLaneSigns,extra/wide-hydrant-road.json fire.json,extra/long-dead-end-fire.json,,,
+fire,yamhillFireGrade,extra/gentle-yamhill-grade.json,grade.yamhill.json,,,
 manufactured,mdDuctBore,extra/md-duct-review.json md-ducts.json,md-ducts.json,extra/md-duct-review.json,,extra/md-duct-overhead.json
 manufactured,mdDuctCondition,extra/md-duct-review.json md-ducts.json,extra/md-duct-review.json md-ducts.json,,,extra/md-duct-overhead.json
 manufactured,mdDuctGap,extra/md-duct-review.json md-ducts.json,md-ducts.json,extra/md-duct-review.json,,extra/md-duct-overhead.json
@@ -139,10 +139,10 @@ manufactured,mdDuctInsulation,extra/md-duct-review.json md-ducts.json,md-ducts.j
 manufactured,mdDuctListing,extra/md-duct-review.json md-ducts.json,md-ducts.json,,,extra/md-duct-overhead.json
 manufactured,mdDuctSupport,extra/md-duct-review.json md-ducts.json,md-ducts.json,extra/md-duct-review.json,,extra/md-duct-overhead.json
 manufactured,mdDuctVapor,extra/md-duct-review.json md-ducts.json,md-ducts.json,extra/md-duct-review.json,,extra/md-duct-overhead.json
-mechanical,a2lStandard,refrigerant.json,,,,
-mechanical,applianceDepth,attic.json cleanout-height.json fire-height.json mounting.json openings.json panel.json service.json service.replacement.json,guard.json pit.json service-area.json service-width.json underfloor.json,,energy-hvac.json extra/shared-ventilation.json fans26.json heat-measures.2023.json heat-measures.json,
-mechanical,applianceGrade,mounting.json,,,,
-mechanical,applianceListing,equipment.json,,,,
+mechanical,a2lStandard,refrigerant.json,extra/revised-refrigerant-risers.json,,,
+mechanical,applianceDepth,attic.json cleanout-height.json extra/blocked-panel-front.json extra/low-fire-clearance.json extra/raised-overhead-unit.json extra/shallow-replacement.json fire-height.json mounting.json openings.json panel.json service.json service.replacement.json,guard.json pit.json service-area.json service-width.json underfloor.json,,energy-hvac.json extra/shared-ventilation.json fans26.json heat-measures.2023.json heat-measures.json,
+mechanical,applianceGrade,mounting.json,extra/raised-overhead-unit.json,,,
+mechanical,applianceListing,equipment.json,extra/relabeled-boiler.json,,,
 mechanical,applianceOpeningLong,attic.json underfloor.json,,,,
 mechanical,applianceOpeningShort,attic.json underfloor.json,,,,
 mechanical,applianceRouteHeight,attic.json underfloor.json,,,,
@@ -150,95 +150,95 @@ mechanical,applianceRouteLength,attic.json,,,,underfloor.json
 mechanical,applianceRouteWidth,attic.json underfloor.json,,,,
 mechanical,applianceService,,service-area.json,,,
 mechanical,applianceWidth,,service-width.json,,,
-mechanical,areaMarking,,extra/hydrogen-garage.json installation.json,,,
-mechanical,assemblyProtection,,extra/steel-members.json structure.json,,,extra/steel-members.json structure.json
+mechanical,areaMarking,extra/garage-plant-room.json,extra/hydrogen-garage.json installation.json,,,
+mechanical,assemblyProtection,extra/truss-concurrence.json,extra/cold-formed-partition.json extra/steel-members.json structure.json,,,extra/cold-formed-partition.json extra/steel-members.json extra/truss-concurrence.json structure.json
 mechanical,atticElectrical,,access.json,,,
 mechanical,atticFloorWidth,attic.json,,,,
-mechanical,careAppliance,extra/care-location.json,,,,extra/care-location.json extra/outdoor-appliance.json location.json
-mechanical,coastalWalls,,equipment.json,,,
-mechanical,coldFormedCut,extra/steel-members.json,,,,extra/steel-members.json structure.json
-mechanical,combustibleGap,,extra/hydrogen-garage.json installation.json,,,
-mechanical,combustionSource,,extra/care-location.json extra/outdoor-appliance.json location.json,,,extra/care-location.json extra/outdoor-appliance.json location.json
-mechanical,componentMarks,equipment.json,,,,
-mechanical,damageBarrier,,extra/care-location.json extra/outdoor-appliance.json location.json,,,extra/care-location.json extra/outdoor-appliance.json location.json
+mechanical,careAppliance,extra/care-location.json,extra/storage-closet-boiler.json,,,extra/care-location.json extra/outdoor-air-boiler.json extra/outdoor-appliance.json extra/storage-closet-boiler.json location.json
+mechanical,coastalWalls,extra/relabeled-boiler.json,equipment.json,,,
+mechanical,coldFormedCut,extra/steel-members.json,extra/cold-formed-partition.json,,,extra/cold-formed-partition.json extra/steel-members.json extra/truss-concurrence.json structure.json
+mechanical,combustibleGap,extra/garage-plant-room.json,extra/hydrogen-garage.json installation.json,,,
+mechanical,combustionSource,extra/outdoor-air-boiler.json,extra/care-location.json extra/outdoor-appliance.json extra/storage-closet-boiler.json location.json,,,extra/care-location.json extra/outdoor-air-boiler.json extra/outdoor-appliance.json extra/storage-closet-boiler.json location.json
+mechanical,componentMarks,equipment.json,extra/relabeled-boiler.json,,,
+mechanical,damageBarrier,extra/storage-closet-boiler.json,extra/care-location.json extra/outdoor-air-boiler.json extra/outdoor-appliance.json location.json,,,extra/care-location.json extra/outdoor-air-boiler.json extra/outdoor-appliance.json extra/storage-closet-boiler.json location.json
 mechanical,dwellingAccess,dwelling-access.json,,,,
-mechanical,electricalInterface,,interfaces.json,,,
-mechanical,enclosureListing,extra/care-location.json location.json,,,,extra/care-location.json extra/outdoor-appliance.json location.json
-mechanical,engineeredWood,structure.json,,,,extra/steel-members.json structure.json
-mechanical,floodProtection,,equipment.json,,,
-mechanical,fuelConversion,equipment.json,,,,
-mechanical,fuelInput,,equipment.json,,,
-mechanical,fuelRoom,extra/care-location.json extra/outdoor-appliance.json location.json,,,,extra/care-location.json extra/outdoor-appliance.json location.json
-mechanical,fuelSuitability,equipment.json,,,,
-mechanical,garageHeight,,mounting.json,,,
-mechanical,garageSeparation,extra/hydrogen-garage.json installation.json,,,,
-mechanical,gasInterface,interfaces.json,,,,
-mechanical,gasTestDrop,records.json,,,,
-mechanical,gasTestDuration,,records.json,,,
-mechanical,gasTestPressure,records.json,,,,
+mechanical,electricalInterface,extra/accepted-connections.json,interfaces.json,,,
+mechanical,enclosureListing,extra/care-location.json location.json,extra/storage-closet-boiler.json,,,extra/care-location.json extra/outdoor-air-boiler.json extra/outdoor-appliance.json extra/storage-closet-boiler.json location.json
+mechanical,engineeredWood,extra/cold-formed-partition.json structure.json,extra/truss-concurrence.json,,,extra/cold-formed-partition.json extra/steel-members.json extra/truss-concurrence.json structure.json
+mechanical,floodProtection,extra/relabeled-boiler.json,equipment.json,,,
+mechanical,fuelConversion,equipment.json,extra/relabeled-boiler.json,,,
+mechanical,fuelInput,extra/relabeled-boiler.json,equipment.json,,,
+mechanical,fuelRoom,extra/care-location.json extra/outdoor-air-boiler.json extra/outdoor-appliance.json location.json,extra/storage-closet-boiler.json,,,extra/care-location.json extra/outdoor-air-boiler.json extra/outdoor-appliance.json extra/storage-closet-boiler.json location.json
+mechanical,fuelSuitability,equipment.json,extra/relabeled-boiler.json,,,
+mechanical,garageHeight,extra/raised-overhead-unit.json,mounting.json,,,
+mechanical,garageSeparation,extra/hydrogen-garage.json installation.json,extra/garage-plant-room.json,,,
+mechanical,gasInterface,interfaces.json,extra/accepted-connections.json,,,
+mechanical,gasTestDrop,records.json,extra/welded-gas-test.json,,,
+mechanical,gasTestDuration,extra/welded-gas-test.json,records.json,,,
+mechanical,gasTestPressure,records.json,extra/welded-gas-test.json,,,
 mechanical,guardEnds,guard.json,guard.json,,,
 mechanical,guardGap,guard.json,,,,
 mechanical,guardHeight,guard.json,,,,
 mechanical,guardPresent,guard.json,,,,
-mechanical,h2Band,hydrogen.json,,,,
-mechanical,h2Engineered,hydrogen.engineered.json,,,,
-mechanical,h2Floor,hydrogen.json,,,,
-mechanical,h2FreeArea,,hydrogen.json,,,
-mechanical,h2Ignition,hydrogen.json,,,,
-mechanical,h2Output,hydrogen.json,,,,
-mechanical,h2Pair,hydrogen.json,,,,
-mechanical,h2Short,hydrogen.json,,,,
-mechanical,hazardLocation,,extra/care-location.json,,,extra/care-location.json extra/outdoor-appliance.json location.json
-mechanical,hoodSuppression,records.json,,,,
-mechanical,hvacEnergy,interfaces.json,,,,
-mechanical,hydrogenInstallation,extra/hydrogen-garage.json,,,,installation.json
-mechanical,ignitionHeight,mounting.json,,,,
-mechanical,ignitionZone,extra/hydrogen-garage.json,,,,installation.json
-mechanical,installationTerms,,extra/hydrogen-garage.json installation.json,,,
-mechanical,labelAgency,equipment.json,,,,
-mechanical,labelInspection,equipment.json,,,,
-mechanical,labelLab,,equipment.json,,,
-mechanical,labelStaff,equipment.json,,,,
-mechanical,labelTesting,equipment.json,,,,
-mechanical,locationConditions,extra/care-location.json extra/outdoor-appliance.json location.json,,,,extra/care-location.json extra/outdoor-appliance.json location.json
-mechanical,nameplateIdentity,,equipment.json,,,
-mechanical,nameplateRatings,equipment.json,,,,
-mechanical,outdoorLocation,,extra/outdoor-appliance.json,,,extra/care-location.json extra/outdoor-appliance.json location.json
-mechanical,pipeAttachment,extra/continuous-support.json extra/vertical-guides.json supports.json,,,,
-mechanical,pipeContact,extra/continuous-support.json extra/vertical-guides.json supports.json,extra/continuous-support.json extra/vertical-guides.json supports.json,,,
-mechanical,pipeContinuous,,extra/continuous-support.json,,,extra/vertical-guides.json supports.json
-mechanical,pipeGuides,,extra/vertical-guides.json,,,extra/continuous-support.json supports.json
-mechanical,pipeLoads,extra/continuous-support.json extra/vertical-guides.json supports.json,extra/continuous-support.json extra/vertical-guides.json supports.json,,,
-mechanical,pipeSeismic,extra/continuous-support.json extra/vertical-guides.json supports.json,,,,
-mechanical,pipeSpacing,extra/vertical-guides.json,supports.json,,,extra/continuous-support.json
+mechanical,h2Band,extra/wide-low-louver.json hydrogen.json,extra/oversized-hydrogen-room.json,,,
+mechanical,h2Engineered,hydrogen.engineered.json,extra/unapproved-hydrogen-design.json,,,
+mechanical,h2Floor,extra/wide-low-louver.json hydrogen.json,extra/oversized-hydrogen-room.json,,,
+mechanical,h2FreeArea,extra/wide-low-louver.json,extra/oversized-hydrogen-room.json hydrogen.json,,,
+mechanical,h2Ignition,extra/wide-low-louver.json hydrogen.json,extra/oversized-hydrogen-room.json,,,
+mechanical,h2Output,extra/wide-low-louver.json hydrogen.json,extra/oversized-hydrogen-room.json,,,
+mechanical,h2Pair,extra/wide-low-louver.json hydrogen.json,extra/oversized-hydrogen-room.json,,,
+mechanical,h2Short,extra/wide-low-louver.json hydrogen.json,extra/oversized-hydrogen-room.json,,,
+mechanical,hazardLocation,extra/storage-closet-boiler.json,extra/care-location.json,,,extra/care-location.json extra/outdoor-air-boiler.json extra/outdoor-appliance.json extra/storage-closet-boiler.json location.json
+mechanical,hoodSuppression,records.json,extra/welded-gas-test.json,,,
+mechanical,hvacEnergy,interfaces.json,extra/accepted-connections.json,,,
+mechanical,hydrogenInstallation,extra/hydrogen-garage.json,extra/garage-plant-room.json,,,installation.json
+mechanical,ignitionHeight,mounting.json,extra/raised-overhead-unit.json,,,
+mechanical,ignitionZone,extra/hydrogen-garage.json,extra/garage-plant-room.json,,,installation.json
+mechanical,installationTerms,extra/garage-plant-room.json,extra/hydrogen-garage.json installation.json,,,
+mechanical,labelAgency,equipment.json,extra/relabeled-boiler.json,,,
+mechanical,labelInspection,equipment.json,extra/relabeled-boiler.json,,,
+mechanical,labelLab,extra/relabeled-boiler.json,equipment.json,,,
+mechanical,labelStaff,equipment.json,extra/relabeled-boiler.json,,,
+mechanical,labelTesting,equipment.json,extra/relabeled-boiler.json,,,
+mechanical,locationConditions,extra/care-location.json extra/outdoor-air-boiler.json extra/outdoor-appliance.json location.json,extra/storage-closet-boiler.json,,,extra/care-location.json extra/outdoor-air-boiler.json extra/outdoor-appliance.json extra/storage-closet-boiler.json location.json
+mechanical,nameplateIdentity,extra/relabeled-boiler.json,equipment.json,,,
+mechanical,nameplateRatings,equipment.json,extra/relabeled-boiler.json,,,
+mechanical,outdoorLocation,extra/outdoor-air-boiler.json,extra/outdoor-appliance.json,,,extra/care-location.json extra/outdoor-air-boiler.json extra/outdoor-appliance.json extra/storage-closet-boiler.json location.json
+mechanical,pipeAttachment,extra/continuous-support.json extra/guided-riser.json extra/lead-cradle.json extra/vertical-guides.json supports.json,extra/lead-cradle.json,,,
+mechanical,pipeContact,extra/continuous-support.json extra/guided-riser.json extra/lead-cradle.json extra/vertical-guides.json supports.json,extra/continuous-support.json extra/guided-riser.json extra/lead-cradle.json extra/vertical-guides.json supports.json,,,
+mechanical,pipeContinuous,extra/lead-cradle.json,extra/continuous-support.json,,,extra/guided-riser.json extra/vertical-guides.json supports.json
+mechanical,pipeGuides,extra/guided-riser.json,extra/vertical-guides.json,,,extra/continuous-support.json extra/lead-cradle.json supports.json
+mechanical,pipeLoads,extra/continuous-support.json extra/guided-riser.json extra/lead-cradle.json extra/vertical-guides.json supports.json,extra/continuous-support.json extra/guided-riser.json extra/lead-cradle.json extra/vertical-guides.json supports.json,,,
+mechanical,pipeSeismic,extra/continuous-support.json extra/guided-riser.json extra/lead-cradle.json extra/vertical-guides.json supports.json,extra/lead-cradle.json,,,
+mechanical,pipeSpacing,extra/guided-riser.json extra/vertical-guides.json,supports.json,,,extra/continuous-support.json extra/lead-cradle.json
 mechanical,pitControl,,pit.json,,,
 mechanical,pitFloor,pit.json,,,,
 mechanical,pitLining,pit.json,,,,
 mechanical,pitSafeguards,pit.json,,,,
 mechanical,pitSides,pit.json,,,,
-mechanical,plantProtection,extra/hydrogen-garage.json installation.json,,,,
-mechanical,plumbingInterface,,interfaces.json,,,
+mechanical,plantProtection,extra/hydrogen-garage.json installation.json,extra/garage-plant-room.json,,,
+mechanical,plumbingInterface,extra/accepted-connections.json,interfaces.json,,,
 mechanical,removalFit,access.json,,,,
-mechanical,repairApproval,equipment.json,,,,
-mechanical,rodentEntry,,interfaces.json,,,
-mechanical,seismicSupport,,equipment.json,,,
+mechanical,repairApproval,equipment.json,extra/relabeled-boiler.json,,,
+mechanical,rodentEntry,extra/accepted-connections.json,interfaces.json,,,
+mechanical,seismicSupport,extra/relabeled-boiler.json,equipment.json,,,
 mechanical,serviceDisruption,,access.json,,,
-mechanical,shaftCharge,refrigerant.json,,,,
-mechanical,shaftExterior,,refrigerant.json,,,
-mechanical,shaftIntrusion,extra/care-location.json extra/outdoor-appliance.json location.json,extra/care-location.json extra/outdoor-appliance.json location.json,,,
-mechanical,shaftRated,,refrigerant.json,,,
-mechanical,shaftTested,refrigerant.json,,,,
-mechanical,shaftWater,refrigerant.json,,,,
+mechanical,shaftCharge,refrigerant.json,extra/revised-refrigerant-risers.json,,,
+mechanical,shaftExterior,extra/revised-refrigerant-risers.json,refrigerant.json,,,
+mechanical,shaftIntrusion,extra/care-location.json extra/outdoor-air-boiler.json extra/outdoor-appliance.json extra/storage-closet-boiler.json location.json,extra/care-location.json extra/outdoor-air-boiler.json extra/outdoor-appliance.json extra/storage-closet-boiler.json location.json,,,
+mechanical,shaftRated,extra/revised-refrigerant-risers.json,refrigerant.json,,,
+mechanical,shaftTested,refrigerant.json,extra/revised-refrigerant-risers.json,,,
+mechanical,shaftWater,refrigerant.json,extra/revised-refrigerant-risers.json,,,
 mechanical,shieldExtension,shield.json,,,,
 mechanical,shieldThickness,shield.json,,,,
-mechanical,steelAlteration,,extra/steel-members.json,,,extra/steel-members.json structure.json
-mechanical,structureSafety,extra/steel-members.json structure.json,,,extra/steel-members.json structure.json,
-mechanical,trussApproval,,extra/steel-members.json structure.json,,,extra/steel-members.json structure.json
-mechanical,trussLoad,,extra/steel-members.json structure.json,,,extra/steel-members.json structure.json
+mechanical,steelAlteration,extra/truss-concurrence.json,extra/steel-members.json,,,extra/cold-formed-partition.json extra/steel-members.json extra/truss-concurrence.json structure.json
+mechanical,structureSafety,extra/cold-formed-partition.json extra/steel-members.json extra/truss-concurrence.json structure.json,extra/truss-concurrence.json,,extra/cold-formed-partition.json extra/steel-members.json structure.json,
+mechanical,trussApproval,extra/truss-concurrence.json,extra/cold-formed-partition.json extra/steel-members.json structure.json,,,extra/cold-formed-partition.json extra/steel-members.json extra/truss-concurrence.json structure.json
+mechanical,trussLoad,extra/truss-concurrence.json,extra/cold-formed-partition.json extra/steel-members.json structure.json,,,extra/cold-formed-partition.json extra/steel-members.json extra/truss-concurrence.json structure.json
 mechanical,underfloorLining,underfloor.json,,,,
-mechanical,vibrationRestraint,equipment.json,,,,
-mechanical,windSupport,equipment.json,,,,
-mechanical,woodAlteration,structure.json,,,,extra/steel-members.json structure.json
+mechanical,vibrationRestraint,equipment.json,extra/relabeled-boiler.json,,,
+mechanical,windSupport,equipment.json,extra/relabeled-boiler.json,,,
+mechanical,woodAlteration,extra/cold-formed-partition.json structure.json,extra/truss-concurrence.json,,,extra/cold-formed-partition.json extra/steel-members.json extra/truss-concurrence.json structure.json
 plumbing,cleanoutExtension,extension.json,,,,
 plumbing,cleanoutFront,cleanout.json,,,,
 plumbing,cleanoutHeight,cleanout-height.json,,,,
@@ -346,9 +346,9 @@ residential,temperatureSequence26,controls26.json,controls26.json,,,controls26.j
 residential,temperatureSetback26,controls26.json,controls26.json,,,
 residential,thermostat26,controls26.json,controls26.json,,,
 residential,waterPipeR26,pipe-r26.json,pipe-r26.json,,,pipe-r26.json
-structural,alteredCapacity,,repair.json,,,
-structural,criticalRepair,,repair.json,,,
+structural,alteredCapacity,extra/repaired-members.json,repair.json,,,
+structural,criticalRepair,extra/repaired-members.json,repair.json,,,
 structural,gravityLoad,extra/load-boundary.json,,gravity.json,,
-structural,gravityRetrofit,,repair.json,,,
-structural,roofLayerWeight,roofing.json,,,,
-structural,snowRepair,repair.json,,,,
+structural,gravityRetrofit,extra/repaired-members.json,repair.json,,,
+structural,roofLayerWeight,roofing.json,extra/heavy-roof-layer.json,,,
+structural,snowRepair,repair.json,extra/repaired-members.json,,,
