@@ -11,6 +11,7 @@ from pathlib import Path
 if __package__:
     from . import (
         ada_locators,
+        building_contents,
         building_supplements,
         manufactured_locators,
         oesc_amendments,
@@ -24,6 +25,7 @@ if __package__:
     )
 else:
     import ada_locators
+    import building_contents
     import building_supplements
     import manufactured_locators
     import oesc_amendments
@@ -1680,4 +1682,5 @@ def inventory(request):
             for i, item in enumerate(index)
             if item[2].startswith(prefix)
         ]
+    result["publisherContents"] = building_contents.lookup(selected, prefix)
     return result

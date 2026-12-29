@@ -324,6 +324,18 @@ The lookup needs no IFC installation. A conflicting discipline or unknown
 rule is an error. Coverage counts and prefix searches still apply to the
 whole selected discipline.
 
+Use `publisherContents` to find printed starting pages in the books.
+For example, request
+`{"action":"buildingInventory","discipline":"mechanical","prefix":"502.16"}`.
+The `matches` array includes the parent identifier `502`, contents PDF
+page 6 and printed section start `50`. Look up the row's `sku` in
+`publisherContents.books` for the edition, URL and PDF digest. Without a
+prefix only the book summary and notice are returned. Prefix matching
+is case-insensitive here and includes the parent section of a dotted or
+parenthesized citation. A page pointer cannot establish that a subsection
+exists or where it begins. These rows stay separate from `locators` and
+coverage counts. See the [publisher index](Oregon/Building/SOURCES.md#publisher-section-index).
+
 The offline `buildingInventory` action returns the [edition list](audit/building-editions.csv),
 source links, check register and counts of indexed provision identifiers. The `coverageByDiscipline` summary counts edition records, indexed locations
 and experimental checks separately. `ifcDecisive` counts checks exercised

@@ -18,6 +18,40 @@ multi-page tables. Confirm the adopted edition before acquiring a standard.
 The list excludes internal chapter references and the cover authorities.
 Certification programs and data sources may require separate checks.
 
+## Publisher section index
+
+The [offline index](../../audit/building-contents.csv) records section IDs
+and starting pages from seven public ICC contents PDFs. Look up each
+`sku` in the [ISBN register](../../audit/building-isbns.csv) or query
+[`buildingInventory`](../../API.md#building-checks). The `page` field
+is the one-based contents PDF page. Use `printedPage` inside the book.
+The index includes 11 reserved placeholders and excludes chapter-only
+headings, parts, figures and unnumbered entries. It does not resolve
+adoption, local elections, printing changes, amendments or exceptions.
+
+| Publisher contents | Section references |
+| --- | ---: |
+| [2025 OMSC](https://shop.iccsafe.org/media/wysiwyg/material/5130L25-TOC.pdf) | 245 |
+| [2025 OSSC](https://shop.iccsafe.org/media/wysiwyg/material/5102L25-TOC.pdf) | 440 |
+| [2023 ORSC](https://shop.iccsafe.org/media/wysiwyg/material/5110L23-TOC.pdf) | 277 |
+| [2025 Oregon Fire](https://shop.iccsafe.org/media/wysiwyg/material/5141L25-TOC.pdf) | 506 |
+| [2026 Portland Fire](https://shop.iccsafe.org/media/wysiwyg/material/5145F26-TOC.pdf) | 507 |
+| [ICC A117.1-2017 first printing](https://shop.iccsafe.org/media/wysiwyg/material/9033S17-TOC.pdf) | 87 |
+| [ICC A117.1-2017 fifth printing](https://shop.iccsafe.org/media/wysiwyg/material/9033S175thptg-TOC.pdf) | 87 |
+
+Both accessibility printings have the same indexed section starts.
+That does not establish identical requirements. Check the adopted edition.
+Portland's contents include 3314 on printed page 398. The Oregon fire
+index has no corresponding section entry. Ten shared identifiers also
+have different starting pages. Keep the two editions separate.
+
+To verify locally, put the seven contents PDFs under their publisher
+filenames in an ignored directory. Run
+`python tools/building_contents.py path/to/directory` with PyMuPDF installed.
+The tool checks each PDF hash and recreates the CSV in memory.
+Use `--write` to restore the pinned snapshot. No PDFs are needed for
+ordinary lookups.
+
 ## First delivery
 
 | Priority | Source | First items needed |
@@ -115,6 +149,10 @@ links the provisions reviewed so far to their checks. The
 address two additional provisions. Preserve the change markings when
 checking either correction. See the [record examples](README.md#hood-and-gas-test-records).
 
+In the 2025 OMSC the printed starting pages for priority sections are
+101 on 1, 301 on 29, 304 on 31, 306 on 34, 404 on 48, 502 on 50,
+507 on 65, 1101 on 109, 1103 on 110, 1109 on 124 and C406 on 222.
+Follow each section through its tables, footnotes and exceptions.
 For the next independent review, prioritize these specific dependencies.
 
 | Source | Evidence needed |
