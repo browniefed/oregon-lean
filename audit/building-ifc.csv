@@ -94,12 +94,12 @@ electrical,alarmCircuitLegibility,alarm-circuit.json,alarm-circuit.json,,,
 electrical,alarmCircuitLocation,alarm-circuit.json,alarm-circuit.json,,,
 electrical,alarmCircuitMarking,alarm-circuit.json,alarm-circuit.json,,,
 electrical,alarmCircuitProtection,alarm-circuit.json,alarm-circuit.json,,,
-electrical,balancedPad,extra/short-push-pad.json,extra/balanced-door.json,,,electrical.high-voltage.json electrical.json extra/unlocked-vault.json
+electrical,balancedPad,extra/short-push-pad.json,extra/balanced-door.json,,,electrical.battery.json electrical.high-voltage.json electrical.json electrical.vault.json extra/unlocked-vault.json
 electrical,dedicatedHeight,extra/high-duct.json,dedicated.json,,,
-electrical,electricalLocks,electrical.high-voltage.json,extra/unlocked-vault.json,,,
-electrical,exitActuator,electrical.high-voltage.json electrical.json extra/balanced-door.json,extra/short-push-pad.json,,,extra/unlocked-vault.json
-electrical,exitForce,extra/short-push-pad.json,electrical.high-voltage.json electrical.json extra/balanced-door.json,,,extra/unlocked-vault.json
-electrical,exitListing,extra/short-push-pad.json,electrical.high-voltage.json electrical.json extra/balanced-door.json,,,extra/unlocked-vault.json
+electrical,electricalLocks,electrical.high-voltage.json electrical.vault.json,extra/unlocked-vault.json,,,
+electrical,exitActuator,electrical.battery.json electrical.high-voltage.json electrical.json electrical.vault.json extra/balanced-door.json,extra/short-push-pad.json,,,extra/unlocked-vault.json
+electrical,exitForce,extra/short-push-pad.json,electrical.battery.json electrical.high-voltage.json electrical.json electrical.vault.json extra/balanced-door.json,,,extra/unlocked-vault.json
+electrical,exitListing,extra/short-push-pad.json,electrical.battery.json electrical.high-voltage.json electrical.json electrical.vault.json extra/balanced-door.json,,,extra/unlocked-vault.json
 electrical,highVoltageControls,electrical.high-voltage.json,extra/unlocked-vault.json,,,
 electrical,highVoltageLighting,electrical.high-voltage.json,extra/unlocked-vault.json,,,
 electrical,largeAccess,extra/deep-leaves.json,passages.json,,,
@@ -135,8 +135,8 @@ electrical,panelHeight,openings.json panel.json,extra/blocked-panel-front.json,,
 electrical,panelLighting,electrical.json extra/balanced-door.json lighting.json,extra/short-push-pad.json,,,
 electrical,panelOpening,extra/deep-leaves.json openings.json passages.json,extra/blocked-panel-front.json,,,
 electrical,panelWidth,openings.json panel.json,extra/blocked-panel-front.json,,,
-electrical,personnelHardware,electrical.high-voltage.json electrical.json extra/balanced-door.json extra/short-push-pad.json,extra/unlocked-vault.json,,,
-electrical,personnelOpening,extra/short-push-pad.json,electrical.json extra/balanced-door.json extra/blocked-panel-front.json openings.json,,electrical.high-voltage.json extra/unlocked-vault.json,
+electrical,personnelHardware,electrical.battery.json electrical.high-voltage.json electrical.json electrical.vault.json extra/balanced-door.json extra/short-push-pad.json,extra/unlocked-vault.json,,,
+electrical,personnelOpening,extra/short-push-pad.json,electrical.battery.json electrical.json electrical.vault.json extra/balanced-door.json extra/blocked-panel-front.json openings.json,,electrical.high-voltage.json extra/unlocked-vault.json,
 electrical,rearDepth,extra/tight-crawl-hatch.json,special.json,,,
 electrical,receptacleAlcove,receptacle-geometry.json receptacle26.json,receptacle-geometry.json receptacle26.json,,,
 electrical,receptacleHallway,receptacle-geometry.json receptacle26.json,receptacle-geometry.json receptacle26.json,,,receptacle-geometry.json

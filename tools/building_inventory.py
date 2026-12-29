@@ -712,6 +712,8 @@ def inventory(request):
                     "110.26(C)(3)",
                     "110.31(A)(4)",
                     "110.33(A)(3)",
+                    "450.43(C)",
+                    "480.10(E)",
                     "110.26(D)",
                     "110.34(D)",
                 ):
@@ -736,12 +738,12 @@ def inventory(request):
                             "exitForce",
                             "balancedPad",
                         ]
-                        if identifier == "110.31(A)(4)":
+                        if identifier in ("110.31(A)(4)", "450.43(C)"):
                             rules.append("electricalLocks")
                     topics[len(index)] = {
                         "rules": rules,
                         "sha256": next(
-                            row["sha256"] for row in checks if row["rule"] == rules[0]
+                            row["sha256"] for row in checks if row["rule"] == rules[0] and "26oesc-table1-E" in row["source"]
                         ),
                         "gap": (
                             "Verify lighting outlets, remaining base requirements and field performance."

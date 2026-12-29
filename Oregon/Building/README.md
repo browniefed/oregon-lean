@@ -168,7 +168,7 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-112 stored models with 123 manifests and 120 generated models. Each of the
+112 stored models with 125 manifests and 120 generated models. Each of the
 590 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad`, `liftPowerOpening`, `accessAffected`,
@@ -619,6 +619,13 @@ applicable branch separately. The legacy angle-only input still uses
 | `110.26(C)(3)` | Rating, device, dwelling, door function and proximity evidence above |
 | `110.31(A)(4)` | Confirm the enclosure provision. Check access on each door. Set `personnelDoor` for the additional swing and exit device checks. |
 | `110.33(A)(3)` | Door function and proximity evidence. The ordinary rating and dwelling filters do not apply to this branch. |
+| [450.43(C)](../../tools/fixtures/building/electrical.vault.json) | Confirm `transformerVault`. Check locks and qualified access on every vault door. A personnel door needs fire exit hardware. |
+| [480.10(E)](../../tools/fixtures/building/electrical.battery.json) | Confirm `designatedBatteryRoom`, `personnelDoor` and `entranceAndEgress`. Either panic or fire exit hardware qualifies for the category check. |
+
+Both [page 15 provisions](https://www.oregon.gov/bcd/codes-stand/Documents/26oesc-table1-E.pdf#page=15)
+use the minimum travel toward egress on personnel doors. The working-space
+proximity and ampere triggers do not apply. Both example manifests pair
+with electrical.ifc. Room use and designation require independent evidence.
 
 Use a direct occurrence property set `OregonExitDevice` on the IfcDoor.
 Match its IfcIdentifier `RecordRef` to the manifest's `recordRef` and confirm

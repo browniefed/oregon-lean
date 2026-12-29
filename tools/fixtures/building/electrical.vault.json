@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "sha256": "70ef777a30de921f3eb8de45c0c6baa562e08667af0622a124674de7142b9e09",
+  "coverageConfirmed": true,
+  "openings": {
+    "0000000000000000000050": {
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "uncertainty": 0,
+      "travelConfirmed": true,
+      "source": "Synthetic room and hardware survey",
+      "edition": "2026 OESC",
+      "entranceAndEgress": true,
+      "doorSection": "450.43(C)",
+      "singleLeaf": true,
+      "recordConfirmed": true,
+      "osscVerified": true,
+      "recordRef": "DEV-1",
+      "personnelDoor": true,
+      "transformerVault": true
+    }
+  }
+}

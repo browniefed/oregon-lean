@@ -2188,6 +2188,8 @@ structure Facts where
   excludedDwelling : Option Bool := none
   entranceAndEgress : Option Bool := none
   doorSection : Option String := none
+  designatedBatteryRoom : Option Bool := none
+  transformerVault : Option Bool := none
   personnelDoor : Option Bool := none
   exitDevice : Option Electrical.Device := none
   lightReview : Option Electrical.Lighting := none
@@ -3814,8 +3816,19 @@ def Rule.lightRecord : Rule → Bool
 def doorSpec (s : Spec) (f : Facts) : Spec :=
   if f.rule == .exitForce && f.exitDevice.bind (·.forceBasis) == some "US" then
     { s with limit := 15000, unit := "milli-lbf" }
+  else if f.doorSection == some "450.43(C)" &&
+      (f.rule == .personnelOpening || f.rule == .personnelHardware || f.rule == .electricalLocks) then
+    let scope := match f.rule with
+      | .personnelHardware => "Fire exit device category on a transformer vault personnel door"
+      | .personnelOpening => "Travel toward egress on a transformer vault personnel door"
+      | _ => "Lock installation, secured status and qualified access on a transformer vault door"
+    { s with citation := "450.43(C), Oregon Table 1-E", scope := scope }
   else if f.rule == .personnelOpening || f.rule == .personnelHardware then
     match f.doorSection with
+    | some "480.10(E)" =>
+      let scope := if f.rule == .personnelOpening then "Travel toward egress on a designated battery room personnel door"
+          else "Panic or fire exit device category on a designated battery room personnel door"
+      { s with citation := "480.10(E), Oregon Table 1-E", scope := scope }
     | some "110.31(A)(4)" => { s with citation := "110.31(A)(4), Oregon Table 1-E" }
     | some "110.33(A)(3)" => { s with citation := "110.33(A)(3), Oregon Table 1-E" }
     | some "110.26(C)(3)" | none => s
@@ -3829,7 +3842,7 @@ def electricalFacts (f : Facts) : Facts :=
   else if !(f.rule.exitDevice || f.rule.lightRecord) then f
   else
     let ok := match f.rule with
-      | .personnelHardware => d.hardware
+      | .personnelHardware => d.forSection f.doorSection
       | .exitListing => d.listing
       | .exitActuator => d.span false
       | .balancedPad => d.span true
@@ -4439,10 +4452,22 @@ def proximityStop (f : Facts) : Option (Stop × String) :=
 def personnelStop (f : Facts) : Option (Stop × String) := Id.run do
   if f.doorSection.isNone && f.rule != .personnelOpening then
     return some (.missing, "Identify the applicable Oregon door provision.")
-  if f.rule == .electricalLocks && f.doorSection != some "110.31(A)(4)" then
+  if f.rule == .electricalLocks && f.doorSection != some "110.31(A)(4)" &&
+      f.doorSection != some "450.43(C)" then
     return some (.review, "Verify enclosure scope under the door lock provision.")
   match f.doorSection.getD "110.26(C)(3)" with
-  | "110.31(A)(4)" =>
+  | "480.10(E)" =>
+    let some designated := f.designatedBatteryRoom | return some (.missing, "Confirm battery room designation.")
+    if !designated then return some (.outside, "This room is not designated as a battery room.")
+    let some personnel := f.personnelDoor | return some (.missing, "Confirm personnel door use.")
+    if !personnel then return some (.outside, "Outside the battery room personnel door check.")
+    let some both := f.entranceAndEgress | return some (.missing, "Confirm entrance and egress use.")
+    if !both then return some (.outside, "Outside the entrance and egress branch.")
+    return none
+  | "110.31(A)(4)" | "450.43(C)" =>
+    if f.doorSection == some "450.43(C)" then
+      let some vault := f.transformerVault | return some (.missing, "Confirm transformer vault scope.")
+      if !vault then return some (.outside, "Outside the transformer vault door provision.")
     if f.rule == .electricalLocks then return none
     if f.personnelDoor.isNone then return some (.missing, "Confirm personnel door use.")
     if f.personnelDoor == some false then return some (.outside, "Not a personnel door under the enclosure provision.")
@@ -4478,7 +4503,7 @@ def electricalStop (f : Facts) : Option (Stop × String) := Id.run do
       if d.kind.isNone then return some (.missing, "Verify the installed exit hardware category.")
       if d.hardware.isNone then return some (.review, "Unsupported device category.")
       if f.rule != .personnelHardware then
-        if d.hardware == some false then return some (.outside, "Resolve the device category before checking the installation.")
+        if d.forSection f.doorSection == some false then return some (.outside, "Resolve the device category before checking the installation.")
         if d.osscVerified.isNone then return some (.missing, "Independently verify the controlling OSSC installation rule.")
         if d.osscVerified != some true then return some (.review, "Confirm the applicable OSSC edition, scope and exceptions.")
       if f.rule == .exitForce then

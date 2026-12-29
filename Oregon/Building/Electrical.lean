@@ -53,6 +53,16 @@ def Device.hardware (d : Device) : Option Bool := do
   if k == "panic" || k == "fireExit" then some true
   else if k == "absent" || k == "other" then some false else none
 
+/-- The Oregon vault branch accepts only fire exit hardware. -/
+def Device.forSection (d : Device) (provision : Option String) : Option Bool := do
+  let accepted ← d.hardware
+  return accepted && (provision != some "450.43(C)" || d.kind == some "fireExit")
+
+theorem vault_hardware (d : Device) (ok : d.forSection (some "450.43(C)") = some true) :
+    d.kind = some "fireExit" := by
+  cases h : d.hardware <;> simp [Device.forSection, h] at ok
+  exact ok.2
+
 def Device.listing (d : Device) : Option Bool := do
   let k ← d.kind
   if k == "panic" then return ← d.ul305

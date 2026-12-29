@@ -1282,6 +1282,10 @@ def header(finding, item, sources):
         "citation"
     ].startswith("110.33(A)(3)"):
         result["source"] = sources[rule].split("#")[0] + "#page=4"
+    if rule in ("personnelOpening", "personnelHardware", "electricalLocks") and spec[
+        "citation"
+    ].startswith(("480.10(E)", "450.43(C)")):
+        result["source"] = sources[rule].split("#")[0] + "#page=15"
     if rule in DUCT_RULES:
         section = spec["citation"].split()[0]
         pages = {"N1105.3.1": 6, "N1105.3.2": 8, "N1105.3.3": 7}
@@ -1670,6 +1674,8 @@ def failure_reason(rule, spec):
 
 
 def failure_advice(rule, spec):
+    if rule == "personnelHardware" and spec["citation"].startswith("450.43(C)"):
+        return "Have the door designer specify compatible fire exit hardware and verify egress."
     if rule == "leakageException":
         return {
             "area": "Review the underlying envelope requirements or another applicable exception.",
@@ -1792,7 +1798,7 @@ def explain(finding, item, sources, facts):
         )
         or (
             rule in ("personnelOpening", "personnelHardware")
-            and facts.get("doorSection") != "110.31(A)(4)"
+            and facts.get("doorSection") not in ("110.31(A)(4)", "480.10(E)", "450.43(C)")
         )
         or rule
         in ("openPassage", "largeAccess", "limitedShort", "limitedLong", "rearDepth")

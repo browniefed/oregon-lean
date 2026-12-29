@@ -39,10 +39,12 @@ ducts.json,IfcGroup,,OregonDuctReview,,ductReviews,ductCover ductCrawlFloor duct
 ducts26.json,IfcGroup,,OregonDuctReview,,ductReviews,ductOutsideLength26 ductWrap26
 ducts26.json,IfcGroup,,OregonDuctReview OregonDuctTest,,ductReviews,ductBlower26 ductCooling26 ductCover26 ductCrawlFloor26 ductDepthMarkers26 ductFill26 ductLeakage26 ductMeasures26 ductReport26 ductSeamOverlap26 ductSeamSeal26 ductTest26 ductVapor26 ductWrap26
 dwelling-access.json,IfcBoiler,WATER,OregonAccessReview,,accessReviews,dwellingAccess
+electrical.battery.json,IfcDoor,DOOR,OregonExitDevice OregonOpeningTravel,,openings,balancedPad exitActuator exitForce exitListing personnelHardware personnelOpening
 electrical.high-voltage.json,IfcDoor,DOOR,OregonExitDevice OregonOpeningTravel,,openings quantities,balancedPad electricalLocks exitActuator exitForce exitListing personnelHardware personnelOpening
 electrical.high-voltage.json,IfcSpace,USERDEFINED,OregonWorkingControls OregonWorkingLight,,openings quantities,highVoltageControls highVoltageLighting lightingService
 electrical.json,IfcDoor,DOOR,OregonExitDevice OregonOpeningTravel,,openings quantities,balancedPad exitActuator exitForce exitListing personnelHardware personnelOpening
 electrical.json,IfcSpace,USERDEFINED,OregonWorkingControls OregonWorkingLight,,openings quantities,panelControls panelLighting
+electrical.vault.json,IfcDoor,DOOR,OregonExitDevice OregonOpeningTravel,,openings,balancedPad electricalLocks exitActuator exitForce exitListing personnelHardware personnelOpening
 elevator-pits.json,IfcRailing,GUARDRAIL,,,elevatorPits,elevatorPitHeight elevatorPitMaterial elevatorPitOpenings
 elevator.json,IfcSpace,USERDEFINED,,,elevatorSpaces,elevatorAccess elevatorDrains elevatorPath
 energy-forms.json,IfcBuilding,,OregonAirForm OregonBlowerDoor OregonCreditForm,OregonLeakageAreas,energyFormReviews,barrierReview blowerPath blowerProvider blowerRate blowerRecords blowerRepairs creditAchievement creditAdditions creditBase creditLocations creditSoftware creditTotal deferredCredits

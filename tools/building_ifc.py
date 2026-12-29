@@ -7920,7 +7920,7 @@ def exit_records(angles, entries, products, details, confirmed):
             "exitForce",
             "balancedPad",
         ]
-        if angle["doorSection"] == "110.31(A)(4)":
+        if angle["doorSection"] in ("110.31(A)(4)", "450.43(C)"):
             rules.append("electricalLocks")
         for rule in rules:
             unit = "determination"
@@ -7929,6 +7929,8 @@ def exit_records(angles, entries, products, details, confirmed):
             f = base_fact(a, key, rule, unit, confirmed)
             for field in (
                 "doorSection",
+                "designatedBatteryRoom",
+                "transformerVault",
                 "personnelDoor",
                 "ratedAmps",
                 "qualifyingDevices",
@@ -8030,7 +8032,10 @@ def opening_facts(entries, products, boxes, scale, context, confirmed, items):
                     f[key] = a.get(key)
                 f["doorSection"] = a.get("doorSection", "110.26(C)(3)")
                 f["personnelDoor"] = a.get("personnelDoor")
-                if f["doorSection"] != "110.31(A)(4)":
+                if f["doorSection"] in ("480.10(E)", "450.43(C)"):
+                    f["designatedBatteryRoom"] = a.get("designatedBatteryRoom")
+                    f["transformerVault"] = a.get("transformerVault")
+                elif f["doorSection"] != "110.31(A)(4)":
                     space = a.get("workspace")
                     detail["workspace"] = space
                     area = products[space]
