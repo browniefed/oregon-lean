@@ -107,6 +107,8 @@ import Oregon.Building.SolarShutdown
 import Oregon.Building.MotorProtection
 import Oregon.Building.HazardBond
 import Oregon.Building.ConduitSeal
+import Oregon.Building.DryerExhaust
+import Oregon.Building.ExhaustOpening
 import Oregon.Building.OutdoorSupport
 import Oregon.Building.HeatPumpDrain
 import Oregon.Building.RooftopReplacement
@@ -319,6 +321,11 @@ inductive Rule where
   | hazardBondProvided | hazardBondMethod
   | conduitSealPresence | conduitSealDistance | conduitSealAccess | conduitSealIdentification
   | conduitSealMigration | conduitSealContinuity | conduitSealThread | conduitSealFittings
+  | dryerExhaustOutdoors | dryerExhaustOutlet | dryerExhaustDamper | dryerExhaustScreen
+  | dryerExhaustSpacing | dryerExhaustSecured | dryerExhaustDirection | dryerExhaustTape
+  | dryerExhaustProtrusion | dryerExhaustCavity | dryerExhaustSingle | dryerExhaustLength
+  | dryerExhaustConcealment | dryerExhaustBlocking | dryerExhaustMakeup | dryerExhaustCloset
+  | exhaustOpeningGravity | exhaustOpeningDoor | exhaustOpeningWindow | exhaustOpeningMechanical
   | homeOutdoorSupport | homeOutdoorAttachment
   | hpwhInstructions | hpwhDisposal | hpwhFreeze | hpwhOutlet | hpwhCold
   | rtuWeight | rtuDimensions | rtuSupport | rtuPosition | rtuCurb | rtuDocuments
@@ -2444,6 +2451,66 @@ def spec : Rule → Spec
   | .conduitSealFittings => ⟨"2026 OESC", "501.15(B)(2)",
     "Intervening fittings at a classified boundary",
     "Check classification, exceptions, the wiring permissions in 501.10(B)(1) and every other exit separately. Refer reducer claims to review.", "determination", 1, false⟩
+  | .dryerExhaustOutdoors => ⟨"2023 ORSC", "M1502.3",
+    "Dryer duct destination",
+    "Confirm the 2023 residential edition, manufacturer conditions and opening setbacks. Verify penetrations, rating preservation and the corrected M1601 table separately.", "determination", 1, false⟩
+  | .dryerExhaustOutlet => ⟨"2023 ORSC", "M1502.3",
+    "Dryer outlet design",
+    "Confirm the 2023 residential edition, manufacturer conditions and opening setbacks. Verify penetrations, rating preservation and the corrected M1601 table separately.", "determination", 1, false⟩
+  | .dryerExhaustDamper => ⟨"2023 ORSC", "M1502.3",
+    "Dryer outlet backdraft protection",
+    "Confirm the 2023 residential edition, manufacturer conditions and opening setbacks. Verify penetrations, rating preservation and the corrected M1601 table separately.", "determination", 1, false⟩
+  | .dryerExhaustScreen => ⟨"2023 ORSC", "M1502.3",
+    "Dryer outlet screening",
+    "Confirm the 2023 residential edition, manufacturer conditions and opening setbacks. Verify penetrations, rating preservation and the corrected M1601 table separately.", "determination", 1, false⟩
+  | .dryerExhaustSpacing => ⟨"2023 ORSC", "M1502.4.2",
+    "Dryer duct support spacing",
+    "Confirm the 2023 residential edition, manufacturer conditions and opening setbacks. Verify penetrations, rating preservation and the corrected M1601 table separately.", "determination", 1, false⟩
+  | .dryerExhaustSecured => ⟨"2023 ORSC", "M1502.4.2",
+    "Dryer duct restraint",
+    "Confirm the 2023 residential edition, manufacturer conditions and opening setbacks. Verify penetrations, rating preservation and the corrected M1601 table separately.", "determination", 1, false⟩
+  | .dryerExhaustDirection => ⟨"2023 ORSC", "M1502.4.2",
+    "Dryer joint direction",
+    "Confirm the 2023 residential edition, manufacturer conditions and opening setbacks. Verify penetrations, rating preservation and the corrected M1601 table separately.", "determination", 1, false⟩
+  | .dryerExhaustTape => ⟨"2023 ORSC", "M1502.4.2",
+    "Dryer duct joint sealing",
+    "Confirm the 2023 residential edition, manufacturer conditions and opening setbacks. Verify penetrations, rating preservation and the corrected M1601 table separately.", "determination", 1, false⟩
+  | .dryerExhaustProtrusion => ⟨"2023 ORSC", "M1502.4.2",
+    "Dryer fastener intrusion",
+    "Confirm the 2023 residential edition, manufacturer conditions and opening setbacks. Verify penetrations, rating preservation and the corrected M1601 table separately.", "determination", 1, false⟩
+  | .dryerExhaustCavity => ⟨"2023 ORSC", "M1502.4.2",
+    "Dryer duct cavity clearance",
+    "Confirm the 2023 residential edition, manufacturer conditions and opening setbacks. Verify penetrations, rating preservation and the corrected M1601 table separately.", "determination", 1, false⟩
+  | .dryerExhaustSingle => ⟨"2023 ORSC", "M1502.4.3",
+    "Dryer transition continuity",
+    "Confirm the 2023 residential edition, manufacturer conditions and opening setbacks. Verify penetrations, rating preservation and the corrected M1601 table separately.", "determination", 1, false⟩
+  | .dryerExhaustLength => ⟨"2023 ORSC", "M1502.4.3",
+    "Dryer transition length",
+    "Confirm the 2023 residential edition, manufacturer conditions and opening setbacks. Verify penetrations, rating preservation and the corrected M1601 table separately.", "determination", 1, false⟩
+  | .dryerExhaustConcealment => ⟨"2023 ORSC", "M1502.4.3",
+    "Dryer transition visibility",
+    "Confirm the 2023 residential edition, manufacturer conditions and opening setbacks. Verify penetrations, rating preservation and the corrected M1601 table separately.", "determination", 1, false⟩
+  | .dryerExhaustBlocking => ⟨"2023 ORSC", "M1502.6",
+    "Dryer duct flow obstruction",
+    "Confirm the 2023 residential edition, manufacturer conditions and opening setbacks. Verify penetrations, rating preservation and the corrected M1601 table separately.", "determination", 1, false⟩
+  | .dryerExhaustMakeup => ⟨"2023 ORSC", "M1502.7",
+    "Dryer makeup air",
+    "Confirm the 2023 residential edition, manufacturer conditions and opening setbacks. Verify penetrations, rating preservation and the corrected M1601 table separately.", "determination", 1, false⟩
+  | .dryerExhaustCloset => ⟨"2023 ORSC", "M1502.7",
+    "Dryer closet opening",
+    "Confirm the 2023 residential edition, manufacturer conditions and opening setbacks. Verify penetrations, rating preservation and the corrected M1601 table separately.", "determination", 1, false⟩
+  | .exhaustOpeningGravity => ⟨"2023 ORSC", "M1504.3",
+    "Exhaust separation from gravity intakes",
+    "Confirm 2023 ORSC outlet applicability, complete neighboring openings and the R303.5.2 and R303.6 requirements. Verify the measurement convention and factory instructions separately.", "determination", 1, false⟩
+  | .exhaustOpeningDoor => ⟨"2023 ORSC", "M1504.3",
+    "Exhaust separation from doors",
+    "Confirm 2023 ORSC outlet applicability, complete neighboring openings and the R303.5.2 and R303.6 requirements. Verify the measurement convention and factory instructions separately.", "determination", 1, false⟩
+  | .exhaustOpeningWindow => ⟨"2023 ORSC", "M1504.3",
+    "Exhaust separation from operable windows",
+    "Confirm 2023 ORSC outlet applicability, complete neighboring openings and the R303.5.2 and R303.6 requirements. Verify the measurement convention and factory instructions separately.", "determination", 1, false⟩
+  | .exhaustOpeningMechanical => ⟨"2023 ORSC", "M1504.3",
+    "Exhaust separation from mechanical intakes",
+    "Confirm 2023 ORSC outlet applicability, complete neighboring openings and the R303.5.2 and R303.6 requirements. Verify the measurement convention and factory instructions separately.", "determination", 1, false⟩
   | .homeOutdoorSupport => ⟨"2023 ORSC", "BCD interpretation 25-02 answer 1",
     "Foundation or pad for independent outdoor ground-supported mechanical equipment",
     "Verify the support design, grade clearance, permit edition and structural loads separately.", "determination", 1, false⟩
@@ -3386,6 +3453,8 @@ structure Facts where
   motorProtectionReview : Option MotorProtection.Record := none
   hazardBondReview : Option HazardBond.Record := none
   conduitSealReview : Option ConduitSeal.Record := none
+  dryerExhaustReview : Option DryerExhaust.Record := none
+  exhaustOpeningReview : Option ExhaustOpening.Record := none
   outdoorSupportReview : Option OutdoorSupport.Record := none
   heatPumpDrainReview : Option HeatPumpDrain.Record := none
   rooftopReplacementReview : Option RooftopReplacement.Record := none
@@ -4861,6 +4930,32 @@ def Rule.conduitSealKind : Rule → Option ConduitSeal.Check
   | .conduitSealFittings => some .fittings
   | _ => none
 
+def Rule.dryerExhaustKind : Rule → Option DryerExhaust.Check
+  | .dryerExhaustOutdoors => some .outdoors
+  | .dryerExhaustOutlet => some .outlet
+  | .dryerExhaustDamper => some .damper
+  | .dryerExhaustScreen => some .screen
+  | .dryerExhaustSpacing => some .spacing
+  | .dryerExhaustSecured => some .secured
+  | .dryerExhaustDirection => some .direction
+  | .dryerExhaustTape => some .tape
+  | .dryerExhaustProtrusion => some .protrusion
+  | .dryerExhaustCavity => some .cavity
+  | .dryerExhaustSingle => some .single
+  | .dryerExhaustLength => some .length
+  | .dryerExhaustConcealment => some .concealment
+  | .dryerExhaustBlocking => some .blocking
+  | .dryerExhaustMakeup => some .makeup
+  | .dryerExhaustCloset => some .closet
+  | _ => none
+
+def Rule.exhaustOpeningKind : Rule → Option ExhaustOpening.Check
+  | .exhaustOpeningGravity => some .gravity
+  | .exhaustOpeningDoor => some .door
+  | .exhaustOpeningWindow => some .window
+  | .exhaustOpeningMechanical => some .mechanical
+  | _ => none
+
 def Rule.outdoorSupportKind : Rule → Option OutdoorSupport.Check
   | .homeOutdoorSupport => some .support
   | .homeOutdoorAttachment => some .attachment
@@ -5065,6 +5160,12 @@ def hazardBondResult (f : Facts) : Option Equipment.Finding := do
 
 def conduitSealResult (f : Facts) : Option Equipment.Finding := do
   ConduitSeal.evaluate (← f.rule.conduitSealKind) (← f.conduitSealReview)
+
+def dryerExhaustResult (f : Facts) : Option Equipment.Finding := do
+  DryerExhaust.evaluate (← f.rule.dryerExhaustKind) (← f.dryerExhaustReview)
+
+def exhaustOpeningResult (f : Facts) : Option Equipment.Finding := do
+  ExhaustOpening.evaluate (← f.rule.exhaustOpeningKind) (← f.exhaustOpeningReview)
 
 def outdoorSupportResult (f : Facts) : Option Equipment.Finding := do
   OutdoorSupport.evaluate (← f.rule.outdoorSupportKind) (← f.outdoorSupportReview)
@@ -5324,6 +5425,14 @@ def hazardBondFacts (f : Facts) : Facts :=
 def conduitSealFacts (f : Facts) : Facts :=
   if f.rule.conduitSealKind.isNone then f
   else { f with measured := (conduitSealResult f).bind Equipment.Finding.value, uncertainty := some 0 }
+
+def dryerExhaustFacts (f : Facts) : Facts :=
+  if f.rule.dryerExhaustKind.isNone then f
+  else { f with measured := (dryerExhaustResult f).bind Equipment.Finding.value, uncertainty := some 0 }
+
+def exhaustOpeningFacts (f : Facts) : Facts :=
+  if f.rule.exhaustOpeningKind.isNone then f
+  else { f with measured := (exhaustOpeningResult f).bind Equipment.Finding.value, uncertainty := some 0 }
 
 def outdoorSupportFacts (f : Facts) : Facts :=
   if f.rule.outdoorSupportKind.isNone then f
@@ -7900,6 +8009,32 @@ def conduitSealStop (f : Facts) : Option (Stop × String) := Id.run do
       return some (.review, "Use the determination derived from the conduit seal evidence.")
     return none
 
+def dryerExhaustStop (f : Facts) : Option (Stop × String) := Id.run do
+  if f.rule.dryerExhaustKind.isNone then return none
+  if f.coverageConfirmed != some true then
+    return some (.missing, "Verify the complete dryer exhaust survey.")
+  match dryerExhaustResult f with
+  | none => return some (.missing, "Complete the dryer exhaust record for this check.")
+  | some (.outside reason) => return some (.outside, reason)
+  | some (.review reason) => return some (.review, reason)
+  | some result =>
+    if result.value != f.measured || f.uncertainty != some 0 then
+      return some (.review, "Use the determination derived from the dryer exhaust evidence.")
+    return none
+
+def exhaustOpeningStop (f : Facts) : Option (Stop × String) := Id.run do
+  if f.rule.exhaustOpeningKind.isNone then return none
+  if f.coverageConfirmed != some true then
+    return some (.missing, "Verify the complete exhaust opening survey.")
+  match exhaustOpeningResult f with
+  | none => return some (.missing, "Complete the exhaust opening record for this check.")
+  | some (.outside reason) => return some (.outside, reason)
+  | some (.review reason) => return some (.review, reason)
+  | some result =>
+    if result.value != f.measured || f.uncertainty != some 0 then
+      return some (.review, "Use the determination derived from the exhaust opening evidence.")
+    return none
+
 def outdoorSupportStop (f : Facts) : Option (Stop × String) := Id.run do
   if f.rule.outdoorSupportKind.isNone then return none
   if f.coverageConfirmed != some true then
@@ -8620,7 +8755,7 @@ private def disciplineGuards : List (Facts → Option (Stop × String)) := [
   exhaustFanStop, houseAirStop, wiringSupportStop, egressVolumeStop,
   egressWidthStop, occupantLoadStop, occupancyStop, egressProjectionStop,
   simpleEnergyStop, simpleHvacStop, simpleLightingStop, roomLightingStop,
-  exteriorLightingStop, dryerLouverStop, stallHeadStop, serviceBarrierStop, commercialAAVStop, homeAAVStop, smartStatStop, grayMarkStop, grayWaterStop, liftRoofStop, boilerBankStop, liftRoomStop, homeLiftStop, dumbwaiterStop, liftRecallStop, recallControlStop, vesselInstallStop, pressureHistoryStop, inspectionCycleStop, pipeWorkStop, ductlessDisconnectStop, panelProtectionStop, outletProductStop, pumpProtectionStop, solarShutdownStop, motorProtectionStop, hazardBondStop, conduitSealStop, outdoorSupportStop, heatPumpDrainStop,
+  exteriorLightingStop, dryerLouverStop, stallHeadStop, serviceBarrierStop, commercialAAVStop, homeAAVStop, smartStatStop, grayMarkStop, grayWaterStop, liftRoofStop, boilerBankStop, liftRoomStop, homeLiftStop, dumbwaiterStop, liftRecallStop, recallControlStop, vesselInstallStop, pressureHistoryStop, inspectionCycleStop, pipeWorkStop, ductlessDisconnectStop, panelProtectionStop, outletProductStop, pumpProtectionStop, solarShutdownStop, motorProtectionStop, hazardBondStop, conduitSealStop, dryerExhaustStop, exhaustOpeningStop, outdoorSupportStop, heatPumpDrainStop,
   rooftopReplacementStop, thermalProductStop, plumbingSafetyStop, receptacleStop,
   legacyWiringStop, manufacturedDuctStop, homeLightStop, heatMeasureStop,
   showerStop, energyFormStop, energyProjectStop, lightingStop,
@@ -8857,6 +8992,8 @@ def report (facts : Array Facts) : Except String Json := do
     let f := motorProtectionFacts f
     let f := hazardBondFacts f
     let f := conduitSealFacts f
+    let f := dryerExhaustFacts f
+    let f := exhaustOpeningFacts f
     let f := outdoorSupportFacts f
     let f := heatPumpDrainFacts f
     let f := rooftopReplacementFacts f
@@ -9053,6 +9190,10 @@ def report (facts : Array Facts) : Except String Json := do
       ((hazardBondResult f).map Equipment.Finding.reason).getD reason
     else if f.rule.conduitSealKind.isSome && (status == conditionMet || status == conditionFailed) then
       ((conduitSealResult f).map Equipment.Finding.reason).getD reason
+    else if f.rule.dryerExhaustKind.isSome && (status == conditionMet || status == conditionFailed) then
+      ((dryerExhaustResult f).map Equipment.Finding.reason).getD reason
+    else if f.rule.exhaustOpeningKind.isSome && (status == conditionMet || status == conditionFailed) then
+      ((exhaustOpeningResult f).map Equipment.Finding.reason).getD reason
     else if f.rule.outdoorSupportKind.isSome && (status == conditionMet || status == conditionFailed) then
       ((outdoorSupportResult f).map Equipment.Finding.reason).getD reason
     else if f.rule.heatPumpDrainKind.isSome && (status == conditionMet || status == conditionFailed) then
@@ -9109,7 +9250,7 @@ def report (facts : Array Facts) : Except String Json := do
     let hideSurvey := (f.rule.boilerCheck || f.rule == Rule.elevatorPath || f.rule == Rule.elevatorAccess ||
       f.rule == Rule.elevatorDrains || f.rule.pipeCheck || f.rule.accessBase == Rule.applianceService || f.rule.elevation ||
       f.rule.pitCheck || f.rule.guardCheck || f.rule.hydrogenCheck || f.rule.recordCheck ||
-      f.rule.refrigerantKind.isSome || f.rule.ductKind.isSome || f.rule.residentialFanKind.isSome || f.rule.climateKind.isSome || f.rule.splitKind.isSome || f.rule.pipeInsulationKind.isSome || f.rule.rampKind.isSome || f.rule.elevatorPitKind.isSome || f.rule.adaDoorKind.isSome || f.rule.fixtureSettingKind.isSome || f.rule.liftDisconnectKind.isSome || f.rule.liftPowerKind.isSome || f.rule.energyRatingKind.isSome || f.rule.fenestrationKind.isSome || f.rule.supplementalHeatKind.isSome || f.rule.airBarrierKind.isSome || f.rule.simulationKind.isSome || f.rule.envelopeOpeningsKind.isSome || f.rule.insulationKind.isSome || f.rule.fixtureEfficiencyKind.isSome || f.rule.roomAccessoryKind.isSome || f.rule.accessibleToiletKind.isSome || f.rule.accessibleBasinKind.isSome || f.rule.accessibleUrinalKind.isSome || f.rule.accessibleShowerKind.isSome || f.rule.r3ExpansionKind.isSome || f.rule.accessScopeKind.isSome || f.rule.structuralErrataKind.isSome || f.rule.alternativeApprovalKind.isSome || f.rule.tanklessKind.isSome || f.rule.wetVentKind.isSome || f.rule.vesselKind.isSome || f.rule.fireAlarmKind.isSome || f.rule.faultCurrentKind.isSome || f.rule.measurePackageKind.isSome || f.rule.zoneControlKind.isSome || f.rule.energySummaryKind.isSome || f.rule.fireTurnKind.isSome || f.rule.doorDefaultKind.isSome || f.rule.aerialKind.isSome || f.rule.parkServiceKind.isSome || f.rule.parkWalkKind.isSome || f.rule.parkLightingKind.isSome || f.rule.parkLotKind.isSome || f.rule.accessTravelKind.isSome || f.rule.parkPlayKind.isSome || f.rule.parkExtentKind.isSome || f.rule.accessAlternateKind.isSome || f.rule.parkingSignKind.isSome || f.rule.exhaustFanKind.isSome || f.rule.houseAirKind.isSome || f.rule.wiringSupportKind.isSome || f.rule.egressVolumeKind.isSome || f.rule.egressWidthKind.isSome || f.rule.occupantLoadKind.isSome || f.rule.occupancyKind.isSome || f.rule.egressProjectionKind.isSome || f.rule.simpleEnergyKind.isSome || f.rule.simpleHvacKind.isSome || f.rule.simpleLightingKind.isSome || f.rule.roomLightingKind.isSome || f.rule.exteriorLightingKind.isSome || f.rule.dryerLouverKind.isSome || f.rule.stallHeadKind.isSome || f.rule.serviceBarrierKind.isSome || f.rule.commercialAAVKind.isSome || f.rule.homeAAVKind.isSome || f.rule.smartStatKind.isSome || f.rule.grayMarkKind.isSome || f.rule.grayWaterKind.isSome || f.rule.liftRoofKind.isSome || f.rule.boilerBankKind.isSome || f.rule.liftRoomKind.isSome || f.rule.homeLiftKind.isSome || f.rule.dumbwaiterKind.isSome || f.rule.liftRecallKind.isSome || f.rule.recallControlKind.isSome || f.rule.vesselInstallKind.isSome || f.rule.pressureHistoryKind.isSome || f.rule.inspectionCycleKind.isSome || f.rule.pipeWorkKind.isSome || f.rule.ductlessDisconnectKind.isSome || f.rule.panelProtectionKind.isSome || f.rule.outletProductKind.isSome || f.rule.pumpProtectionKind.isSome || f.rule.solarShutdownCheck.isSome || f.rule.motorProtectionKind.isSome || f.rule.hazardBondKind.isSome || f.rule.conduitSealKind.isSome || f.rule.outdoorSupportKind.isSome || f.rule.heatPumpDrainKind.isSome || f.rule.rooftopReplacementKind.isSome || f.rule.thermalProductKind.isSome || f.rule.plumbingSafetyKind.isSome || f.rule.receptacleKind.isSome || f.rule.legacyWiringKind.isSome || f.rule.manufacturedDuctKind.isSome || f.rule.homeLightKind.isSome || f.rule.heatMeasureKind.isSome || f.rule.showerKind.isSome || f.rule.energyFormKind.isSome || f.rule.energyProjectKind.isSome || f.rule.lightingKind.isSome || f.rule.energySystemKind.isSome || f.rule.energyHVACKind.isSome || f.rule.garageKind.isSome || f.rule.repairCheck || f.rule.interfaceKind.isSome || f.rule.serviceAccess || f.rule.installationCheck || f.rule.locationCheck || f.rule.structureCheck || f.rule.equipmentCheck || f.rule.exitDevice || f.rule.lightRecord || f.rule.adaBay || f.rule.adaCountCheck) && (gate f).isSome
+      f.rule.refrigerantKind.isSome || f.rule.ductKind.isSome || f.rule.residentialFanKind.isSome || f.rule.climateKind.isSome || f.rule.splitKind.isSome || f.rule.pipeInsulationKind.isSome || f.rule.rampKind.isSome || f.rule.elevatorPitKind.isSome || f.rule.adaDoorKind.isSome || f.rule.fixtureSettingKind.isSome || f.rule.liftDisconnectKind.isSome || f.rule.liftPowerKind.isSome || f.rule.energyRatingKind.isSome || f.rule.fenestrationKind.isSome || f.rule.supplementalHeatKind.isSome || f.rule.airBarrierKind.isSome || f.rule.simulationKind.isSome || f.rule.envelopeOpeningsKind.isSome || f.rule.insulationKind.isSome || f.rule.fixtureEfficiencyKind.isSome || f.rule.roomAccessoryKind.isSome || f.rule.accessibleToiletKind.isSome || f.rule.accessibleBasinKind.isSome || f.rule.accessibleUrinalKind.isSome || f.rule.accessibleShowerKind.isSome || f.rule.r3ExpansionKind.isSome || f.rule.accessScopeKind.isSome || f.rule.structuralErrataKind.isSome || f.rule.alternativeApprovalKind.isSome || f.rule.tanklessKind.isSome || f.rule.wetVentKind.isSome || f.rule.vesselKind.isSome || f.rule.fireAlarmKind.isSome || f.rule.faultCurrentKind.isSome || f.rule.measurePackageKind.isSome || f.rule.zoneControlKind.isSome || f.rule.energySummaryKind.isSome || f.rule.fireTurnKind.isSome || f.rule.doorDefaultKind.isSome || f.rule.aerialKind.isSome || f.rule.parkServiceKind.isSome || f.rule.parkWalkKind.isSome || f.rule.parkLightingKind.isSome || f.rule.parkLotKind.isSome || f.rule.accessTravelKind.isSome || f.rule.parkPlayKind.isSome || f.rule.parkExtentKind.isSome || f.rule.accessAlternateKind.isSome || f.rule.parkingSignKind.isSome || f.rule.exhaustFanKind.isSome || f.rule.houseAirKind.isSome || f.rule.wiringSupportKind.isSome || f.rule.egressVolumeKind.isSome || f.rule.egressWidthKind.isSome || f.rule.occupantLoadKind.isSome || f.rule.occupancyKind.isSome || f.rule.egressProjectionKind.isSome || f.rule.simpleEnergyKind.isSome || f.rule.simpleHvacKind.isSome || f.rule.simpleLightingKind.isSome || f.rule.roomLightingKind.isSome || f.rule.exteriorLightingKind.isSome || f.rule.dryerLouverKind.isSome || f.rule.stallHeadKind.isSome || f.rule.serviceBarrierKind.isSome || f.rule.commercialAAVKind.isSome || f.rule.homeAAVKind.isSome || f.rule.smartStatKind.isSome || f.rule.grayMarkKind.isSome || f.rule.grayWaterKind.isSome || f.rule.liftRoofKind.isSome || f.rule.boilerBankKind.isSome || f.rule.liftRoomKind.isSome || f.rule.homeLiftKind.isSome || f.rule.dumbwaiterKind.isSome || f.rule.liftRecallKind.isSome || f.rule.recallControlKind.isSome || f.rule.vesselInstallKind.isSome || f.rule.pressureHistoryKind.isSome || f.rule.inspectionCycleKind.isSome || f.rule.pipeWorkKind.isSome || f.rule.ductlessDisconnectKind.isSome || f.rule.panelProtectionKind.isSome || f.rule.outletProductKind.isSome || f.rule.pumpProtectionKind.isSome || f.rule.solarShutdownCheck.isSome || f.rule.motorProtectionKind.isSome || f.rule.hazardBondKind.isSome || f.rule.conduitSealKind.isSome || f.rule.dryerExhaustKind.isSome || f.rule.exhaustOpeningKind.isSome || f.rule.outdoorSupportKind.isSome || f.rule.heatPumpDrainKind.isSome || f.rule.rooftopReplacementKind.isSome || f.rule.thermalProductKind.isSome || f.rule.plumbingSafetyKind.isSome || f.rule.receptacleKind.isSome || f.rule.legacyWiringKind.isSome || f.rule.manufacturedDuctKind.isSome || f.rule.homeLightKind.isSome || f.rule.heatMeasureKind.isSome || f.rule.showerKind.isSome || f.rule.energyFormKind.isSome || f.rule.energyProjectKind.isSome || f.rule.lightingKind.isSome || f.rule.energySystemKind.isSome || f.rule.energyHVACKind.isSome || f.rule.garageKind.isSome || f.rule.repairCheck || f.rule.interfaceKind.isSome || f.rule.serviceAccess || f.rule.installationCheck || f.rule.locationCheck || f.rule.structureCheck || f.rule.equipmentCheck || f.rule.exitDevice || f.rule.lightRecord || f.rule.adaBay || f.rule.adaCountCheck) && (gate f).isSome
     let metadata := if hideSurvey || ((f.rule.protection || f.rule.loftCheck || f.rule.pdxFire || f.rule.grade || f.rule == Rule.escapeOpenings) && (gate f).isSome) ||
         (cleanoutStop f).isSome || (f.rule.limited && (specialSpaceStop f).isSome) ||
         (f.rule == Rule.dedicatedHeight && (dedicatedStop f).isSome) ||
@@ -9506,6 +9647,18 @@ def report (facts : Array Facts) : Except String Json := do
       | some k, some r =>
         if status == conditionMet || status == conditionFailed then
           metadata.setObjVal! "conduitSeal" (ConduitSeal.metrics k r)
+        else metadata
+      | _, _ => metadata
+    let metadata := match f.rule.dryerExhaustKind, f.dryerExhaustReview with
+      | some k, some r =>
+        if status == conditionMet || status == conditionFailed then
+          metadata.setObjVal! "dryerExhaust" (DryerExhaust.metrics k r)
+        else metadata
+      | _, _ => metadata
+    let metadata := match f.rule.exhaustOpeningKind, f.exhaustOpeningReview with
+      | some k, some r =>
+        if status == conditionMet || status == conditionFailed then
+          metadata.setObjVal! "exhaustOpening" (ExhaustOpening.metrics k r)
         else metadata
       | _, _ => metadata
     let metadata := match f.rule.refrigerantKind, f.refrigerantReview with

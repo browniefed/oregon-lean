@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "sha256": "b8cca721f3e6341379f2900dc7fae9cbfc3a383651aac4ef8c20ea76f8dc2a86",
+  "coverageConfirmed": true,
+  "dryerExhaustReviews": {
+    "0000000000000000000022": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-DRYER-0",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "transition": "0000000000000000000028",
+      "pathConfirmed": true,
+      "positionErrorUm": 10
+    },
+    "0000000000000000000059": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-DRYER-1",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "transition": "0000000000000000000065",
+      "pathConfirmed": true,
+      "positionErrorUm": 10
+    },
+    "0000000000000000000096": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-DRYER-2",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "transition": null,
+      "pathConfirmed": true,
+      "positionErrorUm": 10
+    }
+  }
+}

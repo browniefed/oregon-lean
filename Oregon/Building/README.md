@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 932 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 952 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and [IFC examples for each registered check](#ifc-examples-by-rule). | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -198,8 +198,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-170 stored models with 183 manifests and 120 generated models. Each of the
-932 rules reaches at least one `conditionMet` or `conditionFailed`
+172 stored models with 185 manifests and 120 generated models. Each of the
+952 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad`, `liftPowerOpening`, `accessAffected`,
 `accessElevatorRequired` and `osscAssemblyPrimary`. For these triggers,
@@ -6374,3 +6374,60 @@ presence and qualification of bonding means at one point. Compare the
   Reserve other for a confirmed nonqualifying means. Unknown kinds
   block both checks. One verified method can qualify when another lacks
   quality evidence. Check all other points and continuity independently.
+
+### 2023 residential dryer exhaust and nearby openings
+
+Use these checks only after confirming 2023 ORSC scope and the elected
+edition. The [marked Oregon summary](https://www.oregon.gov/bcd/codes-stand/Documents/23orsc-summaryofamendments.pdf#page=168)
+covers selected changes. Verify the integrated provisions, later changes
+and appliance instructions. All lengths below use micrometres.
+
+**Dryer exhaust.** [DryerExhaust](DryerExhaust.lean) evaluates a survey of
+one conventional electric dryer. Compare the [fixture](../../tools/fixtures/building/dryer-exhaust.ifc)
+and [manifest](../../tools/fixtures/building/dryer-exhaust.json).
+
+- Key `dryerExhaustReviews` by the TUMBLEDRYER IfcElectricAppliance.
+  Record the reviewed conditions on its own OregonDryerExhaust property
+  set with matching RecordRef. Explicitly confirm ConventionalDryer,
+  ExceptionClaimed and Basis (US or SI). Inspect the outlet, damper,
+  screen, supports, restraint, joint direction, tape, fasteners, cavities
+  and devices that could obstruct flow. Use the largest surveyed interval
+  for SupportSpacingUm. Check termination location independently.
+- Confirm the path with `pathConfirmed`. The `transition` value is either
+  null for verified absence or the GlobalId of one directly assigned
+  FLEXIBLESEGMENT IfcDuctSegment. Use IfcRelAssignsToProduct and one 3D
+  Axis polyline covering the entire transition. The [adapter](../../tools/dryer_exhaust_ifc.py)
+  sums segment lengths and bounds their combined error. Set
+  `positionErrorUm` per vertex to account for survey and representation
+  accuracy, including bends. Confirm physical continuity (SingleLength)
+  and concealment separately. An invalid path yields no measured length.
+- Supply ExhaustCfm in cubic feet per minute and ClosetOpeningSqIn
+  in square inches, each with an integer Error companion. Use the largest
+  individual enclosure opening. Do not combine several undersized openings.
+  Review alternative units and interpretations separately.
+
+**Exhaust openings.** [ExhaustOpening](ExhaustOpening.lean) evaluates
+M1504.3 items 1 and 2. See the [model](../../tools/fixtures/building/exhaust-opening.ifc)
+and [sidecar](../../tools/fixtures/building/exhaust-opening.json).
+
+- Key `exhaustOpeningReviews` by the GRILLE IfcAirTerminal. Record
+  ApplicableOutlet, ExceptionClaimed and Basis on OregonExhaustOpening.
+  Verify independently that this general rule applies. Keep dryer-specific
+  outlet and manufacturer requirements separate. The model never grants a
+  dryer-specific allowance from a general combination fitting.
+- List `openings` by GlobalId, confirm `openingsConfirmed` and supply
+  `positionErrorUm` per opening. Assign the set directly to the outlet
+  with IfcRelAssignsToProduct. A verified empty set requires no link and
+  yields inapplicable results. Include all relevant neighboring openings.
+  The adapter cannot discover an omitted building or unrecorded window.
+- Each OregonNearbyOpening occurrence record shares the survey RecordRef.
+  Kind is gravity or mechanical on a GRILLE IfcAirTerminal, door on an
+  IfcDoor or window on an operable IfcWindow. For a mechanical intake,
+  Combination identifies a factory combination fitting. Verify Instructions
+  against the fan manufacturer and LivingSpace against the applicable
+  definition. Missing evidence for a needed alternative blocks a decision.
+- The [adapter](../../tools/exhaust_opening_ifc.py) requires exact rectangular
+  extrusions and orthogonal placements. Model the actual openings. It
+  measures closest 3D box separation and the vertical gap from intake top
+  to exhaust bottom. The reviewer confirms this measurement convention,
+  whether the window operates, R303.5.2 and R303.6, and all other rules.

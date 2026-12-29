@@ -5071,6 +5071,82 @@ INSPECTION_PROFILES = {
             (),
         ),
     ],
+    "dryerExhaust": [
+        (
+            (
+                "IfcElectricAppliance",
+            ),
+            "OregonDryerExhaust",
+            (
+                "dryerExhaustOutdoors",
+                "dryerExhaustOutlet",
+                "dryerExhaustDamper",
+                "dryerExhaustScreen",
+                "dryerExhaustSpacing",
+                "dryerExhaustSecured",
+                "dryerExhaustDirection",
+                "dryerExhaustTape",
+                "dryerExhaustProtrusion",
+                "dryerExhaustCavity",
+                "dryerExhaustSingle",
+                "dryerExhaustLength",
+                "dryerExhaustConcealment",
+                "dryerExhaustBlocking",
+                "dryerExhaustMakeup",
+                "dryerExhaustCloset",
+            ),
+            (
+                "ConventionalDryer",
+                "ExceptionClaimed",
+                "TerminatesOutdoors",
+                "FullOpeningOutlet",
+                "FollowsInstructions",
+                "BackdraftDamper",
+                "ScreenPresent",
+                "Secured",
+                "InsertsWithAirflow",
+                "SealedWithListedTape",
+                "FastenerProtrudes",
+                "InCavity",
+                "CavityAllowsFit",
+                "SingleLength",
+                "Concealed",
+                "BlockingDevice",
+                "MakeupAirProvided",
+                "DryerCloset",
+            ),
+            (
+                "Basis",
+            ),
+            (
+                "SupportSpacingUm",
+                "ExhaustCfm",
+                "ClosetOpeningSqIn",
+            ),
+        ),
+    ],
+    "exhaustOpening": [
+        (
+            (
+                "IfcAirTerminal",
+            ),
+            "OregonExhaustOpening",
+            (
+                "exhaustOpeningGravity",
+                "exhaustOpeningDoor",
+                "exhaustOpeningWindow",
+                "exhaustOpeningMechanical",
+            ),
+            (
+                "ApplicableOutlet",
+                "ExceptionClaimed",
+            ),
+            (
+                "Basis",
+            ),
+            (),
+        ),
+    ],
     "outdoorSupport": [
         (
             ("IfcCondenser", "IfcUnitaryEquipment", "IfcChiller"),
@@ -6482,6 +6558,20 @@ def profile_records(entries, products, confirmed, key, surveyed_boxes=None):
                     from motor_protection_ifc import motor_protection
 
                 record.update(motor_protection(product, a, trace))
+            if key == "dryerExhaust":
+                if __package__:
+                    from .dryer_exhaust_ifc import dryer_exhaust
+                else:
+                    from dryer_exhaust_ifc import dryer_exhaust
+
+                record.update(dryer_exhaust(product, a, trace))
+            if key == "exhaustOpening":
+                if __package__:
+                    from .exhaust_opening_ifc import exhaust_opening
+                else:
+                    from exhaust_opening_ifc import exhaust_opening
+
+                record.update(exhaust_opening(product, a, trace))
             if key == "conduitSeal":
                 if __package__:
                     from .conduit_seal_ifc import conduit_seal

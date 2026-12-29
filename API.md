@@ -1142,6 +1142,26 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | conduitSealContinuity | 2026 OESC | Conduit method between the seal and the boundary | determination |
 | conduitSealThread | 2026 OESC | Threaded connection at the boundary seal | determination |
 | conduitSealFittings | 2026 OESC | Intervening fittings at a classified boundary | determination |
+| dryerExhaustOutdoors | 2023 ORSC | Dryer duct destination | determination |
+| dryerExhaustOutlet | 2023 ORSC | Dryer outlet design | determination |
+| dryerExhaustDamper | 2023 ORSC | Dryer outlet backdraft protection | determination |
+| dryerExhaustScreen | 2023 ORSC | Dryer outlet screening | determination |
+| dryerExhaustSpacing | 2023 ORSC | Dryer duct support spacing | determination |
+| dryerExhaustSecured | 2023 ORSC | Dryer duct restraint | determination |
+| dryerExhaustDirection | 2023 ORSC | Dryer joint direction | determination |
+| dryerExhaustTape | 2023 ORSC | Dryer duct joint sealing | determination |
+| dryerExhaustProtrusion | 2023 ORSC | Dryer fastener intrusion | determination |
+| dryerExhaustCavity | 2023 ORSC | Dryer duct cavity clearance | determination |
+| dryerExhaustSingle | 2023 ORSC | Dryer transition continuity | determination |
+| dryerExhaustLength | 2023 ORSC | Dryer transition length | determination |
+| dryerExhaustConcealment | 2023 ORSC | Dryer transition visibility | determination |
+| dryerExhaustBlocking | 2023 ORSC | Dryer duct flow obstruction | determination |
+| dryerExhaustMakeup | 2023 ORSC | Dryer makeup air | determination |
+| dryerExhaustCloset | 2023 ORSC | Dryer closet opening | determination |
+| exhaustOpeningGravity | 2023 ORSC | Exhaust separation from gravity intakes | determination |
+| exhaustOpeningDoor | 2023 ORSC | Exhaust separation from doors | determination |
+| exhaustOpeningWindow | 2023 ORSC | Exhaust separation from operable windows | determination |
+| exhaustOpeningMechanical | 2023 ORSC | Exhaust separation from mechanical intakes | determination |
 | homeOutdoorSupport | 2023 ORSC | Support for independent outdoor ground-supported equipment | determination |
 | homeOutdoorAttachment | 2023 ORSC | Attachment required by the manufacturer | determination |
 | hpwhInstructions | 2025 OMSC | Heat pump water heater drain installation instructions | determination |

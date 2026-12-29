@@ -452,6 +452,26 @@ ADVICE = {
     "conduitSealContinuity": "Verify an authorized conduit method over the entire surveyed interval.",
     "conduitSealThread": "Specify and verify a threaded seal connection for the reviewed conduit type.",
     "conduitSealFittings": "Review the run layout and remove intervening fittings or document a qualifying reducer at the seal.",
+    "dryerExhaustOutdoors": "Route the discharge outdoors and verify the outlet location.",
+    "dryerExhaustOutlet": "Provide a full opening or verify an installation allowed by the manufacturer.",
+    "dryerExhaustDamper": "Provide backdraft protection at the termination and check operation.",
+    "dryerExhaustScreen": "Specify an unscreened termination and confirm free movement of the damper.",
+    "dryerExhaustSpacing": "Add supports and remeasure the longest interval.",
+    "dryerExhaustSecured": "Secure the duct and reinspect the installation.",
+    "dryerExhaustDirection": "Reorient the insert and verify each joint along the airflow path.",
+    "dryerExhaustTape": "Verify the tape listing and seal the affected joints.",
+    "dryerExhaustProtrusion": "Use a connection that leaves the duct interior free of fastener projections.",
+    "dryerExhaustCavity": "Adjust the cavity or routing to preserve the duct shape.",
+    "dryerExhaustSingle": "Provide a single transition length and verify its connections.",
+    "dryerExhaustLength": "Shorten the transition or relocate the fixed duct connection and remeasure.",
+    "dryerExhaustConcealment": "Move the transition out of concealed construction.",
+    "dryerExhaustBlocking": "Coordinate a compliant penetration detail with the fire protection designer and verify unrestricted exhaust.",
+    "dryerExhaustMakeup": "Provide and verify a makeup air path sized for the installation.",
+    "dryerExhaustCloset": "Size the enclosure opening for the required area and verify the installed dimensions.",
+    "exhaustOpeningGravity": "Separate the outlet and intake and remeasure the closest edges.",
+    "exhaustOpeningDoor": "Relocate the outlet and verify the closest door opening.",
+    "exhaustOpeningWindow": "Relocate the outlet and verify all operable window clearances.",
+    "exhaustOpeningMechanical": "Increase the separation or elevation, or verify eligibility for a factory combination fitting.",
     "homeOutdoorSupport": "Provide a suitable foundation or pad. Verify grade clearance, support capacity and installation instructions.",
     "homeOutdoorAttachment": "Check the installed model and revision, then correct the support and fastening to match its installation instructions.",
     "hpwhInstructions": "Correct the drain installation against the instructions for the installed water heater.",
@@ -1378,6 +1398,26 @@ ISSUE = {
     "conduitSealContinuity": "The reviewed conduit method changes before it reaches the boundary.",
     "conduitSealThread": "The seal connection lacks the required threading.",
     "conduitSealFittings": "The survey identifies an intervening fitting without a claimed reducer allowance.",
+    "dryerExhaustOutdoors": "The dryer duct discharges inside the building.",
+    "dryerExhaustOutlet": "The outlet neither opens fully nor follows the termination instructions.",
+    "dryerExhaustDamper": "The outlet lacks a backdraft damper.",
+    "dryerExhaustScreen": "A screen covers the dryer outlet.",
+    "dryerExhaustSpacing": "The largest surveyed support gap exceeds the selected limit.",
+    "dryerExhaustSecured": "The exhaust duct is unsecured.",
+    "dryerExhaustDirection": "A duct insert faces against the airflow.",
+    "dryerExhaustTape": "The joints lack the required listed tape seal.",
+    "dryerExhaustProtrusion": "A joining fastener protrudes into the duct.",
+    "dryerExhaustCavity": "The cavity cannot accommodate the duct without distortion.",
+    "dryerExhaustSingle": "The transition consists of multiple pieces.",
+    "dryerExhaustLength": "The surveyed transition exceeds the selected length limit.",
+    "dryerExhaustConcealment": "The transition is concealed within construction.",
+    "dryerExhaustBlocking": "The duct contains a flow-blocking device.",
+    "dryerExhaustMakeup": "The exhaust rate triggers makeup air and none was provided.",
+    "dryerExhaustCloset": "No surveyed closet opening meets the required area.",
+    "exhaustOpeningGravity": "A gravity intake lies too close to the exhaust.",
+    "exhaustOpeningDoor": "A door lies too close to the outlet.",
+    "exhaustOpeningWindow": "An operable window lies too close to the outlet.",
+    "exhaustOpeningMechanical": "An intake fails the distance and elevation alternatives without a qualifying combination fitting.",
     "homeOutdoorSupport": "The inspected outdoor equipment lacks a supporting foundation or pad.",
     "homeOutdoorAttachment": "The inspected installation lacks the required support or fastening.",
     "hpwhInstructions": "The general condensate installation differs from the reviewed instructions.",
@@ -2956,6 +2996,12 @@ def explain(finding, item, sources, facts):
     elif "conduitSeal" in spec:
         result["why"] = finding["reason"]
         result.update(spec["conduitSeal"])
+    elif "dryerExhaust" in spec:
+        result["why"] = finding["reason"]
+        result.update(spec["dryerExhaust"])
+    elif "exhaustOpening" in spec:
+        result["why"] = finding["reason"]
+        result.update(spec["exhaustOpening"])
     elif rule in ("homeOutdoorSupport", "homeOutdoorAttachment"):
         result["why"] = finding["reason"]
     elif rule in (

@@ -1051,3 +1051,15 @@ certification and equipment suitability provisions on
 The [IFC examples](README.md#classified-conduit-exits-and-bonding-points)
 require a reviewed boundary or bonding point. Neither establishes the
 hazard classification.
+
+### Residential exhaust sources
+
+The [2023 ORSC marked summary, pages 168–169](https://www.oregon.gov/bcd/codes-stand/Documents/23orsc-summaryofamendments.pdf#page=168)
+supports [dryer and opening checks](README.md#2023-residential-dryer-exhaust-and-nearby-openings).
+For M1502.6 the [May errata, page 4](https://www.oregon.gov/bcd/codes-stand/Documents/23orsc-errata.pdf#page=4)
+correct the penetration cross-reference to Table M1601.1.1. The obstruction
+check does not verify duct material, thickness, fireblocking or rating
+preservation. Review dryer-specific opening clearances, including ventilated
+soffits, and resolve the interaction with M1501.1 and M1504.3 separately.
+Use the actual revised items in M1504.3. Its editorial callout omits
+qualification details and the struck property-line item is excluded.

@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "sha256": "3e66255c5cea8cef30408b2a57de88af245f6ac52d3770f514432deee62398f1",
+  "coverageConfirmed": true,
+  "exhaustOpeningReviews": {
+    "0000000000000000000029": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-EXHAUST-0",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "openings": [
+        "0000000000000000000043",
+        "0000000000000000000055",
+        "0000000000000000000067",
+        "0000000000000000000079"
+      ],
+      "openingsConfirmed": true,
+      "positionErrorUm": 20
+    },
+    "0000000000000000000094": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-EXHAUST-1",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "openings": [
+        "0000000000000000000108",
+        "0000000000000000000120",
+        "0000000000000000000132",
+        "0000000000000000000144"
+      ],
+      "openingsConfirmed": true,
+      "positionErrorUm": 20
+    },
+    "0000000000000000000159": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-EXHAUST-2",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "openings": [
+        "0000000000000000000173",
+        "0000000000000000000185",
+        "0000000000000000000197",
+        "0000000000000000000209"
+      ],
+      "openingsConfirmed": true,
+      "positionErrorUm": 20
+    },
+    "0000000000000000000224": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-EXHAUST-3",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "openings": [
+        "0000000000000000000238",
+        "0000000000000000000250",
+        "0000000000000000000262",
+        "0000000000000000000274"
+      ],
+      "openingsConfirmed": true,
+      "positionErrorUm": 20
+    }
+  }
+}
