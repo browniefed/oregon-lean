@@ -5,14 +5,13 @@ or amendment. Never use a hit as evidence of adoption or of a rule's content.
 """
 
 import argparse
-import hashlib
 import json
 import re
 
 if __package__:
-    from .building_intake import HOME
+    from .building_intake import HOME, check_pages, saved_digest
 else:
-    from building_intake import HOME
+    from building_intake import HOME, check_pages, saved_digest
 
 HASH = re.compile(r"[0-9a-f]{64}")
 # ICC, UPC, ADA, NEC and common numbered standards. Do not echo free-text queries.
@@ -40,42 +39,22 @@ def locate(folder, source, identifiers, expected_output=None):
     path = folder / (source + ".jsonl")
     if path.is_symlink() or not path.is_file():
         raise ValueError("No regular extraction for this source")
-    digest = hashlib.sha256()
-    sparse = []
-    count = 0
-    with path.open("rb") as stream:
-        for count, raw in enumerate(stream, 1):
-            digest.update(raw)
-            try:
-                row = json.loads(raw)
-            except (ValueError, UnicodeError) as err:
-                raise ValueError("Invalid extraction page") from err
-            if (
-                not isinstance(row, dict)
-                or row.get("sourceSha256") != source
-                or type(row.get("pdfPage")) is not int
-                or row["pdfPage"] != count
-                or not isinstance(row.get("blocks"), list)
-                or not all(
-                    isinstance(b, dict) and isinstance(b.get("text"), str)
-                    for b in row["blocks"]
-                )
-            ):
-                raise ValueError("Check page order, source hash and block format")
-            blocks = [b["text"] for b in row["blocks"]]
-            if sum(len(t.strip()) for t in blocks) < 80:
-                sparse.append(count)
-            for key, pattern in patterns.items():
-                if any(pattern.search(t) for t in blocks):
-                    hits[key].append(count)
-    if not count or (
-        expected_output is not None and digest.hexdigest() != expected_output
-    ):
-        raise ValueError("Empty extraction or changed extraction digest")
+    saved = saved_digest(path)
+    if saved is not None:
+        if expected_output is not None and expected_output != saved:
+            raise ValueError("The supplied digest differs from the local receipt")
+        expected_output = saved
+
+    def visit(count, blocks):
+        for key, pattern in patterns.items():
+            if any(pattern.search(t) for t in blocks):
+                hits[key].append(count)
+
+    output_hash, count, sparse = check_pages(path, source, expected_output, visit)
     return {
         "status": "reviewOnly",
         "sourceSha256": source,
-        "outputSha256": digest.hexdigest(),
+        "outputSha256": output_hash,
         "pages": count,
         "sparsePages": sparse,
         "candidatePages": hits,

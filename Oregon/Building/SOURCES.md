@@ -288,6 +288,14 @@ Page numbers are PDF ordinals. Verify printed pagination, column order, units,
 footnotes, figures, change markings and exceptions against the original. The
 output is private working material. It never marks a provision verified.
 
+New extractions include a local `.sha256` file containing only the digest
+of the page records. Repeat intake verifies the digest, page order and PDF
+page count. For older files without this digest, it re-extracts one page
+at a time and compares the bytes before recording the digest. A mismatch
+leaves the original records in place for review. Check the source PDF and
+extractor version before replacing any private working files. A matching
+local digest cannot authenticate a publication.
+
 ### Look up a citation without printing book text
 
 After authorized extraction, use the source digest from intake to select one
@@ -302,9 +310,10 @@ The [lookup tool](../../tools/building_page_lookup.py) reads the local
 JSONL file without contacting a publisher. It returns hashes, page count,
 sparse-page numbers and candidate PDF ordinals for the supplied identifiers.
 It omits filenames, titles and extracted text. Keep the results private
-unless cleared for release. Without the optional output digest the tool
-checks page order and embedded source identifiers but cannot detect missing
-trailing pages or authenticate the source.
+unless cleared for release. Lookup automatically checks the local digest
+when present. A supplied output digest must also agree. Without either
+digest, older caches have only page order and source identifier checks.
+These cannot detect missing trailing pages.
 
 Quote identifiers containing parentheses, for example `'110.26(A)(1)'`.
 Searches are case-sensitive and distinguish a parent from its subsections.
