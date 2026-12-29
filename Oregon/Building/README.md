@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 880 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 892 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and [IFC examples for each registered check](#ifc-examples-by-rule). | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -198,8 +198,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-161 stored models with 174 manifests and 120 generated models. Each of the
-880 rules reaches at least one `conditionMet` or `conditionFailed`
+162 stored models with 175 manifests and 120 generated models. Each of the
+892 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad`, `liftPowerOpening`, `accessAffected`,
 `accessElevatorRequired` and `osscAssemblyPrimary`. For these triggers,
@@ -6116,3 +6116,57 @@ of the examination, other tests or the next due date.
   Resolve overlapping classes and uncertainty at a decisive limit. The
   four-year check concerns external inspection only. Confirm any internal
   duty with BCD before relying on a schedule.
+
+### Pressure piping work and owner-user welding
+
+[PipeWork](PipeWork.lean) screens one completed fabrication, installation,
+repair or alteration on an IfcPipeSegment. [OwnerWelding](OwnerWelding.lean)
+checks a separate owner-user welding record for installations and repairs.
+See the [IFC example](../../tools/fixtures/building/pipe-work.ifc),
+[manifest](../../tools/fixtures/building/pipe-work.json) and
+[source limits](SOURCES.md#pressure-piping-work).
+
+- Add a `pipeWorkReviews` entry keyed by segment GlobalId. Match its
+  RecordRef in OregonPipeWork. Identify the sole directly assigned
+  IfcDistributionSystem by `system`. Use REFRIGERATION for refrigerant
+  or USERDEFINED with ObjectType Steam or PressurizedCondensate. Confirm
+  the actual line service, especially the pressure status of condensate.
+- List one `workTask` and all `inspections` by GlobalId. Use an individual
+  IfcRelAssignsToProcess from each task to this segment alone. The work
+  task can use INSTALLATION without ObjectType, or USERDEFINED with
+  Fabrication, Installation, Repair or Alteration. Use USERDEFINED and
+  PipingInspection for inspections. Multiple work events need separate
+  review. Set `eventsConfirmed` only for a complete log including open
+  visits and records held outside the model.
+- Use Completed status and actual local civil times in IfcTaskTime
+  (YYYY-MM-DDThh:mm:ss). Confirm common time basis and event boundaries.
+  A qualifying inspection must fall inside the recorded work period,
+  including endpoints. A finish alone represents an inspection instant.
+  A visit spanning a boundary needs review. An empty, confirmed history
+  can identify a missed inspection. A missing inventory cannot.
+- Supply PressurePiping, PipingCode (B31.1, B31.3, B31.5 or B31.9),
+  NonboilerExternal, SpecialPermission and the reviewed joint methods.
+  For refrigeration use NominalMilliInch and NominalMilliInchError
+  (thousandths of NPS inches), OneOrTwoFamily, ComfortOnly and
+  RefrigerantOtherThanA1B1. Confirm the governing size for the piping
+  and fittings in scope. Never substitute measured outside diameter.
+  For process piping verify CategoryMConfirmed and ProcessBoundaryConfirmed.
+  Confirm ProcessInspectionScopeConfirmed after reconciling inspection
+  responsibilities with the process inspector. For the support check also
+  confirm SupportScopeConfirmed after separating structural code duties.
+  Both routes require ScopeResolutionConfirmed after resolving the
+  mismatched adoption references with the authority.
+- Confirm QualifiedInspector and record material, support, welding,
+  brazing and ordered test findings from the applicable work inspection.
+  These are reviewed determinations. Neither a weld mesh nor a task time
+  can establish the quality of a joint.
+- Confirm OwnerEmployees and explicitly classify OwnerRepairException
+  for repairs. Only use that exclusion for work wholly within the
+  owner-user welded repair route. The separate OregonOwnerWelding
+  occurrence record uses the same private RecordRef. Record the program,
+  inspector review, material suitability, notification, recipient roles
+  and identity comparisons there. A positive CompletedWorkInspected
+  requires CompletionTask as an IfcIdentifier matching an inspection
+  that finished at or after completion. Verify the actual recipient,
+  work sequence and findings independently. A process inspector role
+  alone is insufficient outside the Category M route.

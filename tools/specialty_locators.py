@@ -29,7 +29,17 @@ TABLES = {
 SCHEDULE = "OAR 918-225-0570"
 BOARD_PACKET = "https://www.oregon.gov/bcd/boards/Documents/boiler-20250304-agenda.pdf"
 BOARD_SHA256 = "bcbb08fa4504a37ededd38fc02daf2061849aae0d8a2d2001846bfcc5143fdaa"
+OWNER = "OAR 918-225-0720"
+PIPING = {
+    "OAR 918-225-0240": ("(16)", "Pressure piping classification"),
+    "OAR 918-225-0310": ("", "Refrigeration piping and mechanical code referral"),
+    "OAR 918-225-0315": ("", "Process piping and structural code referral"),
+}
 RULES = {
+    "OAR 918-225-0240": "c25b14c4e39d4795bfe26187946b8e44c8478939075d8e5bedbf86f6b2e6653c",
+    "OAR 918-225-0310": "aa6c29792120bd75b3dd16eabcc8012d77e5c6eed6423ed5b4b79ab27a81143c",
+    "OAR 918-225-0315": "52adbbe6b17c4dcb9662140ac712cfe1812152dc36f71f71f484caa0debd1875",
+    OWNER: "417c7b19ef59b41836f0f0fc8d229034c51d5d7797a3f49ed9dfd2aeb1031ff7",
     SCHEDULE: "aa5a3d11b29c43e21b484161fac9abd165720f9ac91585819c497a7e85e39a74",
     "OAR 918-225-0430": "f6e915c97af90b6edb9003b584a30a3ff09108851c6752ad9b5a60485bf58159",
     "OAR 918-400-0455": "fa2fcf1e2ac5f66b9ea92d76631e705794d1f9a6b20e2d1bb37e11ebfdb03583",
@@ -191,6 +201,15 @@ def _schedule(index, topics, checks, source):
                 )
         if number <= 11:
             topic["prerequisites"] = ["ORS 480.560(1)", "ORS 480.525"]
+        if number == 12:
+            topic["prerequisites"] = [
+                "ORS 480.560(2)", "OAR 918-225-0240(16)", "OAR 918-225-0310",
+                "OAR 918-225-0315", OWNER,
+            ]
+            topic["gap"] = (
+                "Review the work event, nonboiler external piping and owner-user welded repairs. "
+                "Confirm the governing standard despite the cross-references in 0310 and 0315."
+            )
         if number == 7:
             topic["prerequisites"].append("ORS 480.525(4)")
             topic["discussion"] = [
@@ -205,13 +224,47 @@ def _schedule(index, topics, checks, source):
         index.append(("boiler", SCHEDULE, identifier, "partial" if active else "review", None))
 
 
+def _piping(index, topics, checks, sources):
+    for citation, (suffix, label) in PIPING.items():
+        topics[len(index)] = {
+            "kind": "pipingScope",
+            "topic": label,
+            "sha256": RULES[citation],
+            "rules": [],
+            "gap": (
+                "Confirm system scope and exemptions. The letter references in 0310 and 0315 "
+                "differ from the current adoption list in OAR 918-225-0430(2)."
+            ),
+        }
+        index.append(("boiler", citation, citation + suffix, "review", None))
+    for n, title in enumerate((
+        "Owner-user welding program", "Inspector review of program",
+        "Code repair materials", "Welding notice and inspector follow-up",
+    ), 1):
+        identifier = f"{OWNER}({n})"
+        active = [
+            c for c in checks if c["discipline"] == "boiler"
+            and c["status"] == "experimental" and c["provision"] == identifier
+        ]
+        if any(c["source"] != sources[OWNER] or c["sha256"] != RULES[OWNER] for c in active):
+            raise ValueError("Reconcile the owner-user welding register with OctoberRules")
+        topics[len(index)] = {
+            "kind": "ownerWelding",
+            "topic": title,
+            "sha256": RULES[OWNER],
+            "rules": [c["rule"] for c in active],
+            "gap": "Only pressure piping. Boilers, pressure vessels and underlying standards need review.",
+        }
+        index.append(("boiler", OWNER, identifier, "partial" if active else "review", None))
+
+
 def catalog(selected, rules, sources, index, topics, checks=()):
     areas = TABLES.keys() & selected
     if not areas:
         return
     needed = {TABLES[a][2] for a in areas}
     if "boiler" in areas:
-        needed.add(SCHEDULE)
+        needed.update((SCHEDULE, OWNER, *PIPING))
     standards = [
         r for r in read(STANDARDS, STANDARDS_SHA256) if r["discipline"] in areas
     ]
@@ -227,6 +280,7 @@ def catalog(selected, rules, sources, index, topics, checks=()):
         raise ValueError("Missing Oregon specialty adoption rule")
     if "boiler" in areas:
         _schedule(index, topics, checks, sources[SCHEDULE])
+        _piping(index, topics, checks, sources)
     for r in standards:
         area = r["discipline"]
         topics[len(index)] = {

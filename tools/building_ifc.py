@@ -4795,6 +4795,59 @@ INSPECTION_PROFILES = {
             ),
         ),
     ],
+    "pipeWork": [
+        (
+            (
+                "IfcPipeSegment",
+            ),
+            "OregonPipeWork",
+            (
+                "pipeWorkTiming",
+                "pipeWorkMaterial",
+                "pipeWorkWelding",
+                "pipeWorkBrazing",
+                "pipeWorkSupport",
+                "pipeWorkTests",
+                "pipeWorkProgram",
+                "pipeWorkProgramReview",
+                "pipeWorkRepairMaterials",
+                "pipeWorkNotice",
+                "pipeWorkProposedReview",
+                "pipeWorkCompletedInspection",
+            ),
+            (
+                "PressurePiping",
+                "NonboilerExternal",
+                "SpecialPermission",
+                "ScopeResolutionConfirmed",
+                "OneOrTwoFamily",
+                "ComfortOnly",
+                "RefrigerantOtherThanA1B1",
+                "MechanicalJoint",
+                "CategoryMConfirmed",
+                "ProcessBoundaryConfirmed",
+                "ProcessInspectionScopeConfirmed",
+                "SupportScopeConfirmed",
+                "Welded",
+                "Brazed",
+                "OwnerEmployees",
+                "OwnerRepairException",
+                "QualifiedInspector",
+                "MaterialVerified",
+                "WeldingVerified",
+                "BrazingVerified",
+                "SupportVerified",
+                "WeldTestsOrdered",
+                "WeldTestsVerified",
+            ),
+            (
+                "PipingCode",
+            ),
+            (
+                "NominalMilliInch",
+            ),
+        ),
+    ],
     "outdoorSupport": [
         (
             ("IfcCondenser", "IfcUnitaryEquipment", "IfcChiller"),
@@ -6146,6 +6199,15 @@ def profile_records(entries, products, confirmed, key, surveyed_boxes=None):
                                 and (field not in record or record[field] is prop.NominalValue.wrappedValue),
                                 "reconcile beverage classifications across the two records",
                             )
+            if key == "pipeWork":
+                if __package__:
+                    from .pipe_work_ifc import owner_record, pipe_work
+                else:
+                    from pipe_work_ifc import owner_record, pipe_work
+
+                record.update(pipe_work(product, a, trace))
+                if occurrence_definitions(product, "OregonOwnerWelding"):
+                    record["ownerWelding"] = owner_record(product, a["recordRef"], trace)
             if key == "wiringSupport":
                 if __package__:
                     from .wiring_support_ifc import supports

@@ -156,13 +156,19 @@ class Specialty(unittest.TestCase):
             "Exposed", "Residual", "Hazard", "Assembly",
         )
         for number, row in enumerate(rows, 1):
-            self.assertEqual(row["scope"], "partial" if number <= len(classes) else "review")
+            self.assertEqual(row["scope"], "partial" if number <= 12 else "review")
             expected = []
             if number <= len(classes):
                 prefix = "inspectionCycle" + classes[number - 1]
                 if number not in (2, 5, 9):
                     expected.append(prefix + "Internal")
                 expected.append(prefix + "External")
+            if number == 12:
+                expected = ["pipeWork" + suffix for suffix in (
+                    "Timing", "Material", "Welding", "Brazing", "Support", "Tests",
+                )]
+                self.assertIn("ORS 480.560(2)", row["prerequisites"])
+                self.assertIn(sp.OWNER, row["prerequisites"])
             self.assertEqual(row["rules"], expected)
             self.assertEqual(row["sha256"], sp.RULES[sp.SCHEDULE])
         self.assertEqual([n for n, r in enumerate(rows, 1) if "comparison" in r], [9, 13, 16])
@@ -245,6 +251,21 @@ class Specialty(unittest.TestCase):
         self.assertEqual(
             locate("2.8.1")["rules"], ["elevatorDrains", "liftRoomEquipment", "liftRoomSecurity"]
         )
+
+    def test_pressure_piping_sources(self):
+        def locate(prefix):
+            return inventory({"discipline": "boiler", "prefix": prefix})["locators"]
+
+        for rule in sp.PIPING:
+            (row,) = locate(rule)
+            self.assertEqual(row["sha256"], sp.RULES[rule])
+            self.assertEqual(row["scope"], "review")
+        rows = locate(sp.OWNER)
+        self.assertEqual([len(row["rules"]) for row in rows], [1, 1, 1, 3])
+        for row in rows:
+            self.assertEqual(row["sha256"], sp.RULES[sp.OWNER])
+            self.assertEqual(row["scope"], "partial")
+        self.assertEqual(locate("ORS 480.560(2)")[0]["scope"], "review")
 
     def test_schedule_source_binding(self):
         rules = [r for r in records("OctoberRules", "077") if r["citation"] in sp.RULES]

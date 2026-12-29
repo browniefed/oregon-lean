@@ -913,3 +913,32 @@ beverages. These discussions do not settle individual classifications.
 Obtain a determination before applying a periodic interval to such a
 vessel. Neither IFC type nor pressure, vessel capacity or a dispensing
 connection alone resolves the statutory terms.
+
+### Pressure piping work
+
+[OAR 918-225-0570(12)](https://secure.sos.state.or.us/oard/viewSingleRule.action?ruleVrsnRsn=243647)
+covers work events. See also the [board compilation, page 28](https://www.oregon.gov/bcd/boards/Documents/boiler-20250304-agenda.pdf#page=28).
+Review [ORS 480.515 and 480.560(2)](https://www.oregonlegislature.gov/bills_laws/ors/ors480.html)
+for nonboiler external piping. The statutory classification depends on
+a referenced historical standard. Confirm it independently before applying
+the installation-only limit. Review owner-user welded repairs separately
+under [OAR 918-225-0720](https://secure.sos.state.or.us/oard/viewSingleRule.action?ruleVrsnRsn=227211).
+The program findings rely on a reviewer for ASME Section IX, Part QW.
+Check personnel licenses, permits, inspector authority, delegated work
+and other specialty code obligations separately.
+
+The pressure piping definition in [OAR 918-225-0240(16)](https://secure.sos.state.or.us/oard/viewSingleRule.action?ruleVrsnRsn=280603)
+names four standards. The [refrigerant rule](https://secure.sos.state.or.us/oard/viewSingleRule.action?ruleVrsnRsn=267777)
+points to paragraph (2)(e) and the [process piping rule](https://secure.sos.state.or.us/oard/viewSingleRule.action?ruleVrsnRsn=267778)
+points to (2)(d). In the [2024 adoption list](https://secure.sos.state.or.us/oard/viewSingleRule.action?ruleVrsnRsn=317804)
+B31.5 and B31.3 are at (2)(f) and (2)(e), respectively. The checks
+require a reviewed decision on this discrepancy. Confirm refrigerant
+classification under the applicable ASHRAE 34 edition and review remaining
+mechanical code requirements. Confirm the owner's Category M designation,
+joint boundaries, assembly methods, package exclusions and structural code
+referral for process piping. LPG is outside that process definition.
+Check the process inspector definition in 918-225-0240(19) and the
+inspection, delegation and reporting duties in OAR 918-225-0562.
+Review any additional directions separately. The pressure piping checks
+assume the common scope and exception confirmations include statutory
+exemptions and specialty code conflicts.

@@ -1045,6 +1045,18 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | inspectionCycleHazardExternal | 2024 OBPVSC | Serious exposure hazard vessel external inspection interval | determination |
 | inspectionCycleAssemblyInternal | 2024 OBPVSC | Public assembly vessel internal inspection interval | determination |
 | inspectionCycleAssemblyExternal | 2024 OBPVSC | Public assembly vessel external inspection interval | determination |
+| pipeWorkTiming | 2024 OBPVSC | Inspection during pressure piping work | determination |
+| pipeWorkMaterial | 2024 OBPVSC | Pressure piping material verification | determination |
+| pipeWorkWelding | 2024 OBPVSC | Pressure piping welding verification | determination |
+| pipeWorkBrazing | 2024 OBPVSC | Pressure piping brazing verification | determination |
+| pipeWorkSupport | 2024 OBPVSC | Pressure piping structural support verification | determination |
+| pipeWorkTests | 2024 OBPVSC | Additional weld testing ordered by the inspector | determination |
+| pipeWorkProgram | 2024 OBPVSC | Owner-user welding program | determination |
+| pipeWorkProgramReview | 2024 OBPVSC | Owner-user welding program review | determination |
+| pipeWorkRepairMaterials | 2024 OBPVSC | Owner-user code repair materials | determination |
+| pipeWorkNotice | 2024 OBPVSC | Owner-user advance welding notice | determination |
+| pipeWorkProposedReview | 2024 OBPVSC | Proposed work review by the notified inspector | determination |
+| pipeWorkCompletedInspection | 2024 OBPVSC | Completed work inspection by the notified inspector | determination |
 | homeOutdoorSupport | 2023 ORSC | Support for independent outdoor ground-supported equipment | determination |
 | homeOutdoorAttachment | 2023 ORSC | Attachment required by the manufacturer | determination |
 | hpwhInstructions | 2025 OMSC | Heat pump water heater drain installation instructions | determination |

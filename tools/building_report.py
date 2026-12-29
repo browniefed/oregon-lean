@@ -400,6 +400,18 @@ ADVICE = {
     "inspectionCycleHazardExternal": "Reconcile the external history with the inspector, document any authorized departure and arrange any outstanding inspection.",
     "inspectionCycleAssemblyInternal": "Reconcile the internal history with the inspector, document any authorized departure and arrange any outstanding inspection.",
     "inspectionCycleAssemblyExternal": "Reconcile the external history with the inspector, document any authorized departure and arrange any outstanding inspection.",
+    "pipeWorkTiming": "Reconcile the work and inspection logs with the inspector and obtain directions for any missed examination.",
+    "pipeWorkMaterial": "Trace each material to the approved specification and resolve deficiencies with the inspector.",
+    "pipeWorkWelding": "Resolve weld discrepancies with the inspector and record the required examinations.",
+    "pipeWorkBrazing": "Resolve brazed joint discrepancies and document the inspector's verification.",
+    "pipeWorkSupport": "Review support details with the responsible designer and document the inspector's verification.",
+    "pipeWorkTests": "Complete the inspector-directed tests and document the results.",
+    "pipeWorkProgram": "Document development, certification, maintenance and technical review of the owner-user welding program.",
+    "pipeWorkProgramReview": "Obtain and document the program review by the authorized welding inspector.",
+    "pipeWorkRepairMaterials": "Resolve material discrepancies with the responsible inspector and retain the repair records.",
+    "pipeWorkNotice": "Contact the appropriate inspector about missed notice and confirm the required disposition before proceeding.",
+    "pipeWorkProposedReview": "Reconcile the proposal and notice records and obtain direction from the notified inspector.",
+    "pipeWorkCompletedInspection": "Arrange the completion inspection with the notified inspector and retain the inspection record.",
     "homeOutdoorSupport": "Provide a suitable foundation or pad. Verify grade clearance, support capacity and installation instructions.",
     "homeOutdoorAttachment": "Check the installed model and revision, then correct the support and fastening to match its installation instructions.",
     "hpwhInstructions": "Correct the drain installation against the instructions for the installed water heater.",
@@ -1274,6 +1286,18 @@ ISSUE = {
     "inspectionCycleHazardExternal": "The external inspection gap exceeds the interval for this equipment class.",
     "inspectionCycleAssemblyInternal": "The internal inspection gap exceeds the interval for this equipment class.",
     "inspectionCycleAssemblyExternal": "The external inspection gap exceeds the interval for this equipment class.",
+    "pipeWorkTiming": "The complete record lacks an inspection during the work.",
+    "pipeWorkMaterial": "The inspector's material verification is deficient.",
+    "pipeWorkWelding": "Welding verification is deficient.",
+    "pipeWorkBrazing": "Brazing verification is deficient.",
+    "pipeWorkSupport": "The inspection record identifies deficient support verification.",
+    "pipeWorkTests": "The ordered weld testing remains unverified.",
+    "pipeWorkProgram": "The welding program lacks required safeguards.",
+    "pipeWorkProgramReview": "The welding program review does not meet the inspector requirements.",
+    "pipeWorkRepairMaterials": "The code repair used unsuitable materials.",
+    "pipeWorkNotice": "Advance notice to a qualifying inspector is deficient.",
+    "pipeWorkProposedReview": "The proposed work lacks review by the notified inspector.",
+    "pipeWorkCompletedInspection": "The notified inspector did not verify the completed work.",
     "homeOutdoorSupport": "The inspected outdoor equipment lacks a supporting foundation or pad.",
     "homeOutdoorAttachment": "The inspected installation lacks the required support or fastening.",
     "hpwhInstructions": "The general condensate installation differs from the reviewed instructions.",
@@ -2825,6 +2849,9 @@ def explain(finding, item, sources, facts):
     elif "inspectionCycle" in spec:
         result["why"] = finding["reason"]
         result.update(spec["inspectionCycle"])
+    elif "pipeWork" in spec:
+        result["why"] = finding["reason"]
+        result.update(spec["pipeWork"])
     elif rule in ("homeOutdoorSupport", "homeOutdoorAttachment"):
         result["why"] = finding["reason"]
     elif rule in (

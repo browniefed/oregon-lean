@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "sha256": "bf0089b5d684d5e1b1885ba112fe41acfee9ce2442f5f317579a16915caf565c",
+  "coverageConfirmed": true,
+  "pipeWorkReviews": {
+    "0000000000000000000022": {
+      "edition": "2024 OBPVSC",
+      "recordRef": "PRIVATE-PIPE-0",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "system": "0000000000000000000024",
+      "workTask": "0000000000000000000027",
+      "inspections": [
+        "0000000000000000000030"
+      ],
+      "eventsConfirmed": true
+    },
+    "0000000000000000000050": {
+      "edition": "2024 OBPVSC",
+      "recordRef": "PRIVATE-PIPE-1",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "system": "0000000000000000000052",
+      "workTask": "0000000000000000000055",
+      "inspections": [
+        "0000000000000000000058"
+      ],
+      "eventsConfirmed": true
+    },
+    "0000000000000000000078": {
+      "edition": "2024 OBPVSC",
+      "recordRef": "PRIVATE-PIPE-2",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "system": "0000000000000000000080",
+      "workTask": "0000000000000000000083",
+      "inspections": [
+        "0000000000000000000086"
+      ],
+      "eventsConfirmed": true
+    },
+    "0000000000000000000106": {
+      "edition": "2024 OBPVSC",
+      "recordRef": "PRIVATE-PIPE-3",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "system": "0000000000000000000108",
+      "workTask": "0000000000000000000111",
+      "inspections": [
+        "0000000000000000000114"
+      ],
+      "eventsConfirmed": true
+    },
+    "0000000000000000000149": {
+      "edition": "2024 OBPVSC",
+      "recordRef": "PRIVATE-PIPE-4",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "system": "0000000000000000000151",
+      "workTask": "0000000000000000000154",
+      "inspections": [],
+      "eventsConfirmed": true
+    }
+  }
+}

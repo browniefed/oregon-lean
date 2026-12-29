@@ -779,6 +779,12 @@ def inventory(request):
             "gap": "Confirm all statutory and rule exemptions before applying an inspection schedule.",
         }
         index.append(("boiler", "ORS 480.560", "ORS 480.560(1)", "review", None))
+        topics[len(index)] = {
+            "rules": [],
+            "sha256": digest,
+            "gap": "Confirm the nonboiler external piping boundary and installation-only inspection scope.",
+        }
+        index.append(("boiler", "ORS 480.560", "ORS 480.560(2)", "review", None))
         for check in checks:
             if (check["discipline"] == "boiler" and check["status"] == "experimental"
                     and check["provision"].startswith("480.525(")):
