@@ -25,6 +25,7 @@ ALLOWED = {
     "duplicateCitation",
     "status",
     "sha256",
+    "experimentalChecks",
 }
 MISSING = "https://www.oregon.gov/bcd/codes-stand/Documents/res-techb-ducts.pdf"
 
@@ -147,6 +148,39 @@ class Integrity(unittest.TestCase):
         for r in self.records:
             marked = r["number"].startswith("R ") or "rescind" in r["topic"].lower()
             self.assertEqual(r["rescinded"], marked)
+
+    def test_experimental_links(self):
+        by_id = {r["id"]: r for r in self.records}
+        self.assertEqual(
+            {r["rule"] for r in by_id[103]["experimentalChecks"]},
+            {
+                "hpwhCold",
+                "hpwhFreeze",
+                "hpwhOutlet",
+                "hpwhDisposal",
+                "hpwhInstructions",
+            },
+        )
+        self.assertIn("rtuWeight", {r["rule"] for r in by_id[59]["experimentalChecks"]})
+        self.assertIn(
+            "shaftRated", {r["rule"] for r in by_id[112]["experimentalChecks"]}
+        )
+        resident = supplements({"discipline": "residential", "search": "23-02"})
+        self.assertEqual(
+            next(r for r in resident["records"] if r["id"] == 103)[
+                "experimentalChecks"
+            ],
+            [],
+        )
+        for override in (
+            {"rescinded": True},
+            {"url": by_id[59]["url"]},
+            {"sha256": "0" * 64},
+            {"document": "missing"},
+        ):
+            altered = dict(by_id[103], **override)
+            bs.attach_checks([altered], None)
+            self.assertEqual(altered["experimentalChecks"], [])
 
     def test_review_only_and_private(self):
         self.assertEqual(self.all["status"], "reviewOnly")

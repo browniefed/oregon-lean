@@ -260,8 +260,15 @@ programs. Other filters include `elevator`, `boiler` and `manufactured`.
 Use the agency ID and URL to distinguish repeated citations. The 117
 entries include six marked rescinded and one missing document. A hash
 confirms a match between the index and corpus manifest. Check status,
-edition and applicability independently. These entries do not change
-Lean decisions. To regenerate the index from the matching agency list
+edition and applicability independently.
+
+Each result includes `experimentalChecks` for the selected discipline.
+The index links a check only when the agency document URL and verified
+hash match the check register and the entry has no rescission flag.
+For example, searching for `23-02` under `mechanical` returns water heater
+drain checks. A residential search can find the same document without
+applying those mechanical checks. An empty list says nothing about
+whether a requirement applies. To regenerate the index from the matching agency list
 cache, run `python3 tools/building_supplements.py --write`.
 
 The offline `buildingInventory` action returns the [edition list](audit/building-editions.csv),

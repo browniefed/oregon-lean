@@ -40,6 +40,23 @@ the [OSSC errata](https://www.oregon.gov/bcd/codes-stand/Documents/25ossc-errata
 before selecting editions for existing buildings. Record the title, edition,
 printing or revision date, source, and scope of authorized use alongside each file.
 
+## Reviewed Oregon interpretations
+
+The [supplement register](../../audit/building-supplements.csv) identifies
+the public agency documents. The following checks retain the document
+hash and page. Verify the interpretation's continued applicability and the
+integrated provisions for the permit edition.
+
+* [16-01, rooftop equipment](https://www.oregon.gov/bcd/codes-stand/Documents/interp-16-01-permitrooftopmech.pdf)
+  informs the [replacement checks](README.md#rooftop-equipment-replacement).
+  Review OSSC Chapter 34 and the applicable alteration method, curb details,
+  support loads and structural documentation. The checks leave the permit
+  decision open.
+* [23-02, condensate](https://www.oregon.gov/bcd/codes-stand/Documents/interp-23-02-heatpumpwaterheater.pdf)
+  informs the [water heater checks](README.md#heat-pump-water-heater-condensate).
+  Compare OMSC §§304.1 and 307.2.1–2 with the installed product instructions.
+  Confirm the applicable residential cross-reference separately.
+
 ## Local structural options
 
 The [2025 OSSC Appendix Q sheet](https://www.oregon.gov/bcd/codes-stand/Documents/25ossc-appq.pdf)

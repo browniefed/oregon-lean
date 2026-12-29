@@ -254,14 +254,23 @@ Verify the issuer, jurisdiction and edition before using it.
 
 - [x] **B1 · Experimental pilot.** [Plan and reproduction](Oregon/Building/README.md).
   Seven numerical conditions, two IFC depth checks and StructLean graph access.
-- [ ] **B2 · Review sources.** Start with the final NFPA 70 table for
-  110.26(A)(1). Record independent review and the applicable edition basis for
-  each [check](audit/building-checks.csv). Verify the fire and plumbing sources
-  against their integrated codes before expanding scope.
+- [ ] **B2 · Review sources.** Compare the [NEC working-space findings](audit/nec-2026-working-space.csv)
+  against a second copy, including printing, corrections and Oregon changes.
+  Follow the [source checklist](Oregon/Building/SOURCES.md) for the missing
+  integrated books and referenced standards. Record independent review and
+  the applicable edition basis for each [check](audit/building-checks.csv).
 - [ ] **B3 · Validate IFC evidence.** Compare a coordinated real export with
-  independent measurements, then cover width, height, door swing, floor level,
+  independent measurements. Check width, height, door swing, standing surfaces,
   openings, special equipment, alternate methods and federated models.
-  Extend the other five checks to IFC where their inputs can be established.
+  Distinguish dimensions computed from geometry from inspection assertions.
+- [x] **B4 · Exercise the registered checks.** The [IFC audit](audit/building-ifc.csv)
+  runs the registered selectors on synthetic examples and checks both public
+  exports. Keep the audit current as rules are added.
+- [ ] **B5 · Account for the remainder of each code.** Reconcile every adopted
+  chapter, amendment, table, exception and incorporated reference with the
+  [edition inventory](audit/building-editions.csv). Track unsupported branches
+  and evidence that requires inspection. A passing synthetic example cannot
+  establish that the underlying provision is completely covered.
 
 ## 4. Establish which edition applied
 

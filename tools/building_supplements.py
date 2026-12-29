@@ -85,9 +85,11 @@ def build(cache=CACHE):
                 "topic": topic,
                 "url": url,
                 "sha256": hashes.get(url, "") if url else "",
-                "rescinded": "yes"
-                if number.startswith("R ") or topic.lower().startswith("rescinded")
-                else "",
+                "rescinded": (
+                    "yes"
+                    if number.startswith("R ") or topic.lower().startswith("rescinded")
+                    else ""
+                ),
             }
         )
     return out.getvalue()
@@ -126,6 +128,32 @@ def entries():
     return result
 
 
+def attach_checks(records, discipline):
+    """Join the specific archived document, never just a repeated citation."""
+    by_source = {}
+    with (ROOT / "audit/building-checks.csv").open(newline="", encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            if r["status"] != "experimental" or (
+                discipline and r["discipline"] != discipline
+            ):
+                continue
+            key = (r["source"].partition("#")[0], r["sha256"])
+            by_source.setdefault(key, []).append(
+                {
+                    k: r[k]
+                    for k in ("rule", "discipline", "edition", "provision", "source")
+                }
+            )
+    for record in records:
+        record["experimentalChecks"] = []
+        if record["rescinded"] or record["document"] != "hashed":
+            continue
+        linked = by_source.get((record["url"], record["sha256"]), [])
+        record["experimentalChecks"] = [
+            r for r in linked if r["discipline"] in record["disciplines"]
+        ]
+
+
 def matches(entry, terms):
     text = " ".join(
         [entry["citation"], entry["topic"]] + entry["programs"] + entry["disciplines"]
@@ -147,6 +175,7 @@ def supplements(request):
     terms = (search or "").lower().split()
     if terms:
         records = [e for e in records if matches(e, terms)]
+    attach_checks(records, discipline)
     programs = Counter(p for e in records for p in e["programs"])
     result = {
         "status": "reviewOnly",
