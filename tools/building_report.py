@@ -363,6 +363,10 @@ ADVICE = {
     "liftRecallDetector": "Use smoke detection or document why local conditions call for a different automatic detector.",
     "liftRecallInstallation": "Correct the installation findings and repeat the applicable fire alarm standard review.",
     "liftRecallOutdoorOperation": "Correct the controls and repeat the recall test for the outdoor lobby devices.",
+    "recallControlOmission": "Recheck eligibility, witness both fault responses and review a control unit design if the exception is unavailable.",
+    "recallControlPlacement": "Relocate restricted alarm equipment and wiring or obtain review of the specific division approval.",
+    "recallControlSeparate": "Verify the existing system limitations and isolate the eligible devices or review a different supervision design.",
+    "recallControlAnnunciator": "Relocate the affected annunciator and verify visibility and audibility at its new location.",
     "homeOutdoorSupport": "Provide a suitable foundation or pad. Verify grade clearance, support capacity and installation instructions.",
     "homeOutdoorAttachment": "Check the installed model and revision, then correct the support and fastening to match its installation instructions.",
     "hpwhInstructions": "Correct the drain installation against the instructions for the installed water heater.",
@@ -1200,6 +1204,10 @@ ISSUE = {
     "liftRecallDetector": "The environment does not justify the alternative detector selection.",
     "liftRecallInstallation": "The installation review identifies a recall detector deficiency.",
     "liftRecallOutdoorOperation": "The installed outdoor lobby detector failed the recall operation check.",
+    "recallControlOmission": "The control unit omission claim fails a location, building panel or fault response criterion.",
+    "recallControlPlacement": "The reviewed machine room or control space contains restricted alarm equipment or wiring.",
+    "recallControlSeparate": "The claim for a separate unit does not meet the existing system criteria.",
+    "recallControlAnnunciator": "Visibility or audibility is inadequate at a reviewed annunciator.",
     "homeOutdoorSupport": "The inspected outdoor equipment lacks a supporting foundation or pad.",
     "homeOutdoorAttachment": "The inspected installation lacks the required support or fastening.",
     "hpwhInstructions": "The general condensate installation differs from the reviewed instructions.",
@@ -2739,6 +2747,9 @@ def explain(finding, item, sources, facts):
     elif "liftRecall" in spec:
         result["why"] = finding["reason"]
         result.update(spec["liftRecall"])
+    elif "recallControl" in spec:
+        result["why"] = finding["reason"]
+        result.update(spec["recallControl"])
     elif rule in ("homeOutdoorSupport", "homeOutdoorAttachment"):
         result["why"] = finding["reason"]
     elif rule in (

@@ -126,7 +126,11 @@ class Specialty(unittest.TestCase):
             locate("2.27.3.2.1")["rules"],
             ["liftRecallLocation", "liftRecallDetector", "liftRecallInstallation"],
         )
-        self.assertEqual(locate("2.27.3.2.8")["rules"], ["liftRecallOutdoorOperation"])
+        self.assertEqual(
+            locate("2.27.3.2.8")["rules"],
+            ["liftRecallOutdoorOperation", "recallControlOmission", "recallControlPlacement",
+             "recallControlSeparate", "recallControlAnnunciator"],
+        )
         for identifier in ("4.3", "5.9", "5.11"):
             self.assertEqual(locate(identifier)["scope"], "not-adopted")
         for identifier, rule in [

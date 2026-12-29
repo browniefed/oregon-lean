@@ -363,6 +363,7 @@ plumbing-safety26.json,IfcPipeSegment,NOTDEFINED,OregonPlumbingSafety,,plumbingS
 plumbing-safety26.json,IfcTank,NOTDEFINED,OregonPlumbingSafety,,plumbingSafetyReviews,tankControlGap tankLowerStrap tankPan tankPanDepth tankPanDrain tankPanSize tankRestraint tankUpperStrap
 r3-expansion.json,IfcBuilding,,OregonR3Expansion,,r3ExpansionReviews,r3Alarms r3Conversion r3Dwellings r3EnergyBasis r3EnergyMeasure r3Escape r3Exterior r3FloorLoad r3Height r3Horizontal r3Multifamily r3Occupancy r3Partitions r3Prescriptive r3Residence r3Roof r3SameLot r3SharedArea r3SharedLoad r3Stories r3TotalArea
 ramps.json,IfcRampFlight,STRAIGHT,,,adaRamps,adaRampCross adaRampRise adaRampSlope
+recall-control.json,IfcTransportElement,ELEVATOR,OregonRecallControl,,recallControlReviews,recallControlAnnunciator recallControlOmission recallControlPlacement recallControlSeparate
 receptacle-geometry.json,IfcSpace,USERDEFINED,,,receptacleGeometry,receptacleAlcove receptacleHallway receptacleHeight receptacleOutdoor
 receptacle26.json,IfcFan,NOTDEFINED,OregonReceptacle,,receptacleReviews,receptacleHvac
 receptacle26.json,IfcSpace,SPACE,OregonReceptacle,,receptacleReviews,receptacleAlcove receptacleHallway receptacleHeight receptacleOutdoor

@@ -1008,6 +1008,10 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | liftRecallDetector | 2024 Oregon Elevator Specialty Code | Elevator recall detector selection | determination |
 | liftRecallInstallation | 2024 Oregon Elevator Specialty Code | Elevator recall installation review | determination |
 | liftRecallOutdoorOperation | 2024 Oregon Elevator Specialty Code | Outdoor lobby elevator recall operation | determination |
+| recallControlOmission | 2024 Oregon Elevator Specialty Code | Recall control unit omission claim | determination |
+| recallControlPlacement | 2024 Oregon Elevator Specialty Code | Elevator fire alarm component locations | determination |
+| recallControlSeparate | 2024 Oregon Elevator Specialty Code | Separate recall unit exception claim | determination |
+| recallControlAnnunciator | 2024 Oregon Elevator Specialty Code | Elevator recall annunciator placement | determination |
 | homeOutdoorSupport | 2023 ORSC | Support for independent outdoor ground-supported equipment | determination |
 | homeOutdoorAttachment | 2023 ORSC | Attachment required by the manufacturer | determination |
 | hpwhInstructions | 2025 OMSC | Heat pump water heater drain installation instructions | determination |

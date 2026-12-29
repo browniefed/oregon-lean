@@ -4596,6 +4596,39 @@ INSPECTION_PROFILES = {
             (),
         ),
     ],
+    "recallControl": [
+        (
+            (
+                "IfcTransportElement",
+            ),
+            "OregonRecallControl",
+            (
+                "recallControlOmission",
+                "recallControlPlacement",
+                "recallControlSeparate",
+                "recallControlAnnunciator",
+            ),
+            (
+                "AppealOrAlternate",
+                "PhaseOneRecall",
+                "OmissionClaimed",
+                "BuildingAlarmPanel",
+                "DefaultsOnDeviceFault",
+                "DefaultsOnCircuitFault",
+                "RestrictedSpacesSurveyed",
+                "BcdApproval",
+                "SeparateClaimed",
+                "ExistingBuilding",
+                "ExistingAlarmSystem",
+                "SupervisionUnavailable",
+                "RecallOnlyDevices",
+                "ReadilyVisible",
+                "ReadilyAudible",
+            ),
+            (),
+            (),
+        ),
+    ],
     "outdoorSupport": [
         (
             ("IfcCondenser", "IfcUnitaryEquipment", "IfcChiller"),
@@ -5882,6 +5915,18 @@ def profile_records(entries, products, confirmed, key, surveyed_boxes=None):
                     from lift_recall_ifc import lift_recall
 
                 record.update(lift_recall(product, a, trace))
+            if key == "recallControl":
+                if __package__:
+                    from .recall_control_ifc import recall_control
+                else:
+                    from recall_control_ifc import recall_control
+
+                record.update(recall_control(product, a, trace))
+                require(
+                    record.get("buildingAlarmPanel") is not False
+                    or all(item["role"] != "panel" for item in trace["components"]),
+                    "reconcile the building alarm panel review with the circuit inventory",
+                )
             if key == "wiringSupport":
                 if __package__:
                     from .wiring_support_ifc import supports

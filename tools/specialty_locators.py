@@ -190,7 +190,7 @@ def catalog(selected, rules, sources, index, topics, checks=()):
                     )
                     or (
                         provision == "Table 2-L 2.27.3.2.8"
-                        and c["provision"] == provision + "(a)"
+                        and c["provision"] in {provision + f"({ch})" for ch in "abcde"}
                     )
                     or (
                         provision == "Table 2-L 5.4.16"

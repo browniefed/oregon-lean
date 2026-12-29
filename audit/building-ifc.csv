@@ -214,6 +214,10 @@ elevator,liftRoomLighting,lift-room.json,lift-room.json,,,
 elevator,liftRoomMaterials,lift-room.json,lift-room.json,,,
 elevator,liftRoomSecurity,lift-room.json,lift-room.json,,,
 elevator,liftRoomSign,lift-room.json,lift-room.json,,,
+elevator,recallControlAnnunciator,recall-control.json,recall-control.json,,,recall-control.json
+elevator,recallControlOmission,recall-control.json,recall-control.json,,,recall-control.json
+elevator,recallControlPlacement,recall-control.json,recall-control.json,,,
+elevator,recallControlSeparate,recall-control.json,recall-control.json,,,recall-control.json
 energy,barrierReview,extra/inspected-air-barrier.json,extra/barrier-and-renewables.json extra/renewable-review.json extra/small-new-building.json,,,energy-forms.json extra/leakage-boundary.json extra/leaky-envelope-test.json extra/sealed-envelope-retest.json
 energy,blowerPath,energy-forms.json extra/barrier-and-renewables.json extra/inspected-air-barrier.json extra/leakage-boundary.json extra/leaky-envelope-test.json extra/sealed-envelope-retest.json,extra/small-new-building.json,,,extra/renewable-review.json
 energy,blowerProvider,energy-forms.json extra/barrier-and-renewables.json extra/inspected-air-barrier.json extra/leakage-boundary.json extra/renewable-review.json extra/sealed-envelope-retest.json extra/small-new-building.json,extra/leaky-envelope-test.json,,,

@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "sha256": "4c107718249b12331272fa95fe2dabc983c4dd24d34f53e9a0c43fb16183d494",
+  "coverageConfirmed": true,
+  "recallControlReviews": {
+    "0000000000000000000024": {
+      "edition": "2024 Oregon Elevator Specialty Code",
+      "recordRef": "PRIVATE-CIRCUIT-24",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "group": "0000000000000000000031",
+      "components": [
+        {
+          "id": "0000000000000000000027",
+          "role": "detector"
+        },
+        {
+          "id": "0000000000000000000028",
+          "role": "interfaceRelay"
+        }
+      ],
+      "componentsConfirmed": true
+    },
+    "0000000000000000000048": {
+      "edition": "2024 Oregon Elevator Specialty Code",
+      "recordRef": "PRIVATE-CIRCUIT-48",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "group": "0000000000000000000056",
+      "components": [
+        {
+          "id": "0000000000000000000051",
+          "role": "detector"
+        },
+        {
+          "id": "0000000000000000000052",
+          "role": "interfaceRelay"
+        },
+        {
+          "id": "0000000000000000000053",
+          "role": "wiring"
+        }
+      ],
+      "componentsConfirmed": true
+    },
+    "0000000000000000000073": {
+      "edition": "2024 Oregon Elevator Specialty Code",
+      "recordRef": "PRIVATE-CIRCUIT-73",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "group": "0000000000000000000087",
+      "components": [
+        {
+          "id": "0000000000000000000076",
+          "role": "detector"
+        },
+        {
+          "id": "0000000000000000000079",
+          "role": "interfacePanel"
+        },
+        {
+          "id": "0000000000000000000082",
+          "role": "separateUnit"
+        },
+        {
+          "id": "0000000000000000000083",
+          "role": "panel"
+        },
+        {
+          "id": "0000000000000000000084",
+          "role": "annunciator"
+        }
+      ],
+      "componentsConfirmed": true
+    },
+    "0000000000000000000108": {
+      "edition": "2024 Oregon Elevator Specialty Code",
+      "recordRef": "PRIVATE-CIRCUIT-108",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "group": "0000000000000000000121",
+      "components": [
+        {
+          "id": "0000000000000000000111",
+          "role": "detector"
+        },
+        {
+          "id": "0000000000000000000114",
+          "role": "annunciator"
+        },
+        {
+          "id": "0000000000000000000117",
+          "role": "separateUnit"
+        },
+        {
+          "id": "0000000000000000000118",
+          "role": "panel"
+        }
+      ],
+      "componentsConfirmed": true
+    }
+  }
+}

@@ -839,5 +839,7 @@ reviews against Oregon OSHA and §2.7.3.3.4 respectively.
 §2.27.3.2.1 covers Phase I detector locations, selection and the referral
 to NFPA 72. The outdoor lobby qualification and operation check come from
 [page 3](https://www.oregon.gov/bcd/codes-stand/Documents/24elevcode-table-2L-2024Jan.pdf#page=3)
-§2.27.3.2.8(a). Control units, wiring, existing systems and annunciator
-checks in paragraphs (b) through (e) remain separate review items.
+§2.27.3.2.8(a). The same page supports the exception and location checks
+in [RecallControl](RecallControl.lean) under paragraphs (b) through (e).
+Verify fault operation, approved alternatives, the complete equipment
+inventory and the unamended base standards separately.
