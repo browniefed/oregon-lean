@@ -4,6 +4,18 @@ import csv
 from pathlib import Path
 
 ADVICE = {
+    "thermalVolume26": "Reconcile affiliate counts or use a different testing and labeling route.",
+    "thermalSunroom26": "Check the attachment, story count and exterior glazing areas before choosing the compliance path.",
+    "thermalFeature26": "Check the heated floor and feature glazing totals or provide the applicable labels.",
+    "thermalSkyShare26": "Verify the glazing schedule or document another rating route.",
+    "thermalTesting26": "Obtain the applicable product rating, certification and label for the installed assembly.",
+    "thermalSkyBuild26": "Verify frame construction, pane spacing and glazing material or select a different rating path.",
+    "thermalSkyDefault26": "Correct the default rating in the energy schedule and reconcile the product label.",
+    "thermalWindowLabel26": "Verify components, rating, production number and certification and keep the label in place through inspection.",
+    "thermalSkyLabel26": "Correct the notices, date, legend size and product identification on the special label.",
+    "thermalSunLabel26": "Provide a single complete label with the surface descriptions, ratings, certification and production number.",
+    "thermalSkyCalculated26": "Verify the components, calculated rating designation and production number before inspection.",
+    "thermalDistribution26": "Verify the division label design and agency-authorized seller and reconcile the lot quantity.",
     "rtuWeight": "Verify the operating weights and select lighter equipment or submit a structural review.",
     "rtuDimensions": "Compare each reported axis and select a closer match or submit the change for structural review.",
     "rtuSupport": "Document the framing changes and seek structural review before relying on the replacement exception.",
@@ -460,6 +472,18 @@ ADVICE = {
 # Written for a recipient who can consult the cited edition separately.
 # No interpolation of measurements, private reasons, limits or source excerpts.
 ISSUE = {
+    "thermalVolume26": "The installation count exceeds the low-volume definition for the selected class.",
+    "thermalSunroom26": "The structure or glazing share falls outside the sunroom definition.",
+    "thermalFeature26": "The feature glazing exceeds the area allowance for this exception.",
+    "thermalSkyShare26": "Skylights account for too much of the glazing for this testing exception.",
+    "thermalTesting26": "The ordinary rating method, certification or label was deficient.",
+    "thermalSkyBuild26": "The frame or glazing configuration falls outside this testing exception.",
+    "thermalSkyDefault26": "The assigned rating differs from the default for this construction route.",
+    "thermalWindowLabel26": "The recorded product label or production number does not meet the selected conditions.",
+    "thermalSkyLabel26": "The special skylight label has a deficient field, production number or legend height.",
+    "thermalSunLabel26": "The label or its coverage of the glazed surfaces is deficient.",
+    "thermalSkyCalculated26": "The calculated label lacks a required detail or has an invalid production number.",
+    "thermalDistribution26": "The label source, authorization or lot quantity does not meet the distribution conditions.",
     "rtuWeight": "The weight increase exceeds the replacement allowance.",
     "rtuDimensions": "A replacement dimension changes too much for this exception.",
     "rtuSupport": "The supporting structure or framing of an opening changes.",
@@ -1731,6 +1755,22 @@ def explain(finding, item, sources, facts):
     ):
         result["why"] = failure_reason(rule, spec) if failed else finding["reason"]
         result.update(spec["rooftopReplacement"])
+    elif rule in (
+        "thermalVolume26",
+        "thermalSunroom26",
+        "thermalFeature26",
+        "thermalSkyShare26",
+        "thermalTesting26",
+        "thermalSkyBuild26",
+        "thermalSkyDefault26",
+        "thermalWindowLabel26",
+        "thermalSkyLabel26",
+        "thermalSunLabel26",
+        "thermalSkyCalculated26",
+        "thermalDistribution26",
+    ):
+        result["why"] = failure_reason(rule, spec) if failed else finding["reason"]
+        result.update(spec["thermalProduct"])
     elif rule in (
         "mdDuctListing",
         "mdDuctInsulation",

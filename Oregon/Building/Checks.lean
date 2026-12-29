@@ -44,6 +44,7 @@ import Oregon.Building.AccessibleBasin
 import Oregon.Building.AccessibleUrinal
 import Oregon.Building.HeatPumpDrain
 import Oregon.Building.RooftopReplacement
+import Oregon.Building.ThermalProduct
 import Oregon.Building.ManufacturedDuct
 import Oregon.Building.Parking
 import Oregon.Building.MechanicalRecord
@@ -118,6 +119,7 @@ inductive Rule where
   | adaUrinalHeight | adaUrinalDepth | adaUrinalFloor | adaUrinalControls
   | hpwhInstructions | hpwhDisposal | hpwhFreeze | hpwhOutlet | hpwhCold
   | rtuWeight | rtuDimensions | rtuSupport | rtuPosition | rtuCurb | rtuDocuments
+  | thermalVolume26 | thermalSunroom26 | thermalFeature26 | thermalSkyShare26 | thermalTesting26 | thermalSkyBuild26 | thermalSkyDefault26 | thermalWindowLabel26 | thermalSkyLabel26 | thermalSunLabel26 | thermalSkyCalculated26 | thermalDistribution26
   | mdDuctListing | mdDuctInsulation | mdDuctVapor | mdDuctBore | mdDuctGap | mdDuctSupport | mdDuctCondition
   | elevatorPath | elevatorAccess | elevatorDrains
   | boilerSides | boilerTop
@@ -1014,6 +1016,42 @@ def spec : Rule → Spec
   | .rtuDocuments => ⟨"2025 OSSC", "BCD interpretation 16-01 conditions 3 and 7, OSSC chapter 34",
     "Application documentation for the rooftop replacement",
     "Review mechanical and other permit requirements separately.", "determination", 1, false⟩
+  | .thermalVolume26 => ⟨"2026 ORSC", "N1112.1",
+    "Oregon annual installation count for the selected product class",
+    "Verify the manufacturer group, calendar year and complete product inventory.", "determination", 1, false⟩
+  | .thermalSunroom26 => ⟨"2026 ORSC", "N1112.1",
+    "Attached single-story sunroom classification and glazing share",
+    "Verify the attachment, exterior walls and roof areas.", "determination", 1, false⟩
+  | .thermalFeature26 => ⟨"2026 ORSC", "N1115.1 and N1104.4.1",
+    "Small decorative glazing label exception",
+    "Resolve feature classification, heated area and other disclosures independently.", "determination", 1, false⟩
+  | .thermalSkyShare26 => ⟨"2026 ORSC", "N1114.2 item 4",
+    "Residential skylight share for testing exception",
+    "Confirm total glazing and check calculated labels separately.", "determination", 1, false⟩
+  | .thermalTesting26 => ⟨"2026 ORSC", "N1114.1",
+    "Ordinary manufactured product thermal rating and certification",
+    "Resolve testing exceptions and separate disclosure obligations independently.", "determination", 1, false⟩
+  | .thermalSkyBuild26 => ⟨"2026 ORSC", "N1114.2 item 5",
+    "Skylight frame and glazing configuration for testing exception",
+    "Check notices, area restrictions and alternate routes independently.", "determination", 1, false⟩
+  | .thermalSkyDefault26 => ⟨"2026 ORSC", "N1114.2.1 item 6",
+    "Assigned default rating under the skylight construction exception",
+    "Verify route applicability and label requirements separately.", "determination", 1, false⟩
+  | .thermalWindowLabel26 => ⟨"2026 ORSC", "N1115.2.1",
+    "Low-volume product label details and retention",
+    "Confirm low-volume eligibility and resolve handwriting questions independently.", "determination", 1, false⟩
+  | .thermalSkyLabel26 => ⟨"2026 ORSC", "N1115.3",
+    "Special skylight label content and legend height",
+    "Check construction eligibility and actual area separately from label content.", "determination", 1, false⟩
+  | .thermalSunLabel26 => ⟨"2026 ORSC", "N1115.4",
+    "Selected sunroom label and complete surface schedule",
+    "The requirements continue on page 30. Resolve route eligibility and rating tables independently.", "determination", 1, false⟩
+  | .thermalSkyCalculated26 => ⟨"2026 ORSC", "N1115.5",
+    "Calculated skylight label for the glazing share route",
+    "Confirm the testing exception and independently verify the assigned rating.", "determination", 1, false⟩
+  | .thermalDistribution26 => ⟨"2026 ORSC", "N1115.7",
+    "Division label design, seller authorization and lot size",
+    "Verify product type, manufacturer, sales lot and calendar year independently.", "determination", 1, false⟩
   | .mdDuctListing => ⟨"2010 OMDISC", "8-5.2",
     "Underfloor HVAC duct product listing",
     "Check the exact model and listing scope independently.", "determination", 1, false⟩
@@ -1702,6 +1740,7 @@ structure Facts where
   accessibleUrinalReview : Option AccessibleUrinal.Record := none
   heatPumpDrainReview : Option HeatPumpDrain.Record := none
   rooftopReplacementReview : Option RooftopReplacement.Record := none
+  thermalProductReview : Option ThermalProduct.Record := none
   manufacturedDuctReview : Option ManufacturedDuct.Record := none
   homeLightReview : Option HomeLight.Record := none
   heatMeasureReview : Option HeatMeasure.Record := none
@@ -2576,6 +2615,28 @@ def rooftopReplacementResult (f : Facts) : Option Equipment.Finding := do
 def rooftopReplacementFacts (f : Facts) : Facts :=
   if f.rule.rooftopReplacementKind.isNone then f
   else { f with measured := (rooftopReplacementResult f).bind Equipment.Finding.value, uncertainty := some 0 }
+
+def Rule.thermalProductKind : Rule → Option ThermalProduct.Check
+  | .thermalVolume26 => some .volume
+  | .thermalSunroom26 => some .sunroom
+  | .thermalFeature26 => some .smallArea
+  | .thermalSkyShare26 => some .skyShare
+  | .thermalTesting26 => some .tested
+  | .thermalSkyBuild26 => some .skyBuild
+  | .thermalSkyDefault26 => some .skyDefault
+  | .thermalWindowLabel26 => some .windowLabel
+  | .thermalSkyLabel26 => some .skyLabel
+  | .thermalSunLabel26 => some .sunLabel
+  | .thermalSkyCalculated26 => some .calculatedLabel
+  | .thermalDistribution26 => some .distribution
+  | _ => none
+
+def thermalProductResult (f : Facts) : Option Equipment.Finding := do
+  ThermalProduct.evaluate (← f.rule.thermalProductKind) (← f.thermalProductReview)
+
+def thermalProductFacts (f : Facts) : Facts :=
+  if f.rule.thermalProductKind.isNone then f
+  else { f with measured := (thermalProductResult f).bind Equipment.Finding.value, uncertainty := some 0 }
 
 def Rule.manufacturedDuctKind : Rule → Option ManufacturedDuct.Check
   | .mdDuctListing => some .listed
@@ -4186,6 +4247,19 @@ def rooftopReplacementStop (f : Facts) : Option (Stop × String) := Id.run do
       return some (.review, "Use the determination derived from the rooftop replacement evidence.")
     return none
 
+def thermalProductStop (f : Facts) : Option (Stop × String) := Id.run do
+  if f.rule.thermalProductKind.isNone then return none
+  if f.coverageConfirmed != some true then
+    return some (.missing, "Verify the complete fenestration product survey.")
+  match thermalProductResult f with
+  | none => return some (.missing, "Complete the fenestration product record for this check.")
+  | some (.outside reason) => return some (.outside, reason)
+  | some (.review reason) => return some (.review, reason)
+  | some result =>
+    if result.value != f.measured || f.uncertainty != some 0 then
+      return some (.review, "Use the determination derived from the fenestration product evidence.")
+    return none
+
 def manufacturedDuctStop (f : Facts) : Option (Stop × String) := Id.run do
   if f.rule.manufacturedDuctKind.isNone then return none
   if f.coverageConfirmed != some true then
@@ -4835,6 +4909,7 @@ def preflight (f : Facts) : Option (Stop × String) :=
   else if (accessibleUrinalStop f).isSome then accessibleUrinalStop f
   else if (heatPumpDrainStop f).isSome then heatPumpDrainStop f
   else if (rooftopReplacementStop f).isSome then rooftopReplacementStop f
+  else if (thermalProductStop f).isSome then thermalProductStop f
   else if (manufacturedDuctStop f).isSome then manufacturedDuctStop f
   else if (homeLightStop f).isSome then homeLightStop f
   else if (heatMeasureStop f).isSome then heatMeasureStop f
@@ -5016,6 +5091,7 @@ def report (facts : Array Facts) : Except String Json := do
     let f := accessibleUrinalFacts f
     let f := heatPumpDrainFacts f
     let f := rooftopReplacementFacts f
+    let f := thermalProductFacts f
     let f := manufacturedDuctFacts f
     let f := homeLightFacts f
     let f := heatMeasureFacts f
@@ -5079,6 +5155,8 @@ def report (facts : Array Facts) : Except String Json := do
       ((heatPumpDrainResult f).map Equipment.Finding.reason).getD reason
     else if f.rule.rooftopReplacementKind.isSome && (status == conditionMet || status == conditionFailed) then
       ((rooftopReplacementResult f).map Equipment.Finding.reason).getD reason
+    else if f.rule.thermalProductKind.isSome && (status == conditionMet || status == conditionFailed) then
+      ((thermalProductResult f).map Equipment.Finding.reason).getD reason
     else if f.rule.manufacturedDuctKind.isSome && (status == conditionMet || status == conditionFailed) then
       ((manufacturedDuctResult f).map Equipment.Finding.reason).getD reason
     else if f.rule.homeLightKind.isSome && (status == conditionMet || status == conditionFailed) then
@@ -5121,7 +5199,7 @@ def report (facts : Array Facts) : Except String Json := do
     let hideSurvey := (f.rule.boilerCheck || f.rule == Rule.elevatorPath || f.rule == Rule.elevatorAccess ||
       f.rule == Rule.elevatorDrains || f.rule.pipeCheck || f.rule.accessBase == Rule.applianceService || f.rule.elevation ||
       f.rule.pitCheck || f.rule.guardCheck || f.rule.hydrogenCheck || f.rule.recordCheck ||
-      f.rule.refrigerantKind.isSome || f.rule.ductKind.isSome || f.rule.residentialFanKind.isSome || f.rule.climateKind.isSome || f.rule.splitKind.isSome || f.rule.pipeInsulationKind.isSome || f.rule.rampKind.isSome || f.rule.elevatorPitKind.isSome || f.rule.adaDoorKind.isSome || f.rule.fixtureSettingKind.isSome || f.rule.liftDisconnectKind.isSome || f.rule.liftPowerKind.isSome || f.rule.energyRatingKind.isSome || f.rule.fenestrationKind.isSome || f.rule.supplementalHeatKind.isSome || f.rule.airBarrierKind.isSome || f.rule.simulationKind.isSome || f.rule.envelopeOpeningsKind.isSome || f.rule.insulationKind.isSome || f.rule.fixtureEfficiencyKind.isSome || f.rule.roomAccessoryKind.isSome || f.rule.accessibleToiletKind.isSome || f.rule.accessibleBasinKind.isSome || f.rule.accessibleUrinalKind.isSome || f.rule.heatPumpDrainKind.isSome || f.rule.rooftopReplacementKind.isSome || f.rule.manufacturedDuctKind.isSome || f.rule.homeLightKind.isSome || f.rule.heatMeasureKind.isSome || f.rule.showerKind.isSome || f.rule.energyFormKind.isSome || f.rule.energyProjectKind.isSome || f.rule.lightingKind.isSome || f.rule.energySystemKind.isSome || f.rule.energyHVACKind.isSome || f.rule.garageKind.isSome || f.rule.repairCheck || f.rule.interfaceKind.isSome || f.rule.serviceAccess || f.rule.installationCheck || f.rule.locationCheck || f.rule.structureCheck || f.rule.equipmentCheck || f.rule.exitDevice || f.rule.lightRecord || f.rule.adaBay || f.rule.adaCountCheck) && (gate f).isSome
+      f.rule.refrigerantKind.isSome || f.rule.ductKind.isSome || f.rule.residentialFanKind.isSome || f.rule.climateKind.isSome || f.rule.splitKind.isSome || f.rule.pipeInsulationKind.isSome || f.rule.rampKind.isSome || f.rule.elevatorPitKind.isSome || f.rule.adaDoorKind.isSome || f.rule.fixtureSettingKind.isSome || f.rule.liftDisconnectKind.isSome || f.rule.liftPowerKind.isSome || f.rule.energyRatingKind.isSome || f.rule.fenestrationKind.isSome || f.rule.supplementalHeatKind.isSome || f.rule.airBarrierKind.isSome || f.rule.simulationKind.isSome || f.rule.envelopeOpeningsKind.isSome || f.rule.insulationKind.isSome || f.rule.fixtureEfficiencyKind.isSome || f.rule.roomAccessoryKind.isSome || f.rule.accessibleToiletKind.isSome || f.rule.accessibleBasinKind.isSome || f.rule.accessibleUrinalKind.isSome || f.rule.heatPumpDrainKind.isSome || f.rule.rooftopReplacementKind.isSome || f.rule.thermalProductKind.isSome || f.rule.manufacturedDuctKind.isSome || f.rule.homeLightKind.isSome || f.rule.heatMeasureKind.isSome || f.rule.showerKind.isSome || f.rule.energyFormKind.isSome || f.rule.energyProjectKind.isSome || f.rule.lightingKind.isSome || f.rule.energySystemKind.isSome || f.rule.energyHVACKind.isSome || f.rule.garageKind.isSome || f.rule.repairCheck || f.rule.interfaceKind.isSome || f.rule.serviceAccess || f.rule.installationCheck || f.rule.locationCheck || f.rule.structureCheck || f.rule.equipmentCheck || f.rule.exitDevice || f.rule.lightRecord || f.rule.adaBay || f.rule.adaCountCheck) && (gate f).isSome
     let metadata := if hideSurvey || ((f.rule.protection || f.rule.loftCheck || f.rule.pdxFire || f.rule.grade || f.rule == Rule.escapeOpenings) && (gate f).isSome) ||
         (cleanoutStop f).isSome || (f.rule.limited && (specialSpaceStop f).isSome) ||
         (f.rule == Rule.dedicatedHeight && (dedicatedStop f).isSome) ||
@@ -5286,6 +5364,12 @@ def report (facts : Array Facts) : Except String Json := do
       | some k, some r =>
         if status == conditionMet || status == conditionFailed then
           metadata.setObjVal! "rooftopReplacement" (RooftopReplacement.metrics k r)
+        else metadata
+      | _, _ => metadata
+    let metadata := match f.rule.thermalProductKind, f.thermalProductReview with
+      | some k, some r =>
+        if status == conditionMet || status == conditionFailed then
+          metadata.setObjVal! "thermalProduct" (ThermalProduct.metrics k r)
         else metadata
       | _, _ => metadata
     let metadata := match f.rule.manufacturedDuctKind, f.manufacturedDuctReview with

@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 462 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 474 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and [IFC examples for each registered check](#ifc-examples-by-rule). | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -149,8 +149,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-88 stored models with 99 manifests and 117 generated models. Each of the
-462 rules reaches at least one `conditionMet` or `conditionFailed`
+89 stored models with 100 manifests and 117 generated models. Each of the
+474 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad` and `liftPowerOpening`. For those two,
 the contrary examples require review. See `gravity_never_failed` in
@@ -2218,6 +2218,43 @@ For [moisture control](https://www.oregon.gov/bcd/codes-stand/Documents/26orsc-c
 record the independent R305 finding and Chapter 4 ground cover inspection.
 This also covers insulation installations in existing crawl spaces within
 the selected path. An unverified inspection cannot establish a pass.
+
+#### 2026 window, door, skylight and sunroom records
+
+The [IFC product examples](../../tools/fixtures/building/thermal-product26.ifc)
+and [manifest](../../tools/fixtures/building/thermal-product26.json) use
+`OregonThermalProduct` with a reviewed `thermalProductReviews` entry and
+explicit `checks` for each GlobalId. Select a window or skylight with a
+matching IfcWindow type, a confirmed glazed IfcDoor, or an IfcBuilding
+representing the sunroom. These are inspection records. Confirm the
+product class and any exemption independently of the IFC type.
+
+For [Chapter 11](https://www.oregon.gov/bcd/codes-stand/Documents/26orsc-ch11.pdf#page=24),
+use the project's selected edition. N1114 checks require new work or an
+addition. Test volume, classification, exception eligibility, default
+assignment, labeling and distribution separately. A failed eligibility
+condition rules out that option only. It does not establish a code
+violation. A label check covers the fields of a selected route and does
+not certify eligibility, the approved design or compliance with other laws.
+
+* Record each area total in square millimetres with its absolute error.
+  `AreaBasis` must distinguish the structure's own glazing (`sunroomGlazing`),
+  the complete feature schedule (`allFeatures`) and building-wide skylights
+  (`allSkylights`). Use gross exterior walls plus roof, heated floor and
+  all building glazing respectively as denominators. One record cannot
+  substitute a single product area for these totals.
+* `ProductionBasisConfirmed` covers Oregon installations in a calendar year
+  for one product class across commonly controlled companies. Confirm
+  N1114.2 skylight coverage separately. `SalesBasisConfirmed` covers one
+  label lot for a single manufacturer, type and year. Review cumulative
+  sales separately. Commercial counts and label numbers stay private.
+* Select `lowVolume`, `construction`, `calculated` or `sunroom` after
+  reviewing the route. Verify the content of required notices without
+  supplying the text. Confirm a complete vinyl thermal break for
+  `aluminumWithVinylBreak`. Resolve ambiguous acrylic spacing, handwriting
+  and SI legend measurements between the two published limits by review.
+  Record assigned U-factors in thousandths of Btu/(h·ft²·°F).
+  Check the skylight area notice separately from actual area limits.
 
 #### 2026 energy rating path
 

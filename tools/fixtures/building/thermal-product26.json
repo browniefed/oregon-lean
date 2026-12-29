@@ -1,0 +1,185 @@
+{
+  "schema": 1,
+  "sha256": "819ff21180244a028c433d4c9e269f7d42901411001f358074329d0a0e90ccba",
+  "coverageConfirmed": true,
+  "thermalProductReviews": {
+    "0000000000000000000100": {
+      "edition": "2026 ORSC",
+      "source": "PRIVATE-LABELS",
+      "recordRef": "PRIVATE-THERMAL-100",
+      "scopeConfirmed": true,
+      "inventoryConfirmed": true,
+      "recordConfirmed": true,
+      "exceptionsCleared": true,
+      "checks": [
+        "thermalWindowLabel26",
+        "thermalVolume26",
+        "thermalDistribution26"
+      ]
+    },
+    "0000000000000000000200": {
+      "edition": "2026 ORSC",
+      "source": "PRIVATE-LABELS",
+      "recordRef": "PRIVATE-THERMAL-200",
+      "scopeConfirmed": true,
+      "inventoryConfirmed": true,
+      "recordConfirmed": true,
+      "exceptionsCleared": true,
+      "checks": [
+        "thermalFeature26"
+      ]
+    },
+    "0000000000000000000300": {
+      "edition": "2026 ORSC",
+      "source": "PRIVATE-LABELS",
+      "recordRef": "PRIVATE-THERMAL-300",
+      "scopeConfirmed": true,
+      "inventoryConfirmed": true,
+      "recordConfirmed": true,
+      "exceptionsCleared": true,
+      "checks": [
+        "thermalTesting26"
+      ]
+    },
+    "0000000000000000000400": {
+      "edition": "2026 ORSC",
+      "source": "PRIVATE-LABELS",
+      "recordRef": "PRIVATE-THERMAL-400",
+      "scopeConfirmed": true,
+      "inventoryConfirmed": true,
+      "recordConfirmed": true,
+      "exceptionsCleared": true,
+      "checks": [
+        "thermalSunroom26",
+        "thermalSunLabel26"
+      ]
+    },
+    "0000000000000000000500": {
+      "edition": "2026 ORSC",
+      "source": "PRIVATE-LABELS",
+      "recordRef": "PRIVATE-THERMAL-500",
+      "scopeConfirmed": true,
+      "inventoryConfirmed": true,
+      "recordConfirmed": true,
+      "exceptionsCleared": true,
+      "checks": [
+        "thermalSkyShare26",
+        "thermalSkyCalculated26"
+      ]
+    },
+    "0000000000000000000600": {
+      "edition": "2026 ORSC",
+      "source": "PRIVATE-LABELS",
+      "recordRef": "PRIVATE-THERMAL-600",
+      "scopeConfirmed": true,
+      "inventoryConfirmed": true,
+      "recordConfirmed": true,
+      "exceptionsCleared": true,
+      "checks": [
+        "thermalSkyBuild26"
+      ]
+    },
+    "0000000000000000000700": {
+      "edition": "2026 ORSC",
+      "source": "PRIVATE-LABELS",
+      "recordRef": "PRIVATE-THERMAL-700",
+      "scopeConfirmed": true,
+      "inventoryConfirmed": true,
+      "recordConfirmed": true,
+      "exceptionsCleared": true,
+      "checks": [
+        "thermalSkyDefault26",
+        "thermalSkyLabel26"
+      ]
+    },
+    "0000000000000000000800": {
+      "edition": "2026 ORSC",
+      "source": "PRIVATE-LABELS",
+      "recordRef": "PRIVATE-THERMAL-800",
+      "scopeConfirmed": true,
+      "inventoryConfirmed": true,
+      "recordConfirmed": true,
+      "exceptionsCleared": true,
+      "checks": [
+        "thermalWindowLabel26",
+        "thermalVolume26",
+        "thermalDistribution26"
+      ]
+    },
+    "0000000000000000000900": {
+      "edition": "2026 ORSC",
+      "source": "PRIVATE-LABELS",
+      "recordRef": "PRIVATE-THERMAL-900",
+      "scopeConfirmed": true,
+      "inventoryConfirmed": true,
+      "recordConfirmed": true,
+      "exceptionsCleared": true,
+      "checks": [
+        "thermalFeature26"
+      ]
+    },
+    "0000000000000000001000": {
+      "edition": "2026 ORSC",
+      "source": "PRIVATE-LABELS",
+      "recordRef": "PRIVATE-THERMAL-1000",
+      "scopeConfirmed": true,
+      "inventoryConfirmed": true,
+      "recordConfirmed": true,
+      "exceptionsCleared": true,
+      "checks": [
+        "thermalTesting26"
+      ]
+    },
+    "0000000000000000001100": {
+      "edition": "2026 ORSC",
+      "source": "PRIVATE-LABELS",
+      "recordRef": "PRIVATE-THERMAL-1100",
+      "scopeConfirmed": true,
+      "inventoryConfirmed": true,
+      "recordConfirmed": true,
+      "exceptionsCleared": true,
+      "checks": [
+        "thermalSunroom26",
+        "thermalSunLabel26"
+      ]
+    },
+    "0000000000000000001200": {
+      "edition": "2026 ORSC",
+      "source": "PRIVATE-LABELS",
+      "recordRef": "PRIVATE-THERMAL-1200",
+      "scopeConfirmed": true,
+      "inventoryConfirmed": true,
+      "recordConfirmed": true,
+      "exceptionsCleared": true,
+      "checks": [
+        "thermalSkyShare26",
+        "thermalSkyCalculated26"
+      ]
+    },
+    "0000000000000000001300": {
+      "edition": "2026 ORSC",
+      "source": "PRIVATE-LABELS",
+      "recordRef": "PRIVATE-THERMAL-1300",
+      "scopeConfirmed": true,
+      "inventoryConfirmed": true,
+      "recordConfirmed": true,
+      "exceptionsCleared": true,
+      "checks": [
+        "thermalSkyBuild26"
+      ]
+    },
+    "0000000000000000001400": {
+      "edition": "2026 ORSC",
+      "source": "PRIVATE-LABELS",
+      "recordRef": "PRIVATE-THERMAL-1400",
+      "scopeConfirmed": true,
+      "inventoryConfirmed": true,
+      "recordConfirmed": true,
+      "exceptionsCleared": true,
+      "checks": [
+        "thermalSkyDefault26",
+        "thermalSkyLabel26"
+      ]
+    }
+  }
+}

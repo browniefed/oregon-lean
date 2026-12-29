@@ -2352,6 +2352,66 @@ LIFT_POWER_PROFILES = {
 # Each profile lists the supported IFC classes, occurrence set, fixed selectors
 # and typed fields. Interval values need an explicit error in the same unit.
 INSPECTION_PROFILES = {
+    "thermalProduct": [
+        (
+            ("IfcBuilding", "IfcWindow", "IfcDoor"),
+            "OregonThermalProduct",
+            (
+                "thermalVolume26",
+                "thermalSunroom26",
+                "thermalFeature26",
+                "thermalSkyShare26",
+                "thermalTesting26",
+                "thermalSkyBuild26",
+                "thermalSkyDefault26",
+                "thermalWindowLabel26",
+                "thermalSkyLabel26",
+                "thermalSunLabel26",
+                "thermalSkyCalculated26",
+                "thermalDistribution26",
+            ),
+            (
+                "NewOrAddition",
+                "SkylightExemptionConfirmed",
+                "ProductionBasisConfirmed",
+                "OneStory",
+                "AttachedToDwelling",
+                "DecorativeOrUnique",
+                "OrdinaryManufactured",
+                "Nfrc100",
+                "NfrcLabel",
+                "NfrcCertified",
+                "TripleAcrylic",
+                "LowEmissivity",
+                "ComponentsShown",
+                "RatingShownCorrectly",
+                "CertificationPrinted",
+                "Printed",
+                "FacesRoom",
+                "Retained",
+                "SpecialNoticesConfirmed",
+                "IssuedDateShown",
+                "AllGlazedSurfaces",
+                "SingleLabel",
+                "DivisionDesign",
+                "SellerAuthorized",
+                "SalesBasisConfirmed",
+            ),
+            ("Product", "AreaBasis", "Frame", "LabelRoute", "UnitBasis"),
+            (
+                "InstalledCount",
+                "GlazingMm2",
+                "GrossWallsRoofMm2",
+                "HeatedFloorMm2",
+                "AllGlazingMm2",
+                "GapUm",
+                "AssignedMilliU",
+                "ProductionNumber",
+                "LegendHeightUm",
+                "SoldCount",
+            ),
+        ),
+    ],
     "rooftopReplacement": [
         (
             ("IfcUnitaryEquipment",),
@@ -3009,6 +3069,16 @@ def profile_records(entries, products, confirmed, key):
         )
         require(isinstance(a, dict) and profile, "unsupported inspection record object")
         _, pset, rules, flags, labels, quantities = profile
+        if key == "thermalProduct":
+            checks = a.get("checks")
+            require(
+                isinstance(checks, list)
+                and checks
+                and all(name in rules for name in checks)
+                and len(set(checks)) == len(checks),
+                "select distinct thermal product checks",
+            )
+            rules = checks
         if key == "fixtureEfficiency":
             targets = {
                 "WASHHANDBASIN": ("lavatory", "lavatoryRate26"),
@@ -3041,6 +3111,18 @@ def profile_records(entries, products, confirmed, key):
             if key == "rooftopReplacement":
                 require(
                     product.PredefinedType == "ROOFTOPUNIT", "identify the rooftop unit"
+                )
+            if key == "thermalProduct":
+                kind = record.get("product")
+                require(
+                    (product.is_a("IfcBuilding") and kind == "sunroom")
+                    or (
+                        product.is_a("IfcWindow")
+                        and (product.PredefinedType, kind)
+                        in (("WINDOW", "window"), ("SKYLIGHT", "skylight"))
+                    )
+                    or (product.is_a("IfcDoor") and kind == "glazedDoor"),
+                    "verify the surveyed fenestration product type",
                 )
             if key == "heatPumpDrain":
                 require(

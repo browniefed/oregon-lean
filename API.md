@@ -631,6 +631,18 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | rtuPosition | 2025 OSSC | Location of the rooftop replacement unit | determination |
 | rtuCurb | 2025 OSSC | Rooftop replacement mounting on an existing curb | determination |
 | rtuDocuments | 2025 OSSC | Application documentation for the rooftop replacement | determination |
+| thermalVolume26 | 2026 ORSC | Oregon annual installation count for the selected product class | determination |
+| thermalSunroom26 | 2026 ORSC | Attached single-story sunroom classification and glazing share | determination |
+| thermalFeature26 | 2026 ORSC | Small decorative glazing label exception | determination |
+| thermalSkyShare26 | 2026 ORSC | Residential skylight share for testing exception | determination |
+| thermalTesting26 | 2026 ORSC | Ordinary manufactured product thermal rating and certification | determination |
+| thermalSkyBuild26 | 2026 ORSC | Skylight frame and glazing configuration for testing exception | determination |
+| thermalSkyDefault26 | 2026 ORSC | Assigned default rating under the skylight construction exception | determination |
+| thermalWindowLabel26 | 2026 ORSC | Low-volume product label details and retention | determination |
+| thermalSkyLabel26 | 2026 ORSC | Special skylight label content and legend height | determination |
+| thermalSunLabel26 | 2026 ORSC | Selected sunroom label and complete surface schedule | determination |
+| thermalSkyCalculated26 | 2026 ORSC | Calculated skylight label for the glazing share route | determination |
+| thermalDistribution26 | 2026 ORSC | Division label design, seller authorization and lot size | determination |
 | mdDuctListing | 2010 OMDISC | Underfloor HVAC duct product listing | determination |
 | mdDuctInsulation | 2010 OMDISC | Insulation rating of manufactured dwelling duct material | determination |
 | mdDuctVapor | 2010 OMDISC | Permeance rating of the duct vapor retarder | determination |

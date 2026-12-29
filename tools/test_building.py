@@ -7707,7 +7707,7 @@ class Building(unittest.TestCase):
             registry = [
                 row for row in csv.DictReader(f) if row["status"] == "experimental"
             ]
-        self.assertEqual(len(registry), 462)
+        self.assertEqual(len(registry), 474)
         self.assertEqual(set(ADVICE), {r["rule"] for r in registry})
         examples = [{"rule": row["rule"], "subject": "inventory"} for row in registry]
         result = query({"action": "building", "facts": examples})
@@ -8743,6 +8743,76 @@ class IFC(unittest.TestCase):
         self.assertEqual(
             statuses(facts + [bad[0], remote[0]]), [REVIEW] + [MISSING] * 5
         )
+
+    def test_ifc_thermal_product(self):
+        src = self.check_inspection_records("thermal-product")
+        facts, _ = self.changed(src)
+        self.assertEqual(len(facts), 24)
+        report = review(self.path, self.manifest, findings_only=True)["findings"]
+        for key in (
+            "installedCount",
+            "productionNumber",
+            "soldCount",
+            "recordRef",
+            "labelRoute",
+            "areaBasis",
+        ):
+            self.assertNotIn(key, json.dumps(report))
+        cases = []
+        for rule, old, new, state in [
+            (
+                "Volume",
+                "'InstalledCountError',$,IFCINTEGER(0)",
+                "'InstalledCountError',$,IFCINTEGER(1)",
+                REVIEW,
+            ),
+            ("Volume", "'ProductionBasisConfirmed'", "'Missing'", MISSING),
+            (
+                "WindowLabel",
+                "'Printed',$,IFCBOOLEAN(.T.)",
+                "'Printed',$,IFCBOOLEAN(.F.)",
+                REVIEW,
+            ),
+            ("WindowLabel", "'window'", "'glazedDoor'", MISSING),
+            ("Feature", "'allFeatures'", "'allSkylights'", MISSING),
+            (
+                "SkyShare",
+                "'AllGlazingMm2Error',$,IFCINTEGER(0)",
+                "'AllGlazingMm2Error',$,IFCINTEGER(1)",
+                REVIEW,
+            ),
+            ("SkyShare", ".SKYLIGHT.", ".WINDOW.", MISSING),
+            ("SkyShare", "'NewOrAddition'", "'Missing'", MISSING),
+            ("Sunroom", "'sunroomGlazing'", "'allFeatures'", MISSING),
+            ("Testing", "'Nfrc100'", "'Unknown'", MISSING),
+            ("SkyLabel", "IFCINTEGER(20000)", "IFCINTEGER(19050)", REVIEW),
+            ("SkyLabel", "'SI'", "'US'", MET),
+            ("SkyDefault", "'GapUm'", "'Unknown'", MISSING),
+            (
+                "SkyDefault",
+                "'GapUm',$,IFCINTEGER(12700)",
+                "'GapUm',$,IFCINTEGER(12699)",
+                REVIEW,
+            ),
+            ("Distribution", "'lowVolume'", "'nfrc'", "inapplicable"),
+        ]:
+            self.assertIn(old, src)
+            facts, _ = self.changed(src.replace(old, new))
+            cases.append(
+                (next(f for f in facts if f["rule"] == "thermal" + rule + "26"), state)
+            )
+        self.assertEqual(statuses([f for f, _ in cases]), [s for _, s in cases])
+        entry = next(iter(self.manifest["thermalProductReviews"].values()))
+        for bad in (
+            [],
+            None,
+            "thermalVolume26",
+            ["panelDepth"],
+            ["thermalVolume26"] * 2,
+        ):
+            entry["checks"] = bad
+            with self.assertRaisesRegex(ValueError, "distinct thermal"):
+                self.changed(src)
 
     def test_ifc_energy_rating(self):
         path = DATA / "energy-rating26.ifc"
