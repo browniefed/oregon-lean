@@ -6,6 +6,7 @@ import json
 import re
 import unittest
 from collections import Counter
+from unittest.mock import patch
 
 import building_supplements as bs
 from building_supplements import supplements
@@ -26,6 +27,7 @@ ALLOWED = {
     "status",
     "sha256",
     "experimentalChecks",
+    "electricalStatus",
 }
 MISSING = "https://www.oregon.gov/bcd/codes-stand/Documents/res-techb-ducts.pdf"
 
@@ -45,6 +47,47 @@ class Integrity(unittest.TestCase):
     def setUp(self):
         self.all = supplements({})
         self.records = self.all["records"]
+
+    def test_electrical_withdrawal(self):
+        status = {r["id"]: r["electricalStatus"] for r in self.records if "electricalStatus" in r}
+        self.assertEqual(set(status), {38, 42, 56, 57, 69, 83, 88, 109})
+        self.assertEqual(status[109]["documentDate"], "2024-08-01")
+        path = bs.ROOT / "Portland/Corpus/OctoberRules/077.jsonl"
+        rule, = [r for r in map(json.loads, path.read_text().splitlines())
+                 if r["citation"] == "OAR 918-305-0005"]
+        for info in status.values():
+            self.assertEqual(info["status"], "withdrawn")
+            self.assertLess(info["documentDate"], info["effective"])
+            self.assertEqual(info["source"], rule["source"])
+            self.assertEqual(info["textSha256"], hashlib.sha256(rule["text"].encode()).hexdigest())
+        mixed, = [r for r in self.records if r["id"] == 38]
+        self.assertIn("residential", mixed["disciplines"])
+        self.assertFalse(mixed["rescinded"])
+        self.assertEqual(bs.electrical_status({**mixed, "sha256": "changed"})["status"], "reviewOnly")
+        self.assertEqual(bs.electrical_status({"id": 42})["status"], "reviewOnly")
+
+    def test_withdrawal_keeps_other_programs(self):
+        doc = next(r for r in self.records if r["id"] == 38)
+        rows = [
+            {
+                "rule": program,
+                "discipline": program,
+                "edition": edition,
+                "status": "experimental",
+                "provision": "example",
+                "source": doc["url"],
+                "sha256": doc["sha256"],
+            }
+            for program, edition in (
+                ("residential", "2023 ORSC"),
+                ("electrical", "2026 OESC"),
+            )
+        ]
+        with patch.object(bs.csv, "DictReader", return_value=rows):
+            bs.attach_checks([doc], None)
+            self.assertEqual([c["rule"] for c in doc["experimentalChecks"]], ["residential"])
+            bs.attach_checks([doc], "electrical")
+            self.assertEqual(doc["experimentalChecks"], [])
 
     def test_dispatch(self):
         from law import query

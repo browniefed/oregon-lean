@@ -262,6 +262,14 @@ entries include six marked rescinded and one missing document. A hash
 confirms a match between the index and corpus manifest. Check status,
 edition and applicability independently.
 
+Electrical interpretations carry an `electricalStatus` field. Under
+[OAR 918-305-0005](https://secure.sos.state.or.us/oard/viewSingleRule.action?ruleVrsnRsn=340105),
+the eight dated electrical interpretations in this snapshot are historical
+as of October 1, 2026. The date comes from the archived PDF revision.
+A different or missing revision needs review. These records supply no
+electrical check links. Other disciplines and the agency's separate
+`rescinded` marker remain independent.
+
 Each result includes `experimentalChecks` for the selected discipline.
 Omit `discipline` to include every linked check across programs. For
 example, a search for `17-01` finds the accessibility checks linked to

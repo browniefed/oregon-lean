@@ -95,6 +95,44 @@ def build(cache=CACHE):
     return out.getvalue()
 
 
+# Page one, latest printed date. Match an archived revision, never the year
+# embedded in a citation or the issue date of a superseded version.
+ELECTRICAL_DATES = {
+    (38, "273d97e1b54a26e3c6ad94fe883fe2b40cc76c1ab787c66edbfa7e43e811541e"): "2023-10-01",
+    (42, "3c7d16481ca449f7fe35c6675b52f9653efd2eb012cfe9dbc1801fd915310fd8"): "2023-10-01",
+    (56, "37dcbeaa6af1a0ad798c46ebb766c5f79130330fba4134de59dac5a659010fdb"): "2023-10-01",
+    (57, "723b6f9ccefa4adc32a81ee6f0d00973637a389664dfc09fca186bbaa7146981"): "2023-10-01",
+    (69, "8ae1f2d47485960749836a109fc7b841bbbadfda104964d801adc4030303bc2a"): "2023-10-01",
+    (83, "83ae2478f02c80fcd464277ee7e65feb1e6a2ae9541efd7eb29e77caf4a4e89a"): "2023-10-01",
+    (88, "ef344ad6b19debab2756607577f3199d58b8a63c7a7a9a2a91b1ef115fd2edf0"): "2023-10-01",
+    (109, "c583a0bc79e271ebcb73acc6ebe8d5729e1cb178ffc837903611c6bb409a80a2"): "2024-08-01",
+}
+WITHDRAWAL = {
+    "authority": "OAR 918-305-0005",
+    "source": "https://secure.sos.state.or.us/oard/viewSingleRule.action?ruleVrsnRsn=340105",
+    "textSha256": "4d58751c541dac39bac9c8ee67859cb4d8aca96c1c73fa571f84b4de812de4ef",
+    "effective": "2026-10-01",
+}
+
+
+def electrical_status(record):
+    """This affects only the electrical interpretation of a specific document."""
+    date = ELECTRICAL_DATES.get((record["id"], record.get("sha256")))
+    if date and date < WITHDRAWAL["effective"]:
+        return {
+            **WITHDRAWAL,
+            "status": "withdrawn",
+            "documentDate": date,
+            "page": 1,
+            "notice": "Historical electrical interpretation. Check for a later revision and review other programs separately.",
+        }
+    return {
+        **WITHDRAWAL,
+        "status": "reviewOnly",
+        "notice": "Verify the date and authority of this electrical interpretation.",
+    }
+
+
 def entries():
     """Committed index rows joined to the committed manifest. Needs no .sources."""
     hashes = manifest()
@@ -124,6 +162,8 @@ def entries():
         }
         if verified:
             entry["sha256"] = r["sha256"]
+        if entry["type"] == "Code interpretation" and "electrical" in entry["disciplines"]:
+            entry["electricalStatus"] = electrical_status(entry)
         result.append(entry)
     return result
 
@@ -151,7 +191,11 @@ def attach_checks(records, discipline):
         # The requested discipline already filtered the register above. A
         # statewide ruling can also support checks outside its agency program
         # (e.g. accessibility checks under the structural ruling SAM 17-01).
-        record["experimentalChecks"] = by_source.get((record["url"], record["sha256"]), [])
+        checks = by_source.get((record["url"], record["sha256"]), [])
+        if "electricalStatus" in record:
+            # Recheck any newer interpretation before linking electrical rules.
+            checks = [c for c in checks if c["discipline"] != "electrical"]
+        record["experimentalChecks"] = checks
 
 
 def matches(entry, terms):
