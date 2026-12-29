@@ -60,6 +60,28 @@ A local election requires its own evidence. The list includes entries outside
 the statewide adoption and may omit tables, exceptions and unnumbered items.
 No percentage of completed provisions can yet be computed.
 
+### Residential amendment locations
+
+The [2023 locator index](../../audit/orsc-2023-summary.csv) includes
+1,183 entries from the [state adoption summary](https://www.oregon.gov/bcd/codes-stand/Documents/23orsc-summaryofamendments.pdf).
+Search `buildingInventory` under `residential` with a prefix such as
+`M1305` for appliance access or `G2421` for fuel gas. A `paired` row
+records the adjacent identifier under `related`. Search either number
+and inspect the printed changes to establish which applies.
+
+The snapshot includes chapter and appendix headings, repeated headings
+and marked table continuations. Page numbers are PDF ordinals. The file
+has 206 pages despite some printed footers indicating 205. A heading
+can describe deleted, reserved or unadopted material. The parser skips
+editorial callouts, body references and unnumbered changes. Check the
+integrated text, later amendments and permit edition before relying on
+a provision. A selected measure can have separate summary and errata
+entries with different checks.
+
+Reproduce the snapshot locally with
+`python tools/orsc_summary_locators.py path/to/23orsc-summaryofamendments.pdf`.
+The inventory itself works offline without a PDF reader.
+
 ### Plumbing change-summary locations
 
 The [change page index](../../audit/opsc-2026-change-pages.csv) records

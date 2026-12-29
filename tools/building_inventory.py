@@ -9,10 +9,11 @@ from collections import Counter
 from pathlib import Path
 
 if __package__:
-    from . import opsc_locators, orsc_energy_locators
+    from . import opsc_locators, orsc_energy_locators, orsc_summary_locators
 else:
     import opsc_locators
     import orsc_energy_locators
+    import orsc_summary_locators
 
 ROOT = Path(__file__).resolve().parents[1]
 AUDIT = ROOT / "audit"
@@ -500,19 +501,39 @@ def inventory(request):
             if r["rule"]
             in ("combustionMeasure23", "gasWaterMeasure23", "pumpWaterMeasure23")
         ]
-        if (
-            len(measure_rows) != 3
-            or len({(r["source"], r["sha256"]) for r in measure_rows}) != 1
+        summary_url = orsc_summary_locators.URL
+        summary_hash = orsc_summary_locators.PDF_SHA256
+        if len(measure_rows) != 3 or any(
+            r["source"] != summary_url + "#page=146" or r["sha256"] != summary_hash
+            for r in measure_rows
         ):
             raise ValueError("Reconcile the reviewed 2023 measure sources")
-        sources[summary], page = measure_rows[0]["source"].split("#page=")
-        topics[len(index)] = {
-            "kind": "table",
-            "sha256": measure_rows[0]["sha256"],
-            "rules": [r["rule"] for r in measure_rows],
-            "gap": "Check the heating measure footnote and water heater alternatives against the integrated text. See the errata for rating pairs.",
-        }
-        index.append(("residential", summary, "N1101.1(2)", "partial", int(page)))
+        sources[summary] = summary_url
+        snapshot = orsc_summary_locators.SNAPSHOT.read_bytes()
+        for row in orsc_summary_locators.decode(snapshot):
+            identifier, kind, page = row["identifier"], row["kind"], int(row["page"])
+            linked_measure = (identifier, kind, page) == ("N1101.1(2)", "table", 146)
+            topics[len(index)] = {
+                "kind": kind,
+                "marker": row["marker"],
+                "related": row["related"] or None,
+                "sha256": summary_hash,
+                "rules": [r["rule"] for r in measure_rows] if linked_measure else [],
+                "gap": (
+                    "Check the heating measure footnote and water heater alternatives against the integrated text. See the errata for rating pairs."
+                    if linked_measure
+                    else "Check the marked changes, later corrections and applicability against the integrated edition."
+                ),
+            }
+            index.append(
+                (
+                    "residential",
+                    summary,
+                    identifier,
+                    "partial" if linked_measure else "review",
+                    page,
+                )
+            )
         chapter = "ORSC 2026 Chapter 11"
         sources[chapter] = orsc_energy_locators.URL
         raw = orsc_energy_locators.SNAPSHOT.read_bytes()

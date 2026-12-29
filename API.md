@@ -176,6 +176,7 @@ all the law applicable to an address.
 [Source and gap register](audit/building-checks.csv)
 
 ```jsonl
+{"action":"buildingInventory","discipline":"residential","prefix":"M1305"}
 {"action":"buildingInventory","discipline":"plumbing","prefix":"707."}
 {"action":"buildingInventory","discipline":"mechanical","prefix":"1109.2.5"}
 {"action":"structLean"}
@@ -185,7 +186,8 @@ all the law applicable to an address.
 The [residential duct survey](Oregon/Building/README.md#residential-hvac-ducts)
 uses `ductReview` for each determination. Search for `N1105.` using
 `buildingInventory` with discipline `residential` to see the Oregon
-bulletin, separate errata and the 2026 chapter index. Select `2026 ORSC`
+bulletin, [2023 adoption summary](Oregon/Building/README.md#residential-amendment-locations),
+separate errata and the 2026 chapter index. Select `2026 ORSC`
 with rule names ending in `26` for the [2026 residential duct profile](Oregon/Building/README.md#2026-exterior-ducts-and-test-records).
 The `ductReview.survey` object carries `dwellingMm2` for the measure
 count and `servedMm2` for the leakage comparison. Each reading has
