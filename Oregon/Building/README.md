@@ -2474,6 +2474,14 @@ Round pipes still block general box-only obstruction surveys.
 
 ### Portland fire access
 
+The [Exhibit B index](../../audit/pfc-2026-locations.csv) lists 198 headings
+from 31 pages for review. In `buildingInventory`, filter by discipline
+`fire` and prefix `D103.4` to see the distinct table and subsection.
+Every row under `Portland 2026 Exhibit B headings` has an empty rule list.
+The marker `not-adopted` records a label printed in the exhibit. A plain
+heading does not establish adoption. The separate access register maps
+specific findings to their sources.
+
 [Portland Ordinance 192231](https://www.portland.gov/council/documents/ordinance/passed/192231)
 adopted [Exhibit B](https://efiles.portlandoregon.gov/record/18133808/file/document/#page=28)
 on September 23, 2026. The attachment carries a draft watermark. Consult the

@@ -1,0 +1,199 @@
+identifier,kind,page,marker,status
+CHAPTER 1,chapter,1,heading,review-only
+101,section,1,heading,review-only
+101.1,subsection,1,heading,review-only
+101.3,subsection,1,heading,review-only
+102,section,1,heading,review-only
+102.8,subsection,1,heading,review-only
+103,section,2,heading,review-only
+103.1,subsection,2,not-adopted,review-only
+103.2,subsection,2,not-adopted,review-only
+103.3,subsection,2,not-adopted,review-only
+104,section,3,heading,review-only
+104.1,subsection,3,heading,review-only
+104.10,subsection,4,heading,review-only
+105,section,4,heading,review-only
+105.1,subsection,4,heading,review-only
+105.1.2,subsection,4,heading,review-only
+105.5,subsection,5,heading,review-only
+105.5A,subsection,5,not-adopted,review-only
+105.5B,subsection,5,heading,review-only
+105.5C,subsection,5,not-adopted,review-only
+105.5D,subsection,5,not-adopted,review-only
+105.5E,subsection,5,not-adopted,review-only
+105.5.1,subsection,5,not-adopted,review-only
+105.5.2,subsection,5,not-adopted,review-only
+105.5.4,subsection,5,not-adopted,review-only
+105.5.6,subsection,5,not-adopted,review-only
+105.5.7,subsection,6,not-adopted,review-only
+105.5.8,subsection,6,not-adopted,review-only
+105.5.9,subsection,6,not-adopted,review-only
+105.5.10,subsection,6,not-adopted,review-only
+105.5.11,subsection,6,not-adopted,review-only
+105.5.12,subsection,6,not-adopted,review-only
+105.5.13,subsection,6,not-adopted,review-only
+105.5.14,subsection,6,not-adopted,review-only
+105.5.15,subsection,6,not-adopted,review-only
+105.5.16,subsection,7,not-adopted,review-only
+105.5.17,subsection,7,heading,review-only
+105.5.18,subsection,7,not-adopted,review-only
+105.5.19,subsection,7,not-adopted,review-only
+105.5.20,subsection,7,not-adopted,review-only
+105.5.21,subsection,7,not-adopted,review-only
+105.5.22,subsection,7,not-adopted,review-only
+105.5.23,subsection,7,not-adopted,review-only
+105.5.24,subsection,7,not-adopted,review-only
+105.5.25,subsection,8,not-adopted,review-only
+105.5.26,subsection,8,heading,review-only
+105.5.27,subsection,8,not-adopted,review-only
+105.5.28,subsection,8,not-adopted,review-only
+105.5.29,subsection,8,heading,review-only
+105.5.30,subsection,8,not-adopted,review-only
+105.5.31,subsection,8,heading,review-only
+105.5.32,subsection,9,not-adopted,review-only
+105.5.33,subsection,9,not-adopted,review-only
+105.5.34,subsection,9,not-adopted,review-only
+105.5.36,subsection,9,not-adopted,review-only
+105.5.37,subsection,9,heading,review-only
+105.5.38,subsection,9,not-adopted,review-only
+105.5.39,subsection,9,heading,review-only
+105.5.40,subsection,9,not-adopted,review-only
+105.5.42,subsection,9,heading,review-only
+105.5.43,subsection,10,not-adopted,review-only
+105.5.44,subsection,10,not-adopted,review-only
+105.5.45,subsection,10,heading,review-only
+105.5.46,subsection,10,not-adopted,review-only
+105.5.47,subsection,10,not-adopted,review-only
+105.5.48,subsection,10,not-adopted,review-only
+105.5.49,subsection,10,not-adopted,review-only
+105.5.50,subsection,10,not-adopted,review-only
+105.5.51,subsection,10,not-adopted,review-only
+105.5.53,subsection,10,not-adopted,review-only
+105.5.54,subsection,10,not-adopted,review-only
+105.5.55,subsection,11,not-adopted,review-only
+105.5.56,subsection,11,not-adopted,review-only
+105.5.57,subsection,11,not-adopted,review-only
+105.5.58,subsection,11,not-adopted,review-only
+105.5.59,subsection,11,not-adopted,review-only
+105.5.60,subsection,11,heading,review-only
+105.6,subsection,11,heading,review-only
+105.6.1,subsection,11,heading,review-only
+105.6.2,subsection,12,heading,review-only
+105.6.6,subsection,12,not-adopted,review-only
+105.6.7,subsection,12,heading,review-only
+105.6.8,subsection,12,heading,review-only
+105.6.10,subsection,12,not-adopted,review-only
+105.6.14,subsection,12,not-adopted,review-only
+105.6.15,subsection,12,not-adopted,review-only
+105.6.16,subsection,12,heading,review-only
+105.6.17,subsection,12,not-adopted,review-only
+105.6.18,subsection,13,not-adopted,review-only
+105.6.19,subsection,13,heading,review-only
+105.6.20,subsection,13,heading,review-only
+105.6.21,subsection,13,not-adopted,review-only
+105.6.23,subsection,13,heading,review-only
+105.6.25,subsection,13,not-adopted,review-only
+109,section,13,heading,review-only
+109.1,subsection,14,not-adopted,review-only
+112,section,14,heading,review-only
+112.1,subsection,14,not-adopted,review-only
+112.2,subsection,15,not-adopted,review-only
+112.3,subsection,15,not-adopted,review-only
+113,section,15,heading,review-only
+113.4,subsection,15,not-adopted,review-only
+113.4.1,subsection,15,not-adopted,review-only
+114,section,16,heading,review-only
+114.1,subsection,16,not-adopted,review-only
+CHAPTER 2,chapter,16,heading,review-only
+202,section,16,heading,review-only
+CHAPTER 3,chapter,17,heading,review-only
+308,section,17,heading,review-only
+308.2,subsection,17,not-adopted,review-only
+315,section,17,heading,review-only
+315.2,subsection,17,not-adopted,review-only
+CHAPTER 4,chapter,17,heading,review-only
+403,section,17,heading,review-only
+403.11.1,subsection,18,heading,review-only
+CHAPTER 5,chapter,18,heading,review-only
+501,section,18,heading,review-only
+501.1,subsection,18,heading,review-only
+506,section,18,heading,review-only
+506.1,subsection,18,heading,review-only
+507,section,18,heading,review-only
+507.5.1.1,subsection,19,heading,review-only
+CHAPTER 6,chapter,19,heading,review-only
+606,section,19,heading,review-only
+606.3.5,subsection,19,heading,review-only
+CHAPTER 9,chapter,19,heading,review-only
+901,section,19,heading,review-only
+901.4.8,subsection,19,heading,review-only
+901.4.9,subsection,19,heading,review-only
+901.7,subsection,20,heading,review-only
+902,section,20,heading,review-only
+903,section,20,heading,review-only
+903.2.1.2.1,subsection,20,heading,review-only
+903.2.1.2.2,subsection,20,heading,review-only
+909,section,20,heading,review-only
+909.12.1,subsection,21,heading,review-only
+909.16,subsection,21,heading,review-only
+CHAPTER 11,chapter,22,heading,review-only
+1103,section,22,heading,review-only
+1103.5.1.1,subsection,22,heading,review-only
+1104,section,22,heading,review-only
+1104.25,subsection,22,heading,review-only
+CHAPTER 12,chapter,22,heading,review-only
+1207,section,23,heading,review-only
+1207.1.4,subsection,23,not-adopted,review-only
+1207.10,subsection,23,heading,review-only
+1207.10.3,subsection,23,not-adopted,review-only
+CHAPTER 20,chapter,23,heading,review-only
+2001,section,23,heading,review-only
+2001.3,subsection,23,not-adopted,review-only
+CHAPTER 22,chapter,23,heading,review-only
+2201,section,23,heading,review-only
+2201.2,subsection,23,not-adopted,review-only
+CHAPTER 23,chapter,23,heading,review-only
+2310,section,23,heading,review-only
+2310.1,subsection,24,heading,review-only
+2310.6.1.1,subsection,24,heading,review-only
+CHAPTER 27,chapter,24,heading,review-only
+2701,section,24,heading,review-only
+2701.5,subsection,24,not-adopted,review-only
+CHAPTER 33,chapter,24,heading,review-only
+3303,section,24,heading,review-only
+3303.5,subsection,25,heading,review-only
+3314,section,25,heading,review-only
+3314.1,subsection,25,heading,review-only
+CHAPTER 35,chapter,25,heading,review-only
+3504,section,25,heading,review-only
+3504.2,subsection,26,heading,review-only
+CHAPTER 55,chapter,26,heading,review-only
+5501,section,26,heading,review-only
+5501.2,subsection,26,not-adopted,review-only
+CHAPTER 56,chapter,26,heading,review-only
+5601,section,26,heading,review-only
+5601.2,subsection,26,heading,review-only
+CHAPTER 57,chapter,26,heading,review-only
+5701,section,27,heading,review-only
+5701.6,subsection,27,not-adopted,review-only
+CHAPTER 61,chapter,27,heading,review-only
+6101,section,27,heading,review-only
+6101.3,subsection,27,heading,review-only
+APPENDIX B,appendix,28,heading,review-only
+B101,section,28,heading,review-only
+B101.1,subsection,28,heading,review-only
+APPENDIX D,appendix,28,heading,review-only
+D103,section,28,heading,review-only
+D103.1,subsection,28,heading,review-only
+D103.4,table,29,heading,review-only
+D103.2,subsection,29,heading,review-only
+D103.3,subsection,29,heading,review-only
+D103.3.2,subsection,29,heading,review-only
+D103.4,subsection,29,heading,review-only
+D103.5,subsection,29,heading,review-only
+D103.6.1,subsection,30,heading,review-only
+D103.6.2,subsection,30,heading,review-only
+D104,section,31,heading,review-only
+D104.3,subsection,31,heading,review-only
+D105,section,31,heading,review-only
+D105.1,subsection,31,heading,review-only

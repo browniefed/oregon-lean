@@ -17,6 +17,7 @@ if __package__:
         orsc_energy_locators,
         orsc_summary_locators,
         ossc_appendix_q,
+        pfc_locators,
         specialty_locators,
     )
 else:
@@ -27,6 +28,7 @@ else:
     import orsc_energy_locators
     import orsc_summary_locators
     import ossc_appendix_q
+    import pfc_locators
     import specialty_locators
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -478,6 +480,19 @@ def inventory(request):
     specialty_locators.catalog(
         selected, records("OctoberRules", "077"), sources, index, topics, checks
     )
+    if "fire" in selected:
+        exhibit = "Portland 2026 Exhibit B headings"
+        sources[exhibit] = pfc_locators.URL
+        for row in pfc_locators.load():
+            topics[len(index)] = {
+                "kind": row.kind,
+                "marker": row.marker,
+                "status": row.status,
+                "sha256": pfc_locators.PDF_SHA256,
+                "rules": [],
+                "gap": "Draft watermark. Verify adoption and the integrated Portland text before use.",
+            }
+            index.append(("fire", exhibit, row.identifier, "review", row.page))
     if "structural" in selected:
         ossc_appendix_q.catalog(sources, index, topics)
     if "manufactured" in selected:
