@@ -809,3 +809,11 @@ reviewer's determination on the calculation. It does not implement that table.
 addition. The check uses the selected printed units independently. Review
 ASME A17.1-2019 §2.10.2 for each railing. The site inspection must also
 establish the governing roof section and route to the elevator space.
+
+[Oregon Table 2-B](https://www.oregon.gov/bcd/codes-stand/Documents/24obpvsc-table2B.pdf#page=1)
+Part 1 §§2.3.3(a) and 3.3.4(a) have different battery provisions.
+Check the operating classification against the original units. The power
+boiler side limit also uses a different printed SI value from the heating
+boiler side limit. Confirm the manufacturer route and any jurisdictional
+decision separately. Section 1.6.3 strikes the former exit test and
+refers exit review to OSSC Chapter 10.

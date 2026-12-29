@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "sha256": "ee89fe0d169d2143241ac72f0bf005a1be2820ca7f655bfa55ed6c1415ca5568",
+  "coverageConfirmed": true,
+  "boilerBankReviews": {
+    "0000000000000000000029": {
+      "edition": "2024 OBPVSC",
+      "recordRef": "PRIVATE-BOILER-29",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "peers": [
+        "0000000000000000000037"
+      ],
+      "topOpening": null,
+      "geometryConfirmed": true,
+      "errorUm": 100
+    },
+    "0000000000000000000068": {
+      "edition": "2024 OBPVSC",
+      "recordRef": "PRIVATE-BOILER-68",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "peers": [
+        "0000000000000000000076"
+      ],
+      "topOpening": null,
+      "geometryConfirmed": true,
+      "errorUm": 100
+    },
+    "0000000000000000000107": {
+      "edition": "2024 OBPVSC",
+      "recordRef": "PRIVATE-BOILER-107",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "peers": [
+        "0000000000000000000115"
+      ],
+      "topOpening": "0000000000000000000131",
+      "geometryConfirmed": true,
+      "errorUm": 100
+    },
+    "0000000000000000000162": {
+      "edition": "2024 OBPVSC",
+      "recordRef": "PRIVATE-BOILER-162",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "peers": [
+        "0000000000000000000170"
+      ],
+      "topOpening": "0000000000000000000186",
+      "geometryConfirmed": true,
+      "errorUm": 100
+    }
+  },
+  "disciplines": [
+    "architecture",
+    "structure",
+    "mechanical",
+    "plumbing",
+    "electrical",
+    "fire"
+  ]
+}

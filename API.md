@@ -984,6 +984,10 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | liftRoofConstruction | 2024 Oregon Elevator Specialty Code | Roof walkway continuity and construction | determination |
 | liftRoofRailings | 2024 Oregon Elevator Specialty Code | Roof walkway railings | determination |
 | liftRoofIllumination | 2024 Oregon Elevator Specialty Code | Roof access lighting | determination |
+| boilerBankPowerSide | 2024 OBPVSC | Power boiler side clearance | determination |
+| boilerBankPowerBank | 2024 OBPVSC | Power boiler battery separation | determination |
+| boilerBankHeatingBank | 2024 OBPVSC | Heating boiler battery separation | determination |
+| boilerBankManhole | 2024 OBPVSC | Heating boiler manhole entry clearance | determination |
 | homeOutdoorSupport | 2023 ORSC | Support for independent outdoor ground-supported equipment | determination |
 | homeOutdoorAttachment | 2023 ORSC | Attachment required by the manufacturer | determination |
 | hpwhInstructions | 2025 OMSC | Heat pump water heater drain installation instructions | determination |

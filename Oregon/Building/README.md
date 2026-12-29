@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 819 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 823 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and [IFC examples for each registered check](#ifc-examples-by-rule). | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -198,8 +198,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-151 stored models with 164 manifests and 120 generated models. Each of the
-819 rules reaches at least one `conditionMet` or `conditionFailed`
+152 stored models with 165 manifests and 120 generated models. Each of the
+823 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad`, `liftPowerOpening`, `accessAffected`,
 `accessElevatorRequired` and `osscAssemblyPrimary`. For these triggers,
@@ -5810,3 +5810,31 @@ continuity, railing conformance and illumination evidence. When relying
 on perimeter protection, record PerimeterHeightUm and its Error companion
 for the best complete barrier around the roof or passage. Confirm the
 railing design under the referenced standard separately.
+
+### Boiler batteries and top manholes
+
+[BoilerBank](BoilerBank.lean) screens the ordinary power boiler side
+clearance, power and heating boiler battery spacing and heating boiler
+manhole clearance in Oregon Table 2-B. Confirm BoilerSection as power or
+heating and OperatingBtuClass as atOrBelow2000000 or above2000000 from
+reviewed operating evidence. Neither the IFC subtype nor the nameplate
+determines these classifications. Use si or customary for UnitBasis and
+refer manufacturer or alternate arrangements for separate review.
+
+Use [boilerBankReviews](../../tools/fixtures/building/boiler-bank.json)
+with OregonBoilerBank records, all six disciplines and a complete inventory
+of upright rectangular solids. Provide a combined distance error in
+`errorUm` and attest to the survey with `geometryConfirmed`. Group the
+boilers on a common base in an IfcGroup of ObjectType BoilerBattery with
+a single IfcRelAssignsToGroup. Each subject lists every other member in
+`peers`. Standalone boilers use an empty list. The reader compares the
+nearest horizontally adjacent solid with the nearest battery member
+separately. A missing obstacle gives no measured distance.
+
+For a single upward entry, `topOpening` identifies an IfcAnnotation
+of ObjectType BoilerTopManhole placed relative to the boiler. The
+rectangular base on the top surface must cover the entire required entry
+footprint. Confirm that the vertical prism captures every obstruction to
+entry. The reader uses the lowest overlapping solid above it. Use null
+for boilers without a manhole. Side openings, multiple openings,
+offset approaches and complex obstructions need individual review.

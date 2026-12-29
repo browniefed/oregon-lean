@@ -4447,6 +4447,35 @@ INSPECTION_PROFILES = {
             ),
         ),
     ],
+    "boilerBank": [
+        (
+            (
+                "IfcBoiler",
+            ),
+            "OregonBoilerBank",
+            (
+                "boilerBankPowerSide",
+                "boilerBankPowerBank",
+                "boilerBankHeatingBank",
+                "boilerBankManhole",
+            ),
+            (
+                "ObpvscApplies",
+                "ApplicabilityConfirmed",
+                "ExceptionsCleared",
+                "ManufacturerInstructions",
+                "AlternateClearance",
+                "InBattery",
+                "HasManhole",
+            ),
+            (
+                "BoilerSection",
+                "OperatingBtuClass",
+                "UnitBasis",
+            ),
+            (),
+        ),
+    ],
     "outdoorSupport": [
         (
             ("IfcCondenser", "IfcUnitaryEquipment", "IfcChiller"),
@@ -5293,7 +5322,7 @@ def building_documents(products, name):
     return by_subject, by_ref
 
 
-def profile_records(entries, products, confirmed, key):
+def profile_records(entries, products, confirmed, key, surveyed_boxes=None):
     require(
         isinstance(entries, dict) and set(entries) <= products.keys(),
         "unknown inspection record object",
@@ -5691,6 +5720,13 @@ def profile_records(entries, products, confirmed, key):
                     from lift_roof_ifc import lift_roof
 
                 record.update(lift_roof(product, a, trace))
+            if key == "boilerBank":
+                if __package__:
+                    from .boiler_bank_ifc import boiler_bank
+                else:
+                    from boiler_bank_ifc import boiler_bank
+
+                record.update(boiler_bank(product, a, trace, surveyed_boxes, record))
             if key == "wiringSupport":
                 if __package__:
                     from .wiring_support_ifc import supports
@@ -6115,13 +6151,13 @@ def reconcile_surveys(profile, products, records, readings, details, trace):
                 fact[review] = {}
 
 
-def inspection_profiles(assertions, products, confirmed):
+def inspection_profiles(assertions, products, confirmed, surveyed_boxes=None):
     """Keep reviews on different buildings independent, including their elected paths."""
     facts, details, elections = [], {}, {}
     for key in INSPECTION_PROFILES:
         name = key + "Reviews"
         extra, details[name] = profile_records(
-            assertions.get(name, {}), products, confirmed, key
+            assertions.get(name, {}), products, confirmed, key, surveyed_boxes
         )
         facts.extend(extra)
         for f in extra:
@@ -13213,6 +13249,7 @@ def extract(path, assertions):
                     "ParkingFinishGrid", "FireAccessTurn", "AerialAccessHeight",
                     "ParkLotBoundary", "ParkDwellingFootprint", "ParkAccessoryFootprint",
                     "ParkPlayArea", "ParkStreetBoundary", "ParkSpaceBoundary",
+                    "BoilerTopManhole",
                 )
             ):
                 continue  # Nonphysical survey annotations are measured separately.
@@ -13546,7 +13583,9 @@ def extract(path, assertions):
             assertions["rooftopGeometry"], by_id, boxes, project, confirmed
         )
         facts.extend(rooftop_facts)
-    record_facts, profile_details = inspection_profiles(assertions, by_id, confirmed)
+    record_facts, profile_details = inspection_profiles(
+        assertions, by_id, confirmed, boxes if surveyed else None
+    )
     facts.extend(record_facts)
 
     def survey_geometry(key, measure, *args):

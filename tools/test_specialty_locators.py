@@ -89,7 +89,13 @@ class Specialty(unittest.TestCase):
         self.assertIn("OSSC Chapter 10", amendments["1.6.3"]["gap"])
         self.assertEqual(amendments["4.2.1"]["scope"], "review")
         self.assertEqual(amendments["3.3.4(a)"]["scope"], "partial")
-        self.assertEqual(amendments["3.3.4(a)"]["rules"], ["boilerSides", "boilerTop"])
+        self.assertEqual(
+            amendments["2.3.3(a)"]["rules"], ["boilerBankPowerSide", "boilerBankPowerBank"]
+        )
+        self.assertEqual(
+            amendments["3.3.4(a)"]["rules"],
+            ["boilerSides", "boilerTop", "boilerBankHeatingBank", "boilerBankManhole"],
+        )
 
     def test_elevator_changes(self):
         def locate(identifier):

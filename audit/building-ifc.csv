@@ -98,6 +98,10 @@ accessibility,travelDocuments,access-travel.json,access-travel.json,,,access-tra
 accessibility,travelEquivalent,access-travel.json,access-travel.json,,,access-travel.json
 accessibility,travelPriority,access-travel.json,access-travel.json,,,access-travel.json
 accessibility,travelReview,access-travel.json,access-travel.json,,,access-travel.json
+boiler,boilerBankHeatingBank,boiler-bank.json,boiler-bank.json,,,boiler-bank.json
+boiler,boilerBankManhole,boiler-bank.json,boiler-bank.json,,,boiler-bank.json
+boiler,boilerBankPowerBank,boiler-bank.json,boiler-bank.json,,,boiler-bank.json
+boiler,boilerBankPowerSide,boiler-bank.json,boiler-bank.json,,,boiler-bank.json
 boiler,boilerSides,extra/lower-beam.json,boiler.json,,,
 boiler,boilerTop,boiler.json,extra/lower-beam.json,,,
 boiler,vesselAssembly,vessel.json,vessel.json,,,

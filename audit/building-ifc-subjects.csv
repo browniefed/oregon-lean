@@ -23,6 +23,8 @@ attic.residential.json,IfcSpace,USERDEFINED,,,applianceOpenings applianceRoutes 
 backup26.json,IfcCompressor,SCROLL,OregonSupplementalHeat,,supplementalHeatReviews,backupEvent26 backupLockout26
 basin-geometry.json,IfcSanitaryTerminal,SINK,,,basinGeometry,adaBasinHeight
 basin-geometry.json,IfcSanitaryTerminal,WASHHANDBASIN,,,basinGeometry,adaBasinHeight
+boiler-bank.json,IfcBoiler,STEAM,OregonBoilerBank,,boilerBankReviews,boilerBankHeatingBank boilerBankManhole boilerBankPowerBank boilerBankPowerSide
+boiler-bank.json,IfcBoiler,WATER,OregonBoilerBank,,boilerBankReviews,boilerBankHeatingBank boilerBankManhole boilerBankPowerBank boilerBankPowerSide
 boiler.json,IfcBoiler,WATER,,,heatingBoilers,boilerSides boilerTop
 cleanout-height.json,IfcElectricDistributionBoard,DISTRIBUTIONBOARD,,,equipment spaces,panelDepth
 cleanout-height.json,IfcSpace,USERDEFINED,,,equipment spaces,cleanoutHeight
