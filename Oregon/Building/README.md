@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 671 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 678 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and [IFC examples for each registered check](#ifc-examples-by-rule). | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -187,8 +187,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-128 stored models with 141 manifests and 120 generated models. Each of the
-671 rules reaches at least one `conditionMet` or `conditionFailed`
+129 stored models with 142 manifests and 120 generated models. Each of the
+678 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad`, `liftPowerOpening`, `accessAffected`,
 `accessElevatorRequired` and `osscAssemblyPrimary`. For these triggers,
@@ -5226,3 +5226,28 @@ accepted only when the entire supported interval preserves vertical order.
 Verify identification, visibility, legends, reflectivity and post use by
 inspection. Check [mounting and other duties](SOURCES.md#oregon-parking-signs)
 separately.
+
+### Local exhaust fans in new 2023 ORSC dwellings
+
+[ExhaustFan](ExhaustFan.lean) checks one reviewed local fan serving one
+bath or spa room, toilet room without bathing or spa facilities, or domestic
+kitchen hood or downdraft. Use `service` values bathSpa, toilet or kitchen,
+and `mode` continuous or intermittent. Verify natural ventilation under
+R303.3.2 for the toilet-room route. Refer remote fans, ductless exceptions,
+shared systems and existing work for review.
+
+The [IFC4 manifest](../../tools/fixtures/building/exhaust-fan.json) uses
+`exhaustFanReviews` and an OregonExhaustFan occurrence record. Confirm
+`servedSpace` and `serviceConfirmed` against direct containment of an
+IfcFan in one IfcSpace. The project-specific Pset_OregonFanRatings
+stores RatedFlowRate as an IfcVolumetricFlowRateMeasure in m³/s.
+`flowErrorMilliCfm` adds survey uncertainty to the conversion bound.
+Direct `exhaustFanReview` records use `capacityMilliCfm` in thousandths of
+a cubic foot per minute. Confirm the chosen rating point independently,
+including static pressure for intermittent bath fans.
+
+Sound uses `soundMilliSone` in thousandths of a sone. For an intermittent
+fan supply a separate maximum rating as `maxMilliCfm`. A controller, product
+rating, duct route or outdoor termination requires separate reviewed
+evidence. [Source limits](SOURCES.md#residential-exhaust-and-ventilation)
+include energy certification and the scope of whole-house service.

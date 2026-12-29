@@ -531,6 +531,13 @@ residential,groundMeasure26,heat-measures.json,heat-measures.json,,,
 residential,heaterPipeR26,pipe-r26.json,pipe-r26.json,,,pipe-r26.json
 residential,homeAtticDeck,attic.residential.json,extra/cramped-attic.json,,,
 residential,homeAtticPower,extra/attic-light.json,access.residential.json,,,
+residential,homeExhaustAutomatic,exhaust-fan.json,exhaust-fan.json,,,
+residential,homeExhaustCapacity,exhaust-fan.json,exhaust-fan.json,exhaust-fan.json,exhaust-fan.json,
+residential,homeExhaustCirculation,exhaust-fan.json,exhaust-fan.json,,,
+residential,homeExhaustOutdoors,exhaust-fan.json,exhaust-fan.json,,,
+residential,homeExhaustPressure,exhaust-fan.json,exhaust-fan.json,,,exhaust-fan.json
+residential,homeExhaustRating,exhaust-fan.json,exhaust-fan.json,,,
+residential,homeExhaustSound,exhaust-fan.json,exhaust-fan.json,,,
 residential,homeExterior26,home-light26.json,home-light26.json,,,
 residential,homeInterior26,home-light26.json,home-light26.json,,,
 residential,homeLining,underfloor.residential.json,extra/cramped-crawlspace.json,,,

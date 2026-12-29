@@ -818,6 +818,13 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | stallSignChair | 2025 ORS | Wheelchair reservation panel and legend | determination |
 | stallSignReflective | 2025 ORS | Stall sign retroreflectivity under OTC section 3 | determination |
 | stallSignPost | 2025 ORS | Common post for multiple stall signs under OTC section 4 | determination |
+| homeExhaustCapacity | 2023 ORSC | Residential local exhaust capacity | determination |
+| homeExhaustRating | 2023 ORSC | Source-specific residential exhaust rating | determination |
+| homeExhaustPressure | 2023 ORSC | Intermittent bath or spa rating pressure | determination |
+| homeExhaustSound | 2023 ORSC | Bath or spa fan sound rating | determination |
+| homeExhaustAutomatic | 2023 ORSC | Automatic sanitary exhaust controls | determination |
+| homeExhaustOutdoors | 2023 ORSC | Direct outdoor exhaust discharge | determination |
+| homeExhaustCirculation | 2023 ORSC | Sanitary exhaust isolation | determination |
 | homeOutdoorSupport | 2023 ORSC | Support for independent outdoor ground-supported equipment | determination |
 | homeOutdoorAttachment | 2023 ORSC | Attachment required by the manufacturer | determination |
 | hpwhInstructions | 2025 OMSC | Heat pump water heater drain installation instructions | determination |

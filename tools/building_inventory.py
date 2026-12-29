@@ -1071,7 +1071,11 @@ def inventory(request):
             if rules:
                 found.add(key)
             gap = "Check the marked changes, later corrections and applicability against the integrated edition."
-            if rules and kind == "table":
+            if rules and identifier.startswith("M15"):
+                gap = " ".join(dict.fromkeys(
+                    check["next"] for check in checks if check["rule"] in rules
+                ))
+            elif rules and kind == "table":
                 gap = "Check the heating measure footnote and water heater alternatives against the integrated text. See the errata for rating pairs."
             elif rules and identifier in ("M1305.1.2.1", "M1305.1.3.3"):
                 gap = "Verify the applicable electrical code, actual switch operation and device proximity."

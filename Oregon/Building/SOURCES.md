@@ -592,3 +592,15 @@ and common post use. Resolve mounting heights, lateral placement, aisle and
 arrow signs, right-of-way hardware, maintenance, prior plan approval and
 the governing federal requirements separately. A panel name is a survey
 identifier. It cannot establish the actual sign face or language.
+
+### Residential exhaust and ventilation
+
+Use the [BCD 2023 ORSC amendment summary, PDF pages 170–171](https://www.oregon.gov/bcd/codes-stand/Documents/23orsc-summaryofamendments.pdf#page=170).
+Check marked deletions and additions. The M1505.5 table and subsection share
+an identifier. The unadopted IRC local exhaust table cannot supply the Oregon
+limits. Confirm the applicable rating method, intermittent bath static
+pressure of 0.10 inch water gauge, Chapter 11 certification, R303.3 scope,
+remote fan exceptions, duct design and M1503.3 ductless provisions separately.
+The [May errata](https://www.oregon.gov/bcd/codes-stand/Documents/23orsc-errata.pdf)
+correct a Chapter 15 dryer reference. Verify the integrated edition and
+project election before applying these checks. Do not carry them into 2026.

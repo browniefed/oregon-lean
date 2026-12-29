@@ -191,6 +191,13 @@ ADVICE = {
     "stallSignChair": "Provide the designated wheelchair user reservation panel and verify its wording.",
     "stallSignReflective": "Provide retroreflective faces for the surveyed parking signs.",
     "stallSignPost": "Mount the required stall panels on the same post and verify aisle signs separately.",
+    "homeExhaustCapacity": "Verify the rating point and specify sufficient exhaust capacity for the room and operating mode.",
+    "homeExhaustRating": "Document a source-specific exhaust rating under a recognized residential ventilation standard.",
+    "homeExhaustPressure": "Verify the fan rating at the specified static pressure and update the submitted airflow.",
+    "homeExhaustSound": "Select a quieter fan and verify the applicable rated airflow and mounting exception.",
+    "homeExhaustAutomatic": "Provide a timer or another approved automatic control.",
+    "homeExhaustOutdoors": "Route the exhaust directly outdoors and check termination location.",
+    "homeExhaustCirculation": "Separate sanitary exhaust from return air and neighboring dwelling systems.",
     "homeOutdoorSupport": "Provide a suitable foundation or pad. Verify grade clearance, support capacity and installation instructions.",
     "homeOutdoorAttachment": "Check the installed model and revision, then correct the support and fastening to match its installation instructions.",
     "hpwhInstructions": "Correct the drain installation against the instructions for the installed water heater.",
@@ -856,6 +863,13 @@ ISSUE = {
     "stallSignChair": "The wheelchair reservation panel or legend is missing.",
     "stallSignReflective": "The inspected stall signs lack required retroreflectivity.",
     "stallSignPost": "The required stall panels do not share one post.",
+    "homeExhaustCapacity": "The rated airflow falls below the minimum for this service.",
+    "homeExhaustRating": "The reviewed airflow rating lacks the required basis.",
+    "homeExhaustPressure": "The intermittent fan lacks a rating at the required pressure.",
+    "homeExhaustSound": "The fan exceeds the applicable noise limit.",
+    "homeExhaustAutomatic": "The sanitary exhaust lacks an accepted automatic control.",
+    "homeExhaustOutdoors": "The exhaust does not discharge directly outdoors.",
+    "homeExhaustCirculation": "The sanitary exhaust can recirculate or reach another dwelling.",
     "homeOutdoorSupport": "The inspected outdoor equipment lacks a supporting foundation or pad.",
     "homeOutdoorAttachment": "The inspected installation lacks the required support or fastening.",
     "hpwhInstructions": "The general condensate installation differs from the reviewed instructions.",
@@ -2314,6 +2328,9 @@ def explain(finding, item, sources, facts):
     elif "parkingSign" in spec:
         result["why"] = finding["reason"]
         result.update(spec["parkingSign"])
+    elif "exhaustFan" in spec:
+        result["why"] = finding["reason"]
+        result.update(spec["exhaustFan"])
     elif rule in ("homeOutdoorSupport", "homeOutdoorAttachment"):
         result["why"] = finding["reason"]
     elif rule in (

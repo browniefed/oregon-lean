@@ -3578,6 +3578,47 @@ INSPECTION_PROFILES = {
             (),
         ),
     ],
+    "exhaustFan": [
+        (
+            (
+                "IfcFan",
+            ),
+            "OregonExhaustFan",
+            (
+                "homeExhaustCapacity",
+                "homeExhaustRating",
+                "homeExhaustPressure",
+                "homeExhaustSound",
+                "homeExhaustAutomatic",
+                "homeExhaustOutdoors",
+                "homeExhaustCirculation",
+            ),
+            (
+                "ResidentialScope",
+                "NewConstruction",
+                "AlternateOrException",
+                "NaturalVentilation",
+                "LocalFan",
+                "RatingBasisConfirmed",
+                "SourceSpecific",
+                "HviOrAmca",
+                "StaticPressureVerified",
+                "Timer",
+                "ApprovedAutomatic",
+                "DirectOutdoors",
+                "NoRecirculation",
+                "NoTransfer",
+            ),
+            (
+                "Service",
+                "Mode",
+            ),
+            (
+                "SoundMilliSone",
+                "MaxMilliCfm",
+            ),
+        ),
+    ],
     "outdoorSupport": [
         (
             ("IfcCondenser", "IfcUnitaryEquipment", "IfcChiller"),
@@ -4661,6 +4702,13 @@ def profile_records(entries, products, confirmed, key):
                     record.update(travel_costs(product, a, trace))
                 except ValueError as exc:
                     trace["costProblem"] = str(exc)
+            if key == "exhaustFan":
+                if __package__:
+                    from .exhaust_fan_ifc import fan_ratings
+                else:
+                    from exhaust_fan_ifc import fan_ratings
+
+                record.update(fan_ratings(product, a, trace))
             if key == "parkingSign":
                 if __package__:
                     from .parking_sign_ifc import sign_panels

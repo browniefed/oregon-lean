@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "sha256": "5132b7b9dc151c411de84099bb4ece193f6461c331b65131d1fa62abab53d9a8",
+  "coverageConfirmed": true,
+  "exhaustFanReviews": {
+    "0000000000000000000022": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-FAN-22",
+      "source": "PRIVATE-FAN-SURVEY",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "servedSpace": "0000000000000000000021",
+      "serviceConfirmed": true,
+      "flowErrorMilliCfm": 0
+    },
+    "0000000000000000000050": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-FAN-50",
+      "source": "PRIVATE-FAN-SURVEY",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "servedSpace": "0000000000000000000049",
+      "serviceConfirmed": true,
+      "flowErrorMilliCfm": 0
+    },
+    "0000000000000000000078": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-FAN-78",
+      "source": "PRIVATE-FAN-SURVEY",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "servedSpace": "0000000000000000000077",
+      "serviceConfirmed": true,
+      "flowErrorMilliCfm": 0
+    },
+    "0000000000000000000106": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-FAN-106",
+      "source": "PRIVATE-FAN-SURVEY",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "servedSpace": "0000000000000000000105",
+      "serviceConfirmed": true,
+      "flowErrorMilliCfm": 0
+    }
+  }
+}
