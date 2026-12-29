@@ -270,6 +270,8 @@ plumbing,showerValve,extra/curbed-shower-retest.json,extra/curbless-test.json ex
 plumbing,showerWatertight,extra/curbless-test.json extra/unverified-curbless-barrier.json showers.json,extra/curbed-shower-retest.json,,,
 residential,airMeasure23,heat-measures.2023.json,heat-measures.2023.json,,,
 residential,airMeasure26,heat-measures.json,heat-measures.json,,heat-measures.json,
+residential,backupEvent26,backup26.json,backup26.json,,,
+residential,backupLockout26,backup26.json,backup26.json,,,
 residential,combustionMeasure23,heat-measures.2023.json,heat-measures.2023.json,,,heat-measures.2023.json
 residential,combustionMeasure26,heat-measures.json,heat-measures.json,,,heat-measures.json
 residential,ductBlower26,ducts26.json extra/duct-routes26.json,ducts26.json extra/duct-routes26.json,,,

@@ -529,6 +529,8 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | openingListing26 | 2026 ORSC | Manufacturer listing and label for a manufactured opening | determination |
 | openingSeal26 | 2026 ORSC | Opening seals with the elected table or blower door evidence | determination |
 | openingGlass26 | 2026 ORSC | Insulating glass conformance and accredited certification | determination |
+| backupLockout26 | 2026 ORSC | Normal-load lockout setting on a heat pump with covered backup heat | determination |
+| backupEvent26 | 2026 ORSC | Reviewed supplemental heat event with at least one supported trigger | determination |
 | mdDuctListing | 2010 OMDISC | Underfloor HVAC duct product listing | determination |
 | mdDuctInsulation | 2010 OMDISC | Insulation rating of manufactured dwelling duct material | determination |
 | mdDuctVapor | 2010 OMDISC | Permeance rating of the duct vapor retarder | determination |

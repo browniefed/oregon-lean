@@ -2352,6 +2352,26 @@ LIFT_POWER_PROFILES = {
 # Each profile lists the supported IFC classes, occurrence set, fixed selectors
 # and typed fields. Interval values need an explicit error in the same unit.
 RESIDENTIAL_RECORDS = {
+    "supplementalHeat": [
+        (
+            ("IfcCompressor",),
+            "OregonSupplementalHeat",
+            ("backupLockout26", "backupEvent26"),
+            (
+                "Prescriptive",
+                "HeatPump",
+                "InhibitsWhenAdequate",
+                "Operating",
+                "Shortfall",
+                "Defrost",
+                "CycleFault",
+                "ThermostatFault",
+                "UtilityResponse",
+            ),
+            ("Backup",),
+            (),
+        ),
+    ],
     "fenestration": [
         (
             ("IfcWindow", "IfcDoor"),
@@ -9419,6 +9439,7 @@ def extract(path, assertions):
         or assertions.get("elevatorPits")
         or assertions.get("energyRatingReviews")
         or assertions.get("fenestrationReviews")
+        or assertions.get("supplementalHeatReviews")
         or assertions.get("liftPowerReviews")
         or assertions.get("liftDisconnects")
         or assertions.get("fixtureSettings")
@@ -9657,6 +9678,13 @@ def extract(path, assertions):
     facts.extend(extra)
     extra, fenestration_details = energy_records(
         assertions.get("fenestrationReviews", {}), by_id, confirmed, "fenestration"
+    )
+    facts.extend(extra)
+    extra, supplementalheat_details = energy_records(
+        assertions.get("supplementalHeatReviews", {}),
+        by_id,
+        confirmed,
+        "supplementalHeat",
     )
     facts.extend(extra)
     power_facts, power_details = lift_power_reviews(
@@ -9937,6 +9965,7 @@ def extract(path, assertions):
         "elevatorPits": pit_guard_details,
         "energyRatingReviews": energyrating_details,
         "fenestrationReviews": fenestration_details,
+        "supplementalHeatReviews": supplementalheat_details,
         "liftPowerReviews": power_details,
         "liftDisconnects": lift_details,
         "fixtureSettings": setting_details,

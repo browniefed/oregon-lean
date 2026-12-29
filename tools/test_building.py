@@ -7671,7 +7671,7 @@ class Building(unittest.TestCase):
             registry = [
                 row for row in csv.DictReader(f) if row["status"] == "experimental"
             ]
-        self.assertEqual(len(registry), 373)
+        self.assertEqual(len(registry), 375)
         self.assertEqual(set(ADVICE), {r["rule"] for r in registry})
         examples = [{"rule": row["rule"], "subject": "inventory"} for row in registry]
         result = query({"action": "building", "facts": examples})
@@ -8270,6 +8270,35 @@ class IFC(unittest.TestCase):
             self.assertIn(old, src)
             facts, _ = self.changed(src.replace(old, new))
             cases.append((facts[0], state))
+        self.assertEqual(statuses([f for f, _ in cases]), [s for _, s in cases])
+
+    def test_ifc_backup(self):
+        src = self.check_energy_records("backup")
+        cases = []
+        for old, new, i, state in [
+            ("'resistance'", "'unknown'", 0, REVIEW),
+            ("'resistance'", "'none'", 0, "inapplicable"),
+            ("'Defrost',$,IFCBOOLEAN(.T.)", "'Defrost',$,IFCBOOLEAN(.F.)", 1, FAIL),
+            (
+                "'UtilityResponse',$,IFCBOOLEAN(.F.)",
+                "'UtilityResponse',$,IFCBOOLEAN(.T.)",
+                3,
+                MET,
+            ),
+            (
+                "'Operating',$,IFCBOOLEAN(.T.)",
+                "'Operating',$,IFCBOOLEAN(.F.)",
+                1,
+                "inapplicable",
+            ),
+        ]:
+            self.assertIn(old, src)
+            facts, _ = self.changed(src.replace(old, new))
+            cases.append((facts[i], state))
+        facts, _ = self.changed(src)
+        for fact in (facts[1], facts[3]):
+            fact["supplementalHeatReview"].pop("shortfall")
+        cases.extend([(facts[1], MET), (facts[3], MISSING)])
         self.assertEqual(statuses([f for f, _ in cases]), [s for _, s in cases])
 
     def test_ifc_energy_rating(self):

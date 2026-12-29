@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "coverageConfirmed": true,
+  "supplementalHeatReviews": {
+    "0000000000000000000020": {
+      "recordRef": "PRIVATE-20",
+      "source": "PRIVATE-PUMP",
+      "scopeConfirmed": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "exceptionsCleared": true,
+      "edition": "2026 ORSC"
+    },
+    "0000000000000000000030": {
+      "recordRef": "PRIVATE-30",
+      "source": "PRIVATE-PUMP",
+      "scopeConfirmed": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "exceptionsCleared": true,
+      "edition": "2026 ORSC"
+    }
+  },
+  "sha256": "094e69af4b29bb0b88817c3ef5dcb6cdb4e19ef78c90f238ecb1bc58ff5a8132"
+}

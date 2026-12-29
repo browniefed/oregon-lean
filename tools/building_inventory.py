@@ -800,6 +800,7 @@ def inventory(request):
                 "Recheck the ORSC energy locators against the reviewed chapter"
             )
         energy_links = {
+            "N1105.4.1.3": ["backupLockout26", "backupEvent26"],
             "N1104.3": ["openingRate26", "openingSeal26"],
             "N1104.4.3": ["openingRate26", "openingTest26", "openingListing26"],
             "N1104.8": ["openingSeal26"],

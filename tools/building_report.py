@@ -4,6 +4,8 @@ import csv
 from pathlib import Path
 
 ADVICE = {
+    "backupLockout26": "Have the controls specialist correct the lockout sequence and verify it under normal load.",
+    "backupEvent26": "Review staging, controller faults and utility signals, then retest the corrected sequence.",
     "openingRate26": "Select a product with a verified lower leakage rating and confirm the test basis.",
     "openingTest26": "Obtain a matching independent accredited test report using an accepted method.",
     "openingListing26": "Verify the product identity and obtain matching manufacturer listing and label evidence.",
@@ -371,6 +373,8 @@ ADVICE = {
 # Written for a recipient who can consult the cited edition separately.
 # No interpolation of measurements, private reasons, limits or source excerpts.
 ISSUE = {
+    "backupLockout26": "The configuration allows backup heat during adequate normal compressor operation.",
+    "backupEvent26": "The event record rules out every identified trigger for supplemental operation.",
     "openingRate26": "The leakage interval exceeds the applicable product limit.",
     "openingTest26": "Product test coverage or laboratory credentials are deficient.",
     "openingListing26": "The manufacturer listing or product label is absent.",
@@ -1426,6 +1430,9 @@ def explain(finding, item, sources, facts):
     ):
         result["why"] = failure_reason(rule, spec) if failed else finding["reason"]
         result.update(spec["fenestration"])
+    elif rule in ("backupLockout26", "backupEvent26"):
+        result["why"] = failure_reason(rule, spec) if failed else finding["reason"]
+        result.update(spec["supplementalHeat"])
     elif rule in (
         "mdDuctListing",
         "mdDuctInsulation",
