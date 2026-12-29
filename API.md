@@ -1162,6 +1162,22 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | exhaustOpeningDoor | 2023 ORSC | Exhaust separation from doors | determination |
 | exhaustOpeningWindow | 2023 ORSC | Exhaust separation from operable windows | determination |
 | exhaustOpeningMechanical | 2023 ORSC | Exhaust separation from mechanical intakes | determination |
+| cookingExhaustProvided | 2023 ORSC | Cooking exhaust provision | determination |
+| cookingExhaustBroilerHood | 2023 ORSC | Open-top broiler hood or integral alternative | determination |
+| cookingExhaustMetal | 2023 ORSC | Broiler hood material | determination |
+| cookingExhaustThickness | 2023 ORSC | Broiler hood metal thickness | determination |
+| cookingExhaustWidth | 2023 ORSC | Broiler hood width | determination |
+| cookingExhaustCoverage | 2023 ORSC | Broiler plan coverage | determination |
+| cookingExhaustClearance | 2023 ORSC | Broiler hood overhead separation | determination |
+| cookingExhaustDischarge | 2023 ORSC | Cooking duct destination | determination |
+| cookingExhaustSmooth | 2023 ORSC | Cooking exhaust duct interior | determination |
+| cookingExhaustAirtight | 2023 ORSC | Cooking exhaust duct tightness | determination |
+| cookingExhaustBackdraft | 2023 ORSC | Cooking exhaust backdraft control | determination |
+| cookingExhaustIndependent | 2023 ORSC | Cooking exhaust duct routing | determination |
+| cookingExhaustDuctless | 2023 ORSC | Ductless hood exception | determination |
+| cookingExhaustMakeup | 2023 ORSC | Cooking exhaust makeup air | determination |
+| cookingExhaustBalance | 2023 ORSC | Cooking makeup air balance | determination |
+| cookingExhaustMakeupDamper | 2023 ORSC | Cooking makeup air damper | determination |
 | homeOutdoorSupport | 2023 ORSC | Support for independent outdoor ground-supported equipment | determination |
 | homeOutdoorAttachment | 2023 ORSC | Attachment required by the manufacturer | determination |
 | hpwhInstructions | 2025 OMSC | Heat pump water heater drain installation instructions | determination |

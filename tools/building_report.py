@@ -472,6 +472,22 @@ ADVICE = {
     "exhaustOpeningDoor": "Relocate the outlet and verify the closest door opening.",
     "exhaustOpeningWindow": "Relocate the outlet and verify all operable window clearances.",
     "exhaustOpeningMechanical": "Increase the separation or elevation, or verify eligibility for a factory combination fitting.",
+    "cookingExhaustProvided": "Provide a qualifying cooking exhaust system and document the equipment selection.",
+    "cookingExhaustBroilerHood": "Provide a hood or verify the integral unit listing and label for use without one.",
+    "cookingExhaustMetal": "Specify a suitable metal hood and verify sheet thickness.",
+    "cookingExhaustThickness": "Select a thicker metal hood and verify the material specification.",
+    "cookingExhaustWidth": "Provide a hood at least as wide as the cooking unit and confirm plan coverage.",
+    "cookingExhaustCoverage": "Resize or reposition the hood above the full broiler footprint.",
+    "cookingExhaustClearance": "Increase separation from the applicable overhead surfaces and remeasure.",
+    "cookingExhaustDischarge": "Provide an outdoor duct termination and confirm the route.",
+    "cookingExhaustSmooth": "Specify a smooth interior and inspect joints and transitions.",
+    "cookingExhaustAirtight": "Correct leakage paths and verify duct tightness.",
+    "cookingExhaustBackdraft": "Provide backdraft protection and verify damper operation.",
+    "cookingExhaustIndependent": "Provide a separate cooking exhaust route and verify its connections.",
+    "cookingExhaustDuctless": "Verify the listing, label, installation instructions, continuous room exhaust and unexcepted natural ventilation or provide ducted discharge.",
+    "cookingExhaustMakeup": "Design and document a makeup air path for the system capacity.",
+    "cookingExhaustBalance": "Reconcile the design flows and verify the installed balance.",
+    "cookingExhaustMakeupDamper": "Document a damper meeting M1503.6.2 and verify the installation.",
     "homeOutdoorSupport": "Provide a suitable foundation or pad. Verify grade clearance, support capacity and installation instructions.",
     "homeOutdoorAttachment": "Check the installed model and revision, then correct the support and fastening to match its installation instructions.",
     "hpwhInstructions": "Correct the drain installation against the instructions for the installed water heater.",
@@ -1418,6 +1434,22 @@ ISSUE = {
     "exhaustOpeningDoor": "A door lies too close to the outlet.",
     "exhaustOpeningWindow": "An operable window lies too close to the outlet.",
     "exhaustOpeningMechanical": "An intake fails the distance and elevation alternatives without a qualifying combination fitting.",
+    "cookingExhaustProvided": "The cooking appliance lacks exhaust equipment.",
+    "cookingExhaustBroilerHood": "The broiler lacks a hood or the integral alternative fails a qualification.",
+    "cookingExhaustMetal": "The broiler hood is not metal.",
+    "cookingExhaustThickness": "The hood metal falls short of the selected minimum.",
+    "cookingExhaustWidth": "The hood is narrower than the broiler.",
+    "cookingExhaustCoverage": "The hood misses part of the cooking footprint or is misplaced.",
+    "cookingExhaustClearance": "An overhead surface is too close to the hood.",
+    "cookingExhaustDischarge": "The cooking exhaust lacks ducted discharge to the exterior.",
+    "cookingExhaustSmooth": "The duct interior is unsuitable for smooth flow.",
+    "cookingExhaustAirtight": "The duct is not airtight.",
+    "cookingExhaustBackdraft": "The exhaust lacks a backdraft damper.",
+    "cookingExhaustIndependent": "The exhaust shares ductwork with another system.",
+    "cookingExhaustDuctless": "The ductless installation fails at least one exception condition.",
+    "cookingExhaustMakeup": "The system exceeds the makeup air trigger and lacks a supply.",
+    "cookingExhaustBalance": "The reviewed makeup air rate does not approximately balance the exhaust.",
+    "cookingExhaustMakeupDamper": "The makeup system lacks a qualifying damper.",
     "homeOutdoorSupport": "The inspected outdoor equipment lacks a supporting foundation or pad.",
     "homeOutdoorAttachment": "The inspected installation lacks the required support or fastening.",
     "hpwhInstructions": "The general condensate installation differs from the reviewed instructions.",
@@ -3002,6 +3034,9 @@ def explain(finding, item, sources, facts):
     elif "exhaustOpening" in spec:
         result["why"] = finding["reason"]
         result.update(spec["exhaustOpening"])
+    elif "cookingExhaust" in spec:
+        result["why"] = finding["reason"]
+        result.update(spec["cookingExhaust"])
     elif rule in ("homeOutdoorSupport", "homeOutdoorAttachment"):
         result["why"] = finding["reason"]
     elif rule in (

@@ -26,6 +26,8 @@ structure Record where
   applicableOutlet : Option Bool := none
   exceptionClaimed : Option Bool := none
   basis : Option String := none
+  /-- Lower bound on distance to any tagged opening outside this assignment. -/
+  nearestOtherUm : Option Nat := none
   openings : Option (List Opening) := none
   deriving FromJson, ToJson, Inhabited
 
@@ -49,22 +51,26 @@ def selected (k : Check) (r : Record) : Option (List Opening) := do
   return xs.filter fun x => x.kind == some (category k)
 
 def combo (o : Opening) : Option Bool := do
+  if o.instructions == some false || o.livingSpace == some false then return false
   if !(← o.combination) then return false
   let manual ← o.instructions
   let living ← o.livingSpace
   return manual && living
 
 def decide (k : Check) (n : Nat) (o : Opening) : Option Finding := do
-  let d ← o.distanceUm
   if k != .mechanical then
+    let d ← o.distanceUm
     if d.low ≥ n then return .met "The opening clears the separation limit."
     if d.high < n then return .failed "The opening is too close to the outlet."
     return .review "Resolve the opening separation interval."
-  if o.aboveUm.any (fun h => h.low > d.high) then return .review "Reconcile elevation and separation."
-  if d.low ≥ 3048000 then return .met "The intake clears the full distance."
+  if o.distanceUm.any (fun d => o.aboveUm.any (fun h => h.low > d.high)) then
+    return .review "Reconcile elevation and separation."
+  if o.distanceUm.any (fun d => d.low ≥ 3048000) then return .met "The intake clears the full distance."
+  if combo o == some true then return .met "The verified combination fitting qualifies."
   let h ← o.aboveUm
   if h.low ≥ n then return .met "The exhaust clears the intake vertically."
-  if ← combo o then return .met "The verified combination fitting qualifies."
+  if combo o != some false then return ← none
+  let d ← o.distanceUm
   if d.high < 3048000 && h.high < n then
     return .failed "The intake fails both distances and no combination allowance qualifies."
   return .review "Resolve the separation or elevation interval."
@@ -73,11 +79,15 @@ def evaluate (k : Check) (r : Record) : Option Finding := do
   let xs ← selected k r
   if !(← r.applicableOutlet) then return .outside "The outlet is outside the reviewed exhaust scope."
   if ← r.exceptionClaimed then return .review "Review the separate exception or alternate."
-  if xs.isEmpty then return .outside "No opening of this kind was identified in the confirmed inventory."
   let n ← minimum r
-  let results ← xs.mapM (decide k n)
-  if let some issue := results.find? (fun x => x.value == some 0) then return issue
-  if let some issue := results.find? (fun x => x.value.isNone) then return issue
+  let results := xs.map (decide k n)
+  let known := results.filterMap id
+  if let some issue := known.find? (fun x => x.value == some 0) then return issue
+  if r.nearestOtherUm.any (· < 3048000) then
+    return .review "Resolve nearby openings assigned to a different exhaust survey."
+  if xs.isEmpty then return .outside "No opening of this kind was identified in the confirmed inventory."
+  guard (known.length == results.length)
+  if let some issue := known.find? (fun x => x.value.isNone) then return issue
   return .met "Every surveyed opening of this kind meets a reviewed clearance path."
 
 def metrics (k : Check) (r : Record) : Json := Id.run do

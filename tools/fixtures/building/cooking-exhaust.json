@@ -1,0 +1,139 @@
+{
+  "schema": 1,
+  "sha256": "657f28de717a639941974bd6b9b7bc574869640823d7fc7e50c4dadff1e492dc",
+  "coverageConfirmed": true,
+  "cookingExhaustReviews": {
+    "0000000000000000000029": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-COOKING-0",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "group": "0000000000000000000066",
+      "equipment": "0000000000000000000037",
+      "overhead": [
+        "0000000000000000000045"
+      ],
+      "layoutConfirmed": true,
+      "positionErrorUm": 10
+    },
+    "0000000000000000000076": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-COOKING-1",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "group": "0000000000000000000113",
+      "equipment": "0000000000000000000084",
+      "overhead": [
+        "0000000000000000000092"
+      ],
+      "layoutConfirmed": true,
+      "positionErrorUm": 10
+    },
+    "0000000000000000000123": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-COOKING-2",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "group": "0000000000000000000160",
+      "equipment": "0000000000000000000131",
+      "overhead": [
+        "0000000000000000000139"
+      ],
+      "layoutConfirmed": true,
+      "positionErrorUm": 10
+    },
+    "0000000000000000000170": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-COOKING-3",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "group": "0000000000000000000193",
+      "equipment": "0000000000000000000178",
+      "overhead": [],
+      "layoutConfirmed": true,
+      "positionErrorUm": 10
+    },
+    "0000000000000000000203": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-COOKING-4",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "group": "0000000000000000000226",
+      "equipment": "0000000000000000000211",
+      "overhead": [],
+      "layoutConfirmed": true,
+      "positionErrorUm": 10
+    },
+    "0000000000000000000236": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-COOKING-5",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "group": "0000000000000000000244",
+      "equipment": null,
+      "overhead": [],
+      "layoutConfirmed": true,
+      "positionErrorUm": 10
+    },
+    "0000000000000000000254": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-COOKING-6",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "group": "0000000000000000000280",
+      "equipment": "0000000000000000000262",
+      "overhead": [],
+      "layoutConfirmed": true,
+      "positionErrorUm": 10
+    },
+    "0000000000000000000290": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-COOKING-7",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "group": "0000000000000000000318",
+      "equipment": "0000000000000000000298",
+      "overhead": [],
+      "layoutConfirmed": true,
+      "positionErrorUm": 10
+    },
+    "0000000000000000000328": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-COOKING-8",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "group": "0000000000000000000356",
+      "equipment": "0000000000000000000336",
+      "overhead": [],
+      "layoutConfirmed": true,
+      "positionErrorUm": 10
+    }
+  }
+}

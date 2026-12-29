@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 952 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 968 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and [IFC examples for each registered check](#ifc-examples-by-rule). | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -198,8 +198,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-172 stored models with 185 manifests and 120 generated models. Each of the
-952 rules reaches at least one `conditionMet` or `conditionFailed`
+173 stored models with 186 manifests and 120 generated models. Each of the
+968 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad`, `liftPowerOpening`, `accessAffected`,
 `accessElevatorRequired` and `osscAssemblyPrimary`. For these triggers,
@@ -6431,3 +6431,46 @@ and [sidecar](../../tools/fixtures/building/exhaust-opening.json).
   measures closest 3D box separation and the vertical gap from intake top
   to exhaust bottom. The reviewer confirms this measurement convention,
   whether the window operates, R303.5.2 and R303.6, and all other rules.
+  Where declared, door and window overall dimensions must match the
+  opening body in local coordinates. The position error must bound each
+  tagged opening, including those in other surveys. Lean requests review
+  if the lower bound to a differently assigned opening falls below the
+  longest separation tested here. This conservative screen can flag a
+  neighboring opening that would qualify after classification. A confirmed
+  failure in the assigned set takes precedence over missing readings
+  for another opening of the same kind.
+
+### 2023 residential cooking exhaust
+
+[CookingExhaust](CookingExhaust.lean) checks equipment provision, open-top
+broiler hood details, ducted discharge, the ductless allowance and makeup
+air under selected parts of M1503. Start with the
+[IFC4 example](../../tools/fixtures/building/cooking-exhaust.ifc) and its
+[manifest](../../tools/fixtures/building/cooking-exhaust.json).
+
+- Key `cookingExhaustReviews` by an ELECTRICCOOKER IfcElectricAppliance.
+  Assign the cooker, exhaust equipment and applicable overhead surfaces
+  directly to one IfcGroup with ObjectType CookingExhaust. List the
+  `group`, `equipment` and `overhead` GlobalIds. Use null for absent
+  equipment and an empty list for no applicable surfaces. Set
+  `layoutConfirmed` only after verifying completeness, surface relevance
+  and alignment of appliance width with world X.
+- Use a USERDEFINED IfcFan with ObjectType Hood, DuctlessHood, Downdraft
+  or Integral and USERDEFINED IfcBuildingElementProxy occurrences with
+  ObjectType HoodClearanceSurface for cabinets and combustible surfaces.
+  The [adapter](../../tools/cooking_exhaust_ifc.py) measures both widths,
+  plan coverage and the smallest vertical gap above the hood top from
+  rectangular boxes. Include absolute position uncertainty for each
+  box in `positionErrorUm`. Ambiguous edges can leave a measurement
+  unresolved even when equipment provision is known.
+- Record DomesticCooking, OtherException, OpenTopBroiler and the applicable
+  inspection facts on OregonCookingExhaust. Confirm the listing and label
+  specifically for hoodless use when relying on integral broiler exhaust.
+  For a ductless hood, verify natural ventilation under R303.1 without
+  exceptions and continuous mechanical exhaust in that space. Review the
+  separate room exhaust equipment independently.
+- Basis US uses milli-CFM and SI uses mL/s for ContinuousFlow and
+  ExhaustCapacity. Use nanometres for ThicknessNm. Include reading
+  uncertainties in the same units. Establish capacity independently of
+  the operating flow. The reviewer confirms approximate balance, damper
+  qualification, duct construction and installation from project records.

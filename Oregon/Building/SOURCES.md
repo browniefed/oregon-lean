@@ -1063,3 +1063,13 @@ preservation. Review dryer-specific opening clearances, including ventilated
 soffits, and resolve the interaction with M1501.1 and M1504.3 separately.
 Use the actual revised items in M1504.3. Its editorial callout omits
 qualification details and the struck property-line item is excluded.
+
+The [same summary, pages 168–169](https://www.oregon.gov/bcd/codes-stand/Documents/23orsc-summaryofamendments.pdf#page=168)
+supports the [cooking exhaust checks](README.md#2023-residential-cooking-exhaust)
+for M1503.1, M1503.2.1, M1503.3 and M1503.6. Use the surviving hood
+clearance provision. The deleted cooking-surface dimension and deleted
+fuel condition do not control these checks. Preserve the printed unit
+alternatives separately. The makeup air trigger is strict. Review other
+equipment options, duct material, M1503.5 fan sizing and its M1505.5
+reference, M1503.6.1–2 installation details and other ventilation
+obligations separately. These records cover domestic cooking only.

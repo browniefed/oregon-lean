@@ -66,7 +66,41 @@ class Direct(unittest.TestCase):
                 (opening([clear]), MET),
                 (opening([short]), FAIL),
                 (opening([clear, short]), FAIL),
+                (opening([intake(), short]), FAIL),
+                (opening([short, intake()]), FAIL),
+                (opening([intake(combination=True, instructions=False)]), FAIL),
+                (
+                    opening(
+                        [
+                            dict(
+                                intake(
+                                    combination=True,
+                                    instructions=True,
+                                    livingSpace=True,
+                                ),
+                                aboveUm=None,
+                            )
+                        ]
+                    ),
+                    MET,
+                ),
                 (opening([intake(above=914400)]), MET),
+                (opening([intake(above=914400, distanceUm=None)]), MET),
+                (
+                    opening(
+                        [
+                            {
+                                "kind": "mechanical",
+                                "combination": True,
+                                "instructions": True,
+                                "livingSpace": True,
+                            }
+                        ]
+                    ),
+                    MET,
+                ),
+                (opening([intake(instructions=False)]), FAIL),
+                (opening([intake(distanceUm=None, combination=False)]), MISSING),
                 (opening([intake(3048000, 0, 1, combination=False)]), REVIEW),
                 (opening([intake(500000, 914400)]), REVIEW),
                 (opening([intake()]), MISSING),
@@ -177,6 +211,15 @@ class Models(unittest.TestCase):
             [r["status"] for r in rows if r["rule"] == "exhaustOpeningMechanical"],
             [MET, FAIL, MET, MET],
         )
+
+    def test_neighboring_surveys(self):
+        # Move the second survey's gravity intake beside the first exhaust.
+        facts = self.read(
+            "exhaust-opening", change=("11000.,0.,1500.", "800.,0.,1500.")
+        )
+        self.assertLess(facts[0]["exhaustOpeningReview"]["nearestOtherUm"], 914400)
+        rows = query({"action": "buildingReport", "facts": facts[:4]})["findings"]
+        self.assertEqual([r["status"] for r in rows], [REVIEW] * 4)
 
     def test_bad_path(self):
         for edit in [

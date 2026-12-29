@@ -5147,6 +5147,61 @@ INSPECTION_PROFILES = {
             (),
         ),
     ],
+    "cookingExhaust": [
+        (
+            (
+                "IfcElectricAppliance",
+            ),
+            "OregonCookingExhaust",
+            (
+                "cookingExhaustProvided",
+                "cookingExhaustBroilerHood",
+                "cookingExhaustMetal",
+                "cookingExhaustThickness",
+                "cookingExhaustWidth",
+                "cookingExhaustCoverage",
+                "cookingExhaustClearance",
+                "cookingExhaustDischarge",
+                "cookingExhaustSmooth",
+                "cookingExhaustAirtight",
+                "cookingExhaustBackdraft",
+                "cookingExhaustIndependent",
+                "cookingExhaustDuctless",
+                "cookingExhaustMakeup",
+                "cookingExhaustBalance",
+                "cookingExhaustMakeupDamper",
+            ),
+            (
+                "DomesticCooking",
+                "OtherException",
+                "OpenTopBroiler",
+                "IntegralListed",
+                "IntegralLabeled",
+                "MetalHood",
+                "DuctedOutdoors",
+                "SmoothInterior",
+                "AirtightDuct",
+                "BackdraftDamper",
+                "SeparateDuct",
+                "HoodListed",
+                "HoodLabeled",
+                "InstalledPerInstructions",
+                "NaturalWithoutException",
+                "ContinuousMechanical",
+                "MakeupProvided",
+                "ApproximateBalance",
+                "QualifyingDamper",
+            ),
+            (
+                "Basis",
+            ),
+            (
+                "ThicknessNm",
+                "ContinuousFlow",
+                "ExhaustCapacity",
+            ),
+        ),
+    ],
     "outdoorSupport": [
         (
             ("IfcCondenser", "IfcUnitaryEquipment", "IfcChiller"),
@@ -6558,6 +6613,13 @@ def profile_records(entries, products, confirmed, key, surveyed_boxes=None):
                     from motor_protection_ifc import motor_protection
 
                 record.update(motor_protection(product, a, trace))
+            if key == "cookingExhaust":
+                if __package__:
+                    from .cooking_exhaust_ifc import cooking_exhaust
+                else:
+                    from cooking_exhaust_ifc import cooking_exhaust
+
+                record.update(cooking_exhaust(product, a, trace))
             if key == "dryerExhaust":
                 if __package__:
                     from .dryer_exhaust_ifc import dryer_exhaust

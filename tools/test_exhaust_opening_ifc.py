@@ -189,7 +189,7 @@ class ExhaustOpening(unittest.TestCase):
         self.rejected()
         for n in (GRAVITY, MECHANICAL, DOOR, WINDOW):
             self.model[n + 10].NominalValue = self.model.createIfcIdentifier("EX-2")
-        self.assertEqual(self.measure(), {"openings": []})
+        self.assertEqual(self.measure(), {"openings": [], "nearestOtherUm": 1237940})
         self.assertIsNone(self.trace["assignment"])
         self.assertEqual(list(self.trace["boxesUm"]), [guid(EXHAUST)])
         self.entry["openings"] = [guid(GRAVITY)]
@@ -261,7 +261,14 @@ class ExhaustOpening(unittest.TestCase):
             [["-600000", "-1650000", "1000000"], ["600000", "-1550000", "2000000"]],
         )
         profile.Position.RefDirection = None
-        self.assertNotEqual(self.measure(), {"openings": EXPECTED})
+        self.rejected()
+
+    def test_declared_sizes(self):
+        self.model[WINDOW].OverallWidth = 2000.0
+        self.rejected()
+        self.model[WINDOW].OverallWidth = 1200.0
+        self.model[DOOR].OverallHeight = 2300.0
+        self.rejected()
 
     def test_metres_precision_and_position_error(self):
         import ifcopenshell
@@ -271,6 +278,9 @@ class ExhaustOpening(unittest.TestCase):
         model[2].Precision = 1e-9
         for point in model.by_type("IfcCartesianPoint"):
             point.Coordinates = [x / 1000 for x in point.Coordinates]
+        for n in (DOOR, WINDOW):
+            model[n].OverallHeight /= 1000
+            model[n].OverallWidth /= 1000
         for n in (EXHAUST, GRAVITY, MECHANICAL, DOOR, WINDOW):
             model[n + 6].Depth /= 1000
             model[n + 7].XDim /= 1000
@@ -388,7 +398,10 @@ class ExhaustOpening(unittest.TestCase):
             RelatedObjects=[stray],
             RelatingPropertyDefinition=pset,
         )
-        self.assertEqual(self.measure(), {"openings": EXPECTED})
+        self.rejected()  # The other survey has no measurable opening body.
+        stray.Representation = model[WINDOW].Representation
+        stray.ObjectPlacement = model[WINDOW].ObjectPlacement
+        self.assertIn("nearestOtherUm", self.measure())
         pset.HasProperties[0].NominalValue = model.createIfcIdentifier("EX-1")
         self.rejected()
 

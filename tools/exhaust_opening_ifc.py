@@ -134,7 +134,23 @@ def _box(obj, context, scale):
         seen.add(placement.id())
         frames.append(placement.RelativePlacement)
         placement = placement.PlacementRelTo
-    for frame in frames:
+    # Overall dimensions refer to the element's local X and Z axes,
+    # before its occurrence placement but after any solid placement.
+    for index, frame in enumerate(frames):
+        if index == int(solid.Position is not None) and obj.is_a() in (
+            "IfcWindow",
+            "IfcDoor",
+        ):
+            for dimension, axis in ((obj.OverallWidth, 0), (obj.OverallHeight, 2)):
+                require(
+                    dimension is None
+                    or (
+                        isfinite(dimension)
+                        and dimension > 0
+                        and Fraction(str(dimension)) * scale == high[axis] - low[axis]
+                    ),
+                    "reconcile the declared opening dimensions with its local body",
+                )
         origin, axes, step = _frame(frame, scale)
         spacing += step
         ends = [
@@ -210,6 +226,7 @@ def _inventory(exhaust, ids, ref, unique):
         (pset,) = occurrence_definitions(obj, NEARBY)
         surveys.add(pset.id())
     # A record for this survey on anything unlisted means an incomplete inventory.
+    others = []
     for pset in model.by_type("IfcPropertySet"):
         if pset.Name == NEARBY and pset.id() not in surveys:
             require(
@@ -223,7 +240,17 @@ def _inventory(exhaust, ids, ref, unique):
                 ),
                 "list and assign every opening recorded for this survey",
             )
-    return objects, link
+            (assignment,) = model.get_inverse(pset)
+            (obj,) = assignment.RelatedObjects
+            require(
+                assignment.is_a("IfcRelDefinesByProperties")
+                and unique(assignment, pset, obj)
+                and _plain(obj)
+                and obj.is_a() in KINDS.values(),
+                "resolve the other opening survey",
+            )
+            others.append(obj)
+    return objects, link, others
 
 
 def _record(obj, ref, detail):
@@ -264,7 +291,7 @@ def _survey(product, entry, trace):
         and ref.strip(),
         "list each opening once and give a natural position error",
     )
-    objects, link = _inventory(product, ids, ref, unique)
+    objects, link, others = _inventory(product, ids, ref, unique)
     context, scale_mm, precision_mm = _project(model)
     scale = 1000 * scale_mm
     # As for conversion, bound the 3D norm of the context precision.
@@ -307,13 +334,27 @@ def _survey(product, entry, trace):
         }
         reading.update(record)
         openings.append(reading)
+    result = {"openings": openings}
+    # Even a different private reference can describe an opening near this
+    # outlet. Forward the closest conservative distance to Lean for review.
+    if others:
+        bounds = {}
+        for obj in others:
+            near, far, other = box(obj)
+            square = sum(
+                max(0, c - b, a - d) ** 2 for a, b, c, d in zip(low, high, near, far)
+            )
+            length = _interval(square, own + other)
+            bounds[obj.GlobalId] = max(0, length["value"] - length["error"])
+        trace["otherOpeningBoundsUm"] = bounds
+        result["nearestOtherUm"] = min(bounds.values())
     trace["assignment"] = link.GlobalId if link else None
     trace["openings"] = details
     trace["boxesUm"] = {
         key: [list(map(str, corner)) for corner in corners]
         for key, corners in boxes.items()
     }
-    return {"openings": openings}
+    return result
 
 
 def exhaust_opening(product, entry, trace):
