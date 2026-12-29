@@ -889,6 +889,15 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | simpleHvacGross | 2025 OEESC | HVAC worksheet gross area | determination |
 | simpleLightingGross | 2025 OEESC | Lighting worksheet gross area | determination |
 | simpleLightingUse | 2025 OEESC | Lighting worksheet qualifying use share | determination |
+| simpleSystemZone | 2025 OEESC | Single zone HVAC service | determination |
+| simpleSystemThermostat | 2025 OEESC | HVAC changeover control | determination |
+| simpleSystemHumidity | 2025 OEESC | Humidity control heat source | determination |
+| simpleSystemSetback | 2025 OEESC | Nonresidential off-hours controls | determination |
+| simpleSystemOptimum | 2025 OEESC | Supply airflow and optimum start | determination |
+| simpleSystemBalance | 2025 OEESC | Ducted air balancing specification | determination |
+| simpleSystemInterlock | 2025 OEESC | Separate heating and cooling control interlock | determination |
+| simpleSystemSupplemental | 2025 OEESC | Heat pump auxiliary lockout | determination |
+| simpleSystemOutdoor | 2025 OEESC | Auxiliary stage and outdoor thermostat | determination |
 | homeOutdoorSupport | 2023 ORSC | Support for independent outdoor ground-supported equipment | determination |
 | homeOutdoorAttachment | 2023 ORSC | Attachment required by the manufacturer | determination |
 | hpwhInstructions | 2025 OMSC | Heat pump water heater drain installation instructions | determination |

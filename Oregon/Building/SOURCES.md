@@ -701,3 +701,10 @@ Check HVAC system eligibility, lighting controls and power, envelope
 performance, required credits, amendments and exceptions separately.
 These are state worksheet checks. The underlying standard still needs
 independent verification.
+
+The [BCD simplified HVAC checklist](https://www.oregon.gov/bcd/codes-stand/Documents/oeesc-simple-building-hvac.pdf)
+contains selected system criteria on pages 1 and 2. Verify the off-hours
+sequence against both referenced control provisions, separate residential
+and guest-room cases, check heat pump exclusions and coordinate the
+[Oregon HVAC amendment checks](EnergyHVAC.lean). The checklist cannot
+establish the correctness of manufacturer data or control programming.

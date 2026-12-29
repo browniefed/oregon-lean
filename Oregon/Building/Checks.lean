@@ -76,6 +76,7 @@ import Oregon.Building.OccupantLoad
 import Oregon.Building.Occupancy
 import Oregon.Building.EgressProjection
 import Oregon.Building.SimpleEnergy
+import Oregon.Building.SimpleHvac
 import Oregon.Building.OutdoorSupport
 import Oregon.Building.HeatPumpDrain
 import Oregon.Building.RooftopReplacement
@@ -230,6 +231,9 @@ inductive Rule where
   | simpleEnvelopeStories | simpleEnvelopeGross | simpleEnvelopeCurb | simpleEnvelopeWindow
   | simpleEnvelopeSky | simpleHvacStories | simpleHvacGross | simpleLightingGross
   | simpleLightingUse
+  | simpleSystemZone | simpleSystemThermostat | simpleSystemHumidity | simpleSystemSetback
+  | simpleSystemOptimum | simpleSystemBalance | simpleSystemInterlock | simpleSystemSupplemental
+  | simpleSystemOutdoor
   | homeOutdoorSupport | homeOutdoorAttachment
   | hpwhInstructions | hpwhDisposal | hpwhFreeze | hpwhOutlet | hpwhCold
   | rtuWeight | rtuDimensions | rtuSupport | rtuPosition | rtuCurb | rtuDocuments
@@ -1785,6 +1789,33 @@ def spec : Rule → Spec
   | .simpleLightingUse => ⟨"2025 OEESC", "Form simplified lighting base item 1",
     "Lighting worksheet qualifying use share",
     "Confirm the selected method, exceptions, area definitions, all other checklist conditions, credits and the adopted standard separately.", "determination", 1, false⟩
+  | .simpleSystemZone => ⟨"2025 OEESC", "Form simplified HVAC 6.3.2 served zones",
+    "Single zone HVAC service",
+    "Verify checklist eligibility, capacity ratings, applicability, control sequences, exceptions and the remaining HVAC and credit requirements.", "determination", 1, false⟩
+  | .simpleSystemThermostat => ⟨"2025 OEESC", "Form simplified HVAC 6.3.2 thermostat",
+    "HVAC changeover control",
+    "Verify checklist eligibility, capacity ratings, applicability, control sequences, exceptions and the remaining HVAC and credit requirements.", "determination", 1, false⟩
+  | .simpleSystemHumidity => ⟨"2025 OEESC", "Form simplified HVAC 6.3.2 humidity",
+    "Humidity control heat source",
+    "Verify checklist eligibility, capacity ratings, applicability, control sequences, exceptions and the remaining HVAC and credit requirements.", "determination", 1, false⟩
+  | .simpleSystemSetback => ⟨"2025 OEESC", "Form simplified HVAC 6.3.2 nonresidential capacity",
+    "Nonresidential off-hours controls",
+    "Verify checklist eligibility, capacity ratings, applicability, control sequences, exceptions and the remaining HVAC and credit requirements.", "determination", 1, false⟩
+  | .simpleSystemOptimum => ⟨"2025 OEESC", "Form simplified HVAC 6.3.2 supply capacity",
+    "Supply airflow and optimum start",
+    "Verify checklist eligibility, capacity ratings, applicability, control sequences, exceptions and the remaining HVAC and credit requirements.", "determination", 1, false⟩
+  | .simpleSystemBalance => ⟨"2025 OEESC", "Form simplified HVAC 6.3.2 air balancing",
+    "Ducted air balancing specification",
+    "Verify checklist eligibility, capacity ratings, applicability, control sequences, exceptions and the remaining HVAC and credit requirements.", "determination", 1, false⟩
+  | .simpleSystemInterlock => ⟨"2025 OEESC", "Form simplified HVAC 6.3.2 thermostat interlock",
+    "Separate heating and cooling control interlock",
+    "Verify checklist eligibility, capacity ratings, applicability, control sequences, exceptions and the remaining HVAC and credit requirements.", "determination", 1, false⟩
+  | .simpleSystemSupplemental => ⟨"2025 OEESC", "Form simplified HVAC 6.3.2 auxiliary resistance",
+    "Heat pump auxiliary lockout",
+    "Verify checklist eligibility, capacity ratings, applicability, control sequences, exceptions and the remaining HVAC and credit requirements.", "determination", 1, false⟩
+  | .simpleSystemOutdoor => ⟨"2025 OEESC", "Form simplified HVAC 6.3.2 multistage control",
+    "Auxiliary stage and outdoor thermostat",
+    "Verify checklist eligibility, capacity ratings, applicability, control sequences, exceptions and the remaining HVAC and credit requirements.", "determination", 1, false⟩
   | .homeOutdoorSupport => ⟨"2023 ORSC", "BCD interpretation 25-02 answer 1",
     "Foundation or pad for independent outdoor ground-supported mechanical equipment",
     "Verify the support design, grade clearance, permit edition and structural loads separately.", "determination", 1, false⟩
@@ -2694,6 +2725,7 @@ structure Facts where
   occupancyReview : Option Occupancy.Record := none
   egressProjectionReview : Option EgressProjection.Record := none
   simpleEnergyReview : Option SimpleEnergy.Record := none
+  simpleHvacReview : Option SimpleHvac.Record := none
   outdoorSupportReview : Option OutdoorSupport.Record := none
   heatPumpDrainReview : Option HeatPumpDrain.Record := none
   rooftopReplacementReview : Option RooftopReplacement.Record := none
@@ -3886,6 +3918,18 @@ def Rule.simpleEnergyKind : Rule → Option SimpleEnergy.Check
   | .simpleLightingUse => some .lightingUse
   | _ => none
 
+def Rule.simpleHvacKind : Rule → Option SimpleHvac.Check
+  | .simpleSystemZone => some .zone
+  | .simpleSystemThermostat => some .thermostat
+  | .simpleSystemHumidity => some .humidity
+  | .simpleSystemSetback => some .setback
+  | .simpleSystemOptimum => some .optimum
+  | .simpleSystemBalance => some .balance
+  | .simpleSystemInterlock => some .interlock
+  | .simpleSystemSupplemental => some .supplemental
+  | .simpleSystemOutdoor => some .outdoor
+  | _ => none
+
 def Rule.outdoorSupportKind : Rule → Option OutdoorSupport.Check
   | .homeOutdoorSupport => some .support
   | .homeOutdoorAttachment => some .attachment
@@ -3997,6 +4041,9 @@ def egressProjectionResult (f : Facts) : Option Equipment.Finding := do
 
 def simpleEnergyResult (f : Facts) : Option Equipment.Finding := do
   SimpleEnergy.evaluate (← f.rule.simpleEnergyKind) (← f.simpleEnergyReview)
+
+def simpleHvacResult (f : Facts) : Option Equipment.Finding := do
+  SimpleHvac.evaluate (← f.rule.simpleHvacKind) (← f.simpleHvacReview)
 
 def outdoorSupportResult (f : Facts) : Option Equipment.Finding := do
   OutdoorSupport.evaluate (← f.rule.outdoorSupportKind) (← f.outdoorSupportReview)
@@ -4132,6 +4179,10 @@ def egressProjectionFacts (f : Facts) : Facts :=
 def simpleEnergyFacts (f : Facts) : Facts :=
   if f.rule.simpleEnergyKind.isNone then f
   else { f with measured := (simpleEnergyResult f).bind Equipment.Finding.value, uncertainty := some 0 }
+
+def simpleHvacFacts (f : Facts) : Facts :=
+  if f.rule.simpleHvacKind.isNone then f
+  else { f with measured := (simpleHvacResult f).bind Equipment.Finding.value, uncertainty := some 0 }
 
 def outdoorSupportFacts (f : Facts) : Facts :=
   if f.rule.outdoorSupportKind.isNone then f
@@ -6305,6 +6356,19 @@ def simpleEnergyStop (f : Facts) : Option (Stop × String) := Id.run do
       return some (.review, "Use the determination derived from the simple energy evidence.")
     return none
 
+def simpleHvacStop (f : Facts) : Option (Stop × String) := Id.run do
+  if f.rule.simpleHvacKind.isNone then return none
+  if f.coverageConfirmed != some true then
+    return some (.missing, "Verify the complete simple hvac survey.")
+  match simpleHvacResult f with
+  | none => return some (.missing, "Complete the simple hvac record for this check.")
+  | some (.outside reason) => return some (.outside, reason)
+  | some (.review reason) => return some (.review, reason)
+  | some result =>
+    if result.value != f.measured || f.uncertainty != some 0 then
+      return some (.review, "Use the determination derived from the simple hvac evidence.")
+    return none
+
 def outdoorSupportStop (f : Facts) : Option (Stop × String) := Id.run do
   if f.rule.outdoorSupportKind.isNone then return none
   if f.coverageConfirmed != some true then
@@ -7083,6 +7147,7 @@ def preflight (f : Facts) : Option (Stop × String) :=
   else if (occupancyStop f).isSome then occupancyStop f
   else if (egressProjectionStop f).isSome then egressProjectionStop f
   else if (simpleEnergyStop f).isSome then simpleEnergyStop f
+  else if (simpleHvacStop f).isSome then simpleHvacStop f
   else if (outdoorSupportStop f).isSome then outdoorSupportStop f
   else if (heatPumpDrainStop f).isSome then heatPumpDrainStop f
   else if (rooftopReplacementStop f).isSome then rooftopReplacementStop f
@@ -7303,6 +7368,7 @@ def report (facts : Array Facts) : Except String Json := do
     let f := occupancyFacts f
     let f := egressProjectionFacts f
     let f := simpleEnergyFacts f
+    let f := simpleHvacFacts f
     let f := outdoorSupportFacts f
     let f := heatPumpDrainFacts f
     let f := rooftopReplacementFacts f
@@ -7437,6 +7503,8 @@ def report (facts : Array Facts) : Except String Json := do
       ((egressProjectionResult f).map Equipment.Finding.reason).getD reason
     else if f.rule.simpleEnergyKind.isSome && (status == conditionMet || status == conditionFailed) then
       ((simpleEnergyResult f).map Equipment.Finding.reason).getD reason
+    else if f.rule.simpleHvacKind.isSome && (status == conditionMet || status == conditionFailed) then
+      ((simpleHvacResult f).map Equipment.Finding.reason).getD reason
     else if f.rule.outdoorSupportKind.isSome && (status == conditionMet || status == conditionFailed) then
       ((outdoorSupportResult f).map Equipment.Finding.reason).getD reason
     else if f.rule.heatPumpDrainKind.isSome && (status == conditionMet || status == conditionFailed) then
@@ -7493,7 +7561,7 @@ def report (facts : Array Facts) : Except String Json := do
     let hideSurvey := (f.rule.boilerCheck || f.rule == Rule.elevatorPath || f.rule == Rule.elevatorAccess ||
       f.rule == Rule.elevatorDrains || f.rule.pipeCheck || f.rule.accessBase == Rule.applianceService || f.rule.elevation ||
       f.rule.pitCheck || f.rule.guardCheck || f.rule.hydrogenCheck || f.rule.recordCheck ||
-      f.rule.refrigerantKind.isSome || f.rule.ductKind.isSome || f.rule.residentialFanKind.isSome || f.rule.climateKind.isSome || f.rule.splitKind.isSome || f.rule.pipeInsulationKind.isSome || f.rule.rampKind.isSome || f.rule.elevatorPitKind.isSome || f.rule.adaDoorKind.isSome || f.rule.fixtureSettingKind.isSome || f.rule.liftDisconnectKind.isSome || f.rule.liftPowerKind.isSome || f.rule.energyRatingKind.isSome || f.rule.fenestrationKind.isSome || f.rule.supplementalHeatKind.isSome || f.rule.airBarrierKind.isSome || f.rule.simulationKind.isSome || f.rule.envelopeOpeningsKind.isSome || f.rule.insulationKind.isSome || f.rule.fixtureEfficiencyKind.isSome || f.rule.roomAccessoryKind.isSome || f.rule.accessibleToiletKind.isSome || f.rule.accessibleBasinKind.isSome || f.rule.accessibleUrinalKind.isSome || f.rule.accessibleShowerKind.isSome || f.rule.r3ExpansionKind.isSome || f.rule.accessScopeKind.isSome || f.rule.structuralErrataKind.isSome || f.rule.alternativeApprovalKind.isSome || f.rule.tanklessKind.isSome || f.rule.wetVentKind.isSome || f.rule.vesselKind.isSome || f.rule.fireAlarmKind.isSome || f.rule.faultCurrentKind.isSome || f.rule.measurePackageKind.isSome || f.rule.zoneControlKind.isSome || f.rule.energySummaryKind.isSome || f.rule.fireTurnKind.isSome || f.rule.doorDefaultKind.isSome || f.rule.aerialKind.isSome || f.rule.parkServiceKind.isSome || f.rule.parkWalkKind.isSome || f.rule.parkLightingKind.isSome || f.rule.parkLotKind.isSome || f.rule.accessTravelKind.isSome || f.rule.parkPlayKind.isSome || f.rule.parkExtentKind.isSome || f.rule.accessAlternateKind.isSome || f.rule.parkingSignKind.isSome || f.rule.exhaustFanKind.isSome || f.rule.houseAirKind.isSome || f.rule.wiringSupportKind.isSome || f.rule.egressVolumeKind.isSome || f.rule.egressWidthKind.isSome || f.rule.occupantLoadKind.isSome || f.rule.occupancyKind.isSome || f.rule.egressProjectionKind.isSome || f.rule.simpleEnergyKind.isSome || f.rule.outdoorSupportKind.isSome || f.rule.heatPumpDrainKind.isSome || f.rule.rooftopReplacementKind.isSome || f.rule.thermalProductKind.isSome || f.rule.plumbingSafetyKind.isSome || f.rule.receptacleKind.isSome || f.rule.legacyWiringKind.isSome || f.rule.manufacturedDuctKind.isSome || f.rule.homeLightKind.isSome || f.rule.heatMeasureKind.isSome || f.rule.showerKind.isSome || f.rule.energyFormKind.isSome || f.rule.energyProjectKind.isSome || f.rule.lightingKind.isSome || f.rule.energySystemKind.isSome || f.rule.energyHVACKind.isSome || f.rule.garageKind.isSome || f.rule.repairCheck || f.rule.interfaceKind.isSome || f.rule.serviceAccess || f.rule.installationCheck || f.rule.locationCheck || f.rule.structureCheck || f.rule.equipmentCheck || f.rule.exitDevice || f.rule.lightRecord || f.rule.adaBay || f.rule.adaCountCheck) && (gate f).isSome
+      f.rule.refrigerantKind.isSome || f.rule.ductKind.isSome || f.rule.residentialFanKind.isSome || f.rule.climateKind.isSome || f.rule.splitKind.isSome || f.rule.pipeInsulationKind.isSome || f.rule.rampKind.isSome || f.rule.elevatorPitKind.isSome || f.rule.adaDoorKind.isSome || f.rule.fixtureSettingKind.isSome || f.rule.liftDisconnectKind.isSome || f.rule.liftPowerKind.isSome || f.rule.energyRatingKind.isSome || f.rule.fenestrationKind.isSome || f.rule.supplementalHeatKind.isSome || f.rule.airBarrierKind.isSome || f.rule.simulationKind.isSome || f.rule.envelopeOpeningsKind.isSome || f.rule.insulationKind.isSome || f.rule.fixtureEfficiencyKind.isSome || f.rule.roomAccessoryKind.isSome || f.rule.accessibleToiletKind.isSome || f.rule.accessibleBasinKind.isSome || f.rule.accessibleUrinalKind.isSome || f.rule.accessibleShowerKind.isSome || f.rule.r3ExpansionKind.isSome || f.rule.accessScopeKind.isSome || f.rule.structuralErrataKind.isSome || f.rule.alternativeApprovalKind.isSome || f.rule.tanklessKind.isSome || f.rule.wetVentKind.isSome || f.rule.vesselKind.isSome || f.rule.fireAlarmKind.isSome || f.rule.faultCurrentKind.isSome || f.rule.measurePackageKind.isSome || f.rule.zoneControlKind.isSome || f.rule.energySummaryKind.isSome || f.rule.fireTurnKind.isSome || f.rule.doorDefaultKind.isSome || f.rule.aerialKind.isSome || f.rule.parkServiceKind.isSome || f.rule.parkWalkKind.isSome || f.rule.parkLightingKind.isSome || f.rule.parkLotKind.isSome || f.rule.accessTravelKind.isSome || f.rule.parkPlayKind.isSome || f.rule.parkExtentKind.isSome || f.rule.accessAlternateKind.isSome || f.rule.parkingSignKind.isSome || f.rule.exhaustFanKind.isSome || f.rule.houseAirKind.isSome || f.rule.wiringSupportKind.isSome || f.rule.egressVolumeKind.isSome || f.rule.egressWidthKind.isSome || f.rule.occupantLoadKind.isSome || f.rule.occupancyKind.isSome || f.rule.egressProjectionKind.isSome || f.rule.simpleEnergyKind.isSome || f.rule.simpleHvacKind.isSome || f.rule.outdoorSupportKind.isSome || f.rule.heatPumpDrainKind.isSome || f.rule.rooftopReplacementKind.isSome || f.rule.thermalProductKind.isSome || f.rule.plumbingSafetyKind.isSome || f.rule.receptacleKind.isSome || f.rule.legacyWiringKind.isSome || f.rule.manufacturedDuctKind.isSome || f.rule.homeLightKind.isSome || f.rule.heatMeasureKind.isSome || f.rule.showerKind.isSome || f.rule.energyFormKind.isSome || f.rule.energyProjectKind.isSome || f.rule.lightingKind.isSome || f.rule.energySystemKind.isSome || f.rule.energyHVACKind.isSome || f.rule.garageKind.isSome || f.rule.repairCheck || f.rule.interfaceKind.isSome || f.rule.serviceAccess || f.rule.installationCheck || f.rule.locationCheck || f.rule.structureCheck || f.rule.equipmentCheck || f.rule.exitDevice || f.rule.lightRecord || f.rule.adaBay || f.rule.adaCountCheck) && (gate f).isSome
     let metadata := if hideSurvey || ((f.rule.protection || f.rule.loftCheck || f.rule.pdxFire || f.rule.grade || f.rule == Rule.escapeOpenings) && (gate f).isSome) ||
         (cleanoutStop f).isSome || (f.rule.limited && (specialSpaceStop f).isSome) ||
         (f.rule == Rule.dedicatedHeight && (dedicatedStop f).isSome) ||
@@ -7704,6 +7772,12 @@ def report (facts : Array Facts) : Except String Json := do
       | some k, some r =>
         if status == conditionMet || status == conditionFailed then
           metadata.setObjVal! "simpleEnergy" (SimpleEnergy.metrics k r)
+        else metadata
+      | _, _ => metadata
+    let metadata := match f.rule.simpleHvacKind, f.simpleHvacReview with
+      | some k, some r =>
+        if status == conditionMet || status == conditionFailed then
+          metadata.setObjVal! "simpleHvac" (SimpleHvac.metrics k r)
         else metadata
       | _, _ => metadata
     let metadata := match f.rule.refrigerantKind, f.refrigerantReview with

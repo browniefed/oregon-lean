@@ -3926,6 +3926,52 @@ INSPECTION_PROFILES = {
             ),
         ),
     ],
+    "simpleHvac": [
+        (
+            (
+                "IfcUnitaryEquipment",
+            ),
+            "OregonSimpleHvac",
+            (
+                "simpleSystemZone",
+                "simpleSystemThermostat",
+                "simpleSystemHumidity",
+                "simpleSystemSetback",
+                "simpleSystemOptimum",
+                "simpleSystemBalance",
+                "simpleSystemInterlock",
+                "simpleSystemSupplemental",
+                "simpleSystemOutdoor",
+            ),
+            (
+                "MethodConfirmed",
+                "AlternateOrException",
+                "ManualChangeover",
+                "DualSetpoint",
+                "HumidityReheat",
+                "HotGasOnly",
+                "EntirelyRecoveredOnSite",
+                "IntermittentNonresidential",
+                "OffHoursVerified",
+                "OptimumStart",
+                "Ducted",
+                "BalancingSpecified",
+                "SeparateHeatCool",
+                "ThermostatsInterlocked",
+                "InternalResistancePump",
+                "SupplementalLockout",
+                "LastStageOnly",
+                "ExclusiveCutoff",
+            ),
+            (
+                "PumpControl",
+            ),
+            (
+                "PeakCapacityBtuH",
+                "OutdoorCutoffMilliF",
+            ),
+        ),
+    ],
     "outdoorSupport": [
         (
             ("IfcCondenser", "IfcUnitaryEquipment", "IfcChiller"),
@@ -5072,6 +5118,13 @@ def profile_records(entries, products, confirmed, key):
                 require(method in ("envelope", "lighting", "hvac"), "select the BCD checklist")
                 rules = tuple(rule for rule in rules if rule.startswith("simple" + method.title()))
                 record.update(simple_energy(product, a, trace))
+            if key == "simpleHvac":
+                if __package__:
+                    from .simple_hvac_ifc import simple_hvac
+                else:
+                    from simple_hvac_ifc import simple_hvac
+
+                record.update(simple_hvac(product, a, trace))
             if key == "wiringSupport":
                 if __package__:
                     from .wiring_support_ifc import supports

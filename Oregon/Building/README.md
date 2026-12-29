@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 742 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 751 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and [IFC examples for each registered check](#ifc-examples-by-rule). | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -198,8 +198,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-137 stored models with 150 manifests and 120 generated models. Each of the
-742 rules reaches at least one `conditionMet` or `conditionFailed`
+138 stored models with 151 manifests and 120 generated models. Each of the
+751 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad`, `liftPowerOpening`, `accessAffected`,
 `accessElevatorRequired` and `osscAssemblyPrimary`. For these triggers,
@@ -5446,3 +5446,28 @@ foot. Confirm the worksheet denominators separately in AreaBasisConfirmed.
 Use one qualifying use class, office, retail or school. Mixed or unusual
 uses need review. A trade-off calculation belongs outside this envelope
 worksheet.
+
+### Simplified commercial HVAC controls
+
+[SimpleHvac](SimpleHvac.lean) checks selected HVAC conditions after
+confirming the BCD simplified method. The [IFC example](../../tools/fixtures/building/simple-hvac.json)
+identifies a rooftop unit and an air system. Use a single untyped
+IFC4 IfcUnitaryEquipment rooftop unit or air handler directly assigned
+alongside the controlled IfcZone objects to an IfcDistributionSystem.
+The reviewer supplies `system`, `zones`, `zonesConfirmed` and
+`flowErrorMilliCfm`. DesignFlowRate in the dedicated OregonSupplyDesign
+property set is an IfcVolumetricFlowRateMeasure in cubic metres per second.
+The adapter checks assignments, counts zones and converts the design
+flow with a rounding allowance. Service space needs separate evidence.
+
+OregonSimpleHvac records the reviewed control sequence. Use the larger
+of heating and cooling capacities in Btu/h for `PeakCapacityBtuH`.
+Confirm nonresidential service without continuous operation before using
+the off-hours check. For humidity control, `HumidityReheat` includes any
+simultaneous heating and cooling for that purpose. Verify that the selected
+heat source alone qualifies. Review all steady and recovery conditions
+apart from permitted defrost for `SupplementalLockout`. For a multistage
+controller supply the outdoor cutoff in nonnegative thousandths of °F
+and indicate whether the threshold itself disables auxiliary heat
+(`ExclusiveCutoff`). Review negative settings, digital control sequences
+and unresolved exceptions separately.

@@ -262,6 +262,15 @@ ADVICE = {
     "simpleHvacGross": "Verify gross area and review another HVAC path.",
     "simpleLightingGross": "Verify gross area and select another lighting path if needed.",
     "simpleLightingUse": "Confirm the use boundaries and review another lighting path.",
+    "simpleSystemZone": "Separate the zones or review another HVAC compliance method.",
+    "simpleSystemThermostat": "Specify a qualifying changeover or dual setpoint control.",
+    "simpleSystemHumidity": "Prevent simultaneous conditioning or document a qualifying heat source.",
+    "simpleSystemSetback": "Review the rated capacities and provide the applicable automatic off-hours controls.",
+    "simpleSystemOptimum": "Verify design supply flow and provide optimum start control.",
+    "simpleSystemBalance": "Add air balancing procedures to the construction documents.",
+    "simpleSystemInterlock": "Interlock the thermostats that control equipment serving the same zone.",
+    "simpleSystemSupplemental": "Block unnecessary backup operation during steady demand and recovery and verify defrost behavior.",
+    "simpleSystemOutdoor": "Restrict auxiliary heat to the last stage below the outdoor cutoff.",
     "homeOutdoorSupport": "Provide a suitable foundation or pad. Verify grade clearance, support capacity and installation instructions.",
     "homeOutdoorAttachment": "Check the installed model and revision, then correct the support and fastening to match its installation instructions.",
     "hpwhInstructions": "Correct the drain installation against the instructions for the installed water heater.",
@@ -998,6 +1007,15 @@ ISSUE = {
     "simpleHvacGross": "The gross area reaches or exceeds the HVAC worksheet limit.",
     "simpleLightingGross": "The gross area reaches or exceeds the lighting worksheet limit.",
     "simpleLightingUse": "The selected use has insufficient floor area for the lighting worksheet.",
+    "simpleSystemZone": "The selected system serves multiple zones.",
+    "simpleSystemThermostat": "Neither qualifying thermostat arrangement is present.",
+    "simpleSystemHumidity": "The humidity sequence permits unqualified simultaneous conditioning.",
+    "simpleSystemSetback": "The required off-hours controls are missing.",
+    "simpleSystemOptimum": "The qualifying supply system lacks optimum start.",
+    "simpleSystemBalance": "The ducted system documents omit air balancing.",
+    "simpleSystemInterlock": "The separate thermostats lack an interlock.",
+    "simpleSystemSupplemental": "The heat pump can energize unnecessary backup heat.",
+    "simpleSystemOutdoor": "The auxiliary heat staging or outdoor lockout is inadequate.",
     "homeOutdoorSupport": "The inspected outdoor equipment lacks a supporting foundation or pad.",
     "homeOutdoorAttachment": "The inspected installation lacks the required support or fastening.",
     "hpwhInstructions": "The general condensate installation differs from the reviewed instructions.",
@@ -2483,6 +2501,9 @@ def explain(finding, item, sources, facts):
     elif "simpleEnergy" in spec:
         result["why"] = finding["reason"]
         result.update(spec["simpleEnergy"])
+    elif "simpleHvac" in spec:
+        result["why"] = finding["reason"]
+        result.update(spec["simpleHvac"])
     elif rule in ("homeOutdoorSupport", "homeOutdoorAttachment"):
         result["why"] = finding["reason"]
     elif rule in (

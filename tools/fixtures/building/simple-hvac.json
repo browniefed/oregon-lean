@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "sha256": "ac3beb3d53dcf23c504171cde19e471617291dd04826bb9f2eabbbd0a130f191",
+  "coverageConfirmed": true,
+  "simpleHvacReviews": {
+    "0000000000000000000021": {
+      "edition": "2025 OEESC",
+      "recordRef": "PRIVATE-SYSTEM-21",
+      "source": "PRIVATE-SURVEY",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "system": "0000000000000000000022",
+      "zones": [
+        "0000000000000000000023"
+      ],
+      "zonesConfirmed": true,
+      "flowErrorMilliCfm": 1000
+    },
+    "0000000000000000000054": {
+      "edition": "2025 OEESC",
+      "recordRef": "PRIVATE-SYSTEM-54",
+      "source": "PRIVATE-SURVEY",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "system": "0000000000000000000055",
+      "zones": [
+        "0000000000000000000056",
+        "0000000000000000000057"
+      ],
+      "zonesConfirmed": true,
+      "flowErrorMilliCfm": 1000
+    }
+  }
+}
