@@ -854,6 +854,10 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | ofcPathUninterrupted | 2025 OFC | Uninterrupted travel | determination |
 | ofcPathCapacity | 2025 OFC | Required width and capacity along the path | determination |
 | ofcPathConveyance | 2025 OFC | Independent required egress | determination |
+| ofcWidthComponent | 2025 OFC | Independent component width minimum | determination |
+| ofcWidthStair | 2025 OFC | Stairway capacity by story | determination |
+| ofcWidthOther | 2025 OFC | Other component capacity | determination |
+| ofcWidthContinuity | 2025 OFC | Capacity through the public way connection | determination |
 | homeOutdoorSupport | 2023 ORSC | Support for independent outdoor ground-supported equipment | determination |
 | homeOutdoorAttachment | 2023 ORSC | Attachment required by the manufacturer | determination |
 | hpwhInstructions | 2025 OMSC | Heat pump water heater drain installation instructions | determination |

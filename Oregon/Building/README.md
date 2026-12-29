@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 707 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 711 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and [IFC examples for each registered check](#ifc-examples-by-rule). | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -187,8 +187,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-132 stored models with 145 manifests and 120 generated models. Each of the
-707 rules reaches at least one `conditionMet` or `conditionFailed`
+133 stored models with 146 manifests and 120 generated models. Each of the
+711 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad`, `liftPowerOpening`, `accessAffected`,
 `accessElevatorRequired` and `osscAssemblyPrimary`. For these triggers,
@@ -5329,3 +5329,20 @@ location is guarded and report the highest leading edge with uncertainty
 and an explicit SI or US basis. The OregonEgressVolume properties for
 accessible width, walking surfaces, continuity and conveyances record
 reviewer observations. No automatic route tracing is assumed.
+
+### Egress component capacity
+
+[EgressWidth](EgressWidth.lean) keeps the referenced component minimum
+separate from the OFC capacity calculation. An [IFC4 width survey](../../tools/fixtures/building/egress-width.json)
+uses one empty USERDEFINED IfcSpace with ObjectType EgressWidth per
+reviewed bottleneck. Local X gives the clear width. Confirm this orientation
+and narrowest location with `widthConfirmed` and provide a per-face
+`errorUm`. The adapter supplies `clearWidthUm` for `egressWidthReview`.
+
+OregonEgressWidth holds the assigned occupant count, explicit SI or US
+basis, verified component limit and reviewed scope. Confirm each stair
+story separately. Group H or I-2 excludes the protected-building reduction.
+Set the sprinkler and voice flags only after verifying the referenced
+systems. Review continuity all the way to the public way independently.
+Inspect assembly aisles, special seating, convergence and any alternate
+outside this calculation.

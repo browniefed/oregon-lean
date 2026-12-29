@@ -257,6 +257,10 @@ fire,ofcPathHeadroom,egress-volume.json,egress-volume.json,,,
 fire,ofcPathReduced,egress-volume.json,egress-volume.json,,,
 fire,ofcPathSurface,egress-volume.json,egress-volume.json,,,
 fire,ofcPathUninterrupted,egress-volume.json,egress-volume.json,,,
+fire,ofcWidthComponent,egress-width.json,egress-width.json,,,
+fire,ofcWidthContinuity,egress-width.json,egress-width.json,,,
+fire,ofcWidthOther,egress-width.json,egress-width.json,,,egress-width.json
+fire,ofcWidthStair,egress-width.json,egress-width.json,,,egress-width.json
 fire,pdxAccessSeparation,fire-separation.json,fire-separation.json,,,
 fire,pdxAerialAccess,aerial.json,aerial.json,aerial.json,,aerial.json
 fire,pdxAerialAttic,aerial.json,aerial.json,aerial.json,,aerial.json

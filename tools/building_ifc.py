@@ -3737,6 +3737,36 @@ INSPECTION_PROFILES = {
             ),
         ),
     ],
+    "egressWidth": [
+        (
+            (
+                "IfcSpace",
+            ),
+            "OregonEgressWidth",
+            (
+                "ofcWidthComponent",
+                "ofcWidthStair",
+                "ofcWidthOther",
+                "ofcWidthContinuity",
+            ),
+            (
+                "AuthorityConfirmed",
+                "AssemblyOrAlternate",
+                "IsStair",
+                "StoryBasisConfirmed",
+                "AssignmentConfirmed",
+                "GroupHOrI2",
+                "SprinklerThroughout",
+                "EmergencyVoice",
+                "ComponentMinimumConfirmed",
+                "MaintainedToPublicWay",
+            ),
+            (
+                "Basis",
+            ),
+            (),
+        ),
+    ],
     "outdoorSupport": [
         (
             ("IfcCondenser", "IfcUnitaryEquipment", "IfcChiller"),
@@ -4642,6 +4672,8 @@ def profile_records(entries, products, confirmed, key):
             types[name] = types[name + "Error"] = "IfcInteger"
         if key == "houseAir":
             types.update(FactorMilli="IfcInteger", TableMilliCfm="IfcInteger")
+        if key == "egressWidth":
+            types.update(ServedLoad="IfcInteger", ComponentMinimumUm="IfcInteger")
         if key == "parkPlay":
             types["OccupiedDwellings"] = "IfcInteger"
         trace = details[guid] = {}
@@ -4829,6 +4861,13 @@ def profile_records(entries, products, confirmed, key):
                     from egress_volume_ifc import egress_volume
 
                 record.update(egress_volume(product, a, trace))
+            if key == "egressWidth":
+                if __package__:
+                    from .egress_width_ifc import egress_width
+                else:
+                    from egress_width_ifc import egress_width
+
+                record.update(egress_width(product, a, trace))
             if key == "wiringSupport":
                 if __package__:
                     from .wiring_support_ifc import supports

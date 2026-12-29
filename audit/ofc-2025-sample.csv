@@ -10,3 +10,9 @@ identifier,page,printedPage,topic,rules,gap
 1003.5,3,191,Elevation changes,,Review sloped surfaces and exceptions separately
 1003.6,4,192,Path continuity,ofcPathUninterrupted ofcPathCapacity,Trace paths and permitted obstructions with the authority
 1003.7,4,192,Mechanical conveyances,ofcPathConveyance,Review accessible elevator exceptions
+1005.1,6,194,Sizing applicability,,Review assembly aisle exceptions
+1005.2,6,194,Component minimum,ofcWidthComponent,Supply the verified minimum from the applicable component provision
+1005.3,6,194,Capacity factors,,Review served loads and bottlenecks throughout the system
+1005.3.1,6,194,Stairway factor,ofcWidthStair,Confirm each story separately and review assembly or convergence
+1005.3.2,6,194,Other factor,ofcWidthOther,Verify protection systems and special routes
+1005.4,6,194,Public way,ofcWidthContinuity,Independently trace the entire route to the public way

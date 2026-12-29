@@ -644,3 +644,9 @@ the measured union covers the applicable ceiling reductions. A failed
 headroom comparison identifies a dimension for review even where a barrier
 protects a rerouted path. The printed leading-edge unit pairs are independent
 comparisons. Review the governing basis with the authority.
+
+For [OFC §1005.1–4, printed page 194](https://shop.iccsafe.org/media/wysiwyg/material/5141L25-Sample.pdf#page=6),
+verify load assignments against §1004. Check the component-specific
+width source separately. The reduced factors require both full qualifying
+sprinkler coverage under §903.3.1.1 or §903.3.1.2 and the §907.5.2.2 system
+in eligible occupancies. Confirm the unit basis before multiplying.

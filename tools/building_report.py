@@ -227,6 +227,10 @@ ADVICE = {
     "ofcPathUninterrupted": "Remove the interruption or provide a permitted path component.",
     "ofcPathCapacity": "Restore the required width and capacity along the route.",
     "ofcPathConveyance": "Provide independent egress and verify any accessible elevator exception.",
+    "ofcWidthComponent": "Verify the referenced minimum and widen the clear span.",
+    "ofcWidthStair": "Increase available stair width or review the assigned story load and qualifying systems.",
+    "ofcWidthOther": "Increase the clear span or review the assigned load and qualifying systems.",
+    "ofcWidthContinuity": "Restore the required capacity and width along the route to the public way.",
     "homeOutdoorSupport": "Provide a suitable foundation or pad. Verify grade clearance, support capacity and installation instructions.",
     "homeOutdoorAttachment": "Check the installed model and revision, then correct the support and fastening to match its installation instructions.",
     "hpwhInstructions": "Correct the drain installation against the instructions for the installed water heater.",
@@ -928,6 +932,10 @@ ISSUE = {
     "ofcPathUninterrupted": "A building element interrupts travel.",
     "ofcPathCapacity": "The route loses required width or capacity.",
     "ofcPathConveyance": "The required route relies on a mechanical conveyance.",
+    "ofcWidthComponent": "The clear span falls below the confirmed component minimum.",
+    "ofcWidthStair": "The stair width falls short for the assigned story load.",
+    "ofcWidthOther": "The clear span is too narrow for the assigned load.",
+    "ofcWidthContinuity": "The route loses required width or capacity before reaching the public way.",
     "homeOutdoorSupport": "The inspected outdoor equipment lacks a supporting foundation or pad.",
     "homeOutdoorAttachment": "The inspected installation lacks the required support or fastening.",
     "hpwhInstructions": "The general condensate installation differs from the reviewed instructions.",
@@ -2398,6 +2406,9 @@ def explain(finding, item, sources, facts):
     elif "egressVolume" in spec:
         result["why"] = finding["reason"]
         result.update(spec["egressVolume"])
+    elif "egressWidth" in spec:
+        result["why"] = finding["reason"]
+        result.update(spec["egressWidth"])
     elif rule in ("homeOutdoorSupport", "homeOutdoorAttachment"):
         result["why"] = finding["reason"]
     elif rule in (
