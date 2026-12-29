@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 798 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 799 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and [IFC examples for each registered check](#ifc-examples-by-rule). | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -198,8 +198,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-147 stored models with 160 manifests and 120 generated models. Each of the
-798 rules reaches at least one `conditionMet` or `conditionFailed`
+148 stored models with 161 manifests and 120 generated models. Each of the
+799 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad`, `liftPowerOpening`, `accessAffected`,
 `accessElevatorRequired` and `osscAssemblyPrimary`. For these triggers,
@@ -5720,3 +5720,25 @@ units by review if the interval cannot establish agreement. Capacity,
 developed length, access, outside venting, waste service and performance
 listings require independent evidence. In particular, fixture positions
 alone cannot establish how the vent is routed.
+
+### New residential thermostat controls under the 2023 edition
+
+[SmartStat](SmartStat.lean) evaluates `thermostat23Smart` for the
+2023 ORSC thermostat provision shown in SAM 24-02. Confirm the permit
+edition and section. For the separate 2026 screen use `smartThermostat26`.
+
+The [example](../../tools/fixtures/building/smart-stat.json) binds
+`smartStatReviews` to IfcUnitaryEquipment occurrences. OregonSmartStat
+records control evidence and scope. Supply a separate OregonRatedCapacity
+property set with Heating and/or Cooling as IfcPowerMeasure values with
+explicit watt or kilowatt units. Match `modesConfirmed` to heating,
+cooling or both and provide `ratingsConfirmed` and `errorW`.
+The extractor adds rounding and STEP parsing uncertainty. Confirm the SI
+comparison basis separately before using the individual unit exception.
+A rating exactly at a boundary with nonzero uncertainty may need review.
+
+The ordinary control and the selected manufacturer alternative are
+evaluated together. Product criteria, qualifying features, compressor
+type, installation requirements, the installed product and official
+approval remain review evidence. A missing approval record cannot
+establish that the official denied the request.

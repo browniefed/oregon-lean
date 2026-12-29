@@ -318,6 +318,7 @@ ADVICE = {
     "homeAAVStack": "Document a compliant stack vent open to outdoor air for every affected plumbing system.",
     "homeAAVProhibited": "Review the waste source and relocate the valve outside supply and return plenums.",
     "homeAAVStandards": "Verify the material standard and qualifying performance listing for this application.",
+    "thermostat23Smart": "Verify the qualifying control feature and product criteria or document the required manufacturer control and approval.",
     "homeOutdoorSupport": "Provide a suitable foundation or pad. Verify grade clearance, support capacity and installation instructions.",
     "homeOutdoorAttachment": "Check the installed model and revision, then correct the support and fastening to match its installation instructions.",
     "hpwhInstructions": "Correct the drain installation against the instructions for the installed water heater.",
@@ -1110,6 +1111,7 @@ ISSUE = {
     "homeAAVStack": "The plumbing system lacks the required outdoor stack vent.",
     "homeAAVProhibited": "The valve serves excluded waste or is located in a plenum.",
     "homeAAVStandards": "The valve record fails the applicable material or performance requirement.",
+    "thermostat23Smart": "The reviewed control lacks a qualifying smart thermostat feature or product qualification and no selected alternative meets the conditions.",
     "homeOutdoorSupport": "The inspected outdoor equipment lacks a supporting foundation or pad.",
     "homeOutdoorAttachment": "The inspected installation lacks the required support or fastening.",
     "hpwhInstructions": "The general condensate installation differs from the reviewed instructions.",
@@ -2622,6 +2624,9 @@ def explain(finding, item, sources, facts):
     elif "homeAAV" in spec:
         result["why"] = finding["reason"]
         result.update(spec["homeAAV"])
+    elif "smartStat" in spec:
+        result["why"] = finding["reason"]
+        result.update(spec["smartStat"])
     elif rule in ("homeOutdoorSupport", "homeOutdoorAttachment"):
         result["why"] = finding["reason"]
     elif rule in (

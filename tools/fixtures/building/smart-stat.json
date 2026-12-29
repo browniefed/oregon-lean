@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "sha256": "73168908ea57c87f6e8c99e0459bd798032bd2e03fd2e4aad515afe6df001515",
+  "coverageConfirmed": true,
+  "smartStatReviews": {
+    "0000000000000000000024": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-RATING-24",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "ratingsConfirmed": true,
+      "errorW": 0,
+      "modesConfirmed": "both"
+    },
+    "0000000000000000000047": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-RATING-47",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "ratingsConfirmed": true,
+      "errorW": 0,
+      "modesConfirmed": "both"
+    },
+    "0000000000000000000070": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-RATING-70",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "ratingsConfirmed": true,
+      "errorW": 0,
+      "modesConfirmed": "both"
+    },
+    "0000000000000000000093": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-RATING-93",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "ratingsConfirmed": true,
+      "errorW": 0,
+      "modesConfirmed": "heating"
+    },
+    "0000000000000000000115": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-RATING-115",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "ratingsConfirmed": true,
+      "errorW": 0,
+      "modesConfirmed": "cooling"
+    }
+  }
+}

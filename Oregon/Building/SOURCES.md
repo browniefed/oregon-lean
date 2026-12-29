@@ -781,3 +781,10 @@ checks use page 3 of the October 2026 revision. For item 10 verify the
 2009 editions of NSF 14 and either ASSE 1050 or ASSE 1051 for the
 application. Certification and product conformity are external evidence.
 Keep the Portland commercial determination separate.
+
+[BCD SAM 24-02](https://www.oregon.gov/bcd/codes-stand/Documents/sam-24-02-smartthermostat.pdf#page=2)
+is record 105. The January 2024 memo uses N1105.1.4.2 in its introductory
+references and N1105.4.1.2 for the operative heading on page 2. Confirm
+the 2023 ORSC provision before using the check. The SI route distinguishes
+an inclusive heating limit from a strict cooling limit. The published
+customary values require a separate basis review.

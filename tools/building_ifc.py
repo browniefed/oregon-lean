@@ -4271,6 +4271,36 @@ INSPECTION_PROFILES = {
             (),
         ),
     ],
+    "smartStat": [
+        (
+            (
+                "IfcUnitaryEquipment",
+            ),
+            "OregonSmartStat",
+            (
+                "thermostat23Smart",
+            ),
+            (
+                "NewConstruction",
+                "ProvisionConfirmed",
+                "AppealOrAlternate",
+                "IndividualUnit",
+                "SiBasisConfirmed",
+                "EnergyStarCriteria",
+                "IntegralOccupancy",
+                "Geofence",
+                "ApprovedEquivalent",
+                "SamChosen",
+                "SamConfirmed",
+                "VariableSpeedCompressor",
+                "InstructionsRequireProgrammable",
+                "OfficialApproval",
+                "ManufacturerProgrammableInstalled",
+            ),
+            (),
+            (),
+        ),
+    ],
     "outdoorSupport": [
         (
             ("IfcCondenser", "IfcUnitaryEquipment", "IfcChiller"),
@@ -5487,6 +5517,13 @@ def profile_records(entries, products, confirmed, key):
                     from home_aav_ifc import home_aav
 
                 record.update(home_aav(product, a, trace))
+            if key == "smartStat":
+                if __package__:
+                    from .smart_stat_ifc import smart_stat
+                else:
+                    from smart_stat_ifc import smart_stat
+
+                record.update(smart_stat(product, a, trace))
             if key == "wiringSupport":
                 if __package__:
                     from .wiring_support_ifc import supports
