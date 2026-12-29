@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 573 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 580 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and [IFC examples for each registered check](#ifc-examples-by-rule). | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -168,8 +168,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-110 stored models with 121 manifests and 120 generated models. Each of the
-573 rules reaches at least one `conditionMet` or `conditionFailed`
+111 stored models with 122 manifests and 120 generated models. Each of the
+580 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad`, `liftPowerOpening`, `accessAffected`,
 `accessElevatorRequired` and `osscAssemblyPrimary`. For these triggers,
@@ -4664,3 +4664,38 @@ Use [buildingSMART's directed port convention](https://standards.buildingsmart.o
 with a source RelatingPort and a sink RelatedPort. This adapter accepts only
 drainage ports. Combined supply and drainage port inventories, reversing
 flows, parallel outlets and complex assemblies need a separate review.
+
+## Boiler and pressure vessel exemption claims
+
+[ORS 480.525](https://www.oregonlegislature.gov/bills_laws/ors/ors480.html)
+has its own 2025 ORS inventory entry alongside the 2024 OBPVSC. Each
+[Vessel](Vessel.lean) finding concerns one claimed route. A failed
+criterion may mean the ordinary requirements apply. Never adjust pressure
+or safety equipment to obtain an exemption. Confirm jurisdiction with the
+responsible inspector. Construction, installation, alteration, repair and
+installation permit duties remain under subsection (3).
+
+The [example](../../tools/fixtures/building/vessel.json) binds vesselReviews
+to OregonVessel inspection records on IfcTank and IfcBoiler. Select individual
+claims under checks and confirm the equipment classification, supporting
+records and complete inventory. A model class alone cannot establish a
+statutory equipment category.
+
+* Use domesticHeater for the domestic rating and on-demand branches.
+  Document the maximum relevant design values. Capacity uses thousandths
+  of a US gallon, water temperature thousandths of a degree Fahrenheit,
+  gauge pressure thousandths of psi and heat input whole Btu per hour.
+* Use pressureVessel for the small volume, public assembly and low-pressure
+  branches. Supply volume in thousandths of a cubic foot. Distinguish
+  operating pressure, maximum setting, relief opening setting and permitted
+  working pressure. Pair every reading with an absolute error in the same
+  units. The low-pressure route models one relief device and requires a
+  strict operating bound. A setting may equal the smaller applicable ceiling.
+  A board determination under subsection (2) requires separate review.
+* Use boiler or airTank for the farm routes. Document exclusive agricultural
+  use, farm location and, for a boiler, greenhouse service and operating
+  pressure. The boiler limit includes equality.
+
+These checks use inspection evidence and ratings. They cannot validate
+equipment condition, instrumentation, an inspector's determination or the
+complete exemption statute.

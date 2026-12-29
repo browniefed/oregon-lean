@@ -389,3 +389,12 @@ citation with BCD. Only the selected 2026 OPSC strap detail is screened.
 (record 108, page 1) addresses both inlet choices and the connection order
 in 2026 OPSC 908.2.4. Verify the rest of 908.2 and the limits of the wet
 vent system independently.
+
+### Boiler and pressure vessel exemptions
+
+The [2025 statute](https://www.oregonlegislature.gov/bills_laws/ors/ors480.html)
+is the source for the selected ORS 480.525 claims. Review subsection (2)
+and the retained obligations under subsection (3). Do not rely solely on
+the low-pressure example in [BCD record 39](https://www.oregon.gov/bcd/codes-stand/Documents/interp-08-01-safetyvalvepressure.pdf).
+Its heading and index numbers differ. Use both statutory ceilings and the
+strict operating comparison. Other exemptions and board rules remain open.

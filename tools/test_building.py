@@ -2973,7 +2973,7 @@ class Building(unittest.TestCase):
         base = {"action": "buildingInventory"}
         report = query(base)
         self.assertFalse(report["complete"])
-        self.assertEqual(len(report["editions"]), 17)
+        self.assertEqual(len(report["editions"]), 18)
         self.assertTrue(
             all(r["authority"] in report["sources"] for r in report["editions"])
         )
@@ -7727,7 +7727,7 @@ class Building(unittest.TestCase):
             registry = [
                 row for row in csv.DictReader(f) if row["status"] == "experimental"
             ]
-        self.assertEqual(len(registry), 573)
+        self.assertEqual(len(registry), 580)
         self.assertEqual(set(ADVICE), {r["rule"] for r in registry})
         examples = [{"rule": row["rule"], "subject": "inventory"} for row in registry]
         result = query({"action": "building", "facts": examples})

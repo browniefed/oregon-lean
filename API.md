@@ -706,6 +706,13 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | tanklessIsolatedLoop | 2026 OPSC | Mechanical coverage of the isolated loop on a gas combination heater | determination |
 | tanklessBackflow | 2026 OPSC | Approved separation of nonpotable space heating piping | determination |
 | wetVentLastConnection | 2026 OPSC | Water closet connection order on a horizontal wet vent | determination |
+| vesselStorage | 2025 ORS | Domestic water heater rating and relief criteria | determination |
+| vesselInstantaneous | 2025 ORS | On-demand domestic water heater classification | determination |
+| vesselAssembly | 2025 ORS | Public assembly pressure vessel exemption criteria | determination |
+| vesselSmall | 2025 ORS | Small pressure vessel exemption criteria | determination |
+| vesselFarmBoiler | 2025 ORS | Agricultural boiler exemption criteria | determination |
+| vesselFarmTank | 2025 ORS | Agricultural air tank exemption criteria | determination |
+| vesselLowPressure | 2025 ORS | Low-pressure vessel operating and relief criteria | determination |
 | homeOutdoorSupport | 2023 ORSC | Support for independent outdoor ground-supported equipment | determination |
 | homeOutdoorAttachment | 2023 ORSC | Attachment required by the manufacturer | determination |
 | hpwhInstructions | 2025 OMSC | Heat pump water heater drain installation instructions | determination |

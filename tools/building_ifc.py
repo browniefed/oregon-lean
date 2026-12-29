@@ -2873,6 +2873,54 @@ INSPECTION_PROFILES = {
             (),
         ),
     ],
+    "vessel": [
+        (
+            (
+                "IfcTank",
+                "IfcBoiler",
+            ),
+            "OregonVessel",
+            (
+                "vesselStorage",
+                "vesselInstantaneous",
+                "vesselAssembly",
+                "vesselSmall",
+                "vesselFarmBoiler",
+                "vesselFarmTank",
+                "vesselLowPressure",
+            ),
+            (
+                "ClaimConfirmed",
+                "PotableDesign",
+                "WaterOnly",
+                "ReliefApproved",
+                "OnDemand",
+                "NoStorage",
+                "ReliefDevice",
+                "AsmeApproved",
+                "PublicAssembly",
+                "BoardAction",
+                "SingleDevice",
+                "Farm",
+                "SolelyAgricultural",
+                "Greenhouse",
+            ),
+            (
+                "Equipment",
+            ),
+            (
+                "CapacityMilliGal",
+                "MaxTempMilliF",
+                "MaxPressureMilliPsig",
+                "InputBtuH",
+                "VolumeMilliFt3",
+                "OperatingMilliPsig",
+                "MaximumSettingMilliPsig",
+                "WorkingLimitMilliPsig",
+                "ReliefSetMilliPsig",
+            ),
+        ),
+    ],
     "outdoorSupport": [
         (
             ("IfcCondenser", "IfcUnitaryEquipment", "IfcChiller"),
@@ -3624,9 +3672,10 @@ def profile_records(entries, products, confirmed, key):
         )
         require(isinstance(a, dict) and profile, "unsupported inspection record object")
         _, pset, rules, flags, labels, quantities = profile
-        if key in ("thermalProduct", "plumbingSafety", "receptacle"):
+        if key in ("thermalProduct", "plumbingSafety", "receptacle", "vessel"):
             checks = a.get("checks")
             message = {
+                "vessel": "vessel claim",
                 "thermalProduct": "thermal product",
                 "plumbingSafety": "plumbing installation",
                 "receptacle": "receptacle",
@@ -3691,6 +3740,16 @@ def profile_records(entries, products, confirmed, key):
                     )
                     or (product.is_a("IfcDoor") and kind == "glazedDoor"),
                     "verify the surveyed fenestration product type",
+                )
+            if key == "vessel":
+                equipment = record.get("equipment")
+                require(
+                    (product.is_a("IfcBoiler") and equipment == "boiler")
+                    or (product.is_a("IfcTank") and equipment in ("airTank", "pressureVessel"))
+                    or (equipment == "domesticHeater" and (
+                        product.is_a("IfcTank") or product.PredefinedType == "WATER"
+                    )),
+                    "reconcile vessel classification and IFC class",
                 )
             if key == "wetVent":
                 from wet_vent_ifc import trace_path

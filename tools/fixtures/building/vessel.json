@@ -1,0 +1,153 @@
+{
+  "schema": 1,
+  "sha256": "14c5377c97869e76ce849d235e6e1b5f3599e5d7d2e874c4c16cc4a680169269",
+  "coverageConfirmed": true,
+  "vesselReviews": {
+    "0000000000000000000022": {
+      "edition": "2025 ORS",
+      "recordRef": "PRIVATE-CLAIM-22",
+      "source": "PRIVATE-REGISTER",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "checks": [
+        "vesselStorage"
+      ]
+    },
+    "0000000000000000000039": {
+      "edition": "2025 ORS",
+      "recordRef": "PRIVATE-CLAIM-39",
+      "source": "PRIVATE-REGISTER",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "checks": [
+        "vesselInstantaneous"
+      ]
+    },
+    "0000000000000000000047": {
+      "edition": "2025 ORS",
+      "recordRef": "PRIVATE-CLAIM-47",
+      "source": "PRIVATE-REGISTER",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "checks": [
+        "vesselSmall",
+        "vesselAssembly"
+      ]
+    },
+    "0000000000000000000063": {
+      "edition": "2025 ORS",
+      "recordRef": "PRIVATE-CLAIM-63",
+      "source": "PRIVATE-REGISTER",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "checks": [
+        "vesselFarmBoiler"
+      ]
+    },
+    "0000000000000000000074": {
+      "edition": "2025 ORS",
+      "recordRef": "PRIVATE-CLAIM-74",
+      "source": "PRIVATE-REGISTER",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "checks": [
+        "vesselFarmTank"
+      ]
+    },
+    "0000000000000000000082": {
+      "edition": "2025 ORS",
+      "recordRef": "PRIVATE-CLAIM-82",
+      "source": "PRIVATE-REGISTER",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "checks": [
+        "vesselLowPressure"
+      ]
+    },
+    "0000000000000000000096": {
+      "edition": "2025 ORS",
+      "recordRef": "PRIVATE-CLAIM-96",
+      "source": "PRIVATE-REGISTER",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "checks": [
+        "vesselStorage"
+      ]
+    },
+    "0000000000000000000113": {
+      "edition": "2025 ORS",
+      "recordRef": "PRIVATE-CLAIM-113",
+      "source": "PRIVATE-REGISTER",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "checks": [
+        "vesselInstantaneous"
+      ]
+    },
+    "0000000000000000000121": {
+      "edition": "2025 ORS",
+      "recordRef": "PRIVATE-CLAIM-121",
+      "source": "PRIVATE-REGISTER",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "checks": [
+        "vesselSmall",
+        "vesselAssembly"
+      ]
+    },
+    "0000000000000000000137": {
+      "edition": "2025 ORS",
+      "recordRef": "PRIVATE-CLAIM-137",
+      "source": "PRIVATE-REGISTER",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "checks": [
+        "vesselFarmBoiler"
+      ]
+    },
+    "0000000000000000000148": {
+      "edition": "2025 ORS",
+      "recordRef": "PRIVATE-CLAIM-148",
+      "source": "PRIVATE-REGISTER",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "checks": [
+        "vesselFarmTank"
+      ]
+    },
+    "0000000000000000000156": {
+      "edition": "2025 ORS",
+      "recordRef": "PRIVATE-CLAIM-156",
+      "source": "PRIVATE-REGISTER",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "checks": [
+        "vesselLowPressure"
+      ]
+    }
+  }
+}

@@ -98,6 +98,13 @@ ADVICE = {
     "tanklessIsolatedLoop": "Verify that the mechanical permit includes the isolated heating circuit.",
     "tanklessBackflow": "Review the isolation design and document an approved backflow device or other approved method.",
     "wetVentLastConnection": "Recheck the wet vent boundary and route the closet to its final fixture junction. Switching inlets alone does not resolve downstream connections.",
+    "vesselStorage": "Verify the nameplate, potable service and approved relief device. Review ordinary requirements if these criteria are unmet.",
+    "vesselInstantaneous": "Confirm the heating and storage design independently of the trade permit requirements.",
+    "vesselAssembly": "Confirm the certified volume, settings, approval and any specific inspection order with the board.",
+    "vesselSmall": "Check the certified volume, operating pressure, valve, approval and setting against the selected exemption.",
+    "vesselFarmBoiler": "Confirm location, use and operating records. Refer greenhouse service and ordinary inspection duties for review.",
+    "vesselFarmTank": "Document the farm location and exclusive agricultural use or review the ordinary inspection duties.",
+    "vesselLowPressure": "Have the responsible inspector verify the operating record, relief setting and working pressure. Preserve installation permit review.",
     "homeOutdoorSupport": "Provide a suitable foundation or pad. Verify grade clearance, support capacity and installation instructions.",
     "homeOutdoorAttachment": "Check the installed model and revision, then correct the support and fastening to match its installation instructions.",
     "hpwhInstructions": "Correct the drain installation against the instructions for the installed water heater.",
@@ -665,6 +672,13 @@ ISSUE = {
     "tanklessIsolatedLoop": "Mechanical coverage for the isolated space heating circuit is missing.",
     "tanklessBackflow": "The nonpotable circuit lacks approved isolation.",
     "wetVentLastConnection": "The closet is followed by another fixture connection on the reviewed wet vent.",
+    "vesselStorage": "The reviewed heater falls outside the claimed domestic heater criteria.",
+    "vesselInstantaneous": "The heating or storage design falls outside the on-demand exemption.",
+    "vesselAssembly": "The reviewed vessel falls outside the claimed public assembly exemption.",
+    "vesselSmall": "The reviewed vessel falls outside the claimed small vessel exemption.",
+    "vesselFarmBoiler": "The boiler fails a criterion of the agricultural exemption.",
+    "vesselFarmTank": "The air tank fails a criterion of the agricultural exemption.",
+    "vesselLowPressure": "The pressure or relief conditions fall outside this exemption.",
     "homeOutdoorSupport": "The inspected outdoor equipment lacks a supporting foundation or pad.",
     "homeOutdoorAttachment": "The inspected installation lacks the required support or fastening.",
     "hpwhInstructions": "The general condensate installation differs from the reviewed instructions.",
@@ -2036,6 +2050,9 @@ def explain(finding, item, sources, facts):
     elif "wetVent" in spec:
         result["why"] = finding["reason"]
         result.update(spec["wetVent"])
+    elif "vessel" in spec:
+        result["why"] = finding["reason"]
+        result.update(spec["vessel"])
     elif rule in ("homeOutdoorSupport", "homeOutdoorAttachment"):
         result["why"] = finding["reason"]
     elif rule in (

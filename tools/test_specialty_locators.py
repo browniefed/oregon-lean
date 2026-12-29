@@ -18,8 +18,10 @@ class Specialty(unittest.TestCase):
         ]:
             r = inventory({"discipline": discipline})
             self.assertEqual(r["locatorCounts"][authority], standards)
-            self.assertEqual(len(r["editions"]), 1)
-            self.assertEqual(r["editions"][0]["authority"], authority)
+            expected = [authority]
+            if discipline == "boiler":
+                expected.append("ORS 480.525")
+            self.assertCountEqual([e["authority"] for e in r["editions"]], expected)
             self.assertFalse(r["complete"])
 
         def ref(d, prefix):

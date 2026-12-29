@@ -602,6 +602,21 @@ def inventory(request):
                 index.append(
                     ("accessibility", r["citation"], r["citation"], "statute", None)
                 )
+    if "boiler" in selected:
+        statute = "ORS 480.525"
+        source = next(r for r in records("Statutes", "032") if r["citation"] == statute)
+        sources[statute] = source["source"]
+        for check in checks:
+            if (check["discipline"] == "boiler" and check["status"] == "experimental"
+                    and check["provision"].startswith("480.525(")):
+                if check["source"] != source["source"]:
+                    raise ValueError("Reconcile the boiler exemption statute")
+                topics[len(index)] = {
+                    "rules": [check["rule"]],
+                    "gap": check["next"],
+                    "sha256": check["sha256"],
+                }
+                index.append(("boiler", statute, "ORS " + check["provision"], "partial", None))
     if authorities - sources.keys():
         raise ValueError("Missing building adoption record")
     books = {
