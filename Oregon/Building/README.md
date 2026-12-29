@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 771 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 777 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and [IFC examples for each registered check](#ifc-examples-by-rule). | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -198,8 +198,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-142 stored models with 155 manifests and 120 generated models. Each of the
-771 rules reaches at least one `conditionMet` or `conditionFailed`
+143 stored models with 156 manifests and 120 generated models. Each of the
+777 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad`, `liftPowerOpening`, `accessAffected`,
 `accessElevatorRequired` and `osscAssemblyPrimary`. For these triggers,
@@ -5594,3 +5594,29 @@ mounting heights. Supply the reviewed operation inputs, including
 with integer Error companions where needed. For multiple fixtures confirm
 the same sequence and proportional reduction across all of them with
 `UniformControlsConfirmed`. Mixed controls need individual review.
+
+### Portland dryer outlet louvers
+
+[DryerLouver](DryerLouver.lean) screens the optional Portland louver
+arrangement under BOD 19-08 for a reviewed 2025 OMSC permit. Confirm
+jurisdiction, appliance, continued applicability of this determination,
+the selected alternative, and whether an appeal or other method governs.
+A failed condition means the proposal misses this particular alternative.
+Condition G and any appeal need separate review.
+
+The [survey](../../tools/fixtures/building/dryer-louver.json) names an
+IfcAirTerminal with PredefinedType LOUVRE. Place its origin on the louver
+plane with local +Y inward. Link it to one IfcDuctSegment using
+IfcRelConnectsElements named DryerVentEnd, with the terminal as
+RelatingElement. Place the duct origin at the outlet relative to that
+terminal. Confirm both datums and the axis with `datumsConfirmed`, name
+the segment in `ductEnd` and supply the absolute `errorUm` per datum.
+The adapter derives `recessUm` from normal displacement. It never treats a
+duct centerline length as this clearance.
+
+Use `OregonDryerLouver` on the terminal for the remaining inspection
+fields in `dryerLouverReview`. Include the smallest clear fin gap in
+micrometres and the greatest absolute inclination from horizontal in
+thousandths of a degree with Error companions. Inspect the facade
+alignment, damper, all adjacent services, partition continuity, material
+and gauge, cleaning provisions, plan details and extra screens separately.

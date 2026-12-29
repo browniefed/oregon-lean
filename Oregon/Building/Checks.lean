@@ -80,6 +80,7 @@ import Oregon.Building.SimpleHvac
 import Oregon.Building.SimpleLighting
 import Oregon.Building.RoomLighting
 import Oregon.Building.ExteriorLighting
+import Oregon.Building.DryerLouver
 import Oregon.Building.OutdoorSupport
 import Oregon.Building.HeatPumpDrain
 import Oregon.Building.RooftopReplacement
@@ -243,6 +244,8 @@ inductive Rule where
   | roomLightRetailDaylight | roomLightRetailTravel | roomLightRetailGarage | roomLightSchoolShutoff
   | roomLightSchoolSensor | roomLightSchoolTravel | roomLightSchoolGarage
   | exteriorLightPower | exteriorLightDaylight | exteriorLightNonoperating | exteriorLightParkingMotion
+  | dryerLouverPlacement | dryerLouverFins | dryerLouverDamper | dryerLouverSeparation
+  | dryerLouverCleaning | dryerLouverScreening
   | homeOutdoorSupport | homeOutdoorAttachment
   | hpwhInstructions | hpwhDisposal | hpwhFreeze | hpwhOutlet | hpwhCold
   | rtuWeight | rtuDimensions | rtuSupport | rtuPosition | rtuCurb | rtuDocuments
@@ -1885,6 +1888,24 @@ def spec : Rule → Spec
   | .exteriorLightParkingMotion => ⟨"2025 OEESC", "Form simplified lighting Part IID parking",
     "Parking lighting inactivity controls",
     "One reviewed exterior zone under the simplified method. Verify eligibility, base allowance, transfers and actual control operation separately.", "determination", 1, false⟩
+  | .dryerLouverPlacement => ⟨"2025 OMSC", "Portland BOD 19-08 A (OMSC 504)",
+    "Portland dryer louver louver plane and vent recess",
+    "Portland louver alternative only. Confirm this determination applies to the permit and verify other mechanical requirements and appeal decisions independently.", "determination", 1, false⟩
+  | .dryerLouverFins => ⟨"2025 OMSC", "Portland BOD 19-08 B (OMSC 504)",
+    "Portland dryer louver fin gap and inclination",
+    "Portland louver alternative only. Confirm this determination applies to the permit and verify other mechanical requirements and appeal decisions independently.", "determination", 1, false⟩
+  | .dryerLouverDamper => ⟨"2025 OMSC", "Portland BOD 19-08 C (OMSC 504)",
+    "Portland dryer louver backdraft protection",
+    "Portland louver alternative only. Confirm this determination applies to the permit and verify other mechanical requirements and appeal decisions independently.", "determination", 1, false⟩
+  | .dryerLouverSeparation => ⟨"2025 OMSC", "Portland BOD 19-08 D (OMSC 504)",
+    "Portland dryer louver adjacent vent separation",
+    "Portland louver alternative only. Confirm this determination applies to the permit and verify other mechanical requirements and appeal decisions independently.", "determination", 1, false⟩
+  | .dryerLouverCleaning => ⟨"2025 OMSC", "Portland BOD 19-08 E (OMSC 504)",
+    "Portland dryer louver cleanout access and documentation",
+    "Portland louver alternative only. Confirm this determination applies to the permit and verify other mechanical requirements and appeal decisions independently.", "determination", 1, false⟩
+  | .dryerLouverScreening => ⟨"2025 OMSC", "Portland BOD 19-08 F (OMSC 504)",
+    "Portland dryer louver additional outlet screening",
+    "Portland louver alternative only. Confirm this determination applies to the permit and verify other mechanical requirements and appeal decisions independently.", "determination", 1, false⟩
   | .homeOutdoorSupport => ⟨"2023 ORSC", "BCD interpretation 25-02 answer 1",
     "Foundation or pad for independent outdoor ground-supported mechanical equipment",
     "Verify the support design, grade clearance, permit edition and structural loads separately.", "determination", 1, false⟩
@@ -2798,6 +2819,7 @@ structure Facts where
   simpleLightingReview : Option SimpleLighting.Record := none
   roomLightingReview : Option RoomLighting.Record := none
   exteriorLightingReview : Option ExteriorLighting.Record := none
+  dryerLouverReview : Option DryerLouver.Record := none
   outdoorSupportReview : Option OutdoorSupport.Record := none
   heatPumpDrainReview : Option HeatPumpDrain.Record := none
   rooftopReplacementReview : Option RooftopReplacement.Record := none
@@ -4031,6 +4053,15 @@ def Rule.exteriorLightingKind : Rule → Option ExteriorLighting.Check
   | .exteriorLightParkingMotion => some .parkingMotion
   | _ => none
 
+def Rule.dryerLouverKind : Rule → Option DryerLouver.Check
+  | .dryerLouverPlacement => some .placement
+  | .dryerLouverFins => some .fins
+  | .dryerLouverDamper => some .damper
+  | .dryerLouverSeparation => some .separation
+  | .dryerLouverCleaning => some .cleaning
+  | .dryerLouverScreening => some .screening
+  | _ => none
+
 def Rule.outdoorSupportKind : Rule → Option OutdoorSupport.Check
   | .homeOutdoorSupport => some .support
   | .homeOutdoorAttachment => some .attachment
@@ -4154,6 +4185,9 @@ def roomLightingResult (f : Facts) : Option Equipment.Finding := do
 
 def exteriorLightingResult (f : Facts) : Option Equipment.Finding := do
   ExteriorLighting.evaluate (← f.rule.exteriorLightingKind) (← f.exteriorLightingReview)
+
+def dryerLouverResult (f : Facts) : Option Equipment.Finding := do
+  DryerLouver.evaluate (← f.rule.dryerLouverKind) (← f.dryerLouverReview)
 
 def outdoorSupportResult (f : Facts) : Option Equipment.Finding := do
   OutdoorSupport.evaluate (← f.rule.outdoorSupportKind) (← f.outdoorSupportReview)
@@ -4305,6 +4339,10 @@ def roomLightingFacts (f : Facts) : Facts :=
 def exteriorLightingFacts (f : Facts) : Facts :=
   if f.rule.exteriorLightingKind.isNone then f
   else { f with measured := (exteriorLightingResult f).bind Equipment.Finding.value, uncertainty := some 0 }
+
+def dryerLouverFacts (f : Facts) : Facts :=
+  if f.rule.dryerLouverKind.isNone then f
+  else { f with measured := (dryerLouverResult f).bind Equipment.Finding.value, uncertainty := some 0 }
 
 def outdoorSupportFacts (f : Facts) : Facts :=
   if f.rule.outdoorSupportKind.isNone then f
@@ -6530,6 +6568,19 @@ def exteriorLightingStop (f : Facts) : Option (Stop × String) := Id.run do
       return some (.review, "Use the determination derived from the exterior lighting evidence.")
     return none
 
+def dryerLouverStop (f : Facts) : Option (Stop × String) := Id.run do
+  if f.rule.dryerLouverKind.isNone then return none
+  if f.coverageConfirmed != some true then
+    return some (.missing, "Verify the complete dryer louver survey.")
+  match dryerLouverResult f with
+  | none => return some (.missing, "Complete the dryer louver record for this check.")
+  | some (.outside reason) => return some (.outside, reason)
+  | some (.review reason) => return some (.review, reason)
+  | some result =>
+    if result.value != f.measured || f.uncertainty != some 0 then
+      return some (.review, "Use the determination derived from the dryer louver evidence.")
+    return none
+
 def outdoorSupportStop (f : Facts) : Option (Stop × String) := Id.run do
   if f.rule.outdoorSupportKind.isNone then return none
   if f.coverageConfirmed != some true then
@@ -7232,6 +7283,38 @@ def boilerStop (f : Facts) : Option (Stop × String) :=
     some (.missing, "Verify the boiler envelope and classify surrounding structures and equipment.")
   else none
 
+/-- Preserve first-stop priority while evaluating each discipline guard only once. -/
+private def disciplineGuards : List (Facts → Option (Stop × String)) := [
+  elevatorStop, boilerStop, adaStop, refrigerantStop,
+  ductStop, residentialFanStop, climateStop, splitStop,
+  pipeInsulationStop, rampStop, elevatorPitStop, adaDoorStop,
+  fixtureSettingStop, liftDisconnectStop, liftPowerStop, energyRatingStop,
+  fenestrationStop, supplementalHeatStop, airBarrierStop, simulationStop,
+  envelopeOpeningsStop, insulationStop, fixtureEfficiencyStop, roomAccessoryStop,
+  accessibleToiletStop, accessibleBasinStop, accessibleUrinalStop, accessibleShowerStop,
+  r3ExpansionStop, accessScopeStop, structuralErrataStop, alternativeApprovalStop,
+  tanklessStop, wetVentStop, vesselStop, fireAlarmStop,
+  faultCurrentStop, measurePackageStop, zoneControlStop, energySummaryStop,
+  fireTurnStop, doorDefaultStop, aerialStop, parkServiceStop,
+  parkWalkStop, parkLightingStop, parkLotStop, accessTravelStop,
+  parkPlayStop, parkExtentStop, accessAlternateStop, parkingSignStop,
+  exhaustFanStop, houseAirStop, wiringSupportStop, egressVolumeStop,
+  egressWidthStop, occupantLoadStop, occupancyStop, egressProjectionStop,
+  simpleEnergyStop, simpleHvacStop, simpleLightingStop, roomLightingStop,
+  exteriorLightingStop, dryerLouverStop, outdoorSupportStop, heatPumpDrainStop,
+  rooftopReplacementStop, thermalProductStop, plumbingSafetyStop, receptacleStop,
+  legacyWiringStop, manufacturedDuctStop, homeLightStop, heatMeasureStop,
+  showerStop, energyFormStop, energyProjectStop, lightingStop,
+  energySystemStop, energyHVACStop, garageStop, repairStop,
+  interfaceStop, accessReviewStop, installationStop, locationStop,
+  structureStop, equipmentReviewStop, recordStop, hydrogenStop,
+  guardStop, pitStop, elevationStop, homeAccessStop,
+  serviceStop, routeStop, specialSpaceStop, escapeStop,
+  fireStop, loftStop, pipeStop, plateStop,
+  cleanoutStop, passageStop, dedicatedStop, panelStop,
+  electricalStop, openingStop
+]
+
 def preflight (f : Facts) : Option (Stop × String) :=
   let s := selectedSpec f
   if f.subject.trimAscii.isEmpty || !f.evidenceRef.any (fun e => !e.trimAscii.isEmpty) then
@@ -7247,115 +7330,7 @@ def preflight (f : Facts) : Option (Stop × String) :=
     some (.missing, "Check exceptions and alternate methods.")
   else if f.exceptionsCleared != some true then
     some (.review, "Possible exception or alternate method.")
-  else if (elevatorStop f).isSome then elevatorStop f
-  else if (boilerStop f).isSome then boilerStop f
-  else if (adaStop f).isSome then adaStop f
-  else if (refrigerantStop f).isSome then refrigerantStop f
-  else if (ductStop f).isSome then ductStop f
-  else if (residentialFanStop f).isSome then residentialFanStop f
-  else if (climateStop f).isSome then climateStop f
-  else if (splitStop f).isSome then splitStop f
-  else if (pipeInsulationStop f).isSome then pipeInsulationStop f
-  else if (rampStop f).isSome then rampStop f
-  else if (elevatorPitStop f).isSome then elevatorPitStop f
-  else if (adaDoorStop f).isSome then adaDoorStop f
-  else if (fixtureSettingStop f).isSome then fixtureSettingStop f
-  else if (liftDisconnectStop f).isSome then liftDisconnectStop f
-  else if (liftPowerStop f).isSome then liftPowerStop f
-  else if (energyRatingStop f).isSome then energyRatingStop f
-  else if (fenestrationStop f).isSome then fenestrationStop f
-  else if (supplementalHeatStop f).isSome then supplementalHeatStop f
-  else if (airBarrierStop f).isSome then airBarrierStop f
-  else if (simulationStop f).isSome then simulationStop f
-  else if (envelopeOpeningsStop f).isSome then envelopeOpeningsStop f
-  else if (insulationStop f).isSome then insulationStop f
-  else if (fixtureEfficiencyStop f).isSome then fixtureEfficiencyStop f
-  else if (roomAccessoryStop f).isSome then roomAccessoryStop f
-  else if (accessibleToiletStop f).isSome then accessibleToiletStop f
-  else if (accessibleBasinStop f).isSome then accessibleBasinStop f
-  else if (accessibleUrinalStop f).isSome then accessibleUrinalStop f
-  else if (accessibleShowerStop f).isSome then accessibleShowerStop f
-  else if (r3ExpansionStop f).isSome then r3ExpansionStop f
-  else if (accessScopeStop f).isSome then accessScopeStop f
-  else if (structuralErrataStop f).isSome then structuralErrataStop f
-  else if (alternativeApprovalStop f).isSome then alternativeApprovalStop f
-  else if (tanklessStop f).isSome then tanklessStop f
-  else if (wetVentStop f).isSome then wetVentStop f
-  else if (vesselStop f).isSome then vesselStop f
-  else if (fireAlarmStop f).isSome then fireAlarmStop f
-  else if (faultCurrentStop f).isSome then faultCurrentStop f
-  else if (measurePackageStop f).isSome then measurePackageStop f
-  else if (zoneControlStop f).isSome then zoneControlStop f
-  else if (energySummaryStop f).isSome then energySummaryStop f
-  else if (fireTurnStop f).isSome then fireTurnStop f
-  else if (doorDefaultStop f).isSome then doorDefaultStop f
-  else if (aerialStop f).isSome then aerialStop f
-  else if (parkServiceStop f).isSome then parkServiceStop f
-  else if (parkWalkStop f).isSome then parkWalkStop f
-  else if (parkLightingStop f).isSome then parkLightingStop f
-  else if (parkLotStop f).isSome then parkLotStop f
-  else if (accessTravelStop f).isSome then accessTravelStop f
-  else if (parkPlayStop f).isSome then parkPlayStop f
-  else if (parkExtentStop f).isSome then parkExtentStop f
-  else if (accessAlternateStop f).isSome then accessAlternateStop f
-  else if (parkingSignStop f).isSome then parkingSignStop f
-  else if (exhaustFanStop f).isSome then exhaustFanStop f
-  else if (houseAirStop f).isSome then houseAirStop f
-  else if (wiringSupportStop f).isSome then wiringSupportStop f
-  else if (egressVolumeStop f).isSome then egressVolumeStop f
-  else if (egressWidthStop f).isSome then egressWidthStop f
-  else if (occupantLoadStop f).isSome then occupantLoadStop f
-  else if (occupancyStop f).isSome then occupancyStop f
-  else if (egressProjectionStop f).isSome then egressProjectionStop f
-  else if (simpleEnergyStop f).isSome then simpleEnergyStop f
-  else if (simpleHvacStop f).isSome then simpleHvacStop f
-  else if (simpleLightingStop f).isSome then simpleLightingStop f
-  else if (roomLightingStop f).isSome then roomLightingStop f
-  else if (exteriorLightingStop f).isSome then exteriorLightingStop f
-  else if (outdoorSupportStop f).isSome then outdoorSupportStop f
-  else if (heatPumpDrainStop f).isSome then heatPumpDrainStop f
-  else if (rooftopReplacementStop f).isSome then rooftopReplacementStop f
-  else if (thermalProductStop f).isSome then thermalProductStop f
-  else if (plumbingSafetyStop f).isSome then plumbingSafetyStop f
-  else if (receptacleStop f).isSome then receptacleStop f
-  else if (legacyWiringStop f).isSome then legacyWiringStop f
-  else if (manufacturedDuctStop f).isSome then manufacturedDuctStop f
-  else if (homeLightStop f).isSome then homeLightStop f
-  else if (heatMeasureStop f).isSome then heatMeasureStop f
-  else if (showerStop f).isSome then showerStop f
-  else if (energyFormStop f).isSome then energyFormStop f
-  else if (energyProjectStop f).isSome then energyProjectStop f
-  else if (lightingStop f).isSome then lightingStop f
-  else if (energySystemStop f).isSome then energySystemStop f
-  else if (energyHVACStop f).isSome then energyHVACStop f
-  else if (garageStop f).isSome then garageStop f
-  else if (repairStop f).isSome then repairStop f
-  else if (interfaceStop f).isSome then interfaceStop f
-  else if (accessReviewStop f).isSome then accessReviewStop f
-  else if (installationStop f).isSome then installationStop f
-  else if (locationStop f).isSome then locationStop f
-  else if (structureStop f).isSome then structureStop f
-  else if (equipmentReviewStop f).isSome then equipmentReviewStop f
-  else if (recordStop f).isSome then recordStop f
-  else if (hydrogenStop f).isSome then hydrogenStop f
-  else if (guardStop f).isSome then guardStop f
-  else if (pitStop f).isSome then pitStop f
-  else if (elevationStop f).isSome then elevationStop f
-  else if (homeAccessStop f).isSome then homeAccessStop f
-  else if (serviceStop f).isSome then serviceStop f
-  else if (routeStop f).isSome then routeStop f
-  else if (specialSpaceStop f).isSome then specialSpaceStop f
-  else if (escapeStop f).isSome then escapeStop f
-  else if (fireStop f).isSome then fireStop f
-  else if (loftStop f).isSome then loftStop f
-  else if (pipeStop f).isSome then pipeStop f
-  else if (plateStop f).isSome then plateStop f
-  else if (cleanoutStop f).isSome then cleanoutStop f
-  else if (passageStop f).isSome then passageStop f
-  else if (dedicatedStop f).isSome then dedicatedStop f
-  else if (panelStop f).isSome then panelStop f
-  else if (electricalStop f).isSome then electricalStop f
-  else if (openingStop f).isSome then openingStop f
+  else if let some stop := disciplineGuards.findSome? (fun check => check f) then some stop
   else if f.rule == Rule.energyCredits && (f.useType.isNone || f.climateZone.isNone) then
     some (.missing, "Supply the building use and climate zone.")
   else if f.rule == Rule.energyCredits && (energySelection f).isNone then
@@ -7536,6 +7511,7 @@ def report (facts : Array Facts) : Except String Json := do
     let f := simpleLightingFacts f
     let f := roomLightingFacts f
     let f := exteriorLightingFacts f
+    let f := dryerLouverFacts f
     let f := outdoorSupportFacts f
     let f := heatPumpDrainFacts f
     let f := rooftopReplacementFacts f
@@ -7678,6 +7654,8 @@ def report (facts : Array Facts) : Except String Json := do
       ((roomLightingResult f).map Equipment.Finding.reason).getD reason
     else if f.rule.exteriorLightingKind.isSome && (status == conditionMet || status == conditionFailed) then
       ((exteriorLightingResult f).map Equipment.Finding.reason).getD reason
+    else if f.rule.dryerLouverKind.isSome && (status == conditionMet || status == conditionFailed) then
+      ((dryerLouverResult f).map Equipment.Finding.reason).getD reason
     else if f.rule.outdoorSupportKind.isSome && (status == conditionMet || status == conditionFailed) then
       ((outdoorSupportResult f).map Equipment.Finding.reason).getD reason
     else if f.rule.heatPumpDrainKind.isSome && (status == conditionMet || status == conditionFailed) then
@@ -7734,7 +7712,7 @@ def report (facts : Array Facts) : Except String Json := do
     let hideSurvey := (f.rule.boilerCheck || f.rule == Rule.elevatorPath || f.rule == Rule.elevatorAccess ||
       f.rule == Rule.elevatorDrains || f.rule.pipeCheck || f.rule.accessBase == Rule.applianceService || f.rule.elevation ||
       f.rule.pitCheck || f.rule.guardCheck || f.rule.hydrogenCheck || f.rule.recordCheck ||
-      f.rule.refrigerantKind.isSome || f.rule.ductKind.isSome || f.rule.residentialFanKind.isSome || f.rule.climateKind.isSome || f.rule.splitKind.isSome || f.rule.pipeInsulationKind.isSome || f.rule.rampKind.isSome || f.rule.elevatorPitKind.isSome || f.rule.adaDoorKind.isSome || f.rule.fixtureSettingKind.isSome || f.rule.liftDisconnectKind.isSome || f.rule.liftPowerKind.isSome || f.rule.energyRatingKind.isSome || f.rule.fenestrationKind.isSome || f.rule.supplementalHeatKind.isSome || f.rule.airBarrierKind.isSome || f.rule.simulationKind.isSome || f.rule.envelopeOpeningsKind.isSome || f.rule.insulationKind.isSome || f.rule.fixtureEfficiencyKind.isSome || f.rule.roomAccessoryKind.isSome || f.rule.accessibleToiletKind.isSome || f.rule.accessibleBasinKind.isSome || f.rule.accessibleUrinalKind.isSome || f.rule.accessibleShowerKind.isSome || f.rule.r3ExpansionKind.isSome || f.rule.accessScopeKind.isSome || f.rule.structuralErrataKind.isSome || f.rule.alternativeApprovalKind.isSome || f.rule.tanklessKind.isSome || f.rule.wetVentKind.isSome || f.rule.vesselKind.isSome || f.rule.fireAlarmKind.isSome || f.rule.faultCurrentKind.isSome || f.rule.measurePackageKind.isSome || f.rule.zoneControlKind.isSome || f.rule.energySummaryKind.isSome || f.rule.fireTurnKind.isSome || f.rule.doorDefaultKind.isSome || f.rule.aerialKind.isSome || f.rule.parkServiceKind.isSome || f.rule.parkWalkKind.isSome || f.rule.parkLightingKind.isSome || f.rule.parkLotKind.isSome || f.rule.accessTravelKind.isSome || f.rule.parkPlayKind.isSome || f.rule.parkExtentKind.isSome || f.rule.accessAlternateKind.isSome || f.rule.parkingSignKind.isSome || f.rule.exhaustFanKind.isSome || f.rule.houseAirKind.isSome || f.rule.wiringSupportKind.isSome || f.rule.egressVolumeKind.isSome || f.rule.egressWidthKind.isSome || f.rule.occupantLoadKind.isSome || f.rule.occupancyKind.isSome || f.rule.egressProjectionKind.isSome || f.rule.simpleEnergyKind.isSome || f.rule.simpleHvacKind.isSome || f.rule.simpleLightingKind.isSome || f.rule.roomLightingKind.isSome || f.rule.exteriorLightingKind.isSome || f.rule.outdoorSupportKind.isSome || f.rule.heatPumpDrainKind.isSome || f.rule.rooftopReplacementKind.isSome || f.rule.thermalProductKind.isSome || f.rule.plumbingSafetyKind.isSome || f.rule.receptacleKind.isSome || f.rule.legacyWiringKind.isSome || f.rule.manufacturedDuctKind.isSome || f.rule.homeLightKind.isSome || f.rule.heatMeasureKind.isSome || f.rule.showerKind.isSome || f.rule.energyFormKind.isSome || f.rule.energyProjectKind.isSome || f.rule.lightingKind.isSome || f.rule.energySystemKind.isSome || f.rule.energyHVACKind.isSome || f.rule.garageKind.isSome || f.rule.repairCheck || f.rule.interfaceKind.isSome || f.rule.serviceAccess || f.rule.installationCheck || f.rule.locationCheck || f.rule.structureCheck || f.rule.equipmentCheck || f.rule.exitDevice || f.rule.lightRecord || f.rule.adaBay || f.rule.adaCountCheck) && (gate f).isSome
+      f.rule.refrigerantKind.isSome || f.rule.ductKind.isSome || f.rule.residentialFanKind.isSome || f.rule.climateKind.isSome || f.rule.splitKind.isSome || f.rule.pipeInsulationKind.isSome || f.rule.rampKind.isSome || f.rule.elevatorPitKind.isSome || f.rule.adaDoorKind.isSome || f.rule.fixtureSettingKind.isSome || f.rule.liftDisconnectKind.isSome || f.rule.liftPowerKind.isSome || f.rule.energyRatingKind.isSome || f.rule.fenestrationKind.isSome || f.rule.supplementalHeatKind.isSome || f.rule.airBarrierKind.isSome || f.rule.simulationKind.isSome || f.rule.envelopeOpeningsKind.isSome || f.rule.insulationKind.isSome || f.rule.fixtureEfficiencyKind.isSome || f.rule.roomAccessoryKind.isSome || f.rule.accessibleToiletKind.isSome || f.rule.accessibleBasinKind.isSome || f.rule.accessibleUrinalKind.isSome || f.rule.accessibleShowerKind.isSome || f.rule.r3ExpansionKind.isSome || f.rule.accessScopeKind.isSome || f.rule.structuralErrataKind.isSome || f.rule.alternativeApprovalKind.isSome || f.rule.tanklessKind.isSome || f.rule.wetVentKind.isSome || f.rule.vesselKind.isSome || f.rule.fireAlarmKind.isSome || f.rule.faultCurrentKind.isSome || f.rule.measurePackageKind.isSome || f.rule.zoneControlKind.isSome || f.rule.energySummaryKind.isSome || f.rule.fireTurnKind.isSome || f.rule.doorDefaultKind.isSome || f.rule.aerialKind.isSome || f.rule.parkServiceKind.isSome || f.rule.parkWalkKind.isSome || f.rule.parkLightingKind.isSome || f.rule.parkLotKind.isSome || f.rule.accessTravelKind.isSome || f.rule.parkPlayKind.isSome || f.rule.parkExtentKind.isSome || f.rule.accessAlternateKind.isSome || f.rule.parkingSignKind.isSome || f.rule.exhaustFanKind.isSome || f.rule.houseAirKind.isSome || f.rule.wiringSupportKind.isSome || f.rule.egressVolumeKind.isSome || f.rule.egressWidthKind.isSome || f.rule.occupantLoadKind.isSome || f.rule.occupancyKind.isSome || f.rule.egressProjectionKind.isSome || f.rule.simpleEnergyKind.isSome || f.rule.simpleHvacKind.isSome || f.rule.simpleLightingKind.isSome || f.rule.roomLightingKind.isSome || f.rule.exteriorLightingKind.isSome || f.rule.dryerLouverKind.isSome || f.rule.outdoorSupportKind.isSome || f.rule.heatPumpDrainKind.isSome || f.rule.rooftopReplacementKind.isSome || f.rule.thermalProductKind.isSome || f.rule.plumbingSafetyKind.isSome || f.rule.receptacleKind.isSome || f.rule.legacyWiringKind.isSome || f.rule.manufacturedDuctKind.isSome || f.rule.homeLightKind.isSome || f.rule.heatMeasureKind.isSome || f.rule.showerKind.isSome || f.rule.energyFormKind.isSome || f.rule.energyProjectKind.isSome || f.rule.lightingKind.isSome || f.rule.energySystemKind.isSome || f.rule.energyHVACKind.isSome || f.rule.garageKind.isSome || f.rule.repairCheck || f.rule.interfaceKind.isSome || f.rule.serviceAccess || f.rule.installationCheck || f.rule.locationCheck || f.rule.structureCheck || f.rule.equipmentCheck || f.rule.exitDevice || f.rule.lightRecord || f.rule.adaBay || f.rule.adaCountCheck) && (gate f).isSome
     let metadata := if hideSurvey || ((f.rule.protection || f.rule.loftCheck || f.rule.pdxFire || f.rule.grade || f.rule == Rule.escapeOpenings) && (gate f).isSome) ||
         (cleanoutStop f).isSome || (f.rule.limited && (specialSpaceStop f).isSome) ||
         (f.rule == Rule.dedicatedHeight && (dedicatedStop f).isSome) ||
@@ -7969,6 +7947,12 @@ def report (facts : Array Facts) : Except String Json := do
       | some k, some r =>
         if status == conditionMet || status == conditionFailed then
           metadata.setObjVal! "exteriorLighting" (ExteriorLighting.metrics k r)
+        else metadata
+      | _, _ => metadata
+    let metadata := match f.rule.dryerLouverKind, f.dryerLouverReview with
+      | some k, some r =>
+        if status == conditionMet || status == conditionFailed then
+          metadata.setObjVal! "dryerLouver" (DryerLouver.metrics k r)
         else metadata
       | _, _ => metadata
     let metadata := match f.rule.refrigerantKind, f.refrigerantReview with

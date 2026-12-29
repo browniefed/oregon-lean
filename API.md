@@ -918,6 +918,12 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | exteriorLightDaylight | 2025 OEESC | Exterior daylight shutoff | determination |
 | exteriorLightNonoperating | 2025 OEESC | After-hours exterior lighting | determination |
 | exteriorLightParkingMotion | 2025 OEESC | Parking lighting inactivity controls | determination |
+| dryerLouverPlacement | 2025 OMSC | Portland dryer louver louver plane and vent recess | determination |
+| dryerLouverFins | 2025 OMSC | Portland dryer louver fin gap and inclination | determination |
+| dryerLouverDamper | 2025 OMSC | Portland dryer louver backdraft protection | determination |
+| dryerLouverSeparation | 2025 OMSC | Portland dryer louver adjacent vent separation | determination |
+| dryerLouverCleaning | 2025 OMSC | Portland dryer louver cleanout access and documentation | determination |
+| dryerLouverScreening | 2025 OMSC | Portland dryer louver additional outlet screening | determination |
 | homeOutdoorSupport | 2023 ORSC | Support for independent outdoor ground-supported equipment | determination |
 | homeOutdoorAttachment | 2023 ORSC | Attachment required by the manufacturer | determination |
 | hpwhInstructions | 2025 OMSC | Heat pump water heater drain installation instructions | determination |

@@ -383,6 +383,12 @@ mechanical,combustibleGap,extra/garage-plant-room.json,extra/hydrogen-garage.jso
 mechanical,combustionSource,extra/outdoor-air-boiler.json,extra/care-location.json extra/outdoor-appliance.json extra/storage-closet-boiler.json location.json,,,extra/care-location.json extra/outdoor-air-boiler.json extra/outdoor-appliance.json extra/storage-closet-boiler.json location.json
 mechanical,componentMarks,equipment.json,extra/relabeled-boiler.json,,,
 mechanical,damageBarrier,extra/storage-closet-boiler.json,extra/care-location.json extra/outdoor-air-boiler.json extra/outdoor-appliance.json location.json,,,extra/care-location.json extra/outdoor-air-boiler.json extra/outdoor-appliance.json extra/storage-closet-boiler.json location.json
+mechanical,dryerLouverCleaning,dryer-louver.json,dryer-louver.json,,,
+mechanical,dryerLouverDamper,dryer-louver.json,dryer-louver.json,,,
+mechanical,dryerLouverFins,dryer-louver.json,dryer-louver.json,,,
+mechanical,dryerLouverPlacement,dryer-louver.json,dryer-louver.json,,,
+mechanical,dryerLouverScreening,dryer-louver.json,dryer-louver.json,,,
+mechanical,dryerLouverSeparation,dryer-louver.json,dryer-louver.json,,,
 mechanical,dwellingAccess,dwelling-access.json,extra/narrow-compartment-door.json,,,
 mechanical,electricalInterface,extra/accepted-connections.json,interfaces.json,,,
 mechanical,enclosureListing,extra/care-location.json location.json,extra/storage-closet-boiler.json,,,extra/care-location.json extra/outdoor-air-boiler.json extra/outdoor-appliance.json extra/storage-closet-boiler.json location.json

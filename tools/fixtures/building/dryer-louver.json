@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "sha256": "f9268725d37a48abdfea4661ecd8094af9c3f71d358236dbe0240aa02b5ae9d7",
+  "coverageConfirmed": true,
+  "dryerLouverReviews": {
+    "0000000000000000000024": {
+      "edition": "2025 OMSC",
+      "recordRef": "PRIVATE-DL-24",
+      "source": "PRIVATE-DRYER",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "errorUm": 10,
+      "ductEnd": "0000000000000000000028",
+      "datumsConfirmed": true
+    },
+    "0000000000000000000055": {
+      "edition": "2025 OMSC",
+      "recordRef": "PRIVATE-DL-55",
+      "source": "PRIVATE-DRYER",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "errorUm": 10,
+      "ductEnd": "0000000000000000000059",
+      "datumsConfirmed": true
+    }
+  }
+}

@@ -4076,6 +4076,44 @@ INSPECTION_PROFILES = {
             ),
         ),
     ],
+    "dryerLouver": [
+        (
+            (
+                "IfcAirTerminal",
+            ),
+            "OregonDryerLouver",
+            (
+                "dryerLouverPlacement",
+                "dryerLouverFins",
+                "dryerLouverDamper",
+                "dryerLouverSeparation",
+                "dryerLouverCleaning",
+                "dryerLouverScreening",
+            ),
+            (
+                "PortlandConfirmed",
+                "DeterminationConfirmed",
+                "ClothesDryer",
+                "LouverAlternative",
+                "AppealOrAlternate",
+                "ExteriorFaceAligned",
+                "BackdraftDamper",
+                "AdjacentVents",
+                "SeparationContinuous",
+                "SeparationMaterialMatches",
+                "SeparationGaugeMatches",
+                "CleaningAccessible",
+                "CleanoutLocationShown",
+                "CleanoutMethodShown",
+                "OtherScreening",
+            ),
+            (),
+            (
+                "FinSpacingUm",
+                "FinAngleMilliDeg",
+            ),
+        ),
+    ],
     "outdoorSupport": [
         (
             ("IfcCondenser", "IfcUnitaryEquipment", "IfcChiller"),
@@ -5257,6 +5295,13 @@ def profile_records(entries, products, confirmed, key):
                     from room_lighting_ifc import room_lighting
 
                 record.update(room_lighting(product, a, trace, exterior=record.get("areaType", "")))
+            if key == "dryerLouver":
+                if __package__:
+                    from .dryer_louver_ifc import dryer_louver
+                else:
+                    from dryer_louver_ifc import dryer_louver
+
+                record.update(dryer_louver(product, a, trace))
             if key == "wiringSupport":
                 if __package__:
                     from .wiring_support_ifc import supports

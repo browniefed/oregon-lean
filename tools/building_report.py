@@ -291,6 +291,12 @@ ADVICE = {
     "exteriorLightDaylight": "Verify automatic daylight shutoff across the entire zone.",
     "exteriorLightNonoperating": "Program shutoff or sufficient power reduction throughout nonoperating hours.",
     "exteriorLightParkingMotion": "Check mounting heights, sensor coverage, power reduction and the inactivity timer.",
+    "dryerLouverPlacement": "Align the louver with the exterior face and adjust the vent setback.",
+    "dryerLouverFins": "Increase fin clearance or reduce inclination and verify the worst opening.",
+    "dryerLouverDamper": "Provide and verify a backdraft damper at the termination.",
+    "dryerLouverSeparation": "Continue matching material and gauge partitions from each vent end to the louver.",
+    "dryerLouverCleaning": "Provide cleaning access and show its location and use on the plans.",
+    "dryerLouverScreening": "Remove additional screening or obtain a separate determination.",
     "homeOutdoorSupport": "Provide a suitable foundation or pad. Verify grade clearance, support capacity and installation instructions.",
     "homeOutdoorAttachment": "Check the installed model and revision, then correct the support and fastening to match its installation instructions.",
     "hpwhInstructions": "Correct the drain installation against the instructions for the installed water heater.",
@@ -1056,6 +1062,12 @@ ISSUE = {
     "exteriorLightDaylight": "The exterior zone lacks automatic daylight shutoff.",
     "exteriorLightNonoperating": "The after-hours control sequence leaves too much exterior power on.",
     "exteriorLightParkingMotion": "The parking control fails its occupancy response or timing requirement.",
+    "dryerLouverPlacement": "The louver face or duct recess falls outside the Portland alternative.",
+    "dryerLouverFins": "Fin clearance or inclination misses the alternative.",
+    "dryerLouverDamper": "The reviewed outlet lacks backdraft protection.",
+    "dryerLouverSeparation": "The adjacent vents lack continuous matching separation.",
+    "dryerLouverCleaning": "Access or cleaning details are incomplete.",
+    "dryerLouverScreening": "The outlet includes another screen.",
     "homeOutdoorSupport": "The inspected outdoor equipment lacks a supporting foundation or pad.",
     "homeOutdoorAttachment": "The inspected installation lacks the required support or fastening.",
     "hpwhInstructions": "The general condensate installation differs from the reviewed instructions.",
@@ -2553,6 +2565,9 @@ def explain(finding, item, sources, facts):
     elif "exteriorLighting" in spec:
         result["why"] = finding["reason"]
         result.update(spec["exteriorLighting"])
+    elif "dryerLouver" in spec:
+        result["why"] = finding["reason"]
+        result.update(spec["dryerLouver"])
     elif rule in ("homeOutdoorSupport", "homeOutdoorAttachment"):
         result["why"] = finding["reason"]
     elif rule in (

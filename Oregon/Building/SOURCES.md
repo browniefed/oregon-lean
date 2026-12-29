@@ -726,3 +726,13 @@ and the uncovered garage note on page 1 inform the exterior lighting
 checks. Verify the allocation of the site allowance before interpreting a
 zone result. The power screen excludes linear entry allowances. Immediate
 setback counts as zero elapsed seconds when explicitly documented.
+
+### Portland dryer vent determination
+
+[Portland BOD 19-08](https://www.portland.gov/ppd/code-policy/building-official-determinations/bod-19-08-dryer-vent-screening)
+and its [two-page PDF](https://www.portland.gov/ppd/code-policy/documents/bod-19-08-dryer-vent-screening/download)
+support [six local conditions and a remaining review](../../audit/portland-dryer-louver.csv).
+The May 2024 revision predates the selected OMSC edition. Require permit-specific
+confirmation. The register uses page 1 of the hashed PDF for A–G. The
+annual cleaning recommendation does not trigger failure. Confirm the fin
+spacing convention and compare the actual assembly with the diagram.

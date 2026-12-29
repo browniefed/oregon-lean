@@ -39,6 +39,7 @@ dedicated.json,IfcElectricDistributionBoard,DISTRIBUTIONBOARD,,,dedicatedSpaces 
 door-ada.json,IfcDoor,DOOR,,,adaDoors,adaDoorThreshold adaDoorWidth
 door-default.json,IfcDoor,DOOR,OregonDoorDefault Pset_DoorCommon,,doorDefaultReviews,doorDefaultBreakMaterial doorDefaultCoating doorDefaultGap doorDefaultLite doorDefaultRating
 door-tested.json,IfcDoor,DOOR,ADA2010DoorTest,,adaDoorTests,adaDoorCloser adaDoorForce adaDoorHardware adaDoorSpring
+dryer-louver.json,IfcAirTerminal,LOUVRE,OregonDryerLouver,,dryerLouverReviews,dryerLouverCleaning dryerLouverDamper dryerLouverFins dryerLouverPlacement dryerLouverScreening dryerLouverSeparation
 ducts.json,IfcGroup,,OregonDuctReview,,ductReviews,ductCover ductCrawlFloor ductDepthMarkers ductFill ductMeasures ductOutsideLength ductSeamOverlap ductSeamSeal ductVapor ductWrap
 ducts26.json,IfcGroup,,OregonDuctReview,,ductReviews,ductOutsideLength26 ductWrap26
 ducts26.json,IfcGroup,,OregonDuctReview OregonDuctTest,,ductReviews,ductBlower26 ductCooling26 ductCover26 ductCrawlFloor26 ductDepthMarkers26 ductFill26 ductLeakage26 ductMeasures26 ductReport26 ductSeamOverlap26 ductSeamSeal26 ductTest26 ductVapor26 ductWrap26

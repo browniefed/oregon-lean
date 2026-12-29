@@ -1,0 +1,8 @@
+identifier,page,printedPage,topic,rules,gap
+BOD 19-08 A,1,1,Exterior plane and recess,dryerLouverPlacement,Review both placement datums and confirm which wall face applies
+BOD 19-08 B,1,1,Fin geometry,dryerLouverFins,Verify the minimum gap and maximum inclination across every fin
+BOD 19-08 C,1,1,Backdraft protection,dryerLouverDamper,Review damper selection and operation
+BOD 19-08 D,1,1,Adjacent outlets,dryerLouverSeparation,Include all adjacent vents regardless of service
+BOD 19-08 E,1,1,Cleanout,dryerLouverCleaning,Check access on site and reconcile the location and method with plans
+BOD 19-08 F,1,1,Extra coverings,dryerLouverScreening,Inspect all materials at the outlet
+BOD 19-08 G,1,1,Remaining mechanical requirements,,Verify the integrated OMSC and other determinations separately
