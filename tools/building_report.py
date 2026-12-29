@@ -4,6 +4,11 @@ import csv
 from pathlib import Path
 
 ADVICE = {
+    "hpwhInstructions": "Correct the drain installation against the instructions for the installed water heater.",
+    "hpwhDisposal": "Reroute the drain to an appropriate endpoint or obtain approval for the proposed destination.",
+    "hpwhFreeze": "Protect the full exposed run and verify trace coverage against the installation instructions.",
+    "hpwhOutlet": "Extend the heat tracing from the inside face of the penetration through the exterior termination.",
+    "hpwhCold": "Apply the cold-climate instructions for the unit and recheck the termination location.",
     "adaUrinalHeight": "Check the fixture configuration and lower a high wall-hung rim or replace the fixture.",
     "adaUrinalDepth": "Select a deeper fixture and verify the installed projection.",
     "adaUrinalFloor": "Provide an unobstructed forward approach, correct the floor surface and check any additional recess width.",
@@ -449,6 +454,11 @@ ADVICE = {
 # Written for a recipient who can consult the cited edition separately.
 # No interpolation of measurements, private reasons, limits or source excerpts.
 ISSUE = {
+    "hpwhInstructions": "The general condensate installation differs from the reviewed instructions.",
+    "hpwhDisposal": "The alternate drain destination lacks approval.",
+    "hpwhFreeze": "The exposed portion of the drain lacks complete heat tracing.",
+    "hpwhOutlet": "The outdoor termination or its penetration lacks required trace coverage.",
+    "hpwhCold": "The applicable cold-climate installation condition was not met.",
     "adaUrinalHeight": "The fixture type or wall-hung rim height is unsuitable.",
     "adaUrinalDepth": "The fixture is too shallow from the outer rim to the back.",
     "adaUrinalFloor": "The approach, clear dimensions or surface failed the floor check.",
@@ -1690,6 +1700,15 @@ def explain(finding, item, sources, facts):
     ):
         result["why"] = failure_reason(rule, spec) if failed else finding["reason"]
         result.update(spec["accessibleUrinal"])
+    elif rule in (
+        "hpwhInstructions",
+        "hpwhDisposal",
+        "hpwhFreeze",
+        "hpwhOutlet",
+        "hpwhCold",
+    ):
+        result["why"] = failure_reason(rule, spec) if failed else finding["reason"]
+        result.update(spec["heatPumpDrain"])
     elif rule in (
         "mdDuctListing",
         "mdDuctInsulation",

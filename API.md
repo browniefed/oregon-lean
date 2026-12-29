@@ -613,6 +613,11 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | adaUrinalDepth | 2010 ADA | Accessible urinal depth from rim to back | determination |
 | adaUrinalFloor | 2010 ADA | Urinal forward approach and clear floor space | determination |
 | adaUrinalControls | 2010 ADA | Accessible urinal flush controls | determination |
+| hpwhInstructions | 2025 OMSC | Heat pump water heater drain installation instructions | determination |
+| hpwhDisposal | 2025 OMSC | Heat pump water heater condensate destination | determination |
+| hpwhFreeze | 2025 OMSC | Heat tracing on exposed condensate runs | determination |
+| hpwhOutlet | 2025 OMSC | Outdoor condensate outlet and penetration heat tracing | determination |
+| hpwhCold | 2025 OMSC | Cold-climate installation condition for a heat pump water heater | determination |
 | mdDuctListing | 2010 OMDISC | Underfloor HVAC duct product listing | determination |
 | mdDuctInsulation | 2010 OMDISC | Insulation rating of manufactured dwelling duct material | determination |
 | mdDuctVapor | 2010 OMDISC | Permeance rating of the duct vapor retarder | determination |

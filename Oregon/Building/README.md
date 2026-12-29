@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 451 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 456 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and five additional checks on supplied facts. | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -149,8 +149,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-84 stored models with 95 manifests and 117 generated models. Each of the
-451 rules reaches at least one `conditionMet` or `conditionFailed`
+85 stored models with 96 manifests and 117 generated models. Each of the
+456 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad` and `liftPowerOpening`. For those two,
 the contrary examples require review. See `gravity_never_failed` in
@@ -671,6 +671,24 @@ these facts. Enter a perforated guard's limiting sphere diameter as
 `largestOpeningUm` with `value` and `error`. Equality goes to review.
 If no recognized unit basis is provided, a numeric outcome requires
 agreement between the SI and US comparisons.
+
+### Heat pump water heater condensate
+
+[Oregon BCD interpretation 23-02](https://www.oregon.gov/bcd/codes-stand/Documents/interp-23-02-heatpumpwaterheater.pdf)
+supports five checks for a reviewed 2025 OMSC installation.
+See the [IFC example](../../tools/fixtures/building/heat-pump-drain.ifc)
+and [manifest](../../tools/fixtures/building/heat-pump-drain.json).
+Bind `heatPumpDrainReviews` to each user-defined `IfcUnitaryEquipment`
+with object type `Heat pump water heater` and an `OregonHeatPumpDrain`
+occurrence set. Direct JSON uses `heatPumpDrainReview`.
+
+Verify manufacturer instructions, the disposal point and every segment of
+the drain. Use `mixedExposed` when any exposed segment occurs along a
+mixed run. A garage-only run can still have an exterior outlet, so the
+outlet and penetration are evaluated separately. Record the site's
+99 percent heating design temperature and absolute error in millikelvins.
+A manufacturer cold-climate clause is a separate input. Neither a room
+name nor a model of the pipe establishes that heat tracing is installed.
 
 ### Accessible mirrors and shelves
 

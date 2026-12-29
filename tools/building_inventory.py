@@ -11,6 +11,7 @@ from pathlib import Path
 if __package__:
     from . import (
         ada_locators,
+        building_supplements,
         manufactured_locators,
         opsc_locators,
         orsc_2026_locators,
@@ -22,6 +23,7 @@ if __package__:
     )
 else:
     import ada_locators
+    import building_supplements
     import manufactured_locators
     import opsc_locators
     import orsc_2026_locators
@@ -273,6 +275,47 @@ def plumbing_crosswalk(toc, sources, index, topics):
         "headingsOutsideContents": sorted(headings - toc),
         "contentsWithoutHeading": len(toc - headings),
     }
+
+
+def interpretation_links(checks, sources, index, topics):
+    """Match individual checks to the exact BCD interpretation and archived hash."""
+    selected = [
+        r
+        for r in checks
+        if r["status"] == "experimental"
+        and r["provision"].startswith("BCD interpretation ")
+    ]
+    if not selected:
+        return
+    documents = {
+        r["url"]: r
+        for r in building_supplements.entries()
+        if r["type"] == "Code interpretation" and not r["rescinded"]
+    }
+    groups = {}
+    for r in selected:
+        url, _, page = r["source"].partition("#page=")
+        doc = documents.get(url)
+        if (
+            not doc
+            or r["discipline"] not in doc["disciplines"]
+            or r["sha256"] != doc.get("sha256")
+            or not r["provision"].startswith(f'BCD interpretation {doc["number"]} ')
+            or not page.isdigit()
+            or int(page) < 1
+        ):
+            raise ValueError(f'Reconcile agency interpretation for {r["rule"]}')
+        name = f'{doc["citation"]} (record {doc["id"]})'
+        sources[name] = url
+        item = (r["discipline"], name, r["provision"], "partial", int(page))
+        groups.setdefault(item, []).append(r)
+    for item, linked in groups.items():
+        topics[len(index)] = {
+            "rules": [r["rule"] for r in linked],
+            "sha256": linked[0]["sha256"],
+            "gap": " ".join(dict.fromkeys(r["next"] for r in linked)),
+        }
+        index.append(item)
 
 
 def ada_chapters(checks, sources, index, topics):
@@ -1103,6 +1146,7 @@ def inventory(request):
                 "rules": rules,
                 "gap": r["gap"],
             }
+    interpretation_links(checks, sources, index, topics)
     if "accessibility" in selected:
         ada_chapters(checks, sources, index, topics)
     if "plumbing" in selected:

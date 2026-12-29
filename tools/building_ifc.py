@@ -2352,6 +2352,32 @@ LIFT_POWER_PROFILES = {
 # Each profile lists the supported IFC classes, occurrence set, fixed selectors
 # and typed fields. Interval values need an explicit error in the same unit.
 INSPECTION_PROFILES = {
+    "heatPumpDrain": [
+        (
+            ("IfcUnitaryEquipment",),
+            "OregonHeatPumpDrain",
+            (
+                "hpwhInstructions",
+                "hpwhDisposal",
+                "hpwhFreeze",
+                "hpwhOutlet",
+                "hpwhCold",
+            ),
+            (
+                "HeatPumpWaterHeater",
+                "InstructionsFollowed",
+                "DestinationApproved",
+                "ExposedRunTraced",
+                "TerminatesOutdoors",
+                "OutletTraced",
+                "TracedFromInteriorFace",
+                "ColdClause",
+                "ColdClauseMet",
+            ),
+            ("Destination", "Route"),
+            ("Design99MilliK",),
+        ),
+    ],
     "accessibleUrinal": [
         (
             ("IfcSanitaryTerminal",),
@@ -2975,6 +3001,13 @@ def profile_records(entries, products, confirmed, key):
                     record.get("fixtureKind")
                     in basin_kinds.get(product.PredefinedType, ()),
                     "match the inspection to the basin type",
+                )
+            if key == "heatPumpDrain":
+                require(
+                    product.PredefinedType == "USERDEFINED"
+                    and (product.ObjectType or "").strip().casefold()
+                    == "heat pump water heater",
+                    "identify a heat pump water heater",
                 )
             if key == "accessibleUrinal":
                 require(product.PredefinedType == "URINAL", "identify a urinal")

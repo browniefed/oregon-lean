@@ -4414,6 +4414,21 @@ class Building(unittest.TestCase):
                 self.assertNotIn("9999", json.dumps(rows))
                 self.assertNotIn("forcesN", json.dumps(rows))
 
+    def test_interpretation_sources(self):
+        inv = query({"action": "buildingInventory", "prefix": "BCD interpretation "})
+        links = {name: r for r in inv["locators"] for name in r["rules"]}
+        self.assertTrue(links)
+        for check in inv["checks"]:
+            if not check["provision"].startswith("BCD interpretation "):
+                continue
+            row = links[check["rule"]]
+            self.assertEqual(row["identifier"], check["provision"])
+            self.assertEqual(row["sha256"], check["sha256"])
+            self.assertEqual(
+                inv["sources"][row["source"]] + "#page=" + str(row["page"]),
+                check["source"],
+            )
+
     def test_structural_amendment_inventory(self):
         result = query(
             {"action": "buildingInventory", "discipline": "structural", "prefix": "34"}
@@ -7691,7 +7706,7 @@ class Building(unittest.TestCase):
             registry = [
                 row for row in csv.DictReader(f) if row["status"] == "experimental"
             ]
-        self.assertEqual(len(registry), 451)
+        self.assertEqual(len(registry), 456)
         self.assertEqual(set(ADVICE), {r["rule"] for r in registry})
         examples = [{"rule": row["rule"], "subject": "inventory"} for row in registry]
         result = query({"action": "building", "facts": examples})
@@ -8256,12 +8271,19 @@ class IFC(unittest.TestCase):
         self.addCleanup(folder.cleanup)
         self.path = Path(folder.name) / "example.ifc"
 
-    def check_inspection_records(self, name, suffix="26"):
+    def check_inspection_records(self, name, suffix="26", *, appliance=False):
         path = DATA / (name + suffix + ".ifc")
         self.manifest = json.loads(path.with_suffix(".json").read_text())
         rows = review(path, self.manifest, findings_only=True)["findings"]
         self.assertTrue(rows)
         self.assertNotIn("PRIVATE", json.dumps(rows))
+        if appliance:
+            # These inspection-only models cannot establish service clearance.
+            self.assertEqual(
+                {r["status"] for r in rows if r["rule"] == "applianceDepth"}, {MISSING}
+            )
+            rows = [r for r in rows if r["rule"] != "applianceDepth"]
+            self.assertTrue(rows)
         for rule in {r["rule"] for r in rows}:
             self.assertTrue(
                 {MET, FAIL} <= {r["status"] for r in rows if r["rule"] == rule}, rule
@@ -8640,6 +8662,31 @@ class IFC(unittest.TestCase):
             facts, _ = self.changed(src.replace(old, new))
             cases.append((facts[0], state))
         self.assertEqual(statuses([f for f, _ in cases]), [s for _, s in cases])
+
+    def test_ifc_heat_pump_drain(self):
+        src = self.check_inspection_records("heat-pump-drain", "", appliance=True)
+        facts, _ = self.changed(src.replace("ventedCrawlspace", "garageOnly"))
+        wrong, _ = self.changed(src.replace("Heat pump water heater", "Fan"))
+        # The garage exclusion cannot exempt an outdoor termination.
+        run = next(f for f in facts if f["rule"] == "hpwhFreeze")
+        end = next(f for f in facts if f["rule"] == "hpwhOutlet")
+        climates = []
+        for v in (273150, 273151, 273201):
+            changed, _ = self.changed(
+                src.replace("IFCINTEGER(273100)", f"IFCINTEGER({v})")
+            )
+            climates.append(next(f for f in changed if f["rule"] == "hpwhCold"))
+        self.assertEqual(
+            statuses(
+                [
+                    run,
+                    end,
+                    next(f for f in wrong if f["rule"] == "hpwhInstructions"),
+                    *climates,
+                ]
+            ),
+            ["inapplicable", MET, MISSING, REVIEW, REVIEW, "inapplicable"],
+        )
 
     def test_ifc_room_accessories(self):
         path = DATA / "ada-accessories.ifc"

@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "sha256": "ec54879927b3a97e650d18a830321939eff06f6cc21b9e7b4a4db04306e4ba0d",
+  "coverageConfirmed": true,
+  "heatPumpDrainReviews": {
+    "0000000000000000000100": {
+      "recordRef": "PRIVATE-HPWH-100",
+      "source": "PRIVATE-HPWH",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "edition": "2025 OMSC"
+    },
+    "0000000000000000000200": {
+      "recordRef": "PRIVATE-HPWH-200",
+      "source": "PRIVATE-HPWH",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "edition": "2025 OMSC"
+    }
+  }
+}
