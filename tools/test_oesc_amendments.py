@@ -127,10 +127,10 @@ class Interim(unittest.TestCase):
     def test_references(self):
         listed = {r["tia"]: r for r in self.row["interimAmendments"]}
         self.assertEqual(list(listed), [f"26-{n}" for n in [1, 2, 3, 4, 5, 7, 9]])
-        self.assertEqual(len(self.row["rules"]), 9)
+        self.assertEqual(len(self.row["rules"]), 19)
         self.assertEqual(
             {k for k, doc in listed.items() if doc.get("rules")},
-            {"26-1", "26-2", "26-3"},
+            {"26-1", "26-2", "26-3", "26-5", "26-7"},
         )
         self.assertEqual(
             set(self.row["rules"]),

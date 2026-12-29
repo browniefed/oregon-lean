@@ -986,3 +986,15 @@ with [Oregon Table 1-E, page 19](https://www.oregon.gov/bcd/codes-stand/Document
 The reviewer determines the scope of the initiation requirement and
 verifies the manufacturer's instructions. The [IFC examples](README.md#motor-protection-and-pv-rapid-shutdown)
 show which facts come from the model and which require review.
+
+[26-5](https://docinfofiles.nfpa.org/files/AboutTheCodes/70/TIA_70_26_5.pdf)
+revises 501.15(B)(2). The marked replacement limits the method and
+threading checks to specified conduit types. Verify the installation
+against 501.10(B)(1) and the complete exception text before relying on
+a seal assessment. [26-7](https://docinfofiles.nfpa.org/files/AboutTheCodes/70/TIA_70_26_7.pdf)
+covers 506.30(A). Review 506.19 separately, along with the Oregon
+certification and equipment suitability provisions on
+[Table 1-E pages 1 and 15](https://www.oregon.gov/bcd/codes-stand/Documents/26oesc-table1-E.pdf#page=15).
+The [IFC examples](README.md#classified-conduit-exits-and-bonding-points)
+require a reviewed boundary or bonding point. Neither establishes the
+hazard classification.

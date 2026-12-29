@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "sha256": "5837478f74e8b232716f224c6862f6c6fbdd8081a3fac8bfc81f3499aca11f32",
+  "coverageConfirmed": true,
+  "conduitSealReviews": {
+    "0000000000000000000029": {
+      "edition": "2026 OESC",
+      "recordRef": "PRIVATE-SEAL-0",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "boundary": "0000000000000000000044",
+      "seals": [
+        "0000000000000000000048"
+      ],
+      "stationErrorUm": 10,
+      "runConfirmed": true
+    },
+    "0000000000000000000065": {
+      "edition": "2026 OESC",
+      "recordRef": "PRIVATE-SEAL-1",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "boundary": "0000000000000000000080",
+      "seals": [
+        "0000000000000000000084"
+      ],
+      "stationErrorUm": 10,
+      "runConfirmed": true
+    },
+    "0000000000000000000101": {
+      "edition": "2026 OESC",
+      "recordRef": "PRIVATE-SEAL-2",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "boundary": "0000000000000000000116",
+      "seals": [],
+      "stationErrorUm": 10,
+      "runConfirmed": true
+    },
+    "0000000000000000000126": {
+      "edition": "2026 OESC",
+      "recordRef": "PRIVATE-SEAL-3",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "boundary": "0000000000000000000141",
+      "seals": [
+        "0000000000000000000145"
+      ],
+      "stationErrorUm": 10,
+      "runConfirmed": true
+    },
+    "0000000000000000000162": {
+      "edition": "2026 OESC",
+      "recordRef": "PRIVATE-SEAL-4",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "boundary": "0000000000000000000177",
+      "seals": [
+        "0000000000000000000181"
+      ],
+      "stationErrorUm": 10,
+      "runConfirmed": true
+    }
+  }
+}

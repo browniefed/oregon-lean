@@ -442,6 +442,16 @@ ADVICE = {
     "motorProtectionPoolDrive": "Coordinate protection upstream of the drive and verify the pool motor outlet requirements.",
     "motorProtectionPoolOutlet": "Verify the applicable personnel protection method and its location for the pool motor circuit.",
     "motorProtectionLowVoltage": "Document the motor and supply certifications, contact limit and grounding criteria or provide ordinary protection.",
+    "hazardBondProvided": "Have the electrical designer identify and document a bonding means at the reviewed connection.",
+    "hazardBondMethod": "Verify connection tightness, hub or device listing and the selected bonding method at this point.",
+    "conduitSealPresence": "Review the classified boundary with the electrical designer and provide the required seal.",
+    "conduitSealDistance": "Have the electrical designer locate the seal within the selected distance limit and confirm the revised survey.",
+    "conduitSealAccess": "Restore access to the seal and confirm the revised installation.",
+    "conduitSealIdentification": "Confirm the seal identification covers normal gas passage control or specify a suitable fitting.",
+    "conduitSealMigration": "Review the seal design and installation with a qualified designer to minimize migration across the exit.",
+    "conduitSealContinuity": "Verify an authorized conduit method over the entire surveyed interval.",
+    "conduitSealThread": "Specify and verify a threaded seal connection for the reviewed conduit type.",
+    "conduitSealFittings": "Review the run layout and remove intervening fittings or document a qualifying reducer at the seal.",
     "homeOutdoorSupport": "Provide a suitable foundation or pad. Verify grade clearance, support capacity and installation instructions.",
     "homeOutdoorAttachment": "Check the installed model and revision, then correct the support and fastening to match its installation instructions.",
     "hpwhInstructions": "Correct the drain installation against the instructions for the installed water heater.",
@@ -1358,6 +1368,16 @@ ISSUE = {
     "motorProtectionPoolDrive": "The pool motor has ground fault protection on the drive output path.",
     "motorProtectionPoolOutlet": "The pool motor outlet lacks the reviewed protection and no exception was claimed.",
     "motorProtectionLowVoltage": "The low voltage motor or its supply fails an exception condition.",
+    "hazardBondProvided": "The reviewed connection lacks a bonding means.",
+    "hazardBondMethod": "No listed or mechanically secured means qualifies at this bonding point.",
+    "conduitSealPresence": "No seal was identified for this conduit exit.",
+    "conduitSealDistance": "The seal is too far from the boundary under the selected unit basis, even allowing for survey error.",
+    "conduitSealAccess": "The seal cannot be accessed.",
+    "conduitSealIdentification": "The identification does not cover the required gas passage control.",
+    "conduitSealMigration": "The design or installation does not adequately limit gas or vapor transfer.",
+    "conduitSealContinuity": "The reviewed conduit method changes before it reaches the boundary.",
+    "conduitSealThread": "The seal connection lacks the required threading.",
+    "conduitSealFittings": "The survey identifies an intervening fitting without a claimed reducer allowance.",
     "homeOutdoorSupport": "The inspected outdoor equipment lacks a supporting foundation or pad.",
     "homeOutdoorAttachment": "The inspected installation lacks the required support or fastening.",
     "hpwhInstructions": "The general condensate installation differs from the reviewed instructions.",
@@ -2930,6 +2950,12 @@ def explain(finding, item, sources, facts):
     elif "motorProtection" in spec:
         result["why"] = finding["reason"]
         result.update(spec["motorProtection"])
+    elif "hazardBond" in spec:
+        result["why"] = finding["reason"]
+        result.update(spec["hazardBond"])
+    elif "conduitSeal" in spec:
+        result["why"] = finding["reason"]
+        result.update(spec["conduitSeal"])
     elif rule in ("homeOutdoorSupport", "homeOutdoorAttachment"):
         result["why"] = finding["reason"]
     elif rule in (

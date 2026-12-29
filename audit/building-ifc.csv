@@ -162,6 +162,14 @@ electrical,alarmCircuitLocation,alarm-circuit.json,alarm-circuit.json,,,
 electrical,alarmCircuitMarking,alarm-circuit.json,alarm-circuit.json,,,
 electrical,alarmCircuitProtection,alarm-circuit.json,alarm-circuit.json,,,
 electrical,balancedPad,extra/short-push-pad.json,extra/balanced-door.json,,,electrical.battery.json electrical.high-voltage.json electrical.json electrical.vault.json extra/unlocked-vault.json
+electrical,conduitSealAccess,conduit-seal.json,conduit-seal.json,conduit-seal.json,,
+electrical,conduitSealContinuity,conduit-seal.json,conduit-seal.json,conduit-seal.json,,
+electrical,conduitSealDistance,conduit-seal.json,conduit-seal.json,conduit-seal.json,,
+electrical,conduitSealFittings,conduit-seal.json,conduit-seal.json,conduit-seal.json,,
+electrical,conduitSealIdentification,conduit-seal.json,conduit-seal.json,conduit-seal.json,,
+electrical,conduitSealMigration,conduit-seal.json,conduit-seal.json,conduit-seal.json,,
+electrical,conduitSealPresence,conduit-seal.json,conduit-seal.json,,,
+electrical,conduitSealThread,conduit-seal.json,conduit-seal.json,conduit-seal.json,,
 electrical,dedicatedHeight,extra/high-duct.json,dedicated.json,,,
 electrical,ductlessDisconnectControl,ductless-disconnect.json,ductless-disconnect.json,,,
 electrical,ductlessDisconnectEligibility,ductless-disconnect.json,ductless-disconnect.json,,,
@@ -172,6 +180,8 @@ electrical,electricalLocks,electrical.high-voltage.json electrical.vault.json,ex
 electrical,exitActuator,electrical.battery.json electrical.high-voltage.json electrical.json electrical.vault.json extra/balanced-door.json,extra/short-push-pad.json,,,extra/unlocked-vault.json
 electrical,exitForce,extra/short-push-pad.json,electrical.battery.json electrical.high-voltage.json electrical.json electrical.vault.json extra/balanced-door.json,,,extra/unlocked-vault.json
 electrical,exitListing,extra/short-push-pad.json,electrical.battery.json electrical.high-voltage.json electrical.json electrical.vault.json extra/balanced-door.json,,,extra/unlocked-vault.json
+electrical,hazardBondMethod,hazard-bond.json,hazard-bond.json,,hazard-bond.json,
+electrical,hazardBondProvided,hazard-bond.json,hazard-bond.json,,,
 electrical,highVoltageControls,electrical.high-voltage.json,extra/unlocked-vault.json,,,
 electrical,highVoltageLighting,electrical.high-voltage.json,extra/unlocked-vault.json,,,
 electrical,largeAccess,extra/deep-leaves.json,passages.json,,,

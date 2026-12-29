@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "sha256": "107299500b98b028f90c567feac4a1c7fa683f7fce242e7ab61b54c9aa466e8c",
+  "coverageConfirmed": true,
+  "hazardBondReviews": {
+    "0000000000000000000022": {
+      "edition": "2026 OESC",
+      "recordRef": "PRIVATE-BOND-0",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "group": "0000000000000000000036",
+      "methods": [
+        "0000000000000000000029"
+      ],
+      "groupConfirmed": true
+    },
+    "0000000000000000000039": {
+      "edition": "2026 OESC",
+      "recordRef": "PRIVATE-BOND-1",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "group": "0000000000000000000046",
+      "methods": [],
+      "groupConfirmed": true
+    },
+    "0000000000000000000049": {
+      "edition": "2026 OESC",
+      "recordRef": "PRIVATE-BOND-2",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "group": "0000000000000000000062",
+      "methods": [
+        "0000000000000000000056"
+      ],
+      "groupConfirmed": true
+    },
+    "0000000000000000000065": {
+      "edition": "2026 OESC",
+      "recordRef": "PRIVATE-BOND-3",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "group": "0000000000000000000083",
+      "methods": [
+        "0000000000000000000072",
+        "0000000000000000000077"
+      ],
+      "groupConfirmed": true
+    },
+    "0000000000000000000086": {
+      "edition": "2026 OESC",
+      "recordRef": "PRIVATE-BOND-4",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "group": "0000000000000000000098",
+      "methods": [
+        "0000000000000000000093"
+      ],
+      "groupConfirmed": true
+    }
+  }
+}

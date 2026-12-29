@@ -370,6 +370,10 @@ For motor and PV checks, search by provision with `prefix` set to
 `430.132`, `680.21` or `690.12`. The NFPA rows pair the publisher
 source and digest with `adoptionSource` and `adoptionSha256` for Oregon.
 The separate 690.12 state row covers the Oregon changes for additions.
+For classified locations, search `501.15(B)(2)` for a conduit exit
+or `506.30(A)` for a metal raceway bonding point. The distance report
+includes `surveyUm` (value and absolute error) and `maximumUm` for the
+selected unit basis. Public notices omit the measurements.
 
 For 2026 ORSC Chapter 11, request
 `{"action":"buildingInventory","discipline":"residential","prefix":"N11"}`.
@@ -1116,6 +1120,16 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | motorProtectionPoolDrive | 2026 OESC | Variable speed pool motor drive output protection | determination |
 | motorProtectionPoolOutlet | 2026 OESC | Pool motor outlet ground fault protection | determination |
 | motorProtectionLowVoltage | 2026 OESC | Pool motor low voltage exception | determination |
+| hazardBondProvided | 2026 OESC | Bonding provision at a metal raceway connection | determination |
+| hazardBondMethod | 2026 OESC | Bonding method at a metal raceway connection | determination |
+| conduitSealPresence | 2026 OESC | Conduit seal at a Class I Division 2 exit | determination |
+| conduitSealDistance | 2026 OESC | Seal distance from the classified boundary | determination |
+| conduitSealAccess | 2026 OESC | Access to the boundary seal | determination |
+| conduitSealIdentification | 2026 OESC | Boundary seal identification | determination |
+| conduitSealMigration | 2026 OESC | Gas or vapor transfer at the boundary | determination |
+| conduitSealContinuity | 2026 OESC | Conduit method between the seal and the boundary | determination |
+| conduitSealThread | 2026 OESC | Threaded connection at the boundary seal | determination |
+| conduitSealFittings | 2026 OESC | Intervening fittings at a classified boundary | determination |
 | homeOutdoorSupport | 2023 ORSC | Support for independent outdoor ground-supported equipment | determination |
 | homeOutdoorAttachment | 2023 ORSC | Attachment required by the manufacturer | determination |
 | hpwhInstructions | 2025 OMSC | Heat pump water heater drain installation instructions | determination |

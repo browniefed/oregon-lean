@@ -108,7 +108,9 @@ def link_interim(data, checks, sources, index, topics):
     }
     grouped = {}
     for rule in checks:
-        if not rule["rule"].startswith(("motorProtection", "solarShutdown")):
+        if not rule["rule"].startswith(
+            ("motorProtection", "solarShutdown", "hazardBond", "conduitSeal")
+        ):
             continue
         url, _, page = rule["source"].partition("#page=")
         if url == URL and rule["provision"] == "690.12":

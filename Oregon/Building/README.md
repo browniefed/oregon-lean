@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 922 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 932 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and [IFC examples for each registered check](#ifc-examples-by-rule). | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -198,8 +198,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-168 stored models with 181 manifests and 120 generated models. Each of the
-922 rules reaches at least one `conditionMet` or `conditionFailed`
+170 stored models with 183 manifests and 120 generated models. Each of the
+932 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad`, `liftPowerOpening`, `accessAffected`,
 `accessElevatorRequired` and `osscAssemblyPrimary`. For these triggers,
@@ -6316,3 +6316,61 @@ and [manifest](../../tools/fixtures/building/solar-shutdown.json).
   For switch certification apply Oregon 90.4(D). Only direct containment
   in a reviewed EXTERNAL or INTERNAL IfcSpace supplies location evidence.
   Inspect omitted (C)(2), (C)(3), labeling, voltage and timing separately.
+
+### Classified conduit exits and bonding points
+
+Select the 2026 OESC and confirm the classification and exceptions for
+each location. The two [interim amendments](SOURCES.md#nec-interim-amendments)
+address distinct hazards. A boundary determination under Article 501
+does not establish the scope of Article 506. Both examples use IFC4
+IfcCableCarrierSegment occurrences of type CONDUITSEGMENT.
+
+**Class I Division 2 exits.** [ConduitSeal](ConduitSeal.lean) screens
+one surveyed straight run and one exit. Compare the [IFC model](../../tools/fixtures/building/conduit-seal.ifc)
+with its [manifest](../../tools/fixtures/building/conduit-seal.json).
+
+- In `conduitSealReviews`, identify the `boundary` and list `seals`.
+  Affirm `runConfirmed` for one straight axis with a complete inventory.
+  Use an empty list only after verifying the absence of a seal.
+  Supply `stationErrorUm` as a nonnegative integer allowance per marker.
+- Supply one two-point 3D Axis polyline. Use one IfcRelAssignsToProduct
+  to assign the DivisionTwoBoundary IfcDiscreteAccessory and, if present,
+  one BoundarySeal IfcCableCarrierFitting. Both use USERDEFINED. Place
+  each origin on the finite axis. Multiple seals and curved runs need
+  separate review. The [extractor](../../tools/conduit_seal_ifc.py)
+  measures separation on either side, allowing for project precision,
+  coordinate conversion and both station errors.
+- Record DivisionTwoExit, ExceptionClaimed and Basis in OregonConduitSeal.
+  The distance check applies the selected published limit independently.
+  SI uses 3.05 m and US uses 10 ft. A failure concerns the selected basis.
+  Confirm the applicable units before acting. At 3,049 mm with 21 µm
+  uncertainty the first example meets the SI limit and the last exceeds
+  the US limit. An interval straddling the limit requires review.
+- On the same segment, confirm Method (RMC, IMC, RTRC-XW, PVC-coated RMC,
+  PVC-coated IMC or PVC80 for Schedule 80 PVC), MethodPermitted under
+  501.10(B)(1), Continuous, ProhibitedFitting and ReducerClaimed.
+  The last two refer to the interval between seal and exit. Check
+  listing, explosion protection and placement of claimed reducers manually.
+  The fitting's OregonSealFitting survey uses the matching RecordRef and
+  records Accessible, Identified, MigrationMinimized and Threaded.
+  These are inspection findings. Geometry supplies only the distance.
+
+**Metal raceway bonding.** [HazardBond](HazardBond.lean) screens the
+presence and qualification of bonding means at one point. Compare the
+[IFC model](../../tools/fixtures/building/hazard-bond.ifc) with its
+[manifest](../../tools/fixtures/building/hazard-bond.json).
+
+- Use OregonHazardBond to record ZoneScope for the reviewed portion of the
+  grounding path, MetalRaceway for normally non-current-carrying metal
+  and ExceptionClaimed for a potential 506.19 exclusion.
+- In `hazardBondReviews`, identify the HazardBond IfcGroup as `group`,
+  list `methods` and affirm `groupConfirmed`. Group one segment with
+  every BondMethod USERDEFINED IfcCableCarrierFitting at that point.
+  A wire equipment grounding conductor alone leaves this list empty.
+- Use OregonBondMethod with matching RecordRef on each fitting.
+  Kind threadedCoupling or threadedEntry requires WrenchTight.
+  A threadedHub on an enclosure also requires Listed. Use Tight for
+  threadlessCoupling or threadlessConnector and Listed for listedDevice.
+  Reserve other for a confirmed nonqualifying means. Unknown kinds
+  block both checks. One verified method can qualify when another lacks
+  quality evidence. Check all other points and continuity independently.

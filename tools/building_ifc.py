@@ -5021,6 +5021,56 @@ INSPECTION_PROFILES = {
             (),
         ),
     ],
+    "hazardBond": [
+        (
+            (
+                "IfcCableCarrierSegment",
+            ),
+            "OregonHazardBond",
+            (
+                "hazardBondProvided",
+                "hazardBondMethod",
+            ),
+            (
+                "ZoneScope",
+                "MetalRaceway",
+                "ExceptionClaimed",
+            ),
+            (),
+            (),
+        ),
+    ],
+    "conduitSeal": [
+        (
+            (
+                "IfcCableCarrierSegment",
+            ),
+            "OregonConduitSeal",
+            (
+                "conduitSealPresence",
+                "conduitSealDistance",
+                "conduitSealAccess",
+                "conduitSealIdentification",
+                "conduitSealMigration",
+                "conduitSealContinuity",
+                "conduitSealThread",
+                "conduitSealFittings",
+            ),
+            (
+                "DivisionTwoExit",
+                "ExceptionClaimed",
+                "MethodPermitted",
+                "Continuous",
+                "ProhibitedFitting",
+                "ReducerClaimed",
+            ),
+            (
+                "Basis",
+                "Method",
+            ),
+            (),
+        ),
+    ],
     "outdoorSupport": [
         (
             ("IfcCondenser", "IfcUnitaryEquipment", "IfcChiller"),
@@ -6432,6 +6482,20 @@ def profile_records(entries, products, confirmed, key, surveyed_boxes=None):
                     from motor_protection_ifc import motor_protection
 
                 record.update(motor_protection(product, a, trace))
+            if key == "conduitSeal":
+                if __package__:
+                    from .conduit_seal_ifc import conduit_seal
+                else:
+                    from conduit_seal_ifc import conduit_seal
+
+                record.update(conduit_seal(product, a, trace))
+            if key == "hazardBond":
+                if __package__:
+                    from .hazard_bond_ifc import hazard_bond
+                else:
+                    from hazard_bond_ifc import hazard_bond
+
+                record.update(hazard_bond(product, a, trace))
             if key == "wiringSupport":
                 if __package__:
                     from .wiring_support_ifc import supports
