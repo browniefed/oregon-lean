@@ -265,8 +265,12 @@ Lean decisions. To regenerate the index from the matching agency list
 cache, run `python3 tools/building_supplements.py --write`.
 
 The offline `buildingInventory` action returns the [edition list](audit/building-editions.csv),
-source links, check register and counts of indexed provision identifiers. Omit
-`discipline` for all entries. Include a nonempty `prefix` for matching source
+source links, check register and counts of indexed provision identifiers. The `coverageByDiscipline` summary counts edition records, indexed locations
+and experimental checks separately. `ifcDecisive` counts checks exercised
+by a passing or failing synthetic model. `ifcBothOutcomes` counts checks
+with both results. `withoutDecisiveExample` and `unregisteredExamples`
+list discrepancies. The summary covers the whole selected discipline
+regardless of the locator prefix. Omit `discipline` for all entries. Include a nonempty `prefix` for matching source
 locators. For example, query
 `{"action":"buildingInventory","discipline":"electrical","prefix":"110.26(A)(2)"}`
 to see separate width and door-motion topics. Selected NEC, OMSC, OPSC and ORSC locators include
@@ -296,6 +300,7 @@ A `marker` of `repeat` preserves another occurrence of a number. Some
 figure captions also distinguish numbered exceptions. The parking rows
 have additional topic and rule annotations. Federal applicability needs
 independent confirmation.
+See [fixture setting](Oregon/Building/README.md#plumbing-fixture-setting) for the side, front and spacing survey.
 For plumbing, `plumbingCrosswalk` compares the contents snapshot with the
 [change-summary index](audit/opsc-2026-change-pages.csv). Use a prefix such
 as `713.7` to find the page, numeric token color (`marker`), paired number
@@ -494,6 +499,9 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | elevatorPitHeight | 2024 Oregon Elevator Specialty Code | Lowest guard top relative to the higher of the adjacent pit floors | determination |
 | adaDoorWidth | 2010 ADA | Clear opening of one new manual swinging door on an accessible route | determination |
 | adaDoorThreshold | 2010 ADA | Threshold height and bevel of a new manual swinging door on an accessible route | determination |
+| fixtureSettingSide | 2026 OPSC | Fixture center to nearest qualifying side wall, partition or obstruction | determination |
+| fixtureSettingFront | 2026 OPSC | Clear space from the front edge of the fixture under the selected occupancy | determination |
+| fixtureSettingSpacing | 2026 OPSC | Center spacing of a pair of qualifying neighboring fixtures | determination |
 | mdDuctListing | 2010 OMDISC | Underfloor HVAC duct product listing | determination |
 | mdDuctInsulation | 2010 OMDISC | Insulation rating of manufactured dwelling duct material | determination |
 | mdDuctVapor | 2010 OMDISC | Permeance rating of the duct vapor retarder | determination |

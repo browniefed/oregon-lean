@@ -2302,6 +2302,56 @@ def duct_survey(group, a, products, scale, context, trace):
     return survey
 
 
+def fixture_settings(entries, products, boxes, surveyed):
+    if __package__:
+        from .fixture_setting_ifc import measure as measure_setting
+    else:
+        from fixture_setting_ifc import measure as measure_setting
+
+    require(
+        isinstance(entries, dict) and set(entries) <= products.keys(),
+        "unknown plumbing fixture",
+    )
+    facts, details = [], {}
+    for guid, a in sorted(entries.items()):
+        trace = details[guid] = {}
+        record = {
+            k: a.get(k)
+            for k in (
+                "recordRef",
+                "recordConfirmed",
+                "inventoryConfirmed",
+                "basis",
+                "dwelling",
+                "occupancyConfirmed",
+                "centerConfirmed",
+                "nearestConfirmed",
+                "frontEdgeConfirmed",
+            )
+        }
+        try:
+            require(surveyed, "verify fixture survey and obstruction inventory")
+            if any(
+                role in ("grabBar", "paperDispenser") for role in a["objects"].values()
+            ):
+                require(
+                    a.get("exclusionsConfirmed") is True,
+                    "verify all excluded accessories",
+                )
+            record.update(measure_setting(guid, a, products, boxes, trace))
+        except (TypeError, ValueError, KeyError, IndexError, AttributeError) as exc:
+            trace["problem"] = str(exc)
+        for rule in (
+            "fixtureSettingSide",
+            "fixtureSettingFront",
+            "fixtureSettingSpacing",
+        ):
+            fact = base_fact(a, guid, rule, "determination", "problem" not in trace)
+            fact["fixtureSettingReview"] = record
+            facts.append(fact)
+    return facts, details
+
+
 def accessible_door_measurements(guid, a, products, boxes, trace):
     """One rectangular threshold between parallel jambs, an open leaf and its opposite stop."""
     stop, threshold, floor = a["stop"], a["threshold"], a["floor"]
@@ -9087,6 +9137,7 @@ def extract(path, assertions):
         or assertions.get("homeLightReviews")
         or assertions.get("heatMeasureReviews")
         or assertions.get("elevatorPits")
+        or assertions.get("fixtureSettings")
         or assertions.get("adaDoors")
         or assertions.get("elevatorSpaces")
         or assertions.get("heatingBoilers")
@@ -9315,6 +9366,12 @@ def extract(path, assertions):
             assertions["elevatorPits"], by_id, boxes, scale, context, surveyed
         )
         facts.extend(pit_guard_facts)
+    setting_details = {}
+    if assertions.get("fixtureSettings"):
+        setting_facts, setting_details = fixture_settings(
+            assertions["fixtureSettings"], by_id, boxes, surveyed
+        )
+        facts.extend(setting_facts)
     door_facts, door_details = accessible_doors(
         assertions.get("adaDoors", {}), by_id, boxes, surveyed
     )
@@ -9566,6 +9623,7 @@ def extract(path, assertions):
         "homeLightReviews": home_light_details,
         "heatMeasureReviews": heat_measure_details,
         "elevatorPits": pit_guard_details,
+        "fixtureSettings": setting_details,
         "adaDoors": door_details,
         "elevatorSpaces": elevator_details,
         "heatingBoilers": boiler_details,

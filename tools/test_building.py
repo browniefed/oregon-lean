@@ -1255,6 +1255,73 @@ class Building(unittest.TestCase):
             {case["rule"] for case in cases},
         )
 
+    def test_fixture_setting(self):
+        cases = []
+
+        def check(kind, n, expected, error=0, **changes):
+            record = {
+                "recordRef": "PRIVATE",
+                "recordConfirmed": True,
+                "inventoryConfirmed": True,
+                "basis": "US",
+                "fixture": "waterCloset",
+                "dwelling": False,
+                "occupancyConfirmed": True,
+                "centerConfirmed": True,
+                "frontEdgeConfirmed": True,
+                "nearestConfirmed": True,
+                "sideTarget": "wall",
+                "neighbor": "waterCloset",
+                "hasNeighbor": True,
+                kind.lower() + "Um": {"value": n, "error": error},
+                **changes,
+            }
+            cases.append(
+                (
+                    {
+                        "rule": "fixtureSetting" + kind,
+                        "edition": "2026 OPSC",
+                        "scopeConfirmed": True,
+                        "exceptionsCleared": True,
+                        "coverageConfirmed": True,
+                        "subject": "PRIVATE",
+                        "evidenceRef": "PRIVATE",
+                        "unit": "determination",
+                        "fixtureSettingReview": record,
+                    },
+                    expected,
+                )
+            )
+
+        for kind, limit in [("Side", 381000), ("Front", 609600), ("Spacing", 762000)]:
+            check(kind, limit, MET)
+            check(kind, limit - 1, FAIL)
+            check(kind, limit, REVIEW, 1)
+            check(kind, limit, MISSING, inventoryConfirmed=False)
+            check(kind, limit, MISSING, nearestConfirmed=None)
+        check("Front", 533400, MET, dwelling=True)
+        check("Front", 533400, FAIL, dwelling=True, fixture="lavatory")
+        check("Front", 533400, MISSING, dwelling=True, occupancyConfirmed=False)
+        check("Front", 609600, FAIL, basis="SI")
+        check("Side", 304800, MET, fixture="urinal")
+        check("Side", 304800, FAIL, fixture="urinal", basis="SI")
+        check("Side", 200000, REVIEW, sideTarget="grabBar")
+        check("Spacing", 400000, REVIEW, neighbor="bidet")
+        check("Spacing", 400000, "inapplicable", hasNeighbor=False)
+        report = query({"action": "buildingReport", "facts": [f for f, _ in cases]})
+        self.assertNotIn("PRIVATE", json.dumps(report))
+        self.assertEqual(
+            [r["status"] for r in report["findings"]], [s for _, s in cases]
+        )
+        self.assertEqual(report["findings"][0]["comparison"]["minimum"], 381000)
+        rows = query(
+            {"action": "buildingInventory", "discipline": "plumbing", "prefix": "402.5"}
+        )["locators"]
+        self.assertEqual(
+            {k for row in rows for k in row.get("rules", [])},
+            {f["rule"] for f, _ in cases},
+        )
+
     def test_shower(self):
         outside = "inapplicable"
         cases, expected = [], []
@@ -7249,7 +7316,7 @@ class Building(unittest.TestCase):
             registry = [
                 row for row in csv.DictReader(f) if row["status"] == "experimental"
             ]
-        self.assertEqual(len(registry), 343)
+        self.assertEqual(len(registry), 346)
         self.assertEqual(set(ADVICE), {r["rule"] for r in registry})
         examples = [{"rule": row["rule"], "subject": "inventory"} for row in registry]
         result = query({"action": "building", "facts": examples})
@@ -10990,6 +11057,38 @@ END-""",
         groups["400".zfill(22)]["errors"]["seamUm"] = 200
         check(15, REVIEW)
         self.assertEqual(statuses(cases), expected)
+
+    def test_ifc_fixture_setting(self):
+        path = DATA / "fixture-setting.ifc"
+        self.manifest = json.loads(path.with_suffix(".json").read_text())
+        src = path.read_text()
+        record = self.manifest["fixtureSettings"][PANEL]
+        rows = review(path, self.manifest, findings_only=True)["findings"]
+        self.assertNotIn("PRIVATE", json.dumps(rows))
+        self.assertEqual(
+            [r["comparison"]["reading"]["value"] for r in rows],
+            [385000, 700000, 800000] * 2,
+        )
+        cases = []
+
+        def check(text, expected):
+            facts, _ = self.changed(text)
+            self.assertEqual(len(facts), 6)
+            cases.extend(zip(facts[:3], expected))
+
+        check(src, [MET] * 3)
+        check(src.replace("400.,1150.", "400.,1030."), [MET, FAIL, MET])
+        check(src.replace("800.,0.,0.", "740.,0.,0."), [MET, MET, FAIL])
+        check(src.replace("-500.,350.", "-481.,350."), [REVIEW, MET, MET])
+        check(src.replace(".TOILETPAN.", ".BIDET."), [MISSING] * 3)
+        record["exclusionsConfirmed"] = False
+        check(src, [MISSING] * 3)
+        record["exclusionsConfirmed"] = True
+        record["dwelling"] = True
+        check(src.replace("400.,1150.", "400.,1030."), [MET] * 3)
+        record["objects"].pop(str(40).zfill(22))
+        check(src, [MISSING] * 3)
+        self.assertEqual(statuses([f for f, _ in cases]), [v for _, v in cases])
 
     def test_ifc_showers(self):
         path = DATA / "showers.ifc"

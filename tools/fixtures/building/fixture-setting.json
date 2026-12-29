@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "sha256": "b339dede7c87ce0de728d6cff1370ae41b97f913ade3f887d4cfedfe266e3af4",
+  "coverageConfirmed": true,
+  "disciplines": [
+    "architecture",
+    "structure",
+    "electrical",
+    "mechanical",
+    "plumbing",
+    "fire"
+  ],
+  "fixtureSettings": {
+    "0000000000000000000010": {
+      "source": "PRIVATE-SYNTHETIC-SURVEY",
+      "edition": "2026 OPSC",
+      "recordRef": "WC-1-SETTING",
+      "recordConfirmed": true,
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "inventoryConfirmed": true,
+      "basis": "US",
+      "fixture": "waterCloset",
+      "dwelling": false,
+      "occupancyConfirmed": true,
+      "centerConfirmed": true,
+      "nearestConfirmed": true,
+      "frontEdgeConfirmed": true,
+      "face": "+Y",
+      "exclusionsConfirmed": true,
+      "uncertainty": 1000,
+      "neighborFaces": {
+        "0000000000000000000011": "+Y"
+      },
+      "objects": {
+        "0000000000000000000011": "waterCloset",
+        "0000000000000000000020": "wall",
+        "0000000000000000000021": "wall",
+        "0000000000000000000022": "wall",
+        "0000000000000000000023": "wall",
+        "0000000000000000000024": "partition",
+        "0000000000000000000030": "obstruction",
+        "0000000000000000000040": "grabBar",
+        "0000000000000000000041": "paperDispenser"
+      }
+    },
+    "0000000000000000000011": {
+      "source": "PRIVATE-SYNTHETIC-SURVEY",
+      "edition": "2026 OPSC",
+      "recordRef": "WC-2-SETTING",
+      "recordConfirmed": true,
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "inventoryConfirmed": true,
+      "basis": "US",
+      "fixture": "waterCloset",
+      "dwelling": false,
+      "occupancyConfirmed": true,
+      "centerConfirmed": true,
+      "nearestConfirmed": true,
+      "frontEdgeConfirmed": true,
+      "face": "+Y",
+      "exclusionsConfirmed": true,
+      "uncertainty": 1000,
+      "neighborFaces": {
+        "0000000000000000000010": "+Y"
+      },
+      "objects": {
+        "0000000000000000000010": "waterCloset",
+        "0000000000000000000020": "wall",
+        "0000000000000000000021": "wall",
+        "0000000000000000000022": "wall",
+        "0000000000000000000023": "wall",
+        "0000000000000000000024": "partition",
+        "0000000000000000000030": "obstruction",
+        "0000000000000000000040": "grabBar",
+        "0000000000000000000041": "paperDispenser"
+      }
+    }
+  }
+}

@@ -383,6 +383,48 @@ def manufactured_chapters(checks, sources, index, topics):
         raise ValueError("Unmatched manufactured dwelling provision")
 
 
+def coverage_summary(selected, editions, checks, index, evidence):
+    """Count selectors separately from source locations and example outcomes."""
+    outcomes = {}
+    for r in evidence:
+        key = (r["discipline"], r["rule"])
+        if key in outcomes:
+            raise ValueError("Duplicate rule in IFC audit")
+        outcomes[key] = (
+            bool(r["conditionMet"].strip()),
+            bool(r["conditionFailed"].strip()),
+        )
+    result = {}
+    for area in sorted(selected):
+        rules = {
+            r["rule"]
+            for r in checks
+            if r["discipline"] == area and r["status"] == "experimental"
+        }
+        met = {
+            rule
+            for (group, rule), pair in outcomes.items()
+            if group == area and rule in rules and pair[0]
+        }
+        failed = {
+            rule
+            for (group, rule), pair in outcomes.items()
+            if group == area and rule in rules and pair[1]
+        }
+        result[area] = {
+            "editionEntries": sum(r["discipline"] == area for r in editions),
+            "locatorRows": sum(r[0] == area for r in index),
+            "experimentalRules": len(rules),
+            "ifcDecisive": len(met | failed),
+            "ifcBothOutcomes": len(met & failed),
+            "withoutDecisiveExample": sorted(rules - (met | failed)),
+            "unregisteredExamples": sorted(
+                rule for group, rule in outcomes if group == area and rule not in rules
+            ),
+        }
+    return result
+
+
 def inventory(request):
     editions = rows("building-editions.csv")
     discipline = request.get("discipline")
@@ -958,6 +1000,9 @@ def inventory(request):
         "sources": sources,
         "checks": checks,
         "locatorCounts": dict(Counter(i[1] for i in index)),
+        "coverageByDiscipline": coverage_summary(
+            selected, editions, checks, index, rows("building-ifc.csv")
+        ),
         "complete": False,
         "warning": "Partial index only. A locator does not establish adoption, text verification, or implementation.",
     }

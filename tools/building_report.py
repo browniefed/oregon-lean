@@ -4,6 +4,9 @@ import csv
 from pathlib import Path
 
 ADVICE = {
+    "fixtureSettingSide": "Move the fixture or obstruction and check both sides and adjacent fixture spacing.",
+    "fixtureSettingFront": "Move the facing obstruction or adjust the fixture position and remeasure from its front edge.",
+    "fixtureSettingSpacing": "Separate the fixture centers and recheck the side walls and adjacent fixtures.",
     "adaDoorWidth": "Increase the clear opening and recheck the depth and hardware projections.",
     "adaDoorThreshold": "Lower or remove the threshold or provide the required bevel where eligible.",
     "elevatorPitMaterial": "Provide a continuous metal guard and check the separation and opening details.",
@@ -341,6 +344,9 @@ ADVICE = {
 # Written for a recipient who can consult the cited edition separately.
 # No interpolation of measurements, private reasons, limits or source excerpts.
 ISSUE = {
+    "fixtureSettingSide": "The verified side distance is too short for this fixture.",
+    "fixtureSettingFront": "The space in front of the fixture is too shallow.",
+    "fixtureSettingSpacing": "The centers of these fixtures are too close together.",
     "adaDoorWidth": "The open leaf and opposite stop leave too little clear width.",
     "adaDoorThreshold": "The threshold rise or edge profile falls outside the allowed range.",
     "elevatorPitMaterial": "A qualifying metal guard was not established between the pits.",
@@ -1317,6 +1323,9 @@ def explain(finding, item, sources, facts):
     elif rule in ("adaDoorWidth", "adaDoorThreshold"):
         result["why"] = failure_reason(rule, spec) if failed else finding["reason"]
         result.update(spec["adaDoor"])
+    elif rule in ("fixtureSettingSide", "fixtureSettingFront", "fixtureSettingSpacing"):
+        result["why"] = failure_reason(rule, spec) if failed else finding["reason"]
+        result.update(spec["fixtureSetting"])
     elif rule in (
         "mdDuctListing",
         "mdDuctInsulation",

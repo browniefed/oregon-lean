@@ -31,6 +31,38 @@ def _cases():
             (FIXTURES / (name + ".json")).read_text()
         )
 
+    m, a = load("fixture-setting")
+    m[27].Coordinates = [740.0, 0.0, 0.0]
+    m[67].Coordinates = [400.0, 1030.0, 0.0]
+    yield "tight-stalls", m, a
+
+    m, a = load("boiler")
+    m[27].Coordinates = [1700.0, 0.0, 0.0]
+    m[37].Coordinates = [0.0, 0.0, 2600.0]
+    yield "lower-beam", m, a
+
+    m, a = load("elevator")
+    m[14].XDim = 590.0
+    m[24].YDim = 650.0
+    m[27].Coordinates = [0.0, 675.0, 0.0]
+    m[57].Coordinates = [2200.0, 0.0, -100.0]
+    yield "narrow-approach", m, a
+
+    m, a = load("door-ada")
+    m[14].YDim = 85.0
+    m[17].Coordinates = [-407.5, 550.0, 20.0]
+    m[33].Depth = 6.0
+    yield "thick-leaf", m, a
+
+    m, a = load("elevator-pits")
+    m[33].Depth = 1900.0
+    a["elevatorPits"][m[30].GlobalId].update(
+        guardMaterial="plastic",
+        perforated=True,
+        largestOpeningUm={"value": 60000, "error": 1000},
+    )
+    yield "short-guard", m, a
+
     m, a = load("ada")
     a["adaAisles"][m[40].GlobalId]["stalls"][m[20].GlobalId].update(
         angled=True, passengerSide="-X"

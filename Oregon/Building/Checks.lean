@@ -27,6 +27,7 @@ import Oregon.Building.Guard
 import Oregon.Building.Ramp
 import Oregon.Building.ElevatorPit
 import Oregon.Building.AccessibleDoor
+import Oregon.Building.FixtureSetting
 import Oregon.Building.ManufacturedDuct
 import Oregon.Building.Parking
 import Oregon.Building.MechanicalRecord
@@ -83,6 +84,7 @@ inductive Rule where
   | adaRampSlope | adaRampCross | adaRampRise
   | elevatorPitMaterial | elevatorPitOpenings | elevatorPitHeight
   | adaDoorWidth | adaDoorThreshold
+  | fixtureSettingSide | fixtureSettingFront | fixtureSettingSpacing
   | mdDuctListing | mdDuctInsulation | mdDuctVapor | mdDuctBore | mdDuctGap | mdDuctSupport | mdDuctCondition
   | elevatorPath | elevatorAccess | elevatorDrains
   | boilerSides | boilerTop
@@ -622,6 +624,15 @@ def spec : Rule → Spec
   | .adaDoorThreshold => ⟨"2010 ADA", "404.2.5",
     "Threshold height and bevel of a new manual swinging door on an accessible route",
     "Alterations, existing doors, slopes and floor conditions beyond the threshold", "determination", 1, false⟩
+  | .fixtureSettingSide => ⟨"2026 OPSC", "402.5",
+    "Fixture center to nearest qualifying side wall, partition or obstruction",
+    "Excluded accessories, alignment and accessibility review", "determination", 1, false⟩
+  | .fixtureSettingFront => ⟨"2026 OPSC", "402.5",
+    "Clear space from the front edge of the fixture under the selected occupancy",
+    "Verify dwelling classification, excluded accessories and separate accessibility obligations", "determination", 1, false⟩
+  | .fixtureSettingSpacing => ⟨"2026 OPSC", "402.5",
+    "Center spacing of a pair of qualifying neighboring fixtures",
+    "Mixed fixtures, accessibility and installation alignment", "determination", 1, false⟩
   | .mdDuctListing => ⟨"2010 OMDISC", "8-5.2",
     "Underfloor HVAC duct product listing",
     "Check the exact model and listing scope independently.", "determination", 1, false⟩
@@ -1293,6 +1304,7 @@ structure Facts where
   rampReview : Option Ramp.Record := none
   elevatorPitReview : Option ElevatorPit.Record := none
   adaDoorReview : Option AccessibleDoor.Record := none
+  fixtureSettingReview : Option FixtureSetting.Record := none
   manufacturedDuctReview : Option ManufacturedDuct.Record := none
   homeLightReview : Option HomeLight.Record := none
   heatMeasureReview : Option HeatMeasure.Record := none
@@ -1878,6 +1890,19 @@ def adaDoorResult (f : Facts) : Option Equipment.Finding := do
 def adaDoorFacts (f : Facts) : Facts :=
   if f.rule.adaDoorKind.isNone then f
   else { f with measured := (adaDoorResult f).bind Equipment.Finding.value, uncertainty := some 0 }
+
+def Rule.fixtureSettingKind : Rule → Option FixtureSetting.Check
+  | .fixtureSettingSide => some .side
+  | .fixtureSettingFront => some .front
+  | .fixtureSettingSpacing => some .spacing
+  | _ => none
+
+def fixtureSettingResult (f : Facts) : Option Equipment.Finding := do
+  FixtureSetting.evaluate (← f.rule.fixtureSettingKind) (← f.fixtureSettingReview)
+
+def fixtureSettingFacts (f : Facts) : Facts :=
+  if f.rule.fixtureSettingKind.isNone then f
+  else { f with measured := (fixtureSettingResult f).bind Equipment.Finding.value, uncertainty := some 0 }
 
 def Rule.manufacturedDuctKind : Rule → Option ManufacturedDuct.Check
   | .mdDuctListing => some .listed
@@ -3267,6 +3292,19 @@ def adaDoorStop (f : Facts) : Option (Stop × String) := Id.run do
       return some (.review, "Use the determination derived from the accessible door evidence.")
     return none
 
+def fixtureSettingStop (f : Facts) : Option (Stop × String) := Id.run do
+  if f.rule.fixtureSettingKind.isNone then return none
+  if f.coverageConfirmed != some true then
+    return some (.missing, "Verify the complete fixture setting survey.")
+  match fixtureSettingResult f with
+  | none => return some (.missing, "Complete the fixture setting record for this check.")
+  | some (.outside reason) => return some (.outside, reason)
+  | some (.review reason) => return some (.review, reason)
+  | some result =>
+    if result.value != f.measured || f.uncertainty != some 0 then
+      return some (.review, "Use the determination derived from the fixture setting evidence.")
+    return none
+
 def manufacturedDuctStop (f : Facts) : Option (Stop × String) := Id.run do
   if f.rule.manufacturedDuctKind.isNone then return none
   if f.coverageConfirmed != some true then
@@ -3899,6 +3937,7 @@ def preflight (f : Facts) : Option (Stop × String) :=
   else if (rampStop f).isSome then rampStop f
   else if (elevatorPitStop f).isSome then elevatorPitStop f
   else if (adaDoorStop f).isSome then adaDoorStop f
+  else if (fixtureSettingStop f).isSome then fixtureSettingStop f
   else if (manufacturedDuctStop f).isSome then manufacturedDuctStop f
   else if (homeLightStop f).isSome then homeLightStop f
   else if (heatMeasureStop f).isSome then heatMeasureStop f
@@ -4063,6 +4102,7 @@ def report (facts : Array Facts) : Except String Json := do
     let f := rampFacts f
     let f := elevatorPitFacts f
     let f := adaDoorFacts f
+    let f := fixtureSettingFacts f
     let f := manufacturedDuctFacts f
     let f := homeLightFacts f
     let f := heatMeasureFacts f
@@ -4092,6 +4132,8 @@ def report (facts : Array Facts) : Except String Json := do
       ((elevatorPitResult f).map Equipment.Finding.reason).getD reason
     else if f.rule.adaDoorKind.isSome && (status == conditionMet || status == conditionFailed) then
       ((adaDoorResult f).map Equipment.Finding.reason).getD reason
+    else if f.rule.fixtureSettingKind.isSome && (status == conditionMet || status == conditionFailed) then
+      ((fixtureSettingResult f).map Equipment.Finding.reason).getD reason
     else if f.rule.manufacturedDuctKind.isSome && (status == conditionMet || status == conditionFailed) then
       ((manufacturedDuctResult f).map Equipment.Finding.reason).getD reason
     else if f.rule.homeLightKind.isSome && (status == conditionMet || status == conditionFailed) then
@@ -4134,7 +4176,7 @@ def report (facts : Array Facts) : Except String Json := do
     let hideSurvey := (f.rule.boilerCheck || f.rule == Rule.elevatorPath || f.rule == Rule.elevatorAccess ||
       f.rule == Rule.elevatorDrains || f.rule.pipeCheck || f.rule.accessBase == Rule.applianceService || f.rule.elevation ||
       f.rule.pitCheck || f.rule.guardCheck || f.rule.hydrogenCheck || f.rule.recordCheck ||
-      f.rule.refrigerantKind.isSome || f.rule.ductKind.isSome || f.rule.residentialFanKind.isSome || f.rule.climateKind.isSome || f.rule.splitKind.isSome || f.rule.pipeInsulationKind.isSome || f.rule.rampKind.isSome || f.rule.elevatorPitKind.isSome || f.rule.adaDoorKind.isSome || f.rule.manufacturedDuctKind.isSome || f.rule.homeLightKind.isSome || f.rule.heatMeasureKind.isSome || f.rule.showerKind.isSome || f.rule.energyFormKind.isSome || f.rule.energyProjectKind.isSome || f.rule.lightingKind.isSome || f.rule.energySystemKind.isSome || f.rule.energyHVACKind.isSome || f.rule.garageKind.isSome || f.rule.repairCheck || f.rule.interfaceKind.isSome || f.rule.serviceAccess || f.rule.installationCheck || f.rule.locationCheck || f.rule.structureCheck || f.rule.equipmentCheck || f.rule.exitDevice || f.rule.lightRecord || f.rule.adaBay || f.rule.adaCountCheck) && (gate f).isSome
+      f.rule.refrigerantKind.isSome || f.rule.ductKind.isSome || f.rule.residentialFanKind.isSome || f.rule.climateKind.isSome || f.rule.splitKind.isSome || f.rule.pipeInsulationKind.isSome || f.rule.rampKind.isSome || f.rule.elevatorPitKind.isSome || f.rule.adaDoorKind.isSome || f.rule.fixtureSettingKind.isSome || f.rule.manufacturedDuctKind.isSome || f.rule.homeLightKind.isSome || f.rule.heatMeasureKind.isSome || f.rule.showerKind.isSome || f.rule.energyFormKind.isSome || f.rule.energyProjectKind.isSome || f.rule.lightingKind.isSome || f.rule.energySystemKind.isSome || f.rule.energyHVACKind.isSome || f.rule.garageKind.isSome || f.rule.repairCheck || f.rule.interfaceKind.isSome || f.rule.serviceAccess || f.rule.installationCheck || f.rule.locationCheck || f.rule.structureCheck || f.rule.equipmentCheck || f.rule.exitDevice || f.rule.lightRecord || f.rule.adaBay || f.rule.adaCountCheck) && (gate f).isSome
     let metadata := if hideSurvey || ((f.rule.protection || f.rule.loftCheck || f.rule.pdxFire || f.rule.grade || f.rule == Rule.escapeOpenings) && (gate f).isSome) ||
         (cleanoutStop f).isSome || (f.rule.limited && (specialSpaceStop f).isSome) ||
         (f.rule == Rule.dedicatedHeight && (dedicatedStop f).isSome) ||
@@ -4197,6 +4239,12 @@ def report (facts : Array Facts) : Except String Json := do
       | some k, some r =>
         if status == conditionMet || status == conditionFailed then
           metadata.setObjVal! "adaDoor" (AccessibleDoor.metrics k r)
+        else metadata
+      | _, _ => metadata
+    let metadata := match f.rule.fixtureSettingKind, f.fixtureSettingReview with
+      | some k, some r =>
+        if status == conditionMet || status == conditionFailed then
+          metadata.setObjVal! "fixtureSetting" (FixtureSetting.metrics k r)
         else metadata
       | _, _ => metadata
     let metadata := match f.rule.manufacturedDuctKind, f.manufacturedDuctReview with
