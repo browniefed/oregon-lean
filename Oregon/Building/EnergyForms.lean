@@ -81,6 +81,7 @@ structure Record where
   onSite : Option Bool := none
   exceptionSetting : Option String := none
   r01Selected : Option Bool := none
+  newBuilding : Option Bool := none
   deriving FromJson, ToJson, Inhabited
 
 def path (r : Record) : Option Finding := do
@@ -90,7 +91,11 @@ def path (r : Record) : Option Finding := do
     let fs ← EnergyProject.floors { floors := r.floors }
     let area := EnergyProject.sum (fs.map EnergyProject.Floor.conditioned)
     if area.low ≥ 10000 * ft2 then return .met "The floor area supports the verification route."
-    if area.high < 10000 * ft2 then return .failed "The project is too small for this verification route."
+    if area.high < 10000 * ft2 then
+      match r.newBuilding with
+      | some true => return .failed "The project is too small for this verification route."
+      | some false => return .outside "The size limit on this route concerns new buildings."
+      | none => return .review "Confirm whether the project is a new building."
     return .review "Resolve the conditioned area at the route boundary."
   | _ => return .review "Confirm the selected leakage compliance route."
 
@@ -201,8 +206,11 @@ def extra (r : Record) : Option Nat := do
 
 abbrev Lookup := String → String → Option Nat
 
+/-- The envelope entry E01 and form entry H01 name one measure. -/
+def canonical (code : String) : String := if code == "E01" then "H01" else code
+
 def measureTotal (ms : List Measure) (prior : Bool) : Option Nat := do
-  let codes := ms.map Measure.code
+  let codes := ms.map (canonical ·.code)
   guard (codes.eraseDups.length == codes.length && codes.all fun c =>
     match c.toList with
     | [group, '0', n] =>
@@ -218,32 +226,97 @@ def measureTotal (ms : List Measure) (prior : Bool) : Option Nat := do
   let eligible := ms.filter fun m => !prior || !["L02","L03","L04","L05","L06","G01","G02"].contains m.code
   return (eligible.map Measure.milliCredits).sum
 
-/-- Numeric shares apply only to independently classified portions. The
-    combined permit route filters prior measures before adding the remainder. -/
-def portion (lookup : Lookup) (zone : String) (p : Portion) : Option (Nat × Nat) := do
+def renewable (ms : List Measure) : Nat :=
+  ((ms.filter (·.code == "R01")).map Measure.milliCredits).sum
+
+/-- Five times the credits countable when R01 is limited to three fifths of
+    the prorated base. Fifths keep the limit exact for any base. -/
+def strictFifths (base earned r01 : Nat) : Nat :=
+  5 * (earned - r01) + min (5 * r01) (3 * base)
+
+theorem strict_le_uncapped (base earned r01 : Nat) (h : r01 ≤ earned) :
+    strictFifths base earned r01 ≤ 5 * earned := by
+  unfold strictFifths; omega
+
+theorem strict_exact (base earned r01 : Nat) (h : r01 ≤ earned) (cap : 5 * r01 ≤ 3 * base) :
+    strictFifths base earned r01 = 5 * earned := by
+  unfold strictFifths; omega
+
+/-- Limiting each portion separately never counts more R01 than one limit
+    on the whole project, so a strict pass survives either allocation.
+    Entries are area, prorated base and R01. -/
+theorem portion_limit_le_project (xs : List (Nat × Nat × Nat)) :
+    (xs.map fun x => x.1 * min (5 * x.2.2) (3 * x.2.1)).sum ≤
+      min (5 * (xs.map fun x => x.1 * x.2.2).sum) (3 * (xs.map fun x => x.1 * x.2.1).sum) := by
+  induction xs with
+  | nil => simp
+  | cons x xs ih =>
+    have h1 : x.1 * min (5 * x.2.2) (3 * x.2.1) ≤ x.1 * (5 * x.2.2) :=
+      Nat.mul_le_mul_left _ (Nat.min_le_left ..)
+    have h2 : x.1 * min (5 * x.2.2) (3 * x.2.1) ≤ x.1 * (3 * x.2.1) :=
+      Nat.mul_le_mul_left _ (Nat.min_le_right ..)
+    have e1 : x.1 * (5 * x.2.2) = 5 * (x.1 * x.2.2) := Nat.mul_left_comm ..
+    have e2 : x.1 * (3 * x.2.1) = 3 * (x.1 * x.2.1) := Nat.mul_left_comm ..
+    simp only [List.map_cons, List.sum_cons]
+    omega
+
+/-- Prorated base, uncapped earned credits and their R01 share. Numeric shares
+    apply only to independently classified portions. The combined permit route
+    filters prior measures before adding the remainder, and its R01 share
+    joins the current and eligible prior entries under one limit. -/
+def portion (lookup : Lookup) (zone : String) (p : Portion) : Option (Nat × Nat × Nat) := do
   guard (p.areaUm2 > 0)
   let base ← lookup p.useType zone
   let earned ← measureTotal p.current false
+  let r01 := renewable p.current
   if p.stage == "combinedPermits" then
-    return (1000 * base, earned + (← measureTotal (← p.prior) true))
+    let prior ← p.prior
+    return (1000 * base, earned + (← measureTotal prior true), r01 + renewable prior)
   guard (p.prior.isNone)
   match p.stage with
-  | "ordinary" => return (1000 * base, earned)
+  | "ordinary" => return (1000 * base, earned, r01)
   | "centralShell" | "otherShell" =>
     guard (p.permanentOnly == some true)
-    return ((if p.stage == "centralShell" then 500 else 330) * base, earned)
-  | "buildOutGeneration" | "substantial" => return (500 * base, earned)
-  | "buildOutServed" => return (250 * base, earned)
+    return ((if p.stage == "centralShell" then 500 else 330) * base, earned, r01)
+  | "buildOutGeneration" | "substantial" => return (500 * base, earned, r01)
+  | "buildOutServed" => return (250 * base, earned, r01)
   | "unconditioned" | "semiheated" | "parking" =>
     guard (p.useType == "Other")
-    return (500 * base, earned)
+    return (500 * base, earned, r01)
   | _ => none
 
+/-- `earned` leaves R01 unlimited. `strictFifths` is five times the weighted
+    credits after each portion's R01 limit, and `r01` is the weighted R01 entered. -/
 structure Schedule where
   area : Nat
   required : Nat
   earned : Nat
+  strictFifths : Nat
+  r01 : Nat
   deriving Inhabited
+
+inductive Coverage where
+  | strict | uncappedOnly | short
+  deriving DecidableEq
+
+def coverage (target : Nat) (s : Schedule) : Coverage :=
+  if s.strictFifths ≥ 5 * target && s.earned ≥ target then .strict
+  else if s.earned ≥ target then .uncappedOnly else .short
+
+theorem strict_sound (target : Nat) (s : Schedule) (h : coverage target s = .strict) :
+    5 * target ≤ s.strictFifths ∧ target ≤ s.earned := by
+  unfold coverage at h
+  split at h
+  · rename_i h'; simpa using h'
+  · split at h <;> contradiction
+
+theorem short_iff (target : Nat) (s : Schedule) : coverage target s = .short ↔ s.earned < target := by
+  unfold coverage
+  by_cases h : s.earned ≥ target
+  · have : ¬ s.earned < target := by omega
+    by_cases c : 5 * target ≤ s.strictFifths <;> simp [h, c, this]
+  · have : s.earned < target := by omega
+    simp [h, this]
 
 def schedule (lookup : Lookup) (r : Record) : Option Schedule := do
   guard (r.scheduleConfirmed == some true)
@@ -251,9 +324,10 @@ def schedule (lookup : Lookup) (r : Record) : Option Schedule := do
   guard (!ps.isEmpty)
   let zone ← r.climateZone
   let values ← ps.mapM fun p => do
-    let (base, earned) ← portion lookup zone p
-    return (p.areaUm2 * base, p.areaUm2 * earned)
-  return ⟨(ps.map Portion.areaUm2).sum, (values.map Prod.fst).sum, (values.map Prod.snd).sum⟩
+    let (base, earned, r01) ← portion lookup zone p
+    return (p.areaUm2 * base, p.areaUm2 * earned, p.areaUm2 * strictFifths base earned r01, p.areaUm2 * r01)
+  return ⟨(ps.map Portion.areaUm2).sum, (values.map (·.1)).sum, (values.map (·.2.1)).sum,
+    (values.map (·.2.2.1)).sum, (values.map (·.2.2.2)).sum⟩
 
 def credits (lookup : Lookup) (k : Check) (r : Record) : Option Finding := do
   match k with
@@ -288,9 +362,10 @@ def credits (lookup : Lookup) (k : Check) (r : Record) : Option Finding := do
       if (← r.baseMilliCredits) * s.area == s.required then return .met "The entered base matches the weighted schedule."
       return .failed "The entered base differs from the area-weighted requirement."
     let increment ← extra r
-    if s.earned ≥ s.required + increment * s.area then
-      return .met "The weighted measures cover the recalculated requirement."
-    return .failed "The weighted measures fall short of the recalculated requirement."
+    match coverage (s.required + increment * s.area) s with
+    | .strict => return .met "The weighted measures cover the recalculated requirement."
+    | .uncappedOnly => return .review "Confirm the renewable credit counted toward the requirement."
+    | .short => return .failed "The weighted measures fall short of the recalculated requirement."
 
 def evaluate (lookup : Lookup) (k : Check) (r : Record) : Option Finding := do
   guard (r.recordConfirmed == some true && r.inventoryConfirmed == some true &&
@@ -319,9 +394,65 @@ def metrics (lookup : Lookup) (k : Check) (r : Record) : Json := Id.run do
     let total := s.required + (extra r).getD 0 * s.area
     let base := Json.mkObj [("areaUm2",toJson s.area), ("expectedBaseMilliCredits",toJson (s.required / s.area))]
     if k == .base then return base
+    let fifths := 5 * s.area
     return Json.mkObj [("areaUm2",toJson s.area), ("requiredCeilingMilliCredits",toJson ((total + s.area - 1) / s.area)),
-      ("earnedFloorMilliCredits",toJson (s.earned / s.area)), ("shortfallMilliCredits",toJson
-      ((total - s.earned + s.area - 1) / s.area))]
+      ("earnedFloorMilliCredits",toJson (s.strictFifths / fifths)), ("shortfallMilliCredits",toJson
+      ((5 * total - s.strictFifths + fifths - 1) / fifths)),
+      ("uncappedEarnedFloorMilliCredits",toJson (s.earned / s.area)), ("uncappedShortfallMilliCredits",toJson
+      ((total - s.earned + s.area - 1) / s.area)), ("r01EnteredFloorMilliCredits",toJson (s.r01 / s.area)),
+      ("r01CountedFloorMilliCredits",toJson ((s.strictFifths + 5 * s.r01 - 5 * s.earned) / fifths))]
   | _ => return Json.mkObj []
+
+section Examples
+
+private def table : Lookup := fun use _ => if use == "Office" then some 10 else if use == "Other" then some 4 else none
+
+private def form (ps : List Portion) (newBuilding : Option Bool := none) : Record :=
+  { recordRef := some "A", recordConfirmed := some true, inventoryConfirmed := some true,
+    scheduleConfirmed := some true, climateZone := some "4C", portions := some ps,
+    outlet := some false, electrical := some false, whole := some false, path := some "barrier",
+    floors := some [{ gross := ⟨5000 * ft2, 0⟩, conditioned := ⟨5000 * ft2, 0⟩ }], newBuilding }
+
+private def office (current : List Measure) (prior : Option (List Measure) := none) : Portion :=
+  { areaUm2 := 100, useType := "Office", stage := if prior.isSome then "combinedPermits" else "ordinary", current, prior }
+
+private def result (ps : List Portion) : Option Finding := evaluate table .earned (form ps)
+
+-- E01 and H01 are one measure, alone or together.
+#guard measureTotal [⟨"E01", 1000⟩] false == some 1000
+#guard measureTotal [⟨"E01", 1000⟩, ⟨"H01", 1000⟩] false == none
+#guard measureTotal [⟨"E02", 1000⟩] false == none
+#guard measureTotal [⟨"H01", 1000⟩, ⟨"H02", 1000⟩] false == some 2000
+
+-- The small-project barrier limit depends on the new-building answer.
+#guard evaluate table .path (form [] (some true)) == some (.failed "The project is too small for this verification route.")
+#guard evaluate table .path (form [] (some false)) == some (.outside "The size limit on this route concerns new buildings.")
+#guard evaluate table .path (form []) == some (.review "Confirm whether the project is a new building.")
+#guard evaluate table .path { form [] (some true) with floors := some [{ gross := ⟨10000 * ft2, 0⟩, conditioned := ⟨10000 * ft2, 0⟩ }] } ==
+  some (.met "The floor area supports the verification route.")
+
+-- Base 10000; R01 counts up to 6000.
+#guard strictFifths 10000 10000 10000 == 5 * 6000
+#guard strictFifths 3 2 2 == 9
+#guard result [office [⟨"R01", 6000⟩, ⟨"H01", 4000⟩]] == some (.met "The weighted measures cover the recalculated requirement.")
+#guard result [office [⟨"R01", 7000⟩, ⟨"H01", 3000⟩]] == some (.review "Confirm the renewable credit counted toward the requirement.")
+#guard result [office [⟨"R01", 10000⟩]] == some (.review "Confirm the renewable credit counted toward the requirement.")
+#guard result [office [⟨"R01", 5000⟩, ⟨"H01", 4000⟩]] == some (.failed "The weighted measures fall short of the recalculated requirement.")
+-- Prior and current R01 share one limit.
+#guard result [office [⟨"R01", 3000⟩, ⟨"H01", 4000⟩] (some [⟨"R01", 3000⟩])] ==
+  some (.met "The weighted measures cover the recalculated requirement.")
+#guard result [office [⟨"R01", 4000⟩, ⟨"H01", 3000⟩] (some [⟨"R01", 3000⟩])] ==
+  some (.review "Confirm the renewable credit counted toward the requirement.")
+-- Surplus R01 in one portion cannot cover another portion's limit.
+#guard result [office [⟨"R01", 12000⟩, ⟨"H01", 4000⟩], office [⟨"H01", 4000⟩]] ==
+  some (.review "Confirm the renewable credit counted toward the requirement.")
+#guard (schedule table (form [office [⟨"R01", 7000⟩, ⟨"H01", 3000⟩]])).map
+  (fun s => (s.earned, s.strictFifths, s.r01)) == some (1000000, 4500000, 700000)
+#guard (metrics table .earned (form [office [⟨"R01", 7000⟩, ⟨"H01", 3000⟩]])).compress ==
+  "{\"areaUm2\":100,\"earnedFloorMilliCredits\":9000,\"r01CountedFloorMilliCredits\":6000," ++
+  "\"r01EnteredFloorMilliCredits\":7000,\"requiredCeilingMilliCredits\":10000,\"shortfallMilliCredits\":1000," ++
+  "\"uncappedEarnedFloorMilliCredits\":10000,\"uncappedShortfallMilliCredits\":0}"
+
+end Examples
 
 end Oregon.Building.EnergyForms

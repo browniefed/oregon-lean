@@ -1546,11 +1546,22 @@ class Building(unittest.TestCase):
                 "blowerPath",
                 state,
                 path="barrier",
+                newBuilding=True,
                 floors=[
                     {
                         "gross": point(12000 * unit),
                         "conditioned": point(area * unit, error),
                     }
+                ],
+            )
+        for new, state in [(False, outside), (None, REVIEW)]:
+            add(
+                "blowerPath",
+                state,
+                path="barrier",
+                newBuilding=new,
+                floors=[
+                    {"gross": point(12000 * unit), "conditioned": point(9999 * unit)}
                 ],
             )
         add("blowerPath", MISSING, path="barrier")
@@ -1714,6 +1725,19 @@ class Building(unittest.TestCase):
             baseMilliCredits=39667,
             portions=[office, dict(office, areaUm2=2 * unit, useType="Retail")],
         )
+        for entries, state in [
+            ([("E01", 43000)], MET),
+            ([("E01", 22000), ("H01", 21000)], MISSING),
+            ([("R01", 25800), ("W01", 17200)], MET),
+            ([("R01", 25801), ("W01", 17199)], REVIEW),
+            ([("R01", 43000)], REVIEW),
+            ([("R01", 42999)], FAIL),
+        ]:
+            add(
+                "creditAchievement",
+                state,
+                portions=[dict(office, current=[measure(*m) for m in entries])],
+            )
         add("creditAchievement", MISSING, scheduleConfirmed=False, portions=[office])
         add(
             "creditAchievement",
@@ -11242,6 +11266,39 @@ END-""",
             "'LocationsVerified',$,IFCBOOLEAN(.T.)",
         )
         groups = self.manifest["energyFormReviews"]
+        for code, state in [("E01", MET), ("R01", REVIEW)]:
+            for part in groups["credits"][PANEL]["portions"].values():
+                part["current"] = [code]
+            revised = src.replace("Current.H01", "Current." + code).replace(
+                "IFCINTEGER(44000)", "IFCINTEGER(45000)"
+            )
+            fs, _ = self.changed(revised)
+            row = query({"action": "buildingReport", "facts": [fs[9]]})["findings"][0]
+            self.assertEqual(row["status"], state)
+            if code == "R01":
+                self.assertNotIn("uncappedEarnedFloorMilliCredits", row)
+                fs, _ = self.changed(src.replace("Current.H01", "Current.R01"))
+                row = query({"action": "buildingReport", "facts": [fs[9]]})["findings"][
+                    0
+                ]
+                self.assertEqual(row["status"], FAIL)
+                self.assertEqual(row["uncappedEarnedFloorMilliCredits"], 48500)
+                self.assertEqual(row["r01CountedFloorMilliCredits"], 25050)
+        for part in groups["credits"][PANEL]["portions"].values():
+            part["current"] = ["H01"]
+        revised = src.replace("IFCLABEL('measured')", "IFCLABEL('barrier')").replace(
+            "929.03040000", "900.0"
+        )
+        for flag, state in [(".T.", FAIL), (".F.", outside), (None, REVIEW)]:
+            change = revised
+            if flag:
+                change = change.replace("#40));", "#40,#100));").replace(
+                    "#41=IFCPROPERTYSET",
+                    f"#100=IFCPROPERTYSINGLEVALUE('NewBuilding',$,IFCBOOLEAN({flag}),$);\n#41=IFCPROPERTYSET",
+                )
+            fs, _ = self.changed(change)
+            cases.append(fs[0])
+            expected.append(state)
         groups["air"][PANEL]["areaErrorsUm2"].pop("Separating")
         check(2, MISSING)
         check(5, MET)

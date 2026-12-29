@@ -3069,6 +3069,7 @@ ENERGY_FORMS = {
             "Mode": "IfcLabel",
             **dict.fromkeys(
                 (
+                    "NewBuilding",
                     "Independent",
                     "ApprovedProcedure",
                     "Tracer",

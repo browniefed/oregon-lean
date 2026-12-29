@@ -149,7 +149,7 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-68 stored models with 79 manifests and 20 generated models. Each of the
+68 stored models with 79 manifests and 22 generated models. Each of the
 346 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Some examples rely on inspection records, product
 ratings and reviewer assertions. This audit measures execution of the
@@ -2979,7 +2979,12 @@ convention. Missing values are unknown. For direct JSON, use
 
 **Air.** Set `OregonAirForm.Path` to `measured` or `barrier`. The latter
 uses the storey inventory and `OregonEnergyAreas` below to check gross
-conditioned area. An interval straddling 10,000 ft² needs review. Provider
+conditioned area. An interval straddling 10,000 ft² needs review.
+Below that boundary, `OregonAirForm.NewBuilding` (IfcBoolean) must
+confirm new construction before a size failure is reported. Missing
+classification needs review. Additions and alterations require separate
+verification of the affected air barrier. See
+[BCD training p. 52](https://www.oregon.gov/bcd/codes-stand/Documents/25oeesc-codeupdatetraining.pdf#page=52). Provider
 independence, the design and inspections, and the certified record and
 delivery have separate findings. Check deferred testing against a
 completion plan.
@@ -3016,6 +3021,18 @@ storey's gross area. Supply the storey manifest as below.
 
 Use `OregonCreditPortion` for `UseType`, `Stage`, `LocationsVerified`,
 `Current.<code>` and any `Prior.<code>` amounts in thousandths.
+The [form](https://www.oregon.gov/bcd/codes-stand/Documents/oeesc-supp-energy-credit.pdf)
+uses H01 where [BCD training p. 51](https://www.oregon.gov/bcd/codes-stand/Documents/25oeesc-codeupdatetraining.pdf#page=51)
+uses E01. Either identifies the envelope entry. Supplying both in one
+schedule is a duplicate.
+
+For R01 the screen applies the [training example on pp. 25–26](https://www.oregon.gov/bcd/codes-stand/Documents/25oeesc-codeupdatetraining.pdf#page=25)
+conservatively to each prorated base. Current and eligible prior amounts
+share a 60% limit. A shortfall even without that limit fails. A result
+that depends on counting more goes to review. Verify the project allocation,
+proration and controlling standard independently. Decisive numeric reports
+show both counted and uncapped totals.
+
 Classify each portion as `ordinary`, `centralShell`, `otherShell`,
 `buildOutGeneration`, `buildOutServed`, `combinedPermits`, `substantial`,
 `unconditioned`, `semiheated` or `parking`. Shells need `PermanentOnly`

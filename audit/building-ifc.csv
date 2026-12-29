@@ -56,26 +56,26 @@ elevator,elevatorPath,elevator.json,extra/narrow-approach.json,,,
 elevator,elevatorPitHeight,elevator-pits.json,extra/short-guard.json,,,
 elevator,elevatorPitMaterial,elevator-pits.json,extra/short-guard.json,,,
 elevator,elevatorPitOpenings,elevator-pits.json,extra/short-guard.json,,,
-energy,barrierReview,,extra/barrier-and-renewables.json,,,energy-forms.json extra/leakage-boundary.json
-energy,blowerPath,energy-forms.json extra/barrier-and-renewables.json extra/leakage-boundary.json,,,,
-energy,blowerProvider,energy-forms.json extra/barrier-and-renewables.json extra/leakage-boundary.json,,,,
-energy,blowerRate,extra/leakage-boundary.json,,energy-forms.json,,extra/barrier-and-renewables.json
-energy,blowerRecords,energy-forms.json extra/barrier-and-renewables.json extra/leakage-boundary.json,,,,
-energy,blowerRepairs,,energy-forms.json,,,extra/barrier-and-renewables.json extra/leakage-boundary.json
+energy,barrierReview,,extra/barrier-and-renewables.json extra/renewable-review.json extra/small-new-building.json,,,energy-forms.json extra/leakage-boundary.json
+energy,blowerPath,energy-forms.json extra/barrier-and-renewables.json extra/leakage-boundary.json,extra/small-new-building.json,,,extra/renewable-review.json
+energy,blowerProvider,energy-forms.json extra/barrier-and-renewables.json extra/leakage-boundary.json extra/renewable-review.json extra/small-new-building.json,,,,
+energy,blowerRate,extra/leakage-boundary.json,,energy-forms.json,,extra/barrier-and-renewables.json extra/renewable-review.json extra/small-new-building.json
+energy,blowerRecords,energy-forms.json extra/barrier-and-renewables.json extra/leakage-boundary.json extra/renewable-review.json extra/small-new-building.json,,,,
+energy,blowerRepairs,,energy-forms.json,,,extra/barrier-and-renewables.json extra/leakage-boundary.json extra/renewable-review.json extra/small-new-building.json
 energy,buildingMonitoring,energy-systems.json,,,,
 energy,compressedAirBasis,energy-project.json,,,,
 energy,computerPath,energy-systems.json,,,,
-energy,creditAchievement,,energy-forms.json extra/barrier-and-renewables.json extra/leakage-boundary.json,,,
-energy,creditAdditions,,energy-forms.json extra/barrier-and-renewables.json extra/leakage-boundary.json,,,
+energy,creditAchievement,extra/small-new-building.json,energy-forms.json extra/barrier-and-renewables.json extra/leakage-boundary.json,extra/renewable-review.json,,
+energy,creditAdditions,extra/small-new-building.json,energy-forms.json extra/barrier-and-renewables.json extra/leakage-boundary.json extra/renewable-review.json,,,
 energy,creditAdjustmentBasis,energy-project.json,,,,
-energy,creditBase,energy-forms.json extra/barrier-and-renewables.json extra/leakage-boundary.json,,,,
-energy,creditLocations,,energy-forms.json extra/barrier-and-renewables.json extra/leakage-boundary.json,,,
-energy,creditSoftware,extra/barrier-and-renewables.json,,,,energy-forms.json extra/leakage-boundary.json
-energy,creditTotal,energy-forms.json extra/barrier-and-renewables.json extra/leakage-boundary.json,,,,
+energy,creditBase,energy-forms.json extra/barrier-and-renewables.json extra/leakage-boundary.json extra/small-new-building.json,extra/renewable-review.json,,,
+energy,creditLocations,extra/small-new-building.json,energy-forms.json extra/barrier-and-renewables.json extra/leakage-boundary.json extra/renewable-review.json,,,
+energy,creditSoftware,extra/barrier-and-renewables.json,,,,energy-forms.json extra/leakage-boundary.json extra/renewable-review.json extra/small-new-building.json
+energy,creditTotal,energy-forms.json extra/barrier-and-renewables.json extra/leakage-boundary.json extra/small-new-building.json,extra/renewable-review.json,,,
 energy,dataHVAC,energy-systems.json,,,,
 energy,dataPower,,energy-systems.json,,,
 energy,dedicatedPower,,energy-systems.json,,,
-energy,deferredCredits,energy-forms.json extra/barrier-and-renewables.json extra/leakage-boundary.json,,,,
+energy,deferredCredits,energy-forms.json extra/barrier-and-renewables.json extra/leakage-boundary.json extra/renewable-review.json extra/small-new-building.json,,,,
 energy,dwellingEfficacy,,energy-lighting.json extra/new-space.json,,,
 energy,dwellingRecovery,energy-hvac.json,,,,extra/shared-ventilation.json
 energy,electricMonitoring,energy-systems.json,,,,

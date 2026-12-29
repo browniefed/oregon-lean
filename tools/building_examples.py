@@ -92,6 +92,29 @@ def _cases():
     yield "barrier-and-renewables", m, a
 
     m, a = load("energy-forms")
+    _properties(m, 41, Path="barrier", NewBuilding=True)
+    m[69].AreaValue = 900.0
+    _properties(m, 66, ExtraMilliCredits=7000, TotalMilliCredits=48750)
+    _properties(m, 90, LocationsVerified=True)
+    m[89].NominalValue.wrappedValue = 45000
+    m[79].Name = "Current.E01"
+    a["energyFormReviews"]["credits"][m[10].GlobalId]["portions"][m[15].GlobalId][
+        "current"
+    ] = ["E01"]
+    yield "small-new-building", m, a
+
+    m, a = load("energy-forms")
+    _properties(m, 41, Path="barrier", NewBuilding=False)
+    m[69].AreaValue = 900.0
+    _properties(m, 66, BaseMilliCredits=41000, TotalMilliCredits=51000)
+    m[89].NominalValue.wrappedValue = 45000
+    m[79].Name = "Current.R01"
+    a["energyFormReviews"]["credits"][m[10].GlobalId]["portions"][m[15].GlobalId][
+        "current"
+    ] = ["R01"]
+    yield "renewable-review", m, a
+
+    m, a = load("energy-forms")
     _properties(m, 47, **{"Test.FlowMilliCfm": 3500000, "Test.RateMicroCfmFt2": 350000})
     yield "leakage-boundary", m, a
 
