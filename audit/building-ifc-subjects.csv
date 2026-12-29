@@ -1,4 +1,5 @@
 manifest,ifcClass,predefinedType,propertySets,quantitySets,manifestGroups,rules
+access-alternate.json,IfcBuilding,,OregonAccessAlternate,,accessAlternateReviews,accessAltEquivalent accessAltFeasible accessAltFloor accessAltGrounds accessAltStatutes
 access-scope.json,IfcBuilding,,OregonAccessScope,,accessScopeReviews,accessAffected accessElevatorProvided accessElevatorRequired
 access-travel.json,IfcBuilding,,OregonAccessTravel,,accessTravelReviews,travelBasis travelClaim travelDocuments travelEquivalent travelPriority travelReview
 access.json,IfcBoiler,WATER,OregonAccessReview,,accessReviews,atticElectrical removalFit serviceDisruption

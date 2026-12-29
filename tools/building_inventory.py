@@ -283,7 +283,7 @@ def interpretation_links(checks, sources, index, topics):
         r
         for r in checks
         if r["status"] == "experimental"
-        and r["provision"].startswith(("BCD interpretation ", "SAM 26-02 "))
+        and r["provision"].startswith(("BCD interpretation ", "SAM 26-02 ", "SAM 17-01 "))
     ]
     if not selected:
         return
@@ -304,12 +304,25 @@ def interpretation_links(checks, sources, index, topics):
             expected = f'BCD interpretation {doc["number"]} '
             if doc["id"] == 58 and doc["number"] == "15-02":
                 expected = "BCD interpretation 15-03 (index 15-02), "
+        elif doc["id"] == 19 and doc["number"] == "17-01":
+            expected = "SAM 17-01 "
         elif doc["id"] == 117 and doc["number"] == "2026-02":
             expected = "SAM 26-02 "
         else:
             raise ValueError(f'Unverified alternate method for {r["rule"]}')
+        # BCD indexes SAM 17-01 under Structural / OSSC. Its subject is
+        # accessibility. Preserve the agency index and verify this one mapping.
+        if doc["id"] == 19:
+            matches = (
+                "structural" in doc["disciplines"]
+                and r["discipline"] == "accessibility"
+                and r["edition"] == "2025 OSSC chapter 11"
+                and page in ("1", "2")
+            )
+        else:
+            matches = r["discipline"] in doc["disciplines"]
         if (
-            r["discipline"] not in doc["disciplines"]
+            not matches
             or r["sha256"] != doc.get("sha256")
             or not r["provision"].startswith(expected)
             or not page.isdigit()
@@ -579,6 +592,7 @@ def edition_coverage(editions, checks, evidence):
         if key in grouped:
             raise ValueError("Duplicate building edition in this discipline")
         grouped[key] = {}
+    by_source = {key: Counter() for key in grouped}
     seen = set()
     for check in checks:
         if check["status"] != "experimental":
@@ -591,11 +605,14 @@ def edition_coverage(editions, checks, evidence):
             raise ValueError(f"Duplicate experimental building check {rule}")
         seen.add((area, rule))
         grouped[key][rule] = label
+        # Separate the actual decision source from the edition it concerns.
+        by_source[key][check["source"].partition("#")[0]] += 1
     result = {}
     for (area, edition), by_rule in grouped.items():
         result.setdefault(area, {})[edition] = {
             **rule_counts(area, set(by_rule), outcomes),
             "checksByEditionLabel": dict(sorted(Counter(by_rule.values()).items())),
+            "checksBySource": dict(sorted(by_source[area, edition].items())),
         }
     return result
 

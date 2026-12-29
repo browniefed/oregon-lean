@@ -3506,6 +3506,43 @@ INSPECTION_PROFILES = {
             (),
         ),
     ],
+    "accessAlternate": [
+        (
+            (
+                "IfcBuilding",
+            ),
+            "OregonAccessAlternate",
+            (
+                "accessAltFloor",
+                "accessAltEquivalent",
+                "accessAltStatutes",
+                "accessAltGrounds",
+                "accessAltFeasible",
+            ),
+            (
+                "ChapterEleven",
+                "AlternateRequested",
+                "TechnicalQuestion",
+                "SpecialRuling",
+                "FederalComparisonConfirmed",
+                "AdaBaselineMet",
+                "OfficialDecisionConfirmed",
+                "EquivalentFacilitation",
+                "StatutesReviewed",
+                "StateDutiesPreserved",
+                "FederalDutiesPreserved",
+                "Alteration",
+                "InfeasibilityClaimed",
+                "LimitedProspect",
+                "EssentialFrameChange",
+                "ProhibitiveSiteConstraint",
+                "InfeasibilityConfirmed",
+                "MaximumAccess",
+            ),
+            (),
+            (),
+        ),
+    ],
     "outdoorSupport": [
         (
             ("IfcCondenser", "IfcUnitaryEquipment", "IfcChiller"),
@@ -4336,8 +4373,8 @@ def alarm_circuit(device, entry, trace):
     return not others
 
 
-def summary_documents(products):
-    """Index named posting references across all dwellings, including unselected ones."""
+def building_documents(products, name):
+    """Index named references across all buildings, including unselected ones."""
     by_subject, by_ref = {}, {}
     for product in products.values():
         if not product.is_a("IfcBuilding"):
@@ -4346,7 +4383,7 @@ def summary_documents(products):
             if not rel.is_a("IfcRelAssociatesDocument"):
                 continue
             doc = rel.RelatingDocument
-            if doc and doc.is_a("IfcDocumentReference") and doc.Name == "OregonEnergySummary":
+            if doc and doc.is_a("IfcDocumentReference") and doc.Name == name:
                 by_subject.setdefault(product.GlobalId, []).append(doc)
                 by_ref.setdefault(doc.Identification, []).append(product.GlobalId)
     return by_subject, by_ref
@@ -4358,7 +4395,9 @@ def profile_records(entries, products, confirmed, key):
         "unknown inspection record object",
     )
     if key == "energySummary" and entries:
-        summaries, dwellings = summary_documents(products)
+        summaries, dwellings = building_documents(products, "OregonEnergySummary")
+    if key == "accessAlternate" and entries:
+        decisions, subjects = building_documents(products, "OregonAccessReview")
     facts, details = [], {}
     for guid, a in sorted(entries.items()):
         product = products[guid]
@@ -4438,6 +4477,18 @@ def profile_records(entries, products, confirmed, key):
                     or (product.is_a("IfcDoor") and kind == "glazedDoor"),
                     "verify the surveyed fenestration product type",
                 )
+            if key == "accessAlternate":
+                docs = decisions.get(guid, [])
+                ref = a["recordRef"]
+                require(
+                    len(docs) == 1
+                    and docs[0].Identification == ref
+                    and subjects.get(ref) == [guid]
+                    and len(docs[0].DocumentRefForObjects) == 1
+                    and docs[0].DocumentRefForObjects[0].RelatedObjects == (product,),
+                    "bind one accessibility review to this building alone",
+                )
+                trace["accessReviewDocument"] = docs[0].id()
             if key == "energySummary" and record.get("posted") is True:
                 docs = summaries.get(guid, [])
                 ref = a.get("summaryRef")

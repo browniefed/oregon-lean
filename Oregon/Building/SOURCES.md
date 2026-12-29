@@ -568,3 +568,15 @@ addresses space dimensions and does not extend to the street rule. Review
 later work, the status of each park street, the scope of any parking
 permission and [Division 600](https://secure.sos.state.or.us/oard/displayDivisionRules.action?selectedDivision=4185)
 independently. A space boundary does not establish a property line.
+
+### Accessibility alternatives
+
+[BCD statewide alternate method 17-01](https://www.oregon.gov/bcd/codes-stand/Documents/sam-17-01-adastandards.pdf)
+is [record 19](../../audit/building-supplements.csv), indexed by BCD under
+Structural / OSSC. Its October 2025 update addresses Chapters 11 and 34.
+Use page 1 for the local equivalent facilitation decision and page 2 for
+the federal baseline, statutory precedence and alteration constraints.
+The five related checks use this ruling only. Obtain the integrated
+2025 OSSC, confirm the adopted technical standard and resolve the applicable
+federal and state duties independently. The coverage report identifies
+the ruling URL in `checksBySource` under the related chapter.

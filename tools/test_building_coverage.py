@@ -139,6 +139,10 @@ class Coverage(unittest.TestCase):
                 )
             for counts in by_book.values():
                 self.assertEqual(
+                    sum(counts["checksBySource"].values()),
+                    counts["experimentalRules"],
+                )
+                self.assertEqual(
                     sum(counts["checksByEditionLabel"].values()),
                     counts["experimentalRules"],
                 )
@@ -153,12 +157,16 @@ class Coverage(unittest.TestCase):
 
     def test_missing_book_evidence(self):
         editions = [{"discipline": area, "edition": "shared"} for area in ("a", "b")]
-        check = {**editions[0], "rule": "one", "status": "experimental"}
+        check = {**editions[0], "rule": "one", "status": "experimental", "source": "https://example.org/ruling#page=1"}
         source = {**check, "status": "source"}
         result = edition_coverage(editions, [source, check], [])
         self.assertEqual(result["a"]["shared"]["withoutDecisiveExample"], ["one"])
         self.assertEqual(result["b"]["shared"]["experimentalRules"], 0)
         self.assertEqual(result["b"]["shared"]["checksByEditionLabel"], {})
+        self.assertEqual(result["b"]["shared"]["checksBySource"], {})
+        self.assertEqual(
+            result["a"]["shared"]["checksBySource"], {"https://example.org/ruling": 1}
+        )
         for books, checks in [
             (editions, [check, check]),
             (editions * 2, []),

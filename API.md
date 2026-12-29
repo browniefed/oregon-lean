@@ -310,7 +310,11 @@ regardless of the locator prefix.
 and edition. The keys match `editions` even for books without executable
 checks. For example, `coverageByEdition.manufactured["2002 OMD&P"]` isolates
 park work. Use `checksByEditionLabel` to distinguish a dated amendment from
-other checks within the same book. A zero count means no registered
+other checks within the same book. `checksBySource` counts the primary
+registered source URL for each experimental rule, combining page fragments.
+For example, the five accessibility alternate checks for 2025 OSSC chapter 11
+come from BCD ruling SAM 17-01. They do not establish integrated chapter coverage.
+A zero count means no registered
 experimental checks for that edition in this discipline. The counts
 do not establish the percentage of the code covered.
 
@@ -802,6 +806,11 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | parkExtentTraffic | 2025 ORS | Park street availability for traffic | determination |
 | parkExtentSpaceWidth | 2025 ORS | Manufactured dwelling space width | determination |
 | parkExtentSpaceLength | 2025 ORS | Manufactured dwelling space length | determination |
+| accessAltFloor | 2025 OSSC chapter 11 | Accessibility alternate technical baseline | determination |
+| accessAltEquivalent | 2025 OSSC chapter 11 | Local equivalence determination | determination |
+| accessAltStatutes | 2025 OSSC chapter 11 | Statutory duties preserved by the alternate | determination |
+| accessAltGrounds | 2025 OSSC chapter 11 | Grounds for claimed technical infeasibility | determination |
+| accessAltFeasible | 2025 OSSC chapter 11 | Maximum technically feasible access in the alteration | determination |
 | homeOutdoorSupport | 2023 ORSC | Support for independent outdoor ground-supported equipment | determination |
 | homeOutdoorAttachment | 2023 ORSC | Attachment required by the manufacturer | determination |
 | hpwhInstructions | 2025 OMSC | Heat pump water heater drain installation instructions | determination |

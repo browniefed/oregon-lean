@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 659 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 664 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and [IFC examples for each registered check](#ifc-examples-by-rule). | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -187,8 +187,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-126 stored models with 139 manifests and 120 generated models. Each of the
-659 rules reaches at least one `conditionMet` or `conditionFailed`
+127 stored models with 140 manifests and 120 generated models. Each of the
+664 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad`, `liftPowerOpening`, `accessAffected`,
 `accessElevatorRequired` and `osscAssemblyPrimary`. For these triggers,
@@ -5173,3 +5173,29 @@ Axis survey in metres or millimetres. The adapter derives perpendicular
 dimensions from the declared axes. Each decision applies only to the
 nominated extent. Review other segments, curved edges, local requirements,
 fire routes and [other park rules](SOURCES.md#park-streets-and-spaces) separately.
+
+### Accessibility alternatives under SAM 17-01
+
+[AccessAlternate](AccessAlternate.lean) applies the public ruling to a proposed
+alternative involving a Chapter 11 technical feasibility question. All five
+checks in this group come from [the ruling](SOURCES.md#accessibility-alternatives).
+Use `buildingInventory` with prefix `SAM 17-01` to see pages and source hashes.
+The integrated chapter and its technical dimensions still need separate review.
+
+The [IFC4 example](../../tools/fixtures/building/access-alternate.json) links
+an IfcBuilding's OregonAccessAlternate occurrence record to a single
+IfcDocumentReference named OregonAccessReview. Its Identification must match
+the private `recordRef` in the properties and `accessAlternateReviews` entry.
+Use IfcRelAssociatesDocument to bind the review to this building alone.
+The importer checks the link without reading or fetching document contents.
+
+For direct requests use `accessAlternateReview`. Supply a verified comparison
+against the applicable 2010 ADA technical requirements, the local official's
+equivalence determination and a separate assessment of statutory duties.
+An affirmative local finding cannot change a failed baseline comparison.
+For alterations, document whether full compliance is unlikely because
+an essential load-bearing frame member would need alteration or removal,
+or because site constraints prevent the necessary compliant work. An
+unsupported claim cannot establish maximum feasible access. The latter
+check also requires confirmation of technical infeasibility. None of
+these findings approves a proposed alternative.

@@ -179,6 +179,11 @@ ADVICE = {
     "parkExtentTraffic": "Resolve obstructions and restore traffic access.",
     "parkExtentSpaceWidth": "Revise the surveyed space width and check the new layout against setbacks.",
     "parkExtentSpaceLength": "Increase the usable space length and verify the revised layout.",
+    "accessAltFloor": "Review the applicable ADA criteria and revise every shortfall before requesting a determination.",
+    "accessAltEquivalent": "Resolve the official's findings and request a revised equivalent facilitation determination.",
+    "accessAltStatutes": "Restore the affected statutory protections and have the revised proposal reviewed.",
+    "accessAltGrounds": "Review full compliance and document any qualifying structural or site constraint with the designer.",
+    "accessAltFeasible": "Revise the design to include all technically feasible access and recheck independent duties.",
     "homeOutdoorSupport": "Provide a suitable foundation or pad. Verify grade clearance, support capacity and installation instructions.",
     "homeOutdoorAttachment": "Check the installed model and revision, then correct the support and fastening to match its installation instructions.",
     "hpwhInstructions": "Correct the drain installation against the instructions for the installed water heater.",
@@ -832,6 +837,11 @@ ISSUE = {
     "parkExtentTraffic": "The surveyed street is obstructed or closed to traffic.",
     "parkExtentSpaceWidth": "The dwelling space is too narrow.",
     "parkExtentSpaceLength": "The dwelling space is too short.",
+    "accessAltFloor": "The proposal falls below the verified federal accessibility baseline.",
+    "accessAltEquivalent": "The local determination does not establish equivalent facilitation.",
+    "accessAltStatutes": "The reviewed proposal would displace a statutory accessibility duty.",
+    "accessAltGrounds": "The reviewed conditions do not support technical infeasibility.",
+    "accessAltFeasible": "The proposed alteration leaves technically feasible accessibility work undone.",
     "homeOutdoorSupport": "The inspected outdoor equipment lacks a supporting foundation or pad.",
     "homeOutdoorAttachment": "The inspected installation lacks the required support or fastening.",
     "hpwhInstructions": "The general condensate installation differs from the reviewed instructions.",
@@ -2284,6 +2294,9 @@ def explain(finding, item, sources, facts):
     elif "parkExtent" in spec:
         result["why"] = finding["reason"]
         result.update(spec["parkExtent"])
+    elif "accessAlternate" in spec:
+        result["why"] = finding["reason"]
+        result.update(spec["accessAlternate"])
     elif rule in ("homeOutdoorSupport", "homeOutdoorAttachment"):
         result["why"] = finding["reason"]
     elif rule in (

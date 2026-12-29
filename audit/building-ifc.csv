@@ -1,5 +1,10 @@
 discipline,rule,conditionMet,conditionFailed,requiresReview,missingEvidence,inapplicable
 accessibility,accessAffected,access-scope.json,,access-scope.json,,access-scope.json
+accessibility,accessAltEquivalent,access-alternate.json,access-alternate.json,,,
+accessibility,accessAltFeasible,access-alternate.json,access-alternate.json,access-alternate.json,,
+accessibility,accessAltFloor,access-alternate.json,access-alternate.json,,,
+accessibility,accessAltGrounds,access-alternate.json,access-alternate.json,,,
+accessibility,accessAltStatutes,access-alternate.json,access-alternate.json,,,
 accessibility,accessElevatorProvided,access-scope.json,access-scope.json,access-scope.json,,access-scope.json
 accessibility,accessElevatorRequired,access-scope.json,,access-scope.json,,access-scope.json
 accessibility,adaAisleSide,extra/angled-van.json,extra/driver-side-van.json,,,ada.json extra/aisle-in-roadway.json extra/aisle-lip.json extra/angled-van.json extra/clear-van-route.json extra/driver-side-van.json extra/five-foot-van-aisle.json extra/gravel-aisle.json extra/missing-van-legend.json extra/regraded-stall.json extra/short-aisle.json extra/wide-drain-slot.json surface.json
