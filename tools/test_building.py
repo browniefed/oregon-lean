@@ -7671,7 +7671,7 @@ class Building(unittest.TestCase):
             registry = [
                 row for row in csv.DictReader(f) if row["status"] == "experimental"
             ]
-        self.assertEqual(len(registry), 375)
+        self.assertEqual(len(registry), 394)
         self.assertEqual(set(ADVICE), {r["rule"] for r in registry})
         examples = [{"rule": row["rule"], "subject": "inventory"} for row in registry]
         result = query({"action": "building", "facts": examples})
@@ -8300,6 +8300,34 @@ class IFC(unittest.TestCase):
             fact["supplementalHeatReview"].pop("shortfall")
         cases.extend([(facts[1], MET), (facts[3], MISSING)])
         self.assertEqual(statuses([f for f, _ in cases]), [s for _, s in cases])
+
+    def test_ifc_air(self):
+        src = self.check_energy_records("air-barrier")
+        cases = []
+        for old, new, rule, state in [
+            ("'table'", "'blowerDoor'", "airGeneral26", "inapplicable"),
+            ("'table'", "'PRIVATE_VALUE'", "airDuctTest26", MET),
+            (
+                "'BarrierAligned',$,IFCBOOLEAN(.T.)",
+                "'BarrierAligned',$,IFCBOOLEAN(.F.)",
+                "airGeneral26",
+                FAIL,
+            ),
+            (
+                "'BarrierContinuous',$,IFCBOOLEAN(.T.)",
+                "'BarrierContinuous',$,IFCBOOLEAN(.F.)",
+                "airContinuity26",
+                FAIL,
+            ),
+            ("'none'", "'PRIVATE_VALUE'", "airSealant26", REVIEW),
+            ("IFCINTEGER(3000)", "IFCINTEGER(3250)", "airDuctTest26", REVIEW),
+        ]:
+            self.assertIn(old, src)
+            facts, _ = self.changed(src.replace(old, new))
+            cases.append((next(f for f in facts if f["rule"] == rule), state))
+        self.assertEqual(statuses([f for f, _ in cases]), [s for _, s in cases])
+        export = query({"action": "buildingReport", "facts": [cases[1][0]]})
+        self.assertNotIn("PRIVATE", json.dumps(export))
 
     def test_ifc_energy_rating(self):
         path = DATA / "energy-rating26.ifc"

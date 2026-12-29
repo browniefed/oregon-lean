@@ -531,6 +531,25 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | openingGlass26 | 2026 ORSC | Insulating glass conformance and accredited certification | determination |
 | backupLockout26 | 2026 ORSC | Normal-load lockout setting on a heat pump with covered backup heat | determination |
 | backupEvent26 | 2026 ORSC | Reviewed supplemental heat event with at least one supported trigger | determination |
+| airContinuity26 | 2026 ORSC | Continuity, alignment and placement at permeable insulation | determination |
+| airSealant26 | 2026 ORSC | Use of permeable insulation as a sealing material | determination |
+| airJoints26 | 2026 ORSC | Approved exterior joint and penetration sealing excluding opening frames | determination |
+| airBlower26 | 2026 ORSC | Dwelling leakage on the elected blower door route | determination |
+| airDuctTest26 | 2026 ORSC | Mandatory dwelling air test for qualifying exterior duct exceptions | determination |
+| airPlate26 | 2026 ORSC | Wall covering connections at vented attic boundaries | determination |
+| airGeneral26 | 2026 ORSC | Aligned air barrier and sealed breaks | determination |
+| airCeiling26 | 2026 ORSC | Dropped ceiling and soffit continuity | determination |
+| airAttic26 | 2026 ORSC | Seals and gaskets at access to unconditioned attics | determination |
+| airWalls26 | 2026 ORSC | Sealing of sill and plate connections and penetrations | determination |
+| airKnee26 | 2026 ORSC | Knee wall sealing | determination |
+| airRim26 | 2026 ORSC | Thermal boundary and air barrier at rim joists | determination |
+| airFloor26 | 2026 ORSC | Barrier at exposed floor insulation edges | determination |
+| airShaft26 | 2026 ORSC | Shafts and penetrations to unconditioned space or outdoors | determination |
+| airGarage26 | 2026 ORSC | Garage air separation from conditioned spaces | determination |
+| airLights26 | 2026 ORSC | Seal at recessed fixtures in the thermal envelope | determination |
+| airBath26 | 2026 ORSC | Barrier behind tubs and showers at exterior walls | determination |
+| airBoxes26 | 2026 ORSC | Electrical and communication box sealing or backing barrier | determination |
+| airBoots26 | 2026 ORSC | Register boot seals at thermal envelope penetrations | determination |
 | mdDuctListing | 2010 OMDISC | Underfloor HVAC duct product listing | determination |
 | mdDuctInsulation | 2010 OMDISC | Insulation rating of manufactured dwelling duct material | determination |
 | mdDuctVapor | 2010 OMDISC | Permeance rating of the duct vapor retarder | determination |

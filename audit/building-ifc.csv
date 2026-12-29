@@ -268,8 +268,27 @@ plumbing,showerOpening,extra/curbless-test.json extra/unverified-curbless-barrie
 plumbing,showerReduction,extra/curbless-test.json extra/unverified-curbless-barrier.json showers.json,extra/curbed-shower-retest.json,,,
 plumbing,showerValve,extra/curbed-shower-retest.json,extra/curbless-test.json extra/unverified-curbless-barrier.json showers.json,,,
 plumbing,showerWatertight,extra/curbless-test.json extra/unverified-curbless-barrier.json showers.json,extra/curbed-shower-retest.json,,,
+residential,airAttic26,air-barrier26.json,air-barrier26.json,,,air-barrier26.json
+residential,airBath26,air-barrier26.json,air-barrier26.json,,,air-barrier26.json
+residential,airBlower26,air-barrier26.json,air-barrier26.json,,,air-barrier26.json
+residential,airBoots26,air-barrier26.json,air-barrier26.json,,,air-barrier26.json
+residential,airBoxes26,air-barrier26.json,air-barrier26.json,,,air-barrier26.json
+residential,airCeiling26,air-barrier26.json,air-barrier26.json,,,air-barrier26.json
+residential,airContinuity26,air-barrier26.json,air-barrier26.json,,,
+residential,airDuctTest26,air-barrier26.json,air-barrier26.json,,,air-barrier26.json
+residential,airFloor26,air-barrier26.json,air-barrier26.json,,,air-barrier26.json
+residential,airGarage26,air-barrier26.json,air-barrier26.json,,,air-barrier26.json
+residential,airGeneral26,air-barrier26.json,air-barrier26.json,,,air-barrier26.json
+residential,airJoints26,air-barrier26.json,air-barrier26.json,,,
+residential,airKnee26,air-barrier26.json,air-barrier26.json,,,air-barrier26.json
+residential,airLights26,air-barrier26.json,air-barrier26.json,,,air-barrier26.json
 residential,airMeasure23,heat-measures.2023.json,heat-measures.2023.json,,,
 residential,airMeasure26,heat-measures.json,heat-measures.json,,heat-measures.json,
+residential,airPlate26,air-barrier26.json,air-barrier26.json,,,
+residential,airRim26,air-barrier26.json,air-barrier26.json,,,air-barrier26.json
+residential,airSealant26,air-barrier26.json,air-barrier26.json,,,
+residential,airShaft26,air-barrier26.json,air-barrier26.json,,,air-barrier26.json
+residential,airWalls26,air-barrier26.json,air-barrier26.json,,,air-barrier26.json
 residential,backupEvent26,backup26.json,backup26.json,,,
 residential,backupLockout26,backup26.json,backup26.json,,,
 residential,combustionMeasure23,heat-measures.2023.json,heat-measures.2023.json,,,heat-measures.2023.json

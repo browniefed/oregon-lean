@@ -33,6 +33,7 @@ import Oregon.Building.LiftPower
 import Oregon.Building.EnergyRating
 import Oregon.Building.Fenestration
 import Oregon.Building.SupplementalHeat
+import Oregon.Building.AirBarrier
 import Oregon.Building.ManufacturedDuct
 import Oregon.Building.Parking
 import Oregon.Building.MechanicalRecord
@@ -95,6 +96,7 @@ inductive Rule where
   | eriScore26 | eriEnvelope26 | eriVerification26 | eriSoftware26 | eriPermit26 | eriOccupancy26
   | openingRate26 | openingTest26 | openingListing26 | openingSeal26 | openingGlass26
   | backupLockout26 | backupEvent26
+  | airContinuity26 | airSealant26 | airJoints26 | airBlower26 | airDuctTest26 | airPlate26 | airGeneral26 | airCeiling26 | airAttic26 | airWalls26 | airKnee26 | airRim26 | airFloor26 | airShaft26 | airGarage26 | airLights26 | airBath26 | airBoxes26 | airBoots26
   | mdDuctListing | mdDuctInsulation | mdDuctVapor | mdDuctBore | mdDuctGap | mdDuctSupport | mdDuctCondition
   | elevatorPath | elevatorAccess | elevatorDrains
   | boilerSides | boilerTop
@@ -730,6 +732,63 @@ def spec : Rule → Spec
   | .backupEvent26 => ⟨"2026 ORSC", "N1105.4.1.3",
     "Reviewed supplemental heat event with at least one supported trigger",
     "Verify log provenance, timing and operation beyond this event", "determination", 1, false⟩
+  | .airContinuity26 => ⟨"2026 ORSC", "N1104.8.1",
+    "Continuity, alignment and placement at permeable insulation",
+    "Map impermeable insulation exceptions and verify continuity on site", "determination", 1, false⟩
+  | .airSealant26 => ⟨"2026 ORSC", "N1104.8.1",
+    "Use of permeable insulation as a sealing material",
+    "Confirm exceptions and approved material specifications", "determination", 1, false⟩
+  | .airJoints26 => ⟨"2026 ORSC", "N1104.8.2",
+    "Approved exterior joint and penetration sealing excluding opening frames",
+    "Check each opening frame separately and verify approval", "determination", 1, false⟩
+  | .airBlower26 => ⟨"2026 ORSC", "N1104.8.2",
+    "Dwelling leakage on the elected blower door route",
+    "Verify the test report and independent sealing duties", "determination", 1, false⟩
+  | .airDuctTest26 => ⟨"2026 ORSC", "N1104.8.2",
+    "Mandatory dwelling air test for qualifying exterior duct exceptions",
+    "Verify exception eligibility and separate duct leakage results", "determination", 1, false⟩
+  | .airPlate26 => ⟨"2026 ORSC", "N1104.8.2.1",
+    "Wall covering connections at vented attic boundaries",
+    "Review attic classification and material approvals", "determination", 1, false⟩
+  | .airGeneral26 => ⟨"2026 ORSC", "Table N1104.8",
+    "Aligned air barrier and sealed breaks",
+    "Review transitions and each component row", "determination", 1, false⟩
+  | .airCeiling26 => ⟨"2026 ORSC", "Table N1104.8",
+    "Dropped ceiling and soffit continuity",
+    "Confirm every insulated soffit and dropped ceiling was surveyed", "determination", 1, false⟩
+  | .airAttic26 => ⟨"2026 ORSC", "Table N1104.8",
+    "Seals and gaskets at access to unconditioned attics",
+    "Confirm coverage of stairs, access panels and knee wall doors", "determination", 1, false⟩
+  | .airWalls26 => ⟨"2026 ORSC", "Table N1104.8",
+    "Sealing of sill and plate connections and penetrations",
+    "Review any atypical framing and omitted penetrations", "determination", 1, false⟩
+  | .airKnee26 => ⟨"2026 ORSC", "Table N1104.8",
+    "Knee wall sealing",
+    "Verify attic boundary and concealed joints", "determination", 1, false⟩
+  | .airRim26 => ⟨"2026 ORSC", "Table N1104.8",
+    "Thermal boundary and air barrier at rim joists",
+    "Review concealed band and rim conditions", "determination", 1, false⟩
+  | .airFloor26 => ⟨"2026 ORSC", "Table N1104.8",
+    "Barrier at exposed floor insulation edges",
+    "Include garage and cantilever conditions in the survey", "determination", 1, false⟩
+  | .airShaft26 => ⟨"2026 ORSC", "Table N1104.8",
+    "Shafts and penetrations to unconditioned space or outdoors",
+    "Review firestopping, clearance and flue requirements independently", "determination", 1, false⟩
+  | .airGarage26 => ⟨"2026 ORSC", "Table N1104.8",
+    "Garage air separation from conditioned spaces",
+    "Verify fire separation independently", "determination", 1, false⟩
+  | .airLights26 => ⟨"2026 ORSC", "Table N1104.8",
+    "Seal at recessed fixtures in the thermal envelope",
+    "Verify luminaire listing and clearances separately", "determination", 1, false⟩
+  | .airBath26 => ⟨"2026 ORSC", "Table N1104.8",
+    "Barrier behind tubs and showers at exterior walls",
+    "Review waterproofing independently", "determination", 1, false⟩
+  | .airBoxes26 => ⟨"2026 ORSC", "Table N1104.8",
+    "Electrical and communication box sealing or backing barrier",
+    "Verify each box type and any mixed treatment", "determination", 1, false⟩
+  | .airBoots26 => ⟨"2026 ORSC", "Table N1104.8",
+    "Register boot seals at thermal envelope penetrations",
+    "Verify both supply and return registers and separate duct testing", "determination", 1, false⟩
   | .mdDuctListing => ⟨"2010 OMDISC", "8-5.2",
     "Underfloor HVAC duct product listing",
     "Check the exact model and listing scope independently.", "determination", 1, false⟩
@@ -1407,6 +1466,7 @@ structure Facts where
   energyRatingReview : Option EnergyRating.Record := none
   fenestrationReview : Option Fenestration.Record := none
   supplementalHeatReview : Option SupplementalHeat.Record := none
+  airBarrierReview : Option AirBarrier.Record := none
   manufacturedDuctReview : Option ManufacturedDuct.Record := none
   homeLightReview : Option HomeLight.Record := none
   heatMeasureReview : Option HeatMeasure.Record := none
@@ -2084,6 +2144,35 @@ def supplementalHeatResult (f : Facts) : Option Equipment.Finding := do
 def supplementalHeatFacts (f : Facts) : Facts :=
   if f.rule.supplementalHeatKind.isNone then f
   else { f with measured := (supplementalHeatResult f).bind Equipment.Finding.value, uncertainty := some 0 }
+
+def Rule.airBarrierKind : Rule → Option AirBarrier.Check
+  | .airContinuity26 => some .continuity
+  | .airSealant26 => some .sealant
+  | .airJoints26 => some .joints
+  | .airBlower26 => some .leakage
+  | .airDuctTest26 => some .ductTesting
+  | .airPlate26 => some .topPlate
+  | .airGeneral26 => some .general
+  | .airCeiling26 => some .ceiling
+  | .airAttic26 => some .atticAccess
+  | .airWalls26 => some .walls
+  | .airKnee26 => some .kneeWalls
+  | .airRim26 => some .rim
+  | .airFloor26 => some .floors
+  | .airShaft26 => some .shafts
+  | .airGarage26 => some .garage
+  | .airLights26 => some .recessedLighting
+  | .airBath26 => some .showerTub
+  | .airBoxes26 => some .boxes
+  | .airBoots26 => some .registerBoots
+  | _ => none
+
+def airBarrierResult (f : Facts) : Option Equipment.Finding := do
+  AirBarrier.evaluate (← f.rule.airBarrierKind) (← f.airBarrierReview)
+
+def airBarrierFacts (f : Facts) : Facts :=
+  if f.rule.airBarrierKind.isNone then f
+  else { f with measured := (airBarrierResult f).bind Equipment.Finding.value, uncertainty := some 0 }
 
 def Rule.manufacturedDuctKind : Rule → Option ManufacturedDuct.Check
   | .mdDuctListing => some .listed
@@ -3551,6 +3640,19 @@ def supplementalHeatStop (f : Facts) : Option (Stop × String) := Id.run do
       return some (.review, "Use the determination derived from the heat pump evidence.")
     return none
 
+def airBarrierStop (f : Facts) : Option (Stop × String) := Id.run do
+  if f.rule.airBarrierKind.isNone then return none
+  if f.coverageConfirmed != some true then
+    return some (.missing, "Verify the complete air barrier survey.")
+  match airBarrierResult f with
+  | none => return some (.missing, "Complete the air barrier record for this check.")
+  | some (.outside reason) => return some (.outside, reason)
+  | some (.review reason) => return some (.review, reason)
+  | some result =>
+    if result.value != f.measured || f.uncertainty != some 0 then
+      return some (.review, "Use the determination derived from the air barrier evidence.")
+    return none
+
 def manufacturedDuctStop (f : Facts) : Option (Stop × String) := Id.run do
   if f.rule.manufacturedDuctKind.isNone then return none
   if f.coverageConfirmed != some true then
@@ -4189,6 +4291,7 @@ def preflight (f : Facts) : Option (Stop × String) :=
   else if (energyRatingStop f).isSome then energyRatingStop f
   else if (fenestrationStop f).isSome then fenestrationStop f
   else if (supplementalHeatStop f).isSome then supplementalHeatStop f
+  else if (airBarrierStop f).isSome then airBarrierStop f
   else if (manufacturedDuctStop f).isSome then manufacturedDuctStop f
   else if (homeLightStop f).isSome then homeLightStop f
   else if (heatMeasureStop f).isSome then heatMeasureStop f
@@ -4359,6 +4462,7 @@ def report (facts : Array Facts) : Except String Json := do
     let f := energyRatingFacts f
     let f := fenestrationFacts f
     let f := supplementalHeatFacts f
+    let f := airBarrierFacts f
     let f := manufacturedDuctFacts f
     let f := homeLightFacts f
     let f := heatMeasureFacts f
@@ -4400,6 +4504,8 @@ def report (facts : Array Facts) : Except String Json := do
       ((fenestrationResult f).map Equipment.Finding.reason).getD reason
     else if f.rule.supplementalHeatKind.isSome && (status == conditionMet || status == conditionFailed) then
       ((supplementalHeatResult f).map Equipment.Finding.reason).getD reason
+    else if f.rule.airBarrierKind.isSome && (status == conditionMet || status == conditionFailed) then
+      ((airBarrierResult f).map Equipment.Finding.reason).getD reason
     else if f.rule.manufacturedDuctKind.isSome && (status == conditionMet || status == conditionFailed) then
       ((manufacturedDuctResult f).map Equipment.Finding.reason).getD reason
     else if f.rule.homeLightKind.isSome && (status == conditionMet || status == conditionFailed) then
@@ -4442,7 +4548,7 @@ def report (facts : Array Facts) : Except String Json := do
     let hideSurvey := (f.rule.boilerCheck || f.rule == Rule.elevatorPath || f.rule == Rule.elevatorAccess ||
       f.rule == Rule.elevatorDrains || f.rule.pipeCheck || f.rule.accessBase == Rule.applianceService || f.rule.elevation ||
       f.rule.pitCheck || f.rule.guardCheck || f.rule.hydrogenCheck || f.rule.recordCheck ||
-      f.rule.refrigerantKind.isSome || f.rule.ductKind.isSome || f.rule.residentialFanKind.isSome || f.rule.climateKind.isSome || f.rule.splitKind.isSome || f.rule.pipeInsulationKind.isSome || f.rule.rampKind.isSome || f.rule.elevatorPitKind.isSome || f.rule.adaDoorKind.isSome || f.rule.fixtureSettingKind.isSome || f.rule.liftDisconnectKind.isSome || f.rule.liftPowerKind.isSome || f.rule.energyRatingKind.isSome || f.rule.fenestrationKind.isSome || f.rule.supplementalHeatKind.isSome || f.rule.manufacturedDuctKind.isSome || f.rule.homeLightKind.isSome || f.rule.heatMeasureKind.isSome || f.rule.showerKind.isSome || f.rule.energyFormKind.isSome || f.rule.energyProjectKind.isSome || f.rule.lightingKind.isSome || f.rule.energySystemKind.isSome || f.rule.energyHVACKind.isSome || f.rule.garageKind.isSome || f.rule.repairCheck || f.rule.interfaceKind.isSome || f.rule.serviceAccess || f.rule.installationCheck || f.rule.locationCheck || f.rule.structureCheck || f.rule.equipmentCheck || f.rule.exitDevice || f.rule.lightRecord || f.rule.adaBay || f.rule.adaCountCheck) && (gate f).isSome
+      f.rule.refrigerantKind.isSome || f.rule.ductKind.isSome || f.rule.residentialFanKind.isSome || f.rule.climateKind.isSome || f.rule.splitKind.isSome || f.rule.pipeInsulationKind.isSome || f.rule.rampKind.isSome || f.rule.elevatorPitKind.isSome || f.rule.adaDoorKind.isSome || f.rule.fixtureSettingKind.isSome || f.rule.liftDisconnectKind.isSome || f.rule.liftPowerKind.isSome || f.rule.energyRatingKind.isSome || f.rule.fenestrationKind.isSome || f.rule.supplementalHeatKind.isSome || f.rule.airBarrierKind.isSome || f.rule.manufacturedDuctKind.isSome || f.rule.homeLightKind.isSome || f.rule.heatMeasureKind.isSome || f.rule.showerKind.isSome || f.rule.energyFormKind.isSome || f.rule.energyProjectKind.isSome || f.rule.lightingKind.isSome || f.rule.energySystemKind.isSome || f.rule.energyHVACKind.isSome || f.rule.garageKind.isSome || f.rule.repairCheck || f.rule.interfaceKind.isSome || f.rule.serviceAccess || f.rule.installationCheck || f.rule.locationCheck || f.rule.structureCheck || f.rule.equipmentCheck || f.rule.exitDevice || f.rule.lightRecord || f.rule.adaBay || f.rule.adaCountCheck) && (gate f).isSome
     let metadata := if hideSurvey || ((f.rule.protection || f.rule.loftCheck || f.rule.pdxFire || f.rule.grade || f.rule == Rule.escapeOpenings) && (gate f).isSome) ||
         (cleanoutStop f).isSome || (f.rule.limited && (specialSpaceStop f).isSome) ||
         (f.rule == Rule.dedicatedHeight && (dedicatedStop f).isSome) ||
@@ -4541,6 +4647,12 @@ def report (facts : Array Facts) : Except String Json := do
       | some k, some r =>
         if status == conditionMet || status == conditionFailed then
           metadata.setObjVal! "supplementalHeat" (SupplementalHeat.metrics k r)
+        else metadata
+      | _, _ => metadata
+    let metadata := match f.rule.airBarrierKind, f.airBarrierReview with
+      | some k, some r =>
+        if status == conditionMet || status == conditionFailed then
+          metadata.setObjVal! "airBarrier" (AirBarrier.metrics k r)
         else metadata
       | _, _ => metadata
     let metadata := match f.rule.manufacturedDuctKind, f.manufacturedDuctReview with

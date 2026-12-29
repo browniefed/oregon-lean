@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 375 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 394 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and five additional checks on supplied facts. | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -149,8 +149,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-74 stored models with 85 manifests and 117 generated models. Each of the
-375 rules reaches at least one `conditionMet` or `conditionFailed`
+75 stored models with 86 manifests and 117 generated models. Each of the
+394 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad` and `liftPowerOpening`. For those two,
 the contrary examples require review. See `gravity_never_failed` in
@@ -1970,6 +1970,25 @@ lockout setting and a single logged event. Set `UtilityResponse` only
 when the operation responded to the signal. One verified trigger supports
 that event. Ruling out all triggers requires complete evidence. Neither
 check establishes continuous operation or verifies split-system staging.
+
+#### 2026 air barriers and dwelling tests
+
+Use [the air barrier example](../../tools/fixtures/building/air-barrier26.json)
+with one `OregonAirBarrier` record per surveyed dwelling on its
+`IfcBuilding`. The `airBarrierReviews` entries identify the reviewed
+inspection and complete component inventory. Each flag covers all relevant
+locations in that dwelling. Refer mixed or incomplete observations for
+review. The reader does not infer hidden construction from geometry.
+
+[The checks](AirBarrier.lean) distinguish the `table` and `blowerDoor`
+routes. The table requires a confirmed component survey. Its window row
+uses the individual opening records below. Check exposed insulation,
+joint sealing and vented attic wall connections on either route. Identify
+any impermeable insulation exception with `ImpermeableLayer` set to
+`none`, `part` or `all`. The dwelling test uses `BlowerMilliAch50` with
+`BlowerMilliAch50Error`. A qualifying new dwelling with exterior ducts
+requires separate evidence for the mandatory test even on the table route.
+Reconcile this result with any individual duct and opening records.
 
 #### 2026 energy rating path
 

@@ -2352,6 +2352,89 @@ LIFT_POWER_PROFILES = {
 # Each profile lists the supported IFC classes, occurrence set, fixed selectors
 # and typed fields. Interval values need an explicit error in the same unit.
 RESIDENTIAL_RECORDS = {
+    "airBarrier": [
+        (
+            ("IfcBuilding",),
+            "OregonAirBarrier",
+            (
+                "airContinuity26",
+                "airSealant26",
+                "airJoints26",
+                "airBlower26",
+                "airDuctTest26",
+                "airPlate26",
+                "airGeneral26",
+                "airCeiling26",
+                "airAttic26",
+                "airWalls26",
+                "airKnee26",
+                "airRim26",
+                "airFloor26",
+                "airShaft26",
+                "airGarage26",
+                "airLights26",
+                "airBath26",
+                "airBoxes26",
+                "airBoots26",
+            ),
+            (
+                "Prescriptive",
+                "ApplicabilityVerified",
+                "AirPermeableInsulation",
+                "VerticalCovered",
+                "HorizontalWarmSide",
+                "BarrierAligned",
+                "PermeableAsSealant",
+                "WallFoundationSealed",
+                "WallRoofSealed",
+                "WallPanels",
+                "PanelJointsSealed",
+                "ServicePenetrationsSealed",
+                "OtherOpeningsSealed",
+                "SealingApproved",
+                "NewBuilding",
+                "DuctException",
+                "DuctProtocolFollowed",
+                "BlowerConfirmed",
+                "VentedAtticWalls",
+                "CoveringSealedToPlate",
+                "PlateSealantApproved",
+                "BarrierContinuous",
+                "BreaksSealed",
+                "DroppedCeiling",
+                "SoffitAligned",
+                "SoffitGapsSealed",
+                "AtticAccess",
+                "AccessGasketed",
+                "AccessSealed",
+                "SillSealed",
+                "InteriorPlateSealed",
+                "PlatePenetrationsSealed",
+                "KneeWalls",
+                "KneeWallsSealed",
+                "RimJoists",
+                "RimInEnvelope",
+                "RimBarrier",
+                "InsulatedFloorEdges",
+                "FloorEdgeBarrier",
+                "ShaftsToOutside",
+                "ShaftsSealed",
+                "GarageAdjoins",
+                "GarageSealed",
+                "RecessedLights",
+                "LightsSealed",
+                "TubOnExteriorWall",
+                "TubBarrier",
+                "ExteriorWallBoxes",
+                "BarrierBehindBoxes",
+                "AirSealedBoxes",
+                "RegisterBoots",
+                "BootsSealed",
+            ),
+            ("AirBarrierPath", "ImpermeableLayer"),
+            ("BlowerMilliAch50",),
+        ),
+    ],
     "supplementalHeat": [
         (
             ("IfcCompressor",),
@@ -9440,6 +9523,7 @@ def extract(path, assertions):
         or assertions.get("energyRatingReviews")
         or assertions.get("fenestrationReviews")
         or assertions.get("supplementalHeatReviews")
+        or assertions.get("airBarrierReviews")
         or assertions.get("liftPowerReviews")
         or assertions.get("liftDisconnects")
         or assertions.get("fixtureSettings")
@@ -9685,6 +9769,10 @@ def extract(path, assertions):
         by_id,
         confirmed,
         "supplementalHeat",
+    )
+    facts.extend(extra)
+    extra, airbarrier_details = energy_records(
+        assertions.get("airBarrierReviews", {}), by_id, confirmed, "airBarrier"
     )
     facts.extend(extra)
     power_facts, power_details = lift_power_reviews(
@@ -9966,6 +10054,7 @@ def extract(path, assertions):
         "energyRatingReviews": energyrating_details,
         "fenestrationReviews": fenestration_details,
         "supplementalHeatReviews": supplementalheat_details,
+        "airBarrierReviews": airbarrier_details,
         "liftPowerReviews": power_details,
         "liftDisconnects": lift_details,
         "fixtureSettings": setting_details,

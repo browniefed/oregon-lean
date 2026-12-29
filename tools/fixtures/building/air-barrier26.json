@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "sha256": "2c31f9eda4b54978aaa58318e19b2fa9fe255ab6f5c2bf31bbf58028f0aab3a1",
+  "coverageConfirmed": true,
+  "airBarrierReviews": {
+    "0000000000000000000100": {
+      "recordRef": "PRIVATE-AIR-1",
+      "source": "PRIVATE-AIR",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "edition": "2026 ORSC"
+    },
+    "0000000000000000000200": {
+      "recordRef": "PRIVATE-AIR-2",
+      "source": "PRIVATE-AIR",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "edition": "2026 ORSC"
+    },
+    "0000000000000000000300": {
+      "recordRef": "PRIVATE-AIR-3",
+      "source": "PRIVATE-AIR",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "edition": "2026 ORSC"
+    },
+    "0000000000000000000400": {
+      "recordRef": "PRIVATE-AIR-4",
+      "source": "PRIVATE-AIR",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "edition": "2026 ORSC"
+    }
+  }
+}

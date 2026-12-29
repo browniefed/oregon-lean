@@ -4,6 +4,25 @@ import csv
 from pathlib import Path
 
 ADVICE = {
+    "airContinuity26": "Trace the thermal boundary and restore barrier continuity and correct placement at insulation.",
+    "airSealant26": "Replace the sealing treatment with an approved air seal and reinspect.",
+    "airJoints26": "Repair the affected joints or penetrations and verify approval of the sealing method.",
+    "airBlower26": "Find the leakage paths, repair them and repeat the dwelling test.",
+    "airDuctTest26": "Correct envelope leaks and repeat the required test before relying on this exception.",
+    "airPlate26": "Complete the junction with an approved sealing material and verify continuity.",
+    "airGeneral26": "Align the barrier with the envelope and close the gaps at seams and transitions.",
+    "airCeiling26": "Align the soffit barrier with the insulation and close the gaps.",
+    "airAttic26": "Fit continuous gaskets and seal the access assembly.",
+    "airWalls26": "Locate and seal the affected plate connections or penetrations.",
+    "airKnee26": "Restore the air seal along the knee wall.",
+    "airRim26": "Include the rim assembly in the envelope and continue the barrier across it.",
+    "airFloor26": "Extend the air barrier across exposed edges and check the transitions.",
+    "airShaft26": "Detail a compatible approved seal and verify fire and flue clearances.",
+    "airGarage26": "Seal the separation and confirm that required fire protection remains intact.",
+    "airLights26": "Use a compatible listed detail to seal the fixture to the finish.",
+    "airBath26": "Install the barrier between the fixture and exterior wall and verify continuity.",
+    "airBoxes26": "Provide the backing barrier or a compatible sealed box and recheck the installation.",
+    "airBoots26": "Seal each affected boot to the penetrated surface and check the joint.",
     "backupLockout26": "Have the controls specialist correct the lockout sequence and verify it under normal load.",
     "backupEvent26": "Review staging, controller faults and utility signals, then retest the corrected sequence.",
     "openingRate26": "Select a product with a verified lower leakage rating and confirm the test basis.",
@@ -373,6 +392,25 @@ ADVICE = {
 # Written for a recipient who can consult the cited edition separately.
 # No interpolation of measurements, private reasons, limits or source excerpts.
 ISSUE = {
+    "airContinuity26": "The barrier record identifies a coverage, alignment or warm-side placement defect.",
+    "airSealant26": "The record identifies permeable insulation used to seal leaks.",
+    "airJoints26": "The exterior seal survey identifies a defect or missing approval.",
+    "airBlower26": "The dwelling test exceeds the selected leakage limit.",
+    "airDuctTest26": "The dwelling leakage test for the duct exception exceeds the limit.",
+    "airPlate26": "The wall covering lacks an approved seal at the plate.",
+    "airGeneral26": "The barrier survey identifies discontinuity, misalignment or unsealed breaks.",
+    "airCeiling26": "The ceiling barrier is misaligned or has gaps.",
+    "airAttic26": "An attic opening lacks a gasket or seal.",
+    "airWalls26": "A wall connection or plate penetration remains unsealed.",
+    "airKnee26": "The survey found an unsealed knee wall.",
+    "airRim26": "A rim joist is outside the thermal boundary or lacks a continuous barrier.",
+    "airFloor26": "A floor insulation edge lacks a barrier.",
+    "airShaft26": "A shaft or penetration has an unsealed opening.",
+    "airGarage26": "An air path remains between the garage and conditioned space.",
+    "airLights26": "A recessed fixture is unsealed at the finish.",
+    "airBath26": "An exterior bathing wall lacks a separating barrier.",
+    "airBoxes26": "Neither sealing option is documented as effective at the affected boxes.",
+    "airBoots26": "A register boot is unsealed where it crosses the thermal boundary.",
     "backupLockout26": "The configuration allows backup heat during adequate normal compressor operation.",
     "backupEvent26": "The event record rules out every identified trigger for supplemental operation.",
     "openingRate26": "The leakage interval exceeds the applicable product limit.",
@@ -1433,6 +1471,29 @@ def explain(finding, item, sources, facts):
     elif rule in ("backupLockout26", "backupEvent26"):
         result["why"] = failure_reason(rule, spec) if failed else finding["reason"]
         result.update(spec["supplementalHeat"])
+    elif rule in (
+        "airContinuity26",
+        "airSealant26",
+        "airJoints26",
+        "airBlower26",
+        "airDuctTest26",
+        "airPlate26",
+        "airGeneral26",
+        "airCeiling26",
+        "airAttic26",
+        "airWalls26",
+        "airKnee26",
+        "airRim26",
+        "airFloor26",
+        "airShaft26",
+        "airGarage26",
+        "airLights26",
+        "airBath26",
+        "airBoxes26",
+        "airBoots26",
+    ):
+        result["why"] = failure_reason(rule, spec) if failed else finding["reason"]
+        result.update(spec["airBarrier"])
     elif rule in (
         "mdDuctListing",
         "mdDuctInsulation",
