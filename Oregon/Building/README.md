@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 585 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 590 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and [IFC examples for each registered check](#ifc-examples-by-rule). | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -168,8 +168,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-111 stored models with 122 manifests and 120 generated models. Each of the
-585 rules reaches at least one `conditionMet` or `conditionFailed`
+112 stored models with 123 manifests and 120 generated models. Each of the
+590 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad`, `liftPowerOpening`, `accessAffected`,
 `accessElevatorRequired` and `osscAssemblyPrimary`. For these triggers,
@@ -4732,3 +4732,28 @@ other tank classifications with the selected route before proceeding.
 These checks use inspection evidence and ratings. They cannot validate
 equipment condition, instrumentation, an inspector's determination or the
 complete exemption statute.
+
+## Fire alarm branch circuits
+
+[Five checks](FireAlarm.lean) screen a confirmed 2026 OESC §760.41(B)
+branch. Confirm the scope separately from §760.121 and review exceptions.
+The [IFC example](../../tools/fixtures/building/alarm-circuit.ifc)
+and [schedule](../../tools/fixtures/building/alarm-circuit.json) include
+a dedicated branch and one with an unrelated light.
+
+Use a fireAlarmReviews entry keyed by the IfcProtectiveDevice GlobalId.
+The supported profile has one breaker or fused disconnector, one
+ALARMPANEL and an explicit list of surveyed unrelated loads (otherLoads).
+Identify the electrical IfcDistributionCircuit in circuit and the control
+unit in alarmPanel. The importer checks the direct assignments of each
+member and requires an exact match to the reviewed inventory. Multiple
+feeds, nested groups, unclassified members or conflicting declarations
+require more evidence. In this profile noOtherLoads is derived. Supply it
+as a reviewed fact for a direct JSON fireAlarmReview.
+
+The OregonFireAlarm property set supplies inspection findings on the
+protective device. Verify permanent location information at the control
+unit, identification of the disconnect, condition of the protective
+device, legibility of manufacturer markings and the upstream protection
+scheme. Confirm the required wording privately. The model alone cannot
+establish those conditions or completeness of the actual load schedule.

@@ -2922,6 +2922,35 @@ INSPECTION_PROFILES = {
             ),
         ),
     ],
+    "fireAlarm": [
+        (
+            (
+                "IfcProtectiveDevice",
+            ),
+            "OregonFireAlarm",
+            (
+                "alarmCircuitDedicated",
+                "alarmCircuitLocation",
+                "alarmCircuitMarking",
+                "alarmCircuitLegibility",
+                "alarmCircuitProtection",
+            ),
+            (
+                "Scope76041Confirmed",
+                "ExceptionOrAlternate",
+                "OcpdLocationAtControlUnit",
+                "OcpdLocationPermanent",
+                "DisconnectRed",
+                "DisconnectWordingVerified",
+                "DeviceUndamaged",
+                "MarkingsUnobscured",
+                "NoGfciSupply",
+                "NoAfciSupply",
+            ),
+            (),
+            (),
+        ),
+    ],
     "outdoorSupport": [
         (
             ("IfcCondenser", "IfcUnitaryEquipment", "IfcChiller"),
@@ -3679,6 +3708,60 @@ def pack_readings(record, quantities):
             record[field] = {"value": value, "error": error}
 
 
+def alarm_circuit(device, entry, trace):
+    """Match a reviewed load schedule to one directly assigned electrical branch."""
+    def assigned(obj):
+        return [
+            rel.RelatingGroup for rel in obj.HasAssignments
+            if rel.is_a("IfcRelAssignsToGroup")
+            and rel.RelatingGroup.is_a("IfcDistributionCircuit")
+        ]
+
+    def matches(obj, allowed):
+        return obj.PredefinedType in allowed and all(
+            rel.RelatingType.is_a(obj.is_a() + "Type")
+            and rel.RelatingType.PredefinedType in (obj.PredefinedType, "NOTDEFINED")
+            for rel in obj.IsTypedBy
+        )
+
+    require(matches(device, ("CIRCUITBREAKER", "FUSEDISCONNECTOR")), "verify branch device type")
+    groups = assigned(device)
+    require(len(groups) == 1, "identify one branch circuit")
+    circuit = groups[0]
+    require(
+        circuit.PredefinedType == "ELECTRICAL" and circuit.GlobalId == entry["circuit"],
+        "reconcile the electrical circuit identifier",
+    )
+    members = [m for rel in circuit.IsGroupedBy for m in rel.RelatedObjects]
+    ids = [m.GlobalId for m in members]
+    trace.update(circuit=circuit.GlobalId, members=ids)
+    others = entry["otherLoads"]
+    require(
+        isinstance(others, list) and all(isinstance(x, str) and x for x in others),
+        "list the surveyed unrelated loads",
+    )
+    expected = [device.GlobalId, entry["alarmPanel"], *others]
+    require(
+        len(set(expected)) == len(expected) == len(ids) and set(expected) == set(ids),
+        "reconcile every circuit member with the load schedule",
+    )
+    for obj in members:
+        if obj == device:
+            continue
+        require(assigned(obj) == groups, "verify a unique supply for every circuit load")
+        if obj.GlobalId == entry["alarmPanel"]:
+            require(
+                obj.is_a("IfcUnitaryControlElement") and matches(obj, ("ALARMPANEL",)),
+                "identify the surveyed alarm panel",
+            )
+        else:
+            require(
+                obj.is_a("IfcFlowTerminal") or obj.is_a("IfcEnergyConversionDevice"),
+                "verify each separately classified non-alarm load",
+            )
+    return not others
+
+
 def profile_records(entries, products, confirmed, key):
     require(
         isinstance(entries, dict) and set(entries) <= products.keys(),
@@ -3761,6 +3844,8 @@ def profile_records(entries, products, confirmed, key):
                     or (product.is_a("IfcDoor") and kind == "glazedDoor"),
                     "verify the surveyed fenestration product type",
                 )
+            if key == "fireAlarm":
+                record["noOtherLoads"] = alarm_circuit(product, a, trace)
             if key == "vessel":
                 equipment = record.get("equipment")
                 classifications = {product.PredefinedType}

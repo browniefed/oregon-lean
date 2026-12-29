@@ -398,3 +398,11 @@ and the retained obligations under subsection (3). Do not rely solely on
 the low-pressure example in [BCD record 39](https://www.oregon.gov/bcd/codes-stand/Documents/interp-08-01-safetyvalvepressure.pdf).
 Its heading and index numbers differ. Use both statutory ceilings and the
 strict operating comparison. Other exemptions and board rules remain open.
+
+### Fire alarm circuit inspections
+
+[Oregon Table 1-E, page 22](https://www.oregon.gov/bcd/codes-stand/Documents/26oesc-table1-E.pdf#page=22)
+supplies §760.41(B). The printed deletion removes the qualified-person
+access condition from this branch. Preserve the remaining marking and
+supply checks. Review classification and the separate §760.121 route
+against the controlling NEC and Oregon amendments.

@@ -105,6 +105,11 @@ ADVICE = {
     "vesselFarmBoiler": "Confirm location, use and operating records. Refer greenhouse service and ordinary inspection duties for review.",
     "vesselFarmTank": "Document the farm location and exclusive agricultural use or review the ordinary inspection duties.",
     "vesselLowPressure": "Have the responsible inspector verify the operating record, relief setting and working pressure. Preserve installation permit review.",
+    "alarmCircuitDedicated": "Have the electrical designer separate any unrelated loads and verify the complete schedule.",
+    "alarmCircuitLocation": "Provide a permanent location reference for the protective device at the alarm control unit.",
+    "alarmCircuitMarking": "Have the disconnect marked in the required color and verify the wording against the cited provision.",
+    "alarmCircuitLegibility": "Have a qualified installer correct the identification and check device integrity and legibility.",
+    "alarmCircuitProtection": "Refer the protection scheme to the electrical designer for a compliant supply design.",
     "homeOutdoorSupport": "Provide a suitable foundation or pad. Verify grade clearance, support capacity and installation instructions.",
     "homeOutdoorAttachment": "Check the installed model and revision, then correct the support and fastening to match its installation instructions.",
     "hpwhInstructions": "Correct the drain installation against the instructions for the installed water heater.",
@@ -684,6 +689,11 @@ ISSUE = {
     "vesselFarmBoiler": "The boiler fails a criterion of the agricultural exemption.",
     "vesselFarmTank": "The air tank fails a criterion of the agricultural exemption.",
     "vesselLowPressure": "The pressure or relief conditions fall outside this exemption.",
+    "alarmCircuitDedicated": "The branch circuit serves an unrelated load.",
+    "alarmCircuitLocation": "The control unit lacks a verified permanent protective device location.",
+    "alarmCircuitMarking": "The disconnect color or wording failed inspection.",
+    "alarmCircuitLegibility": "Identification damaged the device or obscured the manufacturer markings.",
+    "alarmCircuitProtection": "The reviewed supply has an excluded protective arrangement.",
     "homeOutdoorSupport": "The inspected outdoor equipment lacks a supporting foundation or pad.",
     "homeOutdoorAttachment": "The inspected installation lacks the required support or fastening.",
     "hpwhInstructions": "The general condensate installation differs from the reviewed instructions.",
@@ -2063,6 +2073,9 @@ def explain(finding, item, sources, facts):
     elif "vessel" in spec:
         result["why"] = finding["reason"]
         result.update(spec["vessel"])
+    elif "fireAlarm" in spec:
+        result["why"] = finding["reason"]
+        result.update(spec["fireAlarm"])
     elif rule in ("homeOutdoorSupport", "homeOutdoorAttachment"):
         result["why"] = finding["reason"]
     elif rule in (

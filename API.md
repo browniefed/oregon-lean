@@ -718,6 +718,11 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | vesselFarmBoiler | 2025 ORS | Agricultural boiler exemption criteria | determination |
 | vesselFarmTank | 2025 ORS | Agricultural air tank exemption criteria | determination |
 | vesselLowPressure | 2025 ORS | Low-pressure vessel operating and relief criteria | determination |
+| alarmCircuitDedicated | 2026 OESC | Dedicated fire alarm branch circuit | determination |
+| alarmCircuitLocation | 2026 OESC | Protective device location at the alarm control unit | determination |
+| alarmCircuitMarking | 2026 OESC | Disconnect identification color and wording | determination |
+| alarmCircuitLegibility | 2026 OESC | Device condition and visibility of manufacturer markings | determination |
+| alarmCircuitProtection | 2026 OESC | Fire alarm supply protection review | determination |
 | homeOutdoorSupport | 2023 ORSC | Support for independent outdoor ground-supported equipment | determination |
 | homeOutdoorAttachment | 2023 ORSC | Attachment required by the manufacturer | determination |
 | hpwhInstructions | 2025 OMSC | Heat pump water heater drain installation instructions | determination |

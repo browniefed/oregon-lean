@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "sha256": "8cc0f51e6dadbaa7c7ec84c1083f5819a4ee6502db75524df708e549ec616279",
+  "coverageConfirmed": true,
+  "fireAlarmReviews": {
+    "0000000000000000000022": {
+      "edition": "2026 OESC",
+      "recordRef": "PRIVATE-CIRCUIT-22",
+      "source": "PRIVATE-SCHEDULE",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "circuit": "0000000000000000000024",
+      "alarmPanel": "0000000000000000000023",
+      "otherLoads": []
+    },
+    "0000000000000000000040": {
+      "edition": "2026 OESC",
+      "recordRef": "PRIVATE-CIRCUIT-40",
+      "source": "PRIVATE-SCHEDULE",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "circuit": "0000000000000000000043",
+      "alarmPanel": "0000000000000000000041",
+      "otherLoads": [
+        "0000000000000000000042"
+      ]
+    }
+  }
+}
