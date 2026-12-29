@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "sha256": "aec3d34bf90bc1c5a3dee88d2149cc4a1b6f92faa0a3207467637fd248c91291",
+  "coverageConfirmed": true,
+  "parkWalkReviews": {
+    "0000000000000000000029": {
+      "edition": "2002 OMD&P",
+      "recordRef": "PRIVATE-PATH-29",
+      "source": "PRIVATE-PATH",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "travelAxis": "localX",
+      "dimensionErrorUm": 5
+    },
+    "0000000000000000000052": {
+      "edition": "2002 OMD&P",
+      "recordRef": "PRIVATE-PATH-52",
+      "source": "PRIVATE-PATH",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "travelAxis": "localX",
+      "dimensionErrorUm": 5
+    },
+    "0000000000000000000075": {
+      "edition": "2002 OMD&P",
+      "recordRef": "PRIVATE-PATH-75",
+      "source": "PRIVATE-PATH",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "travelAxis": "localX",
+      "dimensionErrorUm": 5
+    },
+    "0000000000000000000098": {
+      "edition": "2002 OMD&P",
+      "recordRef": "PRIVATE-PATH-98",
+      "source": "PRIVATE-PATH",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "travelAxis": "localX",
+      "dimensionErrorUm": 5
+    }
+  }
+}

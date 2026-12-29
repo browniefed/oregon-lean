@@ -4,7 +4,7 @@ import argparse
 import hashlib
 import json
 from fractions import Fraction
-from math import atan2, ceil, degrees, isqrt
+from math import atan2, ceil, degrees, isqrt, ulp
 from pathlib import Path
 
 if __package__:
@@ -3296,6 +3296,40 @@ INSPECTION_PROFILES = {
             ),
         ),
     ],
+    "parkWalk": [
+        (
+            (
+                "IfcSlab",
+            ),
+            "OregonParkWalk",
+            (
+                "parkWalkWidth",
+                "parkWalkRunning",
+                "parkWalkCross",
+                "parkWalkSurface",
+                "parkWalkObstruction",
+                "parkWalkSeparation",
+                "parkWalkRoad",
+            ),
+            (
+                "ParkScope",
+                "AmendmentsConfirmed",
+                "NewWork",
+                "AlternateOrException",
+                "FullSegmentConfirmed",
+                "AxesConfirmed",
+                "SlipResistant",
+                "WidthUndiminished",
+                "PedestrianMarkings",
+                "TrafficBarrier",
+                "RequiredRoadWidthPreserved",
+            ),
+            (
+                "Kind",
+            ),
+            (),
+        ),
+    ],
     "outdoorSupport": [
         (
             ("IfcCondenser", "IfcUnitaryEquipment", "IfcChiller"),
@@ -4353,6 +4387,20 @@ def profile_records(entries, products, confirmed, key):
                     "reconcile IFC class and reviewed opening type",
                 )
             pack_readings(record, quantities)
+            if key == "parkWalk":
+                require(
+                    product.PredefinedType == "USERDEFINED"
+                    and product.ObjectType == "ParkWalkSurface"
+                    and not product.IsTypedBy
+                    and not product.HasOpenings
+                    and not product.IsDecomposedBy
+                    and not product.IsNestedBy,
+                    "verify a single park pedestrian surface",
+                )
+                try:
+                    record.update(park_walk_dimensions(product, a))
+                except (TypeError, ValueError, KeyError, AttributeError, IndexError) as exc:
+                    trace["surfaceProblem"] = str(exc)
             if key == "parkService":
                 if __package__:
                     from .park_service_ifc import service_current
@@ -11049,6 +11097,38 @@ def ramp_surface(obj, scale, context, entry):
         and not obj.IsNestedBy,
         "expected one straight flight without openings or parts",
     )
+    return walking_surface(obj, scale, context, entry, allow_level=False)
+
+
+def park_walk_dimensions(obj, entry):
+    """One reviewed walking plane in the project's validated SI length unit."""
+    (project,) = obj.file.by_type("IfcProject")
+    (context,) = project.RepresentationContexts
+    (unit,) = [u for u in project.UnitsInContext.Units if u.UnitType == "LENGTHUNIT"]
+    scale = 1000 if unit.Prefix else 1000000
+    require(
+        obj.ObjectPlacement and obj.Representation
+        and entry.get("travelAxis") == "localX"
+        and context.CoordinateSpaceDimension == 3
+        and context.Precision is not None and context.Precision > 0,
+        "supply a placed surface and explicit 3D model precision",
+    )
+    dims = walking_surface(obj, scale, context, entry, allow_level=True)
+    dims.pop("straightPlanarRun")
+    # Bound the conversion of each endpoint through binary64 and decimal.
+    mesh = obj.Representation.Representations[0].Items[0]
+    require(mesh.Closed is False, "confirm a surveyed surface without a solid body")
+    conversion = max(
+        Fraction(ulp(n)) for point in mesh.Coordinates.CoordList for n in point
+    )
+    allowance = ceil((4 * conversion + 2 * Fraction(str(context.Precision))) * scale)
+    for reading in dims.values():
+        reading["error"] += allowance
+    return dims
+
+
+def walking_surface(obj, scale, context, entry, *, allow_level):
+    """Read two triangles spanning one rectangular walking plane."""
     placed_frame(obj.ObjectPlacement, scale, 0, 0, 0, 0)
     (rep,) = obj.Representation.Representations
     (mesh,) = rep.Items
@@ -11071,7 +11151,7 @@ def ramp_surface(obj, scale, context, entry):
     x0, x1 = sorted({x for x, y in heights})
     y0, y1 = sorted({y for x, y in heights})
     a, b, c, d = (heights[xy] for xy in ((x0, y0), (x1, y0), (x1, y1), (x0, y1)))
-    require(a + c == b + d and a != b, "expected a single inclined plane")
+    require(a + c == b + d and (allow_level or a != b), "expected a single walking plane")
     first, second = (set(f) for f in mesh.CoordIndex)
     require(
         len(first) == len(second) == 3 and first | second == {1, 2, 3, 4},

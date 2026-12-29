@@ -152,6 +152,13 @@ ADVICE = {
     "parkServiceAccessory": "Provide and document a suitable means of connecting additional equipment at the lot.",
     "parkServiceFlood": "Confirm the flood datum and have the lowest connections raised to the approved elevation.",
     "parkServiceUpgrade": "Refer the service and energization history to the electrical authority and verify the necessary upgrade.",
+    "parkWalkWidth": "Widen the path to the confirmed clear width and check for local obstructions.",
+    "parkWalkRunning": "Revise the longitudinal profile and verify any ramps under the applicable structural code.",
+    "parkWalkCross": "Reduce the transverse slope and recheck surface drainage.",
+    "parkWalkSurface": "Provide a slip-resistant finish and confirm the installed condition.",
+    "parkWalkObstruction": "Relocate obstructions or reroute the path to retain the full width.",
+    "parkWalkSeparation": "Mark the pedestrian area or separate it from traffic and parking with a protective barrier.",
+    "parkWalkRoad": "Reconfigure the walkway to retain the required street or alley width.",
     "homeOutdoorSupport": "Provide a suitable foundation or pad. Verify grade clearance, support capacity and installation instructions.",
     "homeOutdoorAttachment": "Check the installed model and revision, then correct the support and fastening to match its installation instructions.",
     "hpwhInstructions": "Correct the drain installation against the instructions for the installed water heater.",
@@ -778,6 +785,13 @@ ISSUE = {
     "parkServiceAccessory": "The required provision for connecting additional equipment is absent.",
     "parkServiceFlood": "The lowest surveyed connection falls short under both printed units.",
     "parkServiceUpgrade": "The replacement dwelling was energized before the necessary service upgrade.",
+    "parkWalkWidth": "The surveyed walking surface is too narrow under both printed unit systems.",
+    "parkWalkRunning": "The path is too steep in the direction of travel.",
+    "parkWalkCross": "The slope across the path exceeds the limit.",
+    "parkWalkSurface": "The surveyed path lacks a slip-resistant surface.",
+    "parkWalkObstruction": "An obstruction reduces the usable path width.",
+    "parkWalkSeparation": "The street walkway lacks both marking and physical separation.",
+    "parkWalkRoad": "The walkway reduces the street or alley below its required width.",
     "homeOutdoorSupport": "The inspected outdoor equipment lacks a supporting foundation or pad.",
     "homeOutdoorAttachment": "The inspected installation lacks the required support or fastening.",
     "hpwhInstructions": "The general condensate installation differs from the reviewed instructions.",
@@ -2212,6 +2226,9 @@ def explain(finding, item, sources, facts):
     elif "parkService" in spec:
         result["why"] = finding["reason"]
         result.update(spec["parkService"])
+    elif "parkWalk" in spec:
+        result["why"] = finding["reason"]
+        result.update(spec["parkWalk"])
     elif rule in ("homeOutdoorSupport", "homeOutdoorAttachment"):
         result["why"] = finding["reason"]
     elif rule in (

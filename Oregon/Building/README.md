@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 632 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 639 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and [IFC examples for each registered check](#ifc-examples-by-rule). | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -168,8 +168,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-120 stored models with 133 manifests and 120 generated models. Each of the
-632 rules reaches at least one `conditionMet` or `conditionFailed`
+121 stored models with 134 manifests and 120 generated models. Each of the
+639 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad`, `liftPowerOpening`, `accessAffected`,
 `accessElevatorRequired` and `osscAssemblyPrimary`. For these triggers,
@@ -5011,3 +5011,28 @@ For a newer dwelling in an older park, compare the demand to the original
 service independently and verify the sequence of upgrades and energization.
 Missing dates or uncertain sequence require follow-up. No finding authorizes
 energization or replaces electrical review.
+
+## Park pedestrian segments
+
+[ParkWalk](ParkWalk.lean) screens selected sidewalk and street walkway
+conditions in [10-5.4](https://www.oregon.gov/bcd/codes-stand/Documents/md-2002-mdparks-code.pdf#page=293).
+Use the [surface model](../../tools/fixtures/building/park-walk.ifc) and
+[manifest](../../tools/fixtures/building/park-walk.json). Confirm new
+park work, amendment review and the complete segment inventory. Kind
+is sidewalk or streetWalkway. Shared vehicle routes, temporary parks,
+alternative designs and existing conditions need separate review.
+
+For an OregonParkWalk survey use a USERDEFINED IfcSlab with ObjectType
+ParkWalkSurface. Supply one open IfcTriangulatedFaceSet containing two
+triangles spanning a single rectangular plane. In parkWalkReviews declare
+travelAxis as localX and dimensionErrorUm as the absolute measured error
+for each dimension. Verify the orientation in AxesConfirmed. The reader
+allows level segments and adds model precision and conversion uncertainty.
+Lean compares the two slopes without rounding ratios. A warped surface,
+missing axis or unsupported geometry leaves the dimension checks unanswered.
+
+Inspect slip resistance, reductions in usable width and, for street
+walkways, traffic separation and remaining vehicle width. A wide slab
+alone cannot establish those conditions. Check continuity between every
+lot, common facilities and the public way, pavement construction and
+applicable OSSC accessibility provisions separately.

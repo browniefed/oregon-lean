@@ -506,3 +506,13 @@ clearances in customary and metric units differ. Verify disputed results
 with the authority. Review [10-9](https://www.oregon.gov/bcd/codes-stand/Documents/md-2002-mdparks-code.pdf#page=299)
 for existing work. Keep existing portions, temporary parks, separate
 electrical requirements and dwelling installation decisions distinct.
+
+### Park pedestrian segments
+
+[10-5.4, printed page 152](https://www.oregon.gov/bcd/codes-stand/Documents/md-2002-mdparks-code.pdf#page=293)
+covers path width, separation, slip resistance and the beginning of the
+obstruction provision. [Printed page 153](https://www.oregon.gov/bcd/codes-stand/Documents/md-2002-mdparks-code.pdf#page=294)
+continues that provision and supplies the running and cross slope limits.
+The printed minimum widths differ by less than a millimetre under exact
+conversion. Review measurements that satisfy only one. Check Table 10-C
+and local access requirements independently before confirming road width.

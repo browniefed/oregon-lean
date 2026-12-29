@@ -765,6 +765,13 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | parkServiceAccessory | 2002 OMD&P | Park lot provision for additional electrical equipment | determination |
 | parkServiceFlood | 2002 OMD&P | Park electrical connections above the base flood level | determination |
 | parkServiceUpgrade | 2002 OMD&P | Older park service upgrade before energization | determination |
+| parkWalkWidth | 2002 OMD&P | Park walking surface width | determination |
+| parkWalkRunning | 2002 OMD&P | Park path running slope | determination |
+| parkWalkCross | 2002 OMD&P | Park path cross slope | determination |
+| parkWalkSurface | 2002 OMD&P | Park path slip resistance | determination |
+| parkWalkObstruction | 2002 OMD&P | Park path width through obstructions | determination |
+| parkWalkSeparation | 2002 OMD&P | Designated park walkway separation | determination |
+| parkWalkRoad | 2002 OMD&P | Road width beside a designated park walkway | determination |
 | homeOutdoorSupport | 2023 ORSC | Support for independent outdoor ground-supported equipment | determination |
 | homeOutdoorAttachment | 2023 ORSC | Attachment required by the manufacturer | determination |
 | hpwhInstructions | 2025 OMSC | Heat pump water heater drain installation instructions | determination |

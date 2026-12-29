@@ -419,11 +419,15 @@ def manufactured_chapters(checks, sources, index, topics):
             else []
         )
         url, digest, *_ = md.BOOKS[edition]
-        if any(
-            c["sha256"] != digest or c["source"] != url + "#page=" + r["page"]
-            for c in active
-        ):
-            raise ValueError("Recheck manufactured dwelling page or edition")
+        for check in active:
+            page = r["page"]
+            # The slope limits start on the page after the 10-5.4 heading.
+            if (edition, r["identifier"]) == (md.PARK, "10-5.4") and check["rule"] in (
+                "parkWalkRunning", "parkWalkCross",
+            ):
+                page = "294"
+            if check["sha256"] != digest or check["source"] != url + "#page=" + page:
+                raise ValueError("Recheck manufactured dwelling page or edition")
         topics[len(index)] = {
             "kind": r["kind"],
             "printedPage": r["printedPage"],
