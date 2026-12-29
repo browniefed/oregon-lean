@@ -2,7 +2,7 @@
 
 import unittest
 
-from building_inventory import coverage_summary, inventory
+from building_inventory import coverage_summary, inventory, rows
 
 
 class Coverage(unittest.TestCase):
@@ -26,6 +26,21 @@ class Coverage(unittest.TestCase):
             "coverageByDiscipline"
         ]
         self.assertEqual(filtered, {"boiler": summary["boiler"]})
+
+    def test_contrary_examples(self):
+        # Lean proves gravity_never_failed and opening_never_failed. Those
+        # branches need an escalation example instead of a violation.
+        triggers = {"gravityLoad", "liftPowerOpening"}
+        evidence = {r["rule"]: r for r in rows("building-ifc.csv")}
+        self.assertTrue(triggers <= evidence.keys())
+        for rule, r in evidence.items():
+            with self.subTest(rule=rule):
+                self.assertTrue(r["conditionMet"])
+                if rule in triggers:
+                    self.assertFalse(r["conditionFailed"])
+                    self.assertTrue(r["requiresReview"])
+                else:
+                    self.assertTrue(r["conditionFailed"])
 
     def test_incomplete(self):
         checks = [

@@ -149,9 +149,13 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-70 stored models with 81 manifests and 80 generated models. Each of the
+70 stored models with 81 manifests and 114 generated models. Each of the
 358 rules reaches at least one `conditionMet` or `conditionFailed`
-decision in Lean. Some examples rely on inspection records, product
+decision in Lean. Every check also has an example with the opposite
+decision except `gravityLoad` and `liftPowerOpening`. For those two,
+the contrary examples require review. See `gravity_never_failed` in
+[Checks](Checks.lean) and `opening_never_failed` in [LiftPower](LiftPower.lean).
+Some examples rely on inspection records, product
 ratings and reviewer assertions. This audit measures execution of the
 registered rules. It cannot measure the percentage of each code covered,
 the correctness of a legal interpretation or real model quality.
