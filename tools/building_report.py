@@ -4,6 +4,10 @@ import csv
 from pathlib import Path
 
 ADVICE = {
+    "adaUrinalHeight": "Check the fixture configuration and lower a high wall-hung rim or replace the fixture.",
+    "adaUrinalDepth": "Select a deeper fixture and verify the installed projection.",
+    "adaUrinalFloor": "Provide an unobstructed forward approach, correct the floor surface and check any additional recess width.",
+    "adaUrinalControls": "Confirm an accessible manual control with suitable reach and activating force or use an automatic flush.",
     "insulationProduct26": "Match the installed assembly to its listing and correct deviations from the installation instructions.",
     "insulationBatt26": "Refit the batt against the verified warm face without gaps.",
     "insulationExposure26": "Provide compatible protection against physical damage and solar exposure.",
@@ -445,6 +449,10 @@ ADVICE = {
 # Written for a recipient who can consult the cited edition separately.
 # No interpolation of measurements, private reasons, limits or source excerpts.
 ISSUE = {
+    "adaUrinalHeight": "The fixture type or wall-hung rim height is unsuitable.",
+    "adaUrinalDepth": "The fixture is too shallow from the outer rim to the back.",
+    "adaUrinalFloor": "The approach, clear dimensions or surface failed the floor check.",
+    "adaUrinalControls": "The flush type, operating conditions or location failed the control check.",
     "insulationProduct26": "The installation conflicts with its listing or instructions.",
     "insulationBatt26": "A practicable warm-side contact was missed.",
     "insulationExposure26": "The survey identifies inadequate impact or sunlight protection.",
@@ -1674,6 +1682,14 @@ def explain(finding, item, sources, facts):
     ):
         result["why"] = failure_reason(rule, spec) if failed else finding["reason"]
         result.update(spec["accessibleBasin"])
+    elif rule in (
+        "adaUrinalHeight",
+        "adaUrinalDepth",
+        "adaUrinalFloor",
+        "adaUrinalControls",
+    ):
+        result["why"] = failure_reason(rule, spec) if failed else finding["reason"]
+        result.update(spec["accessibleUrinal"])
     elif rule in (
         "mdDuctListing",
         "mdDuctInsulation",

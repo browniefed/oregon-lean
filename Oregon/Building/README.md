@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 447 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 451 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and five additional checks on supplied facts. | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -149,8 +149,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-83 stored models with 94 manifests and 117 generated models. Each of the
-447 rules reaches at least one `conditionMet` or `conditionFailed`
+84 stored models with 95 manifests and 117 generated models. Each of the
+451 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad` and `liftPowerOpening`. For those two,
 the contrary examples require review. See `gravity_never_failed` in
@@ -722,6 +722,20 @@ confirm any adjustable kitchen sink rough-in at the prescribed height.
 Use absolute errors for dimensions in micrometres, time in milliseconds
 and force in millipounds-force (US) or millinewtons (SI). Verify reach and
 clear floor space for the faucet separately from operation.
+
+### Accessible urinals
+
+[DOJ §605](https://www.ada.gov/assets/pdfs/2010-design-standards.pdf#page=174)
+has separate checks for configuration and height, fixture depth, forward
+approach and flush controls. Bind [the manifest](../../tools/fixtures/building/ada-urinal.json)
+to each [urinal survey](../../tools/fixtures/building/ada-urinal.ifc) with
+`accessibleUrinalReviews` and a matching `OregonAccessibleUrinal`
+occurrence set. Direct JSON uses `accessibleUrinalReview`.
+Specify US or SI and include absolute error in micrometres or the matching
+force unit. A reviewer identifies any use of knee or toe space and any
+obstructed reach. Resolve those conditions separately along with fixture
+counts. The reader extracts survey fields, without inferring control
+operation or reach from a fixture bounding box.
 
 ### Accessible swinging doors
 

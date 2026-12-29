@@ -7691,7 +7691,7 @@ class Building(unittest.TestCase):
             registry = [
                 row for row in csv.DictReader(f) if row["status"] == "experimental"
             ]
-        self.assertEqual(len(registry), 447)
+        self.assertEqual(len(registry), 451)
         self.assertEqual(set(ADVICE), {r["rule"] for r in registry})
         examples = [{"rule": row["rule"], "subject": "inventory"} for row in registry]
         result = query({"action": "building", "facts": examples})
@@ -8626,6 +8626,20 @@ class IFC(unittest.TestCase):
         automatic["accessibleBasinReview"]["forceUnit"] = "PRIVATE-NEVER-EXPORT"
         report = query({"action": "buildingReport", "facts": [automatic]})
         self.assertNotIn("PRIVATE", json.dumps(report))
+
+    def test_ifc_accessible_urinal(self):
+        src = self.check_inspection_records("ada-urinal", "")
+        cases = []
+        for old, new, state in [
+            (".URINAL.", ".TOILETPAN.", MISSING),
+            ("PRIVATE-URINAL-1", "PRIVATE-WRONG", MISSING),
+            ("IFCINTEGER(425000)", "IFCINTEGER(431800)", REVIEW),
+            ("IFCINTEGER(425000)", "IFCINTEGER(433801)", FAIL),
+        ]:
+            self.assertIn(old, src)
+            facts, _ = self.changed(src.replace(old, new))
+            cases.append((facts[0], state))
+        self.assertEqual(statuses([f for f, _ in cases]), [s for _, s in cases])
 
     def test_ifc_room_accessories(self):
         path = DATA / "ada-accessories.ifc"

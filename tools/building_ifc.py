@@ -2352,6 +2352,44 @@ LIFT_POWER_PROFILES = {
 # Each profile lists the supported IFC classes, occurrence set, fixed selectors
 # and typed fields. Interval values need an explicit error in the same unit.
 INSPECTION_PROFILES = {
+    "accessibleUrinal": [
+        (
+            ("IfcSanitaryTerminal",),
+            "OregonAccessibleUrinal",
+            (
+                "adaUrinalHeight",
+                "adaUrinalDepth",
+                "adaUrinalFloor",
+                "adaUrinalControls",
+            ),
+            (
+                "AccessibleUrinal",
+                "ExceptionOrAlternate",
+                "RimToBackConfirmed",
+                "ForwardApproach",
+                "AdjoinsRouteOrSpace",
+                "SurfaceComplies302",
+                "NoLevelChanges",
+                "SlopeWithin1To48",
+                "UsesKneeToeClearance",
+                "InAlcove",
+                "FlushClearFloorProvided",
+                "FlushReachObstructed",
+                "OneHandOperable",
+                "NoTightGrasping",
+            ),
+            ("UnitBasis", "UrinalType", "FlushControlType", "ForceUnit"),
+            (
+                "RimHeightUm",
+                "FixtureDepthUm",
+                "AlcoveDepthUm",
+                "ClearFloorWidthUm",
+                "ClearFloorLengthUm",
+                "FlushControlHeightUm",
+                "FlushForce",
+            ),
+        ),
+    ],
     "accessibleBasin": [
         (
             ("IfcSanitaryTerminal",),
@@ -2938,6 +2976,8 @@ def profile_records(entries, products, confirmed, key):
                     in basin_kinds.get(product.PredefinedType, ()),
                     "match the inspection to the basin type",
                 )
+            if key == "accessibleUrinal":
+                require(product.PredefinedType == "URINAL", "identify a urinal")
             if key == "accessibleToilet":
                 require(product.PredefinedType == "TOILETPAN", "identify a toilet pan")
             if key == "fixtureEfficiency":

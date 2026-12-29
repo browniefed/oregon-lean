@@ -41,6 +41,7 @@ import Oregon.Building.FixtureEfficiency
 import Oregon.Building.RoomAccessory
 import Oregon.Building.AccessibleToilet
 import Oregon.Building.AccessibleBasin
+import Oregon.Building.AccessibleUrinal
 import Oregon.Building.ManufacturedDuct
 import Oregon.Building.Parking
 import Oregon.Building.MechanicalRecord
@@ -112,6 +113,7 @@ inductive Rule where
   | adaMirrorHeight | adaShelfHeight
   | adaToiletLocation | adaToiletClearance | adaToiletOverlap | adaToiletSeat | adaToiletSideBar | adaToiletRearBar | adaToiletFlush | adaToiletDispenser
   | adaBasinFloor | adaBasinAlcove | adaBasinKnee | adaBasinToe | adaBasinCabinet | adaBasinHeight | adaBasinFaucet | adaBasinMetering | adaBasinPipes
+  | adaUrinalHeight | adaUrinalDepth | adaUrinalFloor | adaUrinalControls
   | mdDuctListing | mdDuctInsulation | mdDuctVapor | mdDuctBore | mdDuctGap | mdDuctSupport | mdDuctCondition
   | elevatorPath | elevatorAccess | elevatorDrains
   | boilerSides | boilerTop
@@ -963,6 +965,18 @@ def spec : Rule → Spec
   | .adaBasinPipes => ⟨"2010 ADA", "606.5",
     "Basin supply and drain protection and exposed surfaces",
     "Inspect contact paths and sharp edges on site.", "determination", 1, false⟩
+  | .adaUrinalHeight => ⟨"2010 ADA", "605.2",
+    "Accessible urinal type and wall-hung rim height",
+    "Verify required fixture counts and selection separately.", "determination", 1, false⟩
+  | .adaUrinalDepth => ⟨"2010 ADA", "605.2",
+    "Accessible urinal depth from rim to back",
+    "Verify measurement endpoints and installation independently.", "determination", 1, false⟩
+  | .adaUrinalFloor => ⟨"2010 ADA", "605.3",
+    "Urinal forward approach and clear floor space",
+    "Review knee and toe overlap separately under section 306.", "determination", 1, false⟩
+  | .adaUrinalControls => ⟨"2010 ADA", "605.4",
+    "Accessible urinal flush controls",
+    "Review obstructed reaches and alternative approaches separately.", "determination", 1, false⟩
   | .mdDuctListing => ⟨"2010 OMDISC", "8-5.2",
     "Underfloor HVAC duct product listing",
     "Check the exact model and listing scope independently.", "determination", 1, false⟩
@@ -1648,6 +1662,7 @@ structure Facts where
   roomAccessoryReview : Option RoomAccessory.Record := none
   accessibleToiletReview : Option AccessibleToilet.Record := none
   accessibleBasinReview : Option AccessibleBasin.Record := none
+  accessibleUrinalReview : Option AccessibleUrinal.Record := none
   manufacturedDuctReview : Option ManufacturedDuct.Record := none
   homeLightReview : Option HomeLight.Record := none
   heatMeasureReview : Option HeatMeasure.Record := none
@@ -2477,6 +2492,20 @@ def accessibleBasinResult (f : Facts) : Option Equipment.Finding := do
 def accessibleBasinFacts (f : Facts) : Facts :=
   if f.rule.accessibleBasinKind.isNone then f
   else { f with measured := (accessibleBasinResult f).bind Equipment.Finding.value, uncertainty := some 0 }
+
+def Rule.accessibleUrinalKind : Rule → Option AccessibleUrinal.Check
+  | .adaUrinalHeight => some .height
+  | .adaUrinalDepth => some .depth
+  | .adaUrinalFloor => some .clearFloor
+  | .adaUrinalControls => some .flushControls
+  | _ => none
+
+def accessibleUrinalResult (f : Facts) : Option Equipment.Finding := do
+  AccessibleUrinal.evaluate (← f.rule.accessibleUrinalKind) (← f.accessibleUrinalReview)
+
+def accessibleUrinalFacts (f : Facts) : Facts :=
+  if f.rule.accessibleUrinalKind.isNone then f
+  else { f with measured := (accessibleUrinalResult f).bind Equipment.Finding.value, uncertainty := some 0 }
 
 def Rule.manufacturedDuctKind : Rule → Option ManufacturedDuct.Check
   | .mdDuctListing => some .listed
@@ -4048,6 +4077,19 @@ def accessibleBasinStop (f : Facts) : Option (Stop × String) := Id.run do
       return some (.review, "Use the determination derived from the lavatory or sink evidence.")
     return none
 
+def accessibleUrinalStop (f : Facts) : Option (Stop × String) := Id.run do
+  if f.rule.accessibleUrinalKind.isNone then return none
+  if f.coverageConfirmed != some true then
+    return some (.missing, "Verify the complete urinal survey.")
+  match accessibleUrinalResult f with
+  | none => return some (.missing, "Complete the urinal record for this check.")
+  | some (.outside reason) => return some (.outside, reason)
+  | some (.review reason) => return some (.review, reason)
+  | some result =>
+    if result.value != f.measured || f.uncertainty != some 0 then
+      return some (.review, "Use the determination derived from the urinal evidence.")
+    return none
+
 def manufacturedDuctStop (f : Facts) : Option (Stop × String) := Id.run do
   if f.rule.manufacturedDuctKind.isNone then return none
   if f.coverageConfirmed != some true then
@@ -4694,6 +4736,7 @@ def preflight (f : Facts) : Option (Stop × String) :=
   else if (roomAccessoryStop f).isSome then roomAccessoryStop f
   else if (accessibleToiletStop f).isSome then accessibleToiletStop f
   else if (accessibleBasinStop f).isSome then accessibleBasinStop f
+  else if (accessibleUrinalStop f).isSome then accessibleUrinalStop f
   else if (manufacturedDuctStop f).isSome then manufacturedDuctStop f
   else if (homeLightStop f).isSome then homeLightStop f
   else if (heatMeasureStop f).isSome then heatMeasureStop f
@@ -4872,6 +4915,7 @@ def report (facts : Array Facts) : Except String Json := do
     let f := roomAccessoryFacts f
     let f := accessibleToiletFacts f
     let f := accessibleBasinFacts f
+    let f := accessibleUrinalFacts f
     let f := manufacturedDuctFacts f
     let f := homeLightFacts f
     let f := heatMeasureFacts f
@@ -4929,6 +4973,8 @@ def report (facts : Array Facts) : Except String Json := do
       ((accessibleToiletResult f).map Equipment.Finding.reason).getD reason
     else if f.rule.accessibleBasinKind.isSome && (status == conditionMet || status == conditionFailed) then
       ((accessibleBasinResult f).map Equipment.Finding.reason).getD reason
+    else if f.rule.accessibleUrinalKind.isSome && (status == conditionMet || status == conditionFailed) then
+      ((accessibleUrinalResult f).map Equipment.Finding.reason).getD reason
     else if f.rule.manufacturedDuctKind.isSome && (status == conditionMet || status == conditionFailed) then
       ((manufacturedDuctResult f).map Equipment.Finding.reason).getD reason
     else if f.rule.homeLightKind.isSome && (status == conditionMet || status == conditionFailed) then
@@ -4971,7 +5017,7 @@ def report (facts : Array Facts) : Except String Json := do
     let hideSurvey := (f.rule.boilerCheck || f.rule == Rule.elevatorPath || f.rule == Rule.elevatorAccess ||
       f.rule == Rule.elevatorDrains || f.rule.pipeCheck || f.rule.accessBase == Rule.applianceService || f.rule.elevation ||
       f.rule.pitCheck || f.rule.guardCheck || f.rule.hydrogenCheck || f.rule.recordCheck ||
-      f.rule.refrigerantKind.isSome || f.rule.ductKind.isSome || f.rule.residentialFanKind.isSome || f.rule.climateKind.isSome || f.rule.splitKind.isSome || f.rule.pipeInsulationKind.isSome || f.rule.rampKind.isSome || f.rule.elevatorPitKind.isSome || f.rule.adaDoorKind.isSome || f.rule.fixtureSettingKind.isSome || f.rule.liftDisconnectKind.isSome || f.rule.liftPowerKind.isSome || f.rule.energyRatingKind.isSome || f.rule.fenestrationKind.isSome || f.rule.supplementalHeatKind.isSome || f.rule.airBarrierKind.isSome || f.rule.simulationKind.isSome || f.rule.envelopeOpeningsKind.isSome || f.rule.insulationKind.isSome || f.rule.fixtureEfficiencyKind.isSome || f.rule.roomAccessoryKind.isSome || f.rule.accessibleToiletKind.isSome || f.rule.accessibleBasinKind.isSome || f.rule.manufacturedDuctKind.isSome || f.rule.homeLightKind.isSome || f.rule.heatMeasureKind.isSome || f.rule.showerKind.isSome || f.rule.energyFormKind.isSome || f.rule.energyProjectKind.isSome || f.rule.lightingKind.isSome || f.rule.energySystemKind.isSome || f.rule.energyHVACKind.isSome || f.rule.garageKind.isSome || f.rule.repairCheck || f.rule.interfaceKind.isSome || f.rule.serviceAccess || f.rule.installationCheck || f.rule.locationCheck || f.rule.structureCheck || f.rule.equipmentCheck || f.rule.exitDevice || f.rule.lightRecord || f.rule.adaBay || f.rule.adaCountCheck) && (gate f).isSome
+      f.rule.refrigerantKind.isSome || f.rule.ductKind.isSome || f.rule.residentialFanKind.isSome || f.rule.climateKind.isSome || f.rule.splitKind.isSome || f.rule.pipeInsulationKind.isSome || f.rule.rampKind.isSome || f.rule.elevatorPitKind.isSome || f.rule.adaDoorKind.isSome || f.rule.fixtureSettingKind.isSome || f.rule.liftDisconnectKind.isSome || f.rule.liftPowerKind.isSome || f.rule.energyRatingKind.isSome || f.rule.fenestrationKind.isSome || f.rule.supplementalHeatKind.isSome || f.rule.airBarrierKind.isSome || f.rule.simulationKind.isSome || f.rule.envelopeOpeningsKind.isSome || f.rule.insulationKind.isSome || f.rule.fixtureEfficiencyKind.isSome || f.rule.roomAccessoryKind.isSome || f.rule.accessibleToiletKind.isSome || f.rule.accessibleBasinKind.isSome || f.rule.accessibleUrinalKind.isSome || f.rule.manufacturedDuctKind.isSome || f.rule.homeLightKind.isSome || f.rule.heatMeasureKind.isSome || f.rule.showerKind.isSome || f.rule.energyFormKind.isSome || f.rule.energyProjectKind.isSome || f.rule.lightingKind.isSome || f.rule.energySystemKind.isSome || f.rule.energyHVACKind.isSome || f.rule.garageKind.isSome || f.rule.repairCheck || f.rule.interfaceKind.isSome || f.rule.serviceAccess || f.rule.installationCheck || f.rule.locationCheck || f.rule.structureCheck || f.rule.equipmentCheck || f.rule.exitDevice || f.rule.lightRecord || f.rule.adaBay || f.rule.adaCountCheck) && (gate f).isSome
     let metadata := if hideSurvey || ((f.rule.protection || f.rule.loftCheck || f.rule.pdxFire || f.rule.grade || f.rule == Rule.escapeOpenings) && (gate f).isSome) ||
         (cleanoutStop f).isSome || (f.rule.limited && (specialSpaceStop f).isSome) ||
         (f.rule == Rule.dedicatedHeight && (dedicatedStop f).isSome) ||
@@ -5118,6 +5164,12 @@ def report (facts : Array Facts) : Except String Json := do
       | some k, some r =>
         if status == conditionMet || status == conditionFailed then
           metadata.setObjVal! "accessibleBasin" (AccessibleBasin.metrics k r)
+        else metadata
+      | _, _ => metadata
+    let metadata := match f.rule.accessibleUrinalKind, f.accessibleUrinalReview with
+      | some k, some r =>
+        if status == conditionMet || status == conditionFailed then
+          metadata.setObjVal! "accessibleUrinal" (AccessibleUrinal.metrics k r)
         else metadata
       | _, _ => metadata
     let metadata := match f.rule.manufacturedDuctKind, f.manufacturedDuctReview with

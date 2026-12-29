@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "sha256": "3758dd2a55cf6c87f77939ae8a9c3cfc8626eb6e6975570e40ad2ea4f75307c2",
+  "coverageConfirmed": true,
+  "accessibleUrinalReviews": {
+    "0000000000000000000020": {
+      "recordRef": "PRIVATE-URINAL-1",
+      "source": "PRIVATE-ADA-URINAL",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "edition": "2010 ADA"
+    },
+    "0000000000000000000030": {
+      "recordRef": "PRIVATE-URINAL-2",
+      "source": "PRIVATE-ADA-URINAL",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "edition": "2010 ADA"
+    },
+    "0000000000000000000040": {
+      "recordRef": "PRIVATE-URINAL-3",
+      "source": "PRIVATE-ADA-URINAL",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "edition": "2010 ADA"
+    },
+    "0000000000000000000050": {
+      "recordRef": "PRIVATE-URINAL-4",
+      "source": "PRIVATE-ADA-URINAL",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "edition": "2010 ADA"
+    }
+  }
+}

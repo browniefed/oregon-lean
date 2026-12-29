@@ -609,6 +609,10 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | adaBasinFaucet | 2010 ADA | Faucet operation under section 309.4 | determination |
 | adaBasinMetering | 2010 ADA | Hand-operated metering faucet duration | determination |
 | adaBasinPipes | 2010 ADA | Basin supply and drain protection and exposed surfaces | determination |
+| adaUrinalHeight | 2010 ADA | Accessible urinal type and wall-hung rim height | determination |
+| adaUrinalDepth | 2010 ADA | Accessible urinal depth from rim to back | determination |
+| adaUrinalFloor | 2010 ADA | Urinal forward approach and clear floor space | determination |
+| adaUrinalControls | 2010 ADA | Accessible urinal flush controls | determination |
 | mdDuctListing | 2010 OMDISC | Underfloor HVAC duct product listing | determination |
 | mdDuctInsulation | 2010 OMDISC | Insulation rating of manufactured dwelling duct material | determination |
 | mdDuctVapor | 2010 OMDISC | Permeance rating of the duct vapor retarder | determination |
