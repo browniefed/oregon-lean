@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "sha256": "8a0759a2b3d9e9a1871bad602d879a230c640c3123b0fbb81accc79ceaf9fbd1",
+  "coverageConfirmed": true,
+  "parkPlayReviews": {
+    "0000000000000000000021": {
+      "edition": "2025 ORS",
+      "recordRef": "PRIVATE-PLAY-21",
+      "source": "PRIVATE-PLAY-SURVEY",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "playAreas": [
+        "0000000000000000000029",
+        "0000000000000000000037"
+      ],
+      "playAreasConfirmed": true,
+      "areaErrorMm2": 10000
+    },
+    "0000000000000000000051": {
+      "edition": "2025 ORS",
+      "recordRef": "PRIVATE-PLAY-51",
+      "source": "PRIVATE-PLAY-SURVEY",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "playAreas": [
+        "0000000000000000000059",
+        "0000000000000000000067"
+      ],
+      "playAreasConfirmed": true,
+      "areaErrorMm2": 10000
+    },
+    "0000000000000000000081": {
+      "edition": "2025 ORS",
+      "recordRef": "PRIVATE-PLAY-81",
+      "source": "PRIVATE-PLAY-SURVEY",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "playAreas": [
+        "0000000000000000000089"
+      ],
+      "playAreasConfirmed": true,
+      "areaErrorMm2": 10000
+    },
+    "0000000000000000000103": {
+      "edition": "2025 ORS",
+      "recordRef": "PRIVATE-PLAY-103",
+      "source": "PRIVATE-PLAY-SURVEY",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "playAreas": [
+        "0000000000000000000111"
+      ],
+      "playAreasConfirmed": true,
+      "areaErrorMm2": 10000
+    }
+  }
+}

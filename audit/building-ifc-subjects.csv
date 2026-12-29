@@ -326,6 +326,7 @@ panel.json,IfcSpace,USERDEFINED,,,equipment workingSpaces,panelHeight panelWidth
 panel.json,IfcUnitaryEquipment,AIRHANDLER,,,equipment workingSpaces,applianceDepth
 park-lighting.json,IfcSpace,USERDEFINED,OregonParkIlluminance OregonParkLighting,,parkLightingReviews,parkLightAutomatic parkLightAverage parkLightMaintenance parkLightResident parkLightUniformity
 park-lot.json,IfcSite,,OregonParkLot,,parkLotReviews,parkLotCoverage
+park-play.json,IfcSite,,OregonParkPlay,,parkPlayReviews,parkPlayAggregate parkPlayDedicated parkPlaySmallest
 park-service.json,IfcProtectiveDevice,CIRCUITBREAKER,OregonParkService Pset_ElectricalDeviceCommon,,parkServiceReviews,parkServiceAccessory parkServiceCapacity parkServiceFlood parkServiceUpgrade
 park-walk.json,IfcSlab,USERDEFINED,OregonParkWalk,,parkWalkReviews,parkWalkCross parkWalkObstruction parkWalkRoad parkWalkRunning parkWalkSeparation parkWalkSurface parkWalkWidth
 parking.json,IfcGroup,,,,parkingAisles parkingLots spaces,parkingCount parkingReservedCount parkingVanCount

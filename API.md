@@ -794,6 +794,9 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | travelDocuments | 2025 ORS | Barrier removal plan documents | determination |
 | travelEquivalent | 2025 ORS | Barrier removal equivalence | determination |
 | travelReview | 2025 ORS | Barrier removal plan compliance review | determination |
+| parkPlayDedicated | 2025 ORS | Separate play area reserved for play | determination |
+| parkPlaySmallest | 2025 ORS | Minimum size of each separate play area | determination |
+| parkPlayAggregate | 2025 ORS | Combined play area for occupied dwellings | determination |
 | homeOutdoorSupport | 2023 ORSC | Support for independent outdoor ground-supported equipment | determination |
 | homeOutdoorAttachment | 2023 ORSC | Attachment required by the manufacturer | determination |
 | hpwhInstructions | 2025 OMSC | Heat pump water heater drain installation instructions | determination |

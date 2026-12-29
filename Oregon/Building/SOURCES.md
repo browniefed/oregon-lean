@@ -545,3 +545,16 @@ new-work accessibility, other uses such as covered multifamily housing, and
 federal ADA obligations. Refer waiver handling to the authority under ORS
 447.250. Verify the statutory option and BCD's direction before relying on a
 barrier removal plan.
+
+### Statutory park play areas
+
+[ORS 446.095(3)–(4)](https://www.oregonlegislature.gov/bills_laws/ors/ors446.html)
+requires independent tests of the smallest play area and total area per
+qualifying dwelling. Check ORS 446.055 for small sites, ORS 446.090 for
+mobile home parks predating August 5, 1959 and subsequent changes,
+ORS 446.095(4) for pre-March 13, 1989 all-adult rental history, and
+ORS 446.198 for disaster decisions. Set `exempt` only for a confirmed
+exclusion covering this work. Route ambiguous conversions, dates and
+partial changes to review with `alternateOrException`. Resolve the
+[park code 10-7](https://www.oregon.gov/bcd/codes-stand/Documents/md-2002-mdparks-code.pdf#page=296)
+lot-based design criteria, amendments and local siting rules separately.

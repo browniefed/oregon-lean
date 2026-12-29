@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 651 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 654 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and [IFC examples for each registered check](#ifc-examples-by-rule). | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -187,8 +187,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-124 stored models with 137 manifests and 120 generated models. Each of the
-651 rules reaches at least one `conditionMet` or `conditionFailed`
+125 stored models with 138 manifests and 120 generated models. Each of the
+654 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad`, `liftPowerOpening`, `accessAffected`,
 `accessElevatorRequired` and `osscAssemblyPrimary`. For these triggers,
@@ -5126,3 +5126,30 @@ binds each IfcBuilding's OregonAccessTravel occurrence properties to its
 
 Keep IFC, assertions, traces and extracted facts private. The report and notice
 omit cost amounts, item IDs and project references. See [source notes](SOURCES.md#alterations-and-accessible-paths).
+
+### Park play areas under state law
+
+[ParkPlay](ParkPlay.lean) checks dedication, the smallest separate area and
+the combined area independently under the 2025 ORS. Confirm park scope,
+historical exclusions and whether the park accommodates children under 14.
+Supply a separately reviewed count of manufactured dwellings occupied by
+children. Count dwellings once. Lot capacity and the number of children
+cannot substitute for this count. A zero count with a positive trigger
+requires review for the combined-area screen.
+
+The [survey example](../../tools/fixtures/building/park-play.json) links each
+IfcSite to an OregonParkPlay occurrence record and its `parkPlayReviews`
+manifest. Store the aggregate `OccupiedDwellings` as an IfcInteger with
+`CountConfirmed`. Do not include household identifiers. Confirm
+`playAreasConfirmed`, list each directly contained ParkPlayArea IfcAnnotation
+ID in `playAreas` and state the additional absolute survey error per rectangle
+in `areaErrorMm2`. A verified absence needs an empty list. Positive surveys
+use separate closed rectangular Axis polylines on one plane, in metres or
+millimetres with cardinal placements. The adapter rejects potential overlap,
+unlisted markers and area overrides. Keep the model and raw evidence private.
+
+For `parkPlayReview` in the direct API, provide `smallestMm2` and `totalMm2`
+as area readings with integer value and error. Both area checks use exact
+square-foot conversion and return review when the interval straddles the
+applicable minimum. [Source notes](SOURCES.md#statutory-park-play-areas)
+describe the distinct park code inquiry.

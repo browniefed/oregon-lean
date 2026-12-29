@@ -406,6 +406,26 @@ def manufactured_chapters(checks, sources, index, topics):
     for check in checks:
         if check["discipline"] == "manufactured" and check["status"] == "experimental":
             links.setdefault((check["edition"], check["provision"]), []).append(check)
+    manifest = json.loads((CORPUS / "Statutes" / "manifest.json").read_text())
+    for statute in records("Statutes", "027"):
+        citation = statute["citation"]
+        if citation not in {"ORS 446.055", "ORS 446.090", "ORS 446.095", "ORS 446.100", "ORS 446.198"}:
+            continue
+        url = sources[citation] = statute["source"]
+        digest = manifest["sources"][url]
+        active = []
+        for edition, provision in list(links):
+            if edition == "2025 ORS" and provision.startswith(citation[4:] + "("):
+                active.extend(links.pop((edition, provision)))
+        if any(c["source"] != url or c["sha256"] != digest for c in active):
+            raise ValueError("Recheck manufactured park statute source")
+        topics[len(index)] = {
+            "rules": [c["rule"] for c in active],
+            "sha256": digest,
+            "gap": " ".join(dict.fromkeys(c["next"] for c in active))
+            or "Review applicability, statutory exemptions and special decisions.",
+        }
+        index.append(("manufactured", citation, citation, "statute", None))
     for r in md.decode(md.SNAPSHOT.read_bytes()):
         edition = r["edition"]
         gap = (
@@ -658,6 +678,8 @@ def inventory(request):
                     "sha256": check["sha256"],
                 }
                 index.append(("boiler", statute, "ORS " + check["provision"], "partial", None))
+    if "manufactured" in selected:
+        manufactured_chapters(checks, sources, index, topics)
     if authorities - sources.keys():
         raise ValueError("Missing building adoption record")
     books = {
@@ -687,8 +709,6 @@ def inventory(request):
             index.append(("fire", exhibit, row.identifier, "review", row.page))
     if "structural" in selected:
         ossc_appendix_q.catalog(sources, index, topics)
-    if "manufactured" in selected:
-        manufactured_chapters(checks, sources, index, topics)
     for r in records("BuildingStandards", "000"):
         name = r["citation"]
         area = books.get(

@@ -3452,6 +3452,31 @@ INSPECTION_PROFILES = {
             (),
         ),
     ],
+    "parkPlay": [
+        (
+            (
+                "IfcSite",
+            ),
+            "OregonParkPlay",
+            (
+                "parkPlayDedicated",
+                "parkPlaySmallest",
+                "parkPlayAggregate",
+            ),
+            (
+                "ParkScope",
+                "HistoryConfirmed",
+                "Exempt",
+                "AlternateOrException",
+                "AccommodatesUnder14",
+                "SeparateArea",
+                "ExclusiveUse",
+                "CountConfirmed",
+            ),
+            (),
+            (),
+        ),
+    ],
     "outdoorSupport": [
         (
             ("IfcCondenser", "IfcUnitaryEquipment", "IfcChiller"),
@@ -4353,6 +4378,8 @@ def profile_records(entries, products, confirmed, key):
         types.update(dict.fromkeys(labels, "IfcLabel"))
         for name in quantities:
             types[name] = types[name + "Error"] = "IfcInteger"
+        if key == "parkPlay":
+            types["OccupiedDwellings"] = "IfcInteger"
         trace = details[guid] = {}
         try:
             record, _ = inspection_record(product, pset, a["recordRef"], types, trace)
@@ -4519,6 +4546,23 @@ def profile_records(entries, products, confirmed, key):
                     record.update(travel_costs(product, a, trace))
                 except ValueError as exc:
                     trace["costProblem"] = str(exc)
+            if key == "parkPlay":
+                if __package__:
+                    from .park_play_ifc import play_areas
+                else:
+                    from park_play_ifc import play_areas
+
+                if record.get("separateArea") is False:
+                    require(
+                        a.get("playAreasConfirmed") is True and a.get("playAreas") == []
+                        and not any(
+                            obj.ObjectType == "ParkPlayArea"
+                            for rel in product.ContainsElements for obj in rel.RelatedElements
+                        ),
+                        "reconcile the empty play area survey",
+                    )
+                elif record.get("separateArea") is True:
+                    record.update(play_areas(product, a, trace))
             if key == "parkLot":
                 if __package__:
                     from .park_lot_ifc import lot_areas

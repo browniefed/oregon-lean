@@ -48,7 +48,7 @@ class Manufactured(unittest.TestCase):
         self.assertFalse(report["complete"])
         self.assertEqual(
             {e["authority"] for e in report["editions"]},
-            {"OAR 918-500-0510", "OAR 918-600-0010"},
+            {"OAR 918-500-0510", "OAR 918-600-0010", "ORS 446.095"},
         )
         self.assertTrue(
             all(e["authority"] in report["sources"] for e in report["editions"])
