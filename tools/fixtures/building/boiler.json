@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "sha256": "bb63714c0c577348a1c44647cff64ec9d7a9ecd7d76054308cb7cadbe628e670",
+  "coverageConfirmed": true,
+  "disciplines": [
+    "architecture",
+    "structure",
+    "electrical",
+    "mechanical",
+    "plumbing",
+    "fire"
+  ],
+  "heatingBoilers": {
+    "0000000000000000000010": {
+      "source": "PRIVATE-SYNTHETIC-SURVEY",
+      "edition": "2024 OBPVSC",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "unitBasis": "US",
+      "probeUm": 2000000,
+      "uncertainty": 0,
+      "heatingBoiler": true,
+      "boilerBattery": false,
+      "boilerManhole": false,
+      "boilerAboveThreshold": true,
+      "boilerClearanceBasis": "standard",
+      "systemsClassified": true,
+      "footprintConfirmed": true,
+      "objects": {
+        "0000000000000000000020": "structure",
+        "0000000000000000000030": "structure"
+      }
+    }
+  }
+}

@@ -23,6 +23,8 @@ accessibility,parkingIntrusions,ada.json extra/angled-van.json extra/single-aisl
 accessibility,parkingReservedCount,ada.json extra/angled-van.json parking.json,,,,
 accessibility,parkingVanCount,ada.json extra/angled-van.json parking.json,,,,
 accessibility,parkingWidth,ada.json extra/angled-van.json parking.json,ada.json extra/angled-van.json,,,
+boiler,boilerSides,,boiler.json,,,
+boiler,boilerTop,boiler.json,,,,
 electrical,balancedPad,,extra/balanced-door.json,,,electrical.high-voltage.json electrical.json
 electrical,dedicatedHeight,,dedicated.json,,,
 electrical,electricalLocks,electrical.high-voltage.json,,,,

@@ -68,8 +68,26 @@ class Specialty(unittest.TestCase):
             )
             self.assertEqual((row["standard"], row["authority"]), (standard, authority))
             self.assertTrue(
-                row["gap"] and row["scope"] == "review" and not row["rules"]
+                row["gap"]
+                and row["scope"]
+                == ("not-adopted" if prefix == "Supplement 3" else "review")
+                and not row["rules"]
             )
+
+    def test_oregon_changes(self):
+        rows = [
+            r
+            for prefix in ("1.", "2.", "3.", "4.", "Supplement")
+            for r in inventory({"discipline": "boiler", "prefix": prefix})["locators"]
+        ]
+        self.assertEqual(sum(row["scope"] == "not-adopted" for row in rows), 9)
+        amendments = {
+            row["identifier"]: row for row in rows if row.get("kind") == "amendment"
+        }
+        self.assertIn("OSSC Chapter 10", amendments["1.6.3"]["gap"])
+        self.assertEqual(amendments["4.2.1"]["scope"], "review")
+        self.assertEqual(amendments["3.3.4(a)"]["scope"], "partial")
+        self.assertEqual(amendments["3.3.4(a)"]["rules"], ["boilerSides", "boilerTop"])
 
     def test_drift(self):
         with self.assertRaises(ValueError):

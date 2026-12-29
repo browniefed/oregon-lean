@@ -430,7 +430,7 @@ def inventory(request):
     }
     topics = {}
     specialty_locators.catalog(
-        selected, records("OctoberRules", "077"), sources, index, topics
+        selected, records("OctoberRules", "077"), sources, index, topics, checks
     )
     if "manufactured" in selected:
         manufactured_chapters(checks, sources, index, topics)

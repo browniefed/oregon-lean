@@ -4,6 +4,8 @@ import csv
 from pathlib import Path
 
 ADVICE = {
+    "boilerSides": "Increase separation from the closest wall, structure or adjacent equipment. Recheck all sides.",
+    "boilerTop": "Lower the boiler or raise the overhead obstruction with the design team. Recheck service access.",
     "mdDuctListing": "Select a listed duct system and verify the supplied product against its listing.",
     "mdDuctInsulation": "Specify adequately insulated duct material and recheck connections.",
     "mdDuctVapor": "Choose a lower permeance retarder and verify its ratings and seams.",
@@ -331,6 +333,8 @@ ADVICE = {
 # Written for a recipient who can consult the cited edition separately.
 # No interpolation of measurements, private reasons, limits or source excerpts.
 ISSUE = {
+    "boilerSides": "The nearest side obstruction is too close to the heating boiler.",
+    "boilerTop": "An overhead structure is too close to the top of the heating boiler.",
     "mdDuctListing": "The product review found the required listing absent.",
     "mdDuctInsulation": "The duct insulation rating falls below the minimum.",
     "mdDuctVapor": "The vapor retarder allows too much moisture transmission.",
@@ -1203,7 +1207,8 @@ def explain(finding, item, sources, facts):
             result["nextStep"] = ADVICE[rule]
         return result
     if (
-        rule in ("panelDepth", "panelHeight", "dedicatedHeight")
+        rule
+        in ("panelDepth", "panelHeight", "dedicatedHeight", "boilerSides", "boilerTop")
         or (
             rule in ("personnelOpening", "personnelHardware")
             and facts.get("doorSection") != "110.31(A)(4)"

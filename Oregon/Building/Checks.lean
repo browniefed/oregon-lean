@@ -80,6 +80,7 @@ inductive Rule where
   | cleanoutHeight | fireRoadHeight | applianceWidth
   | adaRampSlope | adaRampCross | adaRampRise
   | mdDuctListing | mdDuctInsulation | mdDuctVapor | mdDuctBore | mdDuctGap | mdDuctSupport | mdDuctCondition
+  | boilerSides | boilerTop
   | adaCount | adaVanCount | adaWidths | adaLength | adaHeadroom | adaAisleSide | adaLayout
   | adaSignHeight | adaSignContent
   | adaSlope | adaLevel | adaFinish | adaOpenings | adaOverhang
@@ -622,6 +623,12 @@ def spec : Rule → Spec
   | .mdDuctCondition => ⟨"2010 OMDISC", "8-5.1",
     "Route, damage, sealing and installation review for an underfloor duct",
     "Verify liner and joint fasteners, extensions and sharp turns separately.", "determination", 1, false⟩
+  | .boilerSides => ⟨"2024 OBPVSC", "Table 2-B Part 1 3.3.4(a)",
+    "Minimum horizontal separation at the sides of a single heating boiler",
+    "Battery arrangements, manholes, manufacturer alternatives and accepted departures", "um", inches 36, false⟩
+  | .boilerTop => ⟨"2024 OBPVSC", "Table 2-B Part 1 3.3.4(a)",
+    "Vertical clearance above a single heating boiler to overhead structure",
+    "Manhole approach, service access, equipment in battery and alternate clearances", "um", inches 36, false⟩
   | .adaCount => ⟨"2010 ADA", "104.2, 208.2–208.2.3.3",
     "Sum of accessible space shortages by use within one parking facility",
     "Transfers, locations, technical eligibility, state and local requirements", "shortfall", 0, true⟩
@@ -1237,6 +1244,11 @@ structure Facts where
   footprintConfirmed : Option Bool := none
   systemsClassified : Option Bool := none
   probeUm : Option Nat := none
+  heatingBoiler : Option Bool := none
+  boilerAboveThreshold : Option Bool := none
+  boilerBattery : Option Bool := none
+  boilerManhole : Option Bool := none
+  boilerClearanceBasis : Option String := none
   adaFacility : Option ADA.Facility := none
   adaBay : Option ADA.Bay := none
   refrigerantReview : Option Refrigerant.Record := none
@@ -2385,6 +2397,8 @@ def pipeFacts (f : Facts) : Facts :=
       | _ => (supportIssues f).map List.isEmpty
     { f with measured := ok.map Bool.toNat, uncertainty := some 0 }
 
+def Rule.boilerCheck (r : Rule) := r == .boilerSides || r == .boilerTop
+
 def selectedSpec (f : Facts) : Spec :=
   let s := spec f.rule
   if f.rule == Rule.homeRemoval then { s with citation := homeCitation f s.citation }
@@ -2435,6 +2449,7 @@ def selectedSpec (f : Facts) : Spec :=
     | some "underfloor" => { s with citation := "306.4" }
     | _ => s
   else if f.rule.exitDevice || f.rule == .personnelOpening then doorSpec s f
+  else if f.rule.boilerCheck then { s with limit := if f.unitBasis == some "SI" then 914000 else inches 36 }
   else if f.rule.adaBay || f.rule.adaCountCheck then adaSpec s f
   else if f.rule.recordCheck then recordSpec s f
   else if f.rule.hydrogenCheck then hydrogenSpec s f
@@ -2473,7 +2488,7 @@ def compareInterval (maximum : Bool) (limit value error : Nat) : Status :=
     if limit + error ≤ value then conditionMet
     else if value + error < limit then conditionFailed else requiresReview
 
-def needsProbe (r : Rule) := r == .rearDepth || r == .dedicatedHeight || r == .panelDepth || r == .replacementDepth || r == .applianceDepth ||
+def needsProbe (r : Rule) := r.boilerCheck || r == .rearDepth || r == .dedicatedHeight || r == .panelDepth || r == .replacementDepth || r == .applianceDepth ||
   r == .cleanoutHeight || r == .fireRoadHeight
 
 inductive Stop where
@@ -3737,6 +3752,22 @@ def gravityStop (f : Facts) : Option (Stop × String) :=
       else some (.review, "The load intervals straddle the 5% trigger. Resolve both load estimates.")
     | _, _, _, _ => some (.missing, "Supply both gravity loads and their uncertainties in newtons.")
 
+def boilerStop (f : Facts) : Option (Stop × String) :=
+  if !f.rule.boilerCheck then none
+  else if f.heatingBoiler == some false then some (.outside, "Verify the separate equipment classification.")
+  else if f.heatingBoiler.isNone || f.boilerAboveThreshold.isNone || f.boilerBattery.isNone || f.boilerManhole.isNone ||
+      f.boilerClearanceBasis.isNone || f.unitBasis.isNone then
+    some (.missing, "Confirm the heating boiler rating, battery, manholes and applicable clearance basis.")
+  else if f.boilerBattery == some true || f.boilerManhole == some true then
+    some (.review, "Review battery spacing and manhole access under the applicable branch.")
+  else if f.boilerAboveThreshold != some true || f.boilerClearanceBasis != some "standard" then
+    some (.review, "Verify the manufacturer option, rating and any jurisdictional acceptance.")
+  else if !f.unitBasis.any (["US","SI"].contains ·) then
+    some (.review, "Confirm the published unit basis.")
+  else if f.systemsClassified != some true || f.footprintConfirmed != some true then
+    some (.missing, "Verify the boiler envelope and classify surrounding structures and equipment.")
+  else none
+
 def preflight (f : Facts) : Option (Stop × String) :=
   let s := selectedSpec f
   if f.subject.trimAscii.isEmpty || !f.evidenceRef.any (fun e => !e.trimAscii.isEmpty) then
@@ -3752,6 +3783,7 @@ def preflight (f : Facts) : Option (Stop × String) :=
     some (.missing, "Check exceptions and alternate methods.")
   else if f.exceptionsCleared != some true then
     some (.review, "Possible exception or alternate method.")
+  else if (boilerStop f).isSome then boilerStop f
   else if (adaStop f).isSome then adaStop f
   else if (refrigerantStop f).isSome then refrigerantStop f
   else if (ductStop f).isSome then ductStop f

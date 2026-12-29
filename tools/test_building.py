@@ -2948,6 +2948,75 @@ class Building(unittest.TestCase):
                 self.assertIsNone(row["spec"]["limit"])
                 self.assertNotIn("stallFailures", row["spec"])
 
+    def test_boiler(self):
+        base = {
+            "edition": "2024 OBPVSC",
+            "subject": "PRIVATE",
+            "evidenceRef": "PRIVATE",
+            "scopeConfirmed": True,
+            "coverageConfirmed": True,
+            "exceptionsCleared": True,
+            "boilerBattery": False,
+            "boilerManhole": False,
+            "boilerAboveThreshold": True,
+            "heatingBoiler": True,
+            "boilerClearanceBasis": "standard",
+            "systemsClassified": True,
+            "footprintConfirmed": True,
+            "unit": "um",
+            "unitBasis": "US",
+            "probeUm": 2000000,
+            "measured": 1000000,
+            "uncertainty": 0,
+        }
+        cases = []
+        for rule in ("boilerSides", "boilerTop"):
+
+            def check(expected, rule=rule, **changes):
+                cases.append(({**base, "rule": rule, **changes}, expected))
+
+            for basis, limit in [("US", 914400), ("SI", 914000)]:
+                for delta, error, status in [
+                    (-2, 1, FAIL),
+                    (-1, 1, REVIEW),
+                    (0, 1, REVIEW),
+                    (1, 1, MET),
+                    (0, 0, MET),
+                ]:
+                    check(
+                        status,
+                        unitBasis=basis,
+                        measured=limit + delta,
+                        uncertainty=error,
+                    )
+            for key in (
+                "boilerBattery",
+                "boilerManhole",
+                "boilerAboveThreshold",
+                "boilerClearanceBasis",
+                "heatingBoiler",
+                "systemsClassified",
+                "footprintConfirmed",
+                "unitBasis",
+                "probeUm",
+                "uncertainty",
+            ):
+                check(MISSING, **{key: None})
+            check(REVIEW, boilerAboveThreshold=False, measured=0)
+            check(REVIEW, boilerBattery=True)
+            check(REVIEW, boilerManhole=True)
+            check(REVIEW, boilerClearanceBasis="manufacturer")
+            check(REVIEW, unitBasis="other")
+            check(REVIEW, edition="2025 OMSC")
+            check(REVIEW, measured=2000001)
+            check(MISSING, probeUm=914399)
+            check("inapplicable", heatingBoiler=False)
+        result = query({"action": "buildingNotice", "facts": [f for f, _ in cases]})
+        self.assertNotIn("PRIVATE", json.dumps(result))
+        self.assertEqual(
+            [f["status"] for f in result["findings"]], [v for _, v in cases]
+        )
+
     def test_manufactured_duct(self):
         def reading(n, e=0):
             return {"value": n, "error": e}
@@ -6987,7 +7056,7 @@ class Building(unittest.TestCase):
             registry = [
                 row for row in csv.DictReader(f) if row["status"] == "experimental"
             ]
-        self.assertEqual(len(registry), 333)
+        self.assertEqual(len(registry), 335)
         self.assertEqual(set(ADVICE), {r["rule"] for r in registry})
         examples = [{"rule": row["rule"], "subject": "inventory"} for row in registry]
         result = query({"action": "building", "facts": examples})
@@ -7551,6 +7620,53 @@ class IFC(unittest.TestCase):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
         self.path = Path(folder.name) / "example.ifc"
+
+    def test_ifc_boiler(self):
+        path = DATA / "boiler.ifc"
+        src = path.read_text()
+        self.manifest = json.loads(path.with_suffix(".json").read_text())
+        r = review(path, self.manifest)
+        self.assertEqual([x["status"] for x in r["findings"]], [FAIL, MET])
+        boiler, wall, beam = (str(i).zfill(22) for i in (10, 20, 30))
+        trace = r["ifc"]["heatingBoilers"][boiler]
+        self.assertEqual((trace["sideObject"], trace["overheadObject"]), (wall, beam))
+        report = review(path, self.manifest, findings_only=True)
+        self.assertIn("target", report["findings"][0])
+        self.assertNotIn("PRIVATE", json.dumps(report))
+        a = self.manifest["heatingBoilers"][boiler]
+        cases = []
+
+        def check(text, expected):
+            facts, _ = self.changed(text)
+            self.assertEqual(len(facts), 2)
+            cases.extend(zip(facts, expected))
+            return facts
+
+        check(
+            src.replace("1500.,0.,0.", "1614.4,0.,0.").replace("2714.4", "2714.399"),
+            [MET, FAIL],
+        )
+        corner = check(src.replace("1500.,0.,0.", "1500.,1200.,0."), [MET, MET])
+        self.assertEqual(
+            (corner[0]["measured"], corner[0]["uncertainty"]), (1000000, 0)
+        )
+        rounded = check(src.replace("1500.,0.,0.", "1500.,1201.,0."), [MET, MET])
+        self.assertEqual(rounded[0]["uncertainty"], 1)
+        check(src.replace("#35,#31", "#35,$"), [MISSING] * 2)
+        check(
+            src.replace("IFCBOILER", "IFCWALL").replace(".WATER.", ".STANDARD."),
+            [MISSING] * 2,
+        )
+        a["uncertainty"] = 1
+        check(src, [FAIL, REVIEW])
+        a["objects"][beam] = "unknown"
+        check(src, [MISSING] * 2)
+        a["objects"].pop(beam)
+        check(src, [MISSING] * 2)
+        a["objects"][beam] = "structure"
+        self.manifest["disciplines"] = ["mechanical"]
+        check(src, [MISSING] * 2)
+        self.assertEqual(statuses([f for f, _ in cases]), [v for _, v in cases])
 
     def test_ifc_manufactured_duct(self):
         path = DATA / "md-ducts.ifc"

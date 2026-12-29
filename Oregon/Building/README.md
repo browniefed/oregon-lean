@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 333 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 335 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and five additional checks on supplied facts. | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -149,8 +149,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-63 stored models with 74 manifests and 15 generated models. Each of the
-333 rules reaches at least one `conditionMet` or `conditionFailed`
+64 stored models with 75 manifests and 15 generated models. Each of the
+335 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Some examples rely on inspection records, product
 ratings and reviewer assertions. This audit measures execution of the
 registered rules. It cannot measure the percentage of each code covered,
@@ -562,6 +562,38 @@ For §110.34(D), add IfcBoolean `MaintenanceSafe` from the assessment of
 exposure to live parts and other equipment during lighting service.
 The records represent human findings. IFC geometry cannot prove control
 behavior, ongoing lock use or maintenance safety.
+
+### Heating boiler clearance
+
+Run the [boiler model](../../tools/fixtures/building/boiler.ifc) with its
+[manifest](../../tools/fixtures/building/boiler.json). The rotated wall
+fails the side check and the beam meets the US overhead minimum exactly.
+The local trace identifies the nearest elements. Use `--qualitative` for
+a cited issue and suggested correction without dimensions or private IDs.
+
+`heatingBoilers` maps each selected IfcBoiler GlobalId to a reviewed
+[Table 2-B](https://www.oregon.gov/bcd/codes-stand/Documents/24obpvsc-table2B.pdf#page=1)
+Part 1 §3.3.4(a) classification. The reviewer must verify a heating boiler
+above the provision's 2,000,000 Btu threshold (`boilerAboveThreshold`),
+the ordinary clearance path (`boilerClearanceBasis` of `standard`), no
+battery and no manhole. Other configurations need separate review. Use
+`unitBasis` of `US` or `SI` as confirmed for the project. The published
+minima differ by 400 µm. Section 2.3.3(a) is a separate branch.
+
+Confirm the entire outer envelope and its projections (`footprintConfirmed`),
+the classification of all other solids (`systemsClassified`), all six
+disciplines and survey extent `probeUm` above and around the boiler.
+Classify each other solid in `objects` as `structure` (including walls)
+or `equipment`. Use the restricted box profile only. Verify which solids
+overlap in plan or elevation throughout the stated uncertainty. Withhold
+confirmation for ambiguous overlaps, moving parts or incomplete surveys.
+
+The adapter takes the shortest horizontal gap across all vertically
+overlapping solids, including diagonal corners. It checks overhead structure
+over the footprint separately. Each result is capped at the surveyed extent.
+Fractional micrometres round down with an extra micrometre of uncertainty.
+Lean checks the probe, interval and selected unit basis. The two results
+cover neither egress nor full serviceability.
 
 ### Mechanical equipment and specialty reviews
 

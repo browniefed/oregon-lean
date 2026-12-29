@@ -2302,6 +2302,78 @@ def duct_survey(group, a, products, scale, context, trace):
     return survey
 
 
+def heating_boilers(entries, products, boxes, surveyed):
+    """One standard heating boiler, fixed cardinal boxes and a complete obstruction inventory."""
+    facts, details = [], {}
+    require(set(entries) <= products.keys(), "unknown boiler")
+    for guid, a in sorted(entries.items()):
+        trace = details[guid] = {}
+        values = {}
+        try:
+            require(
+                surveyed and products[guid].is_a("IfcBoiler") and guid in boxes,
+                "verify the boiler and all coordinated solids",
+            )
+            probe = a["probeUm"]
+            roles = a["objects"]
+            require(
+                type(probe) is int
+                and probe > 0
+                and isinstance(roles, dict)
+                and set(roles) == boxes.keys() - {guid}
+                and all(v in ("structure", "equipment") for v in roles.values()),
+                "bound the survey and classify all other solids",
+            )
+            require("structure" in roles.values(), "identify the surrounding structure")
+            body = boxes[guid]
+            width, depth, height = body[4:]
+            top, top_id = probe, None
+            squared, side_id = probe**2, None
+            for key, role in sorted(roles.items()):
+                x, y, z, w, d, h = local_box(body, boxes[key])
+                dx, dy = abs(x) - (width + w) / 2, abs(y) - (depth + d) / 2
+                if z < height and z + h > 0:
+                    separation = max(dx, 0) ** 2 + max(dy, 0) ** 2
+                    if separation < squared:
+                        squared, side_id = separation, key
+                if role == "structure" and dx < 0 and dy < 0 and z + h > height:
+                    gap = max(0, z - height)
+                    if gap < top:
+                        top, top_id = gap, key
+            side = isqrt(int(squared))
+            trace.update(
+                sideObject=side_id, overheadObject=top_id, sideSquaredUm=str(squared)
+            )
+            values = {
+                "boilerSides": (side, int(side**2 != squared)),
+                "boilerTop": (int(top), int(top != int(top))),
+            }
+        except (ValueError, TypeError, AttributeError, IndexError, KeyError) as exc:
+            trace["problem"] = str(exc)
+        for rule in ("boilerSides", "boilerTop"):
+            fact = base_fact(a, guid, rule, "um", bool(values))
+            for field in (
+                "unitBasis",
+                "boilerClearanceBasis",
+                "boilerAboveThreshold",
+                "boilerBattery",
+                "boilerManhole",
+                "heatingBoiler",
+                "systemsClassified",
+                "footprintConfirmed",
+            ):
+                fact[field] = a.get(field)
+            if values:
+                fact["probeUm"] = probe
+                fact["measured"], rounding = values[rule]
+                error = a.get("uncertainty")
+                fact["uncertainty"] = (
+                    error + rounding if type(error) is int and error >= 0 else None
+                )
+            facts.append(fact)
+    return facts, details
+
+
 def md_duct_geometry(duct, entry, products, boxes, scale, context, record, trace):
     require(
         not duct.HasOpenings and not duct.IsDecomposedBy and not duct.IsNestedBy,
@@ -8755,6 +8827,7 @@ def extract(path, assertions):
         or assertions.get("pipeInsulationReviews")
         or assertions.get("homeLightReviews")
         or assertions.get("heatMeasureReviews")
+        or assertions.get("heatingBoilers")
         or assertions.get("manufacturedDuctReviews")
         or assertions.get("ductReviews")
         or assertions.get("showerReviews")
@@ -8970,6 +9043,10 @@ def extract(path, assertions):
         assertions.get("heatMeasureReviews", {}), by_id, confirmed
     )
     facts.extend(heat_measures)
+    boiler_facts, boiler_details = heating_boilers(
+        assertions.get("heatingBoilers", {}), by_id, boxes, surveyed
+    )
+    facts.extend(boiler_facts)
     md_ducts, md_details = md_duct_reviews(
         assertions.get("manufacturedDuctReviews", {}),
         by_id,
@@ -9208,6 +9285,7 @@ def extract(path, assertions):
         "pipeInsulationReviews": insulation_details,
         "homeLightReviews": home_light_details,
         "heatMeasureReviews": heat_measure_details,
+        "heatingBoilers": boiler_details,
         "manufacturedDuctReviews": md_details,
         "ductReviews": duct_details,
         "showerReviews": shower_details,

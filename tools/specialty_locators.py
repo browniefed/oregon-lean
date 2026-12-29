@@ -90,7 +90,32 @@ def read(path, digest):
     return csv.DictReader(io.StringIO(raw.decode("utf-8")))
 
 
-def catalog(selected, rules, sources, index, topics):
+# Dispositions from visual inspection of both pages of the pinned Table 2-B.
+EXCLUDED = {
+    ("1", "1.4.5"),
+    ("1", "1.6.9"),
+    ("1", "2.10.6"),
+    ("1", "3.10.3"),
+    ("1", "Supplement 3"),
+    ("2", "2.3.6.6"),
+    ("2", "Supplement 6"),
+    ("2", "Supplement 7"),
+    ("2", "Supplement 12"),
+}
+REFERRALS = {
+    (
+        "1",
+        "1.6.3",
+    ): "Check OSSC Chapter 10. The former boiler room exit test is struck.",
+    ("1", "1.6.4"): "Review OAR Chapter 437 Division 2 for ladders and runways.",
+    (
+        "2",
+        "4.2.1",
+    ): "Items 1–6 are excluded. Review remote examination and inspector acceptance separately.",
+}
+
+
+def catalog(selected, rules, sources, index, topics, checks=()):
     areas = TABLES.keys() & selected
     if not areas:
         return
@@ -136,7 +161,35 @@ def catalog(selected, rules, sources, index, topics):
             "rules": [],
             "gap": "Verify change marks, exclusions and the underlying standard before applying.",
         }
-        index.append((area, table, r["identifier"], "review", int(r["page"])))
+        scope = "review"
+        if area == "boiler":
+            key = (r["part"], r["identifier"])
+            topic = topics[len(index)]
+            if key in EXCLUDED:
+                scope = "not-adopted"
+                topic["gap"] = (
+                    "Excluded by Table 2-B. Check independent obligations separately."
+                )
+            elif key in REFERRALS:
+                topic["gap"] = REFERRALS[key]
+            else:
+                provision = f"{table} Part {key[0]} {key[1]}"
+                active = [
+                    c
+                    for c in checks
+                    if c["discipline"] == area
+                    and c["status"] == "experimental"
+                    and c["provision"] == provision
+                ]
+                if active:
+                    if any(c["sha256"] != digest for c in active):
+                        raise ValueError("Check the boiler register against Table 2-B")
+                    scope = "partial"
+                    topic.update(
+                        rules=[c["rule"] for c in active],
+                        gap=" | ".join(c["next"] for c in active),
+                    )
+        index.append((area, table, r["identifier"], scope, int(r["page"])))
 
 
 if __name__ == "__main__":
