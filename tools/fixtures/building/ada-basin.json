@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "sha256": "f8d30e4f60387d307b40274b860ec09e3c949f5f213b5b4b02227022f8c078d9",
+  "coverageConfirmed": true,
+  "accessibleBasinReviews": {
+    "0000000000000000000020": {
+      "recordRef": "PRIVATE-20",
+      "source": "PRIVATE-ACCESSIBLE-BASIN",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "edition": "2010 ADA"
+    },
+    "0000000000000000000030": {
+      "recordRef": "PRIVATE-30",
+      "source": "PRIVATE-ACCESSIBLE-BASIN",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "edition": "2010 ADA"
+    },
+    "0000000000000000000040": {
+      "recordRef": "PRIVATE-40",
+      "source": "PRIVATE-ACCESSIBLE-BASIN",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "edition": "2010 ADA"
+    },
+    "0000000000000000000050": {
+      "recordRef": "PRIVATE-50",
+      "source": "PRIVATE-ACCESSIBLE-BASIN",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "edition": "2010 ADA"
+    },
+    "0000000000000000000060": {
+      "recordRef": "PRIVATE-60",
+      "source": "PRIVATE-ACCESSIBLE-BASIN",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "edition": "2010 ADA"
+    },
+    "0000000000000000000070": {
+      "recordRef": "PRIVATE-70",
+      "source": "PRIVATE-ACCESSIBLE-BASIN",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "edition": "2010 ADA"
+    }
+  }
+}

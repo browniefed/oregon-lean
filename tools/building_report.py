@@ -4,6 +4,15 @@ import csv
 from pathlib import Path
 
 ADVICE = {
+    "adaBasinFloor": "Check the approach direction, adjoining route and unobstructed floor area. Count only usable space beneath the fixture.",
+    "adaBasinAlcove": "Widen the recess or reduce its depth and resurvey the clear approach.",
+    "adaBasinKnee": "Move the apron, bowl or obstructions to clear the required knee profile.",
+    "adaBasinToe": "Clear the toe area and check its depth against the knee profile.",
+    "adaBasinCabinet": "Make the cabinet removable independently and finish the floor and wall behind it.",
+    "adaBasinHeight": "Check the higher front edge, adjust the mount and verify any required plumbing connections.",
+    "adaBasinFaucet": "Adjust or replace the control for low-force one-handed use without tight grasping, pinching or twisting.",
+    "adaBasinMetering": "Adjust the valve timing or replace the metering mechanism and retest.",
+    "adaBasinPipes": "Insulate or reposition exposed piping and eliminate sharp or abrasive surfaces.",
     "adaToiletLocation": "Check the approach side and move the fixture centerline or partition into the reported range.",
     "adaToiletClearance": "Move partitions or obstructions to provide the reported width and depth.",
     "adaToiletOverlap": "Relocate the conflicting element and verify the remaining overlaps.",
@@ -430,6 +439,15 @@ ADVICE = {
 # Written for a recipient who can consult the cited edition separately.
 # No interpolation of measurements, private reasons, limits or source excerpts.
 ISSUE = {
+    "adaBasinFloor": "The approach or usable level floor space falls short.",
+    "adaBasinAlcove": "The recessed approach is too narrow for its depth.",
+    "adaBasinKnee": "The usable knee space is too small or the taper is unsuitable.",
+    "adaBasinToe": "The usable toe space is too small after accounting for knee depth.",
+    "adaBasinCabinet": "The cabinetry or concealed finishes do not meet the removal conditions.",
+    "adaBasinHeight": "The installed surface or adjustment arrangement falls outside the applicable limits.",
+    "adaBasinFaucet": "The faucet requires excessive force or an unsuitable hand motion.",
+    "adaBasinMetering": "The tested faucet shuts off too quickly.",
+    "adaBasinPipes": "Exposed piping or a rough surface presents a contact hazard.",
     "adaToiletLocation": "The side or rear boundary, approach or centerline is unsuitable.",
     "adaToiletClearance": "The clearance footprint falls short along at least one axis.",
     "adaToiletOverlap": "The recorded overlap intrudes on reserved transfer space.",
@@ -1625,6 +1643,19 @@ def explain(finding, item, sources, facts):
     ):
         result["why"] = failure_reason(rule, spec) if failed else finding["reason"]
         result.update(spec["accessibleToilet"])
+    elif rule in (
+        "adaBasinFloor",
+        "adaBasinAlcove",
+        "adaBasinKnee",
+        "adaBasinToe",
+        "adaBasinCabinet",
+        "adaBasinHeight",
+        "adaBasinFaucet",
+        "adaBasinMetering",
+        "adaBasinPipes",
+    ):
+        result["why"] = failure_reason(rule, spec) if failed else finding["reason"]
+        result.update(spec["accessibleBasin"])
     elif rule in (
         "mdDuctListing",
         "mdDuctInsulation",

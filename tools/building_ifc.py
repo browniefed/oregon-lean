@@ -2352,6 +2352,76 @@ LIFT_POWER_PROFILES = {
 # Each profile lists the supported IFC classes, occurrence set, fixed selectors
 # and typed fields. Interval values need an explicit error in the same unit.
 INSPECTION_PROFILES = {
+    "accessibleBasin": [
+        (
+            ("IfcSanitaryTerminal",),
+            "OregonAccessibleBasin",
+            (
+                "adaBasinFloor",
+                "adaBasinAlcove",
+                "adaBasinKnee",
+                "adaBasinToe",
+                "adaBasinCabinet",
+                "adaBasinHeight",
+                "adaBasinFaucet",
+                "adaBasinMetering",
+                "adaBasinPipes",
+            ),
+            (
+                "AccessibleRequired",
+                "NewConstruction",
+                "PrivateOfficeOnly",
+                "DwellingUnit",
+                "CooktopInSpace",
+                "SurfaceConfirmed",
+                "LevelConfirmed",
+                "RouteAdjoins",
+                "ConfinedThreeSides",
+                "MultiBowl",
+                "DesignatedBowl",
+                "CabinetryBelow",
+                "CabinetryCleared",
+                "TaperConfirmed",
+                "RemovableWithoutFixture",
+                "FloorExtends",
+                "WallsFinished",
+                "Adjustable",
+                "RoughInAtLimit",
+                "OneHandOperable",
+                "GraspFree",
+                "TouchFreeConfirmed",
+                "Metering",
+                "SurfacesSmooth",
+            ),
+            (
+                "UserGroup",
+                "FixtureKind",
+                "UnitBasis",
+                "Approach",
+                "FaucetOperation",
+                "ForceUnit",
+                "SupplyProtection",
+                "DrainProtection",
+            ),
+            (
+                "FloorWidthUm",
+                "FloorLengthUm",
+                "AlcoveDepthUm",
+                "AlcoveWidthUm",
+                "KneeDepthAtNineUm",
+                "KneeDepthAtTwentySevenUm",
+                "KneeWidthUm",
+                "ToeDepthUm",
+                "ToeHeightUm",
+                "ToeWidthUm",
+                "RimHeightUm",
+                "AdjustableLowUm",
+                "AdjustableHighUm",
+                "ActivationForce",
+                "OpenMs",
+            ),
+        ),
+    ],
     "accessibleToilet": [
         (
             ("IfcSanitaryTerminal",),
@@ -2835,6 +2905,16 @@ def profile_records(entries, products, confirmed, key):
         trace = details[guid] = {}
         try:
             record, _ = inspection_record(product, pset, a["recordRef"], types, trace)
+            if key == "accessibleBasin":
+                basin_kinds = {
+                    "WASHHANDBASIN": ("lavatory",),
+                    "SINK": ("sink", "wetBar", "kitchenSink"),
+                }
+                require(
+                    record.get("fixtureKind")
+                    in basin_kinds.get(product.PredefinedType, ()),
+                    "match the inspection to the basin type",
+                )
             if key == "accessibleToilet":
                 require(product.PredefinedType == "TOILETPAN", "identify a toilet pan")
             if key == "fixtureEfficiency":

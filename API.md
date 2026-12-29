@@ -594,6 +594,15 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | adaToiletRearBar | 2010 ADA | Continuous rear grab bar spans | determination |
 | adaToiletFlush | 2010 ADA | Wheelchair water closet flush control type and position | determination |
 | adaToiletDispenser | 2010 ADA | Toilet paper dispenser position and operation | determination |
+| adaBasinFloor | 2010 ADA | Adult basin approach and available floor space | determination |
+| adaBasinAlcove | 2010 ADA | Basin approach in a three-sided alcove | determination |
+| adaBasinKnee | 2010 ADA | Knee width, depth and taper under a basin | determination |
+| adaBasinToe | 2010 ADA | Usable toe space below an accessible basin | determination |
+| adaBasinCabinet | 2010 ADA | Removable cabinetry under a dwelling basin | determination |
+| adaBasinHeight | 2010 ADA | Front rim or counter height at an adult basin | determination |
+| adaBasinFaucet | 2010 ADA | Faucet operation under section 309.4 | determination |
+| adaBasinMetering | 2010 ADA | Hand-operated metering faucet duration | determination |
+| adaBasinPipes | 2010 ADA | Basin supply and drain protection and exposed surfaces | determination |
 | mdDuctListing | 2010 OMDISC | Underfloor HVAC duct product listing | determination |
 | mdDuctInsulation | 2010 OMDISC | Insulation rating of manufactured dwelling duct material | determination |
 | mdDuctVapor | 2010 OMDISC | Permeance rating of the duct vapor retarder | determination |

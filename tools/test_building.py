@@ -7691,7 +7691,7 @@ class Building(unittest.TestCase):
             registry = [
                 row for row in csv.DictReader(f) if row["status"] == "experimental"
             ]
-        self.assertEqual(len(registry), 432)
+        self.assertEqual(len(registry), 441)
         self.assertEqual(set(ADVICE), {r["rule"] for r in registry})
         examples = [{"rule": row["rule"], "subject": "inventory"} for row in registry]
         result = query({"action": "building", "facts": examples})
@@ -8584,6 +8584,34 @@ class IFC(unittest.TestCase):
             facts, _ = self.changed(src.replace(old, new))
             cases.append((facts[0], state))
         self.assertEqual(statuses([f for f, _ in cases]), [s for _, s in cases])
+
+    def test_ifc_accessible_basin(self):
+        src = self.check_inspection_records("ada-basin", "")
+        # An extra-deep recess behind a shallow knee profile cannot supply
+        # all the missing approach space.
+        short = src.replace("IFCINTEGER(787400)", "IFCINTEGER(584200)").replace(
+            "IFCINTEGER(431800)", "IFCINTEGER(635000)"
+        )
+        floor, _ = self.changed(short)
+        mismatch, _ = self.changed(src.replace(".WASHHANDBASIN.", ".SINK."))
+        timed, _ = self.changed(
+            src.replace(
+                "'OpenMsError',$,IFCINTEGER(0)", "'OpenMsError',$,IFCINTEGER(1)"
+            )
+        )
+        metering = next(f for f in timed if f["rule"] == "adaBasinMetering")
+        self.assertEqual(
+            statuses([floor[0], mismatch[0], metering]), [FAIL, MISSING, REVIEW]
+        )
+        automatic = next(
+            f
+            for f in floor
+            if f["rule"] == "adaBasinFaucet"
+            and f["accessibleBasinReview"].get("faucetOperation") == "automatic"
+        )
+        automatic["accessibleBasinReview"]["forceUnit"] = "PRIVATE-NEVER-EXPORT"
+        report = query({"action": "buildingReport", "facts": [automatic]})
+        self.assertNotIn("PRIVATE", json.dumps(report))
 
     def test_ifc_room_accessories(self):
         path = DATA / "ada-accessories.ifc"

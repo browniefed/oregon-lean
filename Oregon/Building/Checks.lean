@@ -40,6 +40,7 @@ import Oregon.Building.Insulation
 import Oregon.Building.FixtureEfficiency
 import Oregon.Building.RoomAccessory
 import Oregon.Building.AccessibleToilet
+import Oregon.Building.AccessibleBasin
 import Oregon.Building.ManufacturedDuct
 import Oregon.Building.Parking
 import Oregon.Building.MechanicalRecord
@@ -109,6 +110,7 @@ inductive Rule where
   | lavatoryRate26 | urinalVolume26 | kitchenRate26
   | adaMirrorHeight | adaShelfHeight
   | adaToiletLocation | adaToiletClearance | adaToiletOverlap | adaToiletSeat | adaToiletSideBar | adaToiletRearBar | adaToiletFlush | adaToiletDispenser
+  | adaBasinFloor | adaBasinAlcove | adaBasinKnee | adaBasinToe | adaBasinCabinet | adaBasinHeight | adaBasinFaucet | adaBasinMetering | adaBasinPipes
   | mdDuctListing | mdDuctInsulation | mdDuctVapor | mdDuctBore | mdDuctGap | mdDuctSupport | mdDuctCondition
   | elevatorPath | elevatorAccess | elevatorDrains
   | boilerSides | boilerTop
@@ -915,6 +917,33 @@ def spec : Rule → Spec
   | .adaToiletDispenser => ⟨"2010 ADA", "604.7",
     "Toilet paper dispenser position and operation",
     "Verify section 309.4 operation in the field.", "determination", 1, false⟩
+  | .adaBasinFloor => ⟨"2010 ADA", "606.2",
+    "Adult basin approach and available floor space",
+    "Check toe and knee profiles separately under sections 305 and 306.", "determination", 1, false⟩
+  | .adaBasinAlcove => ⟨"2010 ADA", "305.7",
+    "Basin approach in a three-sided alcove",
+    "Confirm approach eligibility and the floor area separately.", "determination", 1, false⟩
+  | .adaBasinKnee => ⟨"2010 ADA", "306.3",
+    "Knee width, depth and taper under a basin",
+    "Confirm section 606.2 exceptions and survey the designated bowl.", "determination", 1, false⟩
+  | .adaBasinToe => ⟨"2010 ADA", "306.2",
+    "Usable toe space below an accessible basin",
+    "Check knee space and floor approach independently.", "determination", 1, false⟩
+  | .adaBasinCabinet => ⟨"2010 ADA", "606.2",
+    "Removable cabinetry under a dwelling basin",
+    "Verify the dwelling exception and measure clearances with the cabinet removed.", "determination", 1, false⟩
+  | .adaBasinHeight => ⟨"2010 ADA", "606.3",
+    "Front rim or counter height at an adult basin",
+    "Review private office and dwelling kitchen exceptions.", "determination", 1, false⟩
+  | .adaBasinFaucet => ⟨"2010 ADA", "606.4",
+    "Faucet operation under section 309.4",
+    "Verify section 309 clear floor and reach requirements separately.", "determination", 1, false⟩
+  | .adaBasinMetering => ⟨"2010 ADA", "606.4",
+    "Hand-operated metering faucet duration",
+    "Check control operation and reach separately.", "determination", 1, false⟩
+  | .adaBasinPipes => ⟨"2010 ADA", "606.5",
+    "Basin supply and drain protection and exposed surfaces",
+    "Inspect contact paths and sharp edges on site.", "determination", 1, false⟩
   | .mdDuctListing => ⟨"2010 OMDISC", "8-5.2",
     "Underfloor HVAC duct product listing",
     "Check the exact model and listing scope independently.", "determination", 1, false⟩
@@ -1599,6 +1628,7 @@ structure Facts where
   fixtureEfficiencyReview : Option FixtureEfficiency.Record := none
   roomAccessoryReview : Option RoomAccessory.Record := none
   accessibleToiletReview : Option AccessibleToilet.Record := none
+  accessibleBasinReview : Option AccessibleBasin.Record := none
   manufacturedDuctReview : Option ManufacturedDuct.Record := none
   homeLightReview : Option HomeLight.Record := none
   heatMeasureReview : Option HeatMeasure.Record := none
@@ -2403,6 +2433,25 @@ def accessibleToiletResult (f : Facts) : Option Equipment.Finding := do
 def accessibleToiletFacts (f : Facts) : Facts :=
   if f.rule.accessibleToiletKind.isNone then f
   else { f with measured := (accessibleToiletResult f).bind Equipment.Finding.value, uncertainty := some 0 }
+
+def Rule.accessibleBasinKind : Rule → Option AccessibleBasin.Check
+  | .adaBasinFloor => some .floorSpace
+  | .adaBasinAlcove => some .alcove
+  | .adaBasinKnee => some .knee
+  | .adaBasinToe => some .toe
+  | .adaBasinCabinet => some .cabinetry
+  | .adaBasinHeight => some .height
+  | .adaBasinFaucet => some .faucet
+  | .adaBasinMetering => some .metering
+  | .adaBasinPipes => some .pipes
+  | _ => none
+
+def accessibleBasinResult (f : Facts) : Option Equipment.Finding := do
+  AccessibleBasin.evaluate (← f.rule.accessibleBasinKind) (← f.accessibleBasinReview)
+
+def accessibleBasinFacts (f : Facts) : Facts :=
+  if f.rule.accessibleBasinKind.isNone then f
+  else { f with measured := (accessibleBasinResult f).bind Equipment.Finding.value, uncertainty := some 0 }
 
 def Rule.manufacturedDuctKind : Rule → Option ManufacturedDuct.Check
   | .mdDuctListing => some .listed
@@ -3961,6 +4010,19 @@ def accessibleToiletStop (f : Facts) : Option (Stop × String) := Id.run do
       return some (.review, "Use the determination derived from the water closet evidence.")
     return none
 
+def accessibleBasinStop (f : Facts) : Option (Stop × String) := Id.run do
+  if f.rule.accessibleBasinKind.isNone then return none
+  if f.coverageConfirmed != some true then
+    return some (.missing, "Verify the complete lavatory or sink survey.")
+  match accessibleBasinResult f with
+  | none => return some (.missing, "Complete the lavatory or sink record for this check.")
+  | some (.outside reason) => return some (.outside, reason)
+  | some (.review reason) => return some (.review, reason)
+  | some result =>
+    if result.value != f.measured || f.uncertainty != some 0 then
+      return some (.review, "Use the determination derived from the lavatory or sink evidence.")
+    return none
+
 def manufacturedDuctStop (f : Facts) : Option (Stop × String) := Id.run do
   if f.rule.manufacturedDuctKind.isNone then return none
   if f.coverageConfirmed != some true then
@@ -4606,6 +4668,7 @@ def preflight (f : Facts) : Option (Stop × String) :=
   else if (fixtureEfficiencyStop f).isSome then fixtureEfficiencyStop f
   else if (roomAccessoryStop f).isSome then roomAccessoryStop f
   else if (accessibleToiletStop f).isSome then accessibleToiletStop f
+  else if (accessibleBasinStop f).isSome then accessibleBasinStop f
   else if (manufacturedDuctStop f).isSome then manufacturedDuctStop f
   else if (homeLightStop f).isSome then homeLightStop f
   else if (heatMeasureStop f).isSome then heatMeasureStop f
@@ -4783,6 +4846,7 @@ def report (facts : Array Facts) : Except String Json := do
     let f := fixtureEfficiencyFacts f
     let f := roomAccessoryFacts f
     let f := accessibleToiletFacts f
+    let f := accessibleBasinFacts f
     let f := manufacturedDuctFacts f
     let f := homeLightFacts f
     let f := heatMeasureFacts f
@@ -4838,6 +4902,8 @@ def report (facts : Array Facts) : Except String Json := do
       ((roomAccessoryResult f).map Equipment.Finding.reason).getD reason
     else if f.rule.accessibleToiletKind.isSome && (status == conditionMet || status == conditionFailed) then
       ((accessibleToiletResult f).map Equipment.Finding.reason).getD reason
+    else if f.rule.accessibleBasinKind.isSome && (status == conditionMet || status == conditionFailed) then
+      ((accessibleBasinResult f).map Equipment.Finding.reason).getD reason
     else if f.rule.manufacturedDuctKind.isSome && (status == conditionMet || status == conditionFailed) then
       ((manufacturedDuctResult f).map Equipment.Finding.reason).getD reason
     else if f.rule.homeLightKind.isSome && (status == conditionMet || status == conditionFailed) then
@@ -4880,7 +4946,7 @@ def report (facts : Array Facts) : Except String Json := do
     let hideSurvey := (f.rule.boilerCheck || f.rule == Rule.elevatorPath || f.rule == Rule.elevatorAccess ||
       f.rule == Rule.elevatorDrains || f.rule.pipeCheck || f.rule.accessBase == Rule.applianceService || f.rule.elevation ||
       f.rule.pitCheck || f.rule.guardCheck || f.rule.hydrogenCheck || f.rule.recordCheck ||
-      f.rule.refrigerantKind.isSome || f.rule.ductKind.isSome || f.rule.residentialFanKind.isSome || f.rule.climateKind.isSome || f.rule.splitKind.isSome || f.rule.pipeInsulationKind.isSome || f.rule.rampKind.isSome || f.rule.elevatorPitKind.isSome || f.rule.adaDoorKind.isSome || f.rule.fixtureSettingKind.isSome || f.rule.liftDisconnectKind.isSome || f.rule.liftPowerKind.isSome || f.rule.energyRatingKind.isSome || f.rule.fenestrationKind.isSome || f.rule.supplementalHeatKind.isSome || f.rule.airBarrierKind.isSome || f.rule.simulationKind.isSome || f.rule.envelopeOpeningsKind.isSome || f.rule.insulationKind.isSome || f.rule.fixtureEfficiencyKind.isSome || f.rule.roomAccessoryKind.isSome || f.rule.accessibleToiletKind.isSome || f.rule.manufacturedDuctKind.isSome || f.rule.homeLightKind.isSome || f.rule.heatMeasureKind.isSome || f.rule.showerKind.isSome || f.rule.energyFormKind.isSome || f.rule.energyProjectKind.isSome || f.rule.lightingKind.isSome || f.rule.energySystemKind.isSome || f.rule.energyHVACKind.isSome || f.rule.garageKind.isSome || f.rule.repairCheck || f.rule.interfaceKind.isSome || f.rule.serviceAccess || f.rule.installationCheck || f.rule.locationCheck || f.rule.structureCheck || f.rule.equipmentCheck || f.rule.exitDevice || f.rule.lightRecord || f.rule.adaBay || f.rule.adaCountCheck) && (gate f).isSome
+      f.rule.refrigerantKind.isSome || f.rule.ductKind.isSome || f.rule.residentialFanKind.isSome || f.rule.climateKind.isSome || f.rule.splitKind.isSome || f.rule.pipeInsulationKind.isSome || f.rule.rampKind.isSome || f.rule.elevatorPitKind.isSome || f.rule.adaDoorKind.isSome || f.rule.fixtureSettingKind.isSome || f.rule.liftDisconnectKind.isSome || f.rule.liftPowerKind.isSome || f.rule.energyRatingKind.isSome || f.rule.fenestrationKind.isSome || f.rule.supplementalHeatKind.isSome || f.rule.airBarrierKind.isSome || f.rule.simulationKind.isSome || f.rule.envelopeOpeningsKind.isSome || f.rule.insulationKind.isSome || f.rule.fixtureEfficiencyKind.isSome || f.rule.roomAccessoryKind.isSome || f.rule.accessibleToiletKind.isSome || f.rule.accessibleBasinKind.isSome || f.rule.manufacturedDuctKind.isSome || f.rule.homeLightKind.isSome || f.rule.heatMeasureKind.isSome || f.rule.showerKind.isSome || f.rule.energyFormKind.isSome || f.rule.energyProjectKind.isSome || f.rule.lightingKind.isSome || f.rule.energySystemKind.isSome || f.rule.energyHVACKind.isSome || f.rule.garageKind.isSome || f.rule.repairCheck || f.rule.interfaceKind.isSome || f.rule.serviceAccess || f.rule.installationCheck || f.rule.locationCheck || f.rule.structureCheck || f.rule.equipmentCheck || f.rule.exitDevice || f.rule.lightRecord || f.rule.adaBay || f.rule.adaCountCheck) && (gate f).isSome
     let metadata := if hideSurvey || ((f.rule.protection || f.rule.loftCheck || f.rule.pdxFire || f.rule.grade || f.rule == Rule.escapeOpenings) && (gate f).isSome) ||
         (cleanoutStop f).isSome || (f.rule.limited && (specialSpaceStop f).isSome) ||
         (f.rule == Rule.dedicatedHeight && (dedicatedStop f).isSome) ||
@@ -5021,6 +5087,12 @@ def report (facts : Array Facts) : Except String Json := do
       | some k, some r =>
         if status == conditionMet || status == conditionFailed then
           metadata.setObjVal! "accessibleToilet" (AccessibleToilet.metrics k r)
+        else metadata
+      | _, _ => metadata
+    let metadata := match f.rule.accessibleBasinKind, f.accessibleBasinReview with
+      | some k, some r =>
+        if status == conditionMet || status == conditionFailed then
+          metadata.setObjVal! "accessibleBasin" (AccessibleBasin.metrics k r)
         else metadata
       | _, _ => metadata
     let metadata := match f.rule.manufacturedDuctKind, f.manufacturedDuctReview with
