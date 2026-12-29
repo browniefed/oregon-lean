@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "sha256": "c4d49fe035db004bb915ded4c23503702cbd6292adb7d74fe6f563dad172ceb6",
+  "coverageConfirmed": true,
+  "simpleEnergyReviews": {
+    "0000000000000000000021": {
+      "edition": "2025 OEESC",
+      "recordRef": "PRIVATE-BUILDING-21",
+      "source": "PRIVATE-SURVEY",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "areaBasisConfirmed": true,
+      "areaErrorMilliFt2": 0,
+      "storeysConfirmed": true,
+      "storeys": [
+        "0000000000000000000042",
+        "0000000000000000000043"
+      ]
+    },
+    "0000000000000000000048": {
+      "edition": "2025 OEESC",
+      "recordRef": "PRIVATE-BUILDING-48",
+      "source": "PRIVATE-SURVEY",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "areaBasisConfirmed": true,
+      "areaErrorMilliFt2": 0,
+      "storeysConfirmed": true,
+      "storeys": [
+        "0000000000000000000069",
+        "0000000000000000000070",
+        "0000000000000000000071"
+      ]
+    },
+    "0000000000000000000076": {
+      "edition": "2025 OEESC",
+      "recordRef": "PRIVATE-BUILDING-76",
+      "source": "PRIVATE-SURVEY",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "areaBasisConfirmed": true,
+      "areaErrorMilliFt2": 0,
+      "storeysConfirmed": true,
+      "storeys": [
+        "0000000000000000000097",
+        "0000000000000000000098"
+      ]
+    },
+    "0000000000000000000103": {
+      "edition": "2025 OEESC",
+      "recordRef": "PRIVATE-BUILDING-103",
+      "source": "PRIVATE-SURVEY",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "areaBasisConfirmed": true,
+      "areaErrorMilliFt2": 0,
+      "storeysConfirmed": true,
+      "storeys": [
+        "0000000000000000000112",
+        "0000000000000000000113"
+      ]
+    },
+    "0000000000000000000118": {
+      "edition": "2025 OEESC",
+      "recordRef": "PRIVATE-BUILDING-118",
+      "source": "PRIVATE-SURVEY",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "areaBasisConfirmed": true,
+      "areaErrorMilliFt2": 0,
+      "storeysConfirmed": true,
+      "storeys": [
+        "0000000000000000000127",
+        "0000000000000000000128",
+        "0000000000000000000129"
+      ]
+    },
+    "0000000000000000000134": {
+      "edition": "2025 OEESC",
+      "recordRef": "PRIVATE-BUILDING-134",
+      "source": "PRIVATE-SURVEY",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "areaBasisConfirmed": true,
+      "areaErrorMilliFt2": 0,
+      "storeysConfirmed": true,
+      "storeys": [
+        "0000000000000000000148",
+        "0000000000000000000149"
+      ]
+    },
+    "0000000000000000000154": {
+      "edition": "2025 OEESC",
+      "recordRef": "PRIVATE-BUILDING-154",
+      "source": "PRIVATE-SURVEY",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "areaBasisConfirmed": true,
+      "areaErrorMilliFt2": 0,
+      "storeysConfirmed": true,
+      "storeys": [
+        "0000000000000000000168",
+        "0000000000000000000169",
+        "0000000000000000000170"
+      ]
+    }
+  }
+}

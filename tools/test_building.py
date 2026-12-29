@@ -2025,10 +2025,10 @@ class Building(unittest.TestCase):
         entries = query(
             {"action": "buildingInventory", "discipline": "energy", "prefix": "Form "}
         )["locators"]
-        self.assertEqual(len(entries), 13)
-        self.assertEqual(len({r["sha256"] for r in entries}), 4)
+        self.assertEqual(len(entries), 22)
+        self.assertEqual(len({r["sha256"] for r in entries}), 7)
         self.assertTrue(all(r["gap"] and r["scope"] == "partial" for r in entries))
-        self.assertEqual(len({r["rules"][0] for r in entries}), 13)
+        self.assertEqual(len({r["rules"][0] for r in entries}), 22)
 
     def test_energy_project(self):
         from fractions import Fraction
@@ -7728,7 +7728,7 @@ class Building(unittest.TestCase):
             registry = [
                 row for row in csv.DictReader(f) if row["status"] == "experimental"
             ]
-        self.assertEqual(len(registry), 733)
+        self.assertEqual(len(registry), 742)
         self.assertEqual(set(ADVICE), {r["rule"] for r in registry})
         examples = [{"rule": row["rule"], "subject": "inventory"} for row in registry]
         result = query({"action": "building", "facts": examples})

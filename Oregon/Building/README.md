@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 733 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 742 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and [IFC examples for each registered check](#ifc-examples-by-rule). | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -187,8 +187,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-136 stored models with 149 manifests and 120 generated models. Each of the
-733 rules reaches at least one `conditionMet` or `conditionFailed`
+137 stored models with 150 manifests and 120 generated models. Each of the
+742 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad`, `liftPowerOpening`, `accessAffected`,
 `accessElevatorRequired` and `osscAssemblyPrimary`. For these triggers,
@@ -5407,3 +5407,31 @@ the measurement with `projectionConfirmed` and supply `errorUm` per face.
 The adapter supplies `spanUm` and `edgeUm` for `egressProjectionReview`.
 Independent conditions may require separate surveys. Review sloped rails,
 exceptions and minimum accessible width independently.
+
+### Simplified commercial energy worksheets
+
+[SimpleEnergy](SimpleEnergy.lean) screens selected conditions on the
+[Oregon worksheets](SOURCES.md#simplified-building-method).
+Select `envelope`, `hvac` or `lighting` and confirm the applicable
+checklist, project scope and exceptions. A worksheet eligibility failure
+calls for review of the chosen path. Passing these conditions does not
+establish that the entire method is available.
+
+The [IFC4 example](../../tools/fixtures/building/simple-energy.json)
+uses OregonSimpleEnergy on IfcBuilding and one GrossFloorArea quantity
+in Qto_BuildingBaseQuantities. Use square metres in project units.
+List all directly aggregated whole storeys in `storeys`, confirm the
+inventory with `storeysConfirmed` and the gross area with
+`areaBasisConfirmed`. Include `areaErrorMilliFt2` in thousandths of a
+square foot. Verify that model levels correspond to counted stories
+before using this adapter.
+
+The adapter computes `stories` and `grossMilliFt2`. The remaining
+measurements are reviewed occurrence properties with matching Error
+fields. Supply wall, vertical fenestration, roof and skylight areas in
+square millimetres, the lowest curb insulation rating in thousandths of
+R and the lighting use and total floor areas in thousandths of a square
+foot. Confirm the worksheet denominators separately in AreaBasisConfirmed.
+Use one qualifying use class, office, retail or school. Mixed or unusual
+uses need review. A trade-off calculation belongs outside this envelope
+worksheet.

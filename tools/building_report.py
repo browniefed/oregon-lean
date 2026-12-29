@@ -253,6 +253,15 @@ ADVICE = {
     "ofcProjectionBetween": "Relocate the suspended edge outside the restricted band or review the post layout.",
     "ofcProjectionHorizontal": "Reduce horizontal reach or move the obstruction away from the circulation path.",
     "ofcProjectionRail": "Reduce the rail projection and verify graspability and clear width.",
+    "simpleEnvelopeStories": "Verify the counted stories and select another envelope path if needed.",
+    "simpleEnvelopeGross": "Verify gross area and use another envelope path if needed.",
+    "simpleEnvelopeCurb": "Increase curb insulation or document an applicable exception.",
+    "simpleEnvelopeWindow": "Review the wall schedule and reduce glazing or select another method.",
+    "simpleEnvelopeSky": "Reduce skylight area or review an alternative path.",
+    "simpleHvacStories": "Verify the story count and review another HVAC path.",
+    "simpleHvacGross": "Verify gross area and review another HVAC path.",
+    "simpleLightingGross": "Verify gross area and select another lighting path if needed.",
+    "simpleLightingUse": "Confirm the use boundaries and review another lighting path.",
     "homeOutdoorSupport": "Provide a suitable foundation or pad. Verify grade clearance, support capacity and installation instructions.",
     "homeOutdoorAttachment": "Check the installed model and revision, then correct the support and fastening to match its installation instructions.",
     "hpwhInstructions": "Correct the drain installation against the instructions for the installed water heater.",
@@ -980,6 +989,15 @@ ISSUE = {
     "ofcProjectionBetween": "The suspended edge lies within the restricted band between widely spaced posts.",
     "ofcProjectionHorizontal": "The object projects too far into the path.",
     "ofcProjectionRail": "The handrail extends too far from the wall or guard.",
+    "simpleEnvelopeStories": "The building exceeds the envelope worksheet story limit.",
+    "simpleEnvelopeGross": "The gross area reaches or exceeds the envelope worksheet limit.",
+    "simpleEnvelopeCurb": "A curb lacks the required insulation.",
+    "simpleEnvelopeWindow": "The vertical fenestration share exceeds the worksheet limit.",
+    "simpleEnvelopeSky": "The skylight share exceeds the worksheet limit.",
+    "simpleHvacStories": "The building exceeds the HVAC worksheet story limit.",
+    "simpleHvacGross": "The gross area reaches or exceeds the HVAC worksheet limit.",
+    "simpleLightingGross": "The gross area reaches or exceeds the lighting worksheet limit.",
+    "simpleLightingUse": "The selected use has insufficient floor area for the lighting worksheet.",
     "homeOutdoorSupport": "The inspected outdoor equipment lacks a supporting foundation or pad.",
     "homeOutdoorAttachment": "The inspected installation lacks the required support or fastening.",
     "hpwhInstructions": "The general condensate installation differs from the reviewed instructions.",
@@ -2462,6 +2480,9 @@ def explain(finding, item, sources, facts):
     elif "egressProjection" in spec:
         result["why"] = finding["reason"]
         result.update(spec["egressProjection"])
+    elif "simpleEnergy" in spec:
+        result["why"] = finding["reason"]
+        result.update(spec["simpleEnergy"])
     elif rule in ("homeOutdoorSupport", "homeOutdoorAttachment"):
         result["why"] = finding["reason"]
     elif rule in (

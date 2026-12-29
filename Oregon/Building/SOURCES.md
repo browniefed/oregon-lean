@@ -687,3 +687,17 @@ The upper bound is exclusive for post overhang and inclusive for horizontal
 reach. The between-post spacing trigger is strict. Check the selected
 unit basis and applicable handrail provision with the authority. Record
 any unresolved exemption as `alternateOrException`.
+
+### Simplified building method
+
+The [BCD commercial energy page](https://www.oregon.gov/bcd/codes-stand/Pages/energy-commercial-compliance.aspx)
+links the [envelope](https://www.oregon.gov/bcd/codes-stand/Documents/oeesc-simple-building-envelope.pdf),
+[HVAC](https://www.oregon.gov/bcd/codes-stand/Documents/oeesc-simple-building-hvac.pdf)
+and [lighting](https://www.oregon.gov/bcd/codes-stand/Documents/oeesc-simple-building-lighting.pdf)
+worksheets alongside the 2025 OEESC. The forms omit the year in their
+titles. Confirm the exact form and code cycle before use. The
+[evidence register](../../audit/oeesc-project-evidence.csv) pins each PDF.
+Check HVAC system eligibility, lighting controls and power, envelope
+performance, required credits, amendments and exceptions separately.
+These are state worksheet checks. The underlying standard still needs
+independent verification.

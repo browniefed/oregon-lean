@@ -3886,6 +3886,46 @@ INSPECTION_PROFILES = {
             (),
         ),
     ],
+    "simpleEnergy": [
+        (
+            (
+                "IfcBuilding",
+            ),
+            "OregonSimpleEnergy",
+            (
+                "simpleEnvelopeStories",
+                "simpleEnvelopeGross",
+                "simpleEnvelopeCurb",
+                "simpleEnvelopeWindow",
+                "simpleEnvelopeSky",
+                "simpleHvacStories",
+                "simpleHvacGross",
+                "simpleLightingGross",
+                "simpleLightingUse",
+            ),
+            (
+                "ChecklistConfirmed",
+                "ProjectConfirmed",
+                "AlternateOrException",
+                "TradeOff",
+                "AreaBasisConfirmed",
+                "CurbsPresent",
+            ),
+            (
+                "Method",
+                "UseClass",
+            ),
+            (
+                "FloorMilliFt2",
+                "UseMilliFt2",
+                "MinimumCurbMilliR",
+                "VerticalMm2",
+                "WallMm2",
+                "SkylightMm2",
+                "RoofMm2",
+            ),
+        ),
+    ],
     "outdoorSupport": [
         (
             ("IfcCondenser", "IfcUnitaryEquipment", "IfcChiller"),
@@ -5022,6 +5062,16 @@ def profile_records(entries, products, confirmed, key):
                     from egress_projection_ifc import egress_projection
 
                 record.update(egress_projection(product, a, trace))
+            if key == "simpleEnergy":
+                if __package__:
+                    from .simple_energy_ifc import simple_energy
+                else:
+                    from simple_energy_ifc import simple_energy
+
+                method = record.get("method")
+                require(method in ("envelope", "lighting", "hvac"), "select the BCD checklist")
+                rules = tuple(rule for rule in rules if rule.startswith("simple" + method.title()))
+                record.update(simple_energy(product, a, trace))
             if key == "wiringSupport":
                 if __package__:
                     from .wiring_support_ifc import supports

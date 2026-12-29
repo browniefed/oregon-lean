@@ -880,6 +880,15 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | ofcProjectionBetween | 2025 OFC | Suspended object height between posts | determination |
 | ofcProjectionHorizontal | 2025 OFC | Horizontal intrusion into circulation | determination |
 | ofcProjectionRail | 2025 OFC | Handrail reach from a wall or guard | determination |
+| simpleEnvelopeStories | 2025 OEESC | Envelope worksheet story limit | determination |
+| simpleEnvelopeGross | 2025 OEESC | Envelope worksheet gross area | determination |
+| simpleEnvelopeCurb | 2025 OEESC | Minimum roof and skylight curb insulation | determination |
+| simpleEnvelopeWindow | 2025 OEESC | Vertical fenestration share | determination |
+| simpleEnvelopeSky | 2025 OEESC | Skylight area share | determination |
+| simpleHvacStories | 2025 OEESC | HVAC worksheet story limit | determination |
+| simpleHvacGross | 2025 OEESC | HVAC worksheet gross area | determination |
+| simpleLightingGross | 2025 OEESC | Lighting worksheet gross area | determination |
+| simpleLightingUse | 2025 OEESC | Lighting worksheet qualifying use share | determination |
 | homeOutdoorSupport | 2023 ORSC | Support for independent outdoor ground-supported equipment | determination |
 | homeOutdoorAttachment | 2023 ORSC | Attachment required by the manufacturer | determination |
 | hpwhInstructions | 2025 OMSC | Heat pump water heater drain installation instructions | determination |
