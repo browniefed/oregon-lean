@@ -303,6 +303,7 @@ heat-measures.2023.json,IfcUnitaryEquipment,USERDEFINED,OregonHeatMeasure,,heatM
 heat-measures.json,IfcBoiler,WATER,OregonHeatMeasure,,heatMeasureReviews,combustionMeasure26 gasMeasure26 gasWaterMeasure26
 heat-measures.json,IfcUnitaryEquipment,USERDEFINED,OregonHeatMeasure,,heatMeasureReviews,airMeasure26 applianceDepth combustionMeasure26 gasMeasure26 groundMeasure26 pumpWaterMeasure26
 heat-pump-drain.json,IfcUnitaryEquipment,USERDEFINED,OregonHeatPumpDrain,,heatPumpDrainReviews,applianceDepth hpwhCold hpwhDisposal hpwhFreeze hpwhInstructions hpwhOutlet
+home-aav.json,IfcValve,USERDEFINED,OregonHomeAAV,,homeAAVReviews,homeAAVAccess homeAAVConnection homeAAVElevation homeAAVGrouping homeAAVProhibited homeAAVRating homeAAVStack homeAAVStandards homeAAVWorkmanship
 home-access.json,IfcBoiler,WATER,OregonAccessReview,,accessReviews,homeRemoval homeUnderfloorPower
 home-light26.json,IfcBuilding,,OregonHomeLighting,,homeLightReviews,homeNotice26
 home-light26.json,IfcLightFixture,POINTSOURCE,OregonHomeLighting,,homeLightReviews,homeInterior26 homeManual26 homeVacancy26

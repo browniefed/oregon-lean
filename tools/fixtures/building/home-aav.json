@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "sha256": "ceff0a9bb43056336e3485560cce444e8203f99e08b4a8875fb1579fe2e8f0c4",
+  "coverageConfirmed": true,
+  "homeAAVReviews": {
+    "0000000000000000000032": {
+      "edition": "2026 OPSC",
+      "recordRef": "PRIVATE-HOME-32",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "host": "0000000000000000000027",
+      "hostConfirmed": true,
+      "datumsConfirmed": true,
+      "errorUm": 100,
+      "fixtures": [
+        {
+          "id": "0000000000000000000036",
+          "type": "WASHHANDBASIN"
+        },
+        {
+          "id": "0000000000000000000041",
+          "type": "WASHHANDBASIN"
+        },
+        {
+          "id": "0000000000000000000046",
+          "type": "WASHHANDBASIN"
+        }
+      ]
+    },
+    "0000000000000000000090": {
+      "edition": "2026 OPSC",
+      "recordRef": "PRIVATE-HOME-90",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "host": "0000000000000000000085",
+      "hostConfirmed": true,
+      "datumsConfirmed": true,
+      "errorUm": 100,
+      "fixtures": [
+        {
+          "id": "0000000000000000000094",
+          "type": "WASHHANDBASIN"
+        },
+        {
+          "id": "0000000000000000000099",
+          "type": "WASHHANDBASIN"
+        },
+        {
+          "id": "0000000000000000000104",
+          "type": "WASHHANDBASIN"
+        },
+        {
+          "id": "0000000000000000000109",
+          "type": "WASHHANDBASIN"
+        }
+      ]
+    }
+  }
+}

@@ -283,7 +283,7 @@ def interpretation_links(checks, sources, index, topics):
         r
         for r in checks
         if r["status"] == "experimental"
-        and r["provision"].startswith(("BCD interpretation ", "SAM 26-02 ", "SAM 17-01 "))
+        and r["provision"].startswith(("BCD interpretation ", "SAM 26-02 ", "SAM 17-01 ", "SAM 07-01 "))
     ]
     if not selected:
         return
@@ -304,6 +304,8 @@ def interpretation_links(checks, sources, index, topics):
             expected = f'BCD interpretation {doc["number"]} '
             if doc["id"] == 58 and doc["number"] == "15-02":
                 expected = "BCD interpretation 15-03 (index 15-02), "
+        elif doc["id"] == 13 and doc["number"] == "07-01":
+            expected = "SAM 07-01 "
         elif doc["id"] == 19 and doc["number"] == "17-01":
             expected = "SAM 17-01 "
         elif doc["id"] == 117 and doc["number"] == "2026-02":
@@ -312,7 +314,13 @@ def interpretation_links(checks, sources, index, topics):
             raise ValueError(f'Unverified alternate method for {r["rule"]}')
         # BCD indexes SAM 17-01 under Structural / OSSC. Its subject is
         # accessibility. Preserve the agency index and verify this one mapping.
-        if doc["id"] == 19:
+        if doc["id"] == 13:
+            matches = (
+                "plumbing" in doc["disciplines"]
+                and r["discipline"] == "plumbing"
+                and r["edition"] == "2026 OPSC" and page == "3"
+            )
+        elif doc["id"] == 19:
             matches = (
                 "structural" in doc["disciplines"]
                 and r["discipline"] == "accessibility"

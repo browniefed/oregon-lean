@@ -4220,6 +4220,57 @@ INSPECTION_PROFILES = {
             (),
         ),
     ],
+    "homeAAV": [
+        (
+            (
+                "IfcValve",
+            ),
+            "OregonHomeAAV",
+            (
+                "homeAAVWorkmanship",
+                "homeAAVGrouping",
+                "homeAAVRating",
+                "homeAAVElevation",
+                "homeAAVConnection",
+                "homeAAVAccess",
+                "homeAAVStack",
+                "homeAAVProhibited",
+                "homeAAVStandards",
+            ),
+            (
+                "SamChosen",
+                "SamConfirmed",
+                "AppealOrAlternate",
+                "AtMostThreeStoriesAboveGrade",
+                "SeparateEgress",
+                "Workmanlike",
+                "OtherOpscRequirementsMet",
+                "ApplicableStandardsMet",
+                "ManufacturerInstructionsFollowed",
+                "FixtureGroupConfirmed",
+                "RatedForVentSize",
+                "DevelopedLengthWithinLimit",
+                "InspectionAccess",
+                "MaintenanceAccess",
+                "RemovalAccess",
+                "SpaceVentilated",
+                "AirCanEnterValve",
+                "OutdoorStackVent",
+                "ServesSump",
+                "ServesChemicalWaste",
+                "ListedForApplication",
+                "StandardsEditionConfirmed",
+                "Nsf14Met",
+                "Asse1050Met",
+                "Asse1051Met",
+            ),
+            (
+                "DwellingType",
+                "WorkScope",
+            ),
+            (),
+        ),
+    ],
     "outdoorSupport": [
         (
             ("IfcCondenser", "IfcUnitaryEquipment", "IfcChiller"),
@@ -5429,6 +5480,13 @@ def profile_records(entries, products, confirmed, key):
                     from commercial_aav_ifc import commercial_aav
 
                 record.update(commercial_aav(product, a, trace))
+            if key == "homeAAV":
+                if __package__:
+                    from .home_aav_ifc import home_aav
+                else:
+                    from home_aav_ifc import home_aav
+
+                record.update(home_aav(product, a, trace))
             if key == "wiringSupport":
                 if __package__:
                     from .wiring_support_ifc import supports

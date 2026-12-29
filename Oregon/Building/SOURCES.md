@@ -773,3 +773,11 @@ hash and confirm applicability to the 2026 OPSC permit. The city cites
 both performance standards. Check the [ASSE application categories](https://asse-plumbing.org/standards/product-standards/)
 and confirm the required editions and treatment of a single applicable
 standard with Portland. The checker does not substitute a later edition.
+
+[BCD plumbing SAM 07-01](https://www.oregon.gov/bcd/codes-stand/Documents/sam-07-01-airadmittancevalves.pdf#page=3)
+is record 13 in the [agency index](../../audit/building-supplements.csv).
+Record 12 shares its number and covers child care. The residential valve
+checks use page 3 of the October 2026 revision. For item 10 verify the
+2009 editions of NSF 14 and either ASSE 1050 or ASSE 1051 for the
+application. Certification and product conformity are external evidence.
+Keep the Portland commercial determination separate.

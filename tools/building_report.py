@@ -309,6 +309,15 @@ ADVICE = {
     "commercialAAVListing": "Verify the product listing and confirm the listing agency.",
     "commercialAAVStandards": "Verify material, performance and testing evidence with the applicable editions.",
     "commercialAAVInstallation": "Check the waste service and relocate the valve outside any supply or return plenum.",
+    "homeAAVWorkmanship": "Verify workmanship, installation instructions, applicable standards and the other plumbing requirements.",
+    "homeAAVGrouping": "Recheck the served fixture count and keep multiple fixtures in one group on one level.",
+    "homeAAVRating": "Verify the valve rating against the connected vent size.",
+    "homeAAVElevation": "Raise the valve relative to the highest served fixture drain and verify both elevation datums.",
+    "homeAAVConnection": "Verify the allowable developed length for the connection and shorten the run if necessary.",
+    "homeAAVAccess": "Restore access for inspection, maintenance and removal and provide a ventilated location.",
+    "homeAAVStack": "Document a compliant stack vent open to outdoor air for every affected plumbing system.",
+    "homeAAVProhibited": "Review the waste source and relocate the valve outside supply and return plenums.",
+    "homeAAVStandards": "Verify the material standard and qualifying performance listing for this application.",
     "homeOutdoorSupport": "Provide a suitable foundation or pad. Verify grade clearance, support capacity and installation instructions.",
     "homeOutdoorAttachment": "Check the installed model and revision, then correct the support and fastening to match its installation instructions.",
     "hpwhInstructions": "Correct the drain installation against the instructions for the installed water heater.",
@@ -1092,6 +1101,15 @@ ISSUE = {
     "commercialAAVListing": "The product lacks a confirmed listing by a recognized agency.",
     "commercialAAVStandards": "The valve evidence fails a required standard or test.",
     "commercialAAVInstallation": "The installation uses an excluded service or plenum.",
+    "homeAAVWorkmanship": "The valve installation record identifies a workmanship or code issue.",
+    "homeAAVGrouping": "The reviewed set exceeds the fixture limit or fails the grouping criteria.",
+    "homeAAVRating": "The valve rating does not match the connected vent.",
+    "homeAAVElevation": "The valve is too low relative to a served drain.",
+    "homeAAVConnection": "The vent connection exceeds its reviewed length limit.",
+    "homeAAVAccess": "Service access or air entry is inadequate.",
+    "homeAAVStack": "The plumbing system lacks the required outdoor stack vent.",
+    "homeAAVProhibited": "The valve serves excluded waste or is located in a plenum.",
+    "homeAAVStandards": "The valve record fails the applicable material or performance requirement.",
     "homeOutdoorSupport": "The inspected outdoor equipment lacks a supporting foundation or pad.",
     "homeOutdoorAttachment": "The inspected installation lacks the required support or fastening.",
     "hpwhInstructions": "The general condensate installation differs from the reviewed instructions.",
@@ -2601,6 +2619,9 @@ def explain(finding, item, sources, facts):
     elif "commercialAAV" in spec:
         result["why"] = finding["reason"]
         result.update(spec["commercialAAV"])
+    elif "homeAAV" in spec:
+        result["why"] = finding["reason"]
+        result.update(spec["homeAAV"])
     elif rule in ("homeOutdoorSupport", "homeOutdoorAttachment"):
         result["why"] = finding["reason"]
     elif rule in (

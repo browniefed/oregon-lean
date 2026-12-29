@@ -950,6 +950,15 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | commercialAAVListing | 2026 OPSC | Portland commercial valve listing | determination |
 | commercialAAVStandards | 2026 OPSC | Portland commercial valve standards evidence | determination |
 | commercialAAVInstallation | 2026 OPSC | Portland commercial valve service and location | determination |
+| homeAAVWorkmanship | 2026 OPSC | Residential valve installation record | determination |
+| homeAAVGrouping | 2026 OPSC | Residential valve fixture group | determination |
+| homeAAVRating | 2026 OPSC | Residential valve vent sizing | determination |
+| homeAAVElevation | 2026 OPSC | Residential valve drain clearance | determination |
+| homeAAVConnection | 2026 OPSC | Residential valve developed length | determination |
+| homeAAVAccess | 2026 OPSC | Residential valve service access and air entry | determination |
+| homeAAVStack | 2026 OPSC | Residential valve system stack vent | determination |
+| homeAAVProhibited | 2026 OPSC | Residential valve service and location | determination |
+| homeAAVStandards | 2026 OPSC | Residential valve standards evidence | determination |
 | homeOutdoorSupport | 2023 ORSC | Support for independent outdoor ground-supported equipment | determination |
 | homeOutdoorAttachment | 2023 ORSC | Attachment required by the manufacturer | determination |
 | hpwhInstructions | 2025 OMSC | Heat pump water heater drain installation instructions | determination |

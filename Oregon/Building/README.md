@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 789 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 798 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and [IFC examples for each registered check](#ifc-examples-by-rule). | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -198,8 +198,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-146 stored models with 159 manifests and 120 generated models. Each of the
-789 rules reaches at least one `conditionMet` or `conditionFailed`
+147 stored models with 160 manifests and 120 generated models. Each of the
+798 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad`, `liftPowerOpening`, `accessAffected`,
 `accessElevatorRequired` and `osscAssemblyPrimary`. For these triggers,
@@ -5694,3 +5694,29 @@ confirmed listing requires independent evidence. The public report omits
 free-text agency and application strings. Explicit failure of the applicable
 standard is distinct from missing documentation. Check other OPSC,
 manufacturer and access requirements independently.
+
+### Residential air admittance valves
+
+[HomeAAV](HomeAAV.lean) screens nine conditions under the plumbing
+[SAM 07-01](https://www.oregon.gov/bcd/codes-stand/Documents/sam-07-01-airadmittancevalves.pdf#page=3)
+when the applicant selects the method on a confirmed 2026 OPSC project.
+Items 1 and 2 share an installation review. Confirm the dwelling category,
+story limit, egress, type of work and permit evidence. Accessory structures
+and separate appeals need individual review.
+
+Use [homeAAVReviews](../../tools/fixtures/building/home-aav.json) with a
+valve and host classified as above and an OregonHomeAAV property set.
+List every served IfcSanitaryTerminal by GlobalId and PredefinedType in
+`fixtures`. Each valve-to-terminal IfcRelConnectsElements must be named
+AAVServes. The extractor reconciles all links with this list. It compares
+the fixtures' storeys within a single building. The plumbing group within
+the dwelling needs separate confirmation.
+
+Only affirm `datumsConfirmed` when the placement origins represent the
+valve and drain datums. Supply the survey error per datum as `errorUm`.
+The least rise governs. Its interval includes allowance for both datums,
+model precision and rounding. Resolve the difference between the printed
+units by review if the interval cannot establish agreement. Capacity,
+developed length, access, outside venting, waste service and performance
+listings require independent evidence. In particular, fixture positions
+alone cannot establish how the vent is routed.
