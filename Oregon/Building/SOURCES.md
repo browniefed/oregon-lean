@@ -33,6 +33,17 @@ the [OSSC errata](https://www.oregon.gov/bcd/codes-stand/Documents/25ossc-errata
 before selecting editions for existing buildings. Record the title, edition,
 printing or revision date, source, and scope of authorized use alongside each file.
 
+## Local structural options
+
+The [2025 OSSC Appendix Q sheet](https://www.oregon.gov/bcd/codes-stand/Documents/25ossc-appq.pdf)
+covers the single exit stair option for Group R-2. Query `buildingInventory`
+with `discipline` set to `structural` and `prefix` set to `Q101`.
+All 16 sheet locations carry `local-election` status. Verify the municipal
+adoption instrument and local fire service approval before applying this
+appendix. The index makes no determination for Portland or another city.
+Run `python tools/ossc_appendix_q.py path/to/25ossc-appq.pdf` to verify
+the sheet and regenerate the locations in memory.
+
 ## Boiler and elevator sources
 
 The [specialty standards list](../../audit/building-specialty-standards.csv)

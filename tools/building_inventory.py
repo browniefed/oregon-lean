@@ -15,6 +15,7 @@ if __package__:
         opsc_locators,
         orsc_energy_locators,
         orsc_summary_locators,
+        ossc_appendix_q,
         specialty_locators,
     )
 else:
@@ -23,6 +24,7 @@ else:
     import opsc_locators
     import orsc_energy_locators
     import orsc_summary_locators
+    import ossc_appendix_q
     import specialty_locators
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -432,6 +434,8 @@ def inventory(request):
     specialty_locators.catalog(
         selected, records("OctoberRules", "077"), sources, index, topics, checks
     )
+    if "structural" in selected:
+        ossc_appendix_q.catalog(sources, index, topics)
     if "manufactured" in selected:
         manufactured_chapters(checks, sources, index, topics)
     for r in records("BuildingStandards", "000"):
