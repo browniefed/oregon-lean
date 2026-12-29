@@ -1221,3 +1221,22 @@ boundary to review. The vertical gap check requires the reviewer to
 verify the permitted extent of any module or rack intrusion and its
 reference to the valley low point. It checks only the clearance
 above the roof. Use one documented unit basis for the valley survey.
+
+### PV firefighter access sources
+
+The [2023 ORSC summary, pages 76–77](https://www.oregon.gov/bcd/codes-stand/Documents/23orsc-summaryofamendments.pdf#page=76)
+provides R324.6.8.1 through R324.6.8.4.2. The [June 2023 BCD technical
+bulletin](https://www.oregon.gov/bcd/codes-stand/Documents/techb-solarpv-pathways.pdf)
+clarifies adjacent roof planes and the common attic boundary. Its examples
+aid interpretation. Check the permit edition and site separately.
+
+The [IFC survey](README.md#rooftop-pv-firefighter-access) excludes
+integrated solar shingles from the solar roof plane classification.
+Confirm the accessory use and separation from all habitable structures.
+Route disputed occupancy, townhouse grouping and R324.6.9 approvals to
+review. Treat the array area and linear dimensions as independently
+verified inputs. Only the quarter-share comparison uses plan area
+automatically. A valley distance equal to the exclusion boundary and
+raceway crossings on a low-slope roof without a flat-roof determination
+require review. Confirm whether the proposed measurement and intermediate
+path arrangement are acceptable to the authority.

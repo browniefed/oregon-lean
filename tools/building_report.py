@@ -630,6 +630,22 @@ ADVICE = {
     "pvLocationDrainage": "Restore drainage paths and verify runoff across the roof.",
     "pvLocationValleySupports": "Move supports and penetrations beyond the restricted strip on both sides of the valley.",
     "pvLocationValleyHeight": "Raise or relocate the affected module or rack and recheck the permitted extension.",
+    "pvPathSides": "Provide sufficient unobstructed width on three eligible sides or verify an applicable exception.",
+    "pvPathSupport": "Relocate the path over verified support or obtain an approved structural revision.",
+    "pvPathBottom": "Relocate the path away from the lower edge and recheck the available sides.",
+    "pvPathRidge": "Move the array to preserve clear access along both sides of each horizontal ridge.",
+    "pvPathTraverse": "Provide a supported clear route from ridge to eave and verify its minimum width.",
+    "pvPathIntermediate": "Separate the array sections with adequately wide intermediate paths.",
+    "pvPathSpacing": "Add intermediate routes to break up long runs including offset modules.",
+    "pvPathBlocks": "Divide the oversized section with an additional intermediate route.",
+    "pvPathCutouts": "Provide a cutout beside each intermediate path and verify coverage.",
+    "pvPathReach": "Add or redistribute adjacent cutouts to cover the full route.",
+    "pvPathValley": "Relocate the affected path clear of the valley low point.",
+    "pvPathDisconnect": "Move the disconnect clear of the required route and verify electrical access.",
+    "pvPathJunction": "Relocate the junction box outside the reviewed routes.",
+    "pvPathCombiner": "Relocate the combiner box clear of all required paths.",
+    "pvPathGutters": "Reroute the electrical gutter outside the required paths.",
+    "pvPathRaceways": "Reroute raceways outside required paths or verify appropriate bridges on a flat roof.",
     "homeOutdoorSupport": "Provide a suitable foundation or pad. Verify grade clearance, support capacity and installation instructions.",
     "homeOutdoorAttachment": "Check the installed model and revision, then correct the support and fastening to match its installation instructions.",
     "hpwhInstructions": "Correct the drain installation against the instructions for the installed water heater.",
@@ -1734,6 +1750,22 @@ ISSUE = {
     "pvLocationDrainage": "The PV installation obstructs drainage.",
     "pvLocationValleySupports": "A vertical support or penetration enters the valley exclusion zone.",
     "pvLocationValleyHeight": "The verified valley extension lacks clearance above the roof.",
+    "pvPathSides": "Fewer than three eligible sides provide the required width.",
+    "pvPathSupport": "A required pathway lacks structural support.",
+    "pvPathBottom": "A steep roof uses its lower edge as a pathway.",
+    "pvPathRidge": "A ridge side lacks the required clear width.",
+    "pvPathTraverse": "The selected reduced layout lacks sufficient ridge to eave access.",
+    "pvPathIntermediate": "An intermediate route lacks clear width.",
+    "pvPathSpacing": "An uninterrupted array run exceeds the spacing limit.",
+    "pvPathBlocks": "A continuous array section exceeds the area limit.",
+    "pvPathCutouts": "An intermediate path has no adjacent cutout.",
+    "pvPathReach": "Part of an intermediate path is too far from a cutout.",
+    "pvPathValley": "A pathway enters the restricted valley strip.",
+    "pvPathDisconnect": "A disconnect occupies a required access route.",
+    "pvPathJunction": "A junction box occupies a required route.",
+    "pvPathCombiner": "A combiner box occupies a required route.",
+    "pvPathGutters": "An electrical gutter occupies a required route.",
+    "pvPathRaceways": "A raceway crossing conflicts with the reviewed roof condition.",
     "homeOutdoorSupport": "The inspected outdoor equipment lacks a supporting foundation or pad.",
     "homeOutdoorAttachment": "The inspected installation lacks the required support or fastening.",
     "hpwhInstructions": "The general condensate installation differs from the reviewed instructions.",
@@ -3420,6 +3452,9 @@ def explain(finding, item, sources, facts):
     elif "pvLocation" in spec:
         result["why"] = finding["reason"]
         result.update(spec["pvLocation"])
+    elif "pvPath" in spec:
+        result["why"] = finding["reason"]
+        result.update(spec["pvPath"])
     elif rule in ("homeOutdoorSupport", "homeOutdoorAttachment"):
         result["why"] = finding["reason"]
     elif rule in (

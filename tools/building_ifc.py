@@ -5882,6 +5882,72 @@ INSPECTION_PROFILES = {
             ),
         ),
     ],
+    "pvPath": [
+        (
+            (
+                "IfcSolarDevice",
+            ),
+            "OregonPvPath",
+            (
+                "pvPathSides",
+                "pvPathSupport",
+                "pvPathBottom",
+                "pvPathRidge",
+                "pvPathTraverse",
+                "pvPathIntermediate",
+                "pvPathSpacing",
+                "pvPathBlocks",
+                "pvPathCutouts",
+                "pvPathReach",
+                "pvPathValley",
+                "pvPathDisconnect",
+                "pvPathJunction",
+                "pvPathCombiner",
+                "pvPathGutters",
+                "pvPathRaceways",
+            ),
+            (
+                "SolarRoofPlane",
+                "OtherException",
+                "TownhouseGrouping",
+                "NonhabitableAccessory",
+                "TwoHourSeparation",
+                "DimensionsVerified",
+                "CommonAtticVerified",
+                "Steep",
+                "IntersectingClearPlane",
+                "ReducedClaimed",
+                "Supported",
+                "BottomUsed",
+                "HorizontalRidge",
+                "CutoutsAdjacent",
+                "ValleyPresent",
+                "DisconnectClear",
+                "JunctionClear",
+                "CombinerClear",
+                "GuttersClear",
+                "RacewayCrossing",
+                "FlatRoof",
+                "Bridged",
+            ),
+            (
+                "Basis",
+            ),
+            (
+                "SeparationUm",
+                "ArrayAreaMm2",
+                "LongestUm",
+                "ThirdSideUm",
+                "RidgeMinimumUm",
+                "TraverseUm",
+                "IntermediateWidthUm",
+                "LongestBlockUm",
+                "LargestBlockMm2",
+                "FarthestCutoutUm",
+                "ValleyDistanceUm",
+            ),
+        ),
+    ],
     "outdoorSupport": [
         (
             ("IfcCondenser", "IfcUnitaryEquipment", "IfcChiller"),
@@ -7314,6 +7380,13 @@ def profile_records(entries, products, confirmed, key, surveyed_boxes=None):
                     from pv_location_ifc import pv_location
 
                 record.update(pv_location(product, a, trace))
+            if key == "pvPath":
+                if __package__:
+                    from .pv_path_ifc import pv_path
+                else:
+                    from pv_path_ifc import pv_path
+
+                record.update(pv_path(product, a, trace))
             if key == "solarReady":
                 if __package__:
                     from .solar_ready_ifc import solar_ready

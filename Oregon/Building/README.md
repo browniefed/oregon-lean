@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 1110 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 1126 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and [IFC examples for each registered check](#ifc-examples-by-rule). | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -198,8 +198,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-194 stored models with 207 manifests and 120 generated models. Each of the
-1110 rules reaches at least one `conditionMet` or `conditionFailed`
+195 stored models with 208 manifests and 120 generated models. Each of the
+1126 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad`, `liftPowerOpening`, `accessAffected`,
 `accessElevatorRequired` and `osscAssemblyPrimary`. For these triggers,
@@ -6843,3 +6843,36 @@ valleys and the other [siting criteria](SOURCES.md#rooftop-pv-siting-sources)
 independently. Supply the closest support or penetration distance on
 either side of each valley and the smallest verified vertical gap under
 an allowed extension. Use the worst case across the surveyed roof.
+
+### Rooftop PV firefighter access
+
+The [pathway manifest](../../tools/fixtures/building/pv-path.json)
+links one IfcSolarDevice SOLARPANEL to two IfcBuildingElementProxy
+USERDEFINED plan projections in a PvPath group. The ArrayPlan and
+RoofPlan rectangles must accurately represent the single array and the
+whole relevant roof over a common attic. An enclosing rectangle around
+an irregular footprint can give the wrong area. Confirm both projections
+and supply `dimensionErrorUm` for each plan extent. Use a separate review
+for mixed arrays, divided attics, grouping or unverified geometry.
+
+- OregonPvPath records the reviewed measurement basis. ArrayAreaMm2
+  and LongestUm are the applicable array size measurements, including
+  offsets and angled work. Never substitute projected area automatically.
+  Set Steep only for a slope greater than two in twelve. Claim a reduced
+  route only after confirming an intersecting adjacent plane free of PV.
+  For this route Lean compares four times the array projection with the
+  roof projection using interval bounds. Uncertain eligibility or area
+  share requires review.
+- ThirdSideUm is the third widest continuous clear side measured to
+  any part of the array. Count a missing side as zero only after a
+  complete survey. Exclude the bottom edge of a steep plane. Record
+  the minimum on both sides of every horizontal ridge and the clear
+  ridge-to-eave width separately. Review support throughout the paths.
+- Record the narrowest intermediate path, the largest uninterrupted
+  span and area, and the farthest distance from a path point to an
+  adjacent cutout. Verify the nearest valley, electrical enclosures,
+  gutters and raceways across all required paths. Use explicit field
+  determinations for bridges and roof classification.
+- The [pathway rules](SOURCES.md#pv-firefighter-access-sources) report
+  each condition for the selected route. The model does not determine
+  official waivers, inspect structural support or find every path.

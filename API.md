@@ -1337,6 +1337,22 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | pvLocationDrainage | 2023 ORSC | PV obstruction of roof drainage | determination |
 | pvLocationValleySupports | 2023 ORSC | PV supports and penetrations near valleys | determination |
 | pvLocationValleyHeight | 2023 ORSC | Vertical clearance under PV at a valley | determination |
+| pvPathSides | 2023 ORSC | Ordinary PV perimeter pathway width on three sides | determination |
+| pvPathSupport | 2023 ORSC | PV firefighter pathway structural support | determination |
+| pvPathBottom | 2023 ORSC | Steep PV roof lower edge restriction | determination |
+| pvPathRidge | 2023 ORSC | Reduced PV access along both ridge sides | determination |
+| pvPathTraverse | 2023 ORSC | PV ridge to eave route above quarter coverage | determination |
+| pvPathIntermediate | 2023 ORSC | PV intermediate pathway width | determination |
+| pvPathSpacing | 2023 ORSC | Maximum continuous PV array span between paths | determination |
+| pvPathBlocks | 2023 ORSC | Maximum uninterrupted PV array area | determination |
+| pvPathCutouts | 2023 ORSC | Adjacent cutouts for PV intermediate paths | determination |
+| pvPathReach | 2023 ORSC | Maximum PV path distance to a cutout | determination |
+| pvPathValley | 2023 ORSC | PV pathway separation from roof valleys | determination |
+| pvPathDisconnect | 2023 ORSC | PV disconnect location outside access routes | determination |
+| pvPathJunction | 2023 ORSC | PV junction box location outside access routes | determination |
+| pvPathCombiner | 2023 ORSC | PV combiner location outside access routes | determination |
+| pvPathGutters | 2023 ORSC | PV electrical gutter location outside access routes | determination |
+| pvPathRaceways | 2023 ORSC | PV raceways on required paths | determination |
 | homeOutdoorSupport | 2023 ORSC | Support for independent outdoor ground-supported equipment | determination |
 | homeOutdoorAttachment | 2023 ORSC | Attachment required by the manufacturer | determination |
 | hpwhInstructions | 2025 OMSC | Heat pump water heater drain installation instructions | determination |
