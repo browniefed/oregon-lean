@@ -78,3 +78,78 @@ class IntakeCache(unittest.TestCase):
         self.path.symlink_to(self.pdf)
         with self.assertRaises(ValueError):
             extract_pdf(self.pdf, self.root)
+
+    def test_parse_error_is_private(self):
+        import contextlib
+        import io
+
+        import fitz
+
+        broken = self.root / "PRIVATE_stream.pdf"
+        with fitz.open(self.pdf) as book:
+            page = book[0]
+            xref = page.get_contents()[0]
+            book.update_stream(xref, b"BT PRIVATE_OP_TOKEN (PRIVATE_BODY) Tj ET")
+            book.save(broken)
+        before = set(self.root.iterdir())
+        err = io.StringIO()
+        display = fitz.TOOLS.mupdf_display_errors()
+        with contextlib.redirect_stderr(err), self.assertRaises(ValueError) as failure:
+            extract_pdf(broken, self.root)
+        self.assertNotIn("PRIVATE", err.getvalue() + str(failure.exception))
+        self.assertEqual(fitz.TOOLS.mupdf_display_errors(), display)
+        self.assertFalse(fitz.TOOLS.mupdf_warnings())
+        self.assertEqual(before, set(self.root.iterdir()))
+        self.assertEqual(
+            extract_pdf(self.pdf, self.root)["status"], "already extracted"
+        )
+
+    def test_repaired_and_encrypted(self):
+        import fitz
+
+        bad = self.root / "PRIVATE_xref.pdf"
+        bad.write_bytes(self.pdf.read_bytes()[:-120])
+        protected = self.root / "PRIVATE_protected.pdf"
+        with fitz.open(self.pdf) as book:
+            book.save(
+                protected,
+                encryption=fitz.PDF_ENCRYPT_AES_256,
+                owner_pw="fixture",
+                permissions=fitz.PDF_PERM_COPY,
+            )
+        for path in (bad, protected):
+            with self.assertRaises(ValueError):
+                extract_pdf(path, self.root)
+        self.assertEqual(list(self.root.glob("*.jsonl")), [self.path])
+
+    def test_cli_privacy(self):
+        import contextlib
+        import io
+        from unittest.mock import patch
+
+        import building_intake
+
+        inbox = self.root / "inbox"
+        inbox.mkdir()
+        (inbox / "PRIVATE_1.pdf").write_bytes(self.pdf.read_bytes())
+        (inbox / "PRIVATE_2.pdf").write_bytes(b"PRIVATE")
+        with patch.object(building_intake, "HOME", self.root):
+            out = io.StringIO()
+            err = io.StringIO()
+            with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+                self.assertEqual(building_intake.main([]), 1)
+            self.assertNotIn("PRIVATE", out.getvalue() + err.getvalue())
+            self.assertNotIn(str(self.root), out.getvalue() + err.getvalue())
+            reports = json.loads(out.getvalue())
+            self.assertEqual([r["item"] for r in reports], [1, 2])
+            self.assertEqual([r["status"] for r in reports], ["extracted", "review"])
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                self.assertEqual(building_intake.main(["--show-filenames"]), 1)
+            self.assertEqual(json.loads(out.getvalue())[1]["file"], "PRIVATE_2.pdf")
+            self.assertNotIn(str(self.root), out.getvalue())
+
+    def test_non_ascii_receipt(self):
+        self.receipt.write_bytes(b"PRIVATE\xff")
+        with self.assertRaisesRegex(ValueError, "Invalid extraction receipt"):
+            locate(self.root, self.source, ["306.1"])

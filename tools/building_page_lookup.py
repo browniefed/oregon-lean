@@ -60,9 +60,12 @@ def scan(folder, source, expected_output, visit):
         expected_output is not None and not HASH.fullmatch(expected_output)
     ):
         raise ValueError("Use lowercase SHA-256 identifiers")
+    if folder.is_symlink() or not folder.is_dir():
+        raise ValueError("Expected a local extraction directory")
     path = folder / (source + ".jsonl")
     if path.is_symlink() or not path.is_file():
         raise ValueError("No regular extraction for this source")
+    supplied = expected_output is not None
     saved = saved_digest(path)
     if saved is not None:
         if expected_output is not None and expected_output != saved:
@@ -74,6 +77,13 @@ def scan(folder, source, expected_output, visit):
         "status": "reviewOnly",
         "sourceSha256": source,
         "outputSha256": output_hash,
+        "digestChecks": (["localReceipt"] if saved is not None else [])
+        + (["suppliedDigest"] if supplied else []),
+        "integrityWarning": (
+            "Page order checked only. Without a prior digest, trailing page loss or edits may go undetected."
+            if expected_output is None
+            else None
+        ),
         "pages": count,
         "sparsePages": sparse,
     }

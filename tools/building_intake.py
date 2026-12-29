@@ -1,5 +1,6 @@
 """Extract locally authorized PDFs to private, hash-addressed page records."""
 
+import argparse
 import hashlib
 import json
 import os
@@ -8,6 +9,10 @@ import tempfile
 from pathlib import Path
 
 HOME = Path(__file__).resolve().parents[1] / ".sources/building-intake"
+
+
+class IntakeReview(ValueError):
+    """Fixed messages safe to display without a parser diagnostic or path."""
 
 
 def digest(path):
@@ -22,15 +27,30 @@ def saved_digest(target):
     """The local receipt detects accidental changes, not source authenticity."""
     receipt = target.with_suffix(".sha256")
     if receipt.is_symlink():
-        raise ValueError("Expected a regular extraction receipt")
+        raise IntakeReview("Expected a regular extraction receipt")
     if not receipt.exists():
         return None
     if not receipt.is_file() or receipt.stat().st_size > 66:
-        raise ValueError("Invalid extraction receipt")
-    value = receipt.read_text(encoding="ascii").strip()
+        raise IntakeReview("Invalid extraction receipt")
+    try:
+        value = receipt.read_text(encoding="ascii").strip()
+    except UnicodeError:
+        raise IntakeReview("Invalid extraction receipt") from None
     if not re.fullmatch("[a-f0-9]{64}", value):
-        raise ValueError("Invalid extraction receipt")
+        raise IntakeReview("Invalid extraction receipt")
     return value
+
+
+def _unique_fields(pairs):
+    """A repeated page number or text field could hide conflicting evidence."""
+    record = dict(pairs)
+    if len(record) != len(pairs):
+        raise IntakeReview("Duplicate extraction field")
+    return record
+
+
+def _sparse(texts):
+    return sum(len("".join(text.split())) for text in texts) < 80
 
 
 def check_pages(path, source, expected_output, visit=None):
@@ -42,9 +62,9 @@ def check_pages(path, source, expected_output, visit=None):
         for count, raw in enumerate(stream, 1):
             digest.update(raw)
             try:
-                row = json.loads(raw)
-            except (ValueError, UnicodeError) as err:
-                raise ValueError("Invalid extraction page") from err
+                row = json.loads(raw, object_pairs_hook=_unique_fields)
+            except (ValueError, RecursionError):
+                raise IntakeReview("Invalid extraction page") from None
             if (
                 not isinstance(row, dict)
                 or row.get("sourceSha256") != source
@@ -56,16 +76,16 @@ def check_pages(path, source, expected_output, visit=None):
                     for b in row["blocks"]
                 )
             ):
-                raise ValueError("Check page order, source hash and block format")
+                raise IntakeReview("Check page order, source hash and block format")
             blocks = [b["text"] for b in row["blocks"]]
-            if sum(len(t.strip()) for t in blocks) < 80:
+            if _sparse(blocks):
                 sparse.append(count)
             if visit is not None:
                 visit(count, blocks)
     if not count or (
         expected_output is not None and digest.hexdigest() != expected_output
     ):
-        raise ValueError("Empty extraction or changed extraction digest")
+        raise IntakeReview("Empty extraction or changed extraction digest")
     return digest.hexdigest(), count, sparse
 
 
@@ -76,7 +96,7 @@ def page_records(book, source_hash, sparse):
             for b in page.get_text("blocks")
             if b[6] == 0
         ]
-        if sum(len(b["text"].strip()) for b in blocks) < 80:
+        if _sparse(b["text"] for b in blocks):
             sparse.append(n)
         row = {
             "sourceSha256": source_hash,
@@ -88,34 +108,57 @@ def page_records(book, source_hash, sparse):
 
 
 def extract_pdf(path, out):
+    """Run serially. MuPDF's diagnostic switches are process-wide."""
+    import fitz
+
+    controls = fitz.TOOLS
+    errors = controls.mupdf_display_errors()
+    warnings = controls.mupdf_display_warnings()
+    try:
+        controls.mupdf_display_errors(False)
+        controls.mupdf_display_warnings(False)
+        controls.mupdf_warnings()  # Flush delayed repeats and clear the queue.
+        return _extract_pdf(path, out)
+    except (RuntimeError, OSError):
+        raise IntakeReview("Check the PDF and local extraction files") from None
+    finally:
+        controls.mupdf_warnings()  # Flush delayed repeats and clear the queue.
+        controls.mupdf_display_errors(errors)
+        controls.mupdf_display_warnings(warnings)
+
+
+def _extract_pdf(path, out):
     import fitz
 
     if path.is_symlink() or not path.is_file():
-        raise ValueError("Expected a regular local PDF")
+        raise IntakeReview("Expected a regular local PDF")
     if out.is_symlink() or not out.is_dir():
-        raise ValueError("Expected a local extraction directory")
+        raise IntakeReview("Expected a local extraction directory")
     source_hash = digest(path)
     target = out / (source_hash + ".jsonl")
     if target.is_symlink() or (target.exists() and not target.is_file()):
-        raise ValueError("Expected a regular extraction")
+        raise IntakeReview("Expected a regular extraction")
     existing = target.is_file()
     expected = saved_digest(target)
     with fitz.open(path) as book:
         if (
             not book.is_pdf
             or book.needs_pass
+            or book.metadata.get("encryption")
             or not book.permissions & fitz.PDF_PERM_COPY
         ):
-            raise ValueError("Requires an unencrypted PDF permitting extraction")
+            raise IntakeReview("Requires an unencrypted PDF permitting extraction")
         if not len(book):
-            raise ValueError("No pages")
+            raise IntakeReview("No pages")
+        if book.is_repaired or fitz.TOOLS.mupdf_warnings():
+            raise IntakeReview("Review the PDF structure before extraction")
         sparse = []
         if existing and expected is not None:
             output_hash, count, sparse = check_pages(target, source_hash, expected)
             if digest(path) != source_hash:
-                raise ValueError("File changed during validation")
+                raise IntakeReview("File changed during validation")
             if count != len(book):
-                raise ValueError("Cached extraction page count differs from PDF")
+                raise IntakeReview("Cached extraction page count differs from PDF")
         else:
             # On older caches, compare a fresh extraction in memory one page
             # at a time. Never overwrite a potentially edited or damaged copy.
@@ -129,16 +172,20 @@ def extract_pdf(path, out):
                         output.update(raw)
                         if existing:
                             if stream.readline() != raw:
-                                raise ValueError("Cached extraction differs from PDF")
+                                raise IntakeReview("Cached extraction differs from PDF")
                         else:
                             stream.write(raw)
                     if existing and stream.read(1):
-                        raise ValueError("Extra data in cached extraction")
+                        raise IntakeReview("Extra data in cached extraction")
                 output_hash = output.hexdigest()
                 if expected is not None and output_hash != expected:
-                    raise ValueError("PDF extraction differs from retained receipt")
+                    raise IntakeReview("PDF extraction differs from retained receipt")
                 if digest(path) != source_hash:
-                    raise ValueError("File changed during extraction")
+                    raise IntakeReview("File changed during extraction")
+                if book.is_repaired or fitz.TOOLS.mupdf_warnings():
+                    raise IntakeReview(
+                        "Review PDF parsing warnings before using these pages"
+                    )
                 if not existing:
                     # Publish complete files without overwriting a concurrent intake.
                     os.link(pending, target)
@@ -156,22 +203,43 @@ def extract_pdf(path, out):
         }
 
 
-def main():
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--show-filenames",
+        action="store_true",
+        help="include private filenames in local output",
+    )
+    args = parser.parse_args(argv)
     inbox = HOME / "inbox"
     out = HOME / "extracted"
-    for directory in (inbox, out):
-        directory.mkdir(parents=True, exist_ok=True, mode=0o700)
+    try:
+        for directory in (HOME, inbox, out):
+            if directory.is_symlink():
+                raise ValueError
+            directory.mkdir(parents=True, exist_ok=True, mode=0o700)
+        paths = sorted(inbox.iterdir())
+    except (OSError, ValueError):
+        parser.error("Check the local intake directories and their permissions")
     failed = False
     results = []
-    for path in sorted(inbox.iterdir()):
+    for path in paths:
         if path.suffix.lower() != ".pdf" or path.name.startswith((".", "_")):
             continue
         try:
             result = extract_pdf(path, out)
-        except (ValueError, RuntimeError, OSError) as exc:
-            result = {"status": "review", "problem": str(exc)}
+        except IntakeReview as problem:
+            result = {"status": "review", "problem": str(problem)}
             failed = True
-        results.append({"file": path.name, **result})
+        except (ValueError, RuntimeError, OSError):
+            result = {
+                "status": "review",
+                "problem": "Check PDF integrity, extraction rights and local cache",
+            }
+            failed = True
+        if args.show_filenames:
+            result["file"] = path.name
+        results.append({"item": len(results) + 1, **result})
     print(json.dumps(results, indent=2))
     return int(failed)
 

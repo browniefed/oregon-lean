@@ -44,6 +44,8 @@ class PageLookup(unittest.TestCase):
         }
         h = hashlib.sha256(self.path.read_bytes()).hexdigest()
         result = locate(self.root, self.source, list(expected), h)
+        self.assertEqual(result["digestChecks"], ["suppliedDigest"])
+        self.assertIsNone(result["integrityWarning"])
         self.assertEqual(result["status"], "reviewOnly")
         self.assertEqual(result["candidatePages"], expected)
         self.assertEqual(result["sparsePages"], [1, 2, 3, 4])
@@ -123,3 +125,36 @@ class PageLookup(unittest.TestCase):
         self.path.symlink_to(other)
         with self.assertRaises(ValueError):
             locate(self.root, self.source, ["306.1"])
+
+    def test_ambiguous_page_records(self):
+        raw = self.path.read_bytes()
+        for before, after in [
+            (b'"pdfPage": 1', b'"pdfPage": 2, "pdfPage": 1'),
+            (b'"text":', b'"text":"PRIVATE", "text":'),
+        ]:
+            self.path.write_bytes(raw.replace(before, after, 1))
+            with self.assertRaisesRegex(ValueError, "Invalid extraction page"):
+                scan_contents(self.root, self.source, "5130L25")
+
+    def test_unverified_cache(self):
+        self.lines.pop()
+        self.write()
+        result = scan_contents(self.root, self.source, "5130L25")
+        self.assertEqual(result["digestChecks"], [])
+        self.assertIn("trailing", result["integrityWarning"])
+        h = hashlib.sha256(self.path.read_bytes()).hexdigest()
+        self.path.with_suffix(".sha256").write_text(h)
+        result = scan_contents(self.root, self.source, "5130L25", h)
+        self.assertEqual(result["digestChecks"], ["localReceipt", "suppliedDigest"])
+        self.assertIsNone(result["integrityWarning"])
+
+    def test_padded_page(self):
+        self.lines[0]["blocks"] = [{"text": "A" + " " * 90 + "B"}]
+        self.write()
+        self.assertIn(1, locate(self.root, self.source, ["306.1"])["sparsePages"])
+
+    def test_linked_directory(self):
+        link = self.root / "linked"
+        link.symlink_to(self.root, target_is_directory=True)
+        with self.assertRaises(ValueError):
+            locate(link, self.source, ["306.1"])

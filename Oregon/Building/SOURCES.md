@@ -351,6 +351,15 @@ dependencies in [tools/requirements.txt](../../tools/requirements.txt).
 python3 tools/building_intake.py
 ```
 
+The intake report numbers eligible PDFs in sorted filename order. Add
+`--show-filenames` only for local use if you need filenames in that report.
+Run extraction serially because PyMuPDF shares diagnostic controls across
+the process. The tool suppresses raw parser messages that can contain
+document text. Repairs and parsing warnings during extraction route the
+file to review before new page records or receipts are published. Review
+any warnings against the original. Reusing a cached receipt checks the
+records without replaying the original text extraction.
+
 The tool reads PDFs locally, checks for encrypted or extraction-disabled files
 and writes per-page text blocks with coordinates and hashes under
 `.sources/building-intake/extracted/`. It flags sparse pages for manual review.
@@ -401,7 +410,8 @@ It omits filenames, titles and extracted text. Keep the results private
 unless cleared for release. Lookup automatically checks the local digest
 when present. A supplied output digest must also agree. Without either
 digest, older caches have only page order and source identifier checks.
-These cannot detect missing trailing pages.
+These cannot detect missing trailing pages. Check `digestChecks` to see which
+comparisons ran. An empty list produces an `integrityWarning`.
 
 Quote identifiers containing parentheses, for example `'110.26(A)(1)'`.
 Searches are case-sensitive and distinguish a parent from its subsections.
