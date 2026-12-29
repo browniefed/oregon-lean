@@ -830,6 +830,19 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | homeAirDistribution | 2023 ORSC | Duct coverage for claimed ventilation credit | determination |
 | homeAirRuntime | 2023 ORSC | Intermittent ventilation minimum operating time | determination |
 | homeAirRate | 2023 ORSC | Adjusted whole-house outdoor supply rate | determination |
+| wiringMvGap | 2026 OESC | MV support spacing | determination |
+| wiringMvEnd | 2026 OESC | MV termination fastening distance | determination |
+| wiringMiGap | 2026 OESC | MI support spacing | determination |
+| wiringNmGap | 2026 OESC | NM support spacing | determination |
+| wiringNmEntry | 2026 OESC | NM support position at enclosure entries | determination |
+| wiringNmLength | 2026 OESC | NM cable length from entry to nearest support | determination |
+| wiringNmEdge | 2026 OESC | NM flat cable staple orientation | determination |
+| wiringFmcGap | 2026 OESC | FMC support spacing | determination |
+| wiringFmcEnd | 2026 OESC | FMC termination fastening distance | determination |
+| wiringLfmcGap | 2026 OESC | LFMC support spacing | determination |
+| wiringLfmcEnd | 2026 OESC | LFMC termination fastening distance | determination |
+| wiringEntGap | 2026 OESC | ENT support spacing | determination |
+| wiringEntEnd | 2026 OESC | ENT termination fastening distance | determination |
 | homeOutdoorSupport | 2023 ORSC | Support for independent outdoor ground-supported equipment | determination |
 | homeOutdoorAttachment | 2023 ORSC | Attachment required by the manufacturer | determination |
 | hpwhInstructions | 2025 OMSC | Heat pump water heater drain installation instructions | determination |

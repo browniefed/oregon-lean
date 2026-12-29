@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 683 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 696 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and [IFC examples for each registered check](#ifc-examples-by-rule). | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -187,8 +187,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-130 stored models with 143 manifests and 120 generated models. Each of the
-683 rules reaches at least one `conditionMet` or `conditionFailed`
+131 stored models with 144 manifests and 120 generated models. Each of the
+696 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad`, `liftPowerOpening`, `accessAffected`,
 `accessElevatorRequired` and `osscAssemblyPrimary`. For these triggers,
@@ -5277,3 +5277,29 @@ four-hour window and an independently checked multiplier in thousandths
 does not infer a factor from runtime. Keep the model, private measurements
 and bedroom schedule local. Separate [source notes](SOURCES.md#whole-house-ventilation)
 describe the limits of the comparison.
+
+### Wiring supports on straight runs
+
+[WiringSupport](WiringSupport.lean) uses separate 2026 OESC conditions for
+support spacing and end fastening. The [IFC4 example](../../tools/fixtures/building/wiring-support.json)
+uses OregonWiringSupport on IfcCableSegment (MV, MI, NM) or a conduit
+IfcCableCarrierSegment (FMC, LFMC, ENT). Identify the wiring method and
+explicit SI or US basis. For MV confirm the equipment termination, pull
+box or vault condition. For NM verify protective raceways, cable shape
+and staple orientation separately.
+
+Supply the complete straight Axis as a two-point 3D polyline. Assign
+each WiringSupport IfcDiscreteAccessory to the run with IfcRelAssignsToProduct.
+Its placement origin must be on the axis. List the marker IDs in `supports`
+and provide `supportsConfirmed` and additional absolute `stationErrorUm`
+per station in `wiringSupportReviews`. Confirm each marker actually secures
+the run and both endpoints are the relevant entries or terminations.
+The adapter measures consecutive gaps and both end gaps, including nested
+placements, diagonals and conversion uncertainty. With one marker the
+inter-support interval requires review.
+
+For direct `wiringSupportReview` records use `longestGapUm` and
+`furthestEndUm` readings. For a surveyed straight NM run without slack
+the entry separation and intervening cable length coincide but have
+distinct limits. Curves, loops, slack, protected portions and other
+exceptions require review. See [source notes](SOURCES.md#wiring-supports).

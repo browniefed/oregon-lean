@@ -203,6 +203,19 @@ ADVICE = {
     "homeAirDistribution": "Serve each required room directly or revise the design and recalculate the outdoor air rate.",
     "homeAirRuntime": "Adjust control programming and verify the minimum runtime in every required window.",
     "homeAirRate": "Increase outdoor supply and rebalance the system after verifying the selected rate and adjustments.",
+    "wiringMvGap": "Add or reposition approved supports and recheck every interval.",
+    "wiringMvEnd": "Verify the termination points and secure each end within the allowed distance.",
+    "wiringMiGap": "Add or reposition approved supports and recheck every interval.",
+    "wiringNmGap": "Add or reposition approved supports and recheck every interval.",
+    "wiringNmEntry": "Provide a support closer to each affected enclosure entry.",
+    "wiringNmLength": "Shorten the unsupported cable path at the affected entry.",
+    "wiringNmEdge": "Correct staple orientation and inspect the cable for damage.",
+    "wiringFmcGap": "Add or reposition approved supports and recheck every interval.",
+    "wiringFmcEnd": "Verify the termination points and secure each end within the allowed distance.",
+    "wiringLfmcGap": "Add or reposition approved supports and recheck every interval.",
+    "wiringLfmcEnd": "Verify the termination points and secure each end within the allowed distance.",
+    "wiringEntGap": "Add or reposition approved supports and recheck every interval.",
+    "wiringEntEnd": "Verify the termination points and secure each end within the allowed distance.",
     "homeOutdoorSupport": "Provide a suitable foundation or pad. Verify grade clearance, support capacity and installation instructions.",
     "homeOutdoorAttachment": "Check the installed model and revision, then correct the support and fastening to match its installation instructions.",
     "hpwhInstructions": "Correct the drain installation against the instructions for the installed water heater.",
@@ -880,6 +893,19 @@ ISSUE = {
     "homeAirDistribution": "The ducted supply does not reach the rooms required for the credit.",
     "homeAirRuntime": "An intermittent operating window falls short.",
     "homeAirRate": "The measured outdoor supply falls short of the adjusted requirement.",
+    "wiringMvGap": "The longest measured support interval exceeds the limit.",
+    "wiringMvEnd": "A termination is too far from its nearest fastening.",
+    "wiringMiGap": "The longest measured support interval exceeds the limit.",
+    "wiringNmGap": "The longest measured support interval exceeds the limit.",
+    "wiringNmEntry": "An enclosure entry lacks a sufficiently close support.",
+    "wiringNmLength": "The cable path from an entry to the nearest support is too long.",
+    "wiringNmEdge": "The inspected flat cable was stapled on edge.",
+    "wiringFmcGap": "The longest measured support interval exceeds the limit.",
+    "wiringFmcEnd": "A termination is too far from its nearest fastening.",
+    "wiringLfmcGap": "The longest measured support interval exceeds the limit.",
+    "wiringLfmcEnd": "A termination is too far from its nearest fastening.",
+    "wiringEntGap": "The longest measured support interval exceeds the limit.",
+    "wiringEntEnd": "A termination is too far from its nearest fastening.",
     "homeOutdoorSupport": "The inspected outdoor equipment lacks a supporting foundation or pad.",
     "homeOutdoorAttachment": "The inspected installation lacks the required support or fastening.",
     "hpwhInstructions": "The general condensate installation differs from the reviewed instructions.",
@@ -2344,6 +2370,9 @@ def explain(finding, item, sources, facts):
     elif "houseAir" in spec:
         result["why"] = finding["reason"]
         result.update(spec["houseAir"])
+    elif "wiringSupport" in spec:
+        result["why"] = finding["reason"]
+        result.update(spec["wiringSupport"])
     elif rule in ("homeOutdoorSupport", "homeOutdoorAttachment"):
         result["why"] = finding["reason"]
     elif rule in (

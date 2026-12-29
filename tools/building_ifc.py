@@ -3659,6 +3659,44 @@ INSPECTION_PROFILES = {
             ),
         ),
     ],
+    "wiringSupport": [
+        (
+            (
+                "IfcCableSegment",
+                "IfcCableCarrierSegment",
+            ),
+            "OregonWiringSupport",
+            (
+                "wiringMvGap",
+                "wiringMvEnd",
+                "wiringMiGap",
+                "wiringNmGap",
+                "wiringNmEntry",
+                "wiringNmLength",
+                "wiringNmEdge",
+                "wiringFmcGap",
+                "wiringFmcEnd",
+                "wiringLfmcGap",
+                "wiringLfmcEnd",
+                "wiringEntGap",
+                "wiringEntEnd",
+            ),
+            (
+                "StraightRunConfirmed",
+                "EndpointsConfirmed",
+                "AlternateOrException",
+                "MvLocationConfirmed",
+                "ProtectiveRaceway",
+                "FlatCable",
+                "EdgeStapled",
+            ),
+            (
+                "Method",
+                "Basis",
+            ),
+            (),
+        ),
+    ],
     "outdoorSupport": [
         (
             ("IfcCondenser", "IfcUnitaryEquipment", "IfcChiller"),
@@ -4744,6 +4782,24 @@ def profile_records(entries, products, confirmed, key):
                     record.update(travel_costs(product, a, trace))
                 except ValueError as exc:
                     trace["costProblem"] = str(exc)
+            if key == "wiringSupport":
+                if __package__:
+                    from .wiring_support_ifc import supports
+                else:
+                    from wiring_support_ifc import supports
+
+                method = record.get("method")
+                require(
+                    (product.is_a("IfcCableSegment")
+                     and product.PredefinedType == "CABLESEGMENT"
+                     and method in ("MV", "MI", "NM"))
+                    or (product.is_a("IfcCableCarrierSegment")
+                        and product.PredefinedType == "CONDUITSEGMENT"
+                        and method in ("FMC", "LFMC", "ENT")),
+                    "verify wiring type against the cable or conduit occurrence",
+                )
+                rules = tuple(x for x in rules if x.startswith("wiring" + method.title()))
+                record.update(supports(product, a, trace))
             if key == "houseAir":
                 if __package__:
                     from .house_air_ifc import house_inputs

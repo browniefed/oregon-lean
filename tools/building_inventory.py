@@ -856,6 +856,26 @@ def inventory(request):
                         "sha256": matches[0]["sha256"],
                         "gap": matches[0]["next"],
                     }
+                elif name == "BCD 26oesc-table1-E" and identifier in (
+                    "315.40", "332.30", "334.30", "348.30(A)", "350.30(A)", "362.30(A)"
+                ):
+                    matches = [
+                        row for row in checks
+                        if row["rule"].startswith("wiring") and row["provision"] == identifier
+                    ]
+                    manifest = CORPUS / "BuildingStandards" / "manifest.json"
+                    digest = json.loads(manifest.read_text())["sources"][r["source"]]
+                    if not matches or any(
+                        row["source"] != r["source"] + f"#page={page}"
+                        or row["sha256"] != digest for row in matches
+                    ):
+                        raise ValueError("Recheck the wiring support amendment page and hash")
+                    scope = "partial"
+                    topics[len(index)] = {
+                        "rules": [row["rule"] for row in matches],
+                        "sha256": digest,
+                        "gap": matches[0]["next"],
+                    }
                 elif name == "BCD 26oesc-table1-E" and identifier == "394.12":
                     scope = "partial"
                     matched = [

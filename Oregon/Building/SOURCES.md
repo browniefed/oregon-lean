@@ -615,3 +615,14 @@ rate. Obtain the applicable entries and conditions of Tables M1505.4.3(1)
 and (2) from the integrated edition for the table and intermittent routes.
 Verify controls, operating measurements, distribution, Chapter 11 and the
 edition election separately.
+
+### Wiring supports
+
+Use [2026 OESC Table 1-E, pages 11–13](https://www.oregon.gov/bcd/codes-stand/Documents/26oesc-table1-E.pdf#page=11)
+for §§315.40, 332.30, 334.30, 348.30(A), 350.30(A) and 362.30(A).
+Review the marked deletions before judging support hardware. The comparisons
+preserve each published metric and customary limit independently under the
+selected basis. Confirm the NEC scope, unamended exceptions, listed equipment,
+suitability, damage protection and inspection evidence separately. The MV
+end and interval conditions are independent findings. Review their application
+to the installation with the authority.

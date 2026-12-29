@@ -1,0 +1,187 @@
+{
+  "schema": 1,
+  "sha256": "f4abc19ddcaf3728fd392a609af49337043c2c8345e672e0fcb56ef2d2457760",
+  "coverageConfirmed": true,
+  "wiringSupportReviews": {
+    "0000000000000000000025": {
+      "edition": "2026 OESC",
+      "recordRef": "PRIVATE-RUN-25",
+      "source": "PRIVATE-WIRING",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "supportsConfirmed": true,
+      "supports": [
+        "0000000000000000000029",
+        "0000000000000000000033"
+      ],
+      "stationErrorUm": 1000
+    },
+    "0000000000000000000048": {
+      "edition": "2026 OESC",
+      "recordRef": "PRIVATE-RUN-48",
+      "source": "PRIVATE-WIRING",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "supportsConfirmed": true,
+      "supports": [
+        "0000000000000000000052",
+        "0000000000000000000056"
+      ],
+      "stationErrorUm": 1000
+    },
+    "0000000000000000000071": {
+      "edition": "2026 OESC",
+      "recordRef": "PRIVATE-RUN-71",
+      "source": "PRIVATE-WIRING",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "supportsConfirmed": true,
+      "supports": [
+        "0000000000000000000075",
+        "0000000000000000000079"
+      ],
+      "stationErrorUm": 1000
+    },
+    "0000000000000000000093": {
+      "edition": "2026 OESC",
+      "recordRef": "PRIVATE-RUN-93",
+      "source": "PRIVATE-WIRING",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "supportsConfirmed": true,
+      "supports": [
+        "0000000000000000000097",
+        "0000000000000000000101"
+      ],
+      "stationErrorUm": 1000
+    },
+    "0000000000000000000115": {
+      "edition": "2026 OESC",
+      "recordRef": "PRIVATE-RUN-115",
+      "source": "PRIVATE-WIRING",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "supportsConfirmed": true,
+      "supports": [
+        "0000000000000000000119",
+        "0000000000000000000123"
+      ],
+      "stationErrorUm": 1000
+    },
+    "0000000000000000000140": {
+      "edition": "2026 OESC",
+      "recordRef": "PRIVATE-RUN-140",
+      "source": "PRIVATE-WIRING",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "supportsConfirmed": true,
+      "supports": [
+        "0000000000000000000144",
+        "0000000000000000000148"
+      ],
+      "stationErrorUm": 1000
+    },
+    "0000000000000000000165": {
+      "edition": "2026 OESC",
+      "recordRef": "PRIVATE-RUN-165",
+      "source": "PRIVATE-WIRING",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "supportsConfirmed": true,
+      "supports": [
+        "0000000000000000000169",
+        "0000000000000000000173"
+      ],
+      "stationErrorUm": 1000
+    },
+    "0000000000000000000187": {
+      "edition": "2026 OESC",
+      "recordRef": "PRIVATE-RUN-187",
+      "source": "PRIVATE-WIRING",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "supportsConfirmed": true,
+      "supports": [
+        "0000000000000000000191",
+        "0000000000000000000195"
+      ],
+      "stationErrorUm": 1000
+    },
+    "0000000000000000000209": {
+      "edition": "2026 OESC",
+      "recordRef": "PRIVATE-RUN-209",
+      "source": "PRIVATE-WIRING",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "supportsConfirmed": true,
+      "supports": [
+        "0000000000000000000213",
+        "0000000000000000000217"
+      ],
+      "stationErrorUm": 1000
+    },
+    "0000000000000000000231": {
+      "edition": "2026 OESC",
+      "recordRef": "PRIVATE-RUN-231",
+      "source": "PRIVATE-WIRING",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "supportsConfirmed": true,
+      "supports": [
+        "0000000000000000000235",
+        "0000000000000000000239"
+      ],
+      "stationErrorUm": 1000
+    },
+    "0000000000000000000253": {
+      "edition": "2026 OESC",
+      "recordRef": "PRIVATE-RUN-253",
+      "source": "PRIVATE-WIRING",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "supportsConfirmed": true,
+      "supports": [
+        "0000000000000000000257",
+        "0000000000000000000261"
+      ],
+      "stationErrorUm": 1000
+    },
+    "0000000000000000000275": {
+      "edition": "2026 OESC",
+      "recordRef": "PRIVATE-RUN-275",
+      "source": "PRIVATE-WIRING",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "supportsConfirmed": true,
+      "supports": [
+        "0000000000000000000279",
+        "0000000000000000000283"
+      ],
+      "stationErrorUm": 1000
+    }
+  }
+}
