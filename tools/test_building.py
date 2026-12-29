@@ -7706,7 +7706,7 @@ class Building(unittest.TestCase):
             registry = [
                 row for row in csv.DictReader(f) if row["status"] == "experimental"
             ]
-        self.assertEqual(len(registry), 456)
+        self.assertEqual(len(registry), 462)
         self.assertEqual(set(ADVICE), {r["rule"] for r in registry})
         examples = [{"rule": row["rule"], "subject": "inventory"} for row in registry]
         result = query({"action": "building", "facts": examples})
@@ -8661,6 +8661,26 @@ class IFC(unittest.TestCase):
             self.assertIn(old, src)
             facts, _ = self.changed(src.replace(old, new))
             cases.append((facts[0], state))
+        self.assertEqual(statuses([f for f, _ in cases]), [s for _, s in cases])
+
+    def test_ifc_rooftop_replacement(self):
+        src = self.check_inspection_records("rooftop-replacement", "", appliance=True)
+        cases = []
+        for rule, old, new, status in [
+            ("rtuWeight", ".ROOFTOPUNIT.", ".AIRHANDLER.", MISSING),
+            ("rtuWeight", "IFCINTEGER(13000)", "IFCINTEGER(0)", MISSING),
+            ("rtuWeight", "IFCINTEGER(13000)", "IFCINTEGER(13200)", REVIEW),
+            (
+                "rtuCurb",
+                "'CurbSizeChanged',$,IFCBOOLEAN(.F.)",
+                "'CurbSizeChanged',$,IFCBOOLEAN(.T.)",
+                REVIEW,
+            ),
+            ("rtuCurb", "IFCLABEL('existing')", "IFCLABEL('adapter')", FAIL),
+        ]:
+            self.assertIn(old, src)
+            facts, _ = self.changed(src.replace(old, new))
+            cases.append((next(f for f in facts if f["rule"] == rule), status))
         self.assertEqual(statuses([f for f, _ in cases]), [s for _, s in cases])
 
     def test_ifc_heat_pump_drain(self):

@@ -4,6 +4,12 @@ import csv
 from pathlib import Path
 
 ADVICE = {
+    "rtuWeight": "Verify the operating weights and select lighter equipment or submit a structural review.",
+    "rtuDimensions": "Compare each reported axis and select a closer match or submit the change for structural review.",
+    "rtuSupport": "Document the framing changes and seek structural review before relying on the replacement exception.",
+    "rtuPosition": "Retain the existing location or submit the relocated installation for structural review.",
+    "rtuCurb": "Check direct mounting compatibility or submit the changed support arrangement for structural review.",
+    "rtuDocuments": "Attach specifications for both units, document attachment to the curb and record the replacement conditions on the application.",
     "hpwhInstructions": "Correct the drain installation against the instructions for the installed water heater.",
     "hpwhDisposal": "Reroute the drain to an appropriate endpoint or obtain approval for the proposed destination.",
     "hpwhFreeze": "Protect the full exposed run and verify trace coverage against the installation instructions.",
@@ -454,6 +460,12 @@ ADVICE = {
 # Written for a recipient who can consult the cited edition separately.
 # No interpolation of measurements, private reasons, limits or source excerpts.
 ISSUE = {
+    "rtuWeight": "The weight increase exceeds the replacement allowance.",
+    "rtuDimensions": "A replacement dimension changes too much for this exception.",
+    "rtuSupport": "The supporting structure or framing of an opening changes.",
+    "rtuPosition": "The replacement has moved from its prior location.",
+    "rtuCurb": "The replacement uses a curb adapter or a differently sized curb.",
+    "rtuDocuments": "The application lacks required supporting documentation.",
     "hpwhInstructions": "The general condensate installation differs from the reviewed instructions.",
     "hpwhDisposal": "The alternate drain destination lacks approval.",
     "hpwhFreeze": "The exposed portion of the drain lacks complete heat tracing.",
@@ -1709,6 +1721,16 @@ def explain(finding, item, sources, facts):
     ):
         result["why"] = failure_reason(rule, spec) if failed else finding["reason"]
         result.update(spec["heatPumpDrain"])
+    elif rule in (
+        "rtuWeight",
+        "rtuDimensions",
+        "rtuSupport",
+        "rtuPosition",
+        "rtuCurb",
+        "rtuDocuments",
+    ):
+        result["why"] = failure_reason(rule, spec) if failed else finding["reason"]
+        result.update(spec["rooftopReplacement"])
     elif rule in (
         "mdDuctListing",
         "mdDuctInsulation",

@@ -2352,6 +2352,42 @@ LIFT_POWER_PROFILES = {
 # Each profile lists the supported IFC classes, occurrence set, fixed selectors
 # and typed fields. Interval values need an explicit error in the same unit.
 INSPECTION_PROFILES = {
+    "rooftopReplacement": [
+        (
+            ("IfcUnitaryEquipment",),
+            "OregonRooftopReplacement",
+            (
+                "rtuWeight",
+                "rtuDimensions",
+                "rtuSupport",
+                "rtuPosition",
+                "rtuCurb",
+                "rtuDocuments",
+            ),
+            (
+                "RooftopReplacement",
+                "StructureUnmodified",
+                "OpeningsUnchanged",
+                "SameLocation",
+                "CurbSizeChanged",
+                "ExistingSpecsProvided",
+                "ReplacementSpecsProvided",
+                "AttachmentDetailsProvided",
+                "ApplicationDocumented",
+            ),
+            ("CurbMount",),
+            (
+                "ExistingWeightDeciLb",
+                "ReplacementWeightDeciLb",
+                "ExistingLengthCentiIn",
+                "ReplacementLengthCentiIn",
+                "ExistingWidthCentiIn",
+                "ReplacementWidthCentiIn",
+                "ExistingHeightCentiIn",
+                "ReplacementHeightCentiIn",
+            ),
+        ),
+    ],
     "heatPumpDrain": [
         (
             ("IfcUnitaryEquipment",),
@@ -3001,6 +3037,10 @@ def profile_records(entries, products, confirmed, key):
                     record.get("fixtureKind")
                     in basin_kinds.get(product.PredefinedType, ()),
                     "match the inspection to the basin type",
+                )
+            if key == "rooftopReplacement":
+                require(
+                    product.PredefinedType == "ROOFTOPUNIT", "identify the rooftop unit"
                 )
             if key == "heatPumpDrain":
                 require(

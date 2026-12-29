@@ -43,6 +43,7 @@ import Oregon.Building.AccessibleToilet
 import Oregon.Building.AccessibleBasin
 import Oregon.Building.AccessibleUrinal
 import Oregon.Building.HeatPumpDrain
+import Oregon.Building.RooftopReplacement
 import Oregon.Building.ManufacturedDuct
 import Oregon.Building.Parking
 import Oregon.Building.MechanicalRecord
@@ -116,6 +117,7 @@ inductive Rule where
   | adaBasinFloor | adaBasinAlcove | adaBasinKnee | adaBasinToe | adaBasinCabinet | adaBasinHeight | adaBasinFaucet | adaBasinMetering | adaBasinPipes
   | adaUrinalHeight | adaUrinalDepth | adaUrinalFloor | adaUrinalControls
   | hpwhInstructions | hpwhDisposal | hpwhFreeze | hpwhOutlet | hpwhCold
+  | rtuWeight | rtuDimensions | rtuSupport | rtuPosition | rtuCurb | rtuDocuments
   | mdDuctListing | mdDuctInsulation | mdDuctVapor | mdDuctBore | mdDuctGap | mdDuctSupport | mdDuctCondition
   | elevatorPath | elevatorAccess | elevatorDrains
   | boilerSides | boilerTop
@@ -994,6 +996,24 @@ def spec : Rule → Spec
   | .hpwhCold => ⟨"2025 OMSC", "BCD interpretation 23-02 answer 3",
     "Cold-climate installation condition for a heat pump water heater",
     "Verify the heating design data and applicable manufacturer condition independently.", "determination", 1, false⟩
+  | .rtuWeight => ⟨"2025 OSSC", "BCD interpretation 16-01 condition 1, OSSC chapter 34",
+    "Rooftop replacement weight allowance",
+    "Review structural load paths and permit requirements separately.", "determination", 1, false⟩
+  | .rtuDimensions => ⟨"2025 OSSC", "BCD interpretation 16-01 condition 2, OSSC chapter 34",
+    "Length, width and height changes for rooftop replacement",
+    "Review load paths, openings and curb changes separately.", "determination", 1, false⟩
+  | .rtuSupport => ⟨"2025 OSSC", "BCD interpretation 16-01 condition 4, OSSC chapter 34",
+    "Existing roof supports and openings for rooftop replacement",
+    "Evaluate structural adequacy independently.", "determination", 1, false⟩
+  | .rtuPosition => ⟨"2025 OSSC", "BCD interpretation 16-01 condition 5, OSSC chapter 34",
+    "Location of the rooftop replacement unit",
+    "Confirm load transfer and attachment separately.", "determination", 1, false⟩
+  | .rtuCurb => ⟨"2025 OSSC", "BCD interpretation 16-01 condition 6, OSSC chapter 34",
+    "Rooftop replacement mounting on an existing curb",
+    "Resolve same-size replacement curbs and other mounting arrangements independently.", "determination", 1, false⟩
+  | .rtuDocuments => ⟨"2025 OSSC", "BCD interpretation 16-01 conditions 3 and 7, OSSC chapter 34",
+    "Application documentation for the rooftop replacement",
+    "Review mechanical and other permit requirements separately.", "determination", 1, false⟩
   | .mdDuctListing => ⟨"2010 OMDISC", "8-5.2",
     "Underfloor HVAC duct product listing",
     "Check the exact model and listing scope independently.", "determination", 1, false⟩
@@ -1681,6 +1701,7 @@ structure Facts where
   accessibleBasinReview : Option AccessibleBasin.Record := none
   accessibleUrinalReview : Option AccessibleUrinal.Record := none
   heatPumpDrainReview : Option HeatPumpDrain.Record := none
+  rooftopReplacementReview : Option RooftopReplacement.Record := none
   manufacturedDuctReview : Option ManufacturedDuct.Record := none
   homeLightReview : Option HomeLight.Record := none
   heatMeasureReview : Option HeatMeasure.Record := none
@@ -2539,6 +2560,22 @@ def heatPumpDrainResult (f : Facts) : Option Equipment.Finding := do
 def heatPumpDrainFacts (f : Facts) : Facts :=
   if f.rule.heatPumpDrainKind.isNone then f
   else { f with measured := (heatPumpDrainResult f).bind Equipment.Finding.value, uncertainty := some 0 }
+
+def Rule.rooftopReplacementKind : Rule → Option RooftopReplacement.Check
+  | .rtuWeight => some .weight
+  | .rtuDimensions => some .dimensions
+  | .rtuSupport => some .structure
+  | .rtuPosition => some .location
+  | .rtuCurb => some .curb
+  | .rtuDocuments => some .evidence
+  | _ => none
+
+def rooftopReplacementResult (f : Facts) : Option Equipment.Finding := do
+  RooftopReplacement.evaluate (← f.rule.rooftopReplacementKind) (← f.rooftopReplacementReview)
+
+def rooftopReplacementFacts (f : Facts) : Facts :=
+  if f.rule.rooftopReplacementKind.isNone then f
+  else { f with measured := (rooftopReplacementResult f).bind Equipment.Finding.value, uncertainty := some 0 }
 
 def Rule.manufacturedDuctKind : Rule → Option ManufacturedDuct.Check
   | .mdDuctListing => some .listed
@@ -4136,6 +4173,19 @@ def heatPumpDrainStop (f : Facts) : Option (Stop × String) := Id.run do
       return some (.review, "Use the determination derived from the heat pump water heater drain evidence.")
     return none
 
+def rooftopReplacementStop (f : Facts) : Option (Stop × String) := Id.run do
+  if f.rule.rooftopReplacementKind.isNone then return none
+  if f.coverageConfirmed != some true then
+    return some (.missing, "Verify the complete rooftop replacement survey.")
+  match rooftopReplacementResult f with
+  | none => return some (.missing, "Complete the rooftop replacement record for this check.")
+  | some (.outside reason) => return some (.outside, reason)
+  | some (.review reason) => return some (.review, reason)
+  | some result =>
+    if result.value != f.measured || f.uncertainty != some 0 then
+      return some (.review, "Use the determination derived from the rooftop replacement evidence.")
+    return none
+
 def manufacturedDuctStop (f : Facts) : Option (Stop × String) := Id.run do
   if f.rule.manufacturedDuctKind.isNone then return none
   if f.coverageConfirmed != some true then
@@ -4784,6 +4834,7 @@ def preflight (f : Facts) : Option (Stop × String) :=
   else if (accessibleBasinStop f).isSome then accessibleBasinStop f
   else if (accessibleUrinalStop f).isSome then accessibleUrinalStop f
   else if (heatPumpDrainStop f).isSome then heatPumpDrainStop f
+  else if (rooftopReplacementStop f).isSome then rooftopReplacementStop f
   else if (manufacturedDuctStop f).isSome then manufacturedDuctStop f
   else if (homeLightStop f).isSome then homeLightStop f
   else if (heatMeasureStop f).isSome then heatMeasureStop f
@@ -4964,6 +5015,7 @@ def report (facts : Array Facts) : Except String Json := do
     let f := accessibleBasinFacts f
     let f := accessibleUrinalFacts f
     let f := heatPumpDrainFacts f
+    let f := rooftopReplacementFacts f
     let f := manufacturedDuctFacts f
     let f := homeLightFacts f
     let f := heatMeasureFacts f
@@ -5025,6 +5077,8 @@ def report (facts : Array Facts) : Except String Json := do
       ((accessibleUrinalResult f).map Equipment.Finding.reason).getD reason
     else if f.rule.heatPumpDrainKind.isSome && (status == conditionMet || status == conditionFailed) then
       ((heatPumpDrainResult f).map Equipment.Finding.reason).getD reason
+    else if f.rule.rooftopReplacementKind.isSome && (status == conditionMet || status == conditionFailed) then
+      ((rooftopReplacementResult f).map Equipment.Finding.reason).getD reason
     else if f.rule.manufacturedDuctKind.isSome && (status == conditionMet || status == conditionFailed) then
       ((manufacturedDuctResult f).map Equipment.Finding.reason).getD reason
     else if f.rule.homeLightKind.isSome && (status == conditionMet || status == conditionFailed) then
@@ -5067,7 +5121,7 @@ def report (facts : Array Facts) : Except String Json := do
     let hideSurvey := (f.rule.boilerCheck || f.rule == Rule.elevatorPath || f.rule == Rule.elevatorAccess ||
       f.rule == Rule.elevatorDrains || f.rule.pipeCheck || f.rule.accessBase == Rule.applianceService || f.rule.elevation ||
       f.rule.pitCheck || f.rule.guardCheck || f.rule.hydrogenCheck || f.rule.recordCheck ||
-      f.rule.refrigerantKind.isSome || f.rule.ductKind.isSome || f.rule.residentialFanKind.isSome || f.rule.climateKind.isSome || f.rule.splitKind.isSome || f.rule.pipeInsulationKind.isSome || f.rule.rampKind.isSome || f.rule.elevatorPitKind.isSome || f.rule.adaDoorKind.isSome || f.rule.fixtureSettingKind.isSome || f.rule.liftDisconnectKind.isSome || f.rule.liftPowerKind.isSome || f.rule.energyRatingKind.isSome || f.rule.fenestrationKind.isSome || f.rule.supplementalHeatKind.isSome || f.rule.airBarrierKind.isSome || f.rule.simulationKind.isSome || f.rule.envelopeOpeningsKind.isSome || f.rule.insulationKind.isSome || f.rule.fixtureEfficiencyKind.isSome || f.rule.roomAccessoryKind.isSome || f.rule.accessibleToiletKind.isSome || f.rule.accessibleBasinKind.isSome || f.rule.accessibleUrinalKind.isSome || f.rule.heatPumpDrainKind.isSome || f.rule.manufacturedDuctKind.isSome || f.rule.homeLightKind.isSome || f.rule.heatMeasureKind.isSome || f.rule.showerKind.isSome || f.rule.energyFormKind.isSome || f.rule.energyProjectKind.isSome || f.rule.lightingKind.isSome || f.rule.energySystemKind.isSome || f.rule.energyHVACKind.isSome || f.rule.garageKind.isSome || f.rule.repairCheck || f.rule.interfaceKind.isSome || f.rule.serviceAccess || f.rule.installationCheck || f.rule.locationCheck || f.rule.structureCheck || f.rule.equipmentCheck || f.rule.exitDevice || f.rule.lightRecord || f.rule.adaBay || f.rule.adaCountCheck) && (gate f).isSome
+      f.rule.refrigerantKind.isSome || f.rule.ductKind.isSome || f.rule.residentialFanKind.isSome || f.rule.climateKind.isSome || f.rule.splitKind.isSome || f.rule.pipeInsulationKind.isSome || f.rule.rampKind.isSome || f.rule.elevatorPitKind.isSome || f.rule.adaDoorKind.isSome || f.rule.fixtureSettingKind.isSome || f.rule.liftDisconnectKind.isSome || f.rule.liftPowerKind.isSome || f.rule.energyRatingKind.isSome || f.rule.fenestrationKind.isSome || f.rule.supplementalHeatKind.isSome || f.rule.airBarrierKind.isSome || f.rule.simulationKind.isSome || f.rule.envelopeOpeningsKind.isSome || f.rule.insulationKind.isSome || f.rule.fixtureEfficiencyKind.isSome || f.rule.roomAccessoryKind.isSome || f.rule.accessibleToiletKind.isSome || f.rule.accessibleBasinKind.isSome || f.rule.accessibleUrinalKind.isSome || f.rule.heatPumpDrainKind.isSome || f.rule.rooftopReplacementKind.isSome || f.rule.manufacturedDuctKind.isSome || f.rule.homeLightKind.isSome || f.rule.heatMeasureKind.isSome || f.rule.showerKind.isSome || f.rule.energyFormKind.isSome || f.rule.energyProjectKind.isSome || f.rule.lightingKind.isSome || f.rule.energySystemKind.isSome || f.rule.energyHVACKind.isSome || f.rule.garageKind.isSome || f.rule.repairCheck || f.rule.interfaceKind.isSome || f.rule.serviceAccess || f.rule.installationCheck || f.rule.locationCheck || f.rule.structureCheck || f.rule.equipmentCheck || f.rule.exitDevice || f.rule.lightRecord || f.rule.adaBay || f.rule.adaCountCheck) && (gate f).isSome
     let metadata := if hideSurvey || ((f.rule.protection || f.rule.loftCheck || f.rule.pdxFire || f.rule.grade || f.rule == Rule.escapeOpenings) && (gate f).isSome) ||
         (cleanoutStop f).isSome || (f.rule.limited && (specialSpaceStop f).isSome) ||
         (f.rule == Rule.dedicatedHeight && (dedicatedStop f).isSome) ||
@@ -5226,6 +5280,12 @@ def report (facts : Array Facts) : Except String Json := do
       | some k, some r =>
         if status == conditionMet || status == conditionFailed then
           metadata.setObjVal! "heatPumpDrain" (HeatPumpDrain.metrics k r)
+        else metadata
+      | _, _ => metadata
+    let metadata := match f.rule.rooftopReplacementKind, f.rooftopReplacementReview with
+      | some k, some r =>
+        if status == conditionMet || status == conditionFailed then
+          metadata.setObjVal! "rooftopReplacement" (RooftopReplacement.metrics k r)
         else metadata
       | _, _ => metadata
     let metadata := match f.rule.manufacturedDuctKind, f.manufacturedDuctReview with

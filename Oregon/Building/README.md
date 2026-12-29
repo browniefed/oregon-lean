@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 456 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 462 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and five additional checks on supplied facts. | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -149,8 +149,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-85 stored models with 96 manifests and 117 generated models. Each of the
-456 rules reaches at least one `conditionMet` or `conditionFailed`
+86 stored models with 97 manifests and 117 generated models. Each of the
+462 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad` and `liftPowerOpening`. For those two,
 the contrary examples require review. See `gravity_never_failed` in
@@ -671,6 +671,26 @@ these facts. Enter a perforated guard's limiting sphere diameter as
 `largestOpeningUm` with `value` and `error`. Equality goes to review.
 If no recognized unit basis is provided, a numeric outcome requires
 agreement between the SI and US comparisons.
+
+### Rooftop equipment replacement
+
+[Oregon BCD interpretation 16-01](https://www.oregon.gov/bcd/codes-stand/Documents/interp-16-01-permitrooftopmech.pdf)
+addresses a structural permit exception for existing rooftop mechanical
+units. The [IFC survey](../../tools/fixtures/building/rooftop-replacement.ifc)
+and [manifest](../../tools/fixtures/building/rooftop-replacement.json)
+match `rooftopReplacementReviews` to each `ROOFTOPUNIT` occurrence with
+an `OregonRooftopReplacement` set. Direct JSON uses `rooftopReplacementReview`.
+
+Record both weights in tenths of a pound and both sets of dimensions
+in hundredths of an inch, each with its own absolute error. Compare
+corresponding axes from the specifications. Weight uses an increase
+limit. Dimensions use a change limit in both directions. Verify existing
+supports, framing, location, mounting and application documents
+separately. These checks cannot decide permit requirements or establish
+roof capacity. A same-size curb replacement goes to review.
+
+Use the `buildingInventory` prefix `BCD interpretation ` to find these and
+the water heater decisions by agency record, document hash and page.
 
 ### Heat pump water heater condensate
 

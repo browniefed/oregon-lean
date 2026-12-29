@@ -618,6 +618,12 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | hpwhFreeze | 2025 OMSC | Heat tracing on exposed condensate runs | determination |
 | hpwhOutlet | 2025 OMSC | Outdoor condensate outlet and penetration heat tracing | determination |
 | hpwhCold | 2025 OMSC | Cold-climate installation condition for a heat pump water heater | determination |
+| rtuWeight | 2025 OSSC | Rooftop replacement weight allowance | determination |
+| rtuDimensions | 2025 OSSC | Length, width and height changes for rooftop replacement | determination |
+| rtuSupport | 2025 OSSC | Existing roof supports and openings for rooftop replacement | determination |
+| rtuPosition | 2025 OSSC | Location of the rooftop replacement unit | determination |
+| rtuCurb | 2025 OSSC | Rooftop replacement mounting on an existing curb | determination |
+| rtuDocuments | 2025 OSSC | Application documentation for the rooftop replacement | determination |
 | mdDuctListing | 2010 OMDISC | Underfloor HVAC duct product listing | determination |
 | mdDuctInsulation | 2010 OMDISC | Insulation rating of manufactured dwelling duct material | determination |
 | mdDuctVapor | 2010 OMDISC | Permeance rating of the duct vapor retarder | determination |

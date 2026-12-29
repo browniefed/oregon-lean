@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "sha256": "d7804287f5e162922aa653dd96198773ae2a01395c2c655a0a323fbe93bbc86b",
+  "coverageConfirmed": true,
+  "rooftopReplacementReviews": {
+    "0000000000000000000100": {
+      "recordRef": "PRIVATE-RTU-1",
+      "source": "PRIVATE-RTU",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "edition": "2025 OSSC"
+    },
+    "0000000000000000000200": {
+      "recordRef": "PRIVATE-RTU-2",
+      "source": "PRIVATE-RTU",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "edition": "2025 OSSC"
+    },
+    "0000000000000000000300": {
+      "recordRef": "PRIVATE-RTU-3",
+      "source": "PRIVATE-RTU",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "edition": "2025 OSSC"
+    },
+    "0000000000000000000400": {
+      "recordRef": "PRIVATE-RTU-4",
+      "source": "PRIVATE-RTU",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "edition": "2025 OSSC"
+    }
+  }
+}
