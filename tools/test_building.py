@@ -7671,7 +7671,7 @@ class Building(unittest.TestCase):
             registry = [
                 row for row in csv.DictReader(f) if row["status"] == "experimental"
             ]
-        self.assertEqual(len(registry), 401)
+        self.assertEqual(len(registry), 409)
         self.assertEqual(set(ADVICE), {r["rule"] for r in registry})
         examples = [{"rule": row["rule"], "subject": "inventory"} for row in registry]
         result = query({"action": "building", "facts": examples})
@@ -8390,6 +8390,57 @@ class IFC(unittest.TestCase):
                 "simOccupancy26",
             },
         )
+
+    def test_ifc_envelope(self):
+        src = self.check_energy_records("envelope-openings")
+        facts, _ = self.changed(src)
+        record = facts[0]["envelopeOpeningsReview"]
+        cases = []
+        for rule, updates, state in [
+            (
+                "envelopeAlteration26",
+                {
+                    "alterationWindows": True,
+                    "alterationBasis": "table",
+                    "maxWindowMilliU": {"value": 270, "error": 1},
+                },
+                REVIEW,
+            ),
+            (
+                "envelopeAlteration26",
+                {"alterationWindows": True, "alterationBasis": "mixed"},
+                REVIEW,
+            ),
+            (
+                "envelopeHeaders26",
+                {"deepHeaders": True, "minDeepHeaderMilliR": None},
+                MISSING,
+            ),
+            ("envelopeHydronic26", {"slabOnGrade": False}, "inapplicable"),
+            (
+                "envelopePerimeter26",
+                {
+                    "slabOnGrade": True,
+                    "monolithic": True,
+                    "perimeterContinuous": True,
+                    "startsAtSlabTop": True,
+                    "reachesThickenedEdgeBottom": True,
+                    "minRunMilliInch": None,
+                },
+                MET,
+            ),
+        ]:
+            cases.append(
+                (
+                    dict(
+                        facts[0],
+                        rule=rule,
+                        envelopeOpeningsReview={**record, **updates},
+                    ),
+                    state,
+                )
+            )
+        self.assertEqual(statuses([f for f, _ in cases]), [s for _, s in cases])
 
     def test_ifc_energy_rating(self):
         path = DATA / "energy-rating26.ifc"

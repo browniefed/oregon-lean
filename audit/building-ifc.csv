@@ -318,6 +318,14 @@ residential,ductVapor,ducts.json extra/duct-routes.json,ducts.json extra/duct-ro
 residential,ductVapor26,ducts26.json extra/duct-routes26.json,ducts26.json extra/duct-routes26.json,,,
 residential,ductWrap,ducts.json extra/duct-routes.json,ducts.json extra/duct-routes.json,,,
 residential,ductWrap26,ducts26.json extra/duct-routes26.json,ducts26.json extra/duct-routes26.json,,,
+residential,envelopeAlteration26,envelope-openings26.json,envelope-openings26.json,,,
+residential,envelopeBelowGrade26,envelope-openings26.json,envelope-openings26.json,,,
+residential,envelopeCeiling26,envelope-openings26.json,envelope-openings26.json,,,
+residential,envelopeHeaders26,envelope-openings26.json,envelope-openings26.json,,,
+residential,envelopeHydronic26,envelope-openings26.json,envelope-openings26.json,,,
+residential,envelopeLabel26,envelope-openings26.json,envelope-openings26.json,,,
+residential,envelopePerimeter26,envelope-openings26.json,envelope-openings26.json,,,
+residential,envelopeSolarium26,envelope-openings26.json,envelope-openings26.json,,,
 residential,eriEnvelope26,energy-rating26.json,energy-rating26.json,,,
 residential,eriOccupancy26,energy-rating26.json,energy-rating26.json,,,energy-rating26.json
 residential,eriPermit26,energy-rating26.json,energy-rating26.json,,,energy-rating26.json

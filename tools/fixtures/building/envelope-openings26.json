@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "sha256": "da9cae590764911c4547f9ecd9abbc6f41516ad493ef914044eb343aedb3ab98",
+  "coverageConfirmed": true,
+  "envelopeOpeningsReviews": {
+    "0000000000000000000100": {
+      "recordRef": "PRIVATE-OPENINGS-1",
+      "source": "PRIVATE-OPENINGS",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "edition": "2026 ORSC"
+    },
+    "0000000000000000000200": {
+      "recordRef": "PRIVATE-OPENINGS-2",
+      "source": "PRIVATE-OPENINGS",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "edition": "2026 ORSC"
+    }
+  }
+}

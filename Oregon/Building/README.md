@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 401 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 409 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and five additional checks on supplied facts. | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -149,8 +149,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-76 stored models with 87 manifests and 117 generated models. Each of the
-401 rules reaches at least one `conditionMet` or `conditionFailed`
+77 stored models with 88 manifests and 117 generated models. Each of the
+409 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad` and `liftPowerOpening`. For those two,
 the contrary examples require review. See `gravity_never_failed` in
@@ -2012,6 +2012,18 @@ source multipliers, prices, time-of-use assumptions, reference design,
 reports and tool capabilities independently. This check uses reviewed
 simulation outputs. The unresolved reference to Table N1110.4.2(1)
 and any trade-offs still require review.
+
+#### 2026 opening labels, framing and slabs
+
+Use [the envelope survey](../../tools/fixtures/building/envelope-openings26.json)
+for `envelopeOpeningsReviews` with one `OregonEnvelopeOpenings` set per
+`IfcBuilding`. [The survey](EnvelopeOpenings.lean) uses the worst case
+across the reviewed dwelling. Separate mixed alteration bases. Confirm
+any architectural exception and credit eligibility independently.
+Supply U-factors and R-values in thousandths of US units and lengths
+in thousandths of an inch, each with a matching absolute error. For
+turned slab insulation use the minimum complete run along a single
+path. Minima from unrelated locations cannot be combined.
 
 #### 2026 energy rating path
 

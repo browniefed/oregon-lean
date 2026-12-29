@@ -4,6 +4,14 @@ import csv
 from pathlib import Path
 
 ADVICE = {
+    "envelopeLabel26": "Provide the verified product label in the required position through inspection.",
+    "envelopeSolarium26": "Obtain a consolidated label identifying every glazed surface.",
+    "envelopeAlteration26": "Select lower transmittance units or document an applicable architectural exception for review.",
+    "envelopeHeaders26": "Increase insulation within the affected header group and verify the actual assembly.",
+    "envelopeBelowGrade26": "Extend the insulation across the full required wall height and check transitions.",
+    "envelopeCeiling26": "Revise the edge framing and restore insulation across the ceiling and its interruptions.",
+    "envelopePerimeter26": "Restore continuous perimeter insulation and verify the run and burial along every edge.",
+    "envelopeHydronic26": "Complete the underside layer and verify its lowest thermal resistance.",
     "simAnnual26": "Reduce modeled heating, cooling or water heating demand and rerun both designs on the same basis.",
     "simEnvelope26": "Improve the envelope and recheck both totals against the prescriptive baseline.",
     "simTool26": "Document the required capabilities and obtain approval for this use before rerunning the model.",
@@ -399,6 +407,14 @@ ADVICE = {
 # Written for a recipient who can consult the cited edition separately.
 # No interpolation of measurements, private reasons, limits or source excerpts.
 ISSUE = {
+    "envelopeLabel26": "A required label is missing or fails a placement, content or retention check.",
+    "envelopeSolarium26": "A solarium lacks a single complete glazing description.",
+    "envelopeAlteration26": "The highest alteration window transmittance exceeds the confirmed limit.",
+    "envelopeHeaders26": "At least one header group has insufficient insulation.",
+    "envelopeBelowGrade26": "Below-grade insulation stops short or is discontinuous.",
+    "envelopeCeiling26": "The ceiling detail lacks an accepted edge method or full thermal coverage.",
+    "envelopePerimeter26": "Perimeter insulation coverage, run or burial falls short.",
+    "envelopeHydronic26": "The heated slab lacks full underside coverage or adequate insulation.",
     "simAnnual26": "The proposed annual result exceeds its reference allowance.",
     "simEnvelope26": "The proposed envelope conductance exceeds the simulation allowance.",
     "simTool26": "The selected tool lacks approval or a checked simulation capability.",
@@ -1519,6 +1535,18 @@ def explain(finding, item, sources, facts):
     ):
         result["why"] = failure_reason(rule, spec) if failed else finding["reason"]
         result.update(spec["simulation"])
+    elif rule in (
+        "envelopeLabel26",
+        "envelopeSolarium26",
+        "envelopeAlteration26",
+        "envelopeHeaders26",
+        "envelopeBelowGrade26",
+        "envelopeCeiling26",
+        "envelopePerimeter26",
+        "envelopeHydronic26",
+    ):
+        result["why"] = failure_reason(rule, spec) if failed else finding["reason"]
+        result.update(spec["envelopeOpenings"])
     elif rule in (
         "mdDuctListing",
         "mdDuctInsulation",

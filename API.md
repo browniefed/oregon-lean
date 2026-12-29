@@ -563,6 +563,14 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | simVendor26 | 2026 ORSC | Software vendor test evidence and public disclosures for the version used | determination |
 | simPermit26 | 2026 ORSC | Proposed simulation report and worst-case or site-specific basis | determination |
 | simOccupancy26 | 2026 ORSC | Site-specific simulation report for the completed dwelling | determination |
+| envelopeLabel26 | 2026 ORSC | Required thermal labels, approval, orientation, disclosures and retention | determination |
+| envelopeSolarium26 | 2026 ORSC | Label inventory for solarium glazing | determination |
+| envelopeAlteration26 | 2026 ORSC | Maximum alteration window U-factor on one confirmed basis | determination |
+| envelopeHeaders26 | 2026 ORSC | Insulation in eligible header voids by depth group | determination |
+| envelopeBelowGrade26 | 2026 ORSC | Insulation extent on walls enclosing heated below-grade space | determination |
+| envelopeCeiling26 | 2026 ORSC | Edge and field insulation for advanced ceiling framing | determination |
+| envelopePerimeter26 | 2026 ORSC | Slab perimeter coverage, extent and exterior insulation burial | determination |
+| envelopeHydronic26 | 2026 ORSC | Underside coverage and insulation beneath a hydronically heated slab | determination |
 | mdDuctListing | 2010 OMDISC | Underfloor HVAC duct product listing | determination |
 | mdDuctInsulation | 2010 OMDISC | Insulation rating of manufactured dwelling duct material | determination |
 | mdDuctVapor | 2010 OMDISC | Permeance rating of the duct vapor retarder | determination |

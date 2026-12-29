@@ -800,6 +800,16 @@ def inventory(request):
                 "Recheck the ORSC energy locators against the reviewed chapter"
             )
         energy_links = {
+            "N1102.3(1)": ["envelopeAlteration26"],
+            "N1104.4.1": ["envelopeLabel26"],
+            "N1104.4.2": ["envelopeSolarium26"],
+            "N1104.4.4": ["envelopeAlteration26"],
+            "N1104.5.1": ["envelopeHeaders26"],
+            "N1104.5.2": ["envelopeHeaders26"],
+            "N1104.5.3": ["envelopeBelowGrade26"],
+            "N1104.6": ["envelopeCeiling26"],
+            "N1104.7": ["envelopePerimeter26"],
+            "N1104.7.1": ["envelopeHydronic26"],
             "N1110.1": ["simAnnual26"],
             "N1110.2": ["simAnnual26", "simEnvelope26"],
             "N1110.4": ["simPermit26", "simOccupancy26"],
@@ -930,7 +940,7 @@ def inventory(request):
                     or (
                         kind == "table"
                         and identifier
-                        in ("N1105.6", "N1102.3(2)", "N1109.2", "N1104.8")
+                        in ("N1105.6", "N1102.3(1)", "N1102.3(2)", "N1109.2", "N1104.8")
                     )
                 )
                 else []
