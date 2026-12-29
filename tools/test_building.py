@@ -8664,6 +8664,46 @@ class IFC(unittest.TestCase):
             cases.append((facts[0], state))
         self.assertEqual(statuses([f for f, _ in cases]), [s for _, s in cases])
 
+    def test_malformed_review_isolation(self):
+        cases = []
+        for name, profile, rule, bad in [
+            ("rooftop-geometry", "rooftopGeometry", "rtuWeight", {"source": 123}),
+            (
+                "rooftop-geometry",
+                "rooftopGeometry",
+                "rtuDimensions",
+                {"recordConfirmed": False},
+            ),
+            (
+                "toilet-geometry",
+                "toiletGeometry",
+                "adaToiletSeat",
+                {"scopeConfirmed": 1},
+            ),
+            ("toilet-geometry", "toiletGeometry", "adaToiletSeat", {"edition": []}),
+            (
+                "legacy-wiring26",
+                "legacyWiringReviews",
+                "legacySurvey",
+                {"recordConfirmed": "yes"},
+            ),
+            (
+                "legacy-wiring26",
+                "legacyWiringReviews",
+                "legacySurvey",
+                {"recordRef": {}},
+            ),
+        ]:
+            path = DATA / (name + ".ifc")
+            manifest = json.loads(path.with_suffix(".json").read_text())
+            guid = next(iter(manifest[profile]))
+            manifest[profile][guid].update(bad)
+            facts, _ = extract(path, manifest)
+            selected = [f for f in facts if f["rule"] == rule]
+            self.assertEqual(len(selected), 2)
+            cases.extend(selected)
+        self.assertEqual(statuses(cases), [MISSING, FAIL] * 6)
+
     def test_conflicting_surveys(self):
         for name, profile, survey in [
             ("toilet-geometry", "toiletGeometry", "accessibleToiletReviews"),

@@ -111,9 +111,14 @@ def measure(entries, products, boxes, project, confirmed):
     )
     facts, details = [], {}
     for guid, a in sorted(entries.items()):
+        context = ifc.review_context(a)
         trace = details[guid] = {}
         record = {}
         try:
+            ifc.require(
+                "recordConfirmed" not in a or a["recordConfirmed"] is True,
+                "resolve conflicting review confirmation",
+            )
             old = a["existing"]
             ifc.require(
                 isinstance(old, str) and uses[guid] == uses[old] == 1,
@@ -149,7 +154,7 @@ def measure(entries, products, boxes, project, confirmed):
                     grams, mass_error, GRAMS_PER_DECILB
                 )
             record.update(
-                recordRef=a.get("source"),
+                recordRef=context.get("source"),
                 recordConfirmed=True,
                 inventoryConfirmed=True,
                 rooftopReplacement=True,
@@ -159,9 +164,12 @@ def measure(entries, products, boxes, project, confirmed):
             record = {}
         for rule in ("rtuDimensions", "rtuWeight"):
             fact = ifc.base_fact(
-                a, guid, rule, "determination", confirmed and "problem" not in trace
+                context,
+                guid,
+                rule,
+                "determination",
+                confirmed and "problem" not in trace,
             )
-            fact["uncertainty"] = None
             fact["rooftopReplacementReview"] = record
             facts.append(fact)
     return facts, details

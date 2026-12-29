@@ -137,7 +137,9 @@ def _survey(guid, a, products, boxes, trace, require, local_box):
     for key, role in ids.items():
         obj = products[key]
         if role == "fixture":
-            match = obj.is_a("IfcSanitaryTerminal") and obj.PredefinedType == "TOILETPAN"
+            match = (
+                obj.is_a("IfcSanitaryTerminal") and obj.PredefinedType == "TOILETPAN"
+            )
         elif role in ("rearWall", "sideWall"):
             match = obj.is_a("IfcWall")
         elif role == "finishedFloor":
@@ -285,7 +287,9 @@ def _survey(guid, a, products, boxes, trace, require, local_box):
             )
             record["sideBarStartUm"] = reading(bar_y[0] - rear)
             record["sideBarLengthUm"] = reading(length)
-            trace.update(sideBarStartUm=str(bar_y[0] - rear), sideBarLengthUm=str(length))
+            trace.update(
+                sideBarStartUm=str(bar_y[0] - rear), sideBarLengthUm=str(length)
+            )
         else:
             require(
                 bar_y[0] >= rear and bar_y[1] <= front and bar_t[1] <= wall,
@@ -304,9 +308,9 @@ def _survey(guid, a, products, boxes, trace, require, local_box):
 def measure(entries, products, boxes, surveyed):
     """Facts and private details for each nominated water closet GlobalId."""
     if __package__:
-        from .building_ifc import base_fact, local_box, require
+        from .building_ifc import base_fact, local_box, require, review_context
     else:
-        from building_ifc import base_fact, local_box, require
+        from building_ifc import base_fact, local_box, require, review_context
 
     require(
         isinstance(entries, dict) and set(entries) <= products.keys(),
@@ -347,7 +351,9 @@ def measure(entries, products, boxes, surveyed):
             readings = {}
         record.update(readings)
         for rule in RULES:
-            fact = base_fact(a, guid, rule, "determination", "problem" not in trace)
+            fact = base_fact(
+                review_context(a), guid, rule, "determination", "problem" not in trace
+            )
             fact["accessibleToiletReview"] = record
             facts.append(fact)
     return facts, details

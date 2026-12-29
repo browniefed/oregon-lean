@@ -120,6 +120,27 @@ SPACE_RULES = {
 }
 
 
+def review_context(entry):
+    """Keep a malformed survey field from breaking unrelated Lean decisions."""
+    return {
+        name: entry[name]
+        for kind, fields in (
+            (str, ("edition", "source", "recordRef")),
+            (
+                bool,
+                (
+                    "scopeConfirmed",
+                    "exceptionsCleared",
+                    "recordConfirmed",
+                    "inventoryConfirmed",
+                ),
+            ),
+        )
+        for name in fields
+        if isinstance(entry.get(name), kind)
+    }
+
+
 def base_fact(a, guid, rule, unit, covered):
     """Only assertions about context cross the manifest boundary. Measurements come from IFC."""
     return {
@@ -3349,14 +3370,19 @@ def profile_records(entries, products, confirmed, key):
         except (TypeError, ValueError, KeyError, AttributeError, IndexError) as exc:
             trace["problem"] = str(exc)
             record = {}
+        context = review_context(a)
         record.update(
-            recordRef=a.get("recordRef"),
-            recordConfirmed=a.get("recordConfirmed"),
-            inventoryConfirmed=a.get("inventoryConfirmed"),
+            recordRef=context.get("recordRef"),
+            recordConfirmed=context.get("recordConfirmed"),
+            inventoryConfirmed=context.get("inventoryConfirmed"),
         )
         for rule in rules:
             fact = base_fact(
-                a, guid, rule, "determination", confirmed and "problem" not in trace
+                context,
+                guid,
+                rule,
+                "determination",
+                confirmed and "problem" not in trace,
             )
             fact[key + "Review"] = record
             facts.append(fact)
