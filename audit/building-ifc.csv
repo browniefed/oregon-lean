@@ -246,6 +246,11 @@ energy,voltageDropBasis,extra/dedicated-data-power.json,energy-systems.json extr
 energy,zoneShutoff,extra/oversized-supplemental-heat.json,energy-hvac.json extra/rejected-shared-ventilation.json extra/shared-ventilation.json,,,
 fire,fireRoadHeight,fire-height.json,extra/low-fire-clearance.json,,,
 fire,fireRoadWidth,fire-width.json,extra/narrow-fire-road.json,,,
+fire,ofcLoadDiagram,occupant-load.json,occupant-load.json,,,occupant-load.json
+fire,ofcLoadIncrease,occupant-load.json,occupant-load.json,,,occupant-load.json
+fire,ofcLoadMinimum,occupant-load.json,occupant-load.json,occupant-load.json,,
+fire,ofcLoadPosting,occupant-load.json,occupant-load.json,,,
+fire,ofcLoadSign,occupant-load.json,occupant-load.json,,,
 fire,ofcPathAccessible,egress-volume.json,egress-volume.json,,,
 fire,ofcPathAttachment,egress-volume.json,egress-volume.json,,,
 fire,ofcPathBarrier,egress-volume.json,egress-volume.json,,,egress-volume.json

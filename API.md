@@ -858,6 +858,11 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | ofcWidthStair | 2025 OFC | Stairway capacity by story | determination |
 | ofcWidthOther | 2025 OFC | Other component capacity | determination |
 | ofcWidthContinuity | 2025 OFC | Capacity through the public way connection | determination |
+| ofcLoadMinimum | 2025 OFC | Single function occupant load floor | determination |
+| ofcLoadIncrease | 2025 OFC | Increased load density | determination |
+| ofcLoadDiagram | 2025 OFC | Officially required increase diagram | determination |
+| ofcLoadPosting | 2025 OFC | Assembly load posting | determination |
+| ofcLoadSign | 2025 OFC | Assembly load sign quality | determination |
 | homeOutdoorSupport | 2023 ORSC | Support for independent outdoor ground-supported equipment | determination |
 | homeOutdoorAttachment | 2023 ORSC | Attachment required by the manufacturer | determination |
 | hpwhInstructions | 2025 OMSC | Heat pump water heater drain installation instructions | determination |

@@ -321,6 +321,7 @@ location.json,IfcDuctSegment,RIGIDSEGMENT,OregonLocationReview,,locationReviews,
 loft.json,IfcSlab,FLOOR,,,sleepingLofts,loftBelow loftFloorArea loftHeadroom loftHighArea loftRoomShare
 md-ducts.json,IfcDuctSegment,FLEXIBLESEGMENT,OregonManufacturedDuct,,manufacturedDuctReviews,mdDuctBore mdDuctCondition mdDuctGap mdDuctInsulation mdDuctListing mdDuctSupport mdDuctVapor
 mounting.json,IfcUnitaryEquipment,AIRHANDLER,,,applianceElevations equipment,applianceDepth applianceGrade garageHeight ignitionHeight
+occupant-load.json,IfcSpace,USERDEFINED,OregonOccupantLoad,,occupantLoadReviews,ofcLoadDiagram ofcLoadIncrease ofcLoadMinimum ofcLoadPosting ofcLoadSign
 openings.json,IfcDoor,DOOR,OregonOpeningTravel,,equipment openings workingSpaces,personnelOpening
 openings.json,IfcElectricDistributionBoard,DISTRIBUTIONBOARD,OregonOpeningTravel,,equipment openings workingSpaces,panelDepth panelOpening
 openings.json,IfcSpace,USERDEFINED,,,equipment openings workingSpaces,panelHeight panelWidth

@@ -231,6 +231,11 @@ ADVICE = {
     "ofcWidthStair": "Increase available stair width or review the assigned story load and qualifying systems.",
     "ofcWidthOther": "Increase the clear span or review the assigned load and qualifying systems.",
     "ofcWidthContinuity": "Restore the required capacity and width along the route to the public way.",
+    "ofcLoadMinimum": "Recheck the published factor and floor area and increase the design load or document approval.",
+    "ofcLoadIncrease": "Reduce the proposed increase or provide more occupiable space and renew the review.",
+    "ofcLoadDiagram": "Obtain approval and complete the required diagram submission or posting.",
+    "ofcLoadPosting": "Provide visible load information for each intended layout near the designated doorway.",
+    "ofcLoadSign": "Install and maintain a permanent legible sign with an approved design.",
     "homeOutdoorSupport": "Provide a suitable foundation or pad. Verify grade clearance, support capacity and installation instructions.",
     "homeOutdoorAttachment": "Check the installed model and revision, then correct the support and fastening to match its installation instructions.",
     "hpwhInstructions": "Correct the drain installation against the instructions for the installed water heater.",
@@ -936,6 +941,11 @@ ISSUE = {
     "ofcWidthStair": "The stair width falls short for the assigned story load.",
     "ofcWidthOther": "The clear span is too narrow for the assigned load.",
     "ofcWidthContinuity": "The route loses required width or capacity before reaching the public way.",
+    "ofcLoadMinimum": "The design load falls short for the reviewed area and factor.",
+    "ofcLoadIncrease": "The proposed increase exceeds the occupiable area allowance.",
+    "ofcLoadDiagram": "An official diagram condition remains unmet.",
+    "ofcLoadPosting": "The assembly space lacks adequate load posting.",
+    "ofcLoadSign": "A load sign design or maintenance condition failed.",
     "homeOutdoorSupport": "The inspected outdoor equipment lacks a supporting foundation or pad.",
     "homeOutdoorAttachment": "The inspected installation lacks the required support or fastening.",
     "hpwhInstructions": "The general condensate installation differs from the reviewed instructions.",
@@ -2409,6 +2419,9 @@ def explain(finding, item, sources, facts):
     elif "egressWidth" in spec:
         result["why"] = finding["reason"]
         result.update(spec["egressWidth"])
+    elif "occupantLoad" in spec:
+        result["why"] = finding["reason"]
+        result.update(spec["occupantLoad"])
     elif rule in ("homeOutdoorSupport", "homeOutdoorAttachment"):
         result["why"] = finding["reason"]
     elif rule in (

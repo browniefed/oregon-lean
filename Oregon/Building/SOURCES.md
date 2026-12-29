@@ -650,3 +650,11 @@ verify load assignments against §1004. Check the component-specific
 width source separately. The reduced factors require both full qualifying
 sprinkler coverage under §903.3.1.1 or §903.3.1.2 and the §907.5.2.2 system
 in eligible occupancies. Confirm the unit basis before multiplying.
+
+For [OFC §1004, printed pages 192–194](https://shop.iccsafe.org/media/wysiwyg/material/5141L25-Sample.pdf#page=4),
+verify the function, area definition, factor and table notes against the
+applicable edition. Exact cross multiplication compares the design load
+with the area bound without rounding a fractional population. Resolve
+special seating, mixed functions, approvals and outdoor use separately.
+The increased-load density cap applies only to a proposed increase. Check
+instructions about diagram submission and posting separately.

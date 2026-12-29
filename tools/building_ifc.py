@@ -3767,6 +3767,50 @@ INSPECTION_PROFILES = {
             (),
         ),
     ],
+    "occupantLoad": [
+        (
+            (
+                "IfcSpace",
+            ),
+            "OregonOccupantLoad",
+            (
+                "ofcLoadMinimum",
+                "ofcLoadIncrease",
+                "ofcLoadDiagram",
+                "ofcLoadPosting",
+                "ofcLoadSign",
+            ),
+            (
+                "AuthorityConfirmed",
+                "OrdinaryListedFunction",
+                "FixedSeats",
+                "ApprovedReduction",
+                "FactorConfirmed",
+                "AreaBasisConfirmed",
+                "IncreaseRequested",
+                "IncreaseApproved",
+                "SubmissionRequired",
+                "PostingRequired",
+                "DiagramApproved",
+                "DiagramSubmitted",
+                "DiagramPosted",
+                "Assembly",
+                "LoadPosted",
+                "Conspicuous",
+                "NearExit",
+                "ConfigurationsCovered",
+                "SignApproved",
+                "Legible",
+                "Permanent",
+                "Maintained",
+            ),
+            (
+                "AreaBasis",
+                "Basis",
+            ),
+            (),
+        ),
+    ],
     "outdoorSupport": [
         (
             ("IfcCondenser", "IfcUnitaryEquipment", "IfcChiller"),
@@ -4674,6 +4718,8 @@ def profile_records(entries, products, confirmed, key):
             types.update(FactorMilli="IfcInteger", TableMilliCfm="IfcInteger")
         if key == "egressWidth":
             types.update(ServedLoad="IfcInteger", ComponentMinimumUm="IfcInteger")
+        if key == "occupantLoad":
+            types.update(FactorFt2="IfcInteger", DesignLoad="IfcInteger")
         if key == "parkPlay":
             types["OccupiedDwellings"] = "IfcInteger"
         trace = details[guid] = {}
@@ -4868,6 +4914,13 @@ def profile_records(entries, products, confirmed, key):
                     from egress_width_ifc import egress_width
 
                 record.update(egress_width(product, a, trace))
+            if key == "occupantLoad":
+                if __package__:
+                    from .occupancy_area_ifc import occupancy_area
+                else:
+                    from occupancy_area_ifc import occupancy_area
+
+                record.update(occupancy_area(product, a, trace))
             if key == "wiringSupport":
                 if __package__:
                     from .wiring_support_ifc import supports

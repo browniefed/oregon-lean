@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "sha256": "0ef0a90138988a81d726c771f49aa4121b9fe2460d57f9ceda8e352e5f4f9808",
+  "coverageConfirmed": true,
+  "occupantLoadReviews": {
+    "0000000000000000000028": {
+      "edition": "2025 OFC",
+      "recordRef": "PRIVATE-PATH-28",
+      "source": "PRIVATE-SURVEY",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "errorUm": 0,
+      "areaConfirmed": true
+    },
+    "0000000000000000000058": {
+      "edition": "2025 OFC",
+      "recordRef": "PRIVATE-PATH-58",
+      "source": "PRIVATE-SURVEY",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "errorUm": 0,
+      "areaConfirmed": true
+    },
+    "0000000000000000000088": {
+      "edition": "2025 OFC",
+      "recordRef": "PRIVATE-PATH-88",
+      "source": "PRIVATE-SURVEY",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "errorUm": 0,
+      "areaConfirmed": true
+    },
+    "0000000000000000000121": {
+      "edition": "2025 OFC",
+      "recordRef": "PRIVATE-PATH-121",
+      "source": "PRIVATE-SURVEY",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "errorUm": 0,
+      "areaConfirmed": true
+    }
+  }
+}

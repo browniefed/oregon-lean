@@ -10,6 +10,19 @@ identifier,page,printedPage,topic,rules,gap
 1003.5,3,191,Elevation changes,,Review sloped surfaces and exceptions separately
 1003.6,4,192,Path continuity,ofcPathUninterrupted ofcPathCapacity,Trace paths and permitted obstructions with the authority
 1003.7,4,192,Mechanical conveyances,ofcPathConveyance,Review accessible elevator exceptions
+1004.1,4,192,Design load,,Identify the full design population
+1004.2,4,192,Cumulative loads,,Trace shared egress paths and convergence
+1004.2.1,4,192,Intervening spaces,,Verify all tributary rooms
+1004.2.2,4,192,Mezzanines,,Trace contributions to adjoining levels
+1004.2.3,4,192,Separate stories,,Review convergence
+1004.3,4,192,Multiple functions,,Determine areas and loads separately
+1004.4,4,192,Multiple occupancies,,Verify requirements along shared routes
+1004.5,4,192,Area calculation,ofcLoadMinimum,Verify the numeric function row and area basis in the table on printed pages 192 and 193
+1004.5.1,5,193,Increased design load,ofcLoadIncrease ofcLoadDiagram,Confirm all other conditions and instructions from the official
+1004.6,5,193,Fixed seating,,Review special seating and the continuation on printed page 194
+1004.7,6,194,Exterior uses,,Obtain the assigned load
+1004.8,6,194,Dense business use,,Verify special factors with the official
+1004.9,6,194,Assembly signs,ofcLoadPosting ofcLoadSign,Inspect approved layout and sign records
 1005.1,6,194,Sizing applicability,,Review assembly aisle exceptions
 1005.2,6,194,Component minimum,ofcWidthComponent,Supply the verified minimum from the applicable component provision
 1005.3,6,194,Capacity factors,,Review served loads and bottlenecks throughout the system
