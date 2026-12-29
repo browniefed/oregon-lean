@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 593 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 599 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and [IFC examples for each registered check](#ifc-examples-by-rule). | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -168,8 +168,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-113 stored models with 126 manifests and 120 generated models. Each of the
-593 rules reaches at least one `conditionMet` or `conditionFailed`
+114 stored models with 127 manifests and 120 generated models. Each of the
+599 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad`, `liftPowerOpening`, `accessAffected`,
 `accessElevatorRequired` and `osscAssemblyPrimary`. For these triggers,
@@ -4805,3 +4805,39 @@ calculation are distinct from the label. After a relevant modification
 verify the revised current, ratings at the line terminals and updated
 marking. Keep the calculation and equipment records private. This workflow
 checks attestations and leaves the engineering analysis with the designer.
+
+## New dwelling additional measures
+
+[2026 ORSC N1102.3.1–2 and Table N1102.3(2)](https://www.oregon.gov/bcd/codes-stand/Documents/26orsc-ch11.pdf#page=1)
+apply here only to a reviewed new dwelling on the prescriptive path.
+[MeasurePackage](MeasurePackage.lean) counts each distinct measure once.
+The [example](../../tools/fixtures/building/dwelling-measures.ifc)
+and [manifest](../../tools/fixtures/building/dwelling-measures.json) use one
+IfcBuilding per dwelling. Match an OregonMeasurePackage record to its
+measurePackageReviews entry. Direct API facts use measurePackageReview.
+
+* Set Claim1 through Claim8 explicitly. For any of the first four
+  selections require EarlierClaimsVerified after a separate review of every
+  such selection. Do not infer eligibility for a wall or envelope upgrade
+  from its label. The heat loss credit cannot combine with either upgrade.
+* Confirm RouteVerified independently of the credit count. Check duct
+  placement and HVAC exception eligibility separately. Use Basis US or SI,
+  DwellingMm2 for the dwelling size branch and ConditionedMm2 for renewable
+  sizing. These are separate area determinations, in square millimetres.
+* Use thousandths for heating efficiency (MilliHspf2), heat recovery as a
+  fraction (MilliSre), combined fan performance (MilliCfmPerWatt) and
+  tested air changes (MilliAch50). Confirm whole-house heat recovery,
+  combined fan coverage and independent testing. Confirm the primary-zone
+  ductless replacement and all bedroom zonal controls.
+* For heat loss, verify the reference and proposed calculations under
+  Table N1104.1(1) before setting UaBasisConfirmed. Use the same units
+  scaled by a thousand for ReferenceMilliUa and ProposedMilliUa.
+* RenewableMilliW is installed on-site power in milliwatts. The evaluator
+  compares both the fixed and area-dependent minimums and rounds the
+  required power up to a whole milliwatt. Additional capacity earns no
+  additional credit. All readings need an absolute Error in the same units.
+
+The count check requires sufficient selections and evidence for each one.
+Resolve any failed or ambiguous individual credit before relying on that
+count. The separate duct and split-system records retain their own reviewed
+counts. Use a consistent schedule across all three records.

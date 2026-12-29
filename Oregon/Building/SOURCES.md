@@ -414,3 +414,12 @@ provides §110.24(A) and (B) and the disposition of their exceptions.
 Review the referenced marking standard in NFPA 70 §110.21(B) independently.
 Verify service classification, utility information and any supervising
 electrician decision against the project record.
+
+### New dwelling energy credits
+
+Use [Chapter 11 p. 1](https://www.oregon.gov/bcd/codes-stand/Documents/26orsc-ch11.pdf#page=1)
+for the count and [p. 3](https://www.oregon.gov/bcd/codes-stand/Documents/26orsc-ch11.pdf#page=3)
+for the credit options and restrictions. Verify the direction of the
+printed U-factor inequalities for measures 3 and 4 with BCD before automating
+those thresholds. Retain independent review for the early credits, reference
+design, duct exception and cooling eligibility.

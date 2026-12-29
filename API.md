@@ -726,6 +726,12 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | serviceCurrentMarking | 2026 OESC | Service fault current marking and calculation date | determination |
 | serviceCurrentDocumentation | 2026 OESC | Availability of the service fault current calculation | determination |
 | serviceCurrentModification | 2026 OESC | Service equipment review after fault current changes | determination |
+| dwellingMeasureCompatibility | 2026 ORSC | Compatibility of wall and envelope credits | determination |
+| dwellingMeasureCount | 2026 ORSC | Distinct additional measures for a new dwelling | determination |
+| dwellingMeasureDuctless | 2026 ORSC | Ductless primary heating and bedroom controls | determination |
+| dwellingMeasureUa | 2026 ORSC | Envelope heat loss reduction against the standard reference | determination |
+| dwellingMeasureVentilation | 2026 ORSC | Heat recovery, fan efficacy and independent air leakage test | determination |
+| dwellingMeasureRenewable | 2026 ORSC | On-site renewable capacity for conditioned area | determination |
 | homeOutdoorSupport | 2023 ORSC | Support for independent outdoor ground-supported equipment | determination |
 | homeOutdoorAttachment | 2023 ORSC | Attachment required by the manufacturer | determination |
 | hpwhInstructions | 2025 OMSC | Heat pump water heater drain installation instructions | determination |

@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "sha256": "49b0417c423e0c3fcc294916083bc2a6ff71d454228ad92a4cac8647057623d9",
+  "coverageConfirmed": true,
+  "measurePackageReviews": {
+    "0000000000000000000021": {
+      "edition": "2026 ORSC",
+      "recordRef": "PRIVATE-BUILDING-21",
+      "source": "PRIVATE-SURVEY",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true
+    },
+    "0000000000000000000066": {
+      "edition": "2026 ORSC",
+      "recordRef": "PRIVATE-BUILDING-66",
+      "source": "PRIVATE-SURVEY",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true
+    }
+  }
+}

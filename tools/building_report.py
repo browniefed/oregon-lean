@@ -113,6 +113,12 @@ ADVICE = {
     "serviceCurrentMarking": "Have the electrical designer verify the calculated value and provide a legible dated field marking.",
     "serviceCurrentDocumentation": "Document the verified calculation and make it available to authorized project and operations staff.",
     "serviceCurrentModification": "Have a qualified designer verify the revised fault current, check equipment ratings and update the marking.",
+    "dwellingMeasureCompatibility": "Choose a compatible set of envelope measures and document the revised schedule.",
+    "dwellingMeasureCount": "Reconcile the route and dwelling area and select enough distinct qualifying measures.",
+    "dwellingMeasureDuctless": "Verify all-electric heat, primary-zone replacement, heating efficiency and programmable bedroom controls.",
+    "dwellingMeasureUa": "Review heat loss calculations and improve the proposed envelope or choose another measure.",
+    "dwellingMeasureVentilation": "Review the recovery unit and combined fans, address leakage and obtain independent test results.",
+    "dwellingMeasureRenewable": "Confirm the conditioned area and installed capacity or select another measure.",
     "homeOutdoorSupport": "Provide a suitable foundation or pad. Verify grade clearance, support capacity and installation instructions.",
     "homeOutdoorAttachment": "Check the installed model and revision, then correct the support and fastening to match its installation instructions.",
     "hpwhInstructions": "Correct the drain installation against the instructions for the installed water heater.",
@@ -700,6 +706,12 @@ ISSUE = {
     "serviceCurrentMarking": "The field marking is missing or failed the identification and date review.",
     "serviceCurrentDocumentation": "The calculation is undocumented or unavailable to authorized personnel.",
     "serviceCurrentModification": "The post-modification current, rating or marking review identified a deficiency.",
+    "dwellingMeasureCompatibility": "The selected heat loss and envelope credits cannot be combined.",
+    "dwellingMeasureCount": "The selection is insufficient or combines incompatible measures or routes.",
+    "dwellingMeasureDuctless": "The ductless heating arrangement or rating does not qualify.",
+    "dwellingMeasureUa": "The proposed envelope heat loss is too high relative to the reference.",
+    "dwellingMeasureVentilation": "The ventilation or independent leakage evidence fails the selected performance criteria.",
+    "dwellingMeasureRenewable": "The installed on-site renewable generation does not satisfy the capacity criterion.",
     "homeOutdoorSupport": "The inspected outdoor equipment lacks a supporting foundation or pad.",
     "homeOutdoorAttachment": "The inspected installation lacks the required support or fastening.",
     "hpwhInstructions": "The general condensate installation differs from the reviewed instructions.",
@@ -1227,6 +1239,10 @@ NOTICE_STATUS = {
 
 
 DISPLAY = {
+    "milli-HSPF2": "HSPF2",
+    "milli-fraction": "fraction",
+    "milli-cfm/W": "cfm/W",
+    "milli-ACH50": "ACH50",
     "milliF": "°F",
     "milliC": "°C",
     "milli-lbf": "lbf",
@@ -2105,6 +2121,13 @@ def explain(finding, item, sources, facts):
     elif "faultCurrent" in spec:
         result["why"] = finding["reason"]
         result.update(spec["faultCurrent"])
+    elif "measurePackage" in spec:
+        result["why"] = finding["reason"]
+        result.update(spec["measurePackage"])
+        if failed and result.get("comparisons"):
+            changes = interval_changes(result["comparisons"])
+            if changes:
+                result["adjustments"] = changes
     elif rule in ("homeOutdoorSupport", "homeOutdoorAttachment"):
         result["why"] = finding["reason"]
     elif rule in (
