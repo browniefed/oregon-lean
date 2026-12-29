@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 994 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 1006 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and [IFC examples for each registered check](#ifc-examples-by-rule). | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -198,8 +198,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-175 stored models with 188 manifests and 120 generated models. Each of the
-994 rules reaches at least one `conditionMet` or `conditionFailed`
+177 stored models with 190 manifests and 120 generated models. Each of the
+1006 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad`, `liftPowerOpening`, `accessAffected`,
 `accessElevatorRequired` and `osscAssemblyPrimary`. For these triggers,
@@ -6499,7 +6499,10 @@ with a matching RecordRef and the applicable review confirmations.
 - Lean compares the largest adjacent centre spacing, smallest strap width
   and vertical earth gap with the selected US or SI limits. One support
   cannot establish an interval. Record the material, alternate approval
-  route and gauge separately on OregonDuctInstallation. Set
+  route and gauge separately on OregonDuctInstallation. Confirm
+  SpecialSupportRule is false before relying on generic metal hanger
+  limits. For example, check dryer exhaust under M1502.4.2. Overlapping
+  factory or fiberglass support classifications need review. Set
   ApprovedCoverBetween only for approved groundcover under the run.
 - Record metal sealing tape and its use exclusively at replaceable equipment
   connections separately from tape-only transitions. Verify fastening,
@@ -6522,3 +6525,46 @@ approval, the applicable installation instructions, drainage, materials
 and records of sealing, securing and testing before cover independently.
 This adapter extracts those inspection records from the IFC. Geometry
 alone cannot establish the construction sequence or product approvals.
+
+### 2023 residential cavities and return air
+
+[CavityAir](CavityAir.lean) screens M1601.1.1.1, M1601.1.1.2 and M1601.5.
+See the [IFC4 model](../../tools/fixtures/building/cavity-air.ifc) and
+[sidecar](../../tools/fixtures/building/cavity-air.json).
+
+- Key `cavityAirReviews` by a USERDEFINED IfcSpace with ObjectType
+  StudCavity, SolidFloorJoistCavity, Crawlspace or OtherBuildingCavity.
+  Record Work as new, addition, alteration or remodel. Service describes
+  the cavity itself. Choose supplyDuct, returnDuct, supplyPlenum,
+  returnPlenum or none. A separate duct crossing the space does not make
+  that space a plenum. Flag OtherException for claimed M1601.1.1 allowances
+  and refer those cases for review. Check crawlspace plenum use independently
+  of the construction date.
+- Assign the cavity and all its source rooms to one CavitySources IfcGroup.
+  List source room GlobalIds under `sources` and verify `sourcesConfirmed`.
+  The [reader](../../tools/cavity_air_ifc.py) counts distinct parent
+  IfcBuildingStorey occurrences for these rooms. Confirm that each floor
+  has a single storey and that each room is assigned directly to one
+  storey in the same building. Missing source floors cannot satisfy the
+  single-floor check.
+- Supply OregonCavityAir inspection evidence for gypsum, condensation,
+  required ratings, penetration protection, fireblocking and air isolation.
+  AirTemperature is the maximum nonnegative temperature in thousandths of
+  °F (US) or °C (SI), with AirTemperatureError in the same units.
+
+[ReturnAir](ReturnAir.lean) screens M1602.2 items 3 and 6.
+See the [grille example](../../tools/fixtures/building/return-air.ifc) and
+[manifest](../../tools/fixtures/building/return-air.json).
+
+- Use `returnAirReviews` on an IfcAirTerminal GRILLE. In OregonReturnAir
+  identify ApplicableOpening and ReturnPath separately. ManufacturerSizing,
+  ManualD and ApprovedDesign are independent sizing routes. One confirmed
+  method suffices. Reject sizing only after ruling out all three.
+- Confirm `pathsConfirmed` for one connected path. Use ReturnSources and
+  ReturnDestinations IfcGroups to assign the grille and each role's rooms.
+  List the corresponding IfcSpace IDs under `sources` and `destinations`.
+  The [adapter](../../tools/return_air_ifc.py) requires one direct DwellingUnit
+  IfcZone per room. Lean checks whether all ends share a single dwelling.
+  Review independent circuits separately. Verify zones, path continuity
+  and omitted spaces against the actual installation. Airflow, prohibited
+  locations and combustion equipment clearances require separate checks.

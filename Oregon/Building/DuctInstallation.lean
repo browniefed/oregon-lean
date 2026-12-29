@@ -24,6 +24,7 @@ structure Record where
   metalTapeUsed : Option Bool := none
   onlyReplacementConnections : Option Bool := none
   tapeOnlyTransition : Option Bool := none
+  specialSupportRule : Option Bool := none
   alternateSupports : Option Bool := none
   supportKind : Option String := none
   supportSpacingUm : Option Reading := none
@@ -69,6 +70,9 @@ def spacing (x : Reading) : Finding :=
 
 def hangers (k : Check) (r : Record) : Option Finding := do
   if !(← r.metal) then return .outside "The run is outside the metal support check."
+  if ← r.specialSupportRule then return .review "Resolve the specific duct support rule before using generic metal limits."
+  if r.listedFactoryDuct == some true || r.fabricatedGlassDuct == some true then
+    return .review "Reconcile overlapping material and product support routes."
   if ← r.alternateSupports then return .review "Check approval and conditions for the alternate support system."
   let kind ← r.supportKind
   guard (["strap","wire","none"].contains kind)

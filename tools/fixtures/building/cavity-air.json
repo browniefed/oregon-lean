@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "sha256": "0e751095cb8d72cb05acf0567f67cb2fec4bbef30525455908bcec7bdc4a2c3c",
+  "coverageConfirmed": true,
+  "cavityAirReviews": {
+    "0000000000000000000028": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-CAVITY-0",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "sources": [
+        "0000000000000000000025",
+        "0000000000000000000026"
+      ],
+      "sourcesConfirmed": true
+    },
+    "0000000000000000000046": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-CAVITY-1",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "sources": [
+        "0000000000000000000025",
+        "0000000000000000000026"
+      ],
+      "sourcesConfirmed": true
+    },
+    "0000000000000000000064": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-CAVITY-2",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "sources": [],
+      "sourcesConfirmed": true
+    },
+    "0000000000000000000073": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-CAVITY-3",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "sources": [
+        "0000000000000000000025",
+        "0000000000000000000026"
+      ],
+      "sourcesConfirmed": true
+    },
+    "0000000000000000000082": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-CAVITY-4",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "sources": [],
+      "sourcesConfirmed": true
+    },
+    "0000000000000000000091": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-CAVITY-5",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "sources": [
+        "0000000000000000000025",
+        "0000000000000000000026"
+      ],
+      "sourcesConfirmed": true
+    },
+    "0000000000000000000100": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-CAVITY-6",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "sources": [
+        "0000000000000000000025",
+        "0000000000000000000026"
+      ],
+      "sourcesConfirmed": true
+    },
+    "0000000000000000000118": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-CAVITY-7",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "sources": [
+        "0000000000000000000025",
+        "0000000000000000000027"
+      ],
+      "sourcesConfirmed": true
+    }
+  }
+}

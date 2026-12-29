@@ -1221,6 +1221,18 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | buriedDuctSealed | 2023 ORSC | Underground duct sealing before cover | determination |
 | buriedDuctSecured | 2023 ORSC | Underground duct fastening before cover | determination |
 | buriedDuctTested | 2023 ORSC | Underground duct test before cover | determination |
+| cavityAirNewUse | 2023 ORSC | New work cavity air paths | determination |
+| cavityAirGypsumHeat | 2023 ORSC | Gypsum air temperature | determination |
+| cavityAirCondensation | 2023 ORSC | Gypsum condensation exposure | determination |
+| cavityAirSupply | 2023 ORSC | Stud or joist cavity air service | determination |
+| cavityAirRated | 2023 ORSC | Rated assemblies and air paths | determination |
+| cavityAirLevels | 2023 ORSC | Floors feeding a stud cavity | determination |
+| cavityAirPenetrations | 2023 ORSC | Cavity floor penetrations | determination |
+| cavityAirBlocking | 2023 ORSC | Cavity fireblocking | determination |
+| cavityAirLeakage | 2023 ORSC | Air isolation of cavities | determination |
+| cavityAirCrawl | 2023 ORSC | Crawlspace air plenums | determination |
+| returnAirSizing | 2023 ORSC | Return and transfer opening sizing | determination |
+| returnAirDwelling | 2023 ORSC | Return air separation between dwellings | determination |
 | homeOutdoorSupport | 2023 ORSC | Support for independent outdoor ground-supported equipment | determination |
 | homeOutdoorAttachment | 2023 ORSC | Attachment required by the manufacturer | determination |
 | hpwhInstructions | 2025 OMSC | Heat pump water heater drain installation instructions | determination |

@@ -17,6 +17,7 @@ def run_fact(key, **changes):
         "metal": True,
         "supportKind": "strap",
         "alternateSupports": False,
+        "specialSupportRule": False,
         "approvedCoverBetween": False,
         "basis": "US",
     }
@@ -148,6 +149,22 @@ class DuctChecks(unittest.TestCase):
                     FAIL,
                 ),
                 (run_fact("Spacing", alternateSupports=True), REVIEW),
+                (
+                    run_fact(
+                        "Spacing",
+                        specialSupportRule=True,
+                        supportSpacingUm=reading(2000000),
+                    ),
+                    REVIEW,
+                ),
+                (
+                    run_fact(
+                        "Spacing",
+                        listedFactoryDuct=True,
+                        supportSpacingUm=reading(2000000),
+                    ),
+                    REVIEW,
+                ),
                 (run_fact("Spacing", metal=False), OUT),
                 (run_fact("Spacing", supportKind="none"), REVIEW),
                 (
@@ -212,7 +229,7 @@ class DuctChecks(unittest.TestCase):
     @unittest.skipUnless(importlib.util.find_spec("ifcopenshell"), "optional IFC")
     def test_models(self):
         for name, key, count in [
-            ("duct-installation", "ductInstallation", 90),
+            ("duct-installation", "ductInstallation", 120),
             ("buried-duct", "buriedDuct", 55),
         ]:
             model = FIXTURES / (name + ".ifc")

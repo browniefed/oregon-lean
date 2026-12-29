@@ -1120,3 +1120,11 @@ Check M1601.4.6 insulation under N1105.2 separately. The
 [May errata, page 4](https://www.oregon.gov/bcd/codes-stand/Documents/23orsc-errata.pdf#page=4)
 correct a dryer penetration reference to the M1601.1.1 table. That
 correction does not establish duct material or penetration compliance.
+
+For [cavity and return-air checks](README.md#2023-residential-cavities-and-return-air),
+use the same marked summary on pages 172–173. Resolve the parent
+M1601.1.1 provisions before excluding allowances for new work. Apply the
+crawlspace plenum rule independently of the removed direct-connection
+language in M1602.2. The revised third item in M1602.2 governs opening
+sizing and the renumbered sixth item governs inter-dwelling discharge.
+The unchanged items omitted from the summary remain open for review.

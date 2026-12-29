@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "sha256": "2c99aa8d45b810d9b9f0c35d859c0837670f9315553f20cb70f83259ccd55a0c",
+  "coverageConfirmed": true,
+  "returnAirReviews": {
+    "0000000000000000000033": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-RETURN-0",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "sources": [
+        "0000000000000000000024"
+      ],
+      "destinations": [
+        "0000000000000000000025"
+      ],
+      "pathsConfirmed": true
+    },
+    "0000000000000000000047": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-RETURN-1",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "sources": [
+        "0000000000000000000024"
+      ],
+      "destinations": [
+        "0000000000000000000026"
+      ],
+      "pathsConfirmed": true
+    },
+    "0000000000000000000061": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-RETURN-2",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "sources": [
+        "0000000000000000000024",
+        "0000000000000000000025"
+      ],
+      "destinations": [
+        "0000000000000000000024"
+      ],
+      "pathsConfirmed": true
+    },
+    "0000000000000000000075": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-RETURN-3",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "sources": [
+        "0000000000000000000026",
+        "0000000000000000000027"
+      ],
+      "destinations": [
+        "0000000000000000000025",
+        "0000000000000000000027"
+      ],
+      "pathsConfirmed": true
+    }
+  }
+}

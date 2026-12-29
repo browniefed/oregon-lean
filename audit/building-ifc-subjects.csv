@@ -28,6 +28,7 @@ boiler-bank.json,IfcBoiler,STEAM,OregonBoilerBank,,boilerBankReviews,boilerBankH
 boiler-bank.json,IfcBoiler,WATER,OregonBoilerBank,,boilerBankReviews,boilerBankHeatingBank boilerBankManhole boilerBankPowerBank boilerBankPowerSide
 boiler.json,IfcBoiler,WATER,,,heatingBoilers,boilerSides boilerTop
 buried-duct.json,IfcDuctSegment,RIGIDSEGMENT,OregonBuriedDuct,,buriedDuctReviews,buriedDuctCorrosion buriedDuctDrainAccess buriedDuctDrainSlope buriedDuctInstructions buriedDuctMaterial buriedDuctPlasticClass buriedDuctPlasticHeat buriedDuctPlasticLoading buriedDuctSealed buriedDuctSecured buriedDuctTested
+cavity-air.json,IfcSpace,USERDEFINED,OregonCavityAir,,cavityAirReviews,cavityAirBlocking cavityAirCondensation cavityAirCrawl cavityAirGypsumHeat cavityAirLeakage cavityAirLevels cavityAirNewUse cavityAirPenetrations cavityAirRated cavityAirSupply
 cleanout-height.json,IfcElectricDistributionBoard,DISTRIBUTIONBOARD,,,equipment spaces,panelDepth
 cleanout-height.json,IfcSpace,USERDEFINED,,,equipment spaces,cleanoutHeight
 cleanout-height.json,IfcUnitaryEquipment,AIRHANDLER,,,equipment spaces,applianceDepth
@@ -395,6 +396,7 @@ records.json,IfcDistributionSystem,FIREPROTECTION,OregonHoodReview,,mechanicalRe
 records.json,IfcDistributionSystem,GAS,OregonGasTest,,mechanicalRecords,gasTestDrop gasTestDuration gasTestPressure
 refrigerant.json,IfcDistributionSystem,REFRIGERATION,OregonRefrigerantReview,,refrigerantReviews,a2lStandard shaftCharge shaftExterior shaftRated shaftTested shaftWater
 repair.json,IfcBeam,BEAM,OregonGravityForces OregonRepairReview,,repairReviews,alteredCapacity criticalRepair gravityRetrofit snowRepair
+return-air.json,IfcAirTerminal,GRILLE,OregonReturnAir,,returnAirReviews,returnAirDwelling returnAirSizing
 rollin-geometry.json,IfcSanitaryTerminal,SHOWER,,,rollinGeometry,adaRollInClearance adaRollInEntry adaRollInSize
 roofing.json,IfcCovering,ROOFING,,OregonRoofLayer,quantities,roofLayerWeight
 rooftop-geometry.json,IfcUnitaryEquipment,ROOFTOPUNIT,Pset_UnitaryEquipmentTypeCommon,Qto_UnitaryEquipmentBaseQuantities,rooftopGeometry,applianceDepth rtuDimensions rtuWeight

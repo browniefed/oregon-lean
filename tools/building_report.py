@@ -514,6 +514,18 @@ ADVICE = {
     "buriedDuctSealed": "Arrange inspection of the concealed work and verify sealing before cover.",
     "buriedDuctSecured": "Review the buried work with the inspector and verify fastening before cover.",
     "buriedDuctTested": "Coordinate remedial testing with the inspector and document the sequence.",
+    "cavityAirNewUse": "Provide an independent duct or plenum or document a specific M1601.1.1 allowance.",
+    "cavityAirGypsumHeat": "Reduce design temperature or provide a suitable non-gypsum air path.",
+    "cavityAirCondensation": "Eliminate condensation exposure or revise the air path material.",
+    "cavityAirSupply": "Use a separate supply duct and isolate the cavity from supply airflow.",
+    "cavityAirRated": "Move the air path outside the rated cavity and verify assembly integrity.",
+    "cavityAirLevels": "Separate the paths by floor or use an independent duct.",
+    "cavityAirPenetrations": "Review the affected floor penetrations and restore required protection.",
+    "cavityAirBlocking": "Fit fireblocking at adjacent concealed spaces and verify R302.11.",
+    "cavityAirLeakage": "Seal unintended paths into the cavity and verify the isolation.",
+    "cavityAirCrawl": "Provide a separate supply or return path and discontinue crawlspace plenum use.",
+    "returnAirSizing": "Resize the opening to the applicable manufacturer instructions, Manual D or an approved design.",
+    "returnAirDwelling": "Isolate return and discharge paths by dwelling and verify all served spaces.",
     "homeOutdoorSupport": "Provide a suitable foundation or pad. Verify grade clearance, support capacity and installation instructions.",
     "homeOutdoorAttachment": "Check the installed model and revision, then correct the support and fastening to match its installation instructions.",
     "hpwhInstructions": "Correct the drain installation against the instructions for the installed water heater.",
@@ -1502,6 +1514,18 @@ ISSUE = {
     "buriedDuctSealed": "The duct lacked a seal before cover.",
     "buriedDuctSecured": "The duct was unsecured before cover.",
     "buriedDuctTested": "The required test did not precede cover.",
+    "cavityAirNewUse": "New work uses an unqualified cavity as an air path.",
+    "cavityAirGypsumHeat": "The air is too hot for this gypsum installation.",
+    "cavityAirCondensation": "The gypsum is subject to condensation.",
+    "cavityAirSupply": "A stud or solid floor joist cavity conveys supply air.",
+    "cavityAirRated": "The air path occupies a required rated assembly.",
+    "cavityAirLevels": "A stud cavity receives air from more than one floor.",
+    "cavityAirPenetrations": "Floor penetration protection is deficient.",
+    "cavityAirBlocking": "The air path lacks qualifying fireblocking.",
+    "cavityAirLeakage": "Air can enter from other spaces.",
+    "cavityAirCrawl": "The crawlspace itself serves as a plenum.",
+    "returnAirSizing": "No qualifying sizing method was confirmed.",
+    "returnAirDwelling": "The return air path crosses dwelling units.",
     "homeOutdoorSupport": "The inspected outdoor equipment lacks a supporting foundation or pad.",
     "homeOutdoorAttachment": "The inspected installation lacks the required support or fastening.",
     "hpwhInstructions": "The general condensate installation differs from the reviewed instructions.",
@@ -3095,6 +3119,12 @@ def explain(finding, item, sources, facts):
     elif "buriedDuct" in spec:
         result["why"] = finding["reason"]
         result.update(spec["buriedDuct"])
+    elif "cavityAir" in spec:
+        result["why"] = finding["reason"]
+        result.update(spec["cavityAir"])
+    elif "returnAir" in spec:
+        result["why"] = finding["reason"]
+        result.update(spec["returnAir"])
     elif rule in ("homeOutdoorSupport", "homeOutdoorAttachment"):
         result["why"] = finding["reason"]
     elif rule in (

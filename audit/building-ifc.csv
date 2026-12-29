@@ -707,6 +707,16 @@ residential,buriedDuctPlasticLoading,buried-duct.json,buried-duct.json,,,buried-
 residential,buriedDuctSealed,buried-duct.json,buried-duct.json,,,
 residential,buriedDuctSecured,buried-duct.json,buried-duct.json,,,
 residential,buriedDuctTested,buried-duct.json,buried-duct.json,,,
+residential,cavityAirBlocking,cavity-air.json,cavity-air.json,,,cavity-air.json
+residential,cavityAirCondensation,cavity-air.json,cavity-air.json,,cavity-air.json,cavity-air.json
+residential,cavityAirCrawl,cavity-air.json,cavity-air.json,,,cavity-air.json
+residential,cavityAirGypsumHeat,cavity-air.json,cavity-air.json,,cavity-air.json,cavity-air.json
+residential,cavityAirLeakage,cavity-air.json,cavity-air.json,,,cavity-air.json
+residential,cavityAirLevels,cavity-air.json,cavity-air.json,,,cavity-air.json
+residential,cavityAirNewUse,cavity-air.json,cavity-air.json,,,cavity-air.json
+residential,cavityAirPenetrations,cavity-air.json,cavity-air.json,,,cavity-air.json
+residential,cavityAirRated,cavity-air.json,cavity-air.json,,,cavity-air.json
+residential,cavityAirSupply,cavity-air.json,cavity-air.json,,,cavity-air.json
 residential,combustionMeasure23,heat-measures.2023.json,heat-measures.2023.json,,,heat-measures.2023.json
 residential,combustionMeasure26,heat-measures.json,heat-measures.json,,,heat-measures.json
 residential,cookingExhaustAirtight,cooking-exhaust.json,cooking-exhaust.json,,,cooking-exhaust.json
@@ -890,6 +900,8 @@ residential,pipeShield26,pipe-r26.json,pipe-r26.json,,,pipe-r26.json
 residential,pipeTape26,pipe-r26.json,pipe-r26.json,,,pipe-r26.json
 residential,pumpWaterMeasure23,heat-measures.2023.json,heat-measures.2023.json,,,
 residential,pumpWaterMeasure26,heat-measures.json,heat-measures.json,,,
+residential,returnAirDwelling,return-air.json,return-air.json,,,
+residential,returnAirSizing,return-air.json,return-air.json,,,
 residential,simAnnual26,simulation26.json,simulation26.json,,,
 residential,simEnvelope26,simulation26.json,simulation26.json,,,
 residential,simInputs26,simulation26.json,simulation26.json,,,

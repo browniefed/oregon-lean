@@ -5234,6 +5234,7 @@ INSPECTION_PROFILES = {
                 "MetalTapeUsed",
                 "OnlyReplacementConnections",
                 "TapeOnlyTransition",
+                "SpecialSupportRule",
                 "AlternateSupports",
                 "StrapGaugeConfirmed",
                 "GalvanizedTwelveGauge",
@@ -5300,6 +5301,65 @@ INSPECTION_PROFILES = {
                 "DesignTemperature",
                 "ConcreteThicknessUm",
             ),
+        ),
+    ],
+    "cavityAir": [
+        (
+            (
+                "IfcSpace",
+            ),
+            "OregonCavityAir",
+            (
+                "cavityAirNewUse",
+                "cavityAirGypsumHeat",
+                "cavityAirCondensation",
+                "cavityAirSupply",
+                "cavityAirRated",
+                "cavityAirLevels",
+                "cavityAirPenetrations",
+                "cavityAirBlocking",
+                "cavityAirLeakage",
+                "cavityAirCrawl",
+            ),
+            (
+                "OtherException",
+                "Gypsum",
+                "CondensationExposure",
+                "RatedAssembly",
+                "PenetrationsProtected",
+                "FireblockingVerified",
+                "SealedFromOtherSpaces",
+            ),
+            (
+                "Service",
+                "Work",
+                "Basis",
+            ),
+            (
+                "AirTemperature",
+            ),
+        ),
+    ],
+    "returnAir": [
+        (
+            (
+                "IfcAirTerminal",
+            ),
+            "OregonReturnAir",
+            (
+                "returnAirSizing",
+                "returnAirDwelling",
+            ),
+            (
+                "ApplicableOpening",
+                "OtherException",
+                "ManufacturerSizing",
+                "ManualD",
+                "ApprovedDesign",
+                "ReturnPath",
+            ),
+            (),
+            (),
         ),
     ],
     "outdoorSupport": [
@@ -6713,6 +6773,20 @@ def profile_records(entries, products, confirmed, key, surveyed_boxes=None):
                     from motor_protection_ifc import motor_protection
 
                 record.update(motor_protection(product, a, trace))
+            if key == "cavityAir":
+                if __package__:
+                    from .cavity_air_ifc import cavity_air
+                else:
+                    from cavity_air_ifc import cavity_air
+
+                record.update(cavity_air(product, a, record.get("service"), trace))
+            if key == "returnAir":
+                if __package__:
+                    from .return_air_ifc import return_air
+                else:
+                    from return_air_ifc import return_air
+
+                record.update(return_air(product, a, trace))
             if key == "ductInstallation":
                 if __package__:
                     from .duct_installation_ifc import duct_installation
