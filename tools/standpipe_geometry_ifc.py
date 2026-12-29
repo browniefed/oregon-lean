@@ -27,6 +27,7 @@ CONFIRMATIONS = (
     "trapWeirAtBottomConfirmed",
     "trapRoughInAtTopConfirmed",
     "finishedFloorTopConfirmed",
+    "trapAboveFloor",
 )
 ALLOWED = frozenset((*TEXT, *CONFIRMATIONS, "trap", "finishedFloor", "errors"))
 
@@ -106,9 +107,9 @@ def _survey(guid, a, products, boxes, trap_counts, trace):
     require(
         2 * abs(fx) + trap[4] <= fw
         and 2 * abs(fy) + trap[5] <= fd
-        and fz + fh <= 0
+        and fz + fh < 0
         and fh < min(fw, fd),
-        "verify a finished floor below the entire trap",
+        "verify a finished floor below the weir marker",
     )
     # A second datum, overlapping proxy or continuation can contradict the
     # nominated faces. Check the column over the full trap footprint.
@@ -143,6 +144,7 @@ def _survey(guid, a, products, boxes, trap_counts, trace):
             "inventoryConfirmed",
             "service",
             "unitBasis",
+            "trapAboveFloor",
         )
     }
     for name, value in zip(READINGS, (top - weir, rough_in - finish), strict=True):

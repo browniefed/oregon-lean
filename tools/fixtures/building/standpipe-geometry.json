@@ -30,7 +30,8 @@
       "errors": {
         "standpipeHeightUm": 1000,
         "trapHeightUm": 500
-      }
+      },
+      "trapAboveFloor": true
     },
     "0000000000000000000040": {
       "source": "PRIVATE-SYNTHETIC-SURVEY",
@@ -51,7 +52,8 @@
       "errors": {
         "standpipeHeightUm": 1000,
         "trapHeightUm": 500
-      }
+      },
+      "trapAboveFloor": true
     }
   }
 }

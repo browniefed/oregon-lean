@@ -78,6 +78,7 @@ class StandpipeGeometry(unittest.TestCase):
                         "inventoryConfirmed": True,
                         "service": "washerStandpipe",
                         "unitBasis": basis,
+                        "trapAboveFloor": True,
                         "standpipeHeightUm": {"value": height, "error": 1000},
                         "trapHeightUm": {"value": trap, "error": 500},
                     },

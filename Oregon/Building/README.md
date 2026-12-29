@@ -2875,7 +2875,8 @@ heater. Enter dimensions and absolute errors in micrometres. Confirm
   heater base, including uncertainty in the selected restraint point.
   Anchors require their own design review. Pan applicability depends on
   location or leak damage potential. On replacement, check for either
-  an existing drain or pan. Resolve retained equipment and partial
+  an existing drain or pan. Set `BothExisting` only when both are verified.
+  Resolve retained equipment and partial
   replacement cases with the reviewer.
 * **Relief piping** — Use `reliefDischarge` on an IfcPipeSegment for the
   entire reviewed path of an installed relief valve. Supply comparable
@@ -2887,7 +2888,8 @@ heater. Enter dimensions and absolute errors in micrometres. Confirm
 * **Clothes washer** — Use `washerStandpipe` on an IfcPipeSegment.
   Confirm the height of the receptor above the trap weir separately from
   the rough-in elevation above the floor. The reading alone cannot
-  establish that no portion of the trap is below the floor. Verify
+  establish that no portion of the trap is below the floor. Confirm the
+  physical trap location separately in `TrapAboveFloor`. Verify
   cabinet access and room classification independently.
 
 #### Storage heater strap geometry
@@ -2910,7 +2912,8 @@ and [survey](../../tools/fixtures/building/standpipe-geometry.json)
 use a purpose-built IfcPipeFitting marker. Its lower face denotes the weir
 and its upper face denotes the reviewed rough-in datum. The vertical pipe
 starts on the upper face. An IfcSlab marks the finished floor. Confirm
-these conventions and the combined error of each difference explicitly.
+these conventions, the combined error of each difference and the full
+physical trap above the floor (`trapAboveFloor`) explicitly.
 Ordinary fitting bounds cannot establish these elevations. Each measurement
 must have one source. A separate property set can cover access and room use.
 

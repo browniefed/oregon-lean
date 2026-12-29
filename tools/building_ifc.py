@@ -2460,6 +2460,8 @@ INSPECTION_PROFILES = {
                 "LocationOrDamageTrigger",
                 "Replacement",
                 "ExistingPanOrDrain",
+                "BothExisting",
+                "TrapAboveFloor",
                 "PanUnderHeater",
                 "Watertight",
                 "CorrosionResistant",

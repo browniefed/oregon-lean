@@ -30,6 +30,7 @@ structure Record where
   locationOrDamageTrigger : Option Bool := none
   replacement : Option Bool := none
   existingPanOrDrain : Option Bool := none
+  bothExisting : Option Bool := none
   panUnderHeater : Option Bool := none
   watertight : Option Bool := none
   corrosionResistant : Option Bool := none
@@ -61,6 +62,7 @@ structure Record where
   freezeProtected : Option Bool := none
   standpipeHeightUm : Option Reading := none
   trapHeightUm : Option Reading := none
+  trapAboveFloor : Option Bool := none
   receptorApproved : Option Bool := none
   splashFloodProtected : Option Bool := none
   inspectionAndCleaning : Option Bool := none
@@ -87,7 +89,7 @@ def limits (k : Check) (r : Record) : Option Measurement.Range := do
 
 /-- Retain thirds exactly, including where height is not divisible by three. -/
 def third (upper : Bool) (h z : Reading) : Finding :=
-  if z.high > h.low then .review "Reconcile the strap datum with the tank height."
+  if z.error > z.value || z.high > h.low then .review "Reconcile the strap datum with the tank height."
   else if (if upper then 2*h.high ≤ 3*z.low else 3*z.high ≤ h.low) then
     .met "The strap elevation is within the selected third."
   else if (if upper then 3*z.high < 2*h.low else h.high < 3*z.low) then
@@ -128,16 +130,23 @@ def tank (k : Check) (r : Record) : Option Finding := do
       assess "The restraint and horizontal resistance are confirmed."
         [(r.resistanceVerified,"horizontal resistance")]
     else
+      if mode == "none" then return .review "Resolve the missing restraint before checking the strap layout."
       if mode != "straps" then return .outside "Review the restraint method separately."
       if k == .controls then return (← limits k r).decideReading
       let h ← r.tankHeightUm
-      guard (h.low > 0)
+      guard (h.value > 0)
+      if h.low == 0 then return .review "Refine the heater height interval."
       let z ← if k == .upper then r.upperUm else r.lowerUm
       return third (k == .upper) h z
   else
-    if !(← r.locationOrDamageTrigger) then return .outside "No pan trigger was identified."
+    if r.locationOrDamageTrigger == some false then return .outside "No pan trigger was identified."
     if ← r.replacement then
-      if !(← r.existingPanOrDrain) then return .outside "The replacement exception applies."
+      if !(← r.existingPanOrDrain) then
+        if r.bothExisting == some true then return .review "Reconcile the pan and drain history."
+        return .outside "The replacement exception applies."
+      if r.bothExisting != some true then
+        return .review "Resolve the replacement scope where the pan and drain history differs or is incomplete."
+    guard (r.locationOrDamageTrigger == some true)
     match k with
     | .basin =>
       assess "The reviewed pan installation meets the selected conditions."
@@ -155,7 +164,8 @@ def relief (k : Check) (r : Record) : Option Finding := do
     guard (r.sizesComparable == some true)
     let outlet ← r.outletSizeUm
     let pipe ← r.minimumSizeUm
-    guard (pipe.low > 0 && outlet.low > 0)
+    guard (pipe.value > 0 && outlet.value > 0)
+    if pipe.low == 0 || outlet.low == 0 then return .review "Refine the size measurement intervals."
     if pipe.low ≥ outlet.high then return .met "The minimum discharge size covers the outlet size."
     if pipe.high < outlet.low then return .failed "The discharge path narrows below the outlet size."
     return .review "Resolve overlapping size intervals."
@@ -192,6 +202,7 @@ def washer (k : Check) (r : Record) : Option Finding := do
   match k with
   | .room =>
     let room ← r.room
+    guard (["general","bath","toilet","closet","storeroom","restricted"].contains room)
     if ← r.inCabinet then
       if !(← r.cabinetOpening) then return .failed "Cabinet access is insufficient."
       if room != "general" then return .review "Resolve the room restriction and cabinet exception together."
@@ -200,12 +211,15 @@ def washer (k : Check) (r : Record) : Option Finding := do
       if ← r.washerInRoom then return .met "The washer shares the receptor room."
       if room == "bath" then return .review "Resolve the separate bathroom and toilet room classifications."
       return .failed "The washer is in another room."
-    guard (["closet","storeroom","restricted"].contains room)
     return .failed "The selected room does not qualify for this receptor."
+  | .trap =>
+    if !(← r.trapAboveFloor) then return .failed "The trap extends below the floor."
+    return (← limits k r).decideReading
   | .access =>
+    let access ← if ← r.inCabinet then r.cabinetOpening else r.inspectionAndCleaning
     assess "Receptor approval, capacity and cleaning access are confirmed."
       [(r.receptorApproved,"approval"),(r.splashFloodProtected,"shape and capacity"),
-       (r.inspectionAndCleaning,"inspection and cleaning access")]
+       (some access,"inspection and cleaning access")]
   | _ => return (← limits k r).decideReading
 
 def evaluate (k : Check) (r : Record) : Option Finding := do
@@ -243,5 +257,7 @@ def metrics (k : Check) (r : Record) : Json :=
 #guard (third false ⟨4,0⟩ ⟨2,0⟩).value == some 0
 #guard (third true ⟨300,1⟩ ⟨200,0⟩).value == none
 #guard (third false ⟨300,0⟩ ⟨100,1⟩).value == none
+
+#guard (third false ⟨1500000,0⟩ ⟨100000,200000⟩).value == none
 
 end Oregon.Building.PlumbingSafety

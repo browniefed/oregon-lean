@@ -8909,7 +8909,36 @@ class IFC(unittest.TestCase):
         check("tankPan", outside, locationOrDamageTrigger=False)
         check("tankPan", MISSING, replacement=True)
         check("tankPan", outside, replacement=True, existingPanOrDrain=False)
-        check("tankPan", MET, replacement=True, existingPanOrDrain=True)
+        check("tankPan", REVIEW, replacement=True, existingPanOrDrain=True)
+        check(
+            "tankPan",
+            REVIEW,
+            replacement=True,
+            existingPanOrDrain=True,
+            bothExisting=False,
+        )
+        check(
+            "tankPan", MET, replacement=True, existingPanOrDrain=True, bothExisting=True
+        )
+        check("tankLowerStrap", REVIEW, lowerUm=value(100000, 200000))
+        check("tankControlGap", REVIEW, restraint="none")
+        check(
+            "standpipeRoom",
+            MISSING,
+            room="unknown",
+            inCabinet=True,
+            cabinetOpening=False,
+        )
+        check("standpipeAccess", FAIL, inCabinet=True, cabinetOpening=False)
+        check(
+            "standpipeAccess",
+            MET,
+            inCabinet=True,
+            cabinetOpening=True,
+            inspectionAndCleaning=None,
+        )
+        check("standpipeTrap", MISSING, trapAboveFloor=None)
+        check("standpipeTrap", FAIL, trapAboveFloor=False)
         check("tankPan", outside, service="instantaneous")
         check("reliefMaterial", MET, asmeConforming=True, temperatureAdequate=None)
         check("reliefMaterial", MET, asmeConforming=None)
