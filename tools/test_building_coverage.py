@@ -4,7 +4,14 @@ import json
 import unittest
 from unittest.mock import patch
 
-from building_inventory import ROOT, coverage_summary, ifc_examples, inventory, rows
+from building_inventory import (
+    ROOT,
+    coverage_summary,
+    edition_coverage,
+    ifc_examples,
+    inventory,
+    rows,
+)
 
 
 class Coverage(unittest.TestCase):
@@ -116,6 +123,49 @@ class Coverage(unittest.TestCase):
             "coverageByDiscipline"
         ]
         self.assertEqual(filtered, {"boiler": summary["boiler"]})
+
+    def test_edition_partition(self):
+        data = inventory({})
+        groups = data["coverageByEdition"]
+        self.assertEqual(
+            {(area, book) for area, by_book in groups.items() for book in by_book},
+            {(e["discipline"], e["edition"]) for e in data["editions"]},
+        )
+        for area, by_book in groups.items():
+            for key in ("experimentalRules", "ifcDecisive", "ifcBothOutcomes"):
+                self.assertEqual(
+                    sum(r[key] for r in by_book.values()),
+                    data["coverageByDiscipline"][area][key],
+                )
+            for counts in by_book.values():
+                self.assertEqual(
+                    sum(counts["checksByEditionLabel"].values()),
+                    counts["experimentalRules"],
+                )
+        self.assertIn(
+            "2025 OSSC (April 2026)",
+            groups["structural"]["2025 OSSC"]["checksByEditionLabel"],
+        )
+        self.assertEqual(
+            inventory({"rule": "parkWalkWidth", "prefix": "10-5"})["coverageByEdition"],
+            {"manufactured": groups["manufactured"]},
+        )
+
+    def test_missing_book_evidence(self):
+        editions = [{"discipline": area, "edition": "shared"} for area in ("a", "b")]
+        check = {**editions[0], "rule": "one", "status": "experimental"}
+        source = {**check, "status": "source"}
+        result = edition_coverage(editions, [source, check], [])
+        self.assertEqual(result["a"]["shared"]["withoutDecisiveExample"], ["one"])
+        self.assertEqual(result["b"]["shared"]["experimentalRules"], 0)
+        self.assertEqual(result["b"]["shared"]["checksByEditionLabel"], {})
+        for books, checks in [
+            (editions, [check, check]),
+            (editions * 2, []),
+            (editions, [{**check, "edition": "unknown"}]),
+        ]:
+            with self.assertRaises(ValueError):
+                edition_coverage(books, checks, [])
 
     def test_contrary_examples(self):
         # These scope checks cannot report a violation. See gravity_never_failed,

@@ -503,8 +503,7 @@ def ifc_examples(evidence, discipline, rule):
     )
 
 
-def coverage_summary(selected, editions, checks, index, evidence):
-    """Count selectors separately from source locations and example outcomes."""
+def ifc_outcomes(evidence):
     outcomes = {}
     for r in evidence:
         key = (r["discipline"], r["rule"])
@@ -514,6 +513,23 @@ def coverage_summary(selected, editions, checks, index, evidence):
             bool(r["conditionMet"].strip()),
             bool(r["conditionFailed"].strip()),
         )
+    return outcomes
+
+
+def rule_counts(area, rules, outcomes):
+    met = {r for r in rules if outcomes.get((area, r), (False, False))[0]}
+    failed = {r for r in rules if outcomes.get((area, r), (False, False))[1]}
+    return {
+        "experimentalRules": len(rules),
+        "ifcDecisive": len(met | failed),
+        "ifcBothOutcomes": len(met & failed),
+        "withoutDecisiveExample": sorted(rules - (met | failed)),
+    }
+
+
+def coverage_summary(selected, editions, checks, index, evidence):
+    """Count selectors separately from source locations and example outcomes."""
+    outcomes = ifc_outcomes(evidence)
     result = {}
     for area in sorted(selected):
         rules = {
@@ -521,26 +537,45 @@ def coverage_summary(selected, editions, checks, index, evidence):
             for r in checks
             if r["discipline"] == area and r["status"] == "experimental"
         }
-        met = {
-            rule
-            for (group, rule), pair in outcomes.items()
-            if group == area and rule in rules and pair[0]
-        }
-        failed = {
-            rule
-            for (group, rule), pair in outcomes.items()
-            if group == area and rule in rules and pair[1]
-        }
         result[area] = {
             "editionEntries": sum(r["discipline"] == area for r in editions),
             "locatorRows": sum(r[0] == area for r in index),
-            "experimentalRules": len(rules),
-            "ifcDecisive": len(met | failed),
-            "ifcBothOutcomes": len(met & failed),
-            "withoutDecisiveExample": sorted(rules - (met | failed)),
+            **rule_counts(area, rules, outcomes),
             "unregisteredExamples": sorted(
                 rule for group, rule in outcomes if group == area and rule not in rules
             ),
+        }
+    return result
+
+
+def edition_coverage(editions, checks, evidence):
+    """Preserve empty editions and distinguish disciplines sharing an edition label."""
+    outcomes = ifc_outcomes(evidence)
+    # A dated structural amendment belongs to the same integrated book.
+    supplements = {("structural", "2025 OSSC (April 2026)"): "2025 OSSC"}
+    grouped = {}
+    for edition in editions:
+        key = (edition["discipline"], edition["edition"])
+        if key in grouped:
+            raise ValueError("Duplicate building edition in this discipline")
+        grouped[key] = {}
+    seen = set()
+    for check in checks:
+        if check["status"] != "experimental":
+            continue
+        area, label, rule = check["discipline"], check["edition"], check["rule"]
+        key = (area, supplements.get((area, label), label))
+        if key not in grouped:
+            raise ValueError(f"Unregistered building edition for {rule}")
+        if (area, rule) in seen:
+            raise ValueError(f"Duplicate experimental building check {rule}")
+        seen.add((area, rule))
+        grouped[key][rule] = label
+    result = {}
+    for (area, edition), by_rule in grouped.items():
+        result.setdefault(area, {})[edition] = {
+            **rule_counts(area, set(by_rule), outcomes),
+            "checksByEditionLabel": dict(sorted(Counter(by_rule.values()).items())),
         }
     return result
 
@@ -1392,6 +1427,7 @@ def inventory(request):
         "sources": sources,
         "checks": checks,
         "locatorCounts": dict(Counter(i[1] for i in index)),
+        "coverageByEdition": edition_coverage(editions, checks, evidence),
         "coverageByDiscipline": coverage_summary(
             selected, editions, checks, index, evidence
         ),

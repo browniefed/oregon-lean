@@ -31,6 +31,25 @@ amendment rows. Table 1-E can refer to a provision in the body of another
 row and repeats Article 100 for separate definitions. Always read the
 original document with its change markings.
 
+To see source gaps alongside the number of tested rules in each edition,
+run the following from the repository root.
+
+```sh
+PYTHONPATH=tools python3 - <<'PY'
+from building_inventory import inventory
+
+data = inventory({})
+for book in data["editions"]:
+    area, edition = book["discipline"], book["edition"]
+    counts = data["coverageByEdition"][area][edition]
+    print(area, edition, counts["experimentalRules"], counts["ifcBothOutcomes"], book["gap"], sep=" | ")
+PY
+```
+
+The first count is the number of experimental checks. The second counts
+checks with synthetic IFC examples for both outcomes. An edition with no
+checks remains visible even if other books cover the same discipline.
+
 For `discipline: manufactured`, the [page index](../../audit/manufactured-oregon.csv)
 covers 364 headings and captions in the [2010 installation code](https://www.oregon.gov/bcd/codes-stand/Documents/md-2010omdisc-codebook.pdf)
 and 62 in [chapter 10 of the 2002 park code](https://www.oregon.gov/bcd/codes-stand/Documents/md-2002-mdparks-code.pdf#page=282).

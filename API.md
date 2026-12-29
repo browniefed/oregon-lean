@@ -304,7 +304,17 @@ and experimental checks separately. `ifcDecisive` counts checks exercised
 by a passing or failing synthetic model. `ifcBothOutcomes` counts checks
 with both results. `withoutDecisiveExample` and `unregisteredExamples`
 list discrepancies. The summary covers the whole selected discipline
-regardless of the locator prefix. Omit `discipline` for all entries. Include a nonempty `prefix` for matching source
+regardless of the locator prefix.
+
+`coverageByEdition` groups the rule and IFC example counts by discipline
+and edition. The keys match `editions` even for books without executable
+checks. For example, `coverageByEdition.manufactured["2002 OMD&P"]` isolates
+park work. Use `checksByEditionLabel` to distinguish a dated amendment from
+other checks within the same book. A zero count means no registered
+experimental checks for that edition in this discipline. The counts
+do not establish the percentage of the code covered.
+
+Omit `discipline` for all entries. Include a nonempty `prefix` for matching source
 locators. For example, query
 `{"action":"buildingInventory","discipline":"electrical","prefix":"110.26(A)(2)"}`
 to see separate width and door-motion topics. Selected NEC, OMSC, OPSC and ORSC locators include
