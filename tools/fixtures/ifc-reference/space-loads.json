@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "sha256": "8790a1e193e82b8e7e7f337ec2633cd40f2120590317a1443503a25b079e2e80",
+  "coverageConfirmed": true,
+  "exportedSpaceLoads": {
+    "0xY$LvXaDEswJDk_VU74C_": {
+      "edition": "2025 OFC",
+      "source": "PRIVATE-SIMULATED",
+      "recordRef": "PRIVATE-SIMULATED-0xY$LvXaDEswJDk_VU74C_",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "authorityConfirmed": true,
+      "newConstruction": true,
+      "residentialException": false,
+      "ordinaryListedFunction": true,
+      "fixedSeats": false,
+      "approvedReduction": false,
+      "areaBasisConfirmed": true,
+      "factorConfirmed": true,
+      "boundaryConfirmed": true,
+      "areaBasis": "gross",
+      "factorFt2": 100,
+      "designLoad": 1,
+      "errorUm": 500
+    },
+    "18QhMtUIXBvQktPHXXxs7H": {
+      "edition": "2025 OFC",
+      "source": "PRIVATE-SIMULATED",
+      "recordRef": "PRIVATE-SIMULATED-18QhMtUIXBvQktPHXXxs7H",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "authorityConfirmed": true,
+      "newConstruction": true,
+      "residentialException": false,
+      "ordinaryListedFunction": true,
+      "fixedSeats": false,
+      "approvedReduction": false,
+      "areaBasisConfirmed": true,
+      "factorConfirmed": true,
+      "boundaryConfirmed": true,
+      "areaBasis": "gross",
+      "factorFt2": 100,
+      "designLoad": 1,
+      "errorUm": 500
+    }
+  }
+}

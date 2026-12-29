@@ -12614,6 +12614,17 @@ def extract(path, assertions):
         "expected metres or millimetres",
     )
     scale = 1000 if unit.Prefix else 1000000
+    if "exportedSpaceLoads" in assertions:
+        # Local profile area is invariant under rotations about the vertical.
+        # Only this isolated mode verifies its own Body context and placement chain.
+        if __package__:
+            from .space_profile_ifc import exported_space_loads
+        else:
+            from space_profile_ifc import exported_space_loads
+
+        facts, evidence = exported_space_loads(model, assertions)
+        require(not ifcopenshell.get_log(), "IFC space extraction reported errors")
+        return facts, evidence
     (context,) = project.RepresentationContexts
     require(
         position(context.WorldCoordinateSystem, scale) == (0, 0, 0, 0),

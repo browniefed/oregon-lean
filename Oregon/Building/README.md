@@ -5535,3 +5535,34 @@ combines independent test cases for all three uses.
 
 The model measures the survey footprint and power. It cannot establish
 sensor operation, design intent or commissioning from those quantities.
+
+### Occupant load from an exported space
+
+Use a separate [space-loads manifest](../../tools/fixtures/ifc-reference/space-loads.json)
+to review individual IFC4 rooms without adding Oregon properties to the file.
+The example pairs an [unmodified buildingSMART export](../../tools/fixtures/ifc-reference/README.md)
+with **fictional** use, factor and permit assertions for regression testing.
+Its two outcomes have no legal significance for that sample building.
+
+```sh
+python tools/building_ifc.py tools/fixtures/ifc-reference/Building-Architecture.ifc \
+  tools/fixtures/ifc-reference/space-loads.json --qualitative
+```
+
+Bind the manifest to the file SHA-256. In `exportedSpaceLoads`, key each
+entry by the IfcSpace GlobalId. Supply the independently reviewed context,
+factor, gross or net basis, proposed load, and `errorUm` for each local
+vertex coordinate and end face. Set `boundaryConfirmed` only after verifying
+the actual area boundary, including the closing edge for an implicitly
+closed polyline. Confirm that no alternate, overlapping or omitted rooms
+affect this selection. The [profile reader](../../tools/space_profile_ifc.py)
+supports upright simple polygon extrusions with straight edges, rotations
+about vertical and a Body subcontext. It compares supported declared gross
+area, volume and height quantities to geometry and withholds contradictory
+measurements. A modeled extrusion height alone cannot establish headroom.
+
+This mode runs only `ofcLoadMinimum`. It never sums spaces or derives a
+use from a room label. Check increased load, cumulative egress, assembly
+posting and other obligations separately. Use `--qualitative` for a cited
+notice without room identifiers or measurements. The default output includes
+private assertions and extraction details.
