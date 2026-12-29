@@ -11,6 +11,13 @@ publisher records checked December 28, 2026. Distinguish the 2023 residential
 edition from 2026 and the combined IECC/90.1 volume from the Oregon amendments.
 An ISBN identifies a publication. Check adoption, errata and access rights separately.
 
+The [2026 residential energy dependency list](../../audit/orsc-2026-dependencies.csv)
+connects chapter headings to references in the [published chapter](https://www.oregon.gov/bcd/codes-stand/Documents/26orsc-ch11.pdf).
+Use the page column to check the actual reference, including citations in
+multi-page tables. Confirm the adopted edition before acquiring a standard.
+The list excludes internal chapter references and the cover authorities.
+Certification programs and data sources may require separate checks.
+
 ## First delivery
 
 | Priority | Source | First items needed |

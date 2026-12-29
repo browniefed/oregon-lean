@@ -276,6 +276,12 @@ locators. For example, query
 to see separate width and door-motion topics. Selected NEC, OMSC, OPSC and ORSC locators include
 `printedPage`, `sha256`, `topic`, `rules` and `gap`. Their `scope` is
 `partial` for a related experimental check or `review` for unimplemented topics.
+For 2026 ORSC Chapter 11, request
+`{"action":"buildingInventory","discipline":"residential","prefix":"N11"}`.
+Each heading lists its external `dependencies` with the category, reference
+and page of the citation. A table reference can appear on a later page.
+Cross-references and continuations have empty lists. These are source
+leads only. Check applicable editions, scope and amendments independently.
 For `boiler` and `elevator`, search by standard (such as `ASME B31.`)
 or section (such as `1.6.3`). A `reference` row gives the adopting rule,
 clause and standard edition. An `amendment` row identifies a starting page

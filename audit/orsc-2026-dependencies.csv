@@ -1,0 +1,52 @@
+identifier,kind,page,reference,category
+N1102.3(1),table,2,Section R806.5,orsc
+N1102.3(2),table,3,Energy Star,program
+N1103.1,subsection,5,10 CFR Part 430,federal-regulation
+N1103.1,subsection,6,2006 International Energy Conservation Code,model-code
+N1103.1,subsection,7,ASTM E96,standard
+N1103.1,subsection,7,Chapter 2,orsc
+N1104.1(1),table,8,ASHRAE Handbook of Fundamentals,handbook
+N1104.1(2),table,9,ASHRAE Handbook of Fundamentals,handbook
+N1104.1(2),table,9,ASHRAE 90.1 Appendix A,standard
+N1104.2,subsection,10,16 CFR Part 460,federal-regulation
+N1104.2,subsection,10,16 CFR Part 1209,federal-regulation
+N1104.2,subsection,10,Section R303,orsc
+N1104.2.8,subsection,10,ASTM E283,standard
+N1104.4.1,subsection,11,NFRC certified product,certification
+N1104.4.3,subsection,11,NFRC 400,standard
+N1104.4.3,subsection,11,AAMA/WDMA/CSA 101/I.S.2/A440,standard
+N1104.9.1,subsection,14,Section R305,orsc
+N1104.9.2,subsection,14,Chapter 4,orsc
+N1105.3.1,subsection,14,ANSI/RESNET/ICC 380,standard
+N1105.3.1,subsection,14,ASTM E1554,standard
+N1105.3.3,subsection,14,Section R408.3,orsc
+N1105.4.1.2,subsection,15,Energy Star Smart Thermostat,program
+N1105.5,subsection,16,Section R1006,orsc
+N1105.6,table,16,CSA C439,standard
+N1105.6,table,16,ANSI/AMCA 210-ANSI/ASHRAE 51,standard
+N1108.1.1,subsection,17,Plumbing Code,oregon-code
+N1109.2,subsection,17,RESNET/ICC 301,standard
+N1109.4,subsection,17,Section R109.2,orsc
+N1109.5.1,subsection,17,RESNET/ICC 301,standard
+N1109.5.4,subsection,18,RESNET/ICC 301,standard
+N1110.2,subsection,18,State of Oregon Building Code Division cost-per-unit of energy document,data-source
+N1110.2,subsection,18,US Energy Information Administration State Energy Data System,data-source
+N1110.3,subsection,19,Section R109.2,orsc
+N1110.5.2,subsection,19,ANSI/ASHRAE/IES 90.1 Appendix A,standard
+N1110.5.2,subsection,19,ASHRAE Handbook of Fundamentals,handbook
+N1110.5.2(1),table,20,Section M1505.4.3,orsc
+N1110.5.2(1),table,20,10 CFR 430.32,federal-regulation
+N1110.5.2(1),table,21,10 CFR 430.32,federal-regulation
+N1110.5.2(1),table,22,ASHRAE Handbook of Fundamentals,handbook
+N1110.5.2(1),table,22,10 CFR 430.32,federal-regulation
+N1110.5.2(1),table,22,10 CFR 430.32 (2021),federal-regulation
+N1110.5.2(1),table,22,ANSI/RESNET/ICC 380,standard
+N1110.5.2(1),table,22,ASTM E1554,standard
+N1110.6.1,subsection,23,Section M1401.3,orsc
+N1110.6.2,subsection,23,ANSI/ASHRAE 140,standard
+N1110.6.3,subsection,23,ANSI/RESNET/ICC 301,standard
+N1113.1,subsection,24,ASTM E2190,standard
+N1114.1,subsection,25,NFRC 100,standard
+N1114.1,subsection,25,NFRC Product Certification,certification
+N1115.1,subsection,29,NFRC certified product,certification
+N1115.3,subsection,29,ORS 455.525(4),state-statute

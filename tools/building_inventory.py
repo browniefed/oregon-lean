@@ -911,6 +911,16 @@ def inventory(request):
             if r["edition"] == "2026 ORSC"
             and r["sha256"] == orsc_energy_locators.PDF_SHA256
         }
+        dependencies = {}
+        for citation in rows("orsc-2026-dependencies.csv"):
+            key = citation["identifier"], citation["kind"]
+            dependencies.setdefault(key, []).append(
+                {
+                    "reference": citation["reference"],
+                    "category": citation["category"],
+                    "page": int(citation["page"]),
+                }
+            )
         for identifier, kind, page, marker in orsc_energy_locators.decode(raw):
             rules = (
                 energy_links.get(identifier, [])
@@ -935,6 +945,11 @@ def inventory(request):
                 "kind": kind,
                 "marker": marker,
                 "unresolved": unresolved,
+                "dependencies": (
+                    dependencies.pop((identifier, kind), [])
+                    if marker == "heading"
+                    else []
+                ),
                 "sha256": orsc_energy_locators.PDF_SHA256,
                 "rules": rules,
                 "gap": " | ".join(linked[k] for k in rules) or gap,
@@ -947,6 +962,10 @@ def inventory(request):
                     "partial" if rules else "review",
                     page,
                 )
+            )
+        if dependencies:
+            raise ValueError(
+                "Reconcile the energy references with the indexed headings"
             )
     if "energy" in selected:
         evidence = {
