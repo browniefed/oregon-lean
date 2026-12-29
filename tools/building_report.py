@@ -555,6 +555,20 @@ ADVICE = {
     "kilnOutlet": "Review the nearest opening and property line and adjust the outlet position.",
     "kilnRise": "Recheck the surveyed building portions near the outlet and revise the termination elevation.",
     "kilnSeparation": "Increase clearance to the nearest combustible surface or submit the reduction details for review.",
+    "commonVentFloor": "Reconfigure the venting by dwelling floor or document the engineered system exception.",
+    "commonVentOffset": "Revise inlet placement and verify the offset across the entire openings.",
+    "commonVentPressure": "Have the vent designer separate the incompatible draft paths and verify operating pressures.",
+    "commonVentMixed": "Separate the fuel paths or document product authorization for this arrangement.",
+    "commonVentSmaller": "Review available headroom and combustible clearances and revise the entry order.",
+    "commonVentPilot": "Have the responsible installer verify compatible pilot protection or redesign the shared arrangement.",
+    "commonVentEntry": "Review gas and liquid entry elevations or provide a suitable joining fitting at the chimney.",
+    "chimneySafety": "Refer the chimney to a qualified professional for Chapter 10 reconstruction or approved factory-built replacement and reinspect.",
+    "chimneyExposure": "Have the installer and building official resolve liner requirements for the exposed chimney.",
+    "chimneyCondensate": "Provide the approved liner and obtain installation verification.",
+    "chimneyUpper": "Review effective liner sizing and connector areas together with the vent designer.",
+    "chimneyLower": "Have the designer check the largest connector and the combined area and resize the vent system.",
+    "chimneyPassage": "Resolve the passageway findings with the responsible reviewer and document the corrected condition.",
+    "chimneyCleanout": "Check the entry elevation and cleanout or verify the constrained installation and adjacent capped tee.",
     "homeOutdoorSupport": "Provide a suitable foundation or pad. Verify grade clearance, support capacity and installation instructions.",
     "homeOutdoorAttachment": "Check the installed model and revision, then correct the support and fastening to match its installation instructions.",
     "hpwhInstructions": "Correct the drain installation against the instructions for the installed water heater.",
@@ -1584,6 +1598,20 @@ ISSUE = {
     "kilnOutlet": "The outlet is too close to a surveyed opening or adjacent property line.",
     "kilnRise": "The outlet is too low above nearby construction.",
     "kilnSeparation": "The hood or duct lies too close to combustible construction.",
+    "commonVentFloor": "The common vent serves appliances on different floors.",
+    "commonVentOffset": "Inlet openings overlap across the vent.",
+    "commonVentPressure": "A natural draft connector joins a positive pressure mechanical draft section.",
+    "commonVentMixed": "The shared solid fuel installation lacks the specific listing or label for the connection.",
+    "commonVentSmaller": "A smaller connector enters below the highest feasible position.",
+    "commonVentPilot": "An automatically controlled gas appliance lacks automatic pilot protection.",
+    "commonVentEntry": "The connection lacks the required separation or suitable fitting at the chimney.",
+    "chimneySafety": "The inspection found the chimney unsafe for its intended service.",
+    "chimneyExposure": "The exposed chimney lacks an approved liner or documented alternative approval.",
+    "chimneyCondensate": "The approved liner required for condensate is missing.",
+    "chimneyUpper": "The effective passage is too large for the surveyed connector areas.",
+    "chimneyLower": "The effective passage is undersized for the connector assembly.",
+    "chimneyPassage": "The passageway review identified a discrepancy.",
+    "chimneyCleanout": "The inspected entry height or cleanout arrangement fails the selected route.",
     "homeOutdoorSupport": "The inspected outdoor equipment lacks a supporting foundation or pad.",
     "homeOutdoorAttachment": "The inspected installation lacks the required support or fastening.",
     "hpwhInstructions": "The general condensate installation differs from the reviewed instructions.",
@@ -2171,6 +2199,11 @@ def header(finding, item, sources):
         "outsideCheck": spec["excluded"],
         "source": sources[rule],
     }
+    if rule in ("commonVentPilot", "commonVentEntry") and "commonVent" in spec:
+        result["relatedCitation"] = "M1804.3.2.1, item 4"
+        result["relatedSource"] = sources[rule].split("#")[0] + "#page=175"
+    if rule == "chimneyPassage" and "chimney" in spec:
+        result["relatedCitation"] = "M1801.3.2"
     if rule == "adaShowerSeat" and "accessibleShower" in spec:
         result["relatedCitation"] = "610.3"
         result["relatedSource"] = sources[rule].split("#")[0] + "#page=187"
@@ -3233,6 +3266,12 @@ def explain(finding, item, sources, facts):
             changes = kiln_adjustments(rule, spec["kiln"])
             if changes:
                 result["adjustments"] = changes
+    elif "commonVent" in spec:
+        result["why"] = finding["reason"]
+        result.update(spec["commonVent"])
+    elif "chimney" in spec:
+        result["why"] = finding["reason"]
+        result.update(spec["chimney"])
     elif rule in ("homeOutdoorSupport", "homeOutdoorAttachment"):
         result["why"] = finding["reason"]
     elif rule in (

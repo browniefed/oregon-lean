@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 1035 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 1049 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and [IFC examples for each registered check](#ifc-examples-by-rule). | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -198,8 +198,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-183 stored models with 196 manifests and 120 generated models. Each of the
-1035 rules reaches at least one `conditionMet` or `conditionFailed`
+185 stored models with 198 manifests and 120 generated models. Each of the
+1049 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad`, `liftPowerOpening`, `accessAffected`,
 `accessElevatorRequired` and `osscAssemblyPrimary`. For these triggers,
@@ -6670,3 +6670,53 @@ whole survey after a change. Increasing hood area can also change the
 required duct area. The combustion opening report uses the same error
 assumption for a suggested rise. buildingNotice omits the measurements
 and numeric adjustments.
+
+### Common vents and existing masonry chimneys
+
+[CommonVent](CommonVent.lean) screens one 2023 ORSC M1804.3.2 assembly.
+See the [IFC example](../../tools/fixtures/building/common-vent.ifc) and
+[manifest](../../tools/fixtures/building/common-vent.json). Identify a rigid
+IfcDuctSegment with an OregonCommonVent occurrence survey. Assign every
+served IfcUnitaryEquipment in one IfcRelAssignsToProduct and list their
+GlobalIds under appliances. Confirm appliancesConfirmed after comparing the
+assignment to the actual appliance schedule. The
+[reader](../../tools/common_vent_ifc.py) counts the direct containing
+IfcBuildingStorey occurrences and requires a common building. Verify that
+each storey represents one distinct dwelling floor. The engineered
+exception affects only the floor check.
+
+Review the pressure regime, opposed inlets, product authorizations and
+controls separately. Set ConnectorOrder to single, equal or unequal after
+reviewing the entering connectors. For unequal connectors confirm the
+highest feasible location against headroom and combustible clearances.
+The shared gas and liquid fuel checks also cite M1804.3.2.1 item 4.
+Use separate for individual openings and supply GasMinUm and LiquidMaxUm
+with errors, measured from a common lower benchmark. Equality fails the
+strict ordering test. For a single opening set Openings to single and
+verify fitting suitability and location. Use other for a different route.
+
+[Chimney](Chimney.lean) uses [the masonry example](../../tools/fixtures/building/chimney.ifc)
+and [manifest](../../tools/fixtures/building/chimney.json) for M1804.3.2.1.
+An ExistingMasonry IfcChimney has one OregonChimney inspection and one
+product assignment to a ChimneyPassage and one or more ConnectorOpening
+proxies. Use rectangular horizontal sections representing effective
+areas. Confirm areasConfirmed and positionErrorUm per box. The
+[reader](../../tools/chimney_ifc.py) measures the proxy footprints in
+mm². Verify their correspondence to the physical passages and all
+entering connectors separately. CommonOilGas confirms shared service
+to multiple oil and gas appliances, even when connectors join before
+entry. Also run CommonVent for the connection checks.
+
+- [ChimneyArea](ChimneyArea.lean) proves interval bounds for the combined
+  and largest areas. It permits a different largest connector at each
+  endpoint and retains fractional square millimetres in the comparison.
+- Confirm initial lining, exposed sides, the official's condensate
+  determination and the inspection for the intended use. An unsafe
+  chimney can still satisfy an isolated sizing check. Resolve the
+  safety finding before relying on the assembly.
+- EntryHeightUm is the minimum connector height above the chimney
+  bottom. Review each constrained entry and its adjacent capped tee.
+  Confirm whether ordinary clearance is physically available independently
+  of the measured height. Retain the separate M1801.3.2 assessment under
+  the inspection reference. Omit PassageReviewedConforming if unavailable.
+  Mixed routes or alternative approvals require review.

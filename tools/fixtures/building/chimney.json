@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "sha256": "5772dca7f4b49ea79cb1368d00c0b606b5d31dcdf8b9a22a6398f695f93564c6",
+  "coverageConfirmed": true,
+  "chimneyReviews": {
+    "0000000000000000000029": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-MASONRY-0",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "passage": "0000000000000000000037",
+      "connectors": [
+        "0000000000000000000045",
+        "0000000000000000000053"
+      ],
+      "areasConfirmed": true,
+      "positionErrorUm": 10
+    },
+    "0000000000000000000083": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-MASONRY-1",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "passage": "0000000000000000000091",
+      "connectors": [
+        "0000000000000000000099",
+        "0000000000000000000107"
+      ],
+      "areasConfirmed": true,
+      "positionErrorUm": 10
+    },
+    "0000000000000000000137": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-MASONRY-2",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "passage": "0000000000000000000145",
+      "connectors": [
+        "0000000000000000000153",
+        "0000000000000000000161"
+      ],
+      "areasConfirmed": true,
+      "positionErrorUm": 10
+    },
+    "0000000000000000000191": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-MASONRY-3",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "passage": "0000000000000000000199",
+      "connectors": [
+        "0000000000000000000207",
+        "0000000000000000000215"
+      ],
+      "areasConfirmed": true,
+      "positionErrorUm": 10
+    },
+    "0000000000000000000245": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-MASONRY-4",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "passage": "0000000000000000000253",
+      "connectors": [
+        "0000000000000000000261",
+        "0000000000000000000269"
+      ],
+      "areasConfirmed": true,
+      "positionErrorUm": 10
+    }
+  }
+}

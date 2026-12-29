@@ -86,6 +86,11 @@ class Summary(unittest.TestCase):
             {r["kind"] for r in search("M1307.3.1")}, {"figure", "subsection"}
         )
         self.assertEqual(search("G2421.4.1")[0]["related"], "G2421.3.1")
+        common, masonry = search("M1804.3.2")
+        self.assertEqual(
+            set(common["rules"]) & set(masonry["rules"]),
+            {"commonVentPilot", "commonVentEntry"},
+        )
         (row,) = search("N1101.1(2)")
         self.assertEqual(
             (row["scope"], row["page"], len(row["rules"])), ("partial", 146, 3)

@@ -5525,6 +5525,87 @@ INSPECTION_PROFILES = {
             ),
         ),
     ],
+    "commonVent": [
+        (
+            (
+                "IfcDuctSegment",
+            ),
+            "OregonCommonVent",
+            (
+                "commonVentFloor",
+                "commonVentOffset",
+                "commonVentPressure",
+                "commonVentMixed",
+                "commonVentSmaller",
+                "commonVentPilot",
+                "commonVentEntry",
+            ),
+            (
+                "OtherException",
+                "CommonNaturalDraft",
+                "AllListedLabeled",
+                "Engineered",
+                "OpposedInlets",
+                "NaturalToPositive",
+                "SolidWithOtherFuel",
+                "ListedForMix",
+                "LabeledForMix",
+                "SmallerHighestFeasible",
+                "GasLiquidChimney",
+                "AutomaticGas",
+                "AutomaticPilots",
+                "FittingSuitable",
+                "FittingAtChimney",
+            ),
+            (
+                "ConnectorOrder",
+                "Openings",
+            ),
+            (
+                "GasMinUm",
+                "LiquidMaxUm",
+            ),
+        ),
+    ],
+    "chimney": [
+        (
+            (
+                "IfcChimney",
+            ),
+            "OregonChimney",
+            (
+                "chimneySafety",
+                "chimneyExposure",
+                "chimneyCondensate",
+                "chimneyUpper",
+                "chimneyLower",
+                "chimneyPassage",
+                "chimneyCleanout",
+            ),
+            (
+                "OtherException",
+                "ExistingMasonry",
+                "CommonOilGas",
+                "DraftHoods",
+                "SafeForUse",
+                "InitiallyUnlined",
+                "MultipleExposedSides",
+                "AlternateLiningApproved",
+                "LinerRequiredByOfficial",
+                "ApprovedLinerInstalled",
+                "PassageReviewedConforming",
+                "NormalHeightAvailable",
+                "ChimneyCleanout",
+                "CappedTeeAdjacent",
+            ),
+            (
+                "Basis",
+            ),
+            (
+                "EntryHeightUm",
+            ),
+        ),
+    ],
     "outdoorSupport": [
         (
             ("IfcCondenser", "IfcUnitaryEquipment", "IfcChiller"),
@@ -6950,6 +7031,20 @@ def profile_records(entries, products, confirmed, key, surveyed_boxes=None):
                     from return_air_ifc import return_air
 
                 record.update(return_air(product, a, trace))
+            if key == "commonVent":
+                if __package__:
+                    from .common_vent_ifc import common_vent
+                else:
+                    from common_vent_ifc import common_vent
+
+                record.update(common_vent(product, a, trace))
+            if key == "chimney":
+                if __package__:
+                    from .chimney_ifc import chimney
+                else:
+                    from chimney_ifc import chimney
+
+                record.update(chimney(product, a, trace))
             if key == "kiln":
                 if __package__:
                     from .kiln_ifc import kiln

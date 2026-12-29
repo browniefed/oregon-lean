@@ -1224,6 +1224,9 @@ def inventory(request):
                     start,
                 )
                 linked_summary.setdefault(key, []).append(check["rule"])
+            # One gas/liquid connection finding serves both printed provisions.
+            if check["rule"] in ("commonVentPilot", "commonVentEntry"):
+                linked_summary.setdefault(("M1804.3.2.1", "subsection", 175), []).append(check["rule"])
         snapshot = orsc_summary_locators.SNAPSHOT.read_bytes()
         found = set()
         for row in orsc_summary_locators.decode(snapshot):

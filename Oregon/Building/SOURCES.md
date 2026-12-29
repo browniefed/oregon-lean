@@ -1149,3 +1149,16 @@ duplicate does not extend the generator checks to kilns. Route alternative
 hood materials, listed exhaust blower claims and M1306 reductions for
 review. Confirm the selected unit basis and any alternative method with
 the authority responsible for the project.
+
+### Common vent and masonry chimney sources
+
+The [marked 2023 ORSC summary, pages 174–175](https://www.oregon.gov/bcd/codes-stand/Documents/23orsc-summaryofamendments.pdf#page=174)
+supports the [two IFC surveys](README.md#common-vents-and-existing-masonry-chimneys).
+Use a single pair of findings for M1804.3.2 item 6 and M1804.3.2.1 item 4.
+The [Oregon replacement G2427.5.6.2, page 188](https://www.oregon.gov/bcd/codes-stand/Documents/23orsc-summaryofamendments.pdf#page=188)
+points to both sections. The maximum-area comparison uses the sum of
+the entering connector areas. Confirm this interpretation, effective
+area measurement and the project unit basis. The two entry thresholds
+use the published US and SI values independently. Review M1801.3.2 and
+Chapter 10 in the integrated book. No reconstruction or replacement is
+certified by the existing-condition survey.

@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "sha256": "9693ec25c6cadc44bf629a2d728234a0bebcbfa8a760c3269b591ace991fa059",
+  "coverageConfirmed": true,
+  "commonVentReviews": {
+    "0000000000000000000032": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-VENT-0",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "appliances": [
+        "0000000000000000000041",
+        "0000000000000000000050"
+      ],
+      "appliancesConfirmed": true
+    },
+    "0000000000000000000082": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-VENT-1",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "appliances": [
+        "0000000000000000000091",
+        "0000000000000000000100"
+      ],
+      "appliancesConfirmed": true
+    },
+    "0000000000000000000132": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-VENT-2",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "appliances": [
+        "0000000000000000000141",
+        "0000000000000000000150"
+      ],
+      "appliancesConfirmed": true
+    },
+    "0000000000000000000182": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-VENT-3",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "appliances": [
+        "0000000000000000000191",
+        "0000000000000000000200"
+      ],
+      "appliancesConfirmed": true
+    },
+    "0000000000000000000232": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-VENT-4",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "appliances": [
+        "0000000000000000000241",
+        "0000000000000000000250"
+      ],
+      "appliancesConfirmed": true
+    }
+  }
+}

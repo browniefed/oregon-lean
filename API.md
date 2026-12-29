@@ -1262,6 +1262,20 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | kilnOutlet | 2023 ORSC | Kiln duct separation from openings and property lines | determination |
 | kilnRise | 2023 ORSC | Kiln outlet elevation above nearby construction | determination |
 | kilnSeparation | 2023 ORSC | Fuel kiln hood and duct combustible clearance | determination |
+| commonVentFloor | 2023 ORSC | Common vent dwelling floor | determination |
+| commonVentOffset | 2023 ORSC | Common vent inlet offset | determination |
+| commonVentPressure | 2023 ORSC | Natural draft connector pressure isolation | determination |
+| commonVentMixed | 2023 ORSC | Solid fuel mixed vent listing and label | determination |
+| commonVentSmaller | 2023 ORSC | Smaller vent connector entry | determination |
+| commonVentPilot | 2023 ORSC | Automatic gas pilot on shared chimney | determination |
+| commonVentEntry | 2023 ORSC | Gas and liquid fuel chimney connection | determination |
+| chimneySafety | 2023 ORSC | Existing chimney suitability inspection | determination |
+| chimneyExposure | 2023 ORSC | Unlined chimney exterior exposure | determination |
+| chimneyCondensate | 2023 ORSC | Officially required condensate liner | determination |
+| chimneyUpper | 2023 ORSC | Maximum effective chimney area | determination |
+| chimneyLower | 2023 ORSC | Minimum effective chimney area | determination |
+| chimneyPassage | 2023 ORSC | Chimney passageway review | determination |
+| chimneyCleanout | 2023 ORSC | Connector height and cleanout | determination |
 | homeOutdoorSupport | 2023 ORSC | Support for independent outdoor ground-supported equipment | determination |
 | homeOutdoorAttachment | 2023 ORSC | Attachment required by the manufacturer | determination |
 | hpwhInstructions | 2025 OMSC | Heat pump water heater drain installation instructions | determination |
