@@ -157,6 +157,9 @@ extra/low-fire-clearance.json,IfcUnitaryEquipment,AIRHANDLER,,,equipment spaces,
 extra/low-open-guard.json,IfcSpace,USERDEFINED,,,equipment guardSurveys,guardEnds guardGap guardHeight guardPresent
 extra/low-open-guard.json,IfcUnitaryEquipment,AIRHANDLER,,,equipment guardSurveys,applianceDepth guardEnds guardGap guardHeight guardPresent
 extra/lower-beam.json,IfcBoiler,WATER,,,heatingBoilers,boilerSides boilerTop
+extra/lp-gas-downstream.json,IfcDistributionSystem,GAS,OregonGasTest,,mechanicalRecords,gasTestDrop gasTestDuration gasTestPressure
+extra/lp-gas-mixed.json,IfcDistributionSystem,GAS,OregonGasTest,,mechanicalRecords,gasTestDrop gasTestDuration gasTestPressure
+extra/lp-gas-upstream.json,IfcDistributionSystem,GAS,OregonGasTest,,mechanicalRecords,gasTestDrop gasTestDuration gasTestPressure
 extra/manual-receptacle-control.json,IfcBuilding,,OregonEnergyBasis OregonEnergyCredits OregonMonitoring,,energySystemReviews,buildingMonitoring computerPath electricMonitoring powerAlternative voltageDropBasis
 extra/manual-receptacle-control.json,IfcDistributionSystem,AIRCONDITIONING,OregonDataSystem,,energySystemReviews,dataHVAC
 extra/manual-receptacle-control.json,IfcDistributionSystem,ELECTRICAL,OregonDataSystem,,energySystemReviews,dataPower dedicatedPower

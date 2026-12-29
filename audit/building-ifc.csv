@@ -241,9 +241,9 @@ mechanical,fuelSuitability,equipment.json,extra/relabeled-boiler.json,,,
 mechanical,garageHeight,extra/raised-overhead-unit.json,mounting.json,,,
 mechanical,garageSeparation,extra/hydrogen-garage.json installation.json,extra/garage-plant-room.json,,,
 mechanical,gasInterface,interfaces.json,extra/accepted-connections.json,,,
-mechanical,gasTestDrop,records.json,extra/welded-gas-test.json,,,
-mechanical,gasTestDuration,extra/welded-gas-test.json,records.json,,,
-mechanical,gasTestPressure,records.json,extra/welded-gas-test.json,,,
+mechanical,gasTestDrop,extra/lp-gas-downstream.json records.json,extra/welded-gas-test.json,extra/lp-gas-mixed.json,,extra/lp-gas-upstream.json
+mechanical,gasTestDuration,extra/welded-gas-test.json,extra/lp-gas-downstream.json records.json,extra/lp-gas-mixed.json,,extra/lp-gas-upstream.json
+mechanical,gasTestPressure,extra/lp-gas-downstream.json records.json,extra/welded-gas-test.json,extra/lp-gas-mixed.json,,extra/lp-gas-upstream.json
 mechanical,guardEnds,extra/low-open-guard.json guard.json,extra/low-open-guard.json guard.json,,extra/unguarded-roof-edge.json,
 mechanical,guardGap,guard.json,extra/low-open-guard.json,,extra/unguarded-roof-edge.json,
 mechanical,guardHeight,guard.json,extra/low-open-guard.json,,extra/unguarded-roof-edge.json,

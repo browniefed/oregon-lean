@@ -6316,7 +6316,21 @@ class Building(unittest.TestCase):
             add(rule, REVIEW, serviceMilliInWC=14000)
             add(rule, REVIEW, serviceErrorMilliInWC=1)
             add(rule, REVIEW, serviceMilliInWC=14001, serviceErrorMilliInWC=1)
-            add(rule, "inapplicable", lpGas=True, nfpa54=True)
+            add(rule, MISSING, lpGas=True)
+            add(rule, MISSING, lpGas=True, firstStageConfirmed=False, lpSegment="downstream")
+            add(rule, REVIEW, lpSegment="downstream")
+            for segment, status in [
+                ("upstream", "inapplicable"),
+                ("regulator", "inapplicable"),
+                ("downstream", MET),
+                ("mixed", REVIEW),
+                ("PRIVATE_UNKNOWN", REVIEW),
+            ]:
+                add(rule, status, lpGas=True, firstStageConfirmed=True, lpSegment=segment)
+            add(
+                rule, "inapplicable", lpGas=True, nfpa54=True,
+                firstStageConfirmed=True, lpSegment="downstream",
+            )
             add(rule, REVIEW, nfpa54=True)
         add("hoodSuppression", "inapplicable", typeI=False)
         add("hoodSuppression", FAIL, typeI=True, installed=False)
@@ -6338,6 +6352,11 @@ class Building(unittest.TestCase):
         self.assertEqual(len(cases), len(report["findings"]))
         for (f, status), out in zip(cases, report["findings"]):
             self.assertEqual(out["status"], status, (f, out))
+            if f["mechanicalRecord"]["lpGas"] and f["rule"] != "hoodSuppression":
+                self.assertIn("93-79", out["scopeCitation"])
+                self.assertIn("interp-93-79", out["scopeSource"])
+            else:
+                self.assertNotIn("scopeSource", out)
             self.assertNotIn("change", out)
             self.assertNotIn("target", out)
 

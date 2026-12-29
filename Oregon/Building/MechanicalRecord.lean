@@ -14,6 +14,8 @@ structure Record where
   approved : Option Bool := none
   buildingCodeVerified : Option Bool := none
   lpGas : Option Bool := none
+  firstStageConfirmed : Option Bool := none
+  lpSegment : Option String := none
   nfpa54 : Option Bool := none
   welded : Option Bool := none
   serviceMilliInWC : Option Nat := none
@@ -31,6 +33,29 @@ def suppression (r : Record) : Option Nat := do
   let approved ← r.approved
   let verified ← r.buildingCodeVerified
   return (auto && approved && verified).toNat
+
+/-- Oregon BCD 93-79. A reviewed record must sit wholly on one side
+of the delivery boundary. The first-stage regulator belongs to the fire side. -/
+inductive Authority where
+  | mechanical | fire | unresolved | missing
+  deriving DecidableEq
+
+def authority (r : Record) : Authority :=
+  match r.lpGas with
+  | none => .missing
+  | some false =>
+    if r.lpSegment.isSome || r.firstStageConfirmed.isSome then .unresolved
+    else .mechanical
+  | some true =>
+    if r.firstStageConfirmed != some true || r.lpSegment.isNone then .missing
+    else if r.lpSegment == some "downstream" then .mechanical
+    else if r.lpSegment == some "upstream" || r.lpSegment == some "regulator" then .fire
+    else .unresolved
+
+theorem lp_scope (r : Record) (lp : r.lpGas = some true) (h : authority r = .mechanical) :
+    r.firstStageConfirmed = some true ∧ r.lpSegment = some "downstream" := by
+  simp [authority, lp] at h
+  grind
 
 inductive Service where
   | low | high | unresolved

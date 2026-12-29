@@ -271,6 +271,12 @@ applying those mechanical checks. An empty list says nothing about
 whether a requirement applies. To regenerate the index from the matching agency list
 cache, run `python3 tools/building_supplements.py --write`.
 
+When `mechanicalRecord.lpGas` is true, the three recorded gas-test checks
+require `firstStageConfirmed` and `lpSegment` in that record. Use
+`upstream`, `regulator`, `downstream` or `mixed`. The public report and
+notice include `scopeCitation` and `scopeSource` for the delivery boundary.
+Missing evidence cannot establish that the mechanical test rules apply.
+
 To find reproducible examples for one check, pass its exact rule name.
 
 ```json

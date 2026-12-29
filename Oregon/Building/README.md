@@ -168,7 +168,7 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-103 stored models with 114 manifests and 117 generated models. Each of the
+103 stored models with 114 manifests and 120 generated models. Each of the
 531 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad` and `liftPowerOpening`. For those two,
@@ -1321,6 +1321,19 @@ Do not supply a separate IFC unit or use type defaults.
   `MinimumMilliPsig` and `PressureErrorMilliPsi`. Duration uses
   `HeldSeconds` and `TimeErrorSeconds`. Verify the same hold interval for
   all three checks. Only the customary pressure basis is modeled.
+
+For LP-gas records, [Oregon BCD interpretation 93-79](https://www.oregon.gov/bcd/codes-stand/Documents/interp-93-79-lppermitsinspection.pdf)
+defines the delivery boundary. Verify that the test record and all its
+linked piping belong to the stated segment. On `OregonGasTest`, provide
+`FirstStageConfirmed` (IfcBoolean) and `LpSegment` (IfcLabel). In JSON use
+`mechanicalRecord.firstStageConfirmed` and `mechanicalRecord.lpSegment`.
+Only `downstream` reaches the OMSC comparison. The `upstream` and
+`regulator` branches refer to the fire authority. A `mixed` record needs
+review and separate records for the applicable segments. Leave both fields
+absent for other fuels. Confirm occupancy and the applicable code independently.
+The interpretation also flags utility oversight for systems supplying at
+least ten customers. That issue is outside these checks. The public outputs
+cite the scope interpretation separately from the original test provision.
 
 The exact 14-inch service boundary and any interval touching it require
 review. On either resolved side welded work uses the higher minimums.

@@ -7,6 +7,13 @@ def _value(model, step, value):
 
 def cases(load, properties):
     """Yield distinct (name, model, manifest) synthetic mechanical examples."""
+    for segment in ("upstream", "downstream", "mixed"):
+        m, a = load("records")
+        # Isolate one reviewed LP-gas record and keep its test readings unchanged.
+        del a["mechanicalRecords"][m[100].GlobalId]
+        properties(m, 203, LpGas=True, FirstStageConfirmed=True, LpSegment=segment)
+        yield "lp-gas-" + segment, m, a
+
     # A boiler with electric backup heat whose paperwork is deficient but whose
     # site corrections are complete: calibrated lab, serial number, input within
     # range, seismic anchorage, bottom raised to the utility level, no breakaway

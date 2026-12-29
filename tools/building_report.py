@@ -1154,6 +1154,12 @@ def header(finding, item, sources):
         "outsideCheck": spec["excluded"],
         "source": sources[rule],
     }
+    if spec.get("lpScope") is True:
+        result["scopeCitation"] = "Oregon BCD interpretation 93-79, OMSC C202"
+        result["scopeSource"] = (
+            "https://www.oregon.gov/bcd/codes-stand/Documents/"
+            "interp-93-79-lppermitsinspection.pdf#page=1"
+        )
     if rule in ("personnelOpening", "personnelHardware") and spec[
         "citation"
     ].startswith("110.33(A)(3)"):

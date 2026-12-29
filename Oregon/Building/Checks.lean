@@ -4914,8 +4914,14 @@ def recordStop (f : Facts) : Option (Stop × String) := Id.run do
         r.buildingCodeVerified == some true) then
       return some (.review, "Resolve inconsistent evidence about the missing system.")
   else
-    if r.lpGas.isNone || r.nfpa54.isNone then
-      return some (.missing, "Identify the fuel and whether the alternative testing path was used.")
+    if r.lpGas.isNone then return some (.missing, "Identify the fuel in the verified record.")
+    match MechanicalRecord.authority r with
+    | .missing => return some (.missing, "Confirm the first-stage regulator and the LP-gas segment covered by this record.")
+    | .fire => return some (.outside, "Refer this segment through the first-stage regulator to the fire authority under BCD 93-79.")
+    | .unresolved => return some (.review, "Reconcile the fuel and delivery boundary. Separate mixed segments for jurisdiction review.")
+    | .mechanical => pure ()
+    if r.nfpa54.isNone then
+      return some (.missing, "Identify whether the alternative testing path was used.")
     if r.nfpa54 == some true then
       if r.lpGas == some true then
         return some (.outside, "Verify the documented LP-gas NFPA 54 alternative independently.")
@@ -5603,6 +5609,10 @@ def report (facts : Array Facts) : Except String Json := do
         (f.rule == Rule.parkingAisleWidth && f.vanAisle.isNone) ||
         (f.rule.lotCheck && (f.lot.isNone || (parkingStop f).isSome)) then
       metadata.setObjVal! "limit" Json.null else metadata
+    let metadata := if (f.rule == Rule.gasTestPressure || f.rule == Rule.gasTestDuration || f.rule == Rule.gasTestDrop) &&
+        f.mechanicalRecord.any (fun (r : MechanicalRecord.Record) => r.lpGas == some true) then
+        metadata.setObjVal! "lpScope" (toJson true)
+      else metadata
     let metadata := match f.rule.refrigerantKind, f.refrigerantReview with
       | some k, some r =>
         if status == conditionMet || status == conditionFailed then

@@ -8293,6 +8293,8 @@ def mechanical_records(entries, model, products, surveyed):
                 fields.update(
                     Welded="IfcBoolean",
                     LpGas="IfcBoolean",
+                    FirstStageConfirmed="IfcBoolean",
+                    LpSegment="IfcLabel",
                     Nfpa54="IfcBoolean",
                     PerceptibleDrop="IfcBoolean",
                 )

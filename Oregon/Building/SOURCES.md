@@ -52,6 +52,10 @@ integrated provisions for the permit edition.
   Review OSSC Chapter 34 and the applicable alteration method, curb details,
   support loads and structural documentation. The checks leave the permit
   decision open.
+* [93-79, LP-gas delivery boundary](https://www.oregon.gov/bcd/codes-stand/Documents/interp-93-79-lppermitsinspection.pdf)
+  (record 72, updated October 2025) limits the three OMSC gas record checks
+  to the downstream segment. Check ORSC applicability, utility oversight and
+  alternatives separately. The interpretation does not set the test values.
 * [25-02, outdoor equipment](https://www.oregon.gov/bcd/codes-stand/Documents/interp-25-02-outdoor-mech-equip.pdf)
   informs the [2023 residential checks](README.md#independent-outdoor-mechanical-equipment).
   Keep answer 2 separate. The August 2025 interpretation refers to seismic
