@@ -2351,7 +2351,7 @@ LIFT_POWER_PROFILES = {
 
 # Each profile lists the supported IFC classes, occurrence set, fixed selectors
 # and typed fields. Interval values need an explicit error in the same unit.
-RESIDENTIAL_RECORDS = {
+INSPECTION_PROFILES = {
     "simulation": [
         (
             ("IfcBuilding",),
@@ -2586,18 +2586,18 @@ RESIDENTIAL_RECORDS = {
 }
 
 
-def energy_records(entries, products, confirmed, key):
+def profile_records(entries, products, confirmed, key):
     require(
         isinstance(entries, dict) and set(entries) <= products.keys(),
-        "unknown energy record object",
+        "unknown inspection record object",
     )
     facts, details = [], {}
     for guid, a in sorted(entries.items()):
         product = products[guid]
         profile = next(
-            (row for row in RESIDENTIAL_RECORDS[key] if product.is_a() in row[0]), None
+            (row for row in INSPECTION_PROFILES[key] if product.is_a() in row[0]), None
         )
-        require(isinstance(a, dict) and profile, "unsupported energy record object")
+        require(isinstance(a, dict) and profile, "unsupported inspection record object")
         _, pset, rules, flags, labels, quantities = profile
         types = dict.fromkeys(flags, "IfcBoolean")
         types.update(dict.fromkeys(labels, "IfcLabel"))
@@ -2635,6 +2635,29 @@ def energy_records(entries, products, confirmed, key):
             )
             fact[key + "Review"] = record
             facts.append(fact)
+    return facts, details
+
+
+def inspection_profiles(assertions, products, confirmed):
+    """Keep reviews on different buildings independent, including their elected paths."""
+    facts, details, elections = [], {}, {}
+    for key in INSPECTION_PROFILES:
+        name = key + "Reviews"
+        extra, details[name] = profile_records(
+            assertions.get(name, {}), products, confirmed, key
+        )
+        facts.extend(extra)
+        for f in extra:
+            subject = f["subject"]
+            if not products[subject].is_a("IfcBuilding"):
+                continue
+            record = f[key + "Review"]
+            for path in ("ratingPath", "simulationPath", "prescriptive"):
+                if record.get(path) is True:
+                    previous = elections.setdefault(subject, path)
+                    require(
+                        previous == path, "reconcile conflicting dwelling energy paths"
+                    )
     return facts, details
 
 
@@ -9575,11 +9598,7 @@ def extract(path, assertions):
         or assertions.get("homeLightReviews")
         or assertions.get("heatMeasureReviews")
         or assertions.get("elevatorPits")
-        or assertions.get("energyRatingReviews")
-        or assertions.get("fenestrationReviews")
-        or assertions.get("supplementalHeatReviews")
-        or assertions.get("airBarrierReviews")
-        or assertions.get("simulationReviews")
+        or any(assertions.get(k + "Reviews") for k in INSPECTION_PROFILES)
         or assertions.get("liftPowerReviews")
         or assertions.get("liftDisconnects")
         or assertions.get("fixtureSettings")
@@ -9812,29 +9831,8 @@ def extract(path, assertions):
             assertions["elevatorPits"], by_id, boxes, scale, context, surveyed
         )
         facts.extend(pit_guard_facts)
-    extra, energyrating_details = energy_records(
-        assertions.get("energyRatingReviews", {}), by_id, confirmed, "energyRating"
-    )
-    facts.extend(extra)
-    extra, fenestration_details = energy_records(
-        assertions.get("fenestrationReviews", {}), by_id, confirmed, "fenestration"
-    )
-    facts.extend(extra)
-    extra, supplementalheat_details = energy_records(
-        assertions.get("supplementalHeatReviews", {}),
-        by_id,
-        confirmed,
-        "supplementalHeat",
-    )
-    facts.extend(extra)
-    extra, airbarrier_details = energy_records(
-        assertions.get("airBarrierReviews", {}), by_id, confirmed, "airBarrier"
-    )
-    facts.extend(extra)
-    extra, simulation_details = energy_records(
-        assertions.get("simulationReviews", {}), by_id, confirmed, "simulation"
-    )
-    facts.extend(extra)
+    record_facts, record_details = inspection_profiles(assertions, by_id, confirmed)
+    facts.extend(record_facts)
     power_facts, power_details = lift_power_reviews(
         assertions.get("liftPowerReviews", {}), by_id, confirmed
     )
@@ -10111,11 +10109,7 @@ def extract(path, assertions):
         "homeLightReviews": home_light_details,
         "heatMeasureReviews": heat_measure_details,
         "elevatorPits": pit_guard_details,
-        "energyRatingReviews": energyrating_details,
-        "fenestrationReviews": fenestration_details,
-        "supplementalHeatReviews": supplementalheat_details,
-        "airBarrierReviews": airbarrier_details,
-        "simulationReviews": simulation_details,
+        **record_details,
         "liftPowerReviews": power_details,
         "liftDisconnects": lift_details,
         "fixtureSettings": setting_details,

@@ -8352,6 +8352,45 @@ class IFC(unittest.TestCase):
             cases.append((facts[0], state))
         self.assertEqual(statuses([f for f, _ in cases]), [s for _, s in cases])
 
+    def test_ifc_dwelling_paths(self):
+        import ifcopenshell
+
+        path = DATA / "energy-rating26.ifc"
+        self.manifest = json.loads(path.with_suffix(".json").read_text())
+        model = ifcopenshell.open(str(path))
+        dwelling = model[100]
+        assertion = self.manifest["energyRatingReviews"][dwelling.GlobalId]
+        self.manifest["simulationReviews"] = {dwelling.GlobalId: assertion}
+        ref = model.createIfcPropertySingleValue(
+            "RecordRef", None, model.createIfcIdentifier(assertion["recordRef"]), None
+        )
+        elected = model.createIfcPropertySingleValue(
+            "SimulationPath", None, model.createIfcBoolean(True), None
+        )
+        pset = model.createIfcPropertySet(
+            "0000000000000000000900", None, "OregonSimulation", None, [ref, elected]
+        )
+        model.createIfcRelDefinesByProperties(
+            "0000000000000000000901", None, None, None, [dwelling], pset
+        )
+        with self.assertRaisesRegex(ValueError, "conflicting dwelling energy paths"):
+            self.changed(model.to_string())
+        elected.NominalValue.wrappedValue = False
+        facts, _ = self.changed(model.to_string())
+        self.assertEqual(len(facts), 31)
+        self.assertEqual(
+            {f["rule"] for f in facts if "simulationReview" in f},
+            {
+                "simAnnual26",
+                "simEnvelope26",
+                "simTool26",
+                "simInputs26",
+                "simVendor26",
+                "simPermit26",
+                "simOccupancy26",
+            },
+        )
+
     def test_ifc_energy_rating(self):
         path = DATA / "energy-rating26.ifc"
         self.manifest = json.loads(path.with_suffix(".json").read_text())

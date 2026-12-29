@@ -1990,6 +1990,11 @@ any impermeable insulation exception with `ImpermeableLayer` set to
 requires separate evidence for the mandatory test even on the table route.
 Reconcile this result with any individual duct and opening records.
 
+For dwelling-level Chapter 11 profiles, the IFC reader rejects conflicting
+prescriptive, rating and simulation elections on the same `IfcBuilding`.
+Review alternative designs in separate manifests. Match individual
+equipment and opening surveys to the correct dwelling independently.
+
 #### 2026 simulated performance
 
 The [simulation example](../../tools/fixtures/building/simulation26.json)
