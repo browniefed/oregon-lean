@@ -29,15 +29,19 @@ def _cases():
     if __package__:
         from . import (
             electrical_examples,
+            loft_examples,
             manufactured_examples,
             mechanical_examples,
+            parking_examples,
             residential_examples,
             site_examples,
         )
     else:
         import electrical_examples
+        import loft_examples
         import manufactured_examples
         import mechanical_examples
+        import parking_examples
         import residential_examples
         import site_examples
 
@@ -46,6 +50,8 @@ def _cases():
             (FIXTURES / ((manifest or name) + ".json")).read_text()
         )
 
+    yield from loft_examples.cases(load)
+    yield from parking_examples.cases(load)
     yield from site_examples.cases(load)
     yield from mechanical_examples.cases(load, _properties)
     yield from electrical_examples.cases(load)

@@ -1,30 +1,30 @@
 discipline,rule,conditionMet,conditionFailed,requiresReview,missingEvidence,inapplicable
-accessibility,adaAisleSide,extra/angled-van.json,,,,ada.json extra/angled-van.json surface.json
-accessibility,adaCount,ada.json extra/angled-van.json,,,,
+accessibility,adaAisleSide,extra/angled-van.json,extra/driver-side-van.json,,,ada.json extra/aisle-in-roadway.json extra/aisle-lip.json extra/angled-van.json extra/clear-van-route.json extra/driver-side-van.json extra/five-foot-van-aisle.json extra/gravel-aisle.json extra/missing-van-legend.json extra/regraded-stall.json extra/short-aisle.json extra/wide-drain-slot.json surface.json
+accessibility,adaCount,ada.json extra/aisle-in-roadway.json extra/angled-van.json extra/clear-van-route.json extra/driver-side-van.json extra/five-foot-van-aisle.json extra/missing-van-legend.json extra/short-aisle.json,extra/undesignated-lot.json,,,
 accessibility,adaDoorThreshold,extra/thick-leaf.json,door-ada.json,,,
 accessibility,adaDoorWidth,door-ada.json,extra/thick-leaf.json,,,
-accessibility,adaFinish,surface.json,,,ada.json extra/angled-van.json,
-accessibility,adaHeadroom,,ada.json extra/angled-van.json,,,ada.json extra/angled-van.json surface.json
-accessibility,adaLayout,ada.json extra/angled-van.json surface.json,,,,
-accessibility,adaLength,ada.json extra/angled-van.json surface.json,,,,
-accessibility,adaLevel,surface.json,,,ada.json extra/angled-van.json,
-accessibility,adaOpenings,surface.json,,,ada.json extra/angled-van.json,
-accessibility,adaOverhang,,surface.json,,ada.json extra/angled-van.json,
+accessibility,adaFinish,extra/aisle-lip.json extra/regraded-stall.json extra/wide-drain-slot.json surface.json,extra/gravel-aisle.json,,ada.json extra/aisle-in-roadway.json extra/angled-van.json extra/clear-van-route.json extra/driver-side-van.json extra/five-foot-van-aisle.json extra/missing-van-legend.json extra/short-aisle.json,
+accessibility,adaHeadroom,extra/clear-van-route.json,ada.json extra/aisle-in-roadway.json extra/angled-van.json extra/driver-side-van.json extra/five-foot-van-aisle.json extra/missing-van-legend.json extra/short-aisle.json,,,ada.json extra/aisle-in-roadway.json extra/aisle-lip.json extra/angled-van.json extra/clear-van-route.json extra/driver-side-van.json extra/five-foot-van-aisle.json extra/gravel-aisle.json extra/missing-van-legend.json extra/regraded-stall.json extra/short-aisle.json extra/wide-drain-slot.json surface.json
+accessibility,adaLayout,ada.json extra/aisle-lip.json extra/angled-van.json extra/clear-van-route.json extra/driver-side-van.json extra/five-foot-van-aisle.json extra/gravel-aisle.json extra/missing-van-legend.json extra/regraded-stall.json extra/short-aisle.json extra/wide-drain-slot.json surface.json,extra/aisle-in-roadway.json,,,
+accessibility,adaLength,ada.json extra/aisle-in-roadway.json extra/aisle-lip.json extra/angled-van.json extra/clear-van-route.json extra/driver-side-van.json extra/five-foot-van-aisle.json extra/gravel-aisle.json extra/missing-van-legend.json extra/regraded-stall.json extra/wide-drain-slot.json surface.json,extra/short-aisle.json,,,
+accessibility,adaLevel,extra/gravel-aisle.json extra/regraded-stall.json extra/wide-drain-slot.json surface.json,extra/aisle-lip.json,,ada.json extra/aisle-in-roadway.json extra/angled-van.json extra/clear-van-route.json extra/driver-side-van.json extra/five-foot-van-aisle.json extra/missing-van-legend.json extra/short-aisle.json,
+accessibility,adaOpenings,extra/aisle-lip.json extra/gravel-aisle.json extra/regraded-stall.json surface.json,extra/wide-drain-slot.json,,ada.json extra/aisle-in-roadway.json extra/angled-van.json extra/clear-van-route.json extra/driver-side-van.json extra/five-foot-van-aisle.json extra/missing-van-legend.json extra/short-aisle.json,
+accessibility,adaOverhang,extra/regraded-stall.json,extra/aisle-lip.json extra/gravel-aisle.json extra/wide-drain-slot.json surface.json,,ada.json extra/aisle-in-roadway.json extra/angled-van.json extra/clear-van-route.json extra/driver-side-van.json extra/five-foot-van-aisle.json extra/missing-van-legend.json extra/short-aisle.json,
 accessibility,adaRampCross,ramps.json,ramps.json,ramps.json,,
 accessibility,adaRampRise,ramps.json,ramps.json,ramps.json,,
 accessibility,adaRampSlope,ramps.json,ramps.json,ramps.json,,
-accessibility,adaSignContent,ada.json extra/angled-van.json,,,,surface.json
-accessibility,adaSignHeight,ada.json extra/angled-van.json,ada.json extra/angled-van.json,,,surface.json
-accessibility,adaSlope,,surface.json,,ada.json extra/angled-van.json,
-accessibility,adaVanCount,ada.json extra/angled-van.json,,,,
-accessibility,adaWidths,ada.json extra/angled-van.json surface.json,,,,
-accessibility,parkingAisleSide,extra/single-aisle.json,,,,ada.json extra/angled-van.json parking.json
-accessibility,parkingAisleWidth,ada.json extra/angled-van.json extra/single-aisle.json parking.json,,,,
-accessibility,parkingCount,ada.json extra/angled-van.json parking.json,,,,
-accessibility,parkingIntrusions,ada.json extra/angled-van.json extra/single-aisle.json parking.json,extra/single-aisle.json parking.json,,,
-accessibility,parkingReservedCount,ada.json extra/angled-van.json parking.json,,,,
-accessibility,parkingVanCount,ada.json extra/angled-van.json parking.json,,,,
-accessibility,parkingWidth,ada.json extra/angled-van.json parking.json,ada.json extra/angled-van.json,,,
+accessibility,adaSignContent,ada.json extra/aisle-in-roadway.json extra/angled-van.json extra/clear-van-route.json extra/driver-side-van.json extra/five-foot-van-aisle.json extra/missing-van-legend.json extra/short-aisle.json,extra/missing-van-legend.json,,,extra/aisle-lip.json extra/gravel-aisle.json extra/regraded-stall.json extra/wide-drain-slot.json surface.json
+accessibility,adaSignHeight,ada.json extra/aisle-in-roadway.json extra/angled-van.json extra/clear-van-route.json extra/driver-side-van.json extra/five-foot-van-aisle.json extra/missing-van-legend.json extra/short-aisle.json,ada.json extra/aisle-in-roadway.json extra/angled-van.json extra/clear-van-route.json extra/driver-side-van.json extra/five-foot-van-aisle.json extra/missing-van-legend.json extra/short-aisle.json,,,extra/aisle-lip.json extra/gravel-aisle.json extra/regraded-stall.json extra/wide-drain-slot.json surface.json
+accessibility,adaSlope,extra/regraded-stall.json,extra/aisle-lip.json extra/gravel-aisle.json extra/wide-drain-slot.json surface.json,,ada.json extra/aisle-in-roadway.json extra/angled-van.json extra/clear-van-route.json extra/driver-side-van.json extra/five-foot-van-aisle.json extra/missing-van-legend.json extra/short-aisle.json,
+accessibility,adaVanCount,ada.json extra/aisle-in-roadway.json extra/angled-van.json extra/clear-van-route.json extra/driver-side-van.json extra/five-foot-van-aisle.json extra/missing-van-legend.json extra/short-aisle.json,extra/undesignated-lot.json,,,
+accessibility,adaWidths,ada.json extra/aisle-in-roadway.json extra/aisle-lip.json extra/angled-van.json extra/clear-van-route.json extra/driver-side-van.json extra/five-foot-van-aisle.json extra/gravel-aisle.json extra/missing-van-legend.json extra/regraded-stall.json extra/short-aisle.json extra/wide-drain-slot.json surface.json,extra/five-foot-van-aisle.json,,,
+accessibility,parkingAisleSide,extra/single-aisle.json,extra/driver-side-aisle.json,,,ada.json extra/aisle-in-roadway.json extra/angled-van.json extra/clear-van-route.json extra/driver-side-van.json extra/five-foot-van-aisle.json extra/missing-van-legend.json parking.json
+accessibility,parkingAisleWidth,ada.json extra/aisle-in-roadway.json extra/angled-van.json extra/clear-van-route.json extra/driver-side-aisle.json extra/driver-side-van.json extra/missing-van-legend.json extra/single-aisle.json parking.json,extra/five-foot-van-aisle.json,,,
+accessibility,parkingCount,ada.json extra/aisle-in-roadway.json extra/all-accessible-lot.json extra/angled-van.json extra/clear-van-route.json extra/driver-side-van.json extra/five-foot-van-aisle.json extra/missing-van-legend.json parking.json,extra/undesignated-lot.json,,,
+accessibility,parkingIntrusions,ada.json extra/aisle-in-roadway.json extra/angled-van.json extra/clear-van-route.json extra/driver-side-aisle.json extra/driver-side-van.json extra/five-foot-van-aisle.json extra/missing-van-legend.json extra/single-aisle.json parking.json,extra/driver-side-aisle.json extra/single-aisle.json parking.json,,,
+accessibility,parkingReservedCount,ada.json extra/aisle-in-roadway.json extra/angled-van.json extra/clear-van-route.json extra/driver-side-van.json extra/five-foot-van-aisle.json extra/missing-van-legend.json extra/undesignated-lot.json parking.json,extra/all-accessible-lot.json,,,
+accessibility,parkingVanCount,ada.json extra/aisle-in-roadway.json extra/all-accessible-lot.json extra/angled-van.json extra/clear-van-route.json extra/driver-side-van.json extra/five-foot-van-aisle.json extra/missing-van-legend.json parking.json,extra/undesignated-lot.json,,,
+accessibility,parkingWidth,ada.json extra/aisle-in-roadway.json extra/angled-van.json extra/clear-van-route.json extra/driver-side-van.json extra/five-foot-van-aisle.json extra/missing-van-legend.json parking.json,ada.json extra/aisle-in-roadway.json extra/angled-van.json extra/clear-van-route.json extra/driver-side-van.json extra/five-foot-van-aisle.json extra/missing-van-legend.json,,,
 boiler,boilerSides,extra/lower-beam.json,boiler.json,,,
 boiler,boilerTop,boiler.json,extra/lower-beam.json,,,
 electrical,balancedPad,extra/short-push-pad.json,extra/balanced-door.json,,,electrical.high-voltage.json electrical.json extra/unlocked-vault.json
@@ -293,7 +293,7 @@ residential,ductVapor,ducts.json extra/duct-routes.json,ducts.json extra/duct-ro
 residential,ductVapor26,ducts26.json extra/duct-routes26.json,ducts26.json extra/duct-routes26.json,,,
 residential,ductWrap,ducts.json extra/duct-routes.json,ducts.json extra/duct-routes.json,,,
 residential,ductWrap26,ducts26.json extra/duct-routes26.json,ducts26.json extra/duct-routes26.json,,,
-residential,escapeOpenings,,escape.json,,,
+residential,escapeOpenings,extra/egress-window.json,escape.json,,,
 residential,fanEfficacy26,fans26.json,fans26.json,fans26.json,,
 residential,fanSupply26,fans26.json,fans26.json,,,fans26.json
 residential,gasMeasure23,heat-measures.2023.json,heat-measures.2023.json,,,
@@ -322,17 +322,17 @@ residential,homeVacancy26,home-light26.json,home-light26.json,,,
 residential,humidistat26,controls26.json,controls26.json,,,controls26.json
 residential,humidityLower26,controls26.json,controls26.json,,,
 residential,humidityUpper26,controls26.json,controls26.json,,,
-residential,loftBelow,,ladder.json loft.json,,,
-residential,loftFloorArea,ladder.json loft.json,,,,
-residential,loftHeadroom,ladder.json loft.json,,,,
-residential,loftHighArea,ladder.json loft.json,,,,
-residential,loftIncline,ladder.json,,,,
-residential,loftPitchMax,ladder.json,,,,
-residential,loftPitchMin,ladder.json,,,,
-residential,loftPitchSpread,ladder.json,,,,
-residential,loftRoomShare,ladder.json loft.json,,,,
-residential,loftRungRating,,ladder.json,,,
-residential,loftRungWidth,ladder.json,,,,
+residential,loftBelow,extra/clear-loft.json,extra/oversized-loft.json extra/uneven-ladder.json ladder.json loft.json,,,
+residential,loftFloorArea,extra/clear-loft.json extra/uneven-ladder.json ladder.json loft.json,extra/oversized-loft.json,,,
+residential,loftHeadroom,extra/clear-loft.json extra/uneven-ladder.json ladder.json loft.json,extra/oversized-loft.json,,,
+residential,loftHighArea,extra/clear-loft.json extra/uneven-ladder.json ladder.json loft.json,extra/oversized-loft.json,,,
+residential,loftIncline,extra/clear-loft.json ladder.json,extra/uneven-ladder.json,,,
+residential,loftPitchMax,extra/clear-loft.json ladder.json,extra/uneven-ladder.json,,,
+residential,loftPitchMin,extra/clear-loft.json ladder.json,extra/uneven-ladder.json,,,
+residential,loftPitchSpread,extra/clear-loft.json ladder.json,extra/uneven-ladder.json,,,
+residential,loftRoomShare,extra/clear-loft.json extra/uneven-ladder.json ladder.json loft.json,extra/oversized-loft.json,,,
+residential,loftRungRating,extra/clear-loft.json,extra/uneven-ladder.json ladder.json,,,
+residential,loftRungWidth,extra/clear-loft.json ladder.json,extra/uneven-ladder.json,,,
 residential,mechanicalPipeR26,pipe-r26.json,pipe-r26.json,,,
 residential,pipeShield26,pipe-r26.json,pipe-r26.json,,,pipe-r26.json
 residential,pipeTape26,pipe-r26.json,pipe-r26.json,,,pipe-r26.json
