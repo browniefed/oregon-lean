@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "sha256": "a2e2f3f54ef33de27919e0f2c34a7e15bbc3e8935e77524a7fa36b56720b5af7",
+  "coverageConfirmed": true,
+  "accessTravelReviews": {
+    "0000000000000000000021": {
+      "edition": "2025 ORS",
+      "recordRef": "PRIVATE-BUILDING-21",
+      "source": "PRIVATE-SURVEY",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "costScheduleConfirmed": true,
+      "costItems": {
+        "currentCents": "0000000000000000000039",
+        "claimedBasisCents": "0000000000000000000042",
+        "pathCents": "0000000000000000000045"
+      }
+    },
+    "0000000000000000000047": {
+      "edition": "2025 ORS",
+      "recordRef": "PRIVATE-BUILDING-47",
+      "source": "PRIVATE-SURVEY",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "costScheduleConfirmed": true,
+      "costItems": {
+        "currentCents": "0000000000000000000065",
+        "claimedBasisCents": "0000000000000000000068",
+        "pathCents": "0000000000000000000071",
+        "priorCents": "0000000000000000000074"
+      }
+    },
+    "0000000000000000000076": {
+      "edition": "2025 ORS",
+      "recordRef": "PRIVATE-BUILDING-76",
+      "source": "PRIVATE-SURVEY",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "costScheduleConfirmed": true,
+      "costItems": {
+        "currentCents": "0000000000000000000094",
+        "claimedBasisCents": "0000000000000000000097",
+        "pathCents": "0000000000000000000100",
+        "priorCents": "0000000000000000000103"
+      }
+    },
+    "0000000000000000000105": {
+      "edition": "2025 ORS",
+      "recordRef": "PRIVATE-BUILDING-105",
+      "source": "PRIVATE-SURVEY",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true
+    },
+    "0000000000000000000122": {
+      "edition": "2025 ORS",
+      "recordRef": "PRIVATE-BUILDING-122",
+      "source": "PRIVATE-SURVEY",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true
+    }
+  }
+}

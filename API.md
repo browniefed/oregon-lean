@@ -788,6 +788,12 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | parkLightResident | 2002 OMD&P | Park lighting resident control restriction | determination |
 | parkLightMaintenance | 2002 OMD&P | Park lighting maintenance control restriction | determination |
 | parkLotCoverage | 2002 OMD&P | Occupied share of a park lot | determination |
+| travelBasis | 2025 ORS | Same-path alteration cost basis | determination |
+| travelClaim | 2025 ORS | Numerical test for a disproportionate cost claim | determination |
+| travelPriority | 2025 ORS | First outstanding accessible element | determination |
+| travelDocuments | 2025 ORS | Barrier removal plan documents | determination |
+| travelEquivalent | 2025 ORS | Barrier removal equivalence | determination |
+| travelReview | 2025 ORS | Barrier removal plan compliance review | determination |
 | homeOutdoorSupport | 2023 ORSC | Support for independent outdoor ground-supported equipment | determination |
 | homeOutdoorAttachment | 2023 ORSC | Attachment required by the manufacturer | determination |
 | hpwhInstructions | 2025 OMSC | Heat pump water heater drain installation instructions | determination |

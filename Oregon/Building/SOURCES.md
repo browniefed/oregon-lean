@@ -533,3 +533,15 @@ covers the occupied share of an individual lot in a manufactured dwelling,
 mobile home or combination park. Confirm the applicable footprint definition
 and inclusion of all accessory buildings and structures. Treat a shared
 horizontal footprint as a single occupied area only on that verified basis.
+
+### Alterations and accessible paths
+
+[ORS 447.241](https://www.oregonlegislature.gov/bills_laws/ors/ors447.html)
+supplies the state comparison and plan criteria. Read it with
+[BCD structural interpretation 14-01, pages 1–3](https://www.oregon.gov/bcd/codes-stand/Documents/interp-14-01-25percentdisproportionate.pdf)
+([record 51](../../audit/building-supplements.csv)). Confirm affected use,
+additions, eligible costs and same-path history with the reviewer. Separate
+new-work accessibility, other uses such as covered multifamily housing, and
+federal ADA obligations. Refer waiver handling to the authority under ORS
+447.250. Verify the statutory option and BCD's direction before relying on a
+barrier removal plan.

@@ -80,6 +80,12 @@ accessibility,parkingIntrusions,ada.json extra/aisle-in-roadway.json extra/angle
 accessibility,parkingReservedCount,ada.json extra/aisle-in-roadway.json extra/angled-van.json extra/clear-van-route.json extra/driver-side-van.json extra/five-foot-van-aisle.json extra/missing-van-legend.json extra/undesignated-lot.json parking.json,extra/all-accessible-lot.json,,,
 accessibility,parkingVanCount,ada.json extra/aisle-in-roadway.json extra/all-accessible-lot.json extra/angled-van.json extra/clear-van-route.json extra/driver-side-van.json extra/five-foot-van-aisle.json extra/missing-van-legend.json parking.json,extra/undesignated-lot.json,,,
 accessibility,parkingWidth,ada.json extra/aisle-in-roadway.json extra/angled-van.json extra/clear-van-route.json extra/driver-side-van.json extra/five-foot-van-aisle.json extra/missing-van-legend.json parking.json,ada.json extra/aisle-in-roadway.json extra/angled-van.json extra/clear-van-route.json extra/driver-side-van.json extra/five-foot-van-aisle.json extra/missing-van-legend.json,,,
+accessibility,travelBasis,access-travel.json,access-travel.json,,,access-travel.json
+accessibility,travelClaim,access-travel.json,access-travel.json,access-travel.json,,access-travel.json
+accessibility,travelDocuments,access-travel.json,access-travel.json,,,access-travel.json
+accessibility,travelEquivalent,access-travel.json,access-travel.json,,,access-travel.json
+accessibility,travelPriority,access-travel.json,access-travel.json,,,access-travel.json
+accessibility,travelReview,access-travel.json,access-travel.json,,,access-travel.json
 boiler,boilerSides,extra/lower-beam.json,boiler.json,,,
 boiler,boilerTop,boiler.json,extra/lower-beam.json,,,
 boiler,vesselAssembly,vessel.json,vessel.json,,,

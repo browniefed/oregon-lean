@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 645 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 651 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and [IFC examples for each registered check](#ifc-examples-by-rule). | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -187,8 +187,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-123 stored models with 136 manifests and 120 generated models. Each of the
-645 rules reaches at least one `conditionMet` or `conditionFailed`
+124 stored models with 137 manifests and 120 generated models. Each of the
+651 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad`, `liftPowerOpening`, `accessAffected`,
 `accessElevatorRequired` and `osscAssemblyPrimary`. For these triggers,
@@ -5094,3 +5094,35 @@ absolute lotErrorMm2 and occupiedErrorMm2. The importer calculates the union
 of the footprints, bounds the areas for model precision and rejects footprints
 outside the surveyed lot. Lean compares the resulting intervals without
 rounding percentages. Verify other land use and setback limits separately.
+
+### Alterations and accessible paths
+
+[AccessTravel](AccessTravel.lean) evaluates six separate 2025 ORS 447.241
+conditions for one affected primary function area. Set `alteration` for
+confirmed covered work and `primaryFunctionAffected` for actual or potential
+impact on access or usability. Confirm affected-building scope independently.
+Set `planRoute` to select barrier removal plan evidence instead of the ordinary
+cost and priority checks. The [example](../../tools/fixtures/building/access-travel.json)
+binds each IfcBuilding's OregonAccessTravel occurrence properties to its
+`accessTravelReviews` entry. Direct requests use `accessTravelReview`.
+
+* For costs, confirm the eligible primary function scope, full access estimate,
+  and the preceding three years of same-path work. A reviewer determines
+  `aggregationRequired` including whether prior work left the path inaccessible.
+  Require `costScheduleConfirmed` and map `costItems` to distinct IfcCostItem IDs
+  assigned only to this building. Name each item for its role (`currentCents`,
+  `claimedBasisCents`, `pathCents` and, when required, `priorCents`). IFC values
+  are single unconditional USD lump sums **in dollars**. The adapter checks
+  whole cents on decoded values. Lean uses integer cents. The claim requires
+  four times the full access cost to exceed the verified basis. Equality fails.
+  This does not grant relief or determine the work feasible within the limit.
+* For prioritization, review greatest access and compare the first outstanding
+  feasible category with the first selected one. Use parking, entrance, route,
+  restroom, telephone, fountain or additional. Review the remaining order by hand.
+* For a plan, check document presence, equivalent removal and evidence of a
+  due review separately. Confirm authority acceptance before judging review
+  records. A reviewer determines whether completion or the three-year interval
+  triggers review. No schedule dates are inferred from the model.
+
+Keep IFC, assertions, traces and extracted facts private. The report and notice
+omit cost amounts, item IDs and project references. See [source notes](SOURCES.md#alterations-and-accessible-paths).

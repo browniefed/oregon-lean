@@ -62,7 +62,7 @@ def roof_height(building, entry, trace):
         )
         (project,) = building.file.by_type("IfcProject")
         (unit,) = [
-            u for u in project.UnitsInContext.Units if u.UnitType == "LENGTHUNIT"
+            u for u in project.UnitsInContext.Units if getattr(u, "UnitType", None) == "LENGTHUNIT"
         ]
         (context,) = project.RepresentationContexts
         require(

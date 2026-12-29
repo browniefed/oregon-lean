@@ -165,6 +165,12 @@ ADVICE = {
     "parkLightResident": "Remove individual resident control of park lighting.",
     "parkLightMaintenance": "Restrict overrides to maintenance by the park owner, operator or contracting utility.",
     "parkLotCoverage": "Review the lot and footprint boundaries and reduce the total occupied area to the allowed share.",
+    "travelBasis": "Reconcile the primary function scope and applicable prior alterations in the reviewed period.",
+    "travelClaim": "Recheck the full accessible route estimate and cost basis. Resolve the accessible work with the authority.",
+    "travelPriority": "Review the unresolved barriers and prioritize the first feasible element providing greatest access.",
+    "travelDocuments": "Complete the owner participation record, survey, scheduled improvements and implementation agreement.",
+    "travelEquivalent": "Revise the plan to provide at least equivalent barrier removal and obtain a new assessment.",
+    "travelReview": "Arrange the due review with the authority and record the outcome.",
     "homeOutdoorSupport": "Provide a suitable foundation or pad. Verify grade clearance, support capacity and installation instructions.",
     "homeOutdoorAttachment": "Check the installed model and revision, then correct the support and fastening to match its installation instructions.",
     "hpwhInstructions": "Correct the drain installation against the instructions for the installed water heater.",
@@ -804,6 +810,12 @@ ISSUE = {
     "parkLightResident": "An individual resident can control the park lights.",
     "parkLightMaintenance": "An override is available for an unauthorized purpose or operator.",
     "parkLotCoverage": "The dwelling and accessory footprints together exceed the allowed share of the lot.",
+    "travelBasis": "The stated basis differs from the reviewed primary function total.",
+    "travelClaim": "The estimate does not exceed the statutory share of the verified basis.",
+    "travelPriority": "The first selection does not satisfy the reviewed priority.",
+    "travelDocuments": "The barrier removal plan lacks a required document.",
+    "travelEquivalent": "The plan falls short of equivalent barrier removal.",
+    "travelReview": "A due compliance review is undocumented.",
     "homeOutdoorSupport": "The inspected outdoor equipment lacks a supporting foundation or pad.",
     "homeOutdoorAttachment": "The inspected installation lacks the required support or fastening.",
     "hpwhInstructions": "The general condensate installation differs from the reviewed instructions.",
@@ -2247,6 +2259,9 @@ def explain(finding, item, sources, facts):
     elif "parkLot" in spec:
         result["why"] = finding["reason"]
         result.update(spec["parkLot"])
+    elif "accessTravel" in spec:
+        result["why"] = finding["reason"]
+        result.update(spec["accessTravel"])
     elif rule in ("homeOutdoorSupport", "homeOutdoorAttachment"):
         result["why"] = finding["reason"]
     elif rule in (

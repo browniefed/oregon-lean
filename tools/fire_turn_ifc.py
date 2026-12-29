@@ -50,8 +50,8 @@ def _position(frame, scale):
 def _scale(model, context):
     (project,) = model.by_type("IfcProject")
     units = project.UnitsInContext.Units
-    (length,) = [u for u in units if u.UnitType == "LENGTHUNIT"]
-    (angle,) = [u for u in units if u.UnitType == "PLANEANGLEUNIT"]
+    (length,) = [u for u in units if getattr(u, "UnitType", None) == "LENGTHUNIT"]
+    (angle,) = [u for u in units if getattr(u, "UnitType", None) == "PLANEANGLEUNIT"]
     require(
         length.is_a("IfcSIUnit")
         and length.Name == "METRE"

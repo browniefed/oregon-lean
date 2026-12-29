@@ -796,7 +796,7 @@ def named_values(items):
 def si_quantity(q, project, kind, name, scales, *, allow_zero=False):
     unit = q.Unit
     if unit is None:
-        (unit,) = [u for u in project.UnitsInContext.Units if u.UnitType == kind]
+        (unit,) = [u for u in project.UnitsInContext.Units if getattr(u, "UnitType", None) == kind]
     require(
         unit.is_a("IfcSIUnit")
         and unit.UnitType == kind
@@ -902,7 +902,7 @@ def illuminance(prop, project, detail):
     unit = prop.Unit
     if unit is None:
         (unit,) = [
-            u for u in project.UnitsInContext.Units if u.UnitType == "ILLUMINANCEUNIT"
+            u for u in project.UnitsInContext.Units if getattr(u, "UnitType", None) == "ILLUMINANCEUNIT"
         ]
     require(
         unit.is_a("IfcSIUnit")
@@ -962,7 +962,7 @@ def force_newtons(prop, project, detail):
     )
     unit = prop.Unit
     if unit is None:
-        (unit,) = [u for u in project.UnitsInContext.Units if u.UnitType == "FORCEUNIT"]
+        (unit,) = [u for u in project.UnitsInContext.Units if getattr(u, "UnitType", None) == "FORCEUNIT"]
     require(
         unit.is_a("IfcSIUnit")
         and unit.UnitType == "FORCEUNIT"
@@ -1271,7 +1271,7 @@ def garage_measurements(obj, project, errors, trace, flow=False):
         )
         unit = prop.Unit
         if unit is None:
-            (unit,) = [u for u in project.UnitsInContext.Units if u.UnitType == kind]
+            (unit,) = [u for u in project.UnitsInContext.Units if getattr(u, "UnitType", None) == kind]
         require(unit.UnitType == kind, "verify the garage measurement unit")
         if flow:
             require(
@@ -3410,6 +3410,48 @@ INSPECTION_PROFILES = {
             (),
         ),
     ],
+    "accessTravel": [
+        (
+            (
+                "IfcBuilding",
+            ),
+            "OregonAccessTravel",
+            (
+                "travelBasis",
+                "travelClaim",
+                "travelPriority",
+                "travelDocuments",
+                "travelEquivalent",
+                "travelReview",
+            ),
+            (
+                "AffectedBuilding",
+                "Alteration",
+                "PrimaryFunctionAffected",
+                "AlternateOrException",
+                "PlanRoute",
+                "CostBasisConfirmed",
+                "HistoryConfirmed",
+                "AggregationRequired",
+                "DisproportionClaimed",
+                "ChoicesRequired",
+                "GreatestAccess",
+                "OwnerLetter",
+                "BarrierSurvey",
+                "ImprovementSchedule",
+                "ImplementationAgreement",
+                "EquivalentRemoval",
+                "AcceptanceConfirmed",
+                "CompletionOrPeriodicReviewDue",
+                "ReviewDocumented",
+            ),
+            (
+                "FirstDue",
+                "FirstChosen",
+            ),
+            (),
+        ),
+    ],
     "outdoorSupport": [
         (
             ("IfcCondenser", "IfcUnitaryEquipment", "IfcChiller"),
@@ -4467,6 +4509,16 @@ def profile_records(entries, products, confirmed, key):
                     "reconcile IFC class and reviewed opening type",
                 )
             pack_readings(record, quantities)
+            if key == "accessTravel" and record.get("planRoute") is False:
+                if __package__:
+                    from .access_cost_ifc import travel_costs
+                else:
+                    from access_cost_ifc import travel_costs
+
+                try:
+                    record.update(travel_costs(product, a, trace))
+                except ValueError as exc:
+                    trace["costProblem"] = str(exc)
             if key == "parkLot":
                 if __package__:
                     from .park_lot_ifc import lot_areas
@@ -4620,7 +4672,7 @@ def window_transmittance(window, project, error, trace):
     kind = "THERMALTRANSMITTANCEUNIT"
     unit = prop.Unit
     if unit is None:
-        (unit,) = [u for u in project.UnitsInContext.Units if u.UnitType == kind]
+        (unit,) = [u for u in project.UnitsInContext.Units if getattr(u, "UnitType", None) == kind]
     require(
         unit.is_a("IfcDerivedUnit")
         and unit.UnitType == kind
@@ -11201,7 +11253,7 @@ def park_walk_dimensions(obj, entry):
     """One reviewed walking plane in the project's validated SI length unit."""
     (project,) = obj.file.by_type("IfcProject")
     (context,) = project.RepresentationContexts
-    (unit,) = [u for u in project.UnitsInContext.Units if u.UnitType == "LENGTHUNIT"]
+    (unit,) = [u for u in project.UnitsInContext.Units if getattr(u, "UnitType", None) == "LENGTHUNIT"]
     scale = 1000 if unit.Prefix else 1000000
     require(
         obj.ObjectPlacement and obj.Representation
@@ -11786,7 +11838,7 @@ def extract(path, assertions):
     require(not ifcopenshell.get_log(), "IFC parsing reported errors")
     require(model.schema == "IFC4", "expected IFC4")
     (project,) = model.by_type("IfcProject")
-    (unit,) = [u for u in project.UnitsInContext.Units if u.UnitType == "LENGTHUNIT"]
+    (unit,) = [u for u in project.UnitsInContext.Units if getattr(u, "UnitType", None) == "LENGTHUNIT"]
     require(
         unit.is_a("IfcSIUnit")
         and unit.Name == "METRE"

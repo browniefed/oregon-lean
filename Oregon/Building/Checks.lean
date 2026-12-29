@@ -62,6 +62,7 @@ import Oregon.Building.ParkService
 import Oregon.Building.ParkWalk
 import Oregon.Building.ParkLighting
 import Oregon.Building.ParkLot
+import Oregon.Building.AccessTravel
 import Oregon.Building.OutdoorSupport
 import Oregon.Building.HeatPumpDrain
 import Oregon.Building.RooftopReplacement
@@ -185,6 +186,8 @@ inductive Rule where
   | parkLightAverage | parkLightUniformity | parkLightAutomatic | parkLightResident
   | parkLightMaintenance
   | parkLotCoverage
+  | travelBasis | travelClaim | travelPriority | travelDocuments
+  | travelEquivalent | travelReview
   | homeOutdoorSupport | homeOutdoorAttachment
   | hpwhInstructions | hpwhDisposal | hpwhFreeze | hpwhOutlet | hpwhCold
   | rtuWeight | rtuDimensions | rtuSupport | rtuPosition | rtuCurb | rtuDocuments
@@ -1449,6 +1452,24 @@ def spec : Rule → Spec
   | .parkLotCoverage => ⟨"2002 OMD&P", "10-3.5",
     "Occupied share of a park lot",
     "Verify amendments, the legal lot boundary, footprint definitions and separate setbacks.", "determination", 1, false⟩
+  | .travelBasis => ⟨"2025 ORS", "447.241(5)-(6)",
+    "Same-path alteration cost basis",
+    "One reviewed primary function area. Confirm feasibility, full route, remaining priorities, waiver and independent federal duties.", "determination", 1, false⟩
+  | .travelClaim => ⟨"2025 ORS", "447.241(2)-(3)",
+    "Numerical test for a disproportionate cost claim",
+    "One reviewed primary function area. Confirm feasibility, full route, remaining priorities, waiver and independent federal duties.", "determination", 1, false⟩
+  | .travelPriority => ⟨"2025 ORS", "447.241(4)",
+    "First outstanding accessible element",
+    "One reviewed primary function area. Confirm feasibility, full route, remaining priorities, waiver and independent federal duties.", "determination", 1, false⟩
+  | .travelDocuments => ⟨"2025 ORS", "447.241(7)(b)",
+    "Barrier removal plan documents",
+    "One reviewed primary function area. Confirm feasibility, full route, remaining priorities, waiver and independent federal duties.", "determination", 1, false⟩
+  | .travelEquivalent => ⟨"2025 ORS", "447.241(7)(a)",
+    "Barrier removal equivalence",
+    "One reviewed primary function area. Confirm feasibility, full route, remaining priorities, waiver and independent federal duties.", "determination", 1, false⟩
+  | .travelReview => ⟨"2025 ORS", "447.241(7)(c)",
+    "Barrier removal plan compliance review",
+    "One reviewed primary function area. Confirm feasibility, full route, remaining priorities, waiver and independent federal duties.", "determination", 1, false⟩
   | .homeOutdoorSupport => ⟨"2023 ORSC", "BCD interpretation 25-02 answer 1",
     "Foundation or pad for independent outdoor ground-supported mechanical equipment",
     "Verify the support design, grade clearance, permit edition and structural loads separately.", "determination", 1, false⟩
@@ -2344,6 +2365,7 @@ structure Facts where
   parkWalkReview : Option ParkWalk.Record := none
   parkLightingReview : Option ParkLighting.Record := none
   parkLotReview : Option ParkLot.Record := none
+  accessTravelReview : Option AccessTravel.Record := none
   outdoorSupportReview : Option OutdoorSupport.Record := none
   heatPumpDrainReview : Option HeatPumpDrain.Record := none
   rooftopReplacementReview : Option RooftopReplacement.Record := none
@@ -3397,6 +3419,15 @@ def Rule.parkLotKind : Rule → Option ParkLot.Check
   | .parkLotCoverage => some .coverage
   | _ => none
 
+def Rule.accessTravelKind : Rule → Option AccessTravel.Check
+  | .travelBasis => some .basis
+  | .travelClaim => some .claim
+  | .travelPriority => some .priority
+  | .travelDocuments => some .documents
+  | .travelEquivalent => some .equivalent
+  | .travelReview => some .review
+  | _ => none
+
 def Rule.outdoorSupportKind : Rule → Option OutdoorSupport.Check
   | .homeOutdoorSupport => some .support
   | .homeOutdoorAttachment => some .attachment
@@ -3466,6 +3497,9 @@ def parkLightingResult (f : Facts) : Option Equipment.Finding := do
 
 def parkLotResult (f : Facts) : Option Equipment.Finding := do
   ParkLot.evaluate (← f.rule.parkLotKind) (← f.parkLotReview)
+
+def accessTravelResult (f : Facts) : Option Equipment.Finding := do
+  AccessTravel.evaluate (← f.rule.accessTravelKind) (← f.accessTravelReview)
 
 def outdoorSupportResult (f : Facts) : Option Equipment.Finding := do
   OutdoorSupport.evaluate (← f.rule.outdoorSupportKind) (← f.outdoorSupportReview)
@@ -3545,6 +3579,10 @@ def parkLightingFacts (f : Facts) : Facts :=
 def parkLotFacts (f : Facts) : Facts :=
   if f.rule.parkLotKind.isNone then f
   else { f with measured := (parkLotResult f).bind Equipment.Finding.value, uncertainty := some 0 }
+
+def accessTravelFacts (f : Facts) : Facts :=
+  if f.rule.accessTravelKind.isNone then f
+  else { f with measured := (accessTravelResult f).bind Equipment.Finding.value, uncertainty := some 0 }
 
 def outdoorSupportFacts (f : Facts) : Facts :=
   if f.rule.outdoorSupportKind.isNone then f
@@ -5536,6 +5574,19 @@ def parkLotStop (f : Facts) : Option (Stop × String) := Id.run do
       return some (.review, "Use the determination derived from the park lot evidence.")
     return none
 
+def accessTravelStop (f : Facts) : Option (Stop × String) := Id.run do
+  if f.rule.accessTravelKind.isNone then return none
+  if f.coverageConfirmed != some true then
+    return some (.missing, "Verify the complete access travel survey.")
+  match accessTravelResult f with
+  | none => return some (.missing, "Complete the access travel record for this check.")
+  | some (.outside reason) => return some (.outside, reason)
+  | some (.review reason) => return some (.review, reason)
+  | some result =>
+    if result.value != f.measured || f.uncertainty != some 0 then
+      return some (.review, "Use the determination derived from the access travel evidence.")
+    return none
+
 def outdoorSupportStop (f : Facts) : Option (Stop × String) := Id.run do
   if f.rule.outdoorSupportKind.isNone then return none
   if f.coverageConfirmed != some true then
@@ -6300,6 +6351,7 @@ def preflight (f : Facts) : Option (Stop × String) :=
   else if (parkWalkStop f).isSome then parkWalkStop f
   else if (parkLightingStop f).isSome then parkLightingStop f
   else if (parkLotStop f).isSome then parkLotStop f
+  else if (accessTravelStop f).isSome then accessTravelStop f
   else if (outdoorSupportStop f).isSome then outdoorSupportStop f
   else if (heatPumpDrainStop f).isSome then heatPumpDrainStop f
   else if (rooftopReplacementStop f).isSome then rooftopReplacementStop f
@@ -6506,6 +6558,7 @@ def report (facts : Array Facts) : Except String Json := do
     let f := parkWalkFacts f
     let f := parkLightingFacts f
     let f := parkLotFacts f
+    let f := accessTravelFacts f
     let f := outdoorSupportFacts f
     let f := heatPumpDrainFacts f
     let f := rooftopReplacementFacts f
@@ -6612,6 +6665,8 @@ def report (facts : Array Facts) : Except String Json := do
       ((parkLightingResult f).map Equipment.Finding.reason).getD reason
     else if f.rule.parkLotKind.isSome && (status == conditionMet || status == conditionFailed) then
       ((parkLotResult f).map Equipment.Finding.reason).getD reason
+    else if f.rule.accessTravelKind.isSome && (status == conditionMet || status == conditionFailed) then
+      ((accessTravelResult f).map Equipment.Finding.reason).getD reason
     else if f.rule.outdoorSupportKind.isSome && (status == conditionMet || status == conditionFailed) then
       ((outdoorSupportResult f).map Equipment.Finding.reason).getD reason
     else if f.rule.heatPumpDrainKind.isSome && (status == conditionMet || status == conditionFailed) then
@@ -6668,7 +6723,7 @@ def report (facts : Array Facts) : Except String Json := do
     let hideSurvey := (f.rule.boilerCheck || f.rule == Rule.elevatorPath || f.rule == Rule.elevatorAccess ||
       f.rule == Rule.elevatorDrains || f.rule.pipeCheck || f.rule.accessBase == Rule.applianceService || f.rule.elevation ||
       f.rule.pitCheck || f.rule.guardCheck || f.rule.hydrogenCheck || f.rule.recordCheck ||
-      f.rule.refrigerantKind.isSome || f.rule.ductKind.isSome || f.rule.residentialFanKind.isSome || f.rule.climateKind.isSome || f.rule.splitKind.isSome || f.rule.pipeInsulationKind.isSome || f.rule.rampKind.isSome || f.rule.elevatorPitKind.isSome || f.rule.adaDoorKind.isSome || f.rule.fixtureSettingKind.isSome || f.rule.liftDisconnectKind.isSome || f.rule.liftPowerKind.isSome || f.rule.energyRatingKind.isSome || f.rule.fenestrationKind.isSome || f.rule.supplementalHeatKind.isSome || f.rule.airBarrierKind.isSome || f.rule.simulationKind.isSome || f.rule.envelopeOpeningsKind.isSome || f.rule.insulationKind.isSome || f.rule.fixtureEfficiencyKind.isSome || f.rule.roomAccessoryKind.isSome || f.rule.accessibleToiletKind.isSome || f.rule.accessibleBasinKind.isSome || f.rule.accessibleUrinalKind.isSome || f.rule.accessibleShowerKind.isSome || f.rule.r3ExpansionKind.isSome || f.rule.accessScopeKind.isSome || f.rule.structuralErrataKind.isSome || f.rule.alternativeApprovalKind.isSome || f.rule.tanklessKind.isSome || f.rule.wetVentKind.isSome || f.rule.vesselKind.isSome || f.rule.fireAlarmKind.isSome || f.rule.faultCurrentKind.isSome || f.rule.measurePackageKind.isSome || f.rule.zoneControlKind.isSome || f.rule.energySummaryKind.isSome || f.rule.fireTurnKind.isSome || f.rule.doorDefaultKind.isSome || f.rule.aerialKind.isSome || f.rule.parkServiceKind.isSome || f.rule.parkWalkKind.isSome || f.rule.parkLightingKind.isSome || f.rule.parkLotKind.isSome || f.rule.outdoorSupportKind.isSome || f.rule.heatPumpDrainKind.isSome || f.rule.rooftopReplacementKind.isSome || f.rule.thermalProductKind.isSome || f.rule.plumbingSafetyKind.isSome || f.rule.receptacleKind.isSome || f.rule.legacyWiringKind.isSome || f.rule.manufacturedDuctKind.isSome || f.rule.homeLightKind.isSome || f.rule.heatMeasureKind.isSome || f.rule.showerKind.isSome || f.rule.energyFormKind.isSome || f.rule.energyProjectKind.isSome || f.rule.lightingKind.isSome || f.rule.energySystemKind.isSome || f.rule.energyHVACKind.isSome || f.rule.garageKind.isSome || f.rule.repairCheck || f.rule.interfaceKind.isSome || f.rule.serviceAccess || f.rule.installationCheck || f.rule.locationCheck || f.rule.structureCheck || f.rule.equipmentCheck || f.rule.exitDevice || f.rule.lightRecord || f.rule.adaBay || f.rule.adaCountCheck) && (gate f).isSome
+      f.rule.refrigerantKind.isSome || f.rule.ductKind.isSome || f.rule.residentialFanKind.isSome || f.rule.climateKind.isSome || f.rule.splitKind.isSome || f.rule.pipeInsulationKind.isSome || f.rule.rampKind.isSome || f.rule.elevatorPitKind.isSome || f.rule.adaDoorKind.isSome || f.rule.fixtureSettingKind.isSome || f.rule.liftDisconnectKind.isSome || f.rule.liftPowerKind.isSome || f.rule.energyRatingKind.isSome || f.rule.fenestrationKind.isSome || f.rule.supplementalHeatKind.isSome || f.rule.airBarrierKind.isSome || f.rule.simulationKind.isSome || f.rule.envelopeOpeningsKind.isSome || f.rule.insulationKind.isSome || f.rule.fixtureEfficiencyKind.isSome || f.rule.roomAccessoryKind.isSome || f.rule.accessibleToiletKind.isSome || f.rule.accessibleBasinKind.isSome || f.rule.accessibleUrinalKind.isSome || f.rule.accessibleShowerKind.isSome || f.rule.r3ExpansionKind.isSome || f.rule.accessScopeKind.isSome || f.rule.structuralErrataKind.isSome || f.rule.alternativeApprovalKind.isSome || f.rule.tanklessKind.isSome || f.rule.wetVentKind.isSome || f.rule.vesselKind.isSome || f.rule.fireAlarmKind.isSome || f.rule.faultCurrentKind.isSome || f.rule.measurePackageKind.isSome || f.rule.zoneControlKind.isSome || f.rule.energySummaryKind.isSome || f.rule.fireTurnKind.isSome || f.rule.doorDefaultKind.isSome || f.rule.aerialKind.isSome || f.rule.parkServiceKind.isSome || f.rule.parkWalkKind.isSome || f.rule.parkLightingKind.isSome || f.rule.parkLotKind.isSome || f.rule.accessTravelKind.isSome || f.rule.outdoorSupportKind.isSome || f.rule.heatPumpDrainKind.isSome || f.rule.rooftopReplacementKind.isSome || f.rule.thermalProductKind.isSome || f.rule.plumbingSafetyKind.isSome || f.rule.receptacleKind.isSome || f.rule.legacyWiringKind.isSome || f.rule.manufacturedDuctKind.isSome || f.rule.homeLightKind.isSome || f.rule.heatMeasureKind.isSome || f.rule.showerKind.isSome || f.rule.energyFormKind.isSome || f.rule.energyProjectKind.isSome || f.rule.lightingKind.isSome || f.rule.energySystemKind.isSome || f.rule.energyHVACKind.isSome || f.rule.garageKind.isSome || f.rule.repairCheck || f.rule.interfaceKind.isSome || f.rule.serviceAccess || f.rule.installationCheck || f.rule.locationCheck || f.rule.structureCheck || f.rule.equipmentCheck || f.rule.exitDevice || f.rule.lightRecord || f.rule.adaBay || f.rule.adaCountCheck) && (gate f).isSome
     let metadata := if hideSurvey || ((f.rule.protection || f.rule.loftCheck || f.rule.pdxFire || f.rule.grade || f.rule == Rule.escapeOpenings) && (gate f).isSome) ||
         (cleanoutStop f).isSome || (f.rule.limited && (specialSpaceStop f).isSome) ||
         (f.rule == Rule.dedicatedHeight && (dedicatedStop f).isSome) ||
@@ -6795,6 +6850,12 @@ def report (facts : Array Facts) : Except String Json := do
       | some k, some r =>
         if status == conditionMet || status == conditionFailed then
           metadata.setObjVal! "parkLot" (ParkLot.metrics k r)
+        else metadata
+      | _, _ => metadata
+    let metadata := match f.rule.accessTravelKind, f.accessTravelReview with
+      | some k, some r =>
+        if status == conditionMet || status == conditionFailed then
+          metadata.setObjVal! "accessTravel" (AccessTravel.metrics k r)
         else metadata
       | _, _ => metadata
     let metadata := match f.rule.refrigerantKind, f.refrigerantReview with

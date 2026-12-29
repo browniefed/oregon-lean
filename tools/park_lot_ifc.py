@@ -113,7 +113,7 @@ def _position(frame, scale):
 
 def _project(model):
     (project,) = model.by_type("IfcProject")
-    (unit,) = [u for u in project.UnitsInContext.Units if u.UnitType == "LENGTHUNIT"]
+    (unit,) = [u for u in project.UnitsInContext.Units if getattr(u, "UnitType", None) == "LENGTHUNIT"]
     require(
         unit.is_a("IfcSIUnit")
         and unit.Name == "METRE"
