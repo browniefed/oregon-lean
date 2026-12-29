@@ -892,12 +892,7 @@ def credit_total(obj, a, fact, detail):
     return sum(p.NominalValue.wrappedValue for p in values.values())
 
 
-def floor_light(obj, project, a, detail):
-    """Read a documented floor average in lux, without estimating lighting from fixtures."""
-    require(obj.is_a("IfcSpace"), "expected a working-space IfcSpace")
-    definition = occurrence_set(obj, "OregonWorkingLight", "IfcPropertySet")
-    detail["definition"] = definition.GlobalId
-    prop = named_values(definition.HasProperties)["AverageFloorIlluminance"]
+def illuminance(prop, project, detail):
     require(
         prop.is_a("IfcPropertySingleValue")
         and prop.NominalValue is not None
@@ -919,6 +914,38 @@ def floor_light(obj, project, a, detail):
     lux = Fraction(str(prop.NominalValue.wrappedValue))
     require(lux >= 0, "negative illumination")
     detail.update(lux=str(lux), propertyStepId=prop.id(), unitStepId=unit.id())
+    return lux
+
+
+def park_illuminance(obj, entry, trace):
+    """The reported minimum and average must describe the same surveyed surface."""
+    (project,) = obj.file.by_type("IfcProject")
+    data = occurrence_set(obj, "OregonParkIlluminance", "IfcPropertySet")
+    readings = named_values(data.HasProperties)
+    require(
+        set(readings) == {"MaintainedAverage", "MaintainedMinimum"} and not obj.IsTypedBy,
+        "identify the unique pair of surface illuminance readings",
+    )
+    error = entry.get("lightingErrorMlx")
+    require(type(error) is int and error >= 0, "supply the absolute error per reading")
+    result = {}
+    for key, name in (("MaintainedAverage", "averageMlx"), ("MaintainedMinimum", "minimumMlx")):
+        detail = trace[key] = {}
+        lux = illuminance(readings[key], project, detail)
+        raw = 1000 * lux
+        value = round(raw)
+        conversion = 2000 * Fraction(ulp(float(lux)))
+        result[name] = {"value": value, "error": error + ceil(abs(raw - value) + conversion)}
+    return result
+
+
+def floor_light(obj, project, a, detail):
+    """Read a documented floor average in lux, without estimating lighting from fixtures."""
+    require(obj.is_a("IfcSpace"), "expected a working-space IfcSpace")
+    definition = occurrence_set(obj, "OregonWorkingLight", "IfcPropertySet")
+    detail["definition"] = definition.GlobalId
+    prop = named_values(definition.HasProperties)["AverageFloorIlluminance"]
+    lux = illuminance(prop, project, detail)
     require(
         a.get("floorAverageConfirmed") is True,
         "verify floor measurement basis, report and complete working area",
@@ -3330,6 +3357,39 @@ INSPECTION_PROFILES = {
             (),
         ),
     ],
+    "parkLighting": [
+        (
+            (
+                "IfcSpace",
+            ),
+            "OregonParkLighting",
+            (
+                "parkLightAverage",
+                "parkLightUniformity",
+                "parkLightAutomatic",
+                "parkLightResident",
+                "parkLightMaintenance",
+            ),
+            (
+                "ParkScope",
+                "AmendmentsConfirmed",
+                "AlternateOrException",
+                "NewWork",
+                "MaintainedSurvey",
+                "Photocell",
+                "DuskOn",
+                "DawnOff",
+                "ResidentControl",
+                "ManualOverride",
+                "MaintenanceOnly",
+                "AuthorizedOperatorsOnly",
+            ),
+            (
+                "Area",
+            ),
+            (),
+        ),
+    ],
     "outdoorSupport": [
         (
             ("IfcCondenser", "IfcUnitaryEquipment", "IfcChiller"),
@@ -4387,6 +4447,16 @@ def profile_records(entries, products, confirmed, key):
                     "reconcile IFC class and reviewed opening type",
                 )
             pack_readings(record, quantities)
+            if key == "parkLighting":
+                require(
+                    product.PredefinedType == "USERDEFINED"
+                    and product.ObjectType == "ParkLightingZone",
+                    "identify the complete park lighting zone",
+                )
+                try:
+                    record.update(park_illuminance(product, a, trace))
+                except (TypeError, ValueError, KeyError, AttributeError, IndexError) as exc:
+                    trace["photometryProblem"] = str(exc)
             if key == "parkWalk":
                 require(
                     product.PredefinedType == "USERDEFINED"

@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "sha256": "379b821b12e8630d7ea583812edf8e126253e5b6c743b124bdc2457a356975d6",
+  "coverageConfirmed": true,
+  "parkLightingReviews": {
+    "0000000000000000000023": {
+      "edition": "2002 OMD&P",
+      "recordRef": "PRIVATE-LIGHTING-23",
+      "source": "PRIVATE-SURVEY",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "lightingErrorMlx": 5
+    },
+    "0000000000000000000044": {
+      "edition": "2002 OMD&P",
+      "recordRef": "PRIVATE-LIGHTING-44",
+      "source": "PRIVATE-SURVEY",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "lightingErrorMlx": 5
+    },
+    "0000000000000000000065": {
+      "edition": "2002 OMD&P",
+      "recordRef": "PRIVATE-LIGHTING-65",
+      "source": "PRIVATE-SURVEY",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "lightingErrorMlx": 5
+    },
+    "0000000000000000000086": {
+      "edition": "2002 OMD&P",
+      "recordRef": "PRIVATE-LIGHTING-86",
+      "source": "PRIVATE-SURVEY",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "lightingErrorMlx": 5
+    }
+  }
+}

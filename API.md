@@ -782,6 +782,11 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | parkWalkObstruction | 2002 OMD&P | Park path width through obstructions | determination |
 | parkWalkSeparation | 2002 OMD&P | Designated park walkway separation | determination |
 | parkWalkRoad | 2002 OMD&P | Road width beside a designated park walkway | determination |
+| parkLightAverage | 2002 OMD&P | Park maintained average illumination | determination |
+| parkLightUniformity | 2002 OMD&P | Park lighting uniformity | determination |
+| parkLightAutomatic | 2002 OMD&P | Park photocell controls | determination |
+| parkLightResident | 2002 OMD&P | Park lighting resident control restriction | determination |
+| parkLightMaintenance | 2002 OMD&P | Park lighting maintenance control restriction | determination |
 | homeOutdoorSupport | 2023 ORSC | Support for independent outdoor ground-supported equipment | determination |
 | homeOutdoorAttachment | 2023 ORSC | Attachment required by the manufacturer | determination |
 | hpwhInstructions | 2025 OMSC | Heat pump water heater drain installation instructions | determination |

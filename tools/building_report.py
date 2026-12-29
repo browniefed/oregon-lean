@@ -159,6 +159,11 @@ ADVICE = {
     "parkWalkObstruction": "Relocate obstructions or reroute the path to retain the full width.",
     "parkWalkSeparation": "Mark the pedestrian area or separate it from traffic and parking with a protective barrier.",
     "parkWalkRoad": "Reconfigure the walkway to retain the required street or alley width.",
+    "parkLightAverage": "Review the lighting design and verify maintained illumination over the entire surface.",
+    "parkLightUniformity": "Address dark areas and recheck the maintained distribution using a consistent survey.",
+    "parkLightAutomatic": "Verify the photocell and correct dusk and dawn operation.",
+    "parkLightResident": "Remove individual resident control of park lighting.",
+    "parkLightMaintenance": "Restrict overrides to maintenance by the park owner, operator or contracting utility.",
     "homeOutdoorSupport": "Provide a suitable foundation or pad. Verify grade clearance, support capacity and installation instructions.",
     "homeOutdoorAttachment": "Check the installed model and revision, then correct the support and fastening to match its installation instructions.",
     "hpwhInstructions": "Correct the drain installation against the instructions for the installed water heater.",
@@ -792,6 +797,11 @@ ISSUE = {
     "parkWalkObstruction": "An obstruction reduces the usable path width.",
     "parkWalkSeparation": "The street walkway lacks both marking and physical separation.",
     "parkWalkRoad": "The walkway reduces the street or alley below its required width.",
+    "parkLightAverage": "The maintained lighting average is too low for the surveyed area.",
+    "parkLightUniformity": "The lighting distribution exceeds the permitted variation.",
+    "parkLightAutomatic": "The automatic photocell controls fail the operating requirements.",
+    "parkLightResident": "An individual resident can control the park lights.",
+    "parkLightMaintenance": "An override is available for an unauthorized purpose or operator.",
     "homeOutdoorSupport": "The inspected outdoor equipment lacks a supporting foundation or pad.",
     "homeOutdoorAttachment": "The inspected installation lacks the required support or fastening.",
     "hpwhInstructions": "The general condensate installation differs from the reviewed instructions.",
@@ -2229,6 +2239,9 @@ def explain(finding, item, sources, facts):
     elif "parkWalk" in spec:
         result["why"] = finding["reason"]
         result.update(spec["parkWalk"])
+    elif "parkLighting" in spec:
+        result["why"] = finding["reason"]
+        result.update(spec["parkLighting"])
     elif rule in ("homeOutdoorSupport", "homeOutdoorAttachment"):
         result["why"] = finding["reason"]
     elif rule in (

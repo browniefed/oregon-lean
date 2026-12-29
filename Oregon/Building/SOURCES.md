@@ -516,3 +516,12 @@ continues that provision and supplies the running and cross slope limits.
 The printed minimum widths differ by less than a millimetre under exact
 conversion. Review measurements that satisfy only one. Check Table 10-C
 and local access requirements independently before confirming road width.
+
+### Park lighting
+
+[10-3.4, printed page 145](https://www.oregon.gov/bcd/codes-stand/Documents/md-2002-mdparks-code.pdf#page=286)
+distinguishes a street connecting to the public way from ordinary park
+surfaces. Verify that classification and the scope of the photometric
+survey. Confirm the maintenance purpose and whether control is limited
+to the owner, operator or contracted utility. Check existing installations
+and applicable amendments separately.

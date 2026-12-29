@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 639 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 644 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and [IFC examples for each registered check](#ifc-examples-by-rule). | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -187,8 +187,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-121 stored models with 134 manifests and 120 generated models. Each of the
-639 rules reaches at least one `conditionMet` or `conditionFailed`
+122 stored models with 135 manifests and 120 generated models. Each of the
+644 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad`, `liftPowerOpening`, `accessAffected`,
 `accessElevatorRequired` and `osscAssemblyPrimary`. For these triggers,
@@ -5055,3 +5055,22 @@ walkways, traffic separation and remaining vehicle width. A wide slab
 alone cannot establish those conditions. Check continuity between every
 lot, common facilities and the public way, pavement construction and
 applicable OSSC accessibility provisions separately.
+
+## Park lighting surveys
+
+[ParkLighting](ParkLighting.lean) checks [10-3.4](https://www.oregon.gov/bcd/codes-stand/Documents/md-2002-mdparks-code.pdf#page=286)
+against the [lighting example](../../tools/fixtures/building/park-lighting.ifc)
+and [manifest](../../tools/fixtures/building/park-lighting.json). Separate each
+surface into an IfcSpace of type USERDEFINED with ObjectType ParkLightingZone.
+Use OregonParkLighting for the inspection and classify Area as connector
+for the street linking the park to the public way, or as street, alley,
+abuttingPath or separatePath. Confirm the entire surface and maintained
+lighting basis. A fixture count does not establish illuminance.
+
+Provide one OregonParkIlluminance occurrence set with MaintainedAverage
+and MaintainedMinimum as IfcIlluminanceMeasure in lux. Supply the absolute
+error per measurement in lightingErrorMlx in parkLightingReviews.
+The importer adds conversion uncertainty. Lean checks the distribution
+by cross multiplication. An entirely dark surface cannot meet the ratio
+check. Separately confirm photocell operation at dusk and dawn and verify
+the restrictions on resident access and maintenance overrides.
