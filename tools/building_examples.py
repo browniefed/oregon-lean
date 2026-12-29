@@ -26,10 +26,19 @@ def _cases():
     import ifcopenshell
     from ifcopenshell.util.element import remove_deep2
 
+    if __package__:
+        from . import manufactured_examples, residential_examples
+    else:
+        import manufactured_examples
+        import residential_examples
+
     def load(name):
         return ifcopenshell.open(str(FIXTURES / (name + ".ifc"))), json.loads(
             (FIXTURES / (name + ".json")).read_text()
         )
+
+    yield from residential_examples.cases(load)
+    yield from manufactured_examples.cases(load, _properties)
 
     m, a = load("lift-disconnect")
     m[27].Coordinates = [1350.0, 150.0, 1200.0]
@@ -195,7 +204,11 @@ def _cases():
 
 
 def examples(folder):
+    names = set()
     for name, model, manifest in _cases():
+        if name in names:
+            raise ValueError(f"Duplicate synthetic model name {name}")
+        names.add(name)
         path = folder / (name + ".ifc")
         model.write(str(path))
         manifest["sha256"] = hashlib.sha256(path.read_bytes()).hexdigest()
