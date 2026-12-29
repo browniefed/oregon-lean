@@ -89,6 +89,24 @@ class Specialty(unittest.TestCase):
         self.assertEqual(amendments["3.3.4(a)"]["scope"], "partial")
         self.assertEqual(amendments["3.3.4(a)"]["rules"], ["boilerSides", "boilerTop"])
 
+    def test_elevator_changes(self):
+        def locate(identifier):
+            rows = inventory({"discipline": "elevator", "prefix": identifier})[
+                "locators"
+            ]
+            return next(r for r in rows if r["identifier"] == identifier)
+
+        for identifier in ("4.3", "5.9", "5.11"):
+            self.assertEqual(locate(identifier)["scope"], "not-adopted")
+        for identifier, rule in [
+            ("2.7.2.1", "elevatorPath"),
+            ("2.7.2.3", "elevatorAccess"),
+            ("2.8.1", "elevatorDrains"),
+        ]:
+            row = locate(identifier)
+            self.assertEqual(row["scope"], "partial")
+            self.assertEqual(row["rules"], [rule])
+
     def test_drift(self):
         with self.assertRaises(ValueError):
             sp.read(sp.STANDARDS, sp.SNAPSHOT_SHA256)

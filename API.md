@@ -276,7 +276,8 @@ For `boiler` and `elevator`, search by standard (such as `ASME B31.`)
 or section (such as `1.6.3`). A `reference` row gives the adopting rule,
 clause and standard edition. An `amendment` row identifies a starting page
 in Table 2-B or 2-L. Use the boiler `part` alongside its section number.
-A boiler row marked `not-adopted` is excluded under that amendment table only.
+See [elevator equipment spaces](Oregon/Building/README.md#elevator-equipment-spaces) for the service and drainage inputs.
+A boiler or elevator row marked `not-adopted` is excluded under that amendment table only.
 Query `{"action":"buildingInventory","discipline":"boiler","prefix":"3.3.4"}`
 for the [heating boiler checks](Oregon/Building/README.md#heating-boiler-clearance).
 See the [source checklist](Oregon/Building/SOURCES.md#boiler-and-elevator-sources).
@@ -490,6 +491,9 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | mdDuctGap | 2010 OMDISC | Lowest duct jacket above the governing flat surface | determination |
 | mdDuctSupport | 2010 OMDISC | Support method for an underfloor duct run | determination |
 | mdDuctCondition | 2010 OMDISC | Route, damage, sealing and installation review for an underfloor duct | determination |
+| elevatorPath | 2024 Oregon Elevator Specialty Code | Clear width of the straight maintenance path to one elevator component | um |
+| elevatorAccess | 2024 Oregon Elevator Specialty Code | Available space along the required maintenance direction for one elevator component | um |
+| elevatorDrains | 2024 Oregon Elevator Specialty Code | Drain inventory in a verified elevator machine room, machinery space, control room or control space | drains |
 | boilerSides | 2024 OBPVSC | Minimum side clearance for a single heating boiler | um |
 | boilerTop | 2024 OBPVSC | Heating boiler top to overhead structure | um |
 | adaCount | 2010 ADA | Sum of facility shortages by parking use | shortfall |

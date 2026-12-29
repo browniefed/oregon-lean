@@ -162,33 +162,42 @@ def catalog(selected, rules, sources, index, topics, checks=()):
             "gap": "Verify change marks, exclusions and the underlying standard before applying.",
         }
         scope = "review"
-        if area == "boiler":
-            key = (r["part"], r["identifier"])
-            topic = topics[len(index)]
-            if key in EXCLUDED:
-                scope = "not-adopted"
-                topic["gap"] = (
-                    "Excluded by Table 2-B. Check independent obligations separately."
-                )
-            elif key in REFERRALS:
-                topic["gap"] = REFERRALS[key]
-            else:
-                provision = f"{table} Part {key[0]} {key[1]}"
-                active = [
-                    c
-                    for c in checks
-                    if c["discipline"] == area
-                    and c["status"] == "experimental"
-                    and c["provision"] == provision
-                ]
-                if active:
-                    if any(c["sha256"] != digest for c in active):
-                        raise ValueError("Check the boiler register against Table 2-B")
-                    scope = "partial"
-                    topic.update(
-                        rules=[c["rule"] for c in active],
-                        gap=" | ".join(c["next"] for c in active),
+        key = (r["part"], r["identifier"])
+        topic = topics[len(index)]
+        if (area == "boiler" and key in EXCLUDED) or (
+            area == "elevator" and key[1] in ("4.3", "5.9", "5.11")
+        ):
+            scope = "not-adopted"
+            topic["gap"] = (
+                f"Excluded by {table}. Check independent obligations separately."
+            )
+        elif area == "boiler" and key in REFERRALS:
+            topic["gap"] = REFERRALS[key]
+        else:
+            provision = (
+                f"{table} Part {key[0]} {key[1]}" if key[0] else f"{table} {key[1]}"
+            )
+            active = [
+                c
+                for c in checks
+                if c["discipline"] == area
+                and c["status"] == "experimental"
+                and (
+                    c["provision"] == provision
+                    or (
+                        provision == "Table 2-L 2.8.1"
+                        and c["provision"].startswith(provision + ".")
                     )
+                )
+            ]
+            if active:
+                if any(c["sha256"] != digest for c in active):
+                    raise ValueError(f"Check the {area} register against {table}")
+                scope = "partial"
+                topic.update(
+                    rules=[c["rule"] for c in active],
+                    gap=" | ".join(c["next"] for c in active),
+                )
         index.append((area, table, r["identifier"], scope, int(r["page"])))
 
 

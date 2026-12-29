@@ -2948,6 +2948,87 @@ class Building(unittest.TestCase):
                 self.assertIsNone(row["spec"]["limit"])
                 self.assertNotIn("stallFailures", row["spec"])
 
+    def test_elevator(self):
+        base = {
+            "edition": "2024 Oregon Elevator Specialty Code",
+            "subject": "PRIVATE",
+            "evidenceRef": "PRIVATE",
+            "unit": "um",
+            "unitBasis": "US",
+            "componentRef": "PRIVATE",
+            "maintenanceConfirmed": True,
+            "footprintConfirmed": True,
+            "scopeConfirmed": True,
+            "exceptionsCleared": True,
+            "coverageConfirmed": True,
+            "uncertainty": 0,
+            "measured": 610000,
+        }
+        cases = []
+        for rule in ("elevatorPath", "elevatorAccess"):
+            f = {**base, "rule": rule}
+            for basis, limit in [("US", 609600), ("SI", 600000)]:
+                for delta, error, status in [
+                    (-2, 1, FAIL),
+                    (-1, 1, REVIEW),
+                    (0, 1, REVIEW),
+                    (1, 1, MET),
+                    (0, 0, MET),
+                ]:
+                    cases.append(
+                        (
+                            dict(
+                                f,
+                                unitBasis=basis,
+                                measured=limit + delta,
+                                uncertainty=error,
+                            ),
+                            status,
+                        )
+                    )
+            for key in (
+                "componentRef",
+                "unitBasis",
+                "maintenanceConfirmed",
+                "footprintConfirmed",
+                "uncertainty",
+            ):
+                cases.append(({**f, key: None}, MISSING))
+            cases.extend(
+                [
+                    (dict(f, componentRef=" "), MISSING),
+                    (dict(f, unitBasis="X"), REVIEW),
+                    (dict(f, edition="2026 OESC"), REVIEW),
+                ]
+            )
+        f = dict(
+            base,
+            rule="elevatorDrains",
+            unit="drains",
+            measured=0,
+            drainInventoryConfirmed=True,
+            elevatorSpace="machineRoom",
+        )
+        for space in ("machineRoom", "machinerySpace", "controlRoom", "controlSpace"):
+            cases.extend(
+                [
+                    (dict(f, elevatorSpace=space), MET),
+                    (dict(f, elevatorSpace=space, measured=1), FAIL),
+                ]
+            )
+        cases.extend(
+            [
+                (dict(f, elevatorSpace="pit"), REVIEW),
+                (dict(f, drainInventoryConfirmed=False), MISSING),
+                (dict(f, uncertainty=1), MISSING),
+            ]
+        )
+        result = query({"action": "buildingNotice", "facts": [f for f, _ in cases]})
+        self.assertNotIn("PRIVATE", json.dumps(result))
+        self.assertEqual(
+            [f["status"] for f in result["findings"]], [s for _, s in cases]
+        )
+
     def test_boiler(self):
         base = {
             "edition": "2024 OBPVSC",
@@ -7056,7 +7137,7 @@ class Building(unittest.TestCase):
             registry = [
                 row for row in csv.DictReader(f) if row["status"] == "experimental"
             ]
-        self.assertEqual(len(registry), 335)
+        self.assertEqual(len(registry), 338)
         self.assertEqual(set(ADVICE), {r["rule"] for r in registry})
         examples = [{"rule": row["rule"], "subject": "inventory"} for row in registry]
         result = query({"action": "building", "facts": examples})
@@ -7620,6 +7701,44 @@ class IFC(unittest.TestCase):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
         self.path = Path(folder.name) / "example.ifc"
+
+    def test_ifc_elevator(self):
+        path = DATA / "elevator.ifc"
+        src = path.read_text()
+        self.manifest = json.loads(path.with_suffix(".json").read_text())
+        r = review(path, self.manifest, findings_only=True)
+        self.assertNotIn("PRIVATE", json.dumps(r))
+        self.assertEqual([f["status"] for f in r["findings"]], [MET, FAIL, FAIL])
+        self.assertIn("1 drain ", r["findings"][2]["why"])
+        self.assertIn("50 mm", r["findings"][1]["change"])
+        cases = []
+
+        def check(text, expected):
+            facts, _ = self.changed(text)
+            self.assertEqual(len(facts), 3)
+            cases.extend(zip(facts, expected))
+
+        check(src.replace("1500.0,0.0,-100.0", "2200.0,0.0,-100.0"), [MET, FAIL, MET])
+        check(
+            src.replace("1500.0,0.0,-100.0", "2000.0,0.0,-100.0"), [MET, FAIL, MISSING]
+        )
+        check(
+            src.replace("1500.0,0.0,-100.0", "0.0,600.0,100.0"),
+            [MISSING, MISSING, FAIL],
+        )
+        check(src.replace("1300.0,0.0", "1301.0,0.0"), [MISSING, MISSING, FAIL])
+        check(src.replace("550.0", "600.0").replace("725.0", "700.0"), [MET, MET, FAIL])
+        check(src.replace("600.0,2000.0", "599.999,2000.0"), [FAIL, FAIL, FAIL])
+        check(src.replace("#55,#51", "#55,$"), [MISSING] * 3)
+        spaces = self.manifest["elevatorSpaces"]
+        roles = spaces[DUCT]["objects"]
+        roles[str(50).zfill(22)] = "other"
+        check(src, [MET, FAIL, MISSING])
+        roles.pop(str(50).zfill(22))
+        check(src, [MET, FAIL, MISSING])
+        self.manifest["disciplines"] = ["electrical"]
+        check(src, [MISSING] * 3)
+        self.assertEqual(statuses([f for f, _ in cases]), [s for _, s in cases])
 
     def test_ifc_boiler(self):
         path = DATA / "boiler.ifc"

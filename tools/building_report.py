@@ -4,6 +4,9 @@ import csv
 from pathlib import Path
 
 ADVICE = {
+    "elevatorPath": "Widen the clear path to the component and verify the route after relocation.",
+    "elevatorAccess": "Move the obstruction or component and recheck the full service envelope.",
+    "elevatorDrains": "Coordinate a drainage redesign outside the restricted space and verify the revised layout.",
     "boilerSides": "Increase separation from the closest wall, structure or adjacent equipment. Recheck all sides.",
     "boilerTop": "Lower the boiler or raise the overhead obstruction with the design team. Recheck service access.",
     "mdDuctListing": "Select a listed duct system and verify the supplied product against its listing.",
@@ -333,6 +336,9 @@ ADVICE = {
 # Written for a recipient who can consult the cited edition separately.
 # No interpolation of measurements, private reasons, limits or source excerpts.
 ISSUE = {
+    "elevatorPath": "The surveyed maintenance path is too narrow.",
+    "elevatorAccess": "The service direction has insufficient clearance.",
+    "elevatorDrains": "The surveyed elevator equipment space contains a drain.",
     "boilerSides": "The nearest side obstruction is too close to the heating boiler.",
     "boilerTop": "An overhead structure is too close to the top of the heating boiler.",
     "mdDuctListing": "The product review found the required listing absent.",
@@ -1208,7 +1214,15 @@ def explain(finding, item, sources, facts):
         return result
     if (
         rule
-        in ("panelDepth", "panelHeight", "dedicatedHeight", "boilerSides", "boilerTop")
+        in (
+            "panelDepth",
+            "panelHeight",
+            "dedicatedHeight",
+            "boilerSides",
+            "boilerTop",
+            "elevatorPath",
+            "elevatorAccess",
+        )
         or (
             rule in ("personnelOpening", "personnelHardware")
             and facts.get("doorSection") != "110.31(A)(4)"
@@ -1974,6 +1988,13 @@ def explain(finding, item, sources, facts):
             result[
                 "why"
             ] += f" The combined comparison uncertainty is ± {quantity(error,unit)}."
+    elif rule == "elevatorDrains":
+        noun = "drain" if value == 1 else "drains"
+        result["why"] = (
+            f"The inventory identifies {value} {noun} in this restricted space. The allowed count is zero."
+        )
+        if failed:
+            result["target"] = "No drains in this space"
     elif unit == "routes":
         result["why"] = (
             f"{value} of {limit} surveyed routes have a continuous clear strip at least "

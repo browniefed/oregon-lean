@@ -80,6 +80,7 @@ inductive Rule where
   | cleanoutHeight | fireRoadHeight | applianceWidth
   | adaRampSlope | adaRampCross | adaRampRise
   | mdDuctListing | mdDuctInsulation | mdDuctVapor | mdDuctBore | mdDuctGap | mdDuctSupport | mdDuctCondition
+  | elevatorPath | elevatorAccess | elevatorDrains
   | boilerSides | boilerTop
   | adaCount | adaVanCount | adaWidths | adaLength | adaHeadroom | adaAisleSide | adaLayout
   | adaSignHeight | adaSignContent
@@ -623,6 +624,15 @@ def spec : Rule → Spec
   | .mdDuctCondition => ⟨"2010 OMDISC", "8-5.1",
     "Route, damage, sealing and installation review for an underfloor duct",
     "Verify liner and joint fasteners, extensions and sharp turns separately.", "determination", 1, false⟩
+  | .elevatorPath => ⟨"2024 Oregon Elevator Specialty Code", "Table 2-L 2.7.2.1",
+    "Clear width of the straight maintenance path to one elevator component",
+    "Other components, routes with turns, headroom and service access direction", "um", inches 24, false⟩
+  | .elevatorAccess => ⟨"2024 Oregon Elevator Specialty Code", "Table 2-L 2.7.2.3",
+    "Available space along the required maintenance direction for one elevator component",
+    "Other service faces, working space, headroom and the approach route", "um", inches 24, false⟩
+  | .elevatorDrains => ⟨"2024 Oregon Elevator Specialty Code", "Table 2-L 2.8.1.1",
+    "Drain inventory in a verified elevator machine room, machinery space, control room or control space",
+    "Hoistways, pits, other equipment and alternate approvals", "drains", 0, true⟩
   | .boilerSides => ⟨"2024 OBPVSC", "Table 2-B Part 1 3.3.4(a)",
     "Minimum horizontal separation at the sides of a single heating boiler",
     "Battery arrangements, manholes, manufacturer alternatives and accepted departures", "um", inches 36, false⟩
@@ -1244,6 +1254,10 @@ structure Facts where
   footprintConfirmed : Option Bool := none
   systemsClassified : Option Bool := none
   probeUm : Option Nat := none
+  elevatorSpace : Option String := none
+  drainInventoryConfirmed : Option Bool := none
+  componentRef : Option String := none
+  maintenanceConfirmed : Option Bool := none
   heatingBoiler : Option Bool := none
   boilerAboveThreshold : Option Bool := none
   boilerBattery : Option Bool := none
@@ -2449,6 +2463,8 @@ def selectedSpec (f : Facts) : Spec :=
     | some "underfloor" => { s with citation := "306.4" }
     | _ => s
   else if f.rule.exitDevice || f.rule == .personnelOpening then doorSpec s f
+  else if f.rule == .elevatorPath || f.rule == .elevatorAccess then
+    { s with limit := if f.unitBasis == some "SI" then 600000 else inches 24 }
   else if f.rule.boilerCheck then { s with limit := if f.unitBasis == some "SI" then 914000 else inches 36 }
   else if f.rule.adaBay || f.rule.adaCountCheck then adaSpec s f
   else if f.rule.recordCheck then recordSpec s f
@@ -3752,6 +3768,22 @@ def gravityStop (f : Facts) : Option (Stop × String) :=
       else some (.review, "The load intervals straddle the 5% trigger. Resolve both load estimates.")
     | _, _, _, _ => some (.missing, "Supply both gravity loads and their uncertainties in newtons.")
 
+def elevatorStop (f : Facts) : Option (Stop × String) :=
+  if f.rule == .elevatorDrains then
+    if f.elevatorSpace.isNone || f.drainInventoryConfirmed != some true || f.footprintConfirmed != some true then
+      some (.missing, "Verify the equipment space boundaries, use and complete drain inventory.")
+    else if !f.elevatorSpace.any (["machineRoom", "machinerySpace", "controlRoom", "controlSpace"].contains ·) then
+      some (.review, "Check the drainage rules for this space separately.")
+    else if f.uncertainty != some 0 then some (.missing, "Resolve the drain count before comparison.")
+    else none
+  else if f.rule == .elevatorPath || f.rule == .elevatorAccess then
+    if f.unitBasis.isNone || !f.componentRef.any (fun ref => !ref.trimAscii.isEmpty) ||
+        f.maintenanceConfirmed != some true || f.footprintConfirmed != some true then
+      some (.missing, "Verify the component, path or access direction, full surveyed extent and units.")
+    else if !f.unitBasis.any (["US", "SI"].contains ·) then some (.review, "Verify the selected units.")
+    else none
+  else none
+
 def boilerStop (f : Facts) : Option (Stop × String) :=
   if !f.rule.boilerCheck then none
   else if f.heatingBoiler == some false then some (.outside, "Verify the separate equipment classification.")
@@ -3783,6 +3815,7 @@ def preflight (f : Facts) : Option (Stop × String) :=
     some (.missing, "Check exceptions and alternate methods.")
   else if f.exceptionsCleared != some true then
     some (.review, "Possible exception or alternate method.")
+  else if (elevatorStop f).isSome then elevatorStop f
   else if (boilerStop f).isSome then boilerStop f
   else if (adaStop f).isSome then adaStop f
   else if (refrigerantStop f).isSome then refrigerantStop f
@@ -3898,6 +3931,14 @@ theorem failure_outside_interval (f : Facts) (h : (evaluate f).1 = conditionFail
       all_goals split at h <;> simp_all
       all_goals split at h <;> simp_all
     · contradiction
+
+theorem elevator_drain_pass_empty (f : Facts) (hr : f.rule = .elevatorDrains)
+    (h : (evaluate f).1 = conditionMet) : f.measured = some 0 := by
+  obtain ⟨_, count, e, hm, _, bound⟩ := met_requires_evidence f h
+  unfold selectedSpec at bound
+  rw [hr] at bound
+  change count + e ≤ 0 at bound
+  rw [hm, show count = 0 by omega]
 
 /-- A trigger cannot by itself establish a structural violation. -/
 theorem gravity_never_failed (f : Facts) (hr : f.rule = Rule.gravityLoad) :

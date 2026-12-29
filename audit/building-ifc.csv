@@ -48,6 +48,9 @@ electrical,personnelHardware,electrical.high-voltage.json electrical.json extra/
 electrical,personnelOpening,,electrical.json extra/balanced-door.json openings.json,,electrical.high-voltage.json,
 electrical,rearDepth,,special.json,,,
 electrical,replacementDepth,service.replacement.json,,,,
+elevator,elevatorAccess,,elevator.json,,,
+elevator,elevatorDrains,,elevator.json,,,
+elevator,elevatorPath,elevator.json,,,,
 energy,barrierReview,,extra/barrier-and-renewables.json,,,energy-forms.json extra/leakage-boundary.json
 energy,blowerPath,energy-forms.json extra/barrier-and-renewables.json extra/leakage-boundary.json,,,,
 energy,blowerProvider,energy-forms.json extra/barrier-and-renewables.json extra/leakage-boundary.json,,,,

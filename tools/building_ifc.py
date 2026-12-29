@@ -2302,6 +2302,121 @@ def duct_survey(group, a, products, scale, context, trace):
     return survey
 
 
+def elevator_spaces(entries, products, boxes, surveyed, scale, context):
+    """Reviewed rectangular service volumes and complete inventories of drain inlets."""
+    facts, details = [], {}
+    require(set(entries) <= products.keys(), "unknown elevator space")
+    for guid, a in sorted(entries.items()):
+        trace = details[guid] = {}
+        rule = a["rule"]
+        require(
+            rule in ("elevatorDrains", "elevatorPath", "elevatorAccess"),
+            "unknown elevator check",
+        )
+        drains = rule == "elevatorDrains"
+        fact = base_fact(a, guid, rule, "drains" if drains else "um", False)
+        facts.append(fact)
+        fact["footprintConfirmed"] = a.get("footprintConfirmed")
+        try:
+            space = products[guid]
+            require(
+                surveyed
+                and space.is_a("IfcSpace")
+                and space.PredefinedType == "USERDEFINED",
+                "verify all disciplines, solids and elevator space",
+            )
+            region = box(space, scale, context)
+            if drains:
+                require(
+                    space.ObjectType == "ElevatorEquipmentSpace",
+                    "confirm elevator equipment space",
+                )
+                fact.update(
+                    elevatorSpace=a.get("elevatorSpace"),
+                    drainInventoryConfirmed=a.get("drainInventoryConfirmed"),
+                )
+                roles = a["objects"]
+                require(
+                    bool(roles)
+                    and isinstance(roles, dict)
+                    and set(roles) == boxes.keys()
+                    and all(v in ("drain", "other") for v in roles.values()),
+                    "classify every solid for drainage",
+                )
+                require(
+                    a.get("uncertainty", 0) == 0, "resolve drain inventory uncertainty"
+                )
+                inside = trace["drains"] = []
+                for key, role in sorted(roles.items()):
+                    obj = products[key]
+                    if obj.is_a("IfcWasteTerminal"):
+                        require(
+                            obj.PredefinedType in ("FLOORWASTE", "FLOORTRAP")
+                            and role == "drain",
+                            "reconcile waste terminals with the drain inventory",
+                        )
+                    if role == "other":
+                        continue
+                    # The reviewed inlet is the top face, including flush installations.
+                    x, y, z, w, d, h = local_box(region, boxes[key])
+                    if (
+                        z + h < 0
+                        or z + h >= region[6]
+                        or 2 * abs(x) > region[4] + w
+                        or 2 * abs(y) > region[5] + d
+                    ):
+                        continue
+                    require(
+                        2 * abs(x) + w < region[4] and 2 * abs(y) + d < region[5],
+                        "resolve inlet on room boundary",
+                    )
+                    inside.append(key)
+                fact.update(measured=len(inside), uncertainty=0)
+            else:
+                path = rule == "elevatorPath"
+                require(
+                    space.ObjectType == ("ElevatorPath" if path else "ElevatorAccess"),
+                    "confirm maintenance space type",
+                )
+                component = a["componentRef"]
+                require(
+                    component in boxes and products[component].is_a("IfcElement"),
+                    "identify the maintained component",
+                )
+                # Each volume must terminate at the nominated component on its local +Y face.
+                x, y, z, w, d, h = local_box(region, boxes[component])
+                require(
+                    2 * y == d + region[5]
+                    and 2 * abs(x) < w + region[4]
+                    and z < region[6]
+                    and z + h > 0,
+                    "link the end of the survey to the component face",
+                )
+                trace["intrusions"] = [
+                    key for _, _, key, _ in intrusions(region, boxes)
+                ]
+                require(
+                    not trace["intrusions"],
+                    "resurvey the clear prism around obstructions",
+                )
+                length = region[4 if path else 5]
+                error = a.get("uncertainty")
+                require(
+                    type(error) is int and error >= 0, "verify clearance uncertainty"
+                )
+                fact.update(
+                    unitBasis=a.get("unitBasis"),
+                    maintenanceConfirmed=a.get("maintenanceConfirmed"),
+                    componentRef=component,
+                    measured=int(length),
+                    uncertainty=error + int(length != int(length)),
+                )
+            fact["coverageConfirmed"] = True
+        except (ValueError, KeyError, TypeError, AttributeError, IndexError) as exc:
+            trace["problem"] = str(exc)
+    return facts, details
+
+
 def heating_boilers(entries, products, boxes, surveyed):
     """One standard heating boiler, fixed cardinal boxes and a complete obstruction inventory."""
     facts, details = [], {}
@@ -8827,6 +8942,7 @@ def extract(path, assertions):
         or assertions.get("pipeInsulationReviews")
         or assertions.get("homeLightReviews")
         or assertions.get("heatMeasureReviews")
+        or assertions.get("elevatorSpaces")
         or assertions.get("heatingBoilers")
         or assertions.get("manufacturedDuctReviews")
         or assertions.get("ductReviews")
@@ -9043,6 +9159,10 @@ def extract(path, assertions):
         assertions.get("heatMeasureReviews", {}), by_id, confirmed
     )
     facts.extend(heat_measures)
+    elevator_facts, elevator_details = elevator_spaces(
+        assertions.get("elevatorSpaces", {}), by_id, boxes, surveyed, scale, context
+    )
+    facts.extend(elevator_facts)
     boiler_facts, boiler_details = heating_boilers(
         assertions.get("heatingBoilers", {}), by_id, boxes, surveyed
     )
@@ -9285,6 +9405,7 @@ def extract(path, assertions):
         "pipeInsulationReviews": insulation_details,
         "homeLightReviews": home_light_details,
         "heatMeasureReviews": heat_measure_details,
+        "elevatorSpaces": elevator_details,
         "heatingBoilers": boiler_details,
         "manufacturedDuctReviews": md_details,
         "ductReviews": duct_details,

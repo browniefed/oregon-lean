@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "sha256": "c12edf62c3a0ab496f7a551c702b7286cdcab02b7d8fee9dd4327659e27bf71d",
+  "coverageConfirmed": true,
+  "disciplines": [
+    "architecture",
+    "structure",
+    "electrical",
+    "mechanical",
+    "plumbing",
+    "fire"
+  ],
+  "elevatorSpaces": {
+    "0000000000000000000010": {
+      "rule": "elevatorPath",
+      "edition": "2024 Oregon Elevator Specialty Code",
+      "source": "PRIVATE-SURVEY",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "footprintConfirmed": true,
+      "componentRef": "0000000000000000000040",
+      "maintenanceConfirmed": true,
+      "unitBasis": "SI",
+      "uncertainty": 0
+    },
+    "0000000000000000000020": {
+      "rule": "elevatorAccess",
+      "edition": "2024 Oregon Elevator Specialty Code",
+      "source": "PRIVATE-SURVEY",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "footprintConfirmed": true,
+      "componentRef": "0000000000000000000040",
+      "maintenanceConfirmed": true,
+      "unitBasis": "SI",
+      "uncertainty": 0
+    },
+    "0000000000000000000030": {
+      "rule": "elevatorDrains",
+      "edition": "2024 Oregon Elevator Specialty Code",
+      "source": "PRIVATE-SURVEY",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "footprintConfirmed": true,
+      "elevatorSpace": "machineRoom",
+      "drainInventoryConfirmed": true,
+      "objects": {
+        "0000000000000000000040": "other",
+        "0000000000000000000050": "drain"
+      }
+    }
+  }
+}

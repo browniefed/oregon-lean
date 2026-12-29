@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 335 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 338 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and five additional checks on supplied facts. | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -149,8 +149,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-64 stored models with 75 manifests and 15 generated models. Each of the
-335 rules reaches at least one `conditionMet` or `conditionFailed`
+65 stored models with 76 manifests and 15 generated models. Each of the
+338 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Some examples rely on inspection records, product
 ratings and reviewer assertions. This audit measures execution of the
 registered rules. It cannot measure the percentage of each code covered,
@@ -562,6 +562,34 @@ For §110.34(D), add IfcBoolean `MaintenanceSafe` from the assessment of
 exposure to live parts and other equipment during lighting service.
 The records represent human findings. IFC geometry cannot prove control
 behavior, ongoing lock use or maintenance safety.
+
+### Elevator equipment spaces
+
+The [elevator model](../../tools/fixtures/building/elevator.ifc) and
+[manifest](../../tools/fixtures/building/elevator.json) exercise
+[Table 2-L](https://www.oregon.gov/bcd/codes-stand/Documents/24elevcode-table-2L-2024Jan.pdf)
+pages 1–2. Each `elevatorSpaces` entry selects a USERDEFINED IfcSpace
+using its GlobalId. Confirm the 2024 Oregon Elevator Specialty Code,
+exceptions, full surveyed extent and all six disciplines.
+
+* Use `ElevatorPath` for a straight path and `ElevatorAccess` for the
+  required maintenance direction. The positive local Y end must touch
+  the named `componentRef`. A reviewer confirms a complete, governing
+  survey in `maintenanceConfirmed` and `footprintConfirmed`. A narrow
+  arbitrary sample cannot establish a failure. Intrusions require a new
+  survey. Lean compares the local X width or Y depth with the applicable
+  US or SI dimension and the stated uncertainty. Repeat for each component.
+* Use `ElevatorEquipmentSpace` with `elevatorSpace` set to `machineRoom`,
+  `machinerySpace`, `controlRoom` or `controlSpace`. Classify every solid
+  in `objects` as `drain` or `other`. The inlet is the top face of the
+  drain box, including a face flush with the floor. Verify classification
+  and room membership through `drainInventoryConfirmed`. Withhold it for
+  uncertain elevations or missing devices. The reader rejects disputed
+  waste terminals and inlets straddling a side boundary.
+
+The example path meets the SI minimum, the maintenance space falls short
+and the room contains a floor drain. The drain theorem proves that a
+passing count is zero. It assumes accurate survey evidence.
 
 ### Heating boiler clearance
 
