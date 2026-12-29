@@ -4114,6 +4114,40 @@ INSPECTION_PROFILES = {
             ),
         ),
     ],
+    "stallHead": [
+        (
+            (
+                "IfcSpace",
+            ),
+            "OregonStallHead",
+            (
+                "stallHeadProjection",
+                "stallHeadClearance",
+                "stallHeadMaterial",
+                "stallHeadVan",
+                "stallHeadCirculation",
+                "stallHeadImpact",
+            ),
+            (
+                "PortlandConfirmed",
+                "DeterminationConfirmed",
+                "GarageStall",
+                "AtHead",
+                "WallMounted",
+                "AppealOrAlternate",
+                "TypeOneOrTwo",
+                "Noncombustible",
+                "SprinklerProtectionConfirmed",
+                "VanSpaceOrAisle",
+                "PedestrianConflict",
+                "DriveLaneConflict",
+                "ManeuveringConflict",
+                "ImpactProtectionApproved",
+            ),
+            (),
+            (),
+        ),
+    ],
     "outdoorSupport": [
         (
             ("IfcCondenser", "IfcUnitaryEquipment", "IfcChiller"),
@@ -5302,6 +5336,13 @@ def profile_records(entries, products, confirmed, key):
                     from dryer_louver_ifc import dryer_louver
 
                 record.update(dryer_louver(product, a, trace))
+            if key == "stallHead":
+                if __package__:
+                    from .stall_head_ifc import stall_head
+                else:
+                    from stall_head_ifc import stall_head
+
+                record.update(stall_head(product, a, trace))
             if key == "wiringSupport":
                 if __package__:
                     from .wiring_support_ifc import supports

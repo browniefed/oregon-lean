@@ -736,3 +736,10 @@ The May 2024 revision predates the selected OMSC edition. Require permit-specifi
 confirmation. The register uses page 1 of the hashed PDF for A–G. The
 annual cleaning recommendation does not trigger failure. Confirm the fin
 spacing convention and compare the actual assembly with the diagram.
+
+[Portland BOD 06-01](https://www.portland.gov/ppd/code-policy/documents/bod-06-01-parking-garage-headroom/download)
+provides [six conditions](../../audit/portland-bod-06-01.csv) for the parking
+garage exception. The checks use the dimensional criteria on page 1 for
+a reviewed 2025 OSSC permit. Confirm continued applicability, the relevant
+head edge and any required city or fire approvals. Keep accessible route
+and vehicle clearance reviews separate.

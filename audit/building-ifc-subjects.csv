@@ -388,6 +388,7 @@ skylight-geometry.json,IfcBuilding,,,,skylightGeometry,thermalSkyShare26
 special.json,IfcElectricDistributionBoard,DISTRIBUTIONBOARD,,,equipment specialSpaces,panelDepth rearDepth
 special.json,IfcSpace,USERDEFINED,,,equipment specialSpaces,limitedLong limitedShort
 split26.json,IfcDistributionSystem,AIRCONDITIONING,OregonSplitReview,,splitReviews,splitBackup26 splitException26 splitFirstStage26 splitOperation26
+stall-head.json,IfcSpace,USERDEFINED,OregonStallHead,,stallHeadReviews,stallHeadCirculation stallHeadClearance stallHeadImpact stallHeadMaterial stallHeadProjection stallHeadVan
 standpipe-geometry.json,IfcPipeSegment,RIGIDSEGMENT,,,standpipeGeometry,standpipeHeight standpipeTrap
 structural-errata.json,IfcBuilding,,OregonStructuralErrata,,structuralErrataReviews,osscAssemblyPrimary osscErcesBackbone osscErcesConnection osscSfrmThickness osscWeldInspection
 structure.json,IfcMember,CHORD,OregonStructureReview,,structureReviews,assemblyProtection coldFormedCut engineeredWood steelAlteration structureSafety trussApproval trussLoad woodAlteration

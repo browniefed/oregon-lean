@@ -1,0 +1,7 @@
+identifier,page,printedPage,topic,rules,gap
+BOD 06-01 1,1,1,Stall head projection,stallHeadProjection,Move the obstruction back toward the stall head and verify the farthest point.
+BOD 06-01 2,1,1,Stall head floor clearance,stallHeadClearance,Raise the underside and check the finished floor reference.
+BOD 06-01 3,1,1,Stall head fire protection,stallHeadMaterial,Verify noncombustibility or sprinkler protection accepted by the fire authority.
+BOD 06-01 4,1,1,Van parking exclusion,stallHeadVan,Keep the obstruction clear of van spaces and associated aisles.
+BOD 06-01 5,1,1,Garage circulation exclusion,stallHeadCirculation,"Remove conflicts with pedestrian paths, driving and maneuvering areas."
+BOD 06-01 6,1,1,Vehicle protection for pipes and ducts,stallHeadImpact,Provide approved protection against vehicle damage.

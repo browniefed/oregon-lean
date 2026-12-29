@@ -1475,6 +1475,12 @@ def inventory(request):
             "panelDepth",
         ),
         (
+            "structural",
+            "Portland BOD 06-01",
+            "portland-bod-06-01.csv",
+            "stallHeadProjection",
+        ),
+        (
             "mechanical",
             "Portland BOD 19-08",
             "portland-dryer-louver.csv",

@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 777 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 783 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and [IFC examples for each registered check](#ifc-examples-by-rule). | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -198,8 +198,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-143 stored models with 156 manifests and 120 generated models. Each of the
-777 rules reaches at least one `conditionMet` or `conditionFailed`
+144 stored models with 157 manifests and 120 generated models. Each of the
+783 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad`, `liftPowerOpening`, `accessAffected`,
 `accessElevatorRequired` and `osscAssemblyPrimary`. For these triggers,
@@ -5620,3 +5620,27 @@ micrometres and the greatest absolute inclination from horizontal in
 thousandths of a degree with Error companions. Inspect the facade
 alignment, damper, all adjacent services, partition continuity, material
 and gauge, cleaning provisions, plan details and extra screens separately.
+
+### Portland garage stall headroom
+
+[StallHead](StallHead.lean) checks six conditions of Portland BOD 06-01
+for a reviewed garage obstruction below ordinary headroom. This local
+alternative requires explicit permit applicability. Check every obstruction
+independently. A clearance finding does not resolve van access, circulation,
+construction materials or vehicle protection.
+
+The [example](../../tools/fixtures/building/stall-head.json) uses one
+rectangular `StallHeadSurvey` IfcSpace per case. The bottom is the parking
+floor and local negative Y is the head edge of the space solid. Directly
+contain one upright rectangular IfcDuctSegment, IfcPipeSegment or
+USERDEFINED IfcBuildingElementProxy with ObjectType shelf, storage or cabinet.
+Name its GlobalId in `obstruction`, confirm the edge with `headConfirmed`,
+and set the absolute per-face `errorUm` in `stallHeadReviews`. The adapter
+measures the furthest intrusion and underside elevation relative to the
+floor. It identifies the obstruction category from the contained element.
+
+Use the `OregonStallHead` property set for the reviewed facts, including
+whether the obstruction is at the head, mounting of storage, construction
+type, fire protection, van and circulation conflicts and approved vehicle
+protection. Use `stallHeadReview` for direct Lean inputs. Unsupported
+obstructions and unresolved geometry require further evidence.

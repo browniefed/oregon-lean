@@ -924,6 +924,12 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | dryerLouverSeparation | 2025 OMSC | Portland dryer louver adjacent vent separation | determination |
 | dryerLouverCleaning | 2025 OMSC | Portland dryer louver cleanout access and documentation | determination |
 | dryerLouverScreening | 2025 OMSC | Portland dryer louver additional outlet screening | determination |
+| stallHeadProjection | 2025 OSSC | Stall head projection | determination |
+| stallHeadClearance | 2025 OSSC | Stall head floor clearance | determination |
+| stallHeadMaterial | 2025 OSSC | Stall head fire protection | determination |
+| stallHeadVan | 2025 OSSC | Van parking exclusion | determination |
+| stallHeadCirculation | 2025 OSSC | Garage circulation exclusion | determination |
+| stallHeadImpact | 2025 OSSC | Vehicle protection for pipes and ducts | determination |
 | homeOutdoorSupport | 2023 ORSC | Support for independent outdoor ground-supported equipment | determination |
 | homeOutdoorAttachment | 2023 ORSC | Attachment required by the manufacturer | determination |
 | hpwhInstructions | 2025 OMSC | Heat pump water heater drain installation instructions | determination |

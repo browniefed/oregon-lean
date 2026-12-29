@@ -297,6 +297,12 @@ ADVICE = {
     "dryerLouverSeparation": "Continue matching material and gauge partitions from each vent end to the louver.",
     "dryerLouverCleaning": "Provide cleaning access and show its location and use on the plans.",
     "dryerLouverScreening": "Remove additional screening or obtain a separate determination.",
+    "stallHeadProjection": "Move the obstruction back toward the stall head and verify the farthest point.",
+    "stallHeadClearance": "Raise the underside and check the finished floor reference.",
+    "stallHeadMaterial": "Verify noncombustibility or sprinkler protection accepted by the fire authority.",
+    "stallHeadVan": "Keep the obstruction clear of van spaces and associated aisles.",
+    "stallHeadCirculation": "Remove conflicts with pedestrian paths, driving and maneuvering areas.",
+    "stallHeadImpact": "Provide approved protection against vehicle damage.",
     "homeOutdoorSupport": "Provide a suitable foundation or pad. Verify grade clearance, support capacity and installation instructions.",
     "homeOutdoorAttachment": "Check the installed model and revision, then correct the support and fastening to match its installation instructions.",
     "hpwhInstructions": "Correct the drain installation against the instructions for the installed water heater.",
@@ -1068,6 +1074,12 @@ ISSUE = {
     "dryerLouverSeparation": "The adjacent vents lack continuous matching separation.",
     "dryerLouverCleaning": "Access or cleaning details are incomplete.",
     "dryerLouverScreening": "The outlet includes another screen.",
+    "stallHeadProjection": "The obstruction projects too far into the parking stall.",
+    "stallHeadClearance": "The obstruction is too low above the parking floor.",
+    "stallHeadMaterial": "Required material or sprinkler protection is absent.",
+    "stallHeadVan": "The projection enters protected van parking.",
+    "stallHeadCirculation": "The projection conflicts with a circulation area.",
+    "stallHeadImpact": "The projected service lacks approved impact protection.",
     "homeOutdoorSupport": "The inspected outdoor equipment lacks a supporting foundation or pad.",
     "homeOutdoorAttachment": "The inspected installation lacks the required support or fastening.",
     "hpwhInstructions": "The general condensate installation differs from the reviewed instructions.",
@@ -2568,6 +2580,9 @@ def explain(finding, item, sources, facts):
     elif "dryerLouver" in spec:
         result["why"] = finding["reason"]
         result.update(spec["dryerLouver"])
+    elif "stallHead" in spec:
+        result["why"] = finding["reason"]
+        result.update(spec["stallHead"])
     elif rule in ("homeOutdoorSupport", "homeOutdoorAttachment"):
         result["why"] = finding["reason"]
     elif rule in (
