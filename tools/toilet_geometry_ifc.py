@@ -36,6 +36,7 @@ CONFIRMATIONS = (
     "exceptionsCleared",
     "centerlineConfirmed",
     "seatConfirmed",
+    "gripEnvelopeConfirmed",
     "sideBarAbsent",
     "rearBarAbsent",
 )
@@ -114,6 +115,12 @@ def _survey(guid, a, products, boxes, trace, require, local_box):
         a.get("seatConfirmed") is True,
         "confirm that the seat solid ends at the top of the seat",
     )
+
+    if any(a.get(role) is not None for role in BARS):
+        require(
+            a.get("gripEnvelopeConfirmed") is True,
+            "confirm the gripping surfaces exclude brackets and flanges",
+        )
 
     ids = {guid: "fixture"}
     for role in REFERENCES:
@@ -321,6 +328,7 @@ def _survey(guid, a, products, boxes, trace, require, local_box):
         # The reviewed bar box bounds the gripping surface, excluding brackets.
         top = bar_z[1] - level
         gap = wall - bar_t[1] if role == "sideBar" else bar_y[0] - rear
+        require(gap == int(gap), "resolve fractional micrometres in the design gap")
         record[role + "Mounting"] = {"topUm": reading(top), "wallGapUm": reading(gap)}
         trace[role + "Mounting"] = {"topUm": str(top), "wallGapUm": str(gap)}
     return record

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "sha256": "96571c218ed2a86f13e7edb96dfe39941fbd5dc0d34ad6c11c57f7625c202ba5",
+  "sha256": "171410f09cda9892caf300f76f3fd949ea9b6fa008e7ba21b43dfd4b1c1fb82f",
   "coverageConfirmed": true,
   "disciplines": [
     "architecture",
@@ -30,6 +30,7 @@
       "wallSide": "-X",
       "centerlineConfirmed": true,
       "seatConfirmed": true,
+      "gripEnvelopeConfirmed": true,
       "errorUm": 1000,
       "rearWall": "0000000000000000000021",
       "sideWall": "0000000000000000000022",
@@ -57,6 +58,7 @@
       "wallSide": "+X",
       "centerlineConfirmed": true,
       "seatConfirmed": true,
+      "gripEnvelopeConfirmed": true,
       "errorUm": 1000,
       "rearWall": "0000000000000000000031",
       "sideWall": "0000000000000000000032",

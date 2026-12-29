@@ -115,7 +115,7 @@ class ToiletGeometry(unittest.TestCase):
                 record[role + "Mounting"],
                 {
                     "topUm": {"value": 880000, "error": 1000},
-                    "wallGapUm": {"value": 38000, "error": 1000},
+                    "wallGapUm": {"value": 38100, "error": 1000},
                 },
             )
         # The second room is turned a quarter turn with its wall on the other side.
@@ -153,26 +153,24 @@ class ToiletGeometry(unittest.TestCase):
 
     def test_measured_limits(self):
         wall, seat = "(-530.,650.,0.)", "#4,#7,50.);"
-        side, rear = "(-372.,490.,840.)", "(150.,-292.,840.)"
+        side, rear = "(-371.9,490.,840.)", "(150.,-291.9,840.)"
         for old, new, expected in [
             (wall, "(-506.4,650.,0.)", [REVIEW, MET, REVIEW, MET]),
             (wall, "(-505.,650.,0.)", [FAIL, MET, REVIEW, MET]),
             (wall, "(-560.,650.,0.)", [FAIL, MET, REVIEW, MET]),
             (seat, "#4,#7,83.);", [MET, REVIEW, MET, MET]),
             (seat, "#4,#7,90.);", [MET, FAIL, MET, MET]),
-            (side, "(-372.,505.,840.)", [MET, MET, REVIEW, MET]),
-            (side, "(-372.,510.,840.)", [MET, MET, FAIL, MET]),
-            (rear, "(165.,-292.,840.)", [MET, MET, MET, REVIEW]),
-            (rear, "(170.,-292.,840.)", [MET, MET, MET, FAIL]),
+            (side, "(-371.9,505.,840.)", [MET, MET, REVIEW, MET]),
+            (side, "(-371.9,510.,840.)", [MET, MET, FAIL, MET]),
+            (rear, "(165.,-291.9,840.)", [MET, MET, MET, REVIEW]),
+            (rear, "(170.,-291.9,840.)", [MET, MET, MET, FAIL]),
         ]:
             self.expect(expected, text=self.move(old, new))
         # Published SI limits apply to the turned room once its wall moves in.
         self.expect(
             [MET, FAIL, FAIL, FAIL],
             subject=B,
-            text=self.move("(5350.,580.,0.)", "(5350.,550.,0.)").replace(
-                "5525.,422.", "5525.,392."
-            ),
+            text=self.move("(5350.,580.,0.)", "(5350.,550.,0.)"),
         )
         self.expect(
             [FAIL, FAIL, FAIL, MET],
@@ -181,41 +179,48 @@ class ToiletGeometry(unittest.TestCase):
                 "40.,920.", "40.,940."
             ),
         )
-        record = self.expect(MET, text=self.move(wall, "(-530.0005,650.,0.)"))
+        shifted = self.move(wall, "(-530.0005,650.,0.)")
+        self.expect(MISSING, "fractional micrometres", text=shifted)
+        record = self.expect(MET, text=shifted.replace("-371.9,", "-371.9005,"))
         self.assertEqual(record["centerlineUm"], {"value": 430000, "error": 1001})
-        # The 38 mm model gap cannot corroborate a US inspection at zero error.
-        self.expect([MET, MET, REVIEW, REVIEW], errorUm=0)
-        self.expect(MET, errorUm=0, unitBasis="SI")
+        self.expect(MET, errorUm=0)
+        self.expect([MET, MET, REVIEW, REVIEW], errorUm=0, unitBasis="SI")
+        for error in (0, 1000):
+            self.expect([MET, MET, REVIEW, MET], errorUm=error,
+                        text=self.move(side, "(-372.,490.,840.)"))
+        self.expect(MISSING, "gripping surfaces", gripEnvelopeConfirmed=DROP)
+        self.expect(MISSING, "gripping surfaces", gripEnvelopeConfirmed=False)
         self.finish()
 
     def test_mounting(self):
-        side, rear = "(-372.,490.,840.)", "(150.,-292.,840.)"
+        side, rear = "(-371.9,490.,840.)", "(150.,-291.9,840.)"
         for old, new, expected in [
-            (side, "(-372.,490.,200.)", [MET, MET, REVIEW, MET]),
+            (side, "(-371.9,490.,200.)", [MET, MET, REVIEW, MET]),
+            (side, "(-410.,490.,840.)", [MET, MET, REVIEW, MET]),
             (side, "(-225.,490.,840.)", [MET, MET, REVIEW, MET]),
-            (rear, "(150.,-292.,900.)", [MET, MET, MET, REVIEW]),
+            (rear, "(150.,-291.9,900.)", [MET, MET, MET, REVIEW]),
             (rear, "(150.,-200.,840.)", [MET, MET, MET, REVIEW]),
-            (side, "(-372.,490.,799.2)", MET),
-            (side, "(-372.,490.,799.199)", [MET, MET, REVIEW, MET]),
-            (rear, "(150.,-292.,873.4)", MET),
-            (rear, "(150.,-292.,873.401)", [MET, MET, MET, REVIEW]),
+            (side, "(-371.9,490.,799.2)", MET),
+            (side, "(-371.9,490.,799.199)", [MET, MET, REVIEW, MET]),
+            (rear, "(150.,-291.9,873.4)", MET),
+            (rear, "(150.,-291.9,873.401)", [MET, MET, MET, REVIEW]),
         ]:
             self.expect(expected, text=self.move(old, new))
         self.expect(
             [MET, MET, MISSING, MET],
             sideBar609=DROP,
-            text=self.move(side, "(-372.,490.,200.)"),
+            text=self.move(side, "(-371.9,490.,200.)"),
         )
         self.expect(
             [MET, MET, FAIL, MET],
             sideBar609=False,
-            text=self.move(side, "(-372.,490.,200.)"),
+            text=self.move(side, "(-371.9,490.,200.)"),
         )
         self.expect(MISSING, "unsupported manifest", sideBarMounting={"topUm": 880000})
         self.finish()
 
     def test_mounting_notices(self):
-        self.path.write_text(self.move("(-372.,490.,840.)", "(-372.,490.,200.)"))
+        self.path.write_text(self.move("(-371.9,490.,840.)", "(-371.9,490.,200.)"))
         self.base["sha256"] = hashlib.sha256(self.path.read_bytes()).hexdigest()
         for options in ({"findings_only": True}, {"qualitative": True}):
             result = review(self.path, self.base, **options)
@@ -287,7 +292,7 @@ class ToiletGeometry(unittest.TestCase):
         self.expect(REVIEW, edition="2022 OSSC")
         self.expect(MISSING, edition=DROP)
         # A bar outside the fixture corner supports a confirmed absence.
-        away = self.move("(-372.,490.,840.)", "(-3000.,490.,840.)")
+        away = self.move("(-371.9,490.,840.)", "(-3000.,490.,840.)")
         self.expect([MET, MET, FAIL, MET], text=away, sideBar=None, sideBarAbsent=True)
         self.expect(
             MISSING, "classify every grab bar", sideBar=None, sideBarAbsent=True
@@ -332,17 +337,17 @@ class ToiletGeometry(unittest.TestCase):
             ("rear wall face", {"text": self.move("(470.,-450.,0.)", "(1900.,-450.,0.)")}),
             ("meet at the fixture corner", {"text": self.move("(470.,-450.,0.)", "(800.,-450.,0.)")}),
             ("interpenetrating", {"text": self.move("(-530.,650.,0.)", "(-530.,640.,0.)")}),
-            ("interpenetrating", {"text": self.move("(-372.,490.,840.)", "(-190.,490.,380.)")}),
+            ("interpenetrating", {"text": self.move("(-371.9,490.,840.)", "(-190.,490.,380.)")}),
             ("finished floor", {"text": self.move("(470.,550.,-150.)", "(470.,550.,-160.)")}),
             ("finished floor", {"text": self.move("(470.,550.,-150.)", "(1500.,550.,-150.)")}),
             ("seat resting", {"text": self.move("(0.,100.,400.)", "(0.,100.,410.)")}),
             ("seat resting", {"text": self.move("(0.,100.,400.)", "(0.,200.,400.)")}),
             ("above the seat", {"text": self.move("#4,#7,50.);", "#4,#7,2100.);")}),
             ("straight horizontal bar", {"text": self.move("40.,1100.", "40.,30.")}),
-            ("wall behind the entire", {"text": self.move("(-372.,490.,840.)", "(-372.,1200.,840.)")}),
-            ("between the fixture and the side wall", {"text": self.move("(-372.,490.,840.)", "(-190.,490.,840.)")}),
-            ("front of the rear wall", {"text": self.move("(150.,-292.,840.)", "(150.,400.,840.)")}),
-            ("cross the fixture centerline", {"text": self.move("(150.,-292.,840.)", "(700.,-292.,840.)")}),
+            ("wall behind the entire", {"text": self.move("(-371.9,490.,840.)", "(-371.9,1200.,840.)")}),
+            ("between the fixture and the side wall", {"text": self.move("(-371.9,490.,840.)", "(-190.,490.,840.)")}),
+            ("front of the rear wall", {"text": self.move("(150.,-291.9,840.)", "(150.,400.,840.)")}),
+            ("cross the fixture centerline", {"text": self.move("(150.,-291.9,840.)", "(700.,-291.9,840.)")}),
             ("unsupported manifest fields", {"centerlineUm": {"value": 430000, "error": 0}}),
             ("unsupported manifest fields", {"seatTopUm": 450000}),
             ("unsupported manifest fields", {"uncertainty": 1000}),

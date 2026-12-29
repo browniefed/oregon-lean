@@ -176,17 +176,17 @@ def wallGap : Basis → Nat
   | .si => 38000
 
 /-- A positive inspection independently establishes the fixed wall spacing.
-    The model can contradict it, but an interval containing the target alone
-    never establishes spacing. The full height interval must be in range. -/
+    Require the design gap itself to match. A survey error is not a
+    construction tolerance (§104.1.1). The whole height interval must fit. -/
 def Mounting.consistent (m : Mounting) (b : Basis) : Bool :=
-  m.wallGapUm.low ≤ wallGap b && wallGap b ≤ m.wallGapUm.high &&
+  m.wallGapUm.value == wallGap b &&
     dimension b 33 840 ≤ m.topUm.low && m.topUm.high ≤ dimension b 36 915
 
 theorem Mounting.sound (m : Mounting) (b : Basis) (h : m.consistent b = true)
     (n : Nat) (lo : m.topUm.low ≤ n) (hi : n ≤ m.topUm.high) :
-    m.wallGapUm.low ≤ wallGap b ∧ wallGap b ≤ m.wallGapUm.high ∧
+    m.wallGapUm.value = wallGap b ∧
     dimension b 33 840 ≤ n ∧ n ≤ dimension b 36 915 := by
-  simp only [consistent, Bool.and_eq_true, decide_eq_true_eq] at h
+  simp only [consistent, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq] at h
   omega
 
 def mountingConflict := "Reconcile the gripping surface height and wall gap with the §609.3–4 inspection."
@@ -203,10 +203,12 @@ def evaluate (k : Check) (r : Record) : Option Finding := do
   let xs ← comparisons k r b
   let inspection ← assess "Inspection complete." (facts k r)
   if inspection.value == some 0 then return inspection
+  let spans := dimensions xs
+  if spans.value == some 0 then return spans
   if let some m := mounting k r then
     if !m.consistent b then
       return .review mountingConflict
-  return dimensions xs
+  return spans
 
 theorem unconfirmed (k : Check) (r : Record) (h : r.recordConfirmed ≠ some true) :
     evaluate k r = none := by simp [evaluate, guard, h]
@@ -278,9 +280,12 @@ private def si : Record := { inspected with unitBasis := some "SI" }
 #guard tag .sideBar { inspected with sideBarMounting := some ⟨⟨838200,0⟩,⟨38100,0⟩⟩ } == "met"
 #guard tag .sideBar { inspected with sideBarMounting := some ⟨⟨838200,1⟩,⟨38100,0⟩⟩ } == "review"
 #guard tag .rearBar { inspected with rearBarMounting := some ⟨⟨914400,0⟩,⟨38000,99⟩⟩ } == "review"
-#guard tag .rearBar { inspected with rearBarMounting := some ⟨⟨914400,0⟩,⟨38000,100⟩⟩ } == "met"
+#guard tag .rearBar { inspected with rearBarMounting := some ⟨⟨914400,0⟩,⟨38000,100⟩⟩ } == "review"
 #guard tag .rearBar { si with rearBarMounting := some ⟨⟨915000,0⟩,⟨38000,0⟩⟩ } == "met"
 #guard tag .rearBar { si with rearBarMounting := some ⟨⟨915001,0⟩,⟨38000,0⟩⟩ } == "review"
+#guard tag .sideBar { inspected with sideBarMounting := some ⟨⟨880000,0⟩,⟨200000,170000⟩⟩ } == "review"
+#guard tag .sideBar { inspected with sideBarLengthUm := some ⟨800000,0⟩,
+                                     sideBarMounting := some ⟨⟨200000,0⟩,⟨0,0⟩⟩ } == "failed"
 #guard tag .rearBar { si with rearBar609 := none, rearBarMounting := some ⟨⟨840000,0⟩,⟨38000,0⟩⟩ } == "unknown"
 
 private def deficient : Record :=

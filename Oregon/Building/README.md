@@ -845,12 +845,16 @@ does not establish the whole clearance footprint, control location or
 dispenser compliance.
 
 Model each straight bar as the envelope of the gripping surface alone.
-Exclude brackets. The side and rear surveys compare grip top above the
+Set `gripEnvelopeConfirmed` only after excluding brackets and flanges.
+The side and rear surveys compare grip top above the
 finished floor and the nearest gap to the finished wall with the
 [§§609.3–609.4 inspection](https://www.ada.gov/assets/pdfs/2010-design-standards.pdf#page=185).
-The whole height interval must fit. The gap interval must include the
-inspected target for the selected unit system. A conflict requires review
-of that bar. An independent inspection is still required for the fixed
+The whole height interval must fit. Supply a design gap in whole
+micrometres matching the selected unit system. A wider survey error
+cannot make an off-target design acceptable. Reconcile any field
+tolerance with the reviewer under [§104.1.1](https://www.ada.gov/assets/pdfs/2010-design-standards.pdf#page=42).
+A conflict on an otherwise passing bar requires review. A definite span
+failure still appears as a failure. An independent inspection is still required for the fixed
 gap, cross section, neighboring projections, strength and other §609
 conditions. Reviewed records without model measurements retain the
 inspection route.
