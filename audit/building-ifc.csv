@@ -437,6 +437,8 @@ residential,homeManual26,home-light26.json,home-light26.json,,,
 residential,homeNotice26,home-light26.json,home-light26.json,,,
 residential,homeOpeningLong,attic.residential.json underfloor.residential.json,extra/cramped-attic.json extra/cramped-crawlspace.json,,,
 residential,homeOpeningShort,attic.residential.json underfloor.residential.json,extra/cramped-attic.json extra/cramped-crawlspace.json,,,
+residential,homeOutdoorAttachment,outdoor-support.json,outdoor-support.json,,,outdoor-support.json
+residential,homeOutdoorSupport,outdoor-support.json,outdoor-support.json,,,
 residential,homeRemoval,access.residential.json extra/attic-light.json,extra/remote-crawlspace-light.json home-access.json,,,
 residential,homeRouteHeight,attic.residential.json underfloor.residential.json,extra/cramped-crawlspace.json,,extra/cramped-attic.json,
 residential,homeRouteLength,attic.residential.json,extra/cramped-attic.json extra/cramped-crawlspace.json,,,underfloor.residential.json

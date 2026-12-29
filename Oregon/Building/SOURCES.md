@@ -52,6 +52,12 @@ integrated provisions for the permit edition.
   Review OSSC Chapter 34 and the applicable alteration method, curb details,
   support loads and structural documentation. The checks leave the permit
   decision open.
+* [25-02, outdoor equipment](https://www.oregon.gov/bcd/codes-stand/Documents/interp-25-02-outdoor-mech-equip.pdf)
+  informs the [2023 residential checks](README.md#independent-outdoor-mechanical-equipment).
+  Keep answer 2 separate. The August 2025 interpretation refers to seismic
+  provisions as OMSC §301.15. The [2025 sample index](../../audit/omsc-2025-access.csv)
+  records wind under §301.15 and seismic under §301.18. Verify that edition
+  change before applying any exclusion to the commercial checks.
 * [23-02, condensate](https://www.oregon.gov/bcd/codes-stand/Documents/interp-23-02-heatpumpwaterheater.pdf)
   informs the [water heater checks](README.md#heat-pump-water-heater-condensate).
   Compare OMSC §§304.1 and 307.2.1–2 with the installed product instructions.

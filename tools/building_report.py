@@ -56,6 +56,8 @@ ADVICE = {
     "rtuPosition": "Retain the existing location or submit the relocated installation for structural review.",
     "rtuCurb": "Check direct mounting compatibility or submit the changed support arrangement for structural review.",
     "rtuDocuments": "Attach specifications for both units, document attachment to the curb and record the replacement conditions on the application.",
+    "homeOutdoorSupport": "Provide a suitable foundation or pad. Verify grade clearance, support capacity and installation instructions.",
+    "homeOutdoorAttachment": "Check the installed model and revision, then correct the support and fastening to match its installation instructions.",
     "hpwhInstructions": "Correct the drain installation against the instructions for the installed water heater.",
     "hpwhDisposal": "Reroute the drain to an appropriate endpoint or obtain approval for the proposed destination.",
     "hpwhFreeze": "Protect the full exposed run and verify trace coverage against the installation instructions.",
@@ -579,6 +581,8 @@ ISSUE = {
     "rtuPosition": "The replacement has moved from its prior location.",
     "rtuCurb": "The replacement uses a curb adapter or a differently sized curb.",
     "rtuDocuments": "The application lacks required supporting documentation.",
+    "homeOutdoorSupport": "The inspected outdoor equipment lacks a supporting foundation or pad.",
+    "homeOutdoorAttachment": "The inspected installation lacks the required support or fastening.",
     "hpwhInstructions": "The general condensate installation differs from the reviewed instructions.",
     "hpwhDisposal": "The alternate drain destination lacks approval.",
     "hpwhFreeze": "The exposed portion of the drain lacks complete heat tracing.",
@@ -1922,6 +1926,8 @@ def explain(finding, item, sources, facts):
             fixture_target(result, result["fixtureDepthUm"], result["minimumDepthUm"])
         if failed and rule == "adaUrinalHeight" and result["urinalType"] == "wallHung":
             fixture_target(result, result["rimHeightUm"], result["maximumRimHeightUm"], maximum=True)
+    elif rule in ("homeOutdoorSupport", "homeOutdoorAttachment"):
+        result["why"] = finding["reason"]
     elif rule in (
         "hpwhInstructions",
         "hpwhDisposal",

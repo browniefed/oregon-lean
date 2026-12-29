@@ -306,6 +306,7 @@ openings.json,IfcDoor,DOOR,OregonOpeningTravel,,equipment openings workingSpaces
 openings.json,IfcElectricDistributionBoard,DISTRIBUTIONBOARD,OregonOpeningTravel,,equipment openings workingSpaces,panelDepth panelOpening
 openings.json,IfcSpace,USERDEFINED,,,equipment openings workingSpaces,panelHeight panelWidth
 openings.json,IfcUnitaryEquipment,AIRHANDLER,,,equipment openings workingSpaces,applianceDepth
+outdoor-support.json,IfcCondenser,AIRCOOLED,OregonOutdoorSupport,,outdoorSupportReviews,homeOutdoorAttachment homeOutdoorSupport
 panel.json,IfcElectricDistributionBoard,DISTRIBUTIONBOARD,,,equipment workingSpaces,panelDepth
 panel.json,IfcSpace,USERDEFINED,,,equipment workingSpaces,panelHeight panelWidth
 panel.json,IfcUnitaryEquipment,AIRHANDLER,,,equipment workingSpaces,applianceDepth

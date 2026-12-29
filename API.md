@@ -662,6 +662,8 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | adaShowerWater | 2010 ADA | Delivered shower water temperature | determination |
 | adaShowerThreshold | 2010 ADA | Shower threshold height and profile | determination |
 | adaShowerEnclosure | 2010 ADA | Shower enclosure access and transfer | determination |
+| homeOutdoorSupport | 2023 ORSC | Support for independent outdoor ground-supported equipment | determination |
+| homeOutdoorAttachment | 2023 ORSC | Attachment required by the manufacturer | determination |
 | hpwhInstructions | 2025 OMSC | Heat pump water heater drain installation instructions | determination |
 | hpwhDisposal | 2025 OMSC | Heat pump water heater condensate destination | determination |
 | hpwhFreeze | 2025 OMSC | Heat tracing on exposed condensate runs | determination |

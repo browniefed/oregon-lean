@@ -2638,6 +2638,24 @@ INSPECTION_PROFILES = {
             ),
         ),
     ],
+    "outdoorSupport": [
+        (
+            ("IfcCondenser", "IfcUnitaryEquipment", "IfcChiller"),
+            "OregonOutdoorSupport",
+            ("homeOutdoorSupport", "homeOutdoorAttachment"),
+            (
+                "Outdoors",
+                "GroundSupported",
+                "IndependentOfStructure",
+                "SupportProvided",
+                "InstructionsConfirmed",
+                "AttachmentRequired",
+                "AttachmentMatches",
+            ),
+            (),
+            (),
+        ),
+    ],
     "heatPumpDrain": [
         (
             ("IfcUnitaryEquipment",),

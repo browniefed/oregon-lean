@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 529 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 531 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and [IFC examples for each registered check](#ifc-examples-by-rule). | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -168,8 +168,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-102 stored models with 113 manifests and 117 generated models. Each of the
-529 rules reaches at least one `conditionMet` or `conditionFailed`
+103 stored models with 114 manifests and 117 generated models. Each of the
+531 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad` and `liftPowerOpening`. For those two,
 the contrary examples require review. See `gravity_never_failed` in
@@ -797,6 +797,27 @@ existing and a proposed unit in one model do not represent simultaneous
 physical obstructions. Do not supply a second replacement review for the
 same new unit. Position, curb reuse, structural changes and documentation
 still need separate evidence.
+
+### Independent outdoor mechanical equipment
+
+[BCD interpretation 25-02, answer 1](https://www.oregon.gov/bcd/codes-stand/Documents/interp-25-02-outdoor-mech-equip.pdf)
+informs the [2023 ORSC checks](OutdoorSupport.lean). Verify the permit
+edition and interpretation applicability. A foundation or supporting pad
+and the equipment's attachment to that support are separate findings.
+If the reviewed manufacturer instructions do not require fastening, the
+attachment check is inapplicable. A missing manual cannot establish that
+conclusion. Verify grade, capacity, wind and seismic design separately.
+
+Use the [condenser example](../../tools/fixtures/building/outdoor-support.ifc)
+and [inspection manifest](../../tools/fixtures/building/outdoor-support.json).
+Key `outdoorSupportReviews` by IfcCondenser, IfcChiller or IfcUnitaryEquipment
+GlobalId and match the `OregonOutdoorSupport` occurrence set by `RecordRef`.
+Review `Outdoors`, `GroundSupported` and `IndependentOfStructure` before
+reporting `SupportProvided`. For attachment, verify the installed model and
+manual revision, set `InstructionsConfirmed`, and record `AttachmentRequired`.
+If required, inspect the fastening and record `AttachmentMatches`.
+Each flag is a reviewed observation. Geometry alone cannot establish which
+installation instructions apply. The JSON field is `outdoorSupportReview`.
 
 ### Heat pump water heater condensate
 
