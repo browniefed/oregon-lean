@@ -237,3 +237,63 @@ class AccessibleShower(unittest.TestCase):
             self.assertEqual(
                 next(iter(row["adjustments"].values()))["target"], expected
             )
+
+    def test_control_locations(self):
+        cases = []
+        for basis, bottom, top, center, seat in (
+            ("SI", 965000, 1220000, 380000, 685000),
+            ("US", 965200, 1219200, 381000, 685800),
+        ):
+            for rule, kind, wall, offset in (
+                ("TransferControls", TRANSFER, "oppositeSide", center),
+                ("RollInControls", ROLL, "adjacentBack", seat),
+                ("AlternateControls", ALT, "adjacentSide", seat),
+                ("AlternateControls", ALT, "oppositeBack", center),
+                ("RollInControls", ROLL, "anyWall", None),
+                ("AlternateControls", ALT, "farSide", None),
+            ):
+                packet = {
+                    "controlsSurveyed": True,
+                    "seatType": "folding" if offset is not None else "none",
+                    "controlHighestUm": read(top),
+                    "controlWall": wall,
+                }
+                limits = [("controlHighestUm", top, 1)]
+                if kind == TRANSFER:
+                    packet.update(
+                        controlsTowardEntry=True, controlLowestUm=read(bottom)
+                    )
+                    limits.append(("controlLowestUm", bottom, -1))
+                    placement = "controlsTowardEntry"
+                else:
+                    placement = "controlsAboveBar"
+                    packet[placement] = True
+                if offset is not None:
+                    limits.append(("controlOffsetUm", offset, 1))
+                    packet["controlOffsetUm"] = read(offset)
+                for edits, outcome in [
+                    ({}, MET),
+                    ({"controlsSurveyed": False}, MISSING),
+                    ({"controlWall": "other"}, FAIL),
+                    ({"controlWall": "unknown"}, MISSING),
+                    ({placement: False}, FAIL),
+                    ({placement: None}, MISSING),
+                    ({"exceptionOrAlternate": True}, REVIEW),
+                ]:
+                    cases.append(
+                        (fact(rule, kind, basis, **{**packet, **edits}), outcome)
+                    )
+                for key, value, direction in limits:
+                    for change, outcome in (
+                        (None, MISSING),
+                        (read(value, 1), REVIEW),
+                        (read(value + direction), FAIL),
+                        (read(value - direction, 1), MET),
+                    ):
+                        cases.append(
+                            (
+                                fact(rule, kind, basis, **{**packet, key: change}),
+                                outcome,
+                            )
+                        )
+        self.check_cases(cases)

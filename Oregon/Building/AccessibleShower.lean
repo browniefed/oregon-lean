@@ -13,6 +13,7 @@ inductive Check where
   | transferSize | transferEntry | transferClearance
   | rollInSize | rollInEntry | rollInClearance
   | alternateSize | alternateEntry
+  | transferControls | rollInControls | alternateControls
   | showerBars | showerSeat | showerOperation
   | showerSpray | showerWater | showerThreshold | showerEnclosure
   deriving DecidableEq
@@ -34,6 +35,13 @@ structure Record where
   mobilityGuestRoom : Option Bool := none
   seat610 : Option Bool := none
   controls3094 : Option Bool := none
+  controlsSurveyed : Option Bool := none
+  controlsTowardEntry : Option Bool := none
+  controlsAboveBar : Option Bool := none
+  controlWall : Option String := none
+  controlLowestUm : Option Reading := none
+  controlHighestUm : Option Reading := none
+  controlOffsetUm : Option Reading := none
   fixedAndHandheld : Option Bool := none
   nonPositiveShutoff : Option Bool := none
   adjustableVerticalBar : Option Bool := none
@@ -57,9 +65,9 @@ structure Record where
 
 def applies (k : Check) (kind : String) : Bool :=
   match k with
-  | .transferSize | .transferEntry | .transferClearance => kind == "transfer"
-  | .rollInSize | .rollInEntry | .rollInClearance => kind == "standardRollIn"
-  | .alternateSize | .alternateEntry => kind == "alternateRollIn"
+  | .transferControls | .transferSize | .transferEntry | .transferClearance => kind == "transfer"
+  | .rollInControls | .rollInSize | .rollInEntry | .rollInClearance => kind == "standardRollIn"
+  | .alternateControls | .alternateSize | .alternateEntry => kind == "alternateRollIn"
   | _ => true
 
 def dimension (us : Bool) (inches mm : Nat) : Nat :=
@@ -76,6 +84,9 @@ def dimensionName : String → String
   | "entryUm" => "clear opening width"
   | "clearanceAcrossUm" => "floor clearance parallel to the opening"
   | "clearanceInwardUm" => "floor clearance perpendicular to the opening"
+  | "controlLowestUm" => "the lowest control or fitting"
+  | "controlHighestUm" => "the highest control or fitting"
+  | "controlOffsetUm" => "the farthest horizontal reach"
   | "hoseUm" => "shower hose length"
   | "waterMilliDegrees" => "outlet temperature"
   | "thresholdUm" => "threshold height"
@@ -147,6 +158,37 @@ def evidence (k : Check) (r : Record) (kind : String) (us : Bool) : Option Evide
                              ("seat installation", ← r.seat610)] }
   | .showerOperation =>
     return { inspections := [("operation of controls and fittings", ← r.controls3094)] }
+  | .transferControls | .rollInControls | .alternateControls =>
+    guard (← r.controlsSurveyed)
+    let seat ← r.seatType
+    guard (["none", "folding", "fixed"].contains seat)
+    let wall ← r.controlWall
+    let high ← r.controlHighestUm
+    guard (high.low > 0)
+    let cap := fun x v => Range.mk x "um" 0 (some v)
+    let heights := [("controlHighestUm", cap high (d 48 1220))]
+    if k == .transferControls then
+      guard (seat != "none" && ["oppositeSide", "other"].contains wall)
+      let low ← r.controlLowestUm
+      guard (low.low > 0 && low.value ≤ high.value)
+      let spans := ("controlLowestUm", minDim low (d 38 965)) :: heights
+      if wall == "other" then
+        return { ranges := spans, inspections := [("wall opposite the seat", false)] }
+      return { ranges := ("controlOffsetUm", cap (← r.controlOffsetUm) (d 15 380)) :: spans
+               inspections := [("position toward the opening", ← r.controlsTowardEntry)] }
+    let flags := [("position above the grab bar", ← r.controlsAboveBar)]
+    if seat == "none" then
+      let whereWall := if k == .rollInControls then "anyWall" else "farSide"
+      guard (wall == whereWall || wall == "other")
+      return { ranges := heights
+               inspections := ("wall for unseated controls", wall == whereWall) :: flags }
+    if wall == "other" then
+      return { ranges := heights, inspections := ("wall for seated controls", false) :: flags }
+    if k == .rollInControls then guard (wall == "adjacentBack")
+    else guard (wall == "adjacentSide" || wall == "oppositeBack")
+    let offset := if wall == "oppositeBack" then d 15 380 else d 27 685
+    return { ranges := ("controlOffsetUm", cap (← r.controlOffsetUm) offset) :: heights
+             inspections := flags }
   | .showerSpray =>
     let bar ← if ← r.adjustableVerticalBar then do
         pure [("grab bar access", ← r.barUseClear)]

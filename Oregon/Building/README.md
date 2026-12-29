@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 525 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 528 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and [IFC examples for each registered check](#ifc-examples-by-rule). | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -162,7 +162,7 @@ rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
 101 stored models with 112 manifests and 117 generated models. Each of the
-525 rules reaches at least one `conditionMet` or `conditionFailed`
+528 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad` and `liftPowerOpening`. For those two,
 the contrary examples require review. See `gravity_never_failed` in
@@ -982,6 +982,24 @@ does not evaluate control locations. A failed measured condition in
 `buildingReport` lists adjustments per dimension at the same uncertainty.
 The qualitative `buildingNotice` omits values and targets.
 
+For §§608.5.1–3, confirm that `controlsSurveyed` covers all controls,
+faucets and the spray unit. Record the highest position above the shower
+floor in `controlHighestUm` and the greatest absolute horizontal distance
+from the applicable datum in `controlOffsetUm`. Use a single verified wall
+arrangement per packet. Send mixed or exceptional arrangements to review
+with `exceptionOrAlternate`. Use `other` only for a confirmed wrong wall.
+
+| Configuration | `controlWall` | Additional evidence |
+| --- | --- | --- |
+| Transfer | `oppositeSide` | Lowest height, offset from the seat centerline and `controlsTowardEntry` |
+| Standard roll-in with seat | `adjacentBack` | Offset from seat wall |
+| Standard roll-in without seat | `anyWall` | Confirm installation on a compartment wall |
+| Alternate roll-in with seat | `adjacentSide` or `oppositeBack` | Offset from the wall behind the seat or from the seat centerline respectively |
+| Alternate roll-in without seat | `farSide` | Confirm the side wall farthest from the opening |
+
+Both roll-in arrangements require `controlsAboveBar`. Omit the offset for
+unseated roll-ins. Review the §309.4 operating behavior independently.
+
 For a standard roll-in with an entirely open front, the
 [geometry adapter](../../tools/rollin_geometry_ifc.py) derives inside
 dimensions, entry width and adjacent clearance. See the
@@ -999,8 +1017,7 @@ Verify that extent before relying on a shortfall. Nominate and confirm any
 supported fittings inside the compartment separately. This adapter uses
 the project labels `GrabBar` on a railing and `ShowerSeat`, `ShowerControls`
 and `ShowerSprayUnit` on proxies. These labels are local IFC conventions.
-Missing or conflicting
-geometry blocks a dimensional decision. Use one evidence source per receptor.
+Missing or conflicting geometry blocks a dimensional decision. Use one evidence source per receptor.
 
 ### Accessible swinging doors
 

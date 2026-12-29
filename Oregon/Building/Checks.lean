@@ -124,6 +124,7 @@ inductive Rule where
   | adaTransferSize | adaTransferEntry | adaTransferClearance
   | adaRollInSize | adaRollInEntry | adaRollInClearance
   | adaAlternateSize | adaAlternateEntry | adaShowerBars
+  | adaTransferControls | adaRollInControls | adaAlternateControls
   | adaShowerSeat | adaShowerOperation | adaShowerSpray
   | adaShowerWater | adaShowerThreshold | adaShowerEnclosure
   | adaUrinalHeight | adaUrinalDepth | adaUrinalFloor | adaUrinalControls
@@ -1035,6 +1036,15 @@ def spec : Rule → Spec
   | .adaShowerOperation => ⟨"2010 ADA", "608.5",
     "Operation of shower controls, faucets and spray unit",
     "Review control locations under the applicable subsection.", "determination", 1, false⟩
+  | .adaTransferControls => ⟨"2010 ADA", "608.5.1",
+    "Transfer shower control heights, wall and offset",
+    "Verify the seat centerline, floor datum and direction of the opening.", "determination", 1, false⟩
+  | .adaRollInControls => ⟨"2010 ADA", "608.5.2",
+    "Standard roll-in shower control positions",
+    "Verify the seat, adjacent wall, grab bar and complete set of fittings.", "determination", 1, false⟩
+  | .adaAlternateControls => ⟨"2010 ADA", "608.5.3",
+    "Alternate roll-in shower control positions",
+    "Review mixed placements separately and confirm the seat datum.", "determination", 1, false⟩
   | .adaShowerSpray => ⟨"2010 ADA", "608.6",
     "Shower spray functions, hose and support",
     "Review any fixed-head exception separately.", "determination", 1, false⟩
@@ -2769,6 +2779,9 @@ def Rule.accessibleShowerKind : Rule → Option AccessibleShower.Check
   | .adaShowerBars => some .showerBars
   | .adaShowerSeat => some .showerSeat
   | .adaShowerOperation => some .showerOperation
+  | .adaTransferControls => some .transferControls
+  | .adaRollInControls => some .rollInControls
+  | .adaAlternateControls => some .alternateControls
   | .adaShowerSpray => some .showerSpray
   | .adaShowerWater => some .showerWater
   | .adaShowerThreshold => some .showerThreshold

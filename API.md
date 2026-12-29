@@ -649,6 +649,9 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | adaShowerBars | 2010 ADA | Inspected shower grab bars and layout | determination |
 | adaShowerSeat | 2010 ADA | Shower seat presence, type and inspection | determination |
 | adaShowerOperation | 2010 ADA | Operation of shower controls, faucets and spray unit | determination |
+| adaTransferControls | 2010 ADA | Transfer shower control heights, wall and offset | determination |
+| adaRollInControls | 2010 ADA | Standard roll-in shower control positions | determination |
+| adaAlternateControls | 2010 ADA | Alternate roll-in shower control positions | determination |
 | adaShowerSpray | 2010 ADA | Shower spray functions, hose and support | determination |
 | adaShowerWater | 2010 ADA | Delivered shower water temperature | determination |
 | adaShowerThreshold | 2010 ADA | Shower threshold height and profile | determination |

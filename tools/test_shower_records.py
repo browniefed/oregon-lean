@@ -10,9 +10,23 @@ from building_ifc import extract, occurrence_set, review
 
 MODEL = Path(__file__).parent / "fixtures" / "building" / "ada-shower.ifc"
 LAYOUT_RULES = {
-    "transfer": {"adaTransferSize", "adaTransferEntry", "adaTransferClearance"},
-    "standardRollIn": {"adaRollInSize", "adaRollInEntry", "adaRollInClearance"},
-    "alternateRollIn": {"adaAlternateSize", "adaAlternateEntry"},
+    "transfer": {
+        "adaTransferSize",
+        "adaTransferControls",
+        "adaTransferEntry",
+        "adaTransferClearance",
+    },
+    "standardRollIn": {
+        "adaRollInSize",
+        "adaRollInControls",
+        "adaRollInEntry",
+        "adaRollInClearance",
+    },
+    "alternateRollIn": {
+        "adaAlternateSize",
+        "adaAlternateControls",
+        "adaAlternateEntry",
+    },
 }
 COMMON = {
     "adaShowerBars",
@@ -83,6 +97,9 @@ class ShowerRecords(unittest.TestCase):
                 "HoseUm",
                 "WaterMilliDegrees",
                 "ThresholdUm",
+                "ControlLowestUm",
+                "ControlHighestUm",
+                "ControlOffsetUm",
             ):
                 self.assertTrue(fields[name].is_a("IfcInteger"))
                 self.assertTrue(fields[name + "Error"].is_a("IfcInteger"))
