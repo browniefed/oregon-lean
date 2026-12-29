@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "sha256": "e3beced904a4318b607a2e931d440d6d95164bce6ad3d1ad9b8554a6fd02cecf",
+  "coverageConfirmed": true,
+  "fenestrationReviews": {
+    "0000000000000000000020": {
+      "recordRef": "PRIVATE-20",
+      "source": "PRIVATE-FENESTRATION",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "edition": "2026 ORSC"
+    },
+    "0000000000000000000030": {
+      "recordRef": "PRIVATE-30",
+      "source": "PRIVATE-FENESTRATION",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "edition": "2026 ORSC"
+    }
+  }
+}

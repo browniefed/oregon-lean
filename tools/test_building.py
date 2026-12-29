@@ -7671,7 +7671,7 @@ class Building(unittest.TestCase):
             registry = [
                 row for row in csv.DictReader(f) if row["status"] == "experimental"
             ]
-        self.assertEqual(len(registry), 368)
+        self.assertEqual(len(registry), 373)
         self.assertEqual(set(ADVICE), {r["rule"] for r in registry})
         examples = [{"rule": row["rule"], "subject": "inventory"} for row in registry]
         result = query({"action": "building", "facts": examples})
@@ -8235,6 +8235,42 @@ class IFC(unittest.TestCase):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
         self.path = Path(folder.name) / "example.ifc"
+
+    def check_energy_records(self, name):
+        path = DATA / (name + "26.ifc")
+        self.manifest = json.loads(path.with_suffix(".json").read_text())
+        rows = review(path, self.manifest, findings_only=True)["findings"]
+        self.assertTrue(rows)
+        self.assertNotIn("PRIVATE", json.dumps(rows))
+        for rule in {r["rule"] for r in rows}:
+            self.assertTrue(
+                {MET, FAIL} <= {r["status"] for r in rows if r["rule"] == rule}, rule
+            )
+        return path.read_text()
+
+    def test_ifc_fenestration(self):
+        src = self.check_energy_records("fenestration")
+        cases = []
+        for old, new, state in [
+            ("'RateError',$,IFCINTEGER(0)", "'RateError',$,IFCINTEGER(1)", REVIEW),
+            ("'window'", "'swingingDoor'", MISSING),
+            ("'US'", "'SI'", MISSING),
+            (
+                "'SiteBuilt',$,IFCBOOLEAN(.F.)",
+                "'SiteBuilt',$,IFCBOOLEAN(.T.)",
+                "inapplicable",
+            ),
+            (
+                "'Prescriptive',$,IFCBOOLEAN(.T.)",
+                "'Prescriptive',$,IFCBOOLEAN(.F.)",
+                REVIEW,
+            ),
+            ("PRIVATE-20", "MISMATCH", MISSING),
+        ]:
+            self.assertIn(old, src)
+            facts, _ = self.changed(src.replace(old, new))
+            cases.append((facts[0], state))
+        self.assertEqual(statuses([f for f, _ in cases]), [s for _, s in cases])
 
     def test_ifc_energy_rating(self):
         path = DATA / "energy-rating26.ifc"

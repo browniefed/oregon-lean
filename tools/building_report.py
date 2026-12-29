@@ -4,6 +4,11 @@ import csv
 from pathlib import Path
 
 ADVICE = {
+    "openingRate26": "Select a product with a verified lower leakage rating and confirm the test basis.",
+    "openingTest26": "Obtain a matching independent accredited test report using an accepted method.",
+    "openingListing26": "Verify the product identity and obtain matching manufacturer listing and label evidence.",
+    "openingSeal26": "Verify frame seals and approval, then address the chosen inspection or dwelling test result.",
+    "openingGlass26": "Specify a conforming unit certified under an accredited program and verify the installed product.",
     "eriScore26": "Improve the design and rerun the rating without on-site generation.",
     "eriEnvelope26": "Reduce envelope heat transfer and recalculate both designs on the same basis.",
     "eriVerification26": "Arrange verification through the building official or an approved inspection agency.",
@@ -366,6 +371,11 @@ ADVICE = {
 # Written for a recipient who can consult the cited edition separately.
 # No interpolation of measurements, private reasons, limits or source excerpts.
 ISSUE = {
+    "openingRate26": "The leakage interval exceeds the applicable product limit.",
+    "openingTest26": "Product test coverage or laboratory credentials are deficient.",
+    "openingListing26": "The manufacturer listing or product label is absent.",
+    "openingSeal26": "The opening inspection or elected air sealing route records a deficiency.",
+    "openingGlass26": "The glass record identifies a conformance or certification deficiency.",
     "eriScore26": "The dwelling index exceeds the ceiling for the stated climate zone.",
     "eriEnvelope26": "Design envelope conductance exceeds the allowance.",
     "eriVerification26": "Verification is incomplete or the named agency lacks approval.",
@@ -1407,6 +1417,15 @@ def explain(finding, item, sources, facts):
     ):
         result["why"] = failure_reason(rule, spec) if failed else finding["reason"]
         result.update(spec["energyRating"])
+    elif rule in (
+        "openingRate26",
+        "openingTest26",
+        "openingListing26",
+        "openingSeal26",
+        "openingGlass26",
+    ):
+        result["why"] = failure_reason(rule, spec) if failed else finding["reason"]
+        result.update(spec["fenestration"])
     elif rule in (
         "mdDuctListing",
         "mdDuctInsulation",

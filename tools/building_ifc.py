@@ -2352,6 +2352,44 @@ LIFT_POWER_PROFILES = {
 # Each profile lists the supported IFC classes, occurrence set, fixed selectors
 # and typed fields. Interval values need an explicit error in the same unit.
 RESIDENTIAL_RECORDS = {
+    "fenestration": [
+        (
+            ("IfcWindow", "IfcDoor"),
+            "OregonFenestration",
+            (
+                "openingRate26",
+                "openingTest26",
+                "openingListing26",
+                "openingSeal26",
+                "openingGlass26",
+            ),
+            (
+                "Prescriptive",
+                "UntestedDoorDefault",
+                "ThermalEnvelope",
+                "GlassDoor",
+                "SiteBuilt",
+                "RateFromTest",
+                "TestCoversProduct",
+                "LaboratoryAccredited",
+                "LaboratoryIndependent",
+                "Listed",
+                "Labeled",
+                "JointsSealed",
+                "SealingApproved",
+                "JambsSealed",
+                "CavityInsulated",
+                "ManufacturerInstalled",
+                "BlowerConfirmed",
+                "SealedInsulatingGlass",
+                "GlassConforms",
+                "GlassCertified",
+                "ProgramAccredited",
+            ),
+            ("Product", "UnitBasis", "RateUnit", "Standard", "AirBarrierPath"),
+            ("Rate", "BlowerMilliAch50"),
+        ),
+    ],
     "energyRating": [
         (
             ("IfcBuilding",),
@@ -2410,6 +2448,15 @@ def energy_records(entries, products, confirmed, key):
         trace = details[guid] = {}
         try:
             record, _ = inspection_record(product, pset, a["recordRef"], types, trace)
+            if key == "fenestration" and "product" in record:
+                products_by_class = {
+                    "IfcWindow": ("window", "skylight"),
+                    "IfcDoor": ("slidingGlassDoor", "swingingDoor"),
+                }
+                require(
+                    record["product"] in products_by_class[product.is_a()],
+                    "reconcile IFC class and reviewed opening type",
+                )
             for name in quantities:
                 field = name[0].lower() + name[1:]
                 value = record.pop(field, None)
@@ -9371,6 +9418,7 @@ def extract(path, assertions):
         or assertions.get("heatMeasureReviews")
         or assertions.get("elevatorPits")
         or assertions.get("energyRatingReviews")
+        or assertions.get("fenestrationReviews")
         or assertions.get("liftPowerReviews")
         or assertions.get("liftDisconnects")
         or assertions.get("fixtureSettings")
@@ -9605,6 +9653,10 @@ def extract(path, assertions):
         facts.extend(pit_guard_facts)
     extra, energyrating_details = energy_records(
         assertions.get("energyRatingReviews", {}), by_id, confirmed, "energyRating"
+    )
+    facts.extend(extra)
+    extra, fenestration_details = energy_records(
+        assertions.get("fenestrationReviews", {}), by_id, confirmed, "fenestration"
     )
     facts.extend(extra)
     power_facts, power_details = lift_power_reviews(
@@ -9884,6 +9936,7 @@ def extract(path, assertions):
         "heatMeasureReviews": heat_measure_details,
         "elevatorPits": pit_guard_details,
         "energyRatingReviews": energyrating_details,
+        "fenestrationReviews": fenestration_details,
         "liftPowerReviews": power_details,
         "liftDisconnects": lift_details,
         "fixtureSettings": setting_details,

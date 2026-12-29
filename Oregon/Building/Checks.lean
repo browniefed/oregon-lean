@@ -31,6 +31,7 @@ import Oregon.Building.FixtureSetting
 import Oregon.Building.LiftDisconnect
 import Oregon.Building.LiftPower
 import Oregon.Building.EnergyRating
+import Oregon.Building.Fenestration
 import Oregon.Building.ManufacturedDuct
 import Oregon.Building.Parking
 import Oregon.Building.MechanicalRecord
@@ -91,6 +92,7 @@ inductive Rule where
   | liftDisconnectDoor | liftDisconnectGroup | liftDisconnectControl | liftDisconnectController | liftDisconnectSight | liftDisconnectRunway | liftDisconnectSwing
   | liftPowerGfci | liftPowerRemote | liftPowerOpening | liftPowerAutoClose | liftPowerRestore
   | eriScore26 | eriEnvelope26 | eriVerification26 | eriSoftware26 | eriPermit26 | eriOccupancy26
+  | openingRate26 | openingTest26 | openingListing26 | openingSeal26 | openingGlass26
   | mdDuctListing | mdDuctInsulation | mdDuctVapor | mdDuctBore | mdDuctGap | mdDuctSupport | mdDuctCondition
   | elevatorPath | elevatorAccess | elevatorDrains
   | boilerSides | boilerTop
@@ -705,6 +707,21 @@ def spec : Rule → Spec
   | .eriOccupancy26 => ⟨"2026 ORSC", "N1109.5.2.2",
     "Site-specific as-built dwelling rating report content",
     "Verify installed features, test records and submission timing separately", "determination", 1, false⟩
+  | .openingRate26 => ⟨"2026 ORSC", "N1104.4.3",
+    "Tested leakage interval for one window, skylight or door",
+    "Confirm product classification, unit basis and any glass door interpretation", "determination", 1, false⟩
+  | .openingTest26 => ⟨"2026 ORSC", "N1104.4.3",
+    "Test coverage and laboratory qualifications for a manufactured opening",
+    "Confirm method edition, specimen identity and accreditation scope", "determination", 1, false⟩
+  | .openingListing26 => ⟨"2026 ORSC", "N1104.4.3",
+    "Manufacturer listing and label for a manufactured opening",
+    "Check thermal performance labeling and listing details separately", "determination", 1, false⟩
+  | .openingSeal26 => ⟨"2026 ORSC", "N1104.8.2 and Table N1104.8",
+    "Opening seals with the elected table or blower door evidence",
+    "Review site-built exceptions, mandatory duct-route testing and other envelope components", "determination", 1, false⟩
+  | .openingGlass26 => ⟨"2026 ORSC", "N1113.1",
+    "Insulating glass conformance and accredited certification",
+    "Verify the cited standard, certification body and installed unit identity", "determination", 1, false⟩
   | .mdDuctListing => ⟨"2010 OMDISC", "8-5.2",
     "Underfloor HVAC duct product listing",
     "Check the exact model and listing scope independently.", "determination", 1, false⟩
@@ -1380,6 +1397,7 @@ structure Facts where
   liftDisconnectReview : Option LiftDisconnect.Record := none
   liftPowerReview : Option LiftPower.Record := none
   energyRatingReview : Option EnergyRating.Record := none
+  fenestrationReview : Option Fenestration.Record := none
   manufacturedDuctReview : Option ManufacturedDuct.Record := none
   homeLightReview : Option HomeLight.Record := none
   heatMeasureReview : Option HeatMeasure.Record := none
@@ -2030,6 +2048,21 @@ def energyRatingResult (f : Facts) : Option Equipment.Finding := do
 def energyRatingFacts (f : Facts) : Facts :=
   if f.rule.energyRatingKind.isNone then f
   else { f with measured := (energyRatingResult f).bind Equipment.Finding.value, uncertainty := some 0 }
+
+def Rule.fenestrationKind : Rule → Option Fenestration.Check
+  | .openingRate26 => some .rate
+  | .openingTest26 => some .test
+  | .openingListing26 => some .listing
+  | .openingSeal26 => some .sealing
+  | .openingGlass26 => some .glass
+  | _ => none
+
+def fenestrationResult (f : Facts) : Option Equipment.Finding := do
+  Fenestration.evaluate (← f.rule.fenestrationKind) (← f.fenestrationReview)
+
+def fenestrationFacts (f : Facts) : Facts :=
+  if f.rule.fenestrationKind.isNone then f
+  else { f with measured := (fenestrationResult f).bind Equipment.Finding.value, uncertainty := some 0 }
 
 def Rule.manufacturedDuctKind : Rule → Option ManufacturedDuct.Check
   | .mdDuctListing => some .listed
@@ -3471,6 +3504,19 @@ def energyRatingStop (f : Facts) : Option (Stop × String) := Id.run do
       return some (.review, "Use the determination derived from the energy rating evidence.")
     return none
 
+def fenestrationStop (f : Facts) : Option (Stop × String) := Id.run do
+  if f.rule.fenestrationKind.isNone then return none
+  if f.coverageConfirmed != some true then
+    return some (.missing, "Verify the complete opening product survey.")
+  match fenestrationResult f with
+  | none => return some (.missing, "Complete the opening product record for this check.")
+  | some (.outside reason) => return some (.outside, reason)
+  | some (.review reason) => return some (.review, reason)
+  | some result =>
+    if result.value != f.measured || f.uncertainty != some 0 then
+      return some (.review, "Use the determination derived from the opening product evidence.")
+    return none
+
 def manufacturedDuctStop (f : Facts) : Option (Stop × String) := Id.run do
   if f.rule.manufacturedDuctKind.isNone then return none
   if f.coverageConfirmed != some true then
@@ -4107,6 +4153,7 @@ def preflight (f : Facts) : Option (Stop × String) :=
   else if (liftDisconnectStop f).isSome then liftDisconnectStop f
   else if (liftPowerStop f).isSome then liftPowerStop f
   else if (energyRatingStop f).isSome then energyRatingStop f
+  else if (fenestrationStop f).isSome then fenestrationStop f
   else if (manufacturedDuctStop f).isSome then manufacturedDuctStop f
   else if (homeLightStop f).isSome then homeLightStop f
   else if (heatMeasureStop f).isSome then heatMeasureStop f
@@ -4275,6 +4322,7 @@ def report (facts : Array Facts) : Except String Json := do
     let f := liftDisconnectFacts f
     let f := liftPowerFacts f
     let f := energyRatingFacts f
+    let f := fenestrationFacts f
     let f := manufacturedDuctFacts f
     let f := homeLightFacts f
     let f := heatMeasureFacts f
@@ -4312,6 +4360,8 @@ def report (facts : Array Facts) : Except String Json := do
       ((liftPowerResult f).map Equipment.Finding.reason).getD reason
     else if f.rule.energyRatingKind.isSome && (status == conditionMet || status == conditionFailed) then
       ((energyRatingResult f).map Equipment.Finding.reason).getD reason
+    else if f.rule.fenestrationKind.isSome && (status == conditionMet || status == conditionFailed) then
+      ((fenestrationResult f).map Equipment.Finding.reason).getD reason
     else if f.rule.manufacturedDuctKind.isSome && (status == conditionMet || status == conditionFailed) then
       ((manufacturedDuctResult f).map Equipment.Finding.reason).getD reason
     else if f.rule.homeLightKind.isSome && (status == conditionMet || status == conditionFailed) then
@@ -4354,7 +4404,7 @@ def report (facts : Array Facts) : Except String Json := do
     let hideSurvey := (f.rule.boilerCheck || f.rule == Rule.elevatorPath || f.rule == Rule.elevatorAccess ||
       f.rule == Rule.elevatorDrains || f.rule.pipeCheck || f.rule.accessBase == Rule.applianceService || f.rule.elevation ||
       f.rule.pitCheck || f.rule.guardCheck || f.rule.hydrogenCheck || f.rule.recordCheck ||
-      f.rule.refrigerantKind.isSome || f.rule.ductKind.isSome || f.rule.residentialFanKind.isSome || f.rule.climateKind.isSome || f.rule.splitKind.isSome || f.rule.pipeInsulationKind.isSome || f.rule.rampKind.isSome || f.rule.elevatorPitKind.isSome || f.rule.adaDoorKind.isSome || f.rule.fixtureSettingKind.isSome || f.rule.liftDisconnectKind.isSome || f.rule.liftPowerKind.isSome || f.rule.energyRatingKind.isSome || f.rule.manufacturedDuctKind.isSome || f.rule.homeLightKind.isSome || f.rule.heatMeasureKind.isSome || f.rule.showerKind.isSome || f.rule.energyFormKind.isSome || f.rule.energyProjectKind.isSome || f.rule.lightingKind.isSome || f.rule.energySystemKind.isSome || f.rule.energyHVACKind.isSome || f.rule.garageKind.isSome || f.rule.repairCheck || f.rule.interfaceKind.isSome || f.rule.serviceAccess || f.rule.installationCheck || f.rule.locationCheck || f.rule.structureCheck || f.rule.equipmentCheck || f.rule.exitDevice || f.rule.lightRecord || f.rule.adaBay || f.rule.adaCountCheck) && (gate f).isSome
+      f.rule.refrigerantKind.isSome || f.rule.ductKind.isSome || f.rule.residentialFanKind.isSome || f.rule.climateKind.isSome || f.rule.splitKind.isSome || f.rule.pipeInsulationKind.isSome || f.rule.rampKind.isSome || f.rule.elevatorPitKind.isSome || f.rule.adaDoorKind.isSome || f.rule.fixtureSettingKind.isSome || f.rule.liftDisconnectKind.isSome || f.rule.liftPowerKind.isSome || f.rule.energyRatingKind.isSome || f.rule.fenestrationKind.isSome || f.rule.manufacturedDuctKind.isSome || f.rule.homeLightKind.isSome || f.rule.heatMeasureKind.isSome || f.rule.showerKind.isSome || f.rule.energyFormKind.isSome || f.rule.energyProjectKind.isSome || f.rule.lightingKind.isSome || f.rule.energySystemKind.isSome || f.rule.energyHVACKind.isSome || f.rule.garageKind.isSome || f.rule.repairCheck || f.rule.interfaceKind.isSome || f.rule.serviceAccess || f.rule.installationCheck || f.rule.locationCheck || f.rule.structureCheck || f.rule.equipmentCheck || f.rule.exitDevice || f.rule.lightRecord || f.rule.adaBay || f.rule.adaCountCheck) && (gate f).isSome
     let metadata := if hideSurvey || ((f.rule.protection || f.rule.loftCheck || f.rule.pdxFire || f.rule.grade || f.rule == Rule.escapeOpenings) && (gate f).isSome) ||
         (cleanoutStop f).isSome || (f.rule.limited && (specialSpaceStop f).isSome) ||
         (f.rule == Rule.dedicatedHeight && (dedicatedStop f).isSome) ||
@@ -4441,6 +4491,12 @@ def report (facts : Array Facts) : Except String Json := do
       | some k, some r =>
         if status == conditionMet || status == conditionFailed then
           metadata.setObjVal! "energyRating" (EnergyRating.metrics k r)
+        else metadata
+      | _, _ => metadata
+    let metadata := match f.rule.fenestrationKind, f.fenestrationReview with
+      | some k, some r =>
+        if status == conditionMet || status == conditionFailed then
+          metadata.setObjVal! "fenestration" (Fenestration.metrics k r)
         else metadata
       | _, _ => metadata
     let metadata := match f.rule.manufacturedDuctKind, f.manufacturedDuctReview with

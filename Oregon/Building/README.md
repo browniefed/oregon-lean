@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 368 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 373 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and five additional checks on supplied facts. | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -149,8 +149,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-72 stored models with 83 manifests and 117 generated models. Each of the
-368 rules reaches at least one `conditionMet` or `conditionFailed`
+73 stored models with 84 manifests and 117 generated models. Each of the
+373 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad` and `liftPowerOpening`. For those two,
 the contrary examples require review. See `gravity_never_failed` in
@@ -1935,6 +1935,27 @@ Use the `Measures` integer for the number of distinct qualifying measures
 supported by compliance records. Set `measuresVerified` only after checking
 those records and their eligibility. A list of proposed measures alone
 is insufficient. Additions need separate review under N1101.3.
+
+#### 2026 windows, skylights and doors
+
+The [opening example](../../tools/fixtures/building/fenestration26.json)
+uses `fenestrationReviews` keyed by the GlobalId of an `IfcWindow` or
+`IfcDoor`. The `OregonFenestration` occurrence set identifies a reviewed
+product on the prescriptive path. Use `window` or `skylight` on windows
+and `slidingGlassDoor` or `swingingDoor` on doors. Confirm glass status
+on swinging doors and check the untested door exception for opaque doors.
+[The evaluator](Fenestration.lean) refers a swinging glass door to review
+when applying the window and swinging door limits would give different
+answers.
+
+The test report supplies integer `Rate` and `RateError` in
+`milliCfmPerFt2` for US or `mLPerSPerM2` for SI. Confirm laboratory
+credentials, the manufacturer listing and label, and insulating glass
+certification separately. Check installation using `table` or
+`blowerDoor` with approved joints. The latter requires verified
+`BlowerMilliAch50` and `BlowerMilliAch50Error` in thousandths of ACH50.
+The product checks leave the rest of the envelope, any duct exception
+tests and thermal labels for separate review.
 
 #### 2026 energy rating path
 

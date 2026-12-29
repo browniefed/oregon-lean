@@ -800,6 +800,11 @@ def inventory(request):
                 "Recheck the ORSC energy locators against the reviewed chapter"
             )
         energy_links = {
+            "N1104.3": ["openingRate26", "openingSeal26"],
+            "N1104.4.3": ["openingRate26", "openingTest26", "openingListing26"],
+            "N1104.8": ["openingSeal26"],
+            "N1113.1": ["openingGlass26"],
+            "N1116.1": ["openingSeal26"],
             "N1109.2": ["eriScore26"],
             "N1109.3": ["eriEnvelope26"],
             "N1109.4": ["eriVerification26"],
@@ -841,7 +846,7 @@ def inventory(request):
             "N1105.7": ["fanSupply26"],
             "N1102.3.1": ["ductMeasures26", "ductCooling26", "splitException26"],
             "N1102.3.2": ["ductMeasures26", "ductCooling26", "splitException26"],
-            "N1104.8.2": ["ductBlower26"],
+            "N1104.8.2": ["ductBlower26", "openingSeal26"],
             "N1105.2": ["ductWrap26"],
             "N1105.3": ["ductOutsideLength26", "ductMeasures26"],
             "N1105.3.1": ["ductTest26", "ductReport26"],
@@ -881,7 +886,8 @@ def inventory(request):
                     kind == "subsection"
                     or (
                         kind == "table"
-                        and identifier in ("N1105.6", "N1102.3(2)", "N1109.2")
+                        and identifier
+                        in ("N1105.6", "N1102.3(2)", "N1109.2", "N1104.8")
                     )
                 )
                 else []

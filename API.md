@@ -524,6 +524,11 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | eriSoftware26 | 2026 ORSC | Approval status of the rating software | determination |
 | eriPermit26 | 2026 ORSC | Proposed dwelling rating report content and orientation basis | determination |
 | eriOccupancy26 | 2026 ORSC | Site-specific as-built dwelling rating report content | determination |
+| openingRate26 | 2026 ORSC | Tested leakage interval for one window, skylight or door | determination |
+| openingTest26 | 2026 ORSC | Test coverage and laboratory qualifications for a manufactured opening | determination |
+| openingListing26 | 2026 ORSC | Manufacturer listing and label for a manufactured opening | determination |
+| openingSeal26 | 2026 ORSC | Opening seals with the elected table or blower door evidence | determination |
+| openingGlass26 | 2026 ORSC | Insulating glass conformance and accredited certification | determination |
 | mdDuctListing | 2010 OMDISC | Underfloor HVAC duct product listing | determination |
 | mdDuctInsulation | 2010 OMDISC | Insulation rating of manufactured dwelling duct material | determination |
 | mdDuctVapor | 2010 OMDISC | Permeance rating of the duct vapor retarder | determination |

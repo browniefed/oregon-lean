@@ -344,6 +344,11 @@ residential,loftRoomShare,extra/clear-loft.json extra/uneven-ladder.json ladder.
 residential,loftRungRating,extra/clear-loft.json,extra/uneven-ladder.json ladder.json,,,
 residential,loftRungWidth,extra/clear-loft.json ladder.json,extra/uneven-ladder.json,,,
 residential,mechanicalPipeR26,pipe-r26.json,pipe-r26.json,,,
+residential,openingGlass26,fenestration26.json,fenestration26.json,,,
+residential,openingListing26,fenestration26.json,fenestration26.json,,,
+residential,openingRate26,fenestration26.json,fenestration26.json,,,
+residential,openingSeal26,fenestration26.json,fenestration26.json,,,
+residential,openingTest26,fenestration26.json,fenestration26.json,,,
 residential,pipeShield26,pipe-r26.json,pipe-r26.json,,,pipe-r26.json
 residential,pipeTape26,pipe-r26.json,pipe-r26.json,,,pipe-r26.json
 residential,pumpWaterMeasure23,heat-measures.2023.json,heat-measures.2023.json,,,
