@@ -495,44 +495,56 @@ def inventory(request):
                 index.append((area, name, identifier, scope, page))
     if "residential" in selected:
         summary = "ORSC 2023 amendment summary"
-        measure_rows = [
-            r
-            for r in checks
-            if r["rule"]
-            in ("combustionMeasure23", "gasWaterMeasure23", "pumpWaterMeasure23")
-        ]
         summary_url = orsc_summary_locators.URL
         summary_hash = orsc_summary_locators.PDF_SHA256
-        if len(measure_rows) != 3 or any(
-            r["source"] != summary_url + "#page=146" or r["sha256"] != summary_hash
-            for r in measure_rows
-        ):
-            raise ValueError("Reconcile the reviewed 2023 measure sources")
         sources[summary] = summary_url
+        linked_summary = {}
+        for check in checks:
+            if check["source"].split("#")[0] != summary_url:
+                continue
+            if check["sha256"] != summary_hash:
+                raise ValueError("Reconcile the reviewed 2023 summary sources")
+            start = int(check["source"].split("#page=")[1])
+            for part in check["provision"].split(" and "):
+                key = (
+                    part.split(",")[0].removeprefix("Table "),
+                    "table" if part.startswith("Table ") else "subsection",
+                    start,
+                )
+                linked_summary.setdefault(key, []).append(check["rule"])
         snapshot = orsc_summary_locators.SNAPSHOT.read_bytes()
+        found = set()
         for row in orsc_summary_locators.decode(snapshot):
             identifier, kind, page = row["identifier"], row["kind"], int(row["page"])
-            linked_measure = (identifier, kind, page) == ("N1101.1(2)", "table", 146)
+            key = (identifier, kind, page)
+            rules = linked_summary.get(key, [])
+            if rules:
+                found.add(key)
+            gap = "Check the marked changes, later corrections and applicability against the integrated edition."
+            if rules and kind == "table":
+                gap = "Check the heating measure footnote and water heater alternatives against the integrated text. See the errata for rating pairs."
+            elif rules:
+                gap = "New construction only. Check the continuation on page 164, removal path, all service sides, electrical provisions and interpretation 08-02."
             topics[len(index)] = {
                 "kind": kind,
                 "marker": row["marker"],
                 "related": row["related"] or None,
                 "sha256": summary_hash,
-                "rules": [r["rule"] for r in measure_rows] if linked_measure else [],
-                "gap": (
-                    "Check the heating measure footnote and water heater alternatives against the integrated text. See the errata for rating pairs."
-                    if linked_measure
-                    else "Check the marked changes, later corrections and applicability against the integrated edition."
-                ),
+                "rules": rules,
+                "gap": gap,
             }
             index.append(
                 (
                     "residential",
                     summary,
                     identifier,
-                    "partial" if linked_measure else "review",
+                    "partial" if rules else "review",
                     page,
                 )
+            )
+        if found != set(linked_summary):
+            raise ValueError(
+                "Check the residential summary identifier, kind and PDF page"
             )
         chapter = "ORSC 2026 Chapter 11"
         sources[chapter] = orsc_energy_locators.URL

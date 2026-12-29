@@ -6804,7 +6804,7 @@ class Building(unittest.TestCase):
             registry = [
                 row for row in csv.DictReader(f) if row["status"] == "experimental"
             ]
-        self.assertEqual(len(registry), 312)
+        self.assertEqual(len(registry), 320)
         self.assertEqual(set(ADVICE), {r["rule"] for r in registry})
         examples = [{"rule": row["rule"], "subject": "inventory"} for row in registry]
         result = query({"action": "building", "facts": examples})
@@ -6999,6 +6999,120 @@ class Building(unittest.TestCase):
         with self.assertRaises(ValueError) as ctx:
             query({"action": "buildingReport", "facts": [dict(panel, rule=secret)]})
         self.assertNotIn(secret, str(ctx.exception))
+
+    def test_residential_access(self):
+        cases, expected = [], []
+
+        def check(rule, state, **changes):
+            f = {
+                "rule": "home" + rule,
+                "unit": "um",
+                "subject": "PRIVATE",
+                "edition": "2023 ORSC",
+                "evidenceRef": "PRIVATE",
+                "scopeConfirmed": True,
+                "exceptionsCleared": True,
+                "coverageConfirmed": True,
+                "applianceLocation": "attic",
+                "newStructure": True,
+                "unitBasis": "US",
+                "uncertainty": 0,
+                "measured": 15240000,
+                "clearWidthUm": 558800,
+                "clearHeightUm": 1828800,
+                "profileErrorUm": 0,
+                "directAccessException": False,
+            }
+            cases.append(dict(f, **changes))
+            expected.append(state)
+
+        check("RouteLength", MET)
+        check("RouteLength", FAIL, measured=15240001)
+        check("RouteLength", FAIL, clearHeightUm=1828799)
+        check("RouteLength", REVIEW, profileErrorUm=1)
+        check("RouteLength", MISSING, newStructure=None)
+        check("RouteLength", REVIEW, newStructure=False)
+        check("RouteLength", REVIEW, edition="2026 ORSC")
+        check("RouteLength", REVIEW, applianceLocation="room")
+        check("RouteLength", MISSING, clearWidthUm=None)
+        check("RouteLength", "inapplicable", applianceLocation="underfloor")
+        check(
+            "RouteLength",
+            FAIL,
+            applianceLocation="underfloor",
+            unitBasis="SI",
+            clearWidthUm=559000,
+            clearHeightUm=1828999,
+        )
+        check(
+            "RouteLength",
+            "inapplicable",
+            applianceLocation="underfloor",
+            unitBasis="SI",
+            clearWidthUm=559000,
+            clearHeightUm=1829000,
+        )
+        check(
+            "RouteWidth",
+            MISSING,
+            applianceLocation="underfloor",
+            directAccessException=True,
+        )
+        check(
+            "RouteWidth",
+            "inapplicable",
+            applianceLocation="underfloor",
+            directAccessException=True,
+            accessOpen=True,
+        )
+        check("OpeningShort", MISSING, applianceLocation="underfloor")
+        check(
+            "OpeningShort",
+            FAIL,
+            applianceLocation="underfloor",
+            roughFrameConfirmed=True,
+            measured=558799,
+        )
+        check("OpeningShort", REVIEW, measured=508000, uncertainty=1)
+        check("OpeningShort", MET, directAccessException=True, measured=508000)
+        check("OpeningShort", REVIEW, newStructure=False, measured=508000)
+        check("OpeningLong", FAIL, measured=761999)
+        check("AtticDeck", FAIL, measured=609999, unitBasis="SI")
+        check(
+            "Lining",
+            "inapplicable",
+            applianceLocation="underfloor",
+            gradeDepthUm=304800,
+            gradeErrorUm=0,
+        )
+        check(
+            "Lining",
+            FAIL,
+            applianceLocation="underfloor",
+            gradeDepthUm=304801,
+            gradeErrorUm=0,
+            measured=101599,
+        )
+        check("Service", "inapplicable", directAccessException=True)
+        check(
+            "Service",
+            MISSING,
+            applianceLocation="underfloor",
+            directAccessException=True,
+            accessOpen=True,
+        )
+        check(
+            "Service",
+            MET,
+            applianceLocation="underfloor",
+            directAccessException=True,
+            accessOpen=True,
+            levelConfirmed=True,
+            serviceSideConfirmed=True,
+            footprintConfirmed=True,
+            serviceRects=[{"widthUm": 762000, "depthUm": 762000}],
+        )
+        self.assertEqual(statuses(cases), expected)
 
     def test_passage_limits(self):
         base = {
@@ -10811,6 +10925,48 @@ END-""",
             "Measured 89°. The selected minimum is 90°. The measurement is below the minimum.",
         )
         self.assertIn("110.26(C)(3)", door["citation"])
+
+    def test_ifc_residential_access(self):
+        cases, expected = [], []
+        for name, section, states in [
+            ("attic", "M1305.1.2", [MET] * 6),
+            ("underfloor", "M1305.1.3", [MET, MET, "inapplicable", MET, MET, MET]),
+            ("service-area", "M1305.1.2", [FAIL]),
+        ]:
+            path = DATA / (name + ".ifc")
+            self.manifest = json.loads(
+                path.with_suffix(".residential.json").read_text()
+            )
+            src = path.read_text()
+            rows = review(path, self.manifest, findings_only=True)["findings"]
+            self.assertEqual([r["status"] for r in rows], states)
+            for r in rows:
+                self.assertTrue(r["rule"].startswith("home"))
+                self.assertTrue(r["source"].endswith("#page=163"))
+                self.assertTrue(r["citation"].startswith(section))
+                self.assertEqual(r["edition"], "2023 ORSC")
+            if name == "attic":
+                facts, _ = self.changed(src.replace("0.,1100.,900.", "0.,0.,700."))
+                cases.extend(facts[:3])
+                expected.extend([FAIL, FAIL, MISSING])
+                self.manifest["disciplines"].remove("structure")
+                cases.extend(self.changed(src)[0])
+                expected.extend([MISSING] * 6)
+            elif name == "underfloor":
+                opening = next(iter(self.manifest["applianceOpenings"].values()))
+                opening.pop("roughFrameConfirmed")
+                cases.extend(self.changed(src)[0][-2:])
+                expected.extend([MISSING, MISSING])
+            else:
+                self.assertIn("740 mm", rows[0]["why"])
+                notice = review(path, self.manifest, qualitative=True)["findings"][0]
+                self.assertNotRegex(
+                    json.dumps(notice), r"740|762|Synthetic|00000000000000000000"
+                )
+                self.manifest["applianceService"].clear()
+                with self.assertRaisesRegex(ValueError, "link residential"):
+                    self.changed(src)
+        self.assertEqual(statuses(cases), expected)
 
     def test_appliance_routes(self):
         src = (DATA / "attic.ifc").read_text()

@@ -458,6 +458,32 @@ def special_spaces(entries, products, boxes, scale, context, surveyed, items):
     return facts, details
 
 
+HOME_DIMENSIONS = {
+    "applianceOpeningShort": "homeOpeningShort",
+    "applianceOpeningLong": "homeOpeningLong",
+    "applianceRouteWidth": "homeRouteWidth",
+    "applianceRouteHeight": "homeRouteHeight",
+    "applianceRouteLength": "homeRouteLength",
+    "atticFloorWidth": "homeAtticDeck",
+    "underfloorLining": "homeLining",
+    "applianceService": "homeService",
+}
+
+
+def access_branch(facts, entries, items):
+    """Select ORSC for a nominated residential survey only after measuring its geometry."""
+    for fact in facts:
+        entry = entries[fact["subject"]]
+        item = items[entry["appliance"]]
+        if item.get("rule") == "homeAccess" or fact["edition"] == "2023 ORSC":
+            fact["rule"] = HOME_DIMENSIONS[fact["rule"]]
+            fact["coverageConfirmed"] &= item.get("rule") == "homeAccess" and bool(
+                str(item.get("source") or "").strip()
+            )
+            for key in ("newStructure", "roughFrameConfirmed", "accessOpen"):
+                fact[key] = entry.get(key)
+
+
 def appliance_openings(entries, products, boxes, scale, context, surveyed, items):
     """Measure a nominated free rectangle through the whole aperture thickness."""
     facts, details = [], {}
@@ -8570,6 +8596,24 @@ def extract(path, assertions):
     for guid, rule in sorted(subjects.items()):
         a = items.get(guid, {})
         requested = a.get("rule", rule)
+        if requested == "homeAccess":
+            require(
+                rule == "applianceDepth"
+                and a.get("edition") == "2023 ORSC"
+                and any(
+                    survey.get("appliance") == guid
+                    and survey.get("edition") == a["edition"]
+                    for group in (
+                        "applianceRoutes",
+                        "applianceOpenings",
+                        "applianceService",
+                    )
+                    for survey in assertions.get(group, {}).values()
+                ),
+                "link residential equipment to an explicit access survey in its edition",
+            )
+            evidence[guid] = {"rule": requested}
+            continue
         require(
             requested == rule
             or (rule == "panelDepth" and requested == "replacementDepth"),
@@ -8805,6 +8849,7 @@ def extract(path, assertions):
         surveyed,
         items,
     )
+    access_branch(service, assertions.get("applianceService", {}), items)
     facts.extend(service)
     routes, route_details = appliance_routes(
         assertions.get("applianceRoutes", {}),
@@ -8815,6 +8860,7 @@ def extract(path, assertions):
         surveyed,
         items,
     )
+    access_branch(routes, assertions.get("applianceRoutes", {}), items)
     facts.extend(routes)
     apertures, aperture_details = appliance_openings(
         assertions.get("applianceOpenings", {}),
@@ -8825,6 +8871,7 @@ def extract(path, assertions):
         surveyed,
         items,
     )
+    access_branch(apertures, assertions.get("applianceOpenings", {}), items)
     facts.extend(apertures)
     working, working_details = panel_space_facts(
         assertions.get("workingSpaces", {}),

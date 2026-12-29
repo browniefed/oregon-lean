@@ -70,9 +70,14 @@ class Summary(unittest.TestCase):
                 if r["source"] == "ORSC 2023 amendment summary"
             ]
 
-        for r in search("M1305.1.2"):
-            self.assertEqual((r["page"], r["rules"], r["scope"]), (163, [], "review"))
-        self.assertEqual(len(search("M1305.1.2")), 2)
+        for n, rule in [("2", "homeAtticDeck"), ("3", "homeLining")]:
+            route, electrical = search("M1305.1." + n)
+            self.assertEqual(
+                (route["page"], route["scope"], len(route["rules"])),
+                (163, "partial", 7),
+            )
+            self.assertIn(rule, route["rules"])
+            self.assertEqual((electrical["scope"], electrical["rules"]), ("review", []))
         self.assertEqual(
             {r["kind"] for r in search("M1307.3.1")}, {"figure", "subsection"}
         )

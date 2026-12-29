@@ -25,6 +25,13 @@ def lengthClass (attic si : Bool) (w h error : Nat) : Length :=
     if attic then .extended else .unlimited
   else .review
 
+/-- ORSC 2023 M1305.1.2–3 exception 2. Both locations print the same
+    height pair. Only the attic retains a length cap on a tall route. -/
+def residentialLength (attic si : Bool) (w h error : Nat) : Length :=
+  match lengthClass true si w h error with
+  | .extended => if attic then .extended else .unlimited
+  | other => other
+
 theorem unlimitedRequiresBoth (si : Bool) (w h error : Nat)
     (ok : lengthClass false si w h error = .unlimited) :
     width false si + error ≤ w ∧ 1929000 + error ≤ h := by
@@ -47,6 +54,17 @@ theorem extendedRequiresClearance (si : Bool) (w h error : Nat)
   all_goals split at ok
   all_goals try contradiction
   all_goals split at ok <;> first | assumption | contradiction
+
+theorem residentialUnlimitedRequiresClearance (si : Bool) (w h error : Nat)
+    (ok : residentialLength false si w h error = .unlimited) :
+    width false si + error ≤ w ∧ (if si then 1829000 else 1828800) + error ≤ h := by
+  cases hclass : lengthClass true si w h error with
+  | extended => exact extendedRequiresClearance si w h error hclass
+  | unlimited =>
+    cases si <;> simp [lengthClass] at hclass
+    all_goals repeat' split at hclass
+    all_goals contradiction
+  | _ => simp [residentialLength, hclass] at ok
 
 inductive Lining where
   | required | outside | review

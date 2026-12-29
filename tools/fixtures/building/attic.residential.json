@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "sha256": "00090bc4e235b62088ec840befa6fd0caf2c5ea0998a5da3ffff36a09ee4dd3b",
+  "coverageConfirmed": true,
+  "disciplines": [
+    "architecture",
+    "structure",
+    "electrical",
+    "mechanical",
+    "plumbing",
+    "fire"
+  ],
+  "equipment": {
+    "0000000000000000000020": {
+      "source": "Synthetic new residential installation",
+      "edition": "2023 ORSC",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "rule": "homeAccess"
+    }
+  },
+  "applianceRoutes": {
+    "0000000000000000000040": {
+      "appliance": "0000000000000000000020",
+      "source": "Synthetic new residential installation",
+      "edition": "2023 ORSC",
+      "unitBasis": "US",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "applianceLocation": "attic",
+      "directAccessException": false,
+      "routeConfirmed": true,
+      "profileConfirmed": true,
+      "widthAxis": "X",
+      "uncertainty": 0,
+      "floor": "0000000000000000000050",
+      "solidFloorConfirmed": true,
+      "newStructure": true
+    }
+  },
+  "applianceOpenings": {
+    "0000000000000000000060": {
+      "appliance": "0000000000000000000020",
+      "applianceLocation": "attic",
+      "source": "Synthetic new residential installation",
+      "edition": "2023 ORSC",
+      "unitBasis": "US",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "openingConfirmed": true,
+      "plane": "XY",
+      "uncertainty": 0,
+      "newStructure": true
+    }
+  }
+}

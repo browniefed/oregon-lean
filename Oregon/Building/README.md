@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 312 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 320 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and five additional checks on supplied facts. | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -136,8 +136,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-60 stored models with 67 manifests and 15 generated models. Each of the
-312 rules reaches at least one `conditionMet` or `conditionFailed`
+60 stored models with 70 manifests and 15 generated models. Each of the
+320 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Some examples rely on inspection records, product
 ratings and reviewer assertions. This audit measures execution of the
 registered rules. It cannot measure the percentage of each code covered,
@@ -1124,6 +1124,48 @@ IfcRelConnectsElements named `ControlsLuminaire` from switch to fixture
 for each verified control. This name and the property sets are project
 conventions. Missing or reversed records require a corrected survey.
 The private trace retains record IDs and control links.
+
+### Residential appliance access
+
+For new construction under the 2023 ORSC see
+[M1305.1.2 and M1305.1.3](https://www.oregon.gov/bcd/codes-stand/Documents/23orsc-summaryofamendments.pdf#page=163)
+including the continuation on PDF page 164. Oregon's
+[interpretation 08-02](https://www.oregon.gov/bcd/codes-stand/Documents/interp-08-02-applianceaccess.pdf)
+directs access for these residential mechanical appliances to the ORSC.
+Review other electrical equipment and electrical installation rules separately.
+
+Use the [attic](../../tools/fixtures/building/attic.residential.json),
+[underfloor](../../tools/fixtures/building/underfloor.residential.json)
+or [service](../../tools/fixtures/building/service-area.residential.json)
+manifest with the matching IFC. For example
+
+```sh
+dist/ifc-env/bin/python tools/building_ifc.py tools/fixtures/building/attic.ifc tools/fixtures/building/attic.residential.json --findings-only
+```
+
+In `equipment` choose `rule` equal to `homeAccess` for the IfcUnitaryEquipment.
+Link at least one survey for it. Set the edition on both to `2023 ORSC`.
+For each survey assert `newStructure` and the location. Existing structures
+need review of removal and replacement through the opening. The profile
+uses the geometry conventions below with these residential conditions.
+
+* In `applianceRoutes`, the long route exception depends on the same
+  clear profile across the entire length. A qualifying attic still has
+  a cap. A qualifying underfloor route has no length cap. The
+  underfloor lining check measures the lesser extension above grade.
+  Verify materials and structural resistance separately.
+* In `applianceOpenings`, survey clear dimensions in an attic.
+  Underfloor surveys require `roughFrameConfirmed` and the rough frame
+  dimensions. Verify unobstructed removal independently.
+* In `applianceService`, nominate one service point per survey. Verify
+  every required side and check the equipment instructions. Claim
+  `directAccessException` only after verifying service and removal
+  through the opening. Underfloor access also needs `accessOpen`
+  confirming a level service area with access open. The service area
+  remains subject to review even if no passage is required.
+
+These dimensions do not establish complete access. Review removal fit,
+lighting, switching, outlets and alternative methods independently.
 
 ### Appliance access routes
 

@@ -268,10 +268,18 @@ residential,gasWaterMeasure26,heat-measures.json,heat-measures.json,,,
 residential,groundMeasure23,heat-measures.2023.json,heat-measures.2023.json,,,
 residential,groundMeasure26,heat-measures.json,heat-measures.json,,,
 residential,heaterPipeR26,pipe-r26.json,pipe-r26.json,,,pipe-r26.json
+residential,homeAtticDeck,attic.residential.json,,,,
 residential,homeExterior26,home-light26.json,home-light26.json,,,
 residential,homeInterior26,home-light26.json,home-light26.json,,,
+residential,homeLining,underfloor.residential.json,,,,
 residential,homeManual26,home-light26.json,home-light26.json,,,
 residential,homeNotice26,home-light26.json,home-light26.json,,,
+residential,homeOpeningLong,attic.residential.json underfloor.residential.json,,,,
+residential,homeOpeningShort,attic.residential.json underfloor.residential.json,,,,
+residential,homeRouteHeight,attic.residential.json underfloor.residential.json,,,,
+residential,homeRouteLength,attic.residential.json,,,,underfloor.residential.json
+residential,homeRouteWidth,attic.residential.json underfloor.residential.json,,,,
+residential,homeService,,service-area.residential.json,,,
 residential,homeVacancy26,home-light26.json,home-light26.json,,,
 residential,humidistat26,controls26.json,controls26.json,,,controls26.json
 residential,humidityLower26,controls26.json,controls26.json,,,

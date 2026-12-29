@@ -183,6 +183,12 @@ all the law applicable to an address.
 {"action":"building","facts":[{"rule":"panelDepth","subject":"EP-03","edition":"2026 OESC","evidenceRef":"Synthetic survey A","scopeConfirmed":true,"exceptionsCleared":true,"coverageConfirmed":true,"systemVolts":208,"currentKind":"AC","voltsToGround":120,"unitBasis":"US","energizedService":true,"unit":"um","probeUm":2000000,"measured":800000,"uncertainty":1000},{"rule":"applianceDepth","subject":"AHU-01","edition":"2025 OMSC","evidenceRef":"Synthetic survey B","scopeConfirmed":true,"exceptionsCleared":true,"coverageConfirmed":true,"unit":"um","probeUm":2000000,"measured":1000000,"uncertainty":1000}]}
 ```
 
+The [2023 residential appliance checks](Oregon/Building/README.md#residential-appliance-access)
+use `applianceLocation`, `newStructure`, `unitBasis` and the existing
+passage, opening or service survey fields. Confirm the rough frame with
+`roughFrameConfirmed` for underfloor openings. Use `homeAccess` only as
+an IFC equipment selector. The Lean API takes the individual rules below.
+
 The [residential duct survey](Oregon/Building/README.md#residential-hvac-ducts)
 uses `ductReview` for each determination. Search for `N1105.` using
 `buildingInventory` with discipline `residential` to see the Oregon
@@ -366,6 +372,14 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | applianceService | 2025 OMSC | Largest clear square at one verified service point | um |
 | applianceRouteHeight | 2025 OMSC | Headroom over the surveyed passage | um |
 | applianceRouteLength | 2025 OMSC | Centerline length for attics and underfloor passages | um |
+| homeOpeningShort | 2023 ORSC | Short side of a residential attic clear opening or underfloor rough frame | um |
+| homeOpeningLong | 2023 ORSC | Long side of a residential attic clear opening or underfloor rough frame | um |
+| homeRouteWidth | 2023 ORSC | Clear passage width to a residential attic or underfloor appliance | um |
+| homeRouteHeight | 2023 ORSC | Clear headroom across the residential appliance passage | um |
+| homeRouteLength | 2023 ORSC | Residential appliance passage length along the full centerline | um |
+| homeAtticDeck | 2023 ORSC | Continuous solid flooring along the attic access route | um |
+| homeLining | 2023 ORSC | Minimum passage wall extension above adjoining grade | um |
+| homeService | 2023 ORSC | Clear square on one level service side of a residential appliance | um |
 | applianceOpeningShort | 2025 OMSC | Smaller clear dimension of attic or underfloor opening | um |
 | applianceOpeningLong | 2025 OMSC | Larger clear dimension of attic or underfloor opening | um |
 | atticFloorWidth | 2025 OMSC | Continuous deck width beneath the passage | um |

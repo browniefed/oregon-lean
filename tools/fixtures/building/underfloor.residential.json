@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "sha256": "182db7a7bb5765eade0890c753d2c3b89c3c4043172979188eaa48bc02c2bf22",
+  "coverageConfirmed": true,
+  "disciplines": [
+    "architecture",
+    "structure",
+    "electrical",
+    "mechanical",
+    "plumbing",
+    "fire"
+  ],
+  "equipment": {
+    "0000000000000000000020": {
+      "source": "Synthetic new residential installation",
+      "edition": "2023 ORSC",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "rule": "homeAccess"
+    }
+  },
+  "applianceRoutes": {
+    "0000000000000000000040": {
+      "appliance": "0000000000000000000020",
+      "source": "Synthetic new residential installation",
+      "edition": "2023 ORSC",
+      "unitBasis": "US",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "applianceLocation": "underfloor",
+      "directAccessException": false,
+      "routeConfirmed": true,
+      "profileConfirmed": true,
+      "widthAxis": "X",
+      "uncertainty": 0,
+      "serviceSpace": "0000000000000000000050",
+      "linings": [
+        "0000000000000000000070",
+        "0000000000000000000080"
+      ],
+      "gradeConfirmed": true,
+      "adjoiningGradeUm": 400000,
+      "gradeErrorUm": 0,
+      "newStructure": true
+    }
+  },
+  "applianceOpenings": {
+    "0000000000000000000060": {
+      "appliance": "0000000000000000000020",
+      "applianceLocation": "underfloor",
+      "source": "Synthetic new residential installation",
+      "edition": "2023 ORSC",
+      "unitBasis": "US",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "openingConfirmed": true,
+      "plane": "YZ",
+      "uncertainty": 0,
+      "newStructure": true,
+      "roughFrameConfirmed": true
+    }
+  }
+}

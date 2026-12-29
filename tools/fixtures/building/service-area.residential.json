@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "sha256": "737a594cb738cb0cc62090696111abacf595ba9c487a4b09c7d5fec854a4ede5",
+  "coverageConfirmed": true,
+  "disciplines": [
+    "architecture",
+    "structure",
+    "electrical",
+    "mechanical",
+    "plumbing",
+    "fire"
+  ],
+  "equipment": {
+    "0000000000000000000020": {
+      "source": "Synthetic new residential installation",
+      "edition": "2023 ORSC",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "rule": "homeAccess"
+    }
+  },
+  "applianceService": {
+    "0000000000000000000050": {
+      "appliance": "0000000000000000000020",
+      "floor": "0000000000000000000070",
+      "edition": "2023 ORSC",
+      "source": "Synthetic new residential installation",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "applianceLocation": "attic",
+      "serviceFace": "+Y",
+      "serviceSideConfirmed": true,
+      "levelConfirmed": true,
+      "footprintConfirmed": true,
+      "profileErrorUm": 1000,
+      "newStructure": true,
+      "directAccessException": false
+    }
+  }
+}

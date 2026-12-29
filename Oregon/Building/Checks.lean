@@ -59,6 +59,7 @@ inductive Rule where
   | guardPresent | guardHeight | guardEnds | guardGap
   | pitFloor | pitSides | pitControl | pitLining | pitSafeguards
   | applianceService | ignitionHeight | garageHeight | applianceGrade
+  | homeOpeningShort | homeOpeningLong | homeRouteWidth | homeRouteHeight | homeRouteLength | homeAtticDeck | homeLining | homeService
   | applianceOpeningShort | applianceOpeningLong | atticFloorWidth | underfloorLining
   | hvacEnergy | gasInterface | electricalInterface | plumbingInterface | rodentEntry
   | serviceDisruption | removalFit | dwellingAccess | atticElectrical
@@ -266,6 +267,30 @@ def spec : Rule → Spec
     "Clear depth for an in-place service panel or meter base replacement, pre-July 1978 installation",
     "Other 110.26 and 240.24 requirements, later installation dates and replacement permission",
     "um", inches 30, false⟩
+  | .homeOpeningShort => ⟨"2023 ORSC", "M1305.1.2 and M1305.1.3",
+    "Short side of a residential attic clear opening or underfloor rough frame",
+    "New construction only. Verify removal, other service sides, structural support, electrical provisions and equipment instructions.", "um", 0, false⟩
+  | .homeOpeningLong => ⟨"2023 ORSC", "M1305.1.2 and M1305.1.3",
+    "Long side of a residential attic clear opening or underfloor rough frame",
+    "New construction only. Verify removal, other service sides, structural support, electrical provisions and equipment instructions.", "um", 762000, false⟩
+  | .homeRouteWidth => ⟨"2023 ORSC", "M1305.1.2 and M1305.1.3",
+    "Clear passage width to a residential attic or underfloor appliance",
+    "New construction only. Verify removal, other service sides, structural support, electrical provisions and equipment instructions.", "um", 0, false⟩
+  | .homeRouteHeight => ⟨"2023 ORSC", "M1305.1.2 and M1305.1.3",
+    "Clear headroom across the residential appliance passage",
+    "New construction only. Verify removal, other service sides, structural support, electrical provisions and equipment instructions.", "um", 0, false⟩
+  | .homeRouteLength => ⟨"2023 ORSC", "M1305.1.2 and M1305.1.3",
+    "Residential appliance passage length along the full centerline",
+    "New construction only. Verify removal, other service sides, structural support, electrical provisions and equipment instructions.", "um", 0, true⟩
+  | .homeAtticDeck => ⟨"2023 ORSC", "M1305.1.2",
+    "Continuous solid flooring along the attic access route",
+    "New construction only. Verify removal, other service sides, structural support, electrical provisions and equipment instructions.", "um", 0, false⟩
+  | .homeLining => ⟨"2023 ORSC", "M1305.1.3",
+    "Minimum passage wall extension above adjoining grade",
+    "New construction only. Verify removal, other service sides, structural support, electrical provisions and equipment instructions.", "um", 0, false⟩
+  | .homeService => ⟨"2023 ORSC", "M1305.1.2 and M1305.1.3",
+    "Clear square on one level service side of a residential appliance",
+    "New construction only. Verify removal, other service sides, structural support, electrical provisions and equipment instructions.", "um", 762000, false⟩
   | .applianceOpeningShort => ⟨"2025 OMSC", "306.3–306.4",
     "Short side of the nominated unobstructed rectangular appliance opening",
     "Removal of the largest appliance, service access and passage", "um", 0, false⟩
@@ -1201,6 +1226,8 @@ structure Facts where
   serviceSideConfirmed : Option Bool := none
   levelConfirmed : Option Bool := none
   accessOpen : Option Bool := none
+  newStructure : Option Bool := none
+  roughFrameConfirmed : Option Bool := none
   applianceLocation : Option String := none
   directAccessException : Option Bool := none
   clearWidthUm : Option Nat := none
@@ -1300,6 +1327,26 @@ theorem heightCoversEquipment (f : Facts) :
 
 def panelSurvey (r : Rule) := r == .panelWidth || r == .panelHeight
 
+/-- Shared survey dimensions. Keep the edition, triggers and citations on the original rule. -/
+def Rule.accessBase : Rule → Rule
+  | .homeOpeningShort => .applianceOpeningShort
+  | .homeOpeningLong => .applianceOpeningLong
+  | .homeRouteWidth => .applianceRouteWidth
+  | .homeRouteHeight => .applianceRouteHeight
+  | .homeRouteLength => .applianceRouteLength
+  | .homeAtticDeck => .atticFloorWidth
+  | .homeLining => .underfloorLining
+  | .homeService => .applianceService
+  | r => r
+
+def Rule.homeAccess (r : Rule) : Bool := r != r.accessBase
+
+def homeCitation (f : Facts) (fallback : String) : String :=
+  match f.applianceLocation with
+  | some "attic" => "M1305.1.2"
+  | some "underfloor" => "M1305.1.3"
+  | _ => fallback
+
 def Rule.applianceRoute : Rule → Bool
   | .applianceRouteWidth | .applianceRouteHeight | .applianceRouteLength => true
   | _ => false
@@ -1309,24 +1356,26 @@ def Rule.applianceOpening : Rule → Bool
   | _ => false
 
 def Rule.accessCheck (r : Rule) : Bool :=
+  let r := r.accessBase
   r.applianceRoute || r.applianceOpening || r == .atticFloorWidth || r == .underfloorLining
 
 def routeClass (f : Facts) : Access.Length :=
-  Access.lengthClass (f.applianceLocation == some "attic") (f.unitBasis == some "SI")
+  let classify := if f.rule.homeAccess then Access.residentialLength else Access.lengthClass
+  classify (f.applianceLocation == some "attic") (f.unitBasis == some "SI")
     (f.clearWidthUm.getD 0) (f.clearHeightUm.getD 0) (f.profileErrorUm.getD 0)
 
 def routeSpec (s : Spec) (f : Facts) : Spec :=
   let room := f.applianceLocation == some "room"
   let si := f.unitBasis == some "SI"
-  let citation := if room then "306.2" else if f.applianceLocation == some "attic" then "306.3" else "306.4"
-  if f.rule == .applianceOpeningShort then
+  let citation := if f.rule.homeAccess then homeCitation f s.citation else if room then "306.2" else if f.applianceLocation == some "attic" then "306.3" else "306.4"
+  if f.rule.accessBase == .applianceOpeningShort then
     let limit := if f.applianceLocation == some "attic" then 508000 else Access.width false si
     { s with citation, limit }
-  else if f.rule == .applianceOpeningLong then { s with citation }
-  else if f.rule == .atticFloorWidth then { s with limit := if si then 610000 else 609600 }
-  else if f.rule == .underfloorLining then { s with limit := if si then 102000 else 101600 }
-  else if f.rule == .applianceRouteWidth then { s with citation, limit := Access.width room si }
-  else if f.rule == .applianceRouteHeight then { s with citation, limit := Access.height room }
+  else if f.rule.accessBase == .applianceOpeningLong then { s with citation }
+  else if f.rule.accessBase == .atticFloorWidth then { s with limit := if si then 610000 else 609600 }
+  else if f.rule.accessBase == .underfloorLining then { s with limit := if si then 102000 else 101600 }
+  else if f.rule.accessBase == .applianceRouteWidth then { s with citation, limit := Access.width room si }
+  else if f.rule.accessBase == .applianceRouteHeight then { s with citation, limit := Access.height room }
   else if routeClass f == .extended then
     { s with citation := citation ++ " exception 2", limit := if si then 15250000 else 15240000 }
   else { s with citation, limit := 6096000 }
@@ -2298,6 +2347,7 @@ def selectedSpec (f : Facts) : Spec :=
     { s with
       limit := dedicatedLimit (f.equipmentTopUm.getD 0) (f.unitBasis == some "SI")
         f.structuralCeilingUm }
+  else if f.rule == .homeService then { s with citation := homeCitation f s.citation }
   else if f.rule == .applianceService then
     match f.applianceLocation with
     | some "control" => { s with citation := "306.1" }
@@ -2890,7 +2940,7 @@ def openingStop (f : Facts) : Option (Stop × String) :=
   else personnelStop f
 
 def serviceFacts (f : Facts) : Facts :=
-  if f.rule != .applianceService then f else
+  if f.rule.accessBase != .applianceService then f else
   { f with measured := f.serviceRects.map Access.square, uncertainty := f.profileErrorUm }
 
 def adaStop (f : Facts) : Option (Stop × String) := Id.run do
@@ -3471,8 +3521,24 @@ def elevationStop (f : Facts) : Option (Stop × String) := Id.run do
     return some (.review, "Use the clearance and combined uncertainty from the survey.")
   return none
 
+def homeAccessStop (f : Facts) : Option (Stop × String) := Id.run do
+  if !f.rule.homeAccess then return none
+  if f.applianceLocation.isNone || f.newStructure.isNone then
+    return some (.missing, "Establish residential location and new construction status.")
+  if f.newStructure != some true then
+    return some (.review, "Review the existing structure opening exception and replacement path.")
+  if !f.applianceLocation.any (fun loc => loc == "attic" || loc == "underfloor") then
+    return some (.review, "Only attic and underfloor access are covered.")
+  if f.rule.accessBase.applianceOpening && f.applianceLocation == some "underfloor" &&
+      f.roughFrameConfirmed != some true then
+    return some (.missing, "Verify the rough frame dimensions separately from the finished opening.")
+  if f.directAccessException == some true && f.applianceLocation == some "underfloor" &&
+      !f.rule.accessBase.applianceOpening && f.accessOpen != some true then
+    return some (.missing, "Confirm level service space with the access open.")
+  return none
+
 def serviceStop (f : Facts) : Option (Stop × String) := Id.run do
-  if f.rule != .applianceService then return none
+  if f.rule.accessBase != .applianceService then return none
   let some loc := f.applianceLocation | return some (.missing, "Identify the control, attic or underfloor survey.")
   if !["control", "attic", "underfloor"].contains loc then
     return some (.review, "Identify the applicable service-space branch.")
@@ -3503,10 +3569,10 @@ def routeStop (f : Facts) : Option (Stop × String) :=
     some (.review, "Unsupported appliance location or unit basis.")
   else
     let room := f.applianceLocation == some "room"
-    if f.rule.applianceOpening then
+    if f.rule.accessBase.applianceOpening then
       if room then some (.review, "Use the separate appliance room door requirements.") else none
-    else if (f.rule == .atticFloorWidth && f.applianceLocation != some "attic") ||
-        (f.rule == .underfloorLining && f.applianceLocation != some "underfloor") then
+    else if (f.rule.accessBase == .atticFloorWidth && f.applianceLocation != some "attic") ||
+        (f.rule.accessBase == .underfloorLining && f.applianceLocation != some "underfloor") then
       some (.review, "Confirm location for this floor or lining check.")
     else if !room && f.directAccessException.isNone then
       some (.missing, "Resolve the service-through-opening exception, including the underfloor service space.")
@@ -3515,7 +3581,7 @@ def routeStop (f : Facts) : Option (Stop × String) :=
       else some (.outside, "Passage exception established. Check the opening and remaining service obligations.")
     else if f.coverageConfirmed != some true then
       some (.missing, "Confirm the entire access route and its end points.")
-    else if f.rule == .underfloorLining then
+    else if f.rule.accessBase == .underfloorLining then
       match f.gradeDepthUm, f.gradeErrorUm with
       | some d, some e =>
         match Access.lining (f.unitBasis == some "SI") d e with
@@ -3523,7 +3589,7 @@ def routeStop (f : Facts) : Option (Stop × String) :=
         | .outside => some (.outside, "Neither passage nor service space exceeds the grade trigger.")
         | .review => some (.review, "Grade uncertainty crosses the lining trigger.")
       | _, _ => some (.missing, "Verify adjoining grade and maximum depth of passage and service space.")
-    else if f.rule == .applianceRouteLength then
+    else if f.rule.accessBase == .applianceRouteLength then
       if room then some (.outside, "This passage length rule does not cover appliance rooms.")
       else if f.clearWidthUm.isNone || f.clearHeightUm.isNone || f.profileErrorUm.isNone then
         some (.missing, "Provide the clear passage profile and its uncertainty.")
@@ -3531,11 +3597,12 @@ def routeStop (f : Facts) : Option (Stop × String) :=
         | .unlimited => some (.outside, "Underfloor exception 2 removes the length cap only.")
         | .review =>
           if f.measured.getD 0 + f.uncertainty.getD 0 ≤ 6096000 then none
+          else if f.rule.homeAccess then some (.review, "Resolve the full passage width and height for the longer route.")
           else some (.review, "Resolve the tall-passage exception, including conflicting underfloor height units.")
         | _ => none
-    else if f.rule == .applianceRouteWidth && !f.surveyHeightUm.any (· ≥ Access.height room) then
+    else if f.rule.accessBase == .applianceRouteWidth && !f.surveyHeightUm.any (· ≥ Access.height room) then
       some (.missing, "Verify the full passage height in the width survey.")
-    else if f.rule == .applianceRouteHeight &&
+    else if f.rule.accessBase == .applianceRouteHeight &&
         !f.surveyWidthUm.any (· ≥ Access.width room (f.unitBasis == some "SI")) then
       some (.missing, "Verify the full passage width in the height survey.")
     else none
@@ -3599,6 +3666,7 @@ def preflight (f : Facts) : Option (Stop × String) :=
   else if (guardStop f).isSome then guardStop f
   else if (pitStop f).isSome then pitStop f
   else if (elevationStop f).isSome then elevationStop f
+  else if (homeAccessStop f).isSome then homeAccessStop f
   else if (serviceStop f).isSome then serviceStop f
   else if (routeStop f).isSome then routeStop f
   else if (specialSpaceStop f).isSome then specialSpaceStop f
@@ -3783,16 +3851,19 @@ def report (facts : Array Facts) : Except String Json := do
       ((equipmentResult f).map Equipment.Finding.reason).getD reason
     else if f.rule == Rule.escapeOpenings && status == conditionFailed then
       escapeReason ((f.escape.bind (·.candidates)).getD []) else reason
-    let metadata := if f.rule.accessCheck && (routeStop f).isSome then
-      toJson (spec f.rule) else toJson (selectedSpec f)
-    let hideSurvey := (f.rule.pipeCheck || f.rule == Rule.applianceService || f.rule.elevation ||
+    let metadata := if f.rule.accessCheck && ((homeAccessStop f).isSome || (routeStop f).isSome) then
+      let base := spec f.rule
+      if f.rule.homeAccess then toJson { base with citation := homeCitation f base.citation }
+      else toJson base
+    else toJson (selectedSpec f)
+    let hideSurvey := (f.rule.pipeCheck || f.rule.accessBase == Rule.applianceService || f.rule.elevation ||
       f.rule.pitCheck || f.rule.guardCheck || f.rule.hydrogenCheck || f.rule.recordCheck ||
       f.rule.refrigerantKind.isSome || f.rule.ductKind.isSome || f.rule.residentialFanKind.isSome || f.rule.climateKind.isSome || f.rule.splitKind.isSome || f.rule.pipeInsulationKind.isSome || f.rule.homeLightKind.isSome || f.rule.heatMeasureKind.isSome || f.rule.showerKind.isSome || f.rule.energyFormKind.isSome || f.rule.energyProjectKind.isSome || f.rule.lightingKind.isSome || f.rule.energySystemKind.isSome || f.rule.energyHVACKind.isSome || f.rule.garageKind.isSome || f.rule.repairCheck || f.rule.interfaceKind.isSome || f.rule.serviceAccess || f.rule.installationCheck || f.rule.locationCheck || f.rule.structureCheck || f.rule.equipmentCheck || f.rule.exitDevice || f.rule.lightRecord || f.rule.adaBay || f.rule.adaCountCheck) && (gate f).isSome
     let metadata := if hideSurvey || ((f.rule.protection || f.rule.loftCheck || f.rule.pdxFire || f.rule.grade || f.rule == Rule.escapeOpenings) && (gate f).isSome) ||
         (cleanoutStop f).isSome || (f.rule.limited && (specialSpaceStop f).isSome) ||
         (f.rule == Rule.dedicatedHeight && (dedicatedStop f).isSome) ||
         (f.rule == Rule.gravityLoad && (gate f).isSome) ||
-        (f.rule.accessCheck && (routeStop f).isSome) ||
+        (homeAccessStop f).isSome || (f.rule.accessCheck && (routeStop f).isSome) ||
         (f.rule == Rule.energyCredits && (energySelection f).isNone) ||
         ((f.rule == Rule.panelDepth || panelSurvey f.rule) && (panelStop f).isSome) ||
         (f.rule == Rule.parkingAisleWidth && f.vanAisle.isNone) ||

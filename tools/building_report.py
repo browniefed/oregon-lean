@@ -635,6 +635,21 @@ ISSUE = {
     "roofLayerWeight": "The new covering is too heavy for this exception. Roof capacity still needs review.",
 }
 
+HOME_ACCESS = {
+    "homeOpeningShort": "applianceOpeningShort",
+    "homeOpeningLong": "applianceOpeningLong",
+    "homeRouteWidth": "applianceRouteWidth",
+    "homeRouteHeight": "applianceRouteHeight",
+    "homeRouteLength": "applianceRouteLength",
+    "homeAtticDeck": "atticFloorWidth",
+    "homeLining": "underfloorLining",
+    "homeService": "applianceService",
+}
+for residential, dimension in HOME_ACCESS.items():
+    ISSUE[residential] = ISSUE[dimension]
+    ADVICE[residential] = ADVICE[dimension]
+
+
 NOTICE_SCOPE = {
     "garageFanPower": "Combined garage fan demand at the reviewed operating point",
     "loftIncline": "Inclination of the sleeping loft ladder",
@@ -1161,6 +1176,7 @@ def explain(finding, item, sources, facts):
             "pdxGateMotion",
         )
         or rule.startswith(("loft", "applianceRoute", "applianceOpening"))
+        or (rule in HOME_ACCESS and rule != "homeService")
         or rule
         in (
             "adaOpenings",
@@ -1814,7 +1830,7 @@ def explain(finding, item, sources, facts):
         if failed:
             result["target"] = quantity(limit + error, unit)
             result["change"] = "Increase by " + quantity(limit + error - value, unit)
-    elif rule == "applianceService":
+    elif rule in ("applianceService", "homeService"):
         result["why"] = (
             f"The largest clear square at the verified service point has sides of {quantity(value,unit)} ± {quantity(error,unit)}. "
             f"Width and depth must both reach {quantity(limit,unit)} in one footprint."
