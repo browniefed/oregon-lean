@@ -246,6 +246,17 @@ energy,voltageDropBasis,extra/dedicated-data-power.json,energy-systems.json extr
 energy,zoneShutoff,extra/oversized-supplemental-heat.json,energy-hvac.json extra/rejected-shared-ventilation.json extra/shared-ventilation.json,,,
 fire,fireRoadHeight,fire-height.json,extra/low-fire-clearance.json,,,
 fire,fireRoadWidth,fire-width.json,extra/narrow-fire-road.json,,,
+fire,ofcPathAccessible,egress-volume.json,egress-volume.json,,,
+fire,ofcPathAttachment,egress-volume.json,egress-volume.json,,,
+fire,ofcPathBarrier,egress-volume.json,egress-volume.json,,,egress-volume.json
+fire,ofcPathBarrierEdge,egress-volume.json,egress-volume.json,,,egress-volume.json
+fire,ofcPathCapacity,egress-volume.json,egress-volume.json,,,
+fire,ofcPathCeiling,egress-volume.json,egress-volume.json,,,
+fire,ofcPathConveyance,egress-volume.json,egress-volume.json,,,
+fire,ofcPathHeadroom,egress-volume.json,egress-volume.json,,,
+fire,ofcPathReduced,egress-volume.json,egress-volume.json,,,
+fire,ofcPathSurface,egress-volume.json,egress-volume.json,,,
+fire,ofcPathUninterrupted,egress-volume.json,egress-volume.json,,,
 fire,pdxAccessSeparation,fire-separation.json,fire-separation.json,,,
 fire,pdxAerialAccess,aerial.json,aerial.json,aerial.json,,aerial.json
 fire,pdxAerialAttic,aerial.json,aerial.json,aerial.json,,aerial.json

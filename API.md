@@ -843,6 +843,17 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | wiringLfmcEnd | 2026 OESC | LFMC termination fastening distance | determination |
 | wiringEntGap | 2026 OESC | ENT support spacing | determination |
 | wiringEntEnd | 2026 OESC | ENT termination fastening distance | determination |
+| ofcPathCeiling | 2025 OFC | Egress ceiling height | determination |
+| ofcPathHeadroom | 2025 OFC | Clearance under projections | determination |
+| ofcPathReduced | 2025 OFC | Ceiling area under projections | determination |
+| ofcPathBarrier | 2025 OFC | Barrier at low headroom | determination |
+| ofcPathBarrierEdge | 2025 OFC | Low barrier leading edge | determination |
+| ofcPathAccessible | 2025 OFC | Accessible route at projections | determination |
+| ofcPathSurface | 2025 OFC | Egress slip resistance | determination |
+| ofcPathAttachment | 2025 OFC | Egress surface attachment | determination |
+| ofcPathUninterrupted | 2025 OFC | Uninterrupted travel | determination |
+| ofcPathCapacity | 2025 OFC | Required width and capacity along the path | determination |
+| ofcPathConveyance | 2025 OFC | Independent required egress | determination |
 | homeOutdoorSupport | 2023 ORSC | Support for independent outdoor ground-supported equipment | determination |
 | homeOutdoorAttachment | 2023 ORSC | Attachment required by the manufacturer | determination |
 | hpwhInstructions | 2025 OMSC | Heat pump water heater drain installation instructions | determination |

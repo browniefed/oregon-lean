@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "sha256": "60ff0378398c689788e911dabbc4f92f0d0f10e7fe31dc97736ca0839ba1f416",
+  "coverageConfirmed": true,
+  "egressVolumeReviews": {
+    "0000000000000000000028": {
+      "edition": "2025 OFC",
+      "recordRef": "PRIVATE-PATH-28",
+      "source": "PRIVATE-SURVEY",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "errorUm": 0,
+      "projectionsConfirmed": true,
+      "projections": [
+        "0000000000000000000036",
+        "0000000000000000000044"
+      ]
+    },
+    "0000000000000000000066": {
+      "edition": "2025 OFC",
+      "recordRef": "PRIVATE-PATH-66",
+      "source": "PRIVATE-SURVEY",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "errorUm": 0,
+      "projectionsConfirmed": true,
+      "projections": [
+        "0000000000000000000074",
+        "0000000000000000000082"
+      ]
+    },
+    "0000000000000000000105": {
+      "edition": "2025 OFC",
+      "recordRef": "PRIVATE-PATH-105",
+      "source": "PRIVATE-SURVEY",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "errorUm": 0,
+      "projectionsConfirmed": true,
+      "projections": [
+        "0000000000000000000113",
+        "0000000000000000000121"
+      ]
+    },
+    "0000000000000000000147": {
+      "edition": "2025 OFC",
+      "recordRef": "PRIVATE-PATH-147",
+      "source": "PRIVATE-SURVEY",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "errorUm": 0,
+      "projectionsConfirmed": true,
+      "projections": [
+        "0000000000000000000155",
+        "0000000000000000000163"
+      ]
+    }
+  }
+}

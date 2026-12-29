@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 696 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 707 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and [IFC examples for each registered check](#ifc-examples-by-rule). | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -187,8 +187,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-131 stored models with 144 manifests and 120 generated models. Each of the
-696 rules reaches at least one `conditionMet` or `conditionFailed`
+132 stored models with 145 manifests and 120 generated models. Each of the
+707 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad`, `liftPowerOpening`, `accessAffected`,
 `accessElevatorRequired` and `osscAssemblyPrimary`. For these triggers,
@@ -5303,3 +5303,29 @@ For direct `wiringSupportReview` records use `longestGapUm` and
 the entry separation and intervening cable length coincide but have
 distinct limits. Curves, loops, slack, protected portions and other
 exceptions require review. See [source notes](SOURCES.md#wiring-supports).
+
+### Fire code circulation paths
+
+[2025 OFC §1003](EgressVolume.lean) screens ordinary flat paths on reviewed
+projects. Confirm the authority, new-work scope, applicable edition and
+coordination with the building code before setting `authorityConfirmed`.
+Select `ordinaryFlatPath` only after checking the location exclusions in
+[the sample source notes](SOURCES.md#oregon-fire-code-sample). Resolve
+door hardware, accessible elevators and any alternate or exception separately.
+
+The [example](../../tools/fixtures/building/egress-volume.json) uses one
+IFC4 USERDEFINED IfcSpace of ObjectType EgressVolume per surveyed path.
+The rectangular extrusion extends from finished floor to the flat ceiling.
+Directly contain only USERDEFINED OverheadProjection IfcBuildingElementProxy
+boxes. List all of them in `projections` and supply `projectionsConfirmed`
+and a per-face `errorUm`. An empty list requires the same confirmation.
+Delineate the complete ceiling area and coordinate all disciplines before
+confirming it. The reader cannot detect omissions outside this survey.
+
+The adapter supplies `ceilingUm`, the lowest `headroomUm`, `ceilingMm2`,
+the plan union `reducedMm2` and `hasProjections` to `egressVolumeReview`.
+A barrier does not erase a headroom shortfall. Confirm that every low
+location is guarded and report the highest leading edge with uncertainty
+and an explicit SI or US basis. The OregonEgressVolume properties for
+accessible width, walking surfaces, continuity and conveyances record
+reviewer observations. No automatic route tracing is assumed.

@@ -216,6 +216,17 @@ ADVICE = {
     "wiringLfmcEnd": "Verify the termination points and secure each end within the allowed distance.",
     "wiringEntGap": "Add or reposition approved supports and recheck every interval.",
     "wiringEntEnd": "Verify the termination points and secure each end within the allowed distance.",
+    "ofcPathCeiling": "Increase finished floor to ceiling clearance and verify the route.",
+    "ofcPathHeadroom": "Raise the obstruction or relocate the path and review any required barrier.",
+    "ofcPathReduced": "Reduce the combined overhead footprint and resurvey the ceiling.",
+    "ofcPathBarrier": "Guard the low area and verify a clear route around it.",
+    "ofcPathBarrierEdge": "Lower the barrier edge and confirm its height above the walking surface.",
+    "ofcPathAccessible": "Move the obstruction clear of the required accessible width.",
+    "ofcPathSurface": "Specify a slip resistant walking surface and verify it in place.",
+    "ofcPathAttachment": "Secure the walking surface and reinspect the attachment.",
+    "ofcPathUninterrupted": "Remove the interruption or provide a permitted path component.",
+    "ofcPathCapacity": "Restore the required width and capacity along the route.",
+    "ofcPathConveyance": "Provide independent egress and verify any accessible elevator exception.",
     "homeOutdoorSupport": "Provide a suitable foundation or pad. Verify grade clearance, support capacity and installation instructions.",
     "homeOutdoorAttachment": "Check the installed model and revision, then correct the support and fastening to match its installation instructions.",
     "hpwhInstructions": "Correct the drain installation against the instructions for the installed water heater.",
@@ -906,6 +917,17 @@ ISSUE = {
     "wiringLfmcEnd": "A termination is too far from its nearest fastening.",
     "wiringEntGap": "The longest measured support interval exceeds the limit.",
     "wiringEntEnd": "A termination is too far from its nearest fastening.",
+    "ofcPathCeiling": "The ceiling leaves too little vertical clearance.",
+    "ofcPathHeadroom": "The lowest projection leaves insufficient headroom.",
+    "ofcPathReduced": "The projections lower too much of the ceiling.",
+    "ofcPathBarrier": "A low obstruction lacks a barrier.",
+    "ofcPathBarrierEdge": "The barrier edge is too high.",
+    "ofcPathAccessible": "A projection narrows the accessible route.",
+    "ofcPathSurface": "The walking surface lacks slip resistance.",
+    "ofcPathAttachment": "The walking surface is loose.",
+    "ofcPathUninterrupted": "A building element interrupts travel.",
+    "ofcPathCapacity": "The route loses required width or capacity.",
+    "ofcPathConveyance": "The required route relies on a mechanical conveyance.",
     "homeOutdoorSupport": "The inspected outdoor equipment lacks a supporting foundation or pad.",
     "homeOutdoorAttachment": "The inspected installation lacks the required support or fastening.",
     "hpwhInstructions": "The general condensate installation differs from the reviewed instructions.",
@@ -2373,6 +2395,9 @@ def explain(finding, item, sources, facts):
     elif "wiringSupport" in spec:
         result["why"] = finding["reason"]
         result.update(spec["wiringSupport"])
+    elif "egressVolume" in spec:
+        result["why"] = finding["reason"]
+        result.update(spec["egressVolume"])
     elif rule in ("homeOutdoorSupport", "homeOutdoorAttachment"):
         result["why"] = finding["reason"]
     elif rule in (

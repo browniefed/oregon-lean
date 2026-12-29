@@ -3697,6 +3697,46 @@ INSPECTION_PROFILES = {
             (),
         ),
     ],
+    "egressVolume": [
+        (
+            (
+                "IfcSpace",
+            ),
+            "OregonEgressVolume",
+            (
+                "ofcPathCeiling",
+                "ofcPathHeadroom",
+                "ofcPathReduced",
+                "ofcPathBarrier",
+                "ofcPathBarrierEdge",
+                "ofcPathAccessible",
+                "ofcPathSurface",
+                "ofcPathAttachment",
+                "ofcPathUninterrupted",
+                "ofcPathCapacity",
+                "ofcPathConveyance",
+            ),
+            (
+                "AuthorityConfirmed",
+                "OrdinaryFlatPath",
+                "AlternateOrException",
+                "BarrierProvided",
+                "AccessibleRoute",
+                "AccessibleWidthPreserved",
+                "SlipResistant",
+                "SecurelyAttached",
+                "Uninterrupted",
+                "CapacityPreserved",
+                "IndependentOfConveyance",
+            ),
+            (
+                "Basis",
+            ),
+            (
+                "BarrierEdgeUm",
+            ),
+        ),
+    ],
     "outdoorSupport": [
         (
             ("IfcCondenser", "IfcUnitaryEquipment", "IfcChiller"),
@@ -4782,6 +4822,13 @@ def profile_records(entries, products, confirmed, key):
                     record.update(travel_costs(product, a, trace))
                 except ValueError as exc:
                     trace["costProblem"] = str(exc)
+            if key == "egressVolume":
+                if __package__:
+                    from .egress_volume_ifc import egress_volume
+                else:
+                    from egress_volume_ifc import egress_volume
+
+                record.update(egress_volume(product, a, trace))
             if key == "wiringSupport":
                 if __package__:
                     from .wiring_support_ifc import supports

@@ -1375,6 +1375,12 @@ def inventory(request):
     for area, name, filename, source_rule in [
         (
             "fire",
+            "ICC 2025 Oregon Fire Code sample",
+            "ofc-2025-sample.csv",
+            "ofcPathCeiling",
+        ),
+        (
+            "fire",
             "Yamhill access and supply guide April 2026",
             "yamhill-2026-guide.csv",
             "yamhillFireGrade",

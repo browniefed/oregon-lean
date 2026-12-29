@@ -626,3 +626,21 @@ selected basis. Confirm the NEC scope, unamended exceptions, listed equipment,
 suitability, damage protection and inspection evidence separately. The MV
 end and interval conditions are independent findings. Review their application
 to the installation with the authority.
+
+### Oregon Fire Code sample
+
+The [ICC 2025 OFC sample](https://shop.iccsafe.org/media/wysiwyg/material/5141L25-Sample.pdf)
+covers six pages. [Partial locators](../../audit/ofc-2025-sample.csv) use PDF
+ordinals and printed pages. Check [OSFM adoption and amendments](https://www.oregon.gov/osfm/fire-service-partners/pages/oregon-fire-code.aspx),
+the building official's authority over construction, local amendments,
+project edition and the applicable OSSC provisions before use. The sample
+alone cannot establish enforcement authority or existing building scope.
+
+For §1003 (printed pages 191–192), review sloping ceilings, residential
+dwelling and sleeping units, stairs, ramps, doors, parking garages,
+mezzanines and special projection allowances outside the flat path survey.
+Only the ordinary overhead projection allowance is modeled. Confirm that
+the measured union covers the applicable ceiling reductions. A failed
+headroom comparison identifies a dimension for review even where a barrier
+protects a rerouted path. The printed leading-edge unit pairs are independent
+comparisons. Review the governing basis with the authority.
