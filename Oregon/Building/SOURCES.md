@@ -39,6 +39,27 @@ adoption, local elections, printing changes, amendments or exceptions.
 | [ICC A117.1-2017 first printing](https://shop.iccsafe.org/media/wysiwyg/material/9033S17-TOC.pdf) | 87 |
 | [ICC A117.1-2017 fifth printing](https://shop.iccsafe.org/media/wysiwyg/material/9033S175thptg-TOC.pdf) | 87 |
 
+Use `buildingInventory` with `sectionBook` to identify uncited sections and
+inspect the experimental checks linked to each section. For example, run
+this from the checkout root to list mechanical sections to source next.
+
+```sh
+PYTHONPATH=tools python3 - <<'PY'
+from building_inventory import inventory
+report = inventory({"sectionBook": "5130L25"})["sectionReview"]
+for row in report["sections"]:
+    if not row["rules"]:
+        print(row["identifier"], row["printedPage"])
+PY
+```
+
+The join uses explicit leading references in the register, including
+table references and the endpoints of ranges. It excludes reserved rows.
+For example, the 2023 ORSC index stops at R331 in chapter 3. See
+`outsideIndex` for the [later R332 amendment](https://www.oregon.gov/bcd/codes-stand/Documents/23orsc-sleepinglofts-ladders-amend.pdf).
+The April 2026 OSSC amendment has its own edition label and appears in
+`separatelyDatedRules`. Resolve indirect references manually.
+
 Both accessibility printings have the same indexed section starts.
 That does not establish identical requirements. Check the adopted edition.
 Portland's contents include 3314 on printed page 398. The Oregon fire
@@ -367,7 +388,10 @@ Choose the matching SKU from the [publisher index](#publisher-section-index).
 This selects a comparison list without verifying the identity of your book.
 The private result groups possible PDF pages under `possibleHeadingPages`
 and flags sections with no heading match in `withoutHeadingCandidate`.
-Reserved placeholders are skipped. OCR errors can hide headings and page
+Use `headingCandidatesWithoutCitation` to prioritize sections with a
+possible local heading and no leading citation in that edition's check
+register. Review the remaining sections too, including those with partial
+checks. Reserved placeholders are skipped. OCR errors can hide headings and page
 numbers or contents entries can resemble them. Verify each match visually.
 
 The [lookup tool](../../tools/building_page_lookup.py) reads the local

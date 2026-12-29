@@ -336,6 +336,23 @@ parenthesized citation. A page pointer cannot establish that a subsection
 exists or where it begins. These rows stay separate from `locators` and
 coverage counts. See the [publisher index](Oregon/Building/SOURCES.md#publisher-section-index).
 
+For a section-by-section review, request
+`{"action":"buildingInventory","sectionBook":"5130L25"}`. Use a SKU from
+`publisherContents.books`. This selects the discipline and adds a
+`sectionReview` for the entire selected book. A prefix still filters the
+ordinary lookups. Use a separate request to inspect a single rule.
+
+Each nonreserved entry in `sectionReview.sections` lists the printed
+starting page, linked rule names and the subset with both synthetic
+IFC outcomes. A rule can cite several sections. `linkedRules` counts each
+such rule once. `withoutCitation` counts sections that lack a leading
+citation in experimental checks with the same edition and discipline.
+Check `outsideIndex`, `withoutLeadingCitation` and `separatelyDatedRules`
+for amendments, alternate methods and other references that the join
+could miss. Follow the rule names back to `checks` for the actual source
+and unresolved branches. Even a cited section may have only one tested
+condition from an erratum or alternate method.
+
 The offline `buildingInventory` action returns the [edition list](audit/building-editions.csv),
 source links, check register and counts of indexed provision identifiers. The `coverageByDiscipline` summary counts edition records, indexed locations
 and experimental checks separately. `ifcDecisive` counts checks exercised

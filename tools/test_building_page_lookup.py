@@ -73,6 +73,7 @@ class PageLookup(unittest.TestCase):
             {"304": [1, 2], "306": [2], "C-A101": [1], "C406": [2]},
         )
         self.assertNotIn("113", hits)
+        self.assertEqual(result["headingCandidatesWithoutCitation"], ["C-A101"])
         self.assertIn("404", result["withoutHeadingCandidate"])
         self.assertNotIn("PRIVATE", json.dumps(result))
         self.assertNotIn(self.path.name, json.dumps(result))

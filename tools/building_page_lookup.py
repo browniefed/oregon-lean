@@ -9,10 +9,11 @@ import json
 import re
 
 if __package__:
-    from . import building_contents
+    from . import building_contents, building_sections
     from .building_intake import HOME, check_pages, saved_digest
 else:
     import building_contents
+    import building_sections
     from building_intake import HOME, check_pages, saved_digest
 
 HASH = re.compile(r"[0-9a-f]{64}")
@@ -102,6 +103,7 @@ def scan_contents(folder, source, sku, expected_output=None):
         selectedEdition=book.edition,
         contentsSha256=book.digest,
         possibleHeadingPages=hits,
+        headingCandidatesWithoutCitation=building_sections.heading_queue(sku, hits),
         withoutHeadingCandidate=[key for key, pages in hits.items() if not pages],
         notice="Edition selected by caller. Check every candidate against the book. OCR, contents pages, running heads and amendments can add or hide matches.",
     )

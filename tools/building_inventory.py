@@ -12,6 +12,7 @@ if __package__:
     from . import (
         ada_locators,
         building_contents,
+        building_sections,
         building_supplements,
         manufactured_locators,
         oesc_amendments,
@@ -26,6 +27,7 @@ if __package__:
 else:
     import ada_locators
     import building_contents
+    import building_sections
     import building_supplements
     import manufactured_locators
     import oesc_amendments
@@ -617,7 +619,7 @@ def edition_coverage(editions, checks, evidence):
     """Preserve empty editions and distinguish disciplines sharing an edition label."""
     outcomes = ifc_outcomes(evidence)
     # A dated structural amendment belongs to the same integrated book.
-    supplements = {("structural", "2025 OSSC (April 2026)"): "2025 OSSC"}
+    supplements = building_sections.SUPPLEMENTS
     grouped = {}
     for edition in editions:
         key = (edition["discipline"], edition["edition"])
@@ -700,6 +702,16 @@ def inventory(request):
     editions = rows("building-editions.csv")
     discipline = request.get("discipline")
     register = rows("building-checks.csv")
+    if "sectionBook" in request:
+        sku = request["sectionBook"]
+        if not isinstance(sku, str) or sku not in building_contents.BOOKS:
+            raise ValueError("Select a publisher SKU from publisherContents.books")
+        area = building_contents.BOOKS[sku].discipline
+        if discipline is not None and discipline != area:
+            raise ValueError("Select a publisher book in the requested discipline")
+        if "rule" in request:
+            raise ValueError("Select a section book or a single rule")
+        discipline = area
     rule = request.get("rule")
     if "rule" in request:
         areas = {
@@ -1683,4 +1695,8 @@ def inventory(request):
             if item[2].startswith(prefix)
         ]
     result["publisherContents"] = building_contents.lookup(selected, prefix)
+    if "sectionBook" in request:
+        result["sectionReview"] = building_sections.review(
+            request["sectionBook"], checks, ifc_outcomes(evidence)
+        )
     return result
