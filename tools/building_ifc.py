@@ -3619,6 +3619,46 @@ INSPECTION_PROFILES = {
             ),
         ),
     ],
+    "houseAir": [
+        (
+            (
+                "IfcBuilding",
+            ),
+            "OregonHouseAir",
+            (
+                "homeAirBalance",
+                "homeAirControls",
+                "homeAirDistribution",
+                "homeAirRuntime",
+                "homeAirRate",
+            ),
+            (
+                "ResidentialScope",
+                "NewConstruction",
+                "AlternateOrException",
+                "FlowBasisConfirmed",
+                "Simultaneous",
+                "AccessibleControls",
+                "OccupantOverride",
+                "FunctionMarked",
+                "CreditClaimed",
+                "DuctedToBedrooms",
+                "DuctedToCommonRoom",
+                "Intermittent",
+                "ScheduleConfirmed",
+                "FactorConfirmed",
+                "TableConfirmed",
+            ),
+            (
+                "Method",
+            ),
+            (
+                "SupplyMilliCfm",
+                "ExhaustMilliCfm",
+                "LeastSeconds",
+            ),
+        ),
+    ],
     "outdoorSupport": [
         (
             ("IfcCondenser", "IfcUnitaryEquipment", "IfcChiller"),
@@ -4522,6 +4562,8 @@ def profile_records(entries, products, confirmed, key):
         types.update(dict.fromkeys(labels, "IfcLabel"))
         for name in quantities:
             types[name] = types[name + "Error"] = "IfcInteger"
+        if key == "houseAir":
+            types.update(FactorMilli="IfcInteger", TableMilliCfm="IfcInteger")
         if key == "parkPlay":
             types["OccupiedDwellings"] = "IfcInteger"
         trace = details[guid] = {}
@@ -4702,6 +4744,13 @@ def profile_records(entries, products, confirmed, key):
                     record.update(travel_costs(product, a, trace))
                 except ValueError as exc:
                     trace["costProblem"] = str(exc)
+            if key == "houseAir":
+                if __package__:
+                    from .house_air_ifc import house_inputs
+                else:
+                    from house_air_ifc import house_inputs
+
+                record.update(house_inputs(product, a, trace))
             if key == "exhaustFan":
                 if __package__:
                     from .exhaust_fan_ifc import fan_ratings

@@ -604,3 +604,14 @@ remote fan exceptions, duct design and M1503.3 ductless provisions separately.
 The [May errata](https://www.oregon.gov/bcd/codes-stand/Documents/23orsc-errata.pdf)
 correct a Chapter 15 dryer reference. Verify the integrated edition and
 project election before applying these checks. Do not carry them into 2026.
+
+### Whole-house ventilation
+
+Check the [2023 ORSC definition on PDF page 18](https://www.oregon.gov/bcd/codes-stand/Documents/23orsc-summaryofamendments.pdf#page=18)
+and [M1505.4.1–3 on pages 170–171](https://www.oregon.gov/bcd/codes-stand/Documents/23orsc-summaryofamendments.pdf#page=170).
+The deleted sentence concerning average airflow does not supply an outdoor
+air rating. The calculation uses Equation 15-1 or a verified external base
+rate. Obtain the applicable entries and conditions of Tables M1505.4.3(1)
+and (2) from the integrated edition for the table and intermittent routes.
+Verify controls, operating measurements, distribution, Chapter 11 and the
+edition election separately.

@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "sha256": "eef03ff5261d0b072c5f26065b27dd65c216cba34990b820a2884f1c1e7a877d",
+  "coverageConfirmed": true,
+  "houseAirReviews": {
+    "0000000000000000000021": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-BUILDING-21",
+      "source": "PRIVATE-SURVEY",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "areaBasisConfirmed": true,
+      "areaErrorMilliFt2": 0,
+      "bedroomsConfirmed": true,
+      "bedrooms": [
+        "0000000000000000000047",
+        "0000000000000000000048"
+      ]
+    },
+    "0000000000000000000053": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-BUILDING-53",
+      "source": "PRIVATE-SURVEY",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "areaBasisConfirmed": true,
+      "areaErrorMilliFt2": 0,
+      "bedroomsConfirmed": true,
+      "bedrooms": [
+        "0000000000000000000079",
+        "0000000000000000000080"
+      ]
+    },
+    "0000000000000000000085": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-BUILDING-85",
+      "source": "PRIVATE-SURVEY",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "areaBasisConfirmed": true,
+      "areaErrorMilliFt2": 0,
+      "bedroomsConfirmed": true,
+      "bedrooms": [
+        "0000000000000000000111",
+        "0000000000000000000112"
+      ]
+    },
+    "0000000000000000000117": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-BUILDING-117",
+      "source": "PRIVATE-SURVEY",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "areaBasisConfirmed": true,
+      "areaErrorMilliFt2": 0,
+      "bedroomsConfirmed": true,
+      "bedrooms": [
+        "0000000000000000000138",
+        "0000000000000000000139"
+      ]
+    }
+  }
+}

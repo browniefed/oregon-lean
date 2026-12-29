@@ -198,6 +198,11 @@ ADVICE = {
     "homeExhaustAutomatic": "Provide a timer or another approved automatic control.",
     "homeExhaustOutdoors": "Route the exhaust directly outdoors and check termination location.",
     "homeExhaustCirculation": "Separate sanitary exhaust from return air and neighboring dwelling systems.",
+    "homeAirBalance": "Coordinate simultaneous operation and rebalance measured outdoor supply and exhaust.",
+    "homeAirControls": "Provide accessible labeled controls with an occupant override.",
+    "homeAirDistribution": "Serve each required room directly or revise the design and recalculate the outdoor air rate.",
+    "homeAirRuntime": "Adjust control programming and verify the minimum runtime in every required window.",
+    "homeAirRate": "Increase outdoor supply and rebalance the system after verifying the selected rate and adjustments.",
     "homeOutdoorSupport": "Provide a suitable foundation or pad. Verify grade clearance, support capacity and installation instructions.",
     "homeOutdoorAttachment": "Check the installed model and revision, then correct the support and fastening to match its installation instructions.",
     "hpwhInstructions": "Correct the drain installation against the instructions for the installed water heater.",
@@ -870,6 +875,11 @@ ISSUE = {
     "homeExhaustAutomatic": "The sanitary exhaust lacks an accepted automatic control.",
     "homeExhaustOutdoors": "The exhaust does not discharge directly outdoors.",
     "homeExhaustCirculation": "The sanitary exhaust can recirculate or reach another dwelling.",
+    "homeAirBalance": "The supply and exhaust do not meet the balance conditions.",
+    "homeAirControls": "The controls lack required accessibility, identification or override.",
+    "homeAirDistribution": "The ducted supply does not reach the rooms required for the credit.",
+    "homeAirRuntime": "An intermittent operating window falls short.",
+    "homeAirRate": "The measured outdoor supply falls short of the adjusted requirement.",
     "homeOutdoorSupport": "The inspected outdoor equipment lacks a supporting foundation or pad.",
     "homeOutdoorAttachment": "The inspected installation lacks the required support or fastening.",
     "hpwhInstructions": "The general condensate installation differs from the reviewed instructions.",
@@ -2331,6 +2341,9 @@ def explain(finding, item, sources, facts):
     elif "exhaustFan" in spec:
         result["why"] = finding["reason"]
         result.update(spec["exhaustFan"])
+    elif "houseAir" in spec:
+        result["why"] = finding["reason"]
+        result.update(spec["houseAir"])
     elif rule in ("homeOutdoorSupport", "homeOutdoorAttachment"):
         result["why"] = finding["reason"]
     elif rule in (

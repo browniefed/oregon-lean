@@ -529,6 +529,11 @@ residential,gasWaterMeasure26,heat-measures.json,heat-measures.json,,,
 residential,groundMeasure23,heat-measures.2023.json,heat-measures.2023.json,,,
 residential,groundMeasure26,heat-measures.json,heat-measures.json,,,
 residential,heaterPipeR26,pipe-r26.json,pipe-r26.json,,,pipe-r26.json
+residential,homeAirBalance,house-air.json,house-air.json,,,
+residential,homeAirControls,house-air.json,house-air.json,,,
+residential,homeAirDistribution,house-air.json,house-air.json,,,house-air.json
+residential,homeAirRate,house-air.json,house-air.json,house-air.json,,
+residential,homeAirRuntime,house-air.json,house-air.json,,,house-air.json
 residential,homeAtticDeck,attic.residential.json,extra/cramped-attic.json,,,
 residential,homeAtticPower,extra/attic-light.json,access.residential.json,,,
 residential,homeExhaustAutomatic,exhaust-fan.json,exhaust-fan.json,,,

@@ -825,6 +825,11 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | homeExhaustAutomatic | 2023 ORSC | Automatic sanitary exhaust controls | determination |
 | homeExhaustOutdoors | 2023 ORSC | Direct outdoor exhaust discharge | determination |
 | homeExhaustCirculation | 2023 ORSC | Sanitary exhaust isolation | determination |
+| homeAirBalance | 2023 ORSC | Simultaneous balanced ventilation | determination |
+| homeAirControls | 2023 ORSC | Whole-house ventilation control access and function | determination |
+| homeAirDistribution | 2023 ORSC | Duct coverage for claimed ventilation credit | determination |
+| homeAirRuntime | 2023 ORSC | Intermittent ventilation minimum operating time | determination |
+| homeAirRate | 2023 ORSC | Adjusted whole-house outdoor supply rate | determination |
 | homeOutdoorSupport | 2023 ORSC | Support for independent outdoor ground-supported equipment | determination |
 | homeOutdoorAttachment | 2023 ORSC | Attachment required by the manufacturer | determination |
 | hpwhInstructions | 2025 OMSC | Heat pump water heater drain installation instructions | determination |

@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 678 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 683 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and [IFC examples for each registered check](#ifc-examples-by-rule). | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -187,8 +187,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-129 stored models with 142 manifests and 120 generated models. Each of the
-678 rules reaches at least one `conditionMet` or `conditionFailed`
+130 stored models with 143 manifests and 120 generated models. Each of the
+683 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad`, `liftPowerOpening`, `accessAffected`,
 `accessElevatorRequired` and `osscAssemblyPrimary`. For these triggers,
@@ -5251,3 +5251,29 @@ fan supply a separate maximum rating as `maxMilliCfm`. A controller, product
 rating, duct route or outdoor termination requires separate reviewed
 evidence. [Source limits](SOURCES.md#residential-exhaust-and-ventilation)
 include energy certification and the scope of whole-house service.
+
+### Whole-house ventilation in new 2023 ORSC dwellings
+
+[HouseAir](HouseAir.lean) reviews control access, simultaneous balance,
+distribution for a claimed credit, intermittent runtime and adjusted supply.
+Use one dwelling per IfcBuilding. The [example](../../tools/fixtures/building/house-air.json)
+pairs `houseAirReviews` with OregonHouseAir properties. Confirm that the
+occurrence Qto_BuildingBaseQuantities GrossFloorArea in square metres is
+the applicable house area. Set `areaBasisConfirmed` and supply additional
+absolute uncertainty in `areaErrorMilliFt2`. List the unique GlobalIds of
+all Bedroom IfcSpaces in `bedrooms` and confirm `bedroomsConfirmed` against
+the floor plan. Spaces must be aggregated directly or through one storey.
+
+For direct `houseAirReview` records, provide `areaMilliFt2` as a reading in
+thousandths of a square foot and `bedroomCount` as a count. Measure outdoor
+supply and exhaust in thousandths of a cubic foot per minute. The mean
+is used only for balance. `method` selects equation or table. The latter
+requires an independently verified unadjusted `tableMilliCfm`. Confirm
+direct duct delivery to all bedrooms and at least one qualifying living,
+dining or kitchen space. Resolve inconsistent credit claims before using
+the rate. For intermittent operation verify `leastSeconds` across every
+four-hour window and an independently checked multiplier in thousandths
+(`factorMilli`). The example uses synthetic factor evidence. The software
+does not infer a factor from runtime. Keep the model, private measurements
+and bedroom schedule local. Separate [source notes](SOURCES.md#whole-house-ventilation)
+describe the limits of the comparison.
