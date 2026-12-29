@@ -348,6 +348,13 @@ ADVICE = {
     "liftRoomLighting": "Revise illumination so it covers all floor areas needed for equipment access.",
     "liftRoomEquipment": "Relocate unrelated equipment or document the specific division approval.",
     "liftRoomSecurity": "Relocate unrelated security equipment and verify that retained interfaces and relays serve elevator control exclusively.",
+    "homeLiftClearance": "Adjust the enclosure and working space and document the applicable electrical code review.",
+    "homeLiftLighting": "Install permanent electric lighting and confirm visibility at every item of equipment.",
+    "homeLiftLock": "Provide a lockable entrance and verify it can secure the vacant machine room.",
+    "homeLiftOutsideAccess": "Provide a service route from outside the shaft and verify maintenance access.",
+    "homeLiftReach": "Resize or relocate the openings and demonstrate service without full entry into the shaft.",
+    "homeLiftCeiling": "Relocate the access panel away from the shaft ceiling and recheck service reach.",
+    "homeLiftInterlock": "Provide electrical contacts and test each panel open and closed but unlocked before returning the lift to service.",
     "homeOutdoorSupport": "Provide a suitable foundation or pad. Verify grade clearance, support capacity and installation instructions.",
     "homeOutdoorAttachment": "Check the installed model and revision, then correct the support and fastening to match its installation instructions.",
     "hpwhInstructions": "Correct the drain installation against the instructions for the installed water heater.",
@@ -1170,6 +1177,13 @@ ISSUE = {
     "liftRoomLighting": "Lighting does not adequately cover the equipment access floor.",
     "liftRoomEquipment": "Unrelated equipment occupies the room without approval.",
     "liftRoomSecurity": "The security installation includes equipment outside the elevator control exception.",
+    "homeLiftClearance": "The machine room electrical review identifies insufficient clearance.",
+    "homeLiftLighting": "The lighting arrangement leaves a deficiency in the machine room.",
+    "homeLiftLock": "The surveyed machine room lacks a lockable entrance.",
+    "homeLiftOutsideAccess": "The hoistway equipment lacks external service access.",
+    "homeLiftReach": "The access panels do not allow service from a safe reach position.",
+    "homeLiftCeiling": "The hoistway ceiling contains a service panel.",
+    "homeLiftInterlock": "The panel contact or the operation inhibit test is deficient.",
     "homeOutdoorSupport": "The inspected outdoor equipment lacks a supporting foundation or pad.",
     "homeOutdoorAttachment": "The inspected installation lacks the required support or fastening.",
     "hpwhInstructions": "The general condensate installation differs from the reviewed instructions.",
@@ -2700,6 +2714,9 @@ def explain(finding, item, sources, facts):
     elif "liftRoom" in spec:
         result["why"] = finding["reason"]
         result.update(spec["liftRoom"])
+    elif "homeLift" in spec:
+        result["why"] = finding["reason"]
+        result.update(spec["homeLift"])
     elif rule in ("homeOutdoorSupport", "homeOutdoorAttachment"):
         result["why"] = finding["reason"]
     elif rule in (

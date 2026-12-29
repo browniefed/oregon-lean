@@ -823,3 +823,9 @@ supplies the equipment-room sign and lighting provisions (§§2.7.3.4.8
 and 2.7.9.1.1) and the equipment and security checks (§§2.8.1 and
 2.8.1.2). Verify the exact legend at the source. The inventory links
 the latter checks to the parent heading alongside the drain provision.
+
+[Oregon Table 2-L, page 3](https://www.oregon.gov/bcd/codes-stand/Documents/24elevcode-table-2L-2024Jan.pdf#page=3)
+identifies separate room checks in §5.3.3.1 and hoistway checks in
+§5.3.3.2. The §5.4.16 inventory entry links the room checks for
+confirmed inclined applications. Control rooms, other machinery and
+control spaces, and inclined hoistways still need individual review.

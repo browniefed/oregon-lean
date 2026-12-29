@@ -4503,6 +4503,42 @@ INSPECTION_PROFILES = {
             (),
         ),
     ],
+    "homeLift": [
+        (
+            (
+                "IfcSpace",
+            ),
+            "OregonHomeLift",
+            (
+                "homeLiftClearance",
+                "homeLiftLighting",
+                "homeLiftLock",
+                "homeLiftOutsideAccess",
+                "homeLiftReach",
+                "homeLiftCeiling",
+                "homeLiftInterlock",
+            ),
+            (
+                "AppealOrAlternate",
+                "InclinedApplicationVerified",
+                "ElectricalClearanceVerified",
+                "WorkingSpaceVerified",
+                "PermanentElectricLight",
+                "AllEquipmentLit",
+                "MachineOrControllerInstalled",
+                "BcdApproval",
+                "OutsideServiceAccess",
+                "ServiceWithoutFullEntry",
+                "ElectricalContact",
+                "PreventsOperationIfOpen",
+                "PreventsOperationIfUnlocked",
+            ),
+            (
+                "LiftKind",
+            ),
+            (),
+        ),
+    ],
     "outdoorSupport": [
         (
             ("IfcCondenser", "IfcUnitaryEquipment", "IfcChiller"),
@@ -5761,6 +5797,13 @@ def profile_records(entries, products, confirmed, key, surveyed_boxes=None):
                     from lift_room_ifc import lift_room
 
                 record.update(lift_room(product, a, trace))
+            if key == "homeLift":
+                if __package__:
+                    from .home_lift_ifc import home_lift
+                else:
+                    from home_lift_ifc import home_lift
+
+                record.update(home_lift(product, a, trace))
             if key == "wiringSupport":
                 if __package__:
                     from .wiring_support_ifc import supports

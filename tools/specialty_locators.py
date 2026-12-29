@@ -185,8 +185,12 @@ def catalog(selected, rules, sources, index, topics, checks=()):
                 and (
                     c["provision"] == provision
                     or (
-                        provision == "Table 2-L 2.8.1"
+                        provision in ("Table 2-L 2.8.1", "Table 2-L 5.3.3")
                         and c["provision"].startswith(provision + ".")
+                    )
+                    or (
+                        provision == "Table 2-L 5.4.16"
+                        and c["provision"].startswith("Table 2-L 5.3.3.1(")
                     )
                 )
             ]

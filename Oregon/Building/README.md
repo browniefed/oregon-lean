@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 828 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 835 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and [IFC examples for each registered check](#ifc-examples-by-rule). | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -198,8 +198,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-153 stored models with 166 manifests and 120 generated models. Each of the
-828 rules reaches at least one `conditionMet` or `conditionFailed`
+154 stored models with 167 manifests and 120 generated models. Each of the
+835 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad`, `liftPowerOpening`, `accessAffected`,
 `accessElevatorRequired` and `osscAssemblyPrimary`. For these triggers,
@@ -5865,3 +5865,35 @@ exclusiveElevatorSecurityRelay. The last two require documented exclusive
 use for elevator control. An unclassified or incomplete inventory cannot
 support a pass. Assess specific BCD approvals independently. A claimed
 approval for unrelated equipment cannot clear the security check.
+
+### Private residence elevators
+
+[HomeLift](HomeLift.lean) checks each surveyed space independently.
+A lift with a machine room and a controller in the hoistway needs both
+records. A separate machine room is optional. Select `privateResidence`
+as LiftKind. For `inclinedResidence`, only a machine room with
+InclinedApplicationVerified can use these checks. Refer other spaces
+for review. The electrical clearance check requires an independent
+review of the applicable Oregon electrical code and working space.
+
+See the [model](../../tools/fixtures/building/home-lift.ifc) and
+[manifest](../../tools/fixtures/building/home-lift.json). Each
+`homeLiftReviews` entry identifies an untyped USERDEFINED IfcSpace
+with ObjectType HomeLiftMachineRoom or HomeLiftHoistway. Set
+`accessConfirmed` after checking that `access` lists every physical
+access door or panel by GlobalId. A confirmed empty list is meaningful.
+Match each to a physical IfcRelSpaceBoundary. Give each untyped IfcDoor
+its own OregonHomeLiftAccess set containing one IfcBoolean.
+
+- Record Lockable on each machine room door. Mixed lockability needs
+  additional evidence about securing the room.
+- Use USERDEFINED LiftAccessPanel for each hoistway service panel and
+  record InCeiling. Exclude only explicit USERDEFINED LiftLandingDoor
+  doors from this inventory. All classified doors must bound a space.
+
+The OregonHomeLift set on the space records the independent equipment,
+lighting and service review. Test the electrical contact with each
+panel open and again with it closed but unlocked. The model alone
+cannot establish either interlock behavior. A claimed division approval
+for a hoistway installation requires review. Check other appeals and
+alternate arrangements separately.

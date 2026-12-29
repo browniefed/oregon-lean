@@ -993,6 +993,13 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | liftRoomLighting | 2024 Oregon Elevator Specialty Code | Elevator service floor lighting | determination |
 | liftRoomEquipment | 2024 Oregon Elevator Specialty Code | Elevator room equipment use | determination |
 | liftRoomSecurity | 2024 Oregon Elevator Specialty Code | Elevator room security components | determination |
+| homeLiftClearance | 2024 Oregon Elevator Specialty Code | Residential elevator machine room electrical clearances | determination |
+| homeLiftLighting | 2024 Oregon Elevator Specialty Code | Residential elevator equipment lighting | determination |
+| homeLiftLock | 2024 Oregon Elevator Specialty Code | Residential elevator machine room lock | determination |
+| homeLiftOutsideAccess | 2024 Oregon Elevator Specialty Code | Residential hoistway service access | determination |
+| homeLiftReach | 2024 Oregon Elevator Specialty Code | Residential elevator service panel reach | determination |
+| homeLiftCeiling | 2024 Oregon Elevator Specialty Code | Residential elevator panel position | determination |
+| homeLiftInterlock | 2024 Oregon Elevator Specialty Code | Residential elevator access panel interlocks | determination |
 | homeOutdoorSupport | 2023 ORSC | Support for independent outdoor ground-supported equipment | determination |
 | homeOutdoorAttachment | 2023 ORSC | Attachment required by the manufacturer | determination |
 | hpwhInstructions | 2025 OMSC | Heat pump water heater drain installation instructions | determination |

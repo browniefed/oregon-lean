@@ -309,6 +309,7 @@ heat-measures.json,IfcUnitaryEquipment,USERDEFINED,OregonHeatMeasure,,heatMeasur
 heat-pump-drain.json,IfcUnitaryEquipment,USERDEFINED,OregonHeatPumpDrain,,heatPumpDrainReviews,applianceDepth hpwhCold hpwhDisposal hpwhFreeze hpwhInstructions hpwhOutlet
 home-aav.json,IfcValve,USERDEFINED,OregonHomeAAV,,homeAAVReviews,homeAAVAccess homeAAVConnection homeAAVElevation homeAAVGrouping homeAAVProhibited homeAAVRating homeAAVStack homeAAVStandards homeAAVWorkmanship
 home-access.json,IfcBoiler,WATER,OregonAccessReview,,accessReviews,homeRemoval homeUnderfloorPower
+home-lift.json,IfcSpace,USERDEFINED,OregonHomeLift,,homeLiftReviews,homeLiftCeiling homeLiftClearance homeLiftInterlock homeLiftLighting homeLiftLock homeLiftOutsideAccess homeLiftReach
 home-light26.json,IfcBuilding,,OregonHomeLighting,,homeLightReviews,homeNotice26
 home-light26.json,IfcLightFixture,POINTSOURCE,OregonHomeLighting,,homeLightReviews,homeInterior26 homeManual26 homeVacancy26
 home-light26.json,IfcLightFixture,POINTSOURCE,OregonHomeLighting OregonLightingRatings,,homeLightReviews,homeExterior26 homeInterior26 homeManual26 homeVacancy26

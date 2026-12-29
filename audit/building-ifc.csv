@@ -190,6 +190,13 @@ elevator,elevatorPath,elevator.json,extra/narrow-approach.json,,,
 elevator,elevatorPitHeight,elevator-pits.json,extra/short-guard.json,,,
 elevator,elevatorPitMaterial,elevator-pits.json,extra/short-guard.json,,,
 elevator,elevatorPitOpenings,elevator-pits.json,extra/short-guard.json,,,
+elevator,homeLiftCeiling,home-lift.json,home-lift.json,,,home-lift.json
+elevator,homeLiftClearance,home-lift.json,home-lift.json,,,home-lift.json
+elevator,homeLiftInterlock,home-lift.json,home-lift.json,,,home-lift.json
+elevator,homeLiftLighting,home-lift.json,home-lift.json,,,home-lift.json
+elevator,homeLiftLock,home-lift.json,home-lift.json,,,home-lift.json
+elevator,homeLiftOutsideAccess,home-lift.json,home-lift.json,,,home-lift.json
+elevator,homeLiftReach,home-lift.json,home-lift.json,,,home-lift.json
 elevator,liftRoofConstruction,lift-roof.json,lift-roof.json,,,
 elevator,liftRoofIllumination,lift-roof.json,lift-roof.json,,,
 elevator,liftRoofRailings,lift-roof.json,lift-roof.json,,,

@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "sha256": "42c0527953b9e35bff91152ea115d4360966c8d8d7a2a215a9a49f31058c65de",
+  "coverageConfirmed": true,
+  "homeLiftReviews": {
+    "0000000000000000000024": {
+      "edition": "2024 Oregon Elevator Specialty Code",
+      "recordRef": "PRIVATE-ROOM-24",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "access": [
+        "0000000000000000000025"
+      ],
+      "accessConfirmed": true
+    },
+    "0000000000000000000039": {
+      "edition": "2024 Oregon Elevator Specialty Code",
+      "recordRef": "PRIVATE-ROOM-39",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "access": [
+        "0000000000000000000040"
+      ],
+      "accessConfirmed": true
+    },
+    "0000000000000000000054": {
+      "edition": "2024 Oregon Elevator Specialty Code",
+      "recordRef": "PRIVATE-ROOM-54",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "access": [
+        "0000000000000000000055"
+      ],
+      "accessConfirmed": true
+    },
+    "0000000000000000000072": {
+      "edition": "2024 Oregon Elevator Specialty Code",
+      "recordRef": "PRIVATE-ROOM-72",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "access": [
+        "0000000000000000000073"
+      ],
+      "accessConfirmed": true
+    }
+  }
+}
