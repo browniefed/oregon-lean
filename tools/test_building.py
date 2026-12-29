@@ -8681,6 +8681,8 @@ class IFC(unittest.TestCase):
                 {"scopeConfirmed": 1},
             ),
             ("toilet-geometry", "toiletGeometry", "adaToiletSeat", {"edition": []}),
+            ("basin-geometry", "basinGeometry", "adaBasinHeight", {"source": []}),
+            ("urinal-geometry", "urinalGeometry", "adaUrinalDepth", {"edition": []}),
             (
                 "legacy-wiring26",
                 "legacyWiringReviews",
@@ -8702,11 +8704,13 @@ class IFC(unittest.TestCase):
             selected = [f for f in facts if f["rule"] == rule]
             self.assertEqual(len(selected), 2)
             cases.extend(selected)
-        self.assertEqual(statuses(cases), [MISSING, FAIL] * 6)
+        self.assertEqual(statuses(cases), [MISSING, FAIL] * 8)
 
     def test_conflicting_surveys(self):
         for name, profile, survey in [
             ("toilet-geometry", "toiletGeometry", "accessibleToiletReviews"),
+            ("basin-geometry", "basinGeometry", "accessibleBasinReviews"),
+            ("urinal-geometry", "urinalGeometry", "accessibleUrinalReviews"),
             ("rooftop-geometry", "rooftopGeometry", "rooftopReplacementReviews"),
         ]:
             path = DATA / (name + ".ifc")
@@ -8715,6 +8719,33 @@ class IFC(unittest.TestCase):
             manifest[survey] = {guid: {}}
             with self.assertRaisesRegex(ValueError, "choose one source"):
                 extract(path, manifest)
+
+    def test_embedded_fixture_record(self):
+        cases = []
+        for kind, count in (("basin", 1), ("urinal", 2), ("toilet", 4)):
+            path = DATA / (kind + "-geometry.ifc")
+            self.manifest = json.loads(path.with_suffix(".json").read_text())
+            profile = kind + "Geometry"
+            guid = next(iter(self.manifest[profile]))
+            pset = "OregonAccessible" + kind.capitalize()
+            step = next(
+                line.split("=")[0]
+                for line in path.read_text().splitlines()
+                if f"IFCSANITARYTERMINAL('{guid}'" in line
+            )
+            end = "ENDSEC;\nEND-ISO"
+            lines = [
+                "#951=IFCPROPERTYSINGLEVALUE('RecordRef',$,IFCIDENTIFIER('PRIVATE-RECORD'),$);",
+                f"#952=IFCPROPERTYSET('0000000000000000000952',$,'{pset}',$,(#951));",
+                f"#953=IFCRELDEFINESBYPROPERTIES('0000000000000000000953',$,$,$,({step}),#952);",
+            ]
+            src = path.read_text().replace(end, "\n".join(lines) + "\n" + end)
+            facts, detail = self.changed(src)
+            self.assertIn(pset, detail[profile][guid]["problem"])
+            self.assertEqual(len(facts), count * 2)
+            for fact in facts:
+                cases.append((fact, MISSING if fact["subject"] == guid else FAIL))
+        self.assertEqual(statuses([f for f, _ in cases]), [s for _, s in cases])
 
     def test_ifc_rooftop_replacement(self):
         src = self.check_inspection_records("rooftop-replacement", "", appliance=True)

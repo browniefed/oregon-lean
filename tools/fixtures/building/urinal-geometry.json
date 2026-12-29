@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "sha256": "11c30ac113f3e75bd701fb17ff02c082166dfe0da94ad52034f428b92bdb30f5",
+  "coverageConfirmed": true,
+  "disciplines": [
+    "architecture",
+    "structure",
+    "electrical",
+    "mechanical",
+    "plumbing",
+    "fire"
+  ],
+  "urinalGeometry": {
+    "0000000000000000000020": {
+      "source": "PRIVATE-SYNTHETIC-SURVEY",
+      "edition": "2010 ADA",
+      "recordRef": "PRIVATE-UR-20",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "accessibleUrinal": true,
+      "exceptionOrAlternate": false,
+      "unitBasis": "US",
+      "urinalType": "wallHung",
+      "face": "+Y",
+      "rimConfirmed": true,
+      "backConfirmed": true,
+      "floorDatumConfirmed": true,
+      "errorUm": 1000,
+      "wall": "0000000000000000000021",
+      "finishedFloor": "0000000000000000000022",
+      "rim": "0000000000000000000023"
+    },
+    "0000000000000000000030": {
+      "source": "PRIVATE-SYNTHETIC-SURVEY",
+      "edition": "2010 ADA",
+      "recordRef": "PRIVATE-UR-30",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "accessibleUrinal": true,
+      "exceptionOrAlternate": false,
+      "unitBasis": "SI",
+      "urinalType": "wallHung",
+      "face": "-Y",
+      "rimConfirmed": true,
+      "backConfirmed": true,
+      "floorDatumConfirmed": true,
+      "errorUm": 1000,
+      "wall": "0000000000000000000031",
+      "finishedFloor": "0000000000000000000032",
+      "rim": "0000000000000000000033"
+    }
+  }
+}

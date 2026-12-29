@@ -4,7 +4,7 @@ accessibility,adaBasinAlcove,ada-basin.json,ada-basin.json,,,ada-basin.json
 accessibility,adaBasinCabinet,ada-basin.json,ada-basin.json,,,ada-basin.json
 accessibility,adaBasinFaucet,ada-basin.json,ada-basin.json,ada-basin.json,,
 accessibility,adaBasinFloor,ada-basin.json,ada-basin.json,,,
-accessibility,adaBasinHeight,ada-basin.json,ada-basin.json,,,ada-basin.json
+accessibility,adaBasinHeight,ada-basin.json basin-geometry.json,ada-basin.json basin-geometry.json,,,ada-basin.json
 accessibility,adaBasinKnee,ada-basin.json,ada-basin.json,,,ada-basin.json
 accessibility,adaBasinMetering,ada-basin.json,ada-basin.json,,,ada-basin.json
 accessibility,adaBasinPipes,ada-basin.json,ada-basin.json,,,
@@ -40,9 +40,9 @@ accessibility,adaToiletRearBar,ada-toilet.json toilet-geometry.json,ada-toilet.j
 accessibility,adaToiletSeat,ada-toilet.json toilet-geometry.json,ada-toilet.json toilet-geometry.json,,,
 accessibility,adaToiletSideBar,ada-toilet.json toilet-geometry.json,ada-toilet.json toilet-geometry.json,,,
 accessibility,adaUrinalControls,ada-urinal.json,ada-urinal.json,,,
-accessibility,adaUrinalDepth,ada-urinal.json,ada-urinal.json,,,
+accessibility,adaUrinalDepth,ada-urinal.json urinal-geometry.json,ada-urinal.json urinal-geometry.json,,,
 accessibility,adaUrinalFloor,ada-urinal.json,ada-urinal.json,,,
-accessibility,adaUrinalHeight,ada-urinal.json,ada-urinal.json,,,
+accessibility,adaUrinalHeight,ada-urinal.json urinal-geometry.json,ada-urinal.json urinal-geometry.json,,,
 accessibility,adaVanCount,ada.json extra/aisle-in-roadway.json extra/angled-van.json extra/clear-van-route.json extra/driver-side-van.json extra/five-foot-van-aisle.json extra/missing-van-legend.json extra/short-aisle.json,extra/undesignated-lot.json,,,
 accessibility,adaWidths,ada.json extra/aisle-in-roadway.json extra/aisle-lip.json extra/angled-van.json extra/clear-van-route.json extra/driver-side-van.json extra/five-foot-van-aisle.json extra/gravel-aisle.json extra/missing-van-legend.json extra/regraded-stall.json extra/short-aisle.json extra/wide-drain-slot.json surface.json,extra/five-foot-van-aisle.json,,,
 accessibility,parkingAisleSide,extra/single-aisle.json,extra/driver-side-aisle.json,,,ada.json extra/aisle-in-roadway.json extra/angled-van.json extra/clear-van-route.json extra/driver-side-van.json extra/five-foot-van-aisle.json extra/missing-van-legend.json parking.json

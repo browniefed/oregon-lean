@@ -135,6 +135,8 @@ python3.12 -m venv dist/ifc-env
 dist/ifc-env/bin/python -m pip install -r tools/requirements-ifc.txt
 dist/ifc-env/bin/python tools/building_ifc.py tools/fixtures/building/service.ifc tools/fixtures/building/service.json
 dist/ifc-env/bin/python -m unittest discover -s tools -p 'test_building.py' -v
+dist/ifc-env/bin/python -m unittest discover -s tools -p 'test_*geometry_ifc.py' -v
+dist/ifc-env/bin/python -m unittest discover -s tools -p 'test_survey_context.py' -v
 ```
 
 After installation these checks run offline. For optional IFC4 schema
@@ -149,7 +151,7 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-96 stored models with 107 manifests and 117 generated models. Each of the
+98 stored models with 109 manifests and 117 generated models. Each of the
 508 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad` and `liftPowerOpening`. For those two,
@@ -878,6 +880,14 @@ Use absolute errors for dimensions in micrometres, time in milliseconds
 and force in millipounds-force (US) or millinewtons (SI). Verify reach and
 clear floor space for the faucet separately from operation.
 
+For fixed adult fixtures, use [the basin model](../../tools/fixtures/building/basin-geometry.ifc)
+and [survey](../../tools/fixtures/building/basin-geometry.json). Key
+`basinGeometry` by the basin or sink. The terminal top represents the
+front rim. A separate `BasinCounter` strip abuts the full front edge.
+Confirm both surfaces, the fixture front and the common finished floor.
+Lean checks the higher of the two surveyed heights with the combined
+absolute error. Verify approach, adjustable fixtures and controls separately.
+
 ### Accessible urinals
 
 [DOJ §605](https://www.ada.gov/assets/pdfs/2010-design-standards.pdf#page=174)
@@ -891,6 +901,16 @@ force unit. A reviewer identifies any use of knee or toe space and any
 obstructed reach. Resolve those conditions separately along with fixture
 counts. The reader extracts survey fields, without inferring control
 operation or reach from a fixture bounding box.
+
+For wall-hung fixtures use [the urinal model](../../tools/fixtures/building/urinal-geometry.ifc)
+and [survey](../../tools/fixtures/building/urinal-geometry.json). Key
+`urinalGeometry` by the fixture. Confirm that the body back meets the
+mounting wall and the separate rim marker touches the front. Measure from
+the finished floor to the rim top and from the fixture back to the leading
+edge of the rim. Review stall fixtures, approach and operation separately.
+For each fixture choose either the geometry survey or the inspection record.
+A matching Oregon accessibility property set on a geometry-surveyed
+fixture blocks that survey even if the manifest omits the record.
 
 ### Accessible swinging doors
 

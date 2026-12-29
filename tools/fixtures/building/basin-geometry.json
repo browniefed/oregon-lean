@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "sha256": "25d870a32f40668ea1c9a16b857bdcf3c4a71dedc3dbc8067e3cdcd3dedab119",
+  "coverageConfirmed": true,
+  "disciplines": [
+    "architecture",
+    "structure",
+    "electrical",
+    "mechanical",
+    "plumbing",
+    "fire"
+  ],
+  "basinGeometry": {
+    "0000000000000000000020": {
+      "source": "PRIVATE-BASIN-SURVEY",
+      "edition": "2010 ADA",
+      "recordRef": "PRIVATE-BASIN-20",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "accessibleRequired": true,
+      "newConstruction": true,
+      "userGroup": "adult",
+      "unitBasis": "US",
+      "fixtureKind": "lavatory",
+      "privateOfficeOnly": false,
+      "adjustable": false,
+      "face": "+Y",
+      "rimConfirmed": true,
+      "counterConfirmed": true,
+      "finishedFloorConfirmed": true,
+      "counter": "0000000000000000000021",
+      "finishedFloor": "0000000000000000000022",
+      "errorUm": 1000
+    },
+    "0000000000000000000030": {
+      "source": "PRIVATE-BASIN-SURVEY",
+      "edition": "2010 ADA",
+      "recordRef": "PRIVATE-BASIN-30",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "accessibleRequired": true,
+      "newConstruction": true,
+      "userGroup": "adult",
+      "unitBasis": "SI",
+      "fixtureKind": "sink",
+      "privateOfficeOnly": false,
+      "adjustable": false,
+      "face": "-Y",
+      "rimConfirmed": true,
+      "counterConfirmed": true,
+      "finishedFloorConfirmed": true,
+      "counter": "0000000000000000000031",
+      "finishedFloor": "0000000000000000000032",
+      "errorUm": 1000
+    }
+  }
+}

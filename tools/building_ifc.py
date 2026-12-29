@@ -10567,6 +10567,8 @@ def extract(path, assertions):
         or assertions.get("standpipeGeometry")
         or assertions.get("skylightGeometry")
         or assertions.get("toiletGeometry")
+        or assertions.get("basinGeometry")
+        or assertions.get("urinalGeometry")
         or assertions.get("rooftopGeometry")
         or assertions.get("roomAccessories")
         or assertions.get("adaFacilities")
@@ -10822,28 +10824,52 @@ def extract(path, assertions):
         assertions.get("roomAccessories", {}), by_id, boxes, confirmed
     )
     facts.extend(accessories)
-    toilet_details, rooftop_details = {}, {}
-    if "toiletGeometry" in assertions:
+
+    def accessible_fixture(kind):
+        key = kind + "Geometry"
+        profile = "accessible" + kind.capitalize()
+        review_key = profile + "Reviews"
+        entries = assertions.get(key, {})
+        reviews = assertions.get(review_key, {})
         require(
-            isinstance(assertions["toiletGeometry"], dict)
-            and isinstance(assertions.get("accessibleToiletReviews", {}), dict),
-            "key toiletGeometry and accessibleToiletReviews by GlobalId",
+            isinstance(entries, dict) and isinstance(reviews, dict),
+            f"key {key} and {review_key} by GlobalId",
         )
-    if assertions.get("toiletGeometry"):
-        if __package__:
-            from .toilet_geometry_ifc import measure as measure_toilets
+        if not entries:
+            return {}
+        require(
+            not entries.keys() & reviews.keys(),
+            f"choose one source of {kind} measurements per fixture",
+        )
+        if kind == "toilet":
+            if __package__:
+                from .toilet_geometry_ifc import measure
+            else:
+                from toilet_geometry_ifc import measure
+        elif kind == "basin":
+            if __package__:
+                from .basin_geometry_ifc import measure
+            else:
+                from basin_geometry_ifc import measure
+        elif kind == "urinal":
+            if __package__:
+                from .urinal_geometry_ifc import measure
+            else:
+                from urinal_geometry_ifc import measure
         else:
-            from toilet_geometry_ifc import measure as measure_toilets
-        require(
-            not set(assertions["toiletGeometry"]).intersection(
-                assertions.get("accessibleToiletReviews", {})
-            ),
-            "choose one source of toilet measurements per fixture",
-        )
-        toilet_facts, toilet_details = measure_toilets(
-            assertions["toiletGeometry"], by_id, boxes, surveyed
-        )
-        facts.extend(toilet_facts)
+            raise ValueError("unknown fixture survey")
+        readings, trace = measure(entries, by_id, boxes, surveyed)
+        # An occurrence set omitted from the manifest can still contradict
+        # the nominated geometry. Keep the affected fixture out of the batch
+        # of decisive results until the reviewer selects one source.
+        reconcile_surveys(profile, by_id, [], readings, {}, trace)
+        facts.extend(readings)
+        return trace
+
+    toilet_details = accessible_fixture("toilet")
+    basin_details = accessible_fixture("basin")
+    urinal_details = accessible_fixture("urinal")
+    rooftop_details = {}
     if "rooftopGeometry" in assertions:
         require(
             isinstance(assertions["rooftopGeometry"], dict)
@@ -11198,6 +11224,8 @@ def extract(path, assertions):
         "alterationWindowReviews": window_details,
         "roomAccessories": accessory_details,
         "toiletGeometry": toilet_details,
+        "basinGeometry": basin_details,
+        "urinalGeometry": urinal_details,
         "tankGeometry": tank_details,
         "receptacleGeometry": receptacle_details,
         "standpipeGeometry": standpipe_details,
