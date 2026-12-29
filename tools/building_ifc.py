@@ -4539,6 +4539,37 @@ INSPECTION_PROFILES = {
             (),
         ),
     ],
+    "dumbwaiter": [
+        (
+            (
+                "IfcDoor",
+            ),
+            "OregonDumbwaiter",
+            (
+                "dumbwaiterAccess",
+                "dumbwaiterAscent",
+                "dumbwaiterLadder",
+                "dumbwaiterStairs",
+            ),
+            (
+                "AppealOrAlternate",
+                "DumbwaiterMachinery",
+                "MachineRoomOrOverheadSpace",
+                "ExternalPersonnelAccess",
+                "MachineryInHoistway",
+                "StairPermanent",
+                "LadderPermanent",
+                "LadderFixed",
+                "OregonOshaDesignVerified",
+                "OregonOshaInstallationVerified",
+                "StairsConform",
+            ),
+            (
+                "UnitBasis",
+            ),
+            (),
+        ),
+    ],
     "outdoorSupport": [
         (
             ("IfcCondenser", "IfcUnitaryEquipment", "IfcChiller"),
@@ -5804,6 +5835,20 @@ def profile_records(entries, products, confirmed, key, surveyed_boxes=None):
                     from home_lift_ifc import home_lift
 
                 record.update(home_lift(product, a, trace))
+            if key == "dumbwaiter":
+                if __package__:
+                    from .dumbwaiter_ifc import dumbwaiter
+                else:
+                    from dumbwaiter_ifc import dumbwaiter
+
+                record.update(dumbwaiter(product, a, trace))
+                require(
+                    (record["stairPresent"] or not record.get("stairPermanent"))
+                    and (record["ladderPresent"] or not (
+                        record.get("ladderPermanent") or record.get("ladderFixed")
+                    )),
+                    "reconcile the permanent or fixed equipment with the route",
+                )
             if key == "wiringSupport":
                 if __package__:
                     from .wiring_support_ifc import supports

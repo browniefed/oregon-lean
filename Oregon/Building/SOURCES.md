@@ -829,3 +829,8 @@ identifies separate room checks in §5.3.3.1 and hoistway checks in
 §5.3.3.2. The §5.4.16 inventory entry links the room checks for
 confirmed inclined applications. Control rooms, other machinery and
 control spaces, and inclined hoistways still need individual review.
+
+[Oregon Table 2-L, page 4](https://www.oregon.gov/bcd/codes-stand/Documents/24elevcode-table-2L-2024Jan.pdf#page=4)
+§7.1.7.4 supplies the dumbwaiter route checks. The rule uses its own
+access provisions. The fixed ladder and stair checks require separate
+reviews against Oregon OSHA and §2.7.3.3.4 respectively.

@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "sha256": "8bd4b2192bb15a39d165a710136f7300f21f542ce471f12cf19257eb20416481",
+  "coverageConfirmed": true,
+  "dumbwaiterReviews": {
+    "0000000000000000000037": {
+      "edition": "2024 Oregon Elevator Specialty Code",
+      "recordRef": "PRIVATE-PANEL-37",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "group": "0000000000000000000041",
+      "landing": "0000000000000000000029",
+      "stairs": [
+        "0000000000000000000038"
+      ],
+      "ladders": [
+        "0000000000000000000039"
+      ],
+      "surveyConfirmed": true,
+      "errorUm": 10
+    },
+    "0000000000000000000073": {
+      "edition": "2024 Oregon Elevator Specialty Code",
+      "recordRef": "PRIVATE-PANEL-73",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "group": "0000000000000000000075",
+      "landing": "0000000000000000000065",
+      "stairs": [],
+      "ladders": [],
+      "surveyConfirmed": true,
+      "errorUm": 10
+    },
+    "0000000000000000000101": {
+      "edition": "2024 Oregon Elevator Specialty Code",
+      "recordRef": "PRIVATE-PANEL-101",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "group": "0000000000000000000105",
+      "landing": "0000000000000000000093",
+      "stairs": [
+        "0000000000000000000102"
+      ],
+      "ladders": [
+        "0000000000000000000103"
+      ],
+      "surveyConfirmed": true,
+      "errorUm": 10
+    }
+  }
+}

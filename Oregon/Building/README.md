@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 835 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 839 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and [IFC examples for each registered check](#ifc-examples-by-rule). | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -198,8 +198,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-154 stored models with 167 manifests and 120 generated models. Each of the
-835 rules reaches at least one `conditionMet` or `conditionFailed`
+155 stored models with 168 manifests and 120 generated models. Each of the
+839 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad`, `liftPowerOpening`, `accessAffected`,
 `accessElevatorRequired` and `osscAssemblyPrimary`. For these triggers,
@@ -5897,3 +5897,26 @@ panel open and again with it closed but unlocked. The model alone
 cannot establish either interlock behavior. A claimed division approval
 for a hoistway installation requires review. Check other appeals and
 alternate arrangements separately.
+
+### Dumbwaiter machinery routes
+
+[Dumbwaiter](Dumbwaiter.lean) screens outside access, permanent ascent
+and the separate inspection records for stairs and fixed ladders.
+Use one record per panel. The [model](../../tools/fixtures/building/dumbwaiter.ifc)
+and [manifest](../../tools/fixtures/building/dumbwaiter.json) show how
+`dumbwaiterReviews` ties a USERDEFINED DumbwaiterAccessPanel IfcDoor
+to its finished IfcSlab LANDING. A DumbwaiterRoute IfcGroup lists that
+pair and all serving IfcStair objects and USERDEFINED DumbwaiterLadder
+IfcBuildingElementProxy objects. Enter their GlobalIds under `group`,
+`landing`, `stairs` and `ladders` and confirm the full route with
+`surveyConfirmed`. Use empty arrays for confirmed absence.
+
+The reader subtracts the landing top from the panel top. Use intact,
+upright rectangular extrusions in metres or millimetres, with cardinal
+placements. Supply a nonnegative integer `errorUm` for the survey.
+The reader adds modelling precision, conversion and rounding allowances.
+The panel height trigger is inclusive and uses the reviewed UnitBasis
+(`si` or `customary`). A straddling interval needs review. Confirm the
+equipment location and service route separately. An inventory entry
+alone establishes neither permanence nor compliance with the referenced
+stair or occupational safety standards.

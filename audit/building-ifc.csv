@@ -184,6 +184,10 @@ electrical,wiringNmEdge,wiring-support.json,wiring-support.json,,,
 electrical,wiringNmEntry,wiring-support.json,wiring-support.json,,,
 electrical,wiringNmGap,wiring-support.json,wiring-support.json,,,
 electrical,wiringNmLength,wiring-support.json,wiring-support.json,,,
+elevator,dumbwaiterAccess,dumbwaiter.json,dumbwaiter.json,,,
+elevator,dumbwaiterAscent,dumbwaiter.json,dumbwaiter.json,,,
+elevator,dumbwaiterLadder,dumbwaiter.json,dumbwaiter.json,,,dumbwaiter.json
+elevator,dumbwaiterStairs,dumbwaiter.json,dumbwaiter.json,,,dumbwaiter.json
 elevator,elevatorAccess,extra/narrow-approach.json,elevator.json,,,
 elevator,elevatorDrains,extra/narrow-approach.json,elevator.json,,,
 elevator,elevatorPath,elevator.json,extra/narrow-approach.json,,,

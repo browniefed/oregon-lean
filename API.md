@@ -1000,6 +1000,10 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | homeLiftReach | 2024 Oregon Elevator Specialty Code | Residential elevator service panel reach | determination |
 | homeLiftCeiling | 2024 Oregon Elevator Specialty Code | Residential elevator panel position | determination |
 | homeLiftInterlock | 2024 Oregon Elevator Specialty Code | Residential elevator access panel interlocks | determination |
+| dumbwaiterAccess | 2024 Oregon Elevator Specialty Code | Dumbwaiter machinery access from outside the hoistway | determination |
+| dumbwaiterAscent | 2024 Oregon Elevator Specialty Code | Dumbwaiter access panel height and permanent ascent | determination |
+| dumbwaiterLadder | 2024 Oregon Elevator Specialty Code | Dumbwaiter fixed ladder verification | determination |
+| dumbwaiterStairs | 2024 Oregon Elevator Specialty Code | Dumbwaiter stair verification | determination |
 | homeOutdoorSupport | 2023 ORSC | Support for independent outdoor ground-supported equipment | determination |
 | homeOutdoorAttachment | 2023 ORSC | Attachment required by the manufacturer | determination |
 | hpwhInstructions | 2025 OMSC | Heat pump water heater drain installation instructions | determination |

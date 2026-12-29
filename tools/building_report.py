@@ -355,6 +355,10 @@ ADVICE = {
     "homeLiftReach": "Resize or relocate the openings and demonstrate service without full entry into the shaft.",
     "homeLiftCeiling": "Relocate the access panel away from the shaft ceiling and recheck service reach.",
     "homeLiftInterlock": "Provide electrical contacts and test each panel open and closed but unlocked before returning the lift to service.",
+    "dumbwaiterAccess": "Provide a route for elevator personnel to reach the machinery space from outside the shaft.",
+    "dumbwaiterAscent": "Provide a permanent stair or ladder to the high access panel and review the corresponding installation requirements.",
+    "dumbwaiterLadder": "Correct the fixed ladder design or installation and document a new Oregon OSHA review.",
+    "dumbwaiterStairs": "Correct the stair installation against the referenced elevator stair provision and repeat the inspection.",
     "homeOutdoorSupport": "Provide a suitable foundation or pad. Verify grade clearance, support capacity and installation instructions.",
     "homeOutdoorAttachment": "Check the installed model and revision, then correct the support and fastening to match its installation instructions.",
     "hpwhInstructions": "Correct the drain installation against the instructions for the installed water heater.",
@@ -1184,6 +1188,10 @@ ISSUE = {
     "homeLiftReach": "The access panels do not allow service from a safe reach position.",
     "homeLiftCeiling": "The hoistway ceiling contains a service panel.",
     "homeLiftInterlock": "The panel contact or the operation inhibit test is deficient.",
+    "dumbwaiterAccess": "The reviewed machinery space lacks outside access for elevator personnel.",
+    "dumbwaiterAscent": "The panel height triggers permanent access and neither route is confirmed permanent.",
+    "dumbwaiterLadder": "The fixed ladder review identifies a design or installation deficiency.",
+    "dumbwaiterStairs": "The provided stair fails the referenced stair review.",
     "homeOutdoorSupport": "The inspected outdoor equipment lacks a supporting foundation or pad.",
     "homeOutdoorAttachment": "The inspected installation lacks the required support or fastening.",
     "hpwhInstructions": "The general condensate installation differs from the reviewed instructions.",
@@ -2717,6 +2725,9 @@ def explain(finding, item, sources, facts):
     elif "homeLift" in spec:
         result["why"] = finding["reason"]
         result.update(spec["homeLift"])
+    elif "dumbwaiter" in spec:
+        result["why"] = finding["reason"]
+        result.update(spec["dumbwaiter"])
     elif rule in ("homeOutdoorSupport", "homeOutdoorAttachment"):
         result["why"] = finding["reason"]
     elif rule in (
