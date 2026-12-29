@@ -97,6 +97,7 @@ ADVICE = {
     "tanklessPotableLoop": "Check that plumbing permit documents include the potable heating loop.",
     "tanklessIsolatedLoop": "Verify that the mechanical permit includes the isolated heating circuit.",
     "tanklessBackflow": "Review the isolation design and document an approved backflow device or other approved method.",
+    "wetVentLastConnection": "Recheck the wet vent boundary and route the closet to its final fixture junction. Switching inlets alone does not resolve downstream connections.",
     "homeOutdoorSupport": "Provide a suitable foundation or pad. Verify grade clearance, support capacity and installation instructions.",
     "homeOutdoorAttachment": "Check the installed model and revision, then correct the support and fastening to match its installation instructions.",
     "hpwhInstructions": "Correct the drain installation against the instructions for the installed water heater.",
@@ -663,6 +664,7 @@ ISSUE = {
     "tanklessPotableLoop": "Plumbing coverage for the potable space heating loop is missing.",
     "tanklessIsolatedLoop": "Mechanical coverage for the isolated space heating circuit is missing.",
     "tanklessBackflow": "The nonpotable circuit lacks approved isolation.",
+    "wetVentLastConnection": "The closet is followed by another fixture connection on the reviewed wet vent.",
     "homeOutdoorSupport": "The inspected outdoor equipment lacks a supporting foundation or pad.",
     "homeOutdoorAttachment": "The inspected installation lacks the required support or fastening.",
     "hpwhInstructions": "The general condensate installation differs from the reviewed instructions.",
@@ -2031,6 +2033,9 @@ def explain(finding, item, sources, facts):
     elif "tankless" in spec:
         result["why"] = finding["reason"]
         result.update(spec["tankless"])
+    elif "wetVent" in spec:
+        result["why"] = finding["reason"]
+        result.update(spec["wetVent"])
     elif rule in ("homeOutdoorSupport", "homeOutdoorAttachment"):
         result["why"] = finding["reason"]
     elif rule in (

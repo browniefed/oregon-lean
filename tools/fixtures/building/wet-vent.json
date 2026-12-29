@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "sha256": "5cc0d72797d5b422683d9de1ecabaeefa456226cb70aef154d462f409606f719",
+  "coverageConfirmed": true,
+  "wetVentReviews": {
+    "0000000000000000000022": {
+      "edition": "2026 OPSC",
+      "recordRef": "PRIVATE-CLOSET-22",
+      "source": "PRIVATE-VENT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "pathConfirmed": true,
+      "junctionsConfirmed": true,
+      "path": [
+        "0000000000000000000033",
+        "0000000000000000000037",
+        "0000000000000000000049"
+      ],
+      "junctions": [
+        "0000000000000000000037"
+      ]
+    },
+    "0000000000000000000054": {
+      "edition": "2026 OPSC",
+      "recordRef": "PRIVATE-CLOSET-54",
+      "source": "PRIVATE-VENT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "pathConfirmed": true,
+      "junctionsConfirmed": true,
+      "path": [
+        "0000000000000000000065",
+        "0000000000000000000069",
+        "0000000000000000000081"
+      ],
+      "junctions": [
+        "0000000000000000000069"
+      ]
+    },
+    "0000000000000000000086": {
+      "edition": "2026 OPSC",
+      "recordRef": "PRIVATE-CLOSET-86",
+      "source": "PRIVATE-VENT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "pathConfirmed": true,
+      "junctionsConfirmed": true,
+      "path": [
+        "0000000000000000000097",
+        "0000000000000000000101",
+        "0000000000000000000113",
+        "0000000000000000000117",
+        "0000000000000000000129"
+      ],
+      "junctions": [
+        "0000000000000000000101",
+        "0000000000000000000117"
+      ]
+    }
+  }
+}

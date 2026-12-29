@@ -705,6 +705,7 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | tanklessPotableLoop | 2026 OPSC | Potable heating circuit plumbing permit scope | determination |
 | tanklessIsolatedLoop | 2026 OPSC | Mechanical coverage of the isolated loop on a gas combination heater | determination |
 | tanklessBackflow | 2026 OPSC | Approved separation of nonpotable space heating piping | determination |
+| wetVentLastConnection | 2026 OPSC | Water closet connection order on a horizontal wet vent | determination |
 | homeOutdoorSupport | 2023 ORSC | Support for independent outdoor ground-supported equipment | determination |
 | homeOutdoorAttachment | 2023 ORSC | Attachment required by the manufacturer | determination |
 | hpwhInstructions | 2025 OMSC | Heat pump water heater drain installation instructions | determination |

@@ -382,3 +382,10 @@ has inconsistent identifiers. The heading on page 1 reads 15-03. The agency
 index and URL use 15-02. The register preserves both identifiers and links
 the original file by record 58 and SHA-256. Verify the correct enforcement
 citation with BCD. Only the selected 2026 OPSC strap detail is screened.
+
+### Horizontal wet vents
+
+[Interpretation 24-01](https://www.oregon.gov/bcd/codes-stand/Documents/interp-24-01-horizontal-wet-vent-connection.pdf)
+(record 108, page 1) addresses both inlet choices and the connection order
+in 2026 OPSC 908.2.4. Verify the rest of 908.2 and the limits of the wet
+vent system independently.

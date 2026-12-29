@@ -375,4 +375,5 @@ underfloor.json,IfcSpace,USERDEFINED,,,applianceOpenings applianceRoutes equipme
 underfloor.json,IfcUnitaryEquipment,AIRHANDLER,,,applianceOpenings applianceRoutes equipment,applianceDepth
 underfloor.residential.json,IfcSpace,USERDEFINED,,,applianceOpenings applianceRoutes equipment,homeLining homeOpeningLong homeOpeningShort homeRouteHeight homeRouteLength homeRouteWidth
 urinal-geometry.json,IfcSanitaryTerminal,URINAL,,,urinalGeometry,adaUrinalDepth adaUrinalHeight
+wet-vent.json,IfcSanitaryTerminal,TOILETPAN,OregonWetVent,,wetVentReviews,wetVentLastConnection
 window-u26.json,IfcWindow,WINDOW,Pset_WindowCommon,,alterationWindowReviews,envelopeAlteration26

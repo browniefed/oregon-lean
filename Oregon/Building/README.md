@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 572 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 573 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and [IFC examples for each registered check](#ifc-examples-by-rule). | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -168,8 +168,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-109 stored models with 120 manifests and 120 generated models. Each of the
-572 rules reaches at least one `conditionMet` or `conditionFailed`
+110 stored models with 121 manifests and 120 generated models. Each of the
+573 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad`, `liftPowerOpening`, `accessAffected`,
 `accessElevatorRequired` and `osscAssemblyPrimary`. For these triggers,
@@ -4639,3 +4639,28 @@ Mixed attachments and other connector types need separate review. Confirm
 the agency's conflicting reference numbers before relying on this detail.
 These checks leave the primary restraint, its positioning and structural
 capacity to separate checks.
+
+## Horizontal wet vent connection order
+
+The [IFC example](../../tools/fixtures/building/wet-vent.ifc) starts at an
+IfcSanitaryTerminal marked TOILETPAN. Its [review file](../../tools/fixtures/building/wet-vent.json)
+lists the path in drainage order, excluding the toilet and including the
+final pipe segment at the reviewed boundary. List all junctions on this
+path in the same order. Confirm both lists and the completeness of the
+model. Use a single toilet and a nonbranching downstream path with one
+outlet at each step and a second inlet at each reviewed junction.
+
+The OregonWetVent property set records a confirmed horizontal system, the
+boundary and the reviewer's finding that each junction represents a fixture
+connection. Verify the closet fitting (wye or combination) and its inlet
+(run or branch) independently. The importer follows directed IFC4 drainage
+ports. It cannot infer the legal system boundary or fitting geometry from a
+junction class. Count the first junction as the closet connection. The
+[Lean evaluator](WetVent.lean) checks whether another fixture connects
+downstream. The result does not address sizing, fixture eligibility, trap
+protection or vent routing.
+
+Use [buildingSMART's directed port convention](https://standards.buildingsmart.org/IFC/RELEASE/IFC4_1/FINAL/HTML/schema/views/general-usage/index.htm)
+with a source RelatingPort and a sink RelatedPort. This adapter accepts only
+drainage ports. Combined supply and drainage port inventories, reversing
+flows, parallel outlets and complex assemblies need a separate review.

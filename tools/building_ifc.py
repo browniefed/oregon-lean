@@ -2852,6 +2852,27 @@ INSPECTION_PROFILES = {
             (),
         ),
     ],
+    "wetVent": [
+        (
+            (
+                "IfcSanitaryTerminal",
+            ),
+            "OregonWetVent",
+            (
+                "wetVentLastConnection",
+            ),
+            (
+                "HorizontalWetVent",
+                "BoundaryConfirmed",
+                "FixtureConnectionsConfirmed",
+            ),
+            (
+                "Fitting",
+                "Inlet",
+            ),
+            (),
+        ),
+    ],
     "outdoorSupport": [
         (
             ("IfcCondenser", "IfcUnitaryEquipment", "IfcChiller"),
@@ -3671,6 +3692,13 @@ def profile_records(entries, products, confirmed, key):
                     or (product.is_a("IfcDoor") and kind == "glazedDoor"),
                     "verify the surveyed fenestration product type",
                 )
+            if key == "wetVent":
+                from wet_vent_ifc import trace_path
+
+                require(product.PredefinedType == "TOILETPAN", "verify the water closet")
+                if record.get("horizontalWetVent") is True:
+                    route = trace["drainage"] = {}
+                    record["downstreamConnections"] = trace_path(product, a, route)
             if key == "tankless":
                 require(product.PredefinedType == "WATER", "verify a water heating unit")
             if key == "plumbingSafety":
