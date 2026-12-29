@@ -1,0 +1,189 @@
+{
+  "schema": 1,
+  "sha256": "9fac343802e40c8c9697664cea64c90baa214c4ef718fe88da2233b4185e391d",
+  "coverageConfirmed": true,
+  "panelProtectionReviews": {
+    "0000000000000000000022": {
+      "edition": "2026 OESC",
+      "recordRef": "PRIVATE-PANEL-22",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "group": "0000000000000000000041",
+      "devicesConfirmed": true,
+      "mains": [
+        "0000000000000000000023"
+      ],
+      "branches": []
+    },
+    "0000000000000000000044": {
+      "edition": "2026 OESC",
+      "recordRef": "PRIVATE-PANEL-44",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "group": "0000000000000000000063",
+      "devicesConfirmed": true,
+      "mains": [
+        "0000000000000000000045"
+      ],
+      "branches": []
+    },
+    "0000000000000000000066": {
+      "edition": "2026 OESC",
+      "recordRef": "PRIVATE-PANEL-66",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "group": "0000000000000000000101",
+      "devicesConfirmed": true,
+      "mains": [
+        "0000000000000000000067",
+        "0000000000000000000074",
+        "0000000000000000000081"
+      ],
+      "branches": []
+    },
+    "0000000000000000000104": {
+      "edition": "2026 OESC",
+      "recordRef": "PRIVATE-PANEL-104",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "group": "0000000000000000000139",
+      "devicesConfirmed": true,
+      "mains": [
+        "0000000000000000000105",
+        "0000000000000000000112",
+        "0000000000000000000119"
+      ],
+      "branches": []
+    },
+    "0000000000000000000142": {
+      "edition": "2026 OESC",
+      "recordRef": "PRIVATE-PANEL-142",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "group": "0000000000000000000177",
+      "devicesConfirmed": true,
+      "mains": [
+        "0000000000000000000143",
+        "0000000000000000000150",
+        "0000000000000000000157"
+      ],
+      "branches": []
+    },
+    "0000000000000000000180": {
+      "edition": "2026 OESC",
+      "recordRef": "PRIVATE-PANEL-180",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "group": "0000000000000000000290",
+      "devicesConfirmed": true,
+      "mains": [
+        "0000000000000000000181",
+        "0000000000000000000188"
+      ],
+      "branches": [
+        "0000000000000000000195",
+        "0000000000000000000202",
+        "0000000000000000000209",
+        "0000000000000000000216",
+        "0000000000000000000223",
+        "0000000000000000000230",
+        "0000000000000000000237",
+        "0000000000000000000244",
+        "0000000000000000000251",
+        "0000000000000000000258",
+        "0000000000000000000265",
+        "0000000000000000000272"
+      ]
+    },
+    "0000000000000000000293": {
+      "edition": "2026 OESC",
+      "recordRef": "PRIVATE-PANEL-293",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "group": "0000000000000000000410",
+      "devicesConfirmed": true,
+      "mains": [
+        "0000000000000000000294",
+        "0000000000000000000301"
+      ],
+      "branches": [
+        "0000000000000000000308",
+        "0000000000000000000315",
+        "0000000000000000000322",
+        "0000000000000000000329",
+        "0000000000000000000336",
+        "0000000000000000000343",
+        "0000000000000000000350",
+        "0000000000000000000357",
+        "0000000000000000000364",
+        "0000000000000000000371",
+        "0000000000000000000378",
+        "0000000000000000000385",
+        "0000000000000000000392"
+      ]
+    },
+    "0000000000000000000413": {
+      "edition": "2026 OESC",
+      "recordRef": "PRIVATE-PANEL-413",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "group": "0000000000000000000439",
+      "devicesConfirmed": true,
+      "mains": [
+        "0000000000000000000414",
+        "0000000000000000000421"
+      ],
+      "branches": []
+    },
+    "0000000000000000000442": {
+      "edition": "2026 OESC",
+      "recordRef": "PRIVATE-PANEL-442",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "group": "0000000000000000000455",
+      "devicesConfirmed": true,
+      "mains": [],
+      "branches": []
+    },
+    "0000000000000000000458": {
+      "edition": "2026 OESC",
+      "recordRef": "PRIVATE-PANEL-458",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "group": "0000000000000000000471",
+      "devicesConfirmed": true,
+      "mains": [],
+      "branches": []
+    }
+  }
+}

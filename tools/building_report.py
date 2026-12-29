@@ -412,6 +412,19 @@ ADVICE = {
     "pipeWorkNotice": "Contact the appropriate inspector about missed notice and confirm the required disposition before proceeding.",
     "pipeWorkProposedReview": "Reconcile the proposal and notice records and obtain direction from the notified inspector.",
     "pipeWorkCompletedInspection": "Arrange the completion inspection with the notified inspector and retain the inspection record.",
+    "ductlessDisconnectPower": "Check the indoor power source against the wiring diagram or provide independent disconnection.",
+    "ductlessDisconnectControl": "Trace the control circuit to the outdoor unit or review a separate indoor disconnect.",
+    "ductlessDisconnectLocation": "Provide an appropriately located outdoor disconnect or use a separate indoor solution.",
+    "ductlessDisconnectLocking": "Specify a suitable locking provision for the outdoor disconnect.",
+    "ductlessDisconnectEligibility": "Resolve each failed supply and disconnect condition or review an independent indoor disconnect.",
+    "panelProtectionIndividualLocation": "Verify individual protection inside the panelboard or on its supply side.",
+    "panelProtectionIndividualRating": "Coordinate the protective device rating with the panelboard rating and the served loads.",
+    "panelProtectionServiceEligibility": "Verify the service configuration and disconnect grouping or provide individual protection.",
+    "panelProtectionSecondBus": "Review the bus arrangement and separate the second bus from the grouped mains.",
+    "panelProtectionDualSupply": "Check the two supply devices and their types or select another protection path.",
+    "panelProtectionDualRating": "Reconcile the sum of the two main ratings with the panel rating.",
+    "panelProtectionDeviceCount": "Review the pole count and redistribute protected circuits or use another protection arrangement.",
+    "panelProtectionExistingResidential": "Document existing equipment serving an individual residential occupancy or provide another protection path.",
     "homeOutdoorSupport": "Provide a suitable foundation or pad. Verify grade clearance, support capacity and installation instructions.",
     "homeOutdoorAttachment": "Check the installed model and revision, then correct the support and fastening to match its installation instructions.",
     "hpwhInstructions": "Correct the drain installation against the instructions for the installed water heater.",
@@ -1298,6 +1311,19 @@ ISSUE = {
     "pipeWorkNotice": "Advance notice to a qualifying inspector is deficient.",
     "pipeWorkProposedReview": "The proposed work lacks review by the notified inspector.",
     "pipeWorkCompletedInspection": "The notified inspector did not verify the completed work.",
+    "ductlessDisconnectPower": "The indoor unit draws power from a different source.",
+    "ductlessDisconnectControl": "The indoor control feed originates outside the outdoor unit.",
+    "ductlessDisconnectLocation": "The shared disconnect is away from the outdoor unit.",
+    "ductlessDisconnectLocking": "The shared disconnect lacks a locking provision.",
+    "ductlessDisconnectEligibility": "The shared disconnect arrangement fails a wiring, location or locking condition.",
+    "panelProtectionIndividualLocation": "The individual protective device is absent or in the wrong location.",
+    "panelProtectionIndividualRating": "The individual protective device exceeds the panel rating.",
+    "panelProtectionServiceEligibility": "The service configuration fails a condition for the multiple disconnect exception.",
+    "panelProtectionSecondBus": "The grouped mains feed a second bus in this panel assembly.",
+    "panelProtectionDualSupply": "The supply arrangement lacks a qualifying pair of protective devices.",
+    "panelProtectionDualRating": "The combined rating of the mains exceeds the panel rating.",
+    "panelProtectionDeviceCount": "The panel contains too many protective devices for this exception.",
+    "panelProtectionExistingResidential": "The installation fails an existing residential service panel condition.",
     "homeOutdoorSupport": "The inspected outdoor equipment lacks a supporting foundation or pad.",
     "homeOutdoorAttachment": "The inspected installation lacks the required support or fastening.",
     "hpwhInstructions": "The general condensate installation differs from the reviewed instructions.",
@@ -2852,6 +2878,12 @@ def explain(finding, item, sources, facts):
     elif "pipeWork" in spec:
         result["why"] = finding["reason"]
         result.update(spec["pipeWork"])
+    elif "ductlessDisconnect" in spec:
+        result["why"] = finding["reason"]
+        result.update(spec["ductlessDisconnect"])
+    elif "panelProtection" in spec:
+        result["why"] = finding["reason"]
+        result.update(spec["panelProtection"])
     elif rule in ("homeOutdoorSupport", "homeOutdoorAttachment"):
         result["why"] = finding["reason"]
     elif rule in (

@@ -942,3 +942,13 @@ inspection, delegation and reporting duties in OAR 918-225-0562.
 Review any additional directions separately. The pressure piping checks
 assume the common scope and exception confirmations include statutory
 exemptions and specialty code conflicts.
+
+### Electrical exceptions
+
+[2026 OESC Table 1-E, page 14](https://www.oregon.gov/bcd/codes-stand/Documents/26oesc-table1-E.pdf#page=14)
+supports the panelboard protection paths and the outdoor disconnect
+exception for zonal ductless systems. Check the dated 408.36 amendment
+alongside 230.71 on pages 7–8. Resolve the governing date under
+OAR 918-305-0020. Verify 408.14, the rest of Article 408 and ordinary
+440.14 requirements independently. [Interpretation 09-01](https://www.oregon.gov/bcd/codes-stand/Documents/interp-09-01-el-hvac-disconnect.pdf)
+addresses an earlier edition. Its indoor switch analysis is separate.

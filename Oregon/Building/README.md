@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 892 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 905 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and [IFC examples for each registered check](#ifc-examples-by-rule). | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -198,8 +198,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-162 stored models with 175 manifests and 120 generated models. Each of the
-892 rules reaches at least one `conditionMet` or `conditionFailed`
+164 stored models with 177 manifests and 120 generated models. Each of the
+905 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad`, `liftPowerOpening`, `accessAffected`,
 `accessElevatorRequired` and `osscAssemblyPrimary`. For these triggers,
@@ -6170,3 +6170,53 @@ See the [IFC example](../../tools/fixtures/building/pipe-work.ifc),
   that finished at or after completion. Verify the actual recipient,
   work sequence and findings independently. A process inspector role
   alone is insufficient outside the Category M route.
+
+### Oregon electrical exceptions for mini-splits and panelboards
+
+Use the 2026 OESC edition and the reviewed project context. Each decision
+covers one condition of a selected path. A failed exception leaves other
+paths open. See the [source checklist](SOURCES.md#electrical-exceptions).
+
+[DuctlessDisconnect](DuctlessDisconnect.lean) checks a shared outdoor
+disconnect claim for one indoor component under 440.14 Exception 3.
+See the [model](../../tools/fixtures/building/ductless-disconnect.ifc)
+and [manifest](../../tools/fixtures/building/ductless-disconnect.json).
+
+- Key `ductlessDisconnectReviews` by the SPLITSYSTEM IfcUnitaryEquipment.
+  Name its AIRCOOLED IfcCondenser in `outdoor` and SWITCHDISCONNECTOR
+  IfcSwitchingDevice in `disconnect`. Confirm the feed inventory with
+  `wiringConfirmed`. The indoor OregonDuctlessDisconnect record carries
+  ZonalDuctless, ExceptionClaimed and DesignConfirmed. Match its RecordRef
+  on the switch's OregonOutdoorSwitch record with AtOutdoor, Lockable
+  and OutdoorComplianceVerified. Location, locking and the underlying
+  outdoor installation require independent review.
+- Model direct SOURCE to SINK CABLE ports from switch to condenser
+  (ELECTRICAL) and condenser to indoor component (ELECTRICAL and CONTROL).
+  An independent distribution board or controller can disprove a feed.
+  Missing, ambiguous or intermediate connections need further evidence.
+  Only the eligibility result combines all conditions.
+
+[PanelProtection](PanelProtection.lean) checks 408.36 on one protection
+path. See the [model](../../tools/fixtures/building/panel-protection.ifc)
+and [manifest](../../tools/fixtures/building/panel-protection.json).
+
+- Key `panelProtectionReviews` by a DISTRIBUTIONBOARD occurrence. In its
+  OregonPanelProtection set confirm Panelboard, ApplicableDate (ISO date)
+  and ApplicableDateConfirmed. Verify the governing date separately.
+  The amendment window includes October 1, 2026 and excludes October 1, 2028.
+- Set `group` to the PanelProtection IfcGroup containing just that board
+  and its IfcProtectiveDevices. Reconcile the ordered `mains` and
+  `branches` arrays with all members and confirm `devicesConfirmed`.
+  Each CIRCUITBREAKER or FUSEDISCONNECTOR has an OregonOvercurrent set
+  with the same RecordRef, Poles, RatingMilliA and RatingMilliAError.
+  Confirm roles and circuit topology separately. A group by itself
+  cannot establish the actual connections or model completeness.
+- For Route `individual`, record IndividualProtection, IndividualLocation
+  (inside, upstream or other) and PanelRatingMilliA with its Error. For
+  `service`, supply ServiceEquipment, MultipleDisconnects, Complies23071
+  and SuppliesSecondBus when applicable. For `dual`, supply the panel
+  rating with its error, SupplySideProtection and MainLocation (inside,
+  upstream, firstInside or secondInside). The count includes all branches
+  and only the mains inside the panel. Multipole fuse sets inside need
+  review. For `existingResidential`, supply ExistingPanelboard,
+  ServiceEquipment and IndividualResidentialOccupancy.

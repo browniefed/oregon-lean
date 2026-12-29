@@ -958,11 +958,13 @@ def inventory(request):
                         "gap": matches[0]["next"],
                     }
                 elif name == "BCD 26oesc-table1-E" and identifier in (
-                    "315.40", "332.30", "334.30", "348.30(A)", "350.30(A)", "362.30(A)"
+                    "315.40", "332.30", "334.30", "348.30(A)", "350.30(A)", "362.30(A)",
+                    "408.36", "440.14",
                 ):
                     matches = [
                         row for row in checks
-                        if row["rule"].startswith("wiring") and row["provision"] == identifier
+                        if row["rule"].startswith(("wiring", "panelProtection", "ductlessDisconnect"))
+                        and row["provision"].split()[0] == identifier
                     ]
                     manifest = CORPUS / "BuildingStandards" / "manifest.json"
                     digest = json.loads(manifest.read_text())["sources"][r["source"]]
@@ -970,7 +972,7 @@ def inventory(request):
                         row["source"] != r["source"] + f"#page={page}"
                         or row["sha256"] != digest for row in matches
                     ):
-                        raise ValueError("Recheck the wiring support amendment page and hash")
+                        raise ValueError("Recheck the electrical amendment page and hash")
                     scope = "partial"
                     topics[len(index)] = {
                         "rules": [row["rule"] for row in matches],

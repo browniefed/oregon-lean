@@ -1057,6 +1057,19 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | pipeWorkNotice | 2024 OBPVSC | Owner-user advance welding notice | determination |
 | pipeWorkProposedReview | 2024 OBPVSC | Proposed work review by the notified inspector | determination |
 | pipeWorkCompletedInspection | 2024 OBPVSC | Completed work inspection by the notified inspector | determination |
+| ductlessDisconnectPower | 2026 OESC | Indoor power from the outdoor unit | determination |
+| ductlessDisconnectControl | 2026 OESC | Indoor controls supplied by the outdoor unit | determination |
+| ductlessDisconnectLocation | 2026 OESC | Shared disconnect at the outdoor unit | determination |
+| ductlessDisconnectLocking | 2026 OESC | Lockable outdoor disconnect | determination |
+| ductlessDisconnectEligibility | 2026 OESC | Shared disconnect for a ductless indoor unit | determination |
+| panelProtectionIndividualLocation | 2026 OESC | Individual panel protection location | determination |
+| panelProtectionIndividualRating | 2026 OESC | Individual protection rating | determination |
+| panelProtectionServiceEligibility | 2026 OESC | Multiple service disconnect eligibility | determination |
+| panelProtectionSecondBus | 2026 OESC | Service panel second bus restriction | determination |
+| panelProtectionDualSupply | 2026 OESC | Paired supply protection | determination |
+| panelProtectionDualRating | 2026 OESC | Combined main rating | determination |
+| panelProtectionDeviceCount | 2026 OESC | Panel protective device count | determination |
+| panelProtectionExistingResidential | 2026 OESC | Existing residential service panel eligibility | determination |
 | homeOutdoorSupport | 2023 ORSC | Support for independent outdoor ground-supported equipment | determination |
 | homeOutdoorAttachment | 2023 ORSC | Attachment required by the manufacturer | determination |
 | hpwhInstructions | 2025 OMSC | Heat pump water heater drain installation instructions | determination |

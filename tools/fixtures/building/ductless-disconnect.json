@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "sha256": "cd4e5303f885174bf2cc4e07bfe77ea98877f16f442b827226932c2452b2c4f4",
+  "coverageConfirmed": true,
+  "ductlessDisconnectReviews": {
+    "0000000000000000000022": {
+      "edition": "2026 OESC",
+      "recordRef": "PRIVATE-SPLIT-22",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "outdoor": "0000000000000000000023",
+      "disconnect": "0000000000000000000024",
+      "wiringConfirmed": true
+    },
+    "0000000000000000000050": {
+      "edition": "2026 OESC",
+      "recordRef": "PRIVATE-SPLIT-50",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "outdoor": "0000000000000000000051",
+      "disconnect": "0000000000000000000052",
+      "wiringConfirmed": true
+    }
+  }
+}

@@ -163,6 +163,11 @@ electrical,alarmCircuitMarking,alarm-circuit.json,alarm-circuit.json,,,
 electrical,alarmCircuitProtection,alarm-circuit.json,alarm-circuit.json,,,
 electrical,balancedPad,extra/short-push-pad.json,extra/balanced-door.json,,,electrical.battery.json electrical.high-voltage.json electrical.json electrical.vault.json extra/unlocked-vault.json
 electrical,dedicatedHeight,extra/high-duct.json,dedicated.json,,,
+electrical,ductlessDisconnectControl,ductless-disconnect.json,ductless-disconnect.json,,,
+electrical,ductlessDisconnectEligibility,ductless-disconnect.json,ductless-disconnect.json,,,
+electrical,ductlessDisconnectLocation,ductless-disconnect.json,ductless-disconnect.json,,,
+electrical,ductlessDisconnectLocking,ductless-disconnect.json,ductless-disconnect.json,,,
+electrical,ductlessDisconnectPower,ductless-disconnect.json,ductless-disconnect.json,,,
 electrical,electricalLocks,electrical.high-voltage.json electrical.vault.json,extra/unlocked-vault.json,,,
 electrical,exitActuator,electrical.battery.json electrical.high-voltage.json electrical.json electrical.vault.json extra/balanced-door.json,extra/short-push-pad.json,,,extra/unlocked-vault.json
 electrical,exitForce,extra/short-push-pad.json,electrical.battery.json electrical.high-voltage.json electrical.json electrical.vault.json extra/balanced-door.json,,,extra/unlocked-vault.json
@@ -197,10 +202,18 @@ electrical,limitedLong,special.json,extra/tight-crawl-hatch.json,,,
 electrical,limitedShort,special.json,extra/tight-crawl-hatch.json,,,
 electrical,openPassage,passages.json,extra/deep-leaves.json,,,
 electrical,panelControls,electrical.json extra/balanced-door.json,extra/short-push-pad.json,,,
-electrical,panelDepth,dedicated.json extra/clear-control-side.json extra/high-duct.json extra/low-fire-clearance.json extra/tight-crawl-hatch.json fire-height.json openings.json panel.json service-width.json special.json,cleanout-height.json extra/blocked-panel-front.json extra/low-cleanout-height.json service.json,,extra/deep-leaves.json passages.json service-current.json,extra/tight-crawl-hatch.json special.json
+electrical,panelDepth,dedicated.json extra/clear-control-side.json extra/high-duct.json extra/low-fire-clearance.json extra/tight-crawl-hatch.json fire-height.json openings.json panel.json service-width.json special.json,cleanout-height.json extra/blocked-panel-front.json extra/low-cleanout-height.json service.json,,ductless-disconnect.json extra/deep-leaves.json panel-protection.json passages.json service-current.json,extra/tight-crawl-hatch.json special.json
 electrical,panelHeight,openings.json panel.json,extra/blocked-panel-front.json,,,
 electrical,panelLighting,electrical.json extra/balanced-door.json lighting.json,extra/short-push-pad.json,,,
 electrical,panelOpening,extra/deep-leaves.json openings.json passages.json,extra/blocked-panel-front.json,,,
+electrical,panelProtectionDeviceCount,panel-protection.json,panel-protection.json,,,panel-protection.json
+electrical,panelProtectionDualRating,panel-protection.json,panel-protection.json,,,panel-protection.json
+electrical,panelProtectionDualSupply,panel-protection.json,panel-protection.json,,,panel-protection.json
+electrical,panelProtectionExistingResidential,panel-protection.json,panel-protection.json,,,panel-protection.json
+electrical,panelProtectionIndividualLocation,panel-protection.json,panel-protection.json,,,panel-protection.json
+electrical,panelProtectionIndividualRating,panel-protection.json,panel-protection.json,,,panel-protection.json
+electrical,panelProtectionSecondBus,panel-protection.json,panel-protection.json,,,panel-protection.json
+electrical,panelProtectionServiceEligibility,panel-protection.json,panel-protection.json,,,panel-protection.json
 electrical,panelWidth,openings.json panel.json,extra/blocked-panel-front.json,,,
 electrical,personnelHardware,electrical.battery.json electrical.high-voltage.json electrical.json electrical.vault.json extra/balanced-door.json extra/short-push-pad.json,extra/unlocked-vault.json,,,
 electrical,personnelOpening,extra/short-push-pad.json,electrical.battery.json electrical.json electrical.vault.json extra/balanced-door.json extra/blocked-panel-front.json openings.json,,electrical.high-voltage.json extra/unlocked-vault.json,
@@ -441,7 +454,7 @@ manufactured,parkWalkSurface,park-walk.json,park-walk.json,,,
 manufactured,parkWalkWidth,park-walk.json,park-walk.json,park-walk.json,,
 mechanical,a2lStandard,refrigerant.json,extra/revised-refrigerant-risers.json,,,
 mechanical,altMechanical,alternative-approval.json,alternative-approval.json,,,
-mechanical,applianceDepth,attic.json cleanout-height.json extra/blocked-panel-front.json extra/clear-control-side.json extra/clear-service-area.json extra/cramped-attic-passage.json extra/duct-across-attic-passage.json extra/low-cleanout-height.json extra/low-fire-clearance.json extra/raised-overhead-unit.json extra/shallow-replacement.json extra/shifted-pit-unit.json extra/unguarded-roof-edge.json fire-height.json mounting.json openings.json panel.json service.json service.replacement.json,extra/low-open-guard.json extra/short-underfloor-lining.json extra/tight-pit.json guard.json pit.json service-area.json service-width.json underfloor.json,,energy-hvac.json extra/oversized-supplemental-heat.json extra/rejected-shared-ventilation.json extra/shared-ventilation.json fans26.json heat-measures.2023.json heat-measures.json heat-pump-drain.json rooftop-geometry.json rooftop-replacement.json simple-hvac.json smart-stat.json,
+mechanical,applianceDepth,attic.json cleanout-height.json extra/blocked-panel-front.json extra/clear-control-side.json extra/clear-service-area.json extra/cramped-attic-passage.json extra/duct-across-attic-passage.json extra/low-cleanout-height.json extra/low-fire-clearance.json extra/raised-overhead-unit.json extra/shallow-replacement.json extra/shifted-pit-unit.json extra/unguarded-roof-edge.json fire-height.json mounting.json openings.json panel.json service.json service.replacement.json,extra/low-open-guard.json extra/short-underfloor-lining.json extra/tight-pit.json guard.json pit.json service-area.json service-width.json underfloor.json,,ductless-disconnect.json energy-hvac.json extra/oversized-supplemental-heat.json extra/rejected-shared-ventilation.json extra/shared-ventilation.json fans26.json heat-measures.2023.json heat-measures.json heat-pump-drain.json rooftop-geometry.json rooftop-replacement.json simple-hvac.json smart-stat.json,
 mechanical,applianceGrade,mounting.json,extra/raised-overhead-unit.json,,,
 mechanical,applianceListing,equipment.json,extra/relabeled-boiler.json,,,
 mechanical,applianceOpeningLong,attic.json extra/duct-across-attic-passage.json underfloor.json,extra/cramped-attic-passage.json extra/short-underfloor-lining.json,,,

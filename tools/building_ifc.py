@@ -4848,6 +4848,67 @@ INSPECTION_PROFILES = {
             ),
         ),
     ],
+    "ductlessDisconnect": [
+        (
+            (
+                "IfcUnitaryEquipment",
+            ),
+            "OregonDuctlessDisconnect",
+            (
+                "ductlessDisconnectPower",
+                "ductlessDisconnectControl",
+                "ductlessDisconnectLocation",
+                "ductlessDisconnectLocking",
+                "ductlessDisconnectEligibility",
+            ),
+            (
+                "ZonalDuctless",
+                "ExceptionClaimed",
+                "DesignConfirmed",
+            ),
+            (),
+            (),
+        ),
+    ],
+    "panelProtection": [
+        (
+            (
+                "IfcElectricDistributionBoard",
+            ),
+            "OregonPanelProtection",
+            (
+                "panelProtectionIndividualLocation",
+                "panelProtectionIndividualRating",
+                "panelProtectionServiceEligibility",
+                "panelProtectionSecondBus",
+                "panelProtectionDualSupply",
+                "panelProtectionDualRating",
+                "panelProtectionDeviceCount",
+                "panelProtectionExistingResidential",
+            ),
+            (
+                "ApplicableDateConfirmed",
+                "Panelboard",
+                "IndividualProtection",
+                "ServiceEquipment",
+                "MultipleDisconnects",
+                "Complies23071",
+                "SuppliesSecondBus",
+                "SupplySideProtection",
+                "ExistingPanelboard",
+                "IndividualResidentialOccupancy",
+            ),
+            (
+                "ApplicableDate",
+                "Route",
+                "IndividualLocation",
+                "MainLocation",
+            ),
+            (
+                "PanelRatingMilliA",
+            ),
+        ),
+    ],
     "outdoorSupport": [
         (
             ("IfcCondenser", "IfcUnitaryEquipment", "IfcChiller"),
@@ -6208,6 +6269,29 @@ def profile_records(entries, products, confirmed, key, surveyed_boxes=None):
                 record.update(pipe_work(product, a, trace))
                 if occurrence_definitions(product, "OregonOwnerWelding"):
                     record["ownerWelding"] = owner_record(product, a["recordRef"], trace)
+            if key == "ductlessDisconnect":
+                if __package__:
+                    from .ductless_disconnect_ifc import ductless_disconnect
+                else:
+                    from ductless_disconnect_ifc import ductless_disconnect
+
+                record.update(ductless_disconnect(product, a, trace))
+            if key == "panelProtection":
+                if __package__:
+                    from .panel_protection_ifc import panel_protection
+                else:
+                    from panel_protection_ifc import panel_protection
+
+                record.update(panel_protection(product, a, trace))
+                if record.get("route") == "individual":
+                    mains = record["mains"]
+                    require(
+                        record.get("individualProtection") is (len(mains) == 1)
+                        and len(mains) <= 1,
+                        "reconcile the individual protective device with the inventory",
+                    )
+                    if mains:
+                        record["individualRatingMilliA"] = mains[0]["ratingMilliA"]
             if key == "wiringSupport":
                 if __package__:
                     from .wiring_support_ifc import supports
