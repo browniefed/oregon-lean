@@ -840,6 +840,15 @@ residential,fanEfficacy26,fans26.json,fans26.json,fans26.json,,
 residential,fanSupply26,fans26.json,fans26.json,,,fans26.json
 residential,gasMeasure23,heat-measures.2023.json,heat-measures.2023.json,,,
 residential,gasMeasure26,heat-measures.json,heat-measures.json,,,
+residential,gasRegulatorHazard,gas-regulator.json,gas-regulator.json,gas-regulator.json,,gas-regulator.json
+residential,gasRegulatorImpact,gas-regulator.json,gas-regulator.json,,,gas-regulator.json
+residential,gasRegulatorIndependent,gas-regulator.json,gas-regulator.json,,,gas-regulator.json
+residential,gasRegulatorLength,gas-regulator.json,gas-regulator.json,,,gas-regulator.json
+residential,gasRegulatorMaterial,gas-regulator.json,gas-regulator.json,,,gas-regulator.json
+residential,gasRegulatorOpening,gas-regulator.json,gas-regulator.json,gas-regulator.json,,gas-regulator.json
+residential,gasRegulatorOutlet,gas-regulator.json,gas-regulator.json,,,gas-regulator.json
+residential,gasRegulatorSize,gas-regulator.json,gas-regulator.json,,,gas-regulator.json
+residential,gasRegulatorVentReview,gas-regulator.json,gas-regulator.json,,,
 residential,gasWaterMeasure23,heat-measures.2023.json,heat-measures.2023.json,,,
 residential,gasWaterMeasure26,heat-measures.json,heat-measures.json,,,
 residential,groundMeasure23,heat-measures.2023.json,heat-measures.2023.json,,,

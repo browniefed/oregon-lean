@@ -672,6 +672,15 @@ ADVICE = {
     "pvRoofWind": "Recheck the site conditions and wind resistance of the modules and supports.",
     "pvRoofFire": "Verify the required roof classification and select an appropriate PV assembly.",
     "pvRoofPenetrations": "Correct the flashing and sealing and verify each penetration.",
+    "gasRegulatorImpact": "Have the installer provide approved impact protection and document the inspection.",
+    "gasRegulatorOpening": "Revise the discharge location and resurvey all lower openings against the selected unit basis.",
+    "gasRegulatorHazard": "Have the installer relocate the termination and verify separation in every direction from each affected receptor.",
+    "gasRegulatorVentReview": "Resolve the documented findings under G2421.4 and G2421.4.1 with the reviewer.",
+    "gasRegulatorMaterial": "Select a permitted material and document the G2414 review.",
+    "gasRegulatorSize": "Have the installer check the connection schedule and resize undersized sections.",
+    "gasRegulatorOutlet": "Route the vent to an approved exterior location and recheck its clearances.",
+    "gasRegulatorIndependent": "Provide a dedicated independent route and verify the entire run.",
+    "gasRegulatorLength": "Revise the route to satisfy the applicable instructions and verify its length again.",
     "homeOutdoorSupport": "Provide a suitable foundation or pad. Verify grade clearance, support capacity and installation instructions.",
     "homeOutdoorAttachment": "Check the installed model and revision, then correct the support and fastening to match its installation instructions.",
     "hpwhInstructions": "Correct the drain installation against the instructions for the installed water heater.",
@@ -1818,6 +1827,15 @@ ISSUE = {
     "pvRoofWind": "The wind design review found a deficiency.",
     "pvRoofFire": "The installation fails the applicable roof fire classification review.",
     "pvRoofPenetrations": "An affected penetration lacks compliant weather protection.",
+    "gasRegulatorImpact": "The outdoor regulator lacks verified protection from vehicle impact.",
+    "gasRegulatorOpening": "The discharge is too close horizontally to a lower opening.",
+    "gasRegulatorHazard": "The discharge is too close to a reviewed ignition source or inlet.",
+    "gasRegulatorVentReview": "The separate vent review identified an unmet requirement.",
+    "gasRegulatorMaterial": "The selected vent material failed the piping material review.",
+    "gasRegulatorSize": "The smallest vent line size falls below the device connection size.",
+    "gasRegulatorOutlet": "The surveyed vent does not discharge outdoors.",
+    "gasRegulatorIndependent": "The vent route is shared or serves multiple devices.",
+    "gasRegulatorLength": "The run exceeds the documented manufacturer limit.",
     "homeOutdoorSupport": "The inspected outdoor equipment lacks a supporting foundation or pad.",
     "homeOutdoorAttachment": "The inspected installation lacks the required support or fastening.",
     "hpwhInstructions": "The general condensate installation differs from the reviewed instructions.",
@@ -2425,8 +2443,9 @@ def header(finding, item, sources):
         result["relatedSource"] = sources[rule].split("#")[0] + "#page=187"
     if fixed_head_check(rule, spec):
         result["checkScope"] = "Eligibility and installed height under the fixed shower head exception"
-    if spec.get("lpScope") is True:
-        result["scopeCitation"] = "Oregon BCD interpretation 93-79, OMSC C202"
+    if spec.get("lpScope") is True or "gasRegulator" in spec:
+        provision = "ORSC G2403" if "gasRegulator" in spec else "OMSC C202"
+        result["scopeCitation"] = f"Oregon BCD interpretation 93-79, {provision}"
         result["scopeSource"] = (
             "https://www.oregon.gov/bcd/codes-stand/Documents/"
             "interp-93-79-lppermitsinspection.pdf#page=1"
@@ -3515,6 +3534,9 @@ def explain(finding, item, sources, facts):
     elif "pvRoof" in spec:
         result["why"] = finding["reason"]
         result.update(spec["pvRoof"])
+    elif "gasRegulator" in spec:
+        result["why"] = finding["reason"]
+        result.update(spec["gasRegulator"])
     elif rule in ("homeOutdoorSupport", "homeOutdoorAttachment"):
         result["why"] = finding["reason"]
     elif rule in (

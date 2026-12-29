@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "sha256": "59f46017ad2ca38f9e8269a0036e0f9ca61770c2900d2fe78925208601e9ec8a",
+  "coverageConfirmed": true,
+  "gasRegulatorReviews": {
+    "0000000000000000000029": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-REG-0",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "group": "0000000000000000000055",
+      "discharge": "0000000000000000000037",
+      "openings": [
+        "0000000000000000000045"
+      ],
+      "hazards": [
+        "0000000000000000000053"
+      ],
+      "surveyConfirmed": true,
+      "distanceErrorUm": 10
+    },
+    "0000000000000000000092": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-REG-1",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "group": "0000000000000000000118",
+      "discharge": "0000000000000000000100",
+      "openings": [
+        "0000000000000000000108"
+      ],
+      "hazards": [
+        "0000000000000000000116"
+      ],
+      "surveyConfirmed": true,
+      "distanceErrorUm": 10
+    },
+    "0000000000000000000155": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-REG-2",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "group": "0000000000000000000181",
+      "discharge": "0000000000000000000163",
+      "openings": [
+        "0000000000000000000171"
+      ],
+      "hazards": [
+        "0000000000000000000179"
+      ],
+      "surveyConfirmed": true,
+      "distanceErrorUm": 10
+    },
+    "0000000000000000000204": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-REG-3",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "group": "0000000000000000000214",
+      "discharge": "0000000000000000000212",
+      "openings": [],
+      "hazards": [],
+      "surveyConfirmed": true,
+      "distanceErrorUm": 10
+    }
+  }
+}

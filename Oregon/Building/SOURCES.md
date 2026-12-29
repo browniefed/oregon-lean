@@ -1260,3 +1260,19 @@ and Chapter 9 weather protection separately. Include installed panel
 weight in the covered roof load review. Keep structural, electrical,
 site plan and R324.6 reviews independent. The survey makes no decision
 about submission waivers or permit authorization.
+
+## Residential LP regulator sources
+
+Use the [2023 ORSC adoption summary, page 187](https://www.oregon.gov/bcd/codes-stand/Documents/23orsc-summaryofamendments.pdf#page=187)
+for G2421.3 and G2421.4.1. The latter replaces the crossed-out number
+G2421.3.1. Do not use the deleted manifold option. The [May 2024 errata](https://www.oregon.gov/bcd/codes-stand/Documents/23orsc-errata.pdf)
+have no G2421 entry. Verify the integrated edition and any subsequent changes.
+
+Check G2401.1, G2403 and G2412 on pages 181, 182 and 184. Apply
+[BCD interpretation 93-79](https://www.oregon.gov/bcd/codes-stand/Documents/interp-93-79-lppermitsinspection.pdf)
+as updated October 2025, record 72 in the [supplement index](../../audit/building-supplements.csv).
+Refer systems spanning the delivery boundary or involving utility oversight
+to the relevant authorities. Verify the NFPA 58 class, impact protection
+detail, material eligibility, G2421.4 and product instructions separately.
+These screens cover a subset of G2421.4.1. Other gases and other regulator
+classes can require vent review independently of this LP installation.

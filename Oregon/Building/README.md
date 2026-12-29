@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 1152 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 1161 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and [IFC examples for each registered check](#ifc-examples-by-rule). | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -198,8 +198,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-196 stored models with 209 manifests and 120 generated models. Each of the
-1152 rules reaches at least one `conditionMet` or `conditionFailed`
+197 stored models with 210 manifests and 120 generated models. Each of the
+1161 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad`, `liftPowerOpening`, `accessAffected`,
 `accessElevatorRequired` and `osscAssemblyPrimary`. For these triggers,
@@ -6907,3 +6907,33 @@ largest adjacent gap. A framing finding does not verify capacity or bracing.
   allowable capacity in thousandths of a pound. Verify all layouts and
   conditions independently. A failed [prescriptive condition](SOURCES.md#residential-pv-roof-sources)
   calls for a revised detail or an appropriate design review.
+
+### Residential LP regulator discharge and vent piping
+
+Use the [2023 ORSC scope and jurisdiction references](SOURCES.md#residential-lp-regulator-sources)
+and [four synthetic installations](../../tools/fixtures/building/gas-regulator.json).
+For each untyped IfcValve PRESSUREREDUCING attach OregonGasRegulator.
+Confirm ChapterApplies, FirstStageConfirmed, LpSegment `downstream`,
+LpClass `secondStage` or `twoPsi` and whether another exception applies.
+The reviewer establishes these classifications. Use `upstream` or
+`regulator` for the fire side and `mixed` for an unresolved boundary.
+
+In gasRegulatorReviews name the exclusive GasRegulator group, a discharge
+IfcPipeSegment RIGIDSEGMENT and two complete GlobalId lists. Use `openings`
+for doors and windows wholly below discharge. Use `hazards` for exterior
+ignition sources, direct-vent openings and mechanical ventilation intakes.
+See [supported IFC classes](../../tools/gas_regulator_ifc.py). Confirm
+surveyConfirmed only when the rectangular bodies represent the actual
+discharge and receptor extents and all relevant disciplines were reviewed.
+Set distanceErrorUm to the combined measurement allowance in micrometres.
+Explicit empty lists mean the reviewer found no receptors in that category.
+An omitted member, ambiguous elevation or unsupported shape invalidates the survey.
+
+Lean compares the nearest plan gap for lower openings and the nearest 3D
+gap for hazards using the selected US or SI basis. It uses separate
+inspection records for impact protection and the referenced vent review.
+For VentKind `relief` or `combination`, compare the minimum vent size to
+the device connection on a confirmed common sizing basis, and the total
+run to the limit for the installed product. These four readings and their
+absolute errors are in micrometres. Review material, exterior discharge
+and dedicated routing separately. Breather-only lines need separate review.

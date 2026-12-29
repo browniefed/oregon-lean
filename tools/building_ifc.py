@@ -6036,6 +6036,49 @@ INSPECTION_PROFILES = {
             ),
         ),
     ],
+    "gasRegulator": [
+        (
+            ("IfcValve",),
+            "OregonGasRegulator",
+            (
+                "gasRegulatorImpact",
+                "gasRegulatorOpening",
+                "gasRegulatorHazard",
+                "gasRegulatorVentReview",
+                "gasRegulatorMaterial",
+                "gasRegulatorSize",
+                "gasRegulatorOutlet",
+                "gasRegulatorIndependent",
+                "gasRegulatorLength",
+            ),
+            (
+                "ChapterApplies",
+                "FirstStageConfirmed",
+                "OtherException",
+                "Outdoors",
+                "ImpactProtected",
+                "VentVerified",
+                "MaterialVerified",
+                "SizeBasisConfirmed",
+                "TerminatesOutside",
+                "IndependentRoute",
+                "SingleDevice",
+                "InstructionsConfirmed",
+            ),
+            (
+                "LpSegment",
+                "LpClass",
+                "Basis",
+                "VentKind",
+            ),
+            (
+                "ConnectionSizeUm",
+                "VentSizeUm",
+                "RunUm",
+                "ListedMaximumUm",
+            ),
+        ),
+    ],
     "outdoorSupport": [
         (
             ("IfcCondenser", "IfcUnitaryEquipment", "IfcChiller"),
@@ -7482,6 +7525,15 @@ def profile_records(entries, products, confirmed, key, surveyed_boxes=None):
                     from pv_roof_ifc import pv_roof
 
                 record.update(pv_roof(product, a, trace))
+            if key == "gasRegulator":
+                if __package__:
+                    from .gas_regulator_ifc import gas_regulator
+                else:
+                    from gas_regulator_ifc import gas_regulator
+
+                survey = gas_regulator(product, a, trace)
+                require(bool(survey), "verify the discharge and complete LP receptor inventory")
+                record.update(survey)
             if key == "solarReady":
                 if __package__:
                     from .solar_ready_ifc import solar_ready

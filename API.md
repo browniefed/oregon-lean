@@ -1379,6 +1379,15 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | pvRoofWind | 2023 ORSC | PV component and cladding wind review | determination |
 | pvRoofFire | 2023 ORSC | PV fire classification | determination |
 | pvRoofPenetrations | 2023 ORSC | PV roof penetration flashing and sealing | determination |
+| gasRegulatorImpact | 2023 ORSC | Outdoor regulator impact protection | determination |
+| gasRegulatorOpening | 2023 ORSC | Horizontal vent clearance to lower openings | determination |
+| gasRegulatorHazard | 2023 ORSC | Vent separation from ignition and air inlets | determination |
+| gasRegulatorVentReview | 2023 ORSC | Referenced regulator vent review | determination |
+| gasRegulatorMaterial | 2023 ORSC | Relief vent material review | determination |
+| gasRegulatorSize | 2023 ORSC | Vent line size relative to the connection | determination |
+| gasRegulatorOutlet | 2023 ORSC | Relief vent destination | determination |
+| gasRegulatorIndependent | 2023 ORSC | Dedicated vent routing | determination |
+| gasRegulatorLength | 2023 ORSC | Regulator vent length against instructions | determination |
 | homeOutdoorSupport | 2023 ORSC | Support for independent outdoor ground-supported equipment | determination |
 | homeOutdoorAttachment | 2023 ORSC | Attachment required by the manufacturer | determination |
 | hpwhInstructions | 2025 OMSC | Heat pump water heater drain installation instructions | determination |
