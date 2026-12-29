@@ -541,6 +541,20 @@ ADVICE = {
     "stationaryGeneratorListing": "Reconcile the installation with the applicable listing and document the corrected arrangement.",
     "stationaryGeneratorInstructions": "Have the installer correct the documented discrepancies and confirm the applicable instructions.",
     "stationaryGeneratorElectrical": "Resolve the electrical findings with the responsible electrical professional and record the follow-up inspection.",
+    "kilnCanopy": "Have the installer verify direct overhead placement or document an applicable alternative.",
+    "kilnSupports": "Specify noncombustible supports and verify the complete support assembly.",
+    "kilnHeight": "Adjust the hood height and remeasure from the kiln top to the opening.",
+    "kilnArea": "Increase the clear opening area and verify its placement above the kiln.",
+    "kilnDuctArea": "Increase the minimum duct area for the measured opening and verify the full run.",
+    "kilnVertical": "Correct the gravity duct route and inspect the outdoor termination.",
+    "kilnConstruction": "Reconcile duct construction with the approved hood assembly.",
+    "kilnShield": "Provide rain protection that preserves the full outlet area.",
+    "kilnDuctSupports": "Inspect each section and provide the missing noncombustible support.",
+    "kilnMakeup": "Have the ventilation designer balance the room supply and exhaust at the same operating point.",
+    "kilnMaterial": "Review the specified sheet thickness with the installer or document an approved equivalent.",
+    "kilnOutlet": "Review the nearest opening and property line and adjust the outlet position.",
+    "kilnRise": "Recheck the surveyed building portions near the outlet and revise the termination elevation.",
+    "kilnSeparation": "Increase clearance to the nearest combustible surface or submit the reduction details for review.",
     "homeOutdoorSupport": "Provide a suitable foundation or pad. Verify grade clearance, support capacity and installation instructions.",
     "homeOutdoorAttachment": "Check the installed model and revision, then correct the support and fastening to match its installation instructions.",
     "hpwhInstructions": "Correct the drain installation against the instructions for the installed water heater.",
@@ -1556,6 +1570,20 @@ ISSUE = {
     "stationaryGeneratorListing": "The installation conflicts with the generator listing.",
     "stationaryGeneratorInstructions": "The installation departs from the generator instructions.",
     "stationaryGeneratorElectrical": "The electrical review identified a discrepancy in the installation.",
+    "kilnCanopy": "The inspected canopy is missing or displaced from the kiln.",
+    "kilnSupports": "The hood support assembly lacks the required noncombustible support.",
+    "kilnHeight": "The hood opening lies outside the allowable height range.",
+    "kilnArea": "The hood opening area is smaller than the kiln top.",
+    "kilnDuctArea": "The gravity duct is undersized for the hood opening.",
+    "kilnVertical": "The hood lacks a verified vertical exhaust path to the exterior.",
+    "kilnConstruction": "The duct and hood construction do not match.",
+    "kilnShield": "The outlet lacks rain protection or its shield restricts the opening.",
+    "kilnDuctSupports": "A duct section lacks noncombustible support.",
+    "kilnMakeup": "The room receives less makeup air than the hood removes.",
+    "kilnMaterial": "The surveyed hood sheet is too thin for the chosen galvanized steel route.",
+    "kilnOutlet": "The outlet is too close to a surveyed opening or adjacent property line.",
+    "kilnRise": "The outlet is too low above nearby construction.",
+    "kilnSeparation": "The hood or duct lies too close to combustible construction.",
     "homeOutdoorSupport": "The inspected outdoor equipment lacks a supporting foundation or pad.",
     "homeOutdoorAttachment": "The inspected installation lacks the required support or fastening.",
     "hpwhInstructions": "The general condensate installation differs from the reviewed instructions.",
@@ -2651,6 +2679,31 @@ def interval_changes(comparisons):
     return changes
 
 
+def kiln_adjustments(rule, survey):
+    """Hold error bounds and the reference measurement fixed for this one change."""
+    if "minimumUm" in survey:
+        key = "hoodGapUm" if "hoodGapUm" in survey else "distanceUm"
+        lower, unit = survey["minimumUm"], "um"
+    elif "minimumNm" in survey:
+        key, lower, unit = "sheetThicknessNm", survey["minimumNm"], "nm"
+    else:
+        pair = {
+            "kilnArea": ("hoodAreaMm2", "kilnAreaMm2", "mm²"),
+            "kilnDuctArea": ("ductAreaMm2", "hoodAreaMm2", "mm²"),
+            "kilnMakeup": ("makeupFlowMlS", "exhaustFlowMlS", "mL/s"),
+        }.get(rule)
+        if not pair:
+            return {}
+        key, reference, unit = pair
+        high = survey[reference]["value"] + survey[reference]["error"]
+        factor = survey.get("ductAreaMultiplier", 1)
+        lower = (high + factor - 1) // factor
+    return interval_changes({key: {
+        "reading": survey[key], "minimum": lower,
+        "maximum": survey.get("maximumUm"), "unit": unit,
+    }})
+
+
 def explain(finding, item, sources, facts):
     result = header(finding, item, sources)
     spec = finding["spec"]
@@ -3158,6 +3211,9 @@ def explain(finding, item, sources, facts):
     elif "combustionAir" in spec:
         result["why"] = finding["reason"]
         result.update(spec["combustionAir"])
+        if failed:
+            rise = result["verticalErrorUm"] - result["elevationMarginUm"]
+            result["change"] = "Raise the opening by at least " + quantity(rise, "um") + " at the same uncertainty."
     elif "ventEnclosure" in spec:
         result["why"] = finding["reason"]
         result.update(spec["ventEnclosure"])
@@ -3170,6 +3226,13 @@ def explain(finding, item, sources, facts):
     elif "stationaryGenerator" in spec:
         result["why"] = finding["reason"]
         result.update(spec["stationaryGenerator"])
+    elif "kiln" in spec:
+        result["why"] = finding["reason"]
+        result.update(spec["kiln"])
+        if failed:
+            changes = kiln_adjustments(rule, spec["kiln"])
+            if changes:
+                result["adjustments"] = changes
     elif rule in ("homeOutdoorSupport", "homeOutdoorAttachment"):
         result["why"] = finding["reason"]
     elif rule in (

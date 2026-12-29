@@ -1248,6 +1248,20 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | stationaryGeneratorListing | 2023 ORSC | Generator installation under the listing | determination |
 | stationaryGeneratorInstructions | 2023 ORSC | Generator installation instructions | determination |
 | stationaryGeneratorElectrical | 2023 ORSC | Generator electrical conformance review | determination |
+| kilnCanopy | 2023 ORSC | Kiln canopy placement | determination |
+| kilnSupports | 2023 ORSC | Kiln hood supports | determination |
+| kilnHeight | 2023 ORSC | Kiln hood opening height | determination |
+| kilnArea | 2023 ORSC | Kiln hood opening area | determination |
+| kilnDuctArea | 2023 ORSC | Kiln gravity duct area | determination |
+| kilnVertical | 2023 ORSC | Kiln duct route | determination |
+| kilnConstruction | 2023 ORSC | Kiln duct construction | determination |
+| kilnShield | 2023 ORSC | Kiln vent rain protection | determination |
+| kilnDuctSupports | 2023 ORSC | Kiln duct section supports | determination |
+| kilnMakeup | 2023 ORSC | Kiln room makeup airflow | determination |
+| kilnMaterial | 2023 ORSC | Kiln hood sheet material | determination |
+| kilnOutlet | 2023 ORSC | Kiln duct separation from openings and property lines | determination |
+| kilnRise | 2023 ORSC | Kiln outlet elevation above nearby construction | determination |
+| kilnSeparation | 2023 ORSC | Fuel kiln hood and duct combustible clearance | determination |
 | homeOutdoorSupport | 2023 ORSC | Support for independent outdoor ground-supported equipment | determination |
 | homeOutdoorAttachment | 2023 ORSC | Attachment required by the manufacturer | determination |
 | hpwhInstructions | 2025 OMSC | Heat pump water heater drain installation instructions | determination |

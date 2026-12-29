@@ -5472,6 +5472,59 @@ INSPECTION_PROFILES = {
             (),
         ),
     ],
+    "kiln": [
+        (
+            (
+                "IfcBuildingElementProxy",
+            ),
+            "OregonKiln",
+            (
+                "kilnCanopy",
+                "kilnSupports",
+                "kilnHeight",
+                "kilnArea",
+                "kilnDuctArea",
+                "kilnVertical",
+                "kilnConstruction",
+                "kilnShield",
+                "kilnDuctSupports",
+                "kilnMakeup",
+                "kilnMaterial",
+                "kilnOutlet",
+                "kilnRise",
+                "kilnSeparation",
+            ),
+            (
+                "OtherException",
+                "Ceramic",
+                "Listed",
+                "Indoor",
+                "BlowerExceptionClaimed",
+                "CanopyDirectlyAbove",
+                "NoncombustibleSupports",
+                "GalvanizedSteel",
+                "NearbyBuildingPart",
+                "FuelBurning",
+                "VerticalToOutside",
+                "MatchingConstruction",
+                "RainShieldUnrestricted",
+                "EachSectionSupported",
+            ),
+            (
+                "Basis",
+            ),
+            (
+                "InteriorVolumeCm3",
+                "DuctAreaMm2",
+                "MakeupFlowMlS",
+                "ExhaustFlowMlS",
+                "SheetThicknessNm",
+                "OutletSeparationUm",
+                "OutletRiseUm",
+                "CombustibleGapUm",
+            ),
+        ),
+    ],
     "outdoorSupport": [
         (
             ("IfcCondenser", "IfcUnitaryEquipment", "IfcChiller"),
@@ -6897,6 +6950,13 @@ def profile_records(entries, products, confirmed, key, surveyed_boxes=None):
                     from return_air_ifc import return_air
 
                 record.update(return_air(product, a, trace))
+            if key == "kiln":
+                if __package__:
+                    from .kiln_ifc import kiln
+                else:
+                    from kiln_ifc import kiln
+
+                record.update(kiln(product, a, trace))
             if key == "combustionAir":
                 if __package__:
                     from .combustion_air_ifc import combustion_air

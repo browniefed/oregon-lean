@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "sha256": "e8ff547d3332166663eda8a885b6d12002cd0eb163c1d58cdd20d02cddd2982f",
+  "coverageConfirmed": true,
+  "kilnReviews": {
+    "0000000000000000000029": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-KILN-0",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "hood": "0000000000000000000037",
+      "hoodConfirmed": true,
+      "positionErrorUm": 10
+    },
+    "0000000000000000000081": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-KILN-1",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "hood": "0000000000000000000089",
+      "hoodConfirmed": true,
+      "positionErrorUm": 10
+    },
+    "0000000000000000000133": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-KILN-2",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "hood": "0000000000000000000141",
+      "hoodConfirmed": true,
+      "positionErrorUm": 10
+    }
+  }
+}

@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 1021 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 1035 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and [IFC examples for each registered check](#ifc-examples-by-rule). | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -198,8 +198,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-182 stored models with 195 manifests and 120 generated models. Each of the
-1021 rules reaches at least one `conditionMet` or `conditionFailed`
+183 stored models with 196 manifests and 120 generated models. Each of the
+1035 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad`, `liftPowerOpening`, `accessAffected`,
 `accessElevatorRequired` and `osscAssemblyPrimary`. For these triggers,
@@ -6630,3 +6630,43 @@ field when that review is unavailable. A negative determination means
 that review identified a discrepancy. Retain the underlying findings
 under the record reference. This check does not run the electrical code
 against the model.
+
+### Indoor ceramic kiln ventilation
+
+[Kiln](Kiln.lean) applies the 2023 ORSC M1904.1 volume and listing
+screen before the indoor conventional hood checks in M1904.4.2 through
+M1904.4.5. See the [model](../../tools/fixtures/building/kiln.ifc) and
+[manifest](../../tools/fixtures/building/kiln.json). Confirm the US or SI
+basis used for the project. Published volume and thickness pairs differ
+after exact conversion. Lean uses the selected basis throughout.
+
+- Use an OregonKiln inspection on a CeramicKiln proxy and a single
+  directly assigned KilnHoodOpening proxy. Both are IFC4 USERDEFINED
+  IfcBuildingElementProxy occurrences. Confirm the horizontal top and
+  lower opening faces. The [reader](../../tools/kiln_ifc.py) measures the
+  gap in µm and both areas in mm² from rectangular bodies. It checks for
+  a shared footprint. A reviewer must still verify direct canopy placement.
+- Supply InteriorVolumeCm3 from an interior survey. The external body
+  cannot establish that volume. Supply DuctAreaMm2 at the narrowest
+  section, SheetThicknessNm for galvanized steel and MakeupFlowMlS and
+  ExhaustFlowMlS from the same operating condition. Each reading requires
+  an absolute Error companion in the same units.
+- OutletSeparationUm is the minimum separation to openable windows,
+  other openings and adjacent property lines. For NearbyBuildingPart,
+  survey the entire 4 ft (US) or 1219 mm (SI) radius, including its edge.
+  OutletRiseUm is the least rise above those building portions. Record zero
+  if the outlet is at or below the highest portion. Resolve uncertain
+  inclusion before confirming the inventory. CombustibleGapUm is the
+  minimum across both hood and duct for a fuel-burning kiln.
+- Flag any clearance reduction or alternative under OtherException.
+  BlowerExceptionClaimed routes the assembly to review. Electrical work,
+  fuel controls, base and kiln clearances, and exterior installations
+  require separate analysis. Do not infer protection from a missing hood,
+  duct or inspection record.
+
+For a failed numeric kiln check, buildingReport suggests a correction
+with the other measurements and error bounds held fixed. Rerun the
+whole survey after a change. Increasing hood area can also change the
+required duct area. The combustion opening report uses the same error
+assumption for a suggested rise. buildingNotice omits the measurements
+and numeric adjustments.

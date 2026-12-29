@@ -1141,3 +1141,11 @@ floodproofing alternative from another provision. Review generator
 location, installation and electrical requirements under
 [R330.1, page 85](https://www.oregon.gov/bcd/codes-stand/Documents/23orsc-summaryofamendments.pdf#page=85).
 Confirm unchanged provisions and exceptions in the integrated edition.
+
+For [indoor ceramic kiln ventilation](README.md#indoor-ceramic-kiln-ventilation)
+use the [2023 ORSC marked summary, page 176](https://www.oregon.gov/bcd/codes-stand/Documents/23orsc-summaryofamendments.pdf#page=176).
+M1904.1 sets the scope for all fourteen surveys. The earlier M1903.1
+duplicate does not extend the generator checks to kilns. Route alternative
+hood materials, listed exhaust blower claims and M1306 reductions for
+review. Confirm the selected unit basis and any alternative method with
+the authority responsible for the project.

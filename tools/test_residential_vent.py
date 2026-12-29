@@ -119,6 +119,7 @@ class ResidentialVents(unittest.TestCase):
                     )
             if action == "buildingReport":
                 self.assertEqual(rows[3]["elevationMarginUm"], -2)
+                self.assertIn("0.003 mm", rows[3]["change"])
 
 
 @unittest.skipUnless(importlib.util.find_spec("ifcopenshell"), "optional IFC")
