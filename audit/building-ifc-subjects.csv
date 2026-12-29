@@ -324,6 +324,7 @@ outdoor-support.json,IfcCondenser,AIRCOOLED,OregonOutdoorSupport,,outdoorSupport
 panel.json,IfcElectricDistributionBoard,DISTRIBUTIONBOARD,,,equipment workingSpaces,panelDepth
 panel.json,IfcSpace,USERDEFINED,,,equipment workingSpaces,panelHeight panelWidth
 panel.json,IfcUnitaryEquipment,AIRHANDLER,,,equipment workingSpaces,applianceDepth
+park-extent.json,IfcSite,,OregonParkExtent,,parkExtentReviews,parkExtentSpaceLength parkExtentSpaceWidth parkExtentStreetWidth parkExtentSurface parkExtentTraffic
 park-lighting.json,IfcSpace,USERDEFINED,OregonParkIlluminance OregonParkLighting,,parkLightingReviews,parkLightAutomatic parkLightAverage parkLightMaintenance parkLightResident parkLightUniformity
 park-lot.json,IfcSite,,OregonParkLot,,parkLotReviews,parkLotCoverage
 park-play.json,IfcSite,,OregonParkPlay,,parkPlayReviews,parkPlayAggregate parkPlayDedicated parkPlaySmallest

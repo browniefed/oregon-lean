@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "sha256": "2514baf7fc72d27950b77007ed265e7482c0c3283d234830748f1254adaaf375",
+  "coverageConfirmed": true,
+  "parkExtentReviews": {
+    "0000000000000000000021": {
+      "edition": "2025 ORS",
+      "recordRef": "PRIVATE-EXTENT-21",
+      "source": "PRIVATE-EXTENT-SURVEY",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "boundary": "0000000000000000000029",
+      "boundaryConfirmed": true,
+      "widthAxis": "X",
+      "distanceErrorUm": 1000
+    },
+    "0000000000000000000043": {
+      "edition": "2025 ORS",
+      "recordRef": "PRIVATE-EXTENT-43",
+      "source": "PRIVATE-EXTENT-SURVEY",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "boundary": "0000000000000000000051",
+      "boundaryConfirmed": true,
+      "widthAxis": "X",
+      "distanceErrorUm": 1000
+    },
+    "0000000000000000000065": {
+      "edition": "2025 ORS",
+      "recordRef": "PRIVATE-EXTENT-65",
+      "source": "PRIVATE-EXTENT-SURVEY",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "boundary": "0000000000000000000073",
+      "boundaryConfirmed": true,
+      "widthAxis": "X",
+      "distanceErrorUm": 1000
+    },
+    "0000000000000000000082": {
+      "edition": "2025 ORS",
+      "recordRef": "PRIVATE-EXTENT-82",
+      "source": "PRIVATE-EXTENT-SURVEY",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "boundary": "0000000000000000000090",
+      "boundaryConfirmed": true,
+      "widthAxis": "X",
+      "distanceErrorUm": 1000
+    },
+    "0000000000000000000099": {
+      "edition": "2025 ORS",
+      "recordRef": "PRIVATE-EXTENT-99",
+      "source": "PRIVATE-EXTENT-SURVEY",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "boundary": "0000000000000000000107",
+      "boundaryConfirmed": true,
+      "widthAxis": "X",
+      "distanceErrorUm": 1000
+    }
+  }
+}

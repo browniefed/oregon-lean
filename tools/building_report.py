@@ -174,6 +174,11 @@ ADVICE = {
     "parkPlayDedicated": "Provide a separate play area and remove incompatible uses.",
     "parkPlaySmallest": "Enlarge each undersized area and verify the revised boundaries.",
     "parkPlayAggregate": "Verify the qualifying dwelling count and expand the total dedicated area.",
+    "parkExtentStreetWidth": "Check whether street parking is permitted and widen the affected segment as required.",
+    "parkExtentSurface": "Correct drainage and hard surfacing deficiencies along the surveyed segment.",
+    "parkExtentTraffic": "Resolve obstructions and restore traffic access.",
+    "parkExtentSpaceWidth": "Revise the surveyed space width and check the new layout against setbacks.",
+    "parkExtentSpaceLength": "Increase the usable space length and verify the revised layout.",
     "homeOutdoorSupport": "Provide a suitable foundation or pad. Verify grade clearance, support capacity and installation instructions.",
     "homeOutdoorAttachment": "Check the installed model and revision, then correct the support and fastening to match its installation instructions.",
     "hpwhInstructions": "Correct the drain installation against the instructions for the installed water heater.",
@@ -822,6 +827,11 @@ ISSUE = {
     "parkPlayDedicated": "The reviewed site lacks a separate area reserved for play.",
     "parkPlaySmallest": "At least one separate play area is too small.",
     "parkPlayAggregate": "The combined play area falls short for the reviewed occupancy.",
+    "parkExtentStreetWidth": "The street is too narrow for the reviewed parking policy.",
+    "parkExtentSurface": "The inspected surface or drainage is inadequate.",
+    "parkExtentTraffic": "The surveyed street is obstructed or closed to traffic.",
+    "parkExtentSpaceWidth": "The dwelling space is too narrow.",
+    "parkExtentSpaceLength": "The dwelling space is too short.",
     "homeOutdoorSupport": "The inspected outdoor equipment lacks a supporting foundation or pad.",
     "homeOutdoorAttachment": "The inspected installation lacks the required support or fastening.",
     "hpwhInstructions": "The general condensate installation differs from the reviewed instructions.",
@@ -2271,6 +2281,9 @@ def explain(finding, item, sources, facts):
     elif "parkPlay" in spec:
         result["why"] = finding["reason"]
         result.update(spec["parkPlay"])
+    elif "parkExtent" in spec:
+        result["why"] = finding["reason"]
+        result.update(spec["parkExtent"])
     elif rule in ("homeOutdoorSupport", "homeOutdoorAttachment"):
         result["why"] = finding["reason"]
     elif rule in (

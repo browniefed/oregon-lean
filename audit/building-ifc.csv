@@ -248,6 +248,11 @@ manufactured,mdDuctInsulation,extra/md-duct-review.json md-ducts.json,md-ducts.j
 manufactured,mdDuctListing,extra/md-duct-review.json md-ducts.json,md-ducts.json,,,extra/md-duct-overhead.json
 manufactured,mdDuctSupport,extra/md-duct-review.json md-ducts.json,md-ducts.json,extra/md-duct-review.json,,extra/md-duct-overhead.json
 manufactured,mdDuctVapor,extra/md-duct-review.json md-ducts.json,md-ducts.json,extra/md-duct-review.json,,extra/md-duct-overhead.json
+manufactured,parkExtentSpaceLength,park-extent.json,park-extent.json,park-extent.json,,park-extent.json
+manufactured,parkExtentSpaceWidth,park-extent.json,park-extent.json,park-extent.json,,park-extent.json
+manufactured,parkExtentStreetWidth,park-extent.json,park-extent.json,,,park-extent.json
+manufactured,parkExtentSurface,park-extent.json,park-extent.json,,,park-extent.json
+manufactured,parkExtentTraffic,park-extent.json,park-extent.json,,,park-extent.json
 manufactured,parkLightAutomatic,park-lighting.json,park-lighting.json,,,
 manufactured,parkLightAverage,park-lighting.json,park-lighting.json,park-lighting.json,,
 manufactured,parkLightMaintenance,park-lighting.json,park-lighting.json,,,

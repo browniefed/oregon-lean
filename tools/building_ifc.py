@@ -3477,6 +3477,35 @@ INSPECTION_PROFILES = {
             (),
         ),
     ],
+    "parkExtent": [
+        (
+            (
+                "IfcSite",
+            ),
+            "OregonParkExtent",
+            (
+                "parkExtentStreetWidth",
+                "parkExtentSurface",
+                "parkExtentTraffic",
+                "parkExtentSpaceWidth",
+                "parkExtentSpaceLength",
+            ),
+            (
+                "ParkScope",
+                "AlternateOrException",
+                "ConstructionCovered",
+                "ParkingPermitted",
+                "AdequateDrainage",
+                "HardSurface",
+                "Unobstructed",
+                "OpenToTraffic",
+            ),
+            (
+                "Kind",
+            ),
+            (),
+        ),
+    ],
     "outdoorSupport": [
         (
             ("IfcCondenser", "IfcUnitaryEquipment", "IfcChiller"),
@@ -4546,6 +4575,13 @@ def profile_records(entries, products, confirmed, key):
                     record.update(travel_costs(product, a, trace))
                 except ValueError as exc:
                     trace["costProblem"] = str(exc)
+            if key == "parkExtent":
+                if __package__:
+                    from .park_extent_ifc import dimensions
+                else:
+                    from park_extent_ifc import dimensions
+
+                record.update(dimensions(product, a, trace, record.get("kind")))
             if key == "parkPlay":
                 if __package__:
                     from .park_play_ifc import play_areas

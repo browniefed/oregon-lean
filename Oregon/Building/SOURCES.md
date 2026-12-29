@@ -558,3 +558,13 @@ exclusion covering this work. Route ambiguous conversions, dates and
 partial changes to review with `alternateOrException`. Resolve the
 [park code 10-7](https://www.oregon.gov/bcd/codes-stand/Documents/md-2002-mdparks-code.pdf#page=296)
 lot-based design criteria, amendments and local siting rules separately.
+
+### Park streets and spaces
+
+Use [ORS 446.095(1) and 446.100(1)(c)](https://www.oregonlegislature.gov/bills_laws/ors/ors446.html)
+for the separate statutory construction screens. Verify ORS 446.055,
+446.090 and 446.198 where relevant. The historical exclusion in 446.090
+addresses space dimensions and does not extend to the street rule. Review
+later work, the status of each park street, the scope of any parking
+permission and [Division 600](https://secure.sos.state.or.us/oard/displayDivisionRules.action?selectedDivision=4185)
+independently. A space boundary does not establish a property line.

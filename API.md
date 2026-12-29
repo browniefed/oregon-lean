@@ -797,6 +797,11 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | parkPlayDedicated | 2025 ORS | Separate play area reserved for play | determination |
 | parkPlaySmallest | 2025 ORS | Minimum size of each separate play area | determination |
 | parkPlayAggregate | 2025 ORS | Combined play area for occupied dwellings | determination |
+| parkExtentStreetWidth | 2025 ORS | Internal park street width for the reviewed parking policy | determination |
+| parkExtentSurface | 2025 ORS | Park street surface and drainage | determination |
+| parkExtentTraffic | 2025 ORS | Park street availability for traffic | determination |
+| parkExtentSpaceWidth | 2025 ORS | Manufactured dwelling space width | determination |
+| parkExtentSpaceLength | 2025 ORS | Manufactured dwelling space length | determination |
 | homeOutdoorSupport | 2023 ORSC | Support for independent outdoor ground-supported equipment | determination |
 | homeOutdoorAttachment | 2023 ORSC | Attachment required by the manufacturer | determination |
 | hpwhInstructions | 2025 OMSC | Heat pump water heater drain installation instructions | determination |

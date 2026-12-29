@@ -125,7 +125,14 @@ class Play(unittest.TestCase):
         )
         self.assertEqual(
             set(result["locators"][0]["rules"]),
-            {"parkPlayDedicated", "parkPlaySmallest", "parkPlayAggregate"},
+            {
+                "parkPlayDedicated",
+                "parkPlaySmallest",
+                "parkPlayAggregate",
+                "parkExtentStreetWidth",
+                "parkExtentSurface",
+                "parkExtentTraffic",
+            },
         )
 
     @unittest.skipUnless(

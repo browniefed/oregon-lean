@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 654 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 659 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and [IFC examples for each registered check](#ifc-examples-by-rule). | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -187,8 +187,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-125 stored models with 138 manifests and 120 generated models. Each of the
-654 rules reaches at least one `conditionMet` or `conditionFailed`
+126 stored models with 139 manifests and 120 generated models. Each of the
+659 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad`, `liftPowerOpening`, `accessAffected`,
 `accessElevatorRequired` and `osscAssemblyPrimary`. For these triggers,
@@ -5153,3 +5153,23 @@ as area readings with integer value and error. Both area checks use exact
 square-foot conversion and return review when the interval straddles the
 applicable minimum. [Source notes](SOURCES.md#statutory-park-play-areas)
 describe the distinct park code inquiry.
+
+### Park street segments and dwelling spaces
+
+[ParkExtent](ParkExtent.lean) covers a surveyed internal street segment or
+manufactured dwelling space under the 2025 ORS. Select `kind` as `street`
+or `space` in the direct `parkExtentReview` record. Confirm whether the work
+is covered after reviewing construction history and exceptions. For streets,
+verify the owner's parking policy, surface, drainage, obstructions and traffic
+access independently. An empty street cannot establish the parking policy.
+
+The [IFC4 example](../../tools/fixtures/building/park-extent.json) uses one
+IfcSite per survey, OregonParkExtent occurrence properties and a directly
+contained ParkStreetBoundary or ParkSpaceBoundary IfcAnnotation. The
+`parkExtentReviews` entry identifies its `boundary`, confirms it with
+`boundaryConfirmed`, states the world `widthAxis` (X or Y), and adds
+`distanceErrorUm` to uncertainty in both dimensions. Use a closed rectangular
+Axis survey in metres or millimetres. The adapter derives perpendicular
+dimensions from the declared axes. Each decision applies only to the
+nominated extent. Review other segments, curved edges, local requirements,
+fire routes and [other park rules](SOURCES.md#park-streets-and-spaces) separately.
