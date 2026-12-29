@@ -350,6 +350,17 @@ locators. For example, query
 to see separate width and door-motion topics. Selected NEC, OMSC, OPSC and ORSC locators include
 `printedPage`, `sha256`, `topic`, `rules` and `gap`. Their `scope` is
 `partial` for a related experimental check or `review` for unimplemented topics.
+
+For Oregon electrical amendments, request
+`{"action":"buildingInventory","discipline":"electrical","prefix":"230.67"}`.
+The `amendment` metadata identifies explicit exclusions in `notAdopted`,
+subparts in `delayed` with an inclusive `startsOn`, and an `endsBefore`
+boundary for a temporary amendment or exclusion. The `expires` description
+distinguishes an expiring exception from an entire amendment. These notes
+cover selected 2026 Table 1-E rows. Read only the named parts. A date
+or an empty rule list cannot establish compliance. Confirm the code
+election under OAR 918-305-0020, then check the remaining provisions.
+
 For 2026 ORSC Chapter 11, request
 `{"action":"buildingInventory","discipline":"residential","prefix":"N11"}`.
 Each heading lists its external `dependencies` with the category, reference

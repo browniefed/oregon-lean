@@ -13,6 +13,7 @@ if __package__:
         ada_locators,
         building_supplements,
         manufactured_locators,
+        oesc_amendments,
         opsc_locators,
         orsc_2026_locators,
         orsc_energy_locators,
@@ -25,6 +26,7 @@ else:
     import ada_locators
     import building_supplements
     import manufactured_locators
+    import oesc_amendments
     import opsc_locators
     import orsc_2026_locators
     import orsc_energy_locators
@@ -898,7 +900,13 @@ def inventory(request):
                 energy_hash = json.loads(manifest.read_text(encoding="utf8"))[
                     "sources"
                 ][r["source"]]
-            for identifier, page in locators(name, r["text"]):
+            headings = list(locators(name, r["text"]))
+            annotations = {}
+            if name == "BCD 26oesc-table1-E":
+                manifest = CORPUS / "BuildingStandards" / "manifest.json"
+                digest = json.loads(manifest.read_text())["sources"][r["source"]]
+                annotations = oesc_amendments.annotations(r["source"], digest, headings)
+            for identifier, page in headings:
                 scope = "source-locator"
                 if name == "BCD 26oesc-table1-E" and identifier in (
                     "110.26(C)(3)",
@@ -969,8 +977,6 @@ def inventory(request):
                         ))
                         and row["provision"].split()[0] == provision
                     ]
-                    manifest = CORPUS / "BuildingStandards" / "manifest.json"
-                    digest = json.loads(manifest.read_text())["sources"][r["source"]]
                     if not matches or any(
                         row["source"] != r["source"] + f"#page={page}"
                         or row["sha256"] != digest for row in matches
@@ -1168,6 +1174,14 @@ def inventory(request):
                     topics[len(index)] = {
                         "review": "Compare the May correction with the later October 2024 amendment."
                     }
+                if (identifier, page) in annotations:
+                    topic = topics.setdefault(len(index), {})
+                    topic.update(
+                        sha256=oesc_amendments.SHA256,
+                        amendment=annotations[identifier, page],
+                    )
+                    topic.setdefault("rules", [])
+                    topic.setdefault("gap", "Verify the governing date under OAR 918-305-0020 and check remaining provisions.")
                 index.append((area, name, identifier, scope, page))
     if "residential" in selected:
         summary = "ORSC 2023 amendment summary"
