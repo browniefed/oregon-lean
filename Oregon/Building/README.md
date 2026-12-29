@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 628 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 632 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and [IFC examples for each registered check](#ifc-examples-by-rule). | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -168,8 +168,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-119 stored models with 132 manifests and 120 generated models. Each of the
-628 rules reaches at least one `conditionMet` or `conditionFailed`
+120 stored models with 133 manifests and 120 generated models. Each of the
+632 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad`, `liftPowerOpening`, `accessAffected`,
 `accessElevatorRequired` and `osscAssemblyPrimary`. For these triggers,
@@ -4983,3 +4983,31 @@ For the unoccupied roof device option, record the narrowest clear rail
 spacing and clear hatch dimensions in micrometres. Verify the shorter side
 as width. Review measurements that meet only one of the conflicting printed
 values. An unsuccessful exception does not decide compliance by other routes.
+
+## Park lot electrical service
+
+[ParkService](ParkService.lean) covers parts of
+[2002 OMD&P 10-4.2](https://www.oregon.gov/bcd/codes-stand/Documents/md-2002-mdparks-code.pdf#page=287).
+The [sample](../../tools/fixtures/building/park-service.ifc) and
+[manifest](../../tools/fixtures/building/park-service.json) use one
+IfcProtectiveDevice circuit breaker per reviewed lot. The breaker is
+directly contained in the IfcSite named by lot in parkServiceReviews.
+Provide the OregonParkService occurrence survey and confirm the applicable
+park scope and amendments. Use Work newPark or newPortion for the lot
+checks. Work marked existingPark goes to separate review
+except for the replacement energization history.
+
+A breaker alone cannot establish available service. Independently confirm
+the fixed rating as the lot service capacity in fixedServiceRatingConfirmed.
+The importer reads Pset_ElectricalDeviceCommon.RatedCurrent in whole
+amperes and rejects separate settings and type overrides. Confirm the
+additional equipment connection independently. In a flood hazard area,
+use the lowest surveyed electrical connection relative to the verified
+base flood level, in micrometres. Record zero for a confirmed connection
+at or below that level. Cover every connection including common equipment
+before drawing any inference beyond the surveyed lot.
+
+For a newer dwelling in an older park, compare the demand to the original
+service independently and verify the sequence of upgrades and energization.
+Missing dates or uncertain sequence require follow-up. No finding authorizes
+energization or replaces electrical review.

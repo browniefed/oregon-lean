@@ -761,6 +761,10 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | pdxAerialSignage | 2026 PFC | Aerial exception roof stair signage | determination |
 | pdxAerialStandpipe | 2026 PFC | Aerial exception roof standpipe termination | determination |
 | pdxAerialException | 2026 PFC | Combined aerial access exception conditions | determination |
+| parkServiceCapacity | 2002 OMD&P | Park lot electrical service capacity | determination |
+| parkServiceAccessory | 2002 OMD&P | Park lot provision for additional electrical equipment | determination |
+| parkServiceFlood | 2002 OMD&P | Park electrical connections above the base flood level | determination |
+| parkServiceUpgrade | 2002 OMD&P | Older park service upgrade before energization | determination |
 | homeOutdoorSupport | 2023 ORSC | Support for independent outdoor ground-supported equipment | determination |
 | homeOutdoorAttachment | 2023 ORSC | Attachment required by the manufacturer | determination |
 | hpwhInstructions | 2025 OMSC | Heat pump water heater drain installation instructions | determination |

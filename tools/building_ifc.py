@@ -3264,6 +3264,38 @@ INSPECTION_PROFILES = {
             ),
         ),
     ],
+    "parkService": [
+        (
+            (
+                "IfcProtectiveDevice",
+            ),
+            "OregonParkService",
+            (
+                "parkServiceCapacity",
+                "parkServiceAccessory",
+                "parkServiceFlood",
+                "parkServiceUpgrade",
+            ),
+            (
+                "ParkScope",
+                "AmendmentsConfirmed",
+                "AlternateOrException",
+                "AccessoryConnection",
+                "FloodHazard",
+                "DatumConfirmed",
+                "NewerDwellingInOlderPark",
+                "ExceedsOriginalService",
+                "Energized",
+                "UpgradedBeforeEnergizing",
+            ),
+            (
+                "Work",
+            ),
+            (
+                "MinimumRiseUm",
+            ),
+        ),
+    ],
     "outdoorSupport": [
         (
             ("IfcCondenser", "IfcUnitaryEquipment", "IfcChiller"),
@@ -4321,6 +4353,23 @@ def profile_records(entries, products, confirmed, key):
                     "reconcile IFC class and reviewed opening type",
                 )
             pack_readings(record, quantities)
+            if key == "parkService":
+                if __package__:
+                    from .park_service_ifc import service_current
+                else:
+                    from park_service_ifc import service_current
+
+                (contained,) = product.ContainedInStructure
+                lot = contained.RelatingStructure
+                require(
+                    product.PredefinedType == "CIRCUITBREAKER"
+                    and lot.is_a("IfcSite") and lot.GlobalId == a.get("lot"),
+                    "identify the surveyed lot and its service device",
+                )
+                try:
+                    record["serviceAmps"] = service_current(product, a, trace)
+                except (TypeError, ValueError, KeyError, AttributeError, IndexError) as exc:
+                    trace["ratingProblem"] = str(exc)
             if key == "aerial":
                 if __package__:
                     from .aerial_height_ifc import roof_height

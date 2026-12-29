@@ -489,3 +489,20 @@ slightly. Preserve both bounds and route intermediate results to the
 authority. Check the integrated exception text, applicable fire access
 guide, road geometry, stair signage under §504.3 and standpipe applicability
 separately. The exhibit alone cannot establish project approval.
+
+### Manufactured dwelling park electrical installations
+
+[Oregon BCD](https://www.oregon.gov/bcd/codes-stand/pages/parks.aspx)
+and [OAR 918-600-0010](https://secure.sos.state.or.us/oard/viewSingleRule.action?ruleVrsnRsn=229335)
+retain the 2002 park provisions with April 2005 amendments. Scope every
+record against applicable exclusions, existing work and the permit.
+Confirm the amendment history independently before asserting
+AmendmentsConfirmed. The linked book alone does not demonstrate that
+every amendment was incorporated.
+
+Use [10-4.2, printed page 146](https://www.oregon.gov/bcd/codes-stand/Documents/md-2002-mdparks-code.pdf#page=287)
+for service, additional connection, flood and upgrade checks. The flood
+clearances in customary and metric units differ. Verify disputed results
+with the authority. Review [10-9](https://www.oregon.gov/bcd/codes-stand/Documents/md-2002-mdparks-code.pdf#page=299)
+for existing work. Keep existing portions, temporary parks, separate
+electrical requirements and dwelling installation decisions distinct.

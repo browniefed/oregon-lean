@@ -3720,7 +3720,8 @@ class Building(unittest.TestCase):
             {rule for row in inv["locators"] for rule in row["rules"]},
             {f["rule"] for f, _ in tests},
         )
-        self.assertEqual(len(inv["checks"]), 7)
+        installation = [c for c in inv["checks"] if c["edition"] == "2010 OMDISC"]
+        self.assertEqual(len(installation), 7)
 
     def test_ramp(self):
         def reading(n, e=0):
@@ -7727,7 +7728,7 @@ class Building(unittest.TestCase):
             registry = [
                 row for row in csv.DictReader(f) if row["status"] == "experimental"
             ]
-        self.assertEqual(len(registry), 628)
+        self.assertEqual(len(registry), 632)
         self.assertEqual(set(ADVICE), {r["rule"] for r in registry})
         examples = [{"rule": row["rule"], "subject": "inventory"} for row in registry]
         result = query({"action": "building", "facts": examples})

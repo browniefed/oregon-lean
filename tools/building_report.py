@@ -148,6 +148,10 @@ ADVICE = {
     "pdxAerialSignage": "Document and correct the required signs at every stair serving the roof.",
     "pdxAerialStandpipe": "Verify a roof termination when standpipes are required or use the aerial access route.",
     "pdxAerialException": "Resolve each failed exception condition or obtain approval for aerial access.",
+    "parkServiceCapacity": "Have the electrical designer verify and correct the lot service rating.",
+    "parkServiceAccessory": "Provide and document a suitable means of connecting additional equipment at the lot.",
+    "parkServiceFlood": "Confirm the flood datum and have the lowest connections raised to the approved elevation.",
+    "parkServiceUpgrade": "Refer the service and energization history to the electrical authority and verify the necessary upgrade.",
     "homeOutdoorSupport": "Provide a suitable foundation or pad. Verify grade clearance, support capacity and installation instructions.",
     "homeOutdoorAttachment": "Check the installed model and revision, then correct the support and fastening to match its installation instructions.",
     "hpwhInstructions": "Correct the drain installation against the instructions for the installed water heater.",
@@ -770,6 +774,10 @@ ISSUE = {
     "pdxAerialSignage": "The required roof stair signage is incomplete.",
     "pdxAerialStandpipe": "A required standpipe does not reach the roof and no qualifying termination was identified.",
     "pdxAerialException": "At least one condition of the selected aerial access exception failed.",
+    "parkServiceCapacity": "The verified service capacity falls below the lot minimum.",
+    "parkServiceAccessory": "The required provision for connecting additional equipment is absent.",
+    "parkServiceFlood": "The lowest surveyed connection falls short under both printed units.",
+    "parkServiceUpgrade": "The replacement dwelling was energized before the necessary service upgrade.",
     "homeOutdoorSupport": "The inspected outdoor equipment lacks a supporting foundation or pad.",
     "homeOutdoorAttachment": "The inspected installation lacks the required support or fastening.",
     "hpwhInstructions": "The general condensate installation differs from the reviewed instructions.",
@@ -2201,6 +2209,9 @@ def explain(finding, item, sources, facts):
     elif "aerial" in spec:
         result["why"] = finding["reason"]
         result.update(spec["aerial"])
+    elif "parkService" in spec:
+        result["why"] = finding["reason"]
+        result.update(spec["parkService"])
     elif rule in ("homeOutdoorSupport", "homeOutdoorAttachment"):
         result["why"] = finding["reason"]
     elif rule in (

@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "sha256": "38c9c51293bdeb29750facbcdeb785e5aafc8eb440fd8f04ec91f7df51e718d7",
+  "coverageConfirmed": true,
+  "parkServiceReviews": {
+    "0000000000000000000022": {
+      "edition": "2002 OMD&P",
+      "recordRef": "PRIVATE-BREAKER-22",
+      "source": "PRIVATE-SERVICE",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "lot": "0000000000000000000021",
+      "fixedServiceRatingConfirmed": true
+    },
+    "0000000000000000000040": {
+      "edition": "2002 OMD&P",
+      "recordRef": "PRIVATE-BREAKER-40",
+      "source": "PRIVATE-SERVICE",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "lot": "0000000000000000000039",
+      "fixedServiceRatingConfirmed": true
+    },
+    "0000000000000000000058": {
+      "edition": "2002 OMD&P",
+      "recordRef": "PRIVATE-BREAKER-58",
+      "source": "PRIVATE-SERVICE",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "lot": "0000000000000000000057",
+      "fixedServiceRatingConfirmed": true
+    },
+    "0000000000000000000075": {
+      "edition": "2002 OMD&P",
+      "recordRef": "PRIVATE-BREAKER-75",
+      "source": "PRIVATE-SERVICE",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "lot": "0000000000000000000074",
+      "fixedServiceRatingConfirmed": true
+    }
+  }
+}
