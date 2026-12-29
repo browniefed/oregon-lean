@@ -556,7 +556,7 @@ def inventory(request):
             raise ValueError("Unknown building discipline")
     selected = {e["discipline"] for e in editions}
     checks = [r for r in register if r["discipline"] in selected]
-    sources, index = {}, []
+    sources, index, topics = {}, [], {}
     authorities = {e["authority"] for e in editions}
     if "Portland Ordinance 192231" in authorities:
         sources["Portland Ordinance 192231"] = (
@@ -582,6 +582,18 @@ def inventory(request):
         for r in records("Statutes", "027"):
             if re.fullmatch(r"ORS 447\.2\d\d", r["citation"]) and len(r["heading"]) > 7:
                 sources[r["citation"]] = r["source"]
+                linked = [
+                    check for check in checks
+                    if check["status"] == "experimental"
+                    and check["source"] == r["source"]
+                    and check["provision"].startswith(r["citation"][4:] + "(")
+                ]
+                if linked:
+                    topics[len(index)] = {
+                        "rules": [c["rule"] for c in linked],
+                        "sha256": linked[0]["sha256"],
+                        "gap": " ".join(dict.fromkeys(c["next"] for c in linked)),
+                    }
                 index.append(
                     ("accessibility", r["citation"], r["citation"], "statute", None)
                 )
@@ -596,7 +608,6 @@ def inventory(request):
         "23orsc": "residential",
         "6-2025": "fire",
     }
-    topics = {}
     specialty_locators.catalog(
         selected, records("OctoberRules", "077"), sources, index, topics, checks
     )

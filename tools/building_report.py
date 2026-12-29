@@ -77,6 +77,9 @@ ADVICE = {
     "r3FloorLoad": "Have the designer verify floor loads and revise the design for the required capacity.",
     "r3SharedLoad": "Recheck the controlling corridor, stair and shared-space loads with the structural designer.",
     "r3Conversion": "Document the Chapter 34 prescriptive conversion analysis.",
+    "accessAffected": "Verify the facility classification, floor inventory and applicable accessibility standards.",
+    "accessElevatorRequired": "Resolve any exception with the authority and document the elevator design.",
+    "accessElevatorProvided": "Provide elevator service or document a specific applicable state exception with the authority.",
     "homeOutdoorSupport": "Provide a suitable foundation or pad. Verify grade clearance, support capacity and installation instructions.",
     "homeOutdoorAttachment": "Check the installed model and revision, then correct the support and fastening to match its installation instructions.",
     "hpwhInstructions": "Correct the drain installation against the instructions for the installed water heater.",
@@ -623,6 +626,9 @@ ISSUE = {
     "r3FloorLoad": "The residential floor design load falls below the required load.",
     "r3SharedLoad": "The design load for circulation or shared areas falls below the required load.",
     "r3Conversion": "The recorded conversion method is incompatible with the alternate.",
+    "accessAffected": "The affected-building classification requires further review.",
+    "accessElevatorRequired": "The elevator requirement requires further review.",
+    "accessElevatorProvided": "The verified building inventory lacks a required elevator.",
     "homeOutdoorSupport": "The inspected outdoor equipment lacks a supporting foundation or pad.",
     "homeOutdoorAttachment": "The inspected installation lacks the required support or fastening.",
     "hpwhInstructions": "The general condensate installation differs from the reviewed instructions.",
@@ -1979,6 +1985,9 @@ def explain(finding, item, sources, facts):
         result.update(spec["r3Expansion"])
         if failed and result.get("comparison"):
             result["adjustments"] = interval_changes({rule: result["comparison"]})
+    elif "accessScope" in spec:
+        result["why"] = finding["reason"]
+        result.update(spec["accessScope"])
     elif rule in ("homeOutdoorSupport", "homeOutdoorAttachment"):
         result["why"] = finding["reason"]
     elif rule in (

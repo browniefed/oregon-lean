@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "sha256": "7ff37ed150eb52193686a213bd00eb3ed40e1c860a241ccb42401e8fa5c75244",
+  "coverageConfirmed": true,
+  "accessScopeReviews": {
+    "0000000000000000000100": {
+      "edition": "2025 ORS",
+      "recordRef": "PRIVATE-ACCESS-100",
+      "source": "PRIVATE-INSPECTION",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true
+    },
+    "0000000000000000000200": {
+      "edition": "2025 ORS",
+      "recordRef": "PRIVATE-ACCESS-200",
+      "source": "PRIVATE-INSPECTION",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true
+    },
+    "0000000000000000000300": {
+      "edition": "2025 ORS",
+      "recordRef": "PRIVATE-ACCESS-300",
+      "source": "PRIVATE-INSPECTION",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true
+    },
+    "0000000000000000000400": {
+      "edition": "2025 ORS",
+      "recordRef": "PRIVATE-ACCESS-400",
+      "source": "PRIVATE-INSPECTION",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true
+    },
+    "0000000000000000000500": {
+      "edition": "2025 ORS",
+      "recordRef": "PRIVATE-ACCESS-500",
+      "source": "PRIVATE-INSPECTION",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true
+    }
+  }
+}

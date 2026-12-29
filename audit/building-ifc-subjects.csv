@@ -1,4 +1,5 @@
 manifest,ifcClass,predefinedType,propertySets,quantitySets,manifestGroups,rules
+access-scope.json,IfcBuilding,,OregonAccessScope,,accessScopeReviews,accessAffected accessElevatorProvided accessElevatorRequired
 access.json,IfcBoiler,WATER,OregonAccessReview,,accessReviews,atticElectrical removalFit serviceDisruption
 access.residential.json,IfcBoiler,WATER,OregonAccessReview,,accessReviews,homeAtticPower homeRemoval
 ada-accessories.json,IfcBuildingElementProxy,USERDEFINED,,,roomAccessories,adaMirrorHeight adaShelfHeight

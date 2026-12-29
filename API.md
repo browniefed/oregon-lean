@@ -689,6 +689,9 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | r3FloorLoad | 2025 OSSC | R-3 design live load for residential floors | determination |
 | r3SharedLoad | 2025 OSSC | R-3 design live load for circulation and shared spaces | determination |
 | r3Conversion | 2025 OSSC | Method for converting a legally existing building | determination |
+| accessAffected | 2025 ORS | Oregon affected-building trigger for one reviewed use | determination |
+| accessElevatorRequired | 2025 ORS | Oregon elevator requirement for the reviewed use | determination |
+| accessElevatorProvided | 2025 ORS | Elevator presence where required under Oregon law | determination |
 | homeOutdoorSupport | 2023 ORSC | Support for independent outdoor ground-supported equipment | determination |
 | homeOutdoorAttachment | 2023 ORSC | Attachment required by the manufacturer | determination |
 | hpwhInstructions | 2025 OMSC | Heat pump water heater drain installation instructions | determination |

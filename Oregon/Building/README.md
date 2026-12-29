@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 552 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 555 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and [IFC examples for each registered check](#ifc-examples-by-rule). | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -168,12 +168,14 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-104 stored models with 115 manifests and 120 generated models. Each of the
-552 rules reaches at least one `conditionMet` or `conditionFailed`
+105 stored models with 116 manifests and 120 generated models. Each of the
+555 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
-decision except `gravityLoad` and `liftPowerOpening`. For those two,
+decision except `gravityLoad`, `liftPowerOpening`, `accessAffected` and
+`accessElevatorRequired`. For these triggers,
 the contrary examples require review. See `gravity_never_failed` in
-[Checks](Checks.lean) and `opening_never_failed` in [LiftPower](LiftPower.lean).
+[Checks](Checks.lean), `opening_never_failed` in [LiftPower](LiftPower.lean)
+and `failed_presence` in [AccessScope](AccessScope.lean).
 Some examples rely on inspection records, product
 ratings and reviewer assertions. This audit measures execution of the
 registered rules. It cannot measure the percentage of each code covered,
@@ -4533,3 +4535,22 @@ The reported dwelling ordinal follows sorted GlobalId order in the private
 trace. A missing energy record leaves the count usable. The standard OSSC13
 path requires separate review. StructuralPath selects ORSC or engineered.
 Neither path verifies the underlying engineering calculations.
+
+## Oregon accessibility scope
+
+[AccessScope](AccessScope.lean) distinguishes affected-building status,
+the state elevator requirement and verified elevator presence. For the first
+two checks, conditionMet means the requirement applies. Use the third check
+to screen for a missing required elevator. An unresolved exception blocks
+that decision. An asserted exception needs further review.
+
+The [example](../../tools/fixtures/building/access-scope.json) binds
+accessScopeReviews to OregonAccessScope properties on each IfcBuilding.
+The use classification, number of levels, elevator inventory and legal
+measurement basis are reviewed inputs. Use ground area in square millimetres
+and the statute's interior height in micrometres, with absolute errors.
+PrivateEntity denotes the specific providers defined by statute. Classify
+overlapping uses separately. Church cases require a confirmed Group A use.
+The affected-building and elevator tests use different thresholds for some
+private uses. Do not infer elevator absence from an incomplete IFC export.
+The presence check leaves accessible routes and equipment design open.

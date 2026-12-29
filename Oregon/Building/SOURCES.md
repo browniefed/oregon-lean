@@ -340,3 +340,12 @@ Match by type, URL and digest to distinguish it from similarly numbered
 interpretations. Pages 1–3 support the elected 2025 OSSC checks, including
 the restricted subset of 2026 ORSC energy measures. Confirm the current
 status, full Chapter 11 pathway and other OSSC provisions independently.
+
+### Oregon accessibility scope
+
+[ORS 447.210 and 447.247](https://www.oregonlegislature.gov/bills_laws/ors/ors447.html)
+supply the definitions and elevator criteria. The [state interpretation
+21-01](https://www.oregon.gov/bcd/codes-stand/Documents/interp-21-01-scope-accessibility-private.pdf)
+(record 81, pages 1–2) addresses the private affected-building branch.
+Single-level elevator applicability and claimed state exceptions remain
+review items. Confirm the project classification and separate federal duties.

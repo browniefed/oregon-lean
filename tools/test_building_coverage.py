@@ -118,9 +118,9 @@ class Coverage(unittest.TestCase):
         self.assertEqual(filtered, {"boiler": summary["boiler"]})
 
     def test_contrary_examples(self):
-        # Lean proves gravity_never_failed and opening_never_failed. Those
-        # branches need an escalation example instead of a violation.
-        triggers = {"gravityLoad", "liftPowerOpening"}
+        # These scope checks cannot report a violation. See gravity_never_failed,
+        # opening_never_failed and AccessScope.failed_presence.
+        triggers = {"gravityLoad", "liftPowerOpening", "accessAffected", "accessElevatorRequired"}
         evidence = {r["rule"]: r for r in rows("building-ifc.csv")}
         self.assertTrue(triggers <= evidence.keys())
         for rule, r in evidence.items():

@@ -2706,6 +2706,36 @@ INSPECTION_PROFILES = {
             ),
         ),
     ],
+    "accessScope": [
+        (
+            (
+                "IfcBuilding",
+            ),
+            "OregonAccessScope",
+            (
+                "accessAffected",
+                "accessElevatorRequired",
+                "accessElevatorProvided",
+            ),
+            (
+                "AdaFacility",
+                "TitleII",
+                "TitleIII",
+                "GroupA",
+                "MultipleLevels",
+                "HeightBasisConfirmed",
+                "ElevatorException",
+                "ElevatorProvided",
+            ),
+            (
+                "UseClass",
+            ),
+            (
+                "GroundAreaMm2",
+                "InteriorHeightUm",
+            ),
+        ),
+    ],
     "outdoorSupport": [
         (
             ("IfcCondenser", "IfcUnitaryEquipment", "IfcChiller"),
