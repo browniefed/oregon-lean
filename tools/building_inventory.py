@@ -9,8 +9,14 @@ from collections import Counter
 from pathlib import Path
 
 if __package__:
-    from . import opsc_locators, orsc_energy_locators, orsc_summary_locators
+    from . import (
+        ada_locators,
+        opsc_locators,
+        orsc_energy_locators,
+        orsc_summary_locators,
+    )
 else:
+    import ada_locators
     import opsc_locators
     import orsc_energy_locators
     import orsc_summary_locators
@@ -257,6 +263,57 @@ def plumbing_crosswalk(toc, sources, index, topics):
         "headingsOutsideContents": sorted(headings - toc),
         "contentsWithoutHeading": len(toc - headings),
     }
+
+
+def ada_chapters(checks, sources, index, topics):
+    name = "DOJ 2010 ADA chapters"
+    parking = "DOJ 2010 ADA parking"
+    sources[name] = sources[parking] = ada_locators.URL
+    links = {r["identifier"]: r for r in rows("ada-2010-parking.csv")}
+    registered = {
+        r["rule"]
+        for r in checks
+        if r["status"] == "experimental"
+        and r["edition"] == "2010 ADA"
+        and r["sha256"] == ada_locators.PDF_SHA256
+    }
+    for row in ada_locators.decode(ada_locators.SNAPSHOT.read_bytes()):
+        number, kind, page = row["identifier"], row["kind"], int(row["page"])
+        # Annotate only the provision, never a similarly numbered diagram or table.
+        note = links.pop(number, None) if kind == "subsection" else None
+        rules = note["rules"].split() if note else []
+        gap = (
+            note["gap"]
+            if note
+            else "Review the provision, related exceptions and federal applicability."
+        )
+        if note and (
+            int(note["page"]) != page
+            or int(note["printedPage"]) != page - 4
+            or not gap
+            or set(rules) - registered
+        ):
+            raise ValueError(f"Reconcile the DOJ parking reference at {number}")
+        topics[len(index)] = {
+            "kind": kind,
+            "marker": row["marker"],
+            "printedPage": str(page - 4),
+            "topic": note["topic"] if note else "",
+            "sha256": ada_locators.PDF_SHA256,
+            "rules": rules,
+            "gap": gap,
+        }
+        index.append(
+            (
+                "accessibility",
+                parking if note else name,
+                number,
+                "partial" if rules else "review",
+                page,
+            )
+        )
+    if links:
+        raise ValueError("Unmatched DOJ parking references")
 
 
 def inventory(request):
@@ -677,7 +734,6 @@ def inventory(request):
             }
             index.append(("energy", name, r["provision"], "partial", int(page)))
     for area, name, filename, source_rule in [
-        ("accessibility", "DOJ 2010 ADA parking", "ada-2010-parking.csv", "adaCount"),
         (
             "fire",
             "Yamhill access and supply guide April 2026",
@@ -761,6 +817,8 @@ def inventory(request):
                 "rules": rules,
                 "gap": r["gap"],
             }
+    if "accessibility" in selected:
+        ada_chapters(checks, sources, index, topics)
     if "plumbing" in selected:
         raw = (AUDIT / "opsc-2026-identifiers.txt").read_bytes()
         if (

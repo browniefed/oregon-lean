@@ -2520,7 +2520,18 @@ The [2010 ADA Standards](https://www.ada.gov/law-and-regs/design-standards/2010-
 and the Oregon parking provisions have separate scope and tests. Confirm
 the applicable title, facility type, dates, exceptions, alterations and
 any transfers between facilities. Use the two sets of checks independently.
-The [federal index](../../audit/ada-2010-parking.csv) gives PDF page
+The [chapter index](../../audit/ada-2010-chapters.csv) covers numbered headings
+and captions on DOJ PDF pages 41–256. The 1,297 locations span 118 distinct
+sections across chapters 1–10, including 1,020 subsection headings, 18 table
+captions and 140 figure captions. Counts include repeated labels. Page 106
+prints 241 twice. Entries preserve both occurrences. Numbered lists, individual
+exceptions in prose, front matter and the subject index remain outside this
+inventory. Regenerate with `python tools/ada_locators.py path/to/2010-design-standards.pdf`
+using PyMuPDF. It checks the source hash, section bookmarks and figure list.
+A lookup supplies a starting page for review, without inferring applicability,
+state equivalence or verification of a clause.
+
+The [federal parking index](../../audit/ada-2010-parking.csv) gives PDF page
 numbers for the [DOJ publication](https://www.ada.gov/assets/pdfs/2010-design-standards.pdf).
 The [Access Board guide](https://www.access-board.gov/ada/guides/chapter-5-parking/)
 explains mixed medical uses and resident parking.

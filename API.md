@@ -272,6 +272,12 @@ locators. For example, query
 to see separate width and door-motion topics. Selected NEC, OMSC, OPSC and ORSC locators include
 `printedPage`, `sha256`, `topic`, `rules` and `gap`. Their `scope` is
 `partial` for a related experimental check or `review` for unimplemented topics.
+For accessibility, use a numeric prefix such as `405.2`. The DOJ chapter
+index identifies each provision, figure and table separately by `kind`.
+A `marker` of `repeat` preserves another occurrence of a number. Some
+figure captions also distinguish numbered exceptions. The parking rows
+have additional topic and rule annotations. Federal applicability needs
+independent confirmation.
 For plumbing, `plumbingCrosswalk` compares the contents snapshot with the
 [change-summary index](audit/opsc-2026-change-pages.csv). Use a prefix such
 as `713.7` to find the page, numeric token color (`marker`), paired number
