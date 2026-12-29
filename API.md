@@ -1312,6 +1312,19 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | solarLoopFreezeStandard | 2023 ORSC | Solar freeze protection standard | determination |
 | solarLoopDrainBack | 2023 ORSC | Solar drain-back review | determination |
 | solarLoopFreezeValve | 2023 ORSC | Solar freeze valve review | determination |
+| solarReadyPanelSize | 2023 ORSC | Panel junction box minimum dimensions | determination |
+| solarReadyPanelMetal | 2023 ORSC | Panel junction box and cover materials | determination |
+| solarReadyDistance | 2023 ORSC | Panel junction box proximity | determination |
+| solarReadyRaceway | 2023 ORSC | Attic raceway construction and pull string | determination |
+| solarReadySize | 2023 ORSC | Solar raceway nominal size | determination |
+| solarReadyAtticAccess | 2023 ORSC | Attic solar termination access | determination |
+| solarReadyClearance | 2023 ORSC | Attic solar termination vertical clearance | determination |
+| solarReadyAtticSize | 2023 ORSC | Attic junction box minimum dimensions | determination |
+| solarReadyAtticMetal | 2023 ORSC | Covered metal attic junction box | determination |
+| solarReadyInsulation | 2023 ORSC | Attic junction box clearance above insulation | determination |
+| solarReadyMarking | 2023 ORSC | Attic solar box identification | determination |
+| solarReadyReservation | 2023 ORSC | Future solar dual-pole breaker reservation | determination |
+| solarReadyLabel | 2023 ORSC | Future solar breaker space identification | determination |
 | homeOutdoorSupport | 2023 ORSC | Support for independent outdoor ground-supported equipment | determination |
 | homeOutdoorAttachment | 2023 ORSC | Attachment required by the manufacturer | determination |
 | hpwhInstructions | 2025 OMSC | Heat pump water heater drain installation instructions | determination |

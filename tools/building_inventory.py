@@ -1150,6 +1150,13 @@ def inventory(request):
                             else "Verify Appendix C scope, test procedure, unresolved service pressure boundary and LP-gas alternatives."
                         ),
                     }
+                elif name == "BCD 23orsc-errata" and identifier == "R324.7.4":
+                    scope = "partial"
+                    topics[len(index)] = {
+                        "rules": ["solarReadyReservation", "solarReadyLabel"],
+                        "sha256": orsc_hash,
+                        "gap": "Check the corrected reservation and label alongside R324.7.2 eligibility and panel approval.",
+                    }
                 elif name == "BCD 23orsc-errata" and identifier.startswith("N"):
                     rules = {
                         "N1101.1": ["ductMeasures"],
@@ -1236,7 +1243,7 @@ def inventory(request):
             if rules:
                 found.add(key)
             gap = "Check the marked changes, later corrections and applicability against the integrated edition."
-            if rules and identifier.startswith(("M15", "M16", "M17", "M18", "M19", "M20", "M21", "M22", "M23", "R330.")):
+            if rules and identifier.startswith(("M15", "M16", "M17", "M18", "M19", "M20", "M21", "M22", "M23", "R324.7.", "R330.")):
                 gap = " ".join(dict.fromkeys(
                     check["next"] for check in checks if check["rule"] in rules
                 ))

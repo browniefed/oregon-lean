@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "sha256": "2dd4b677b4f6b39ef8bae94b5ca9e299695b10d3d520e5dbc7b773e4f6ef55fd",
+  "coverageConfirmed": true,
+  "solarReadyReviews": {
+    "0000000000000000000029": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-READY-0",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "group": "0000000000000000000047",
+      "panelBox": "0000000000000000000037",
+      "atticBox": "0000000000000000000045",
+      "groupConfirmed": true,
+      "dimensionErrorUm": 0
+    },
+    "0000000000000000000090": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-READY-1",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "group": "0000000000000000000108",
+      "panelBox": "0000000000000000000098",
+      "atticBox": "0000000000000000000106",
+      "groupConfirmed": true,
+      "dimensionErrorUm": 0
+    },
+    "0000000000000000000150": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-READY-2",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "group": "0000000000000000000168",
+      "panelBox": "0000000000000000000158",
+      "atticBox": "0000000000000000000166",
+      "groupConfirmed": true,
+      "dimensionErrorUm": 0
+    },
+    "0000000000000000000211": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-READY-3",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "group": "0000000000000000000229",
+      "panelBox": "0000000000000000000219",
+      "atticBox": "0000000000000000000227",
+      "groupConfirmed": true,
+      "dimensionErrorUm": 1000
+    }
+  }
+}

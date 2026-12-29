@@ -16,7 +16,7 @@ class SectionReview(unittest.TestCase):
     def test_book_totals(self):
         for sku, counts in {
             "5102L25": (436, 7, 18),
-            "5110L23": (274, 26, 193),
+            "5110L23": (274, 27, 206),
             "5130L25": (241, 10, 100),
             "5141L25": (506, 5, 27),
             "5145F26": (507, 3, 19),

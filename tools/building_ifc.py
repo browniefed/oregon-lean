@@ -5779,6 +5779,61 @@ INSPECTION_PROFILES = {
             ),
         ),
     ],
+    "solarReady": [
+        (
+            (
+                "IfcElectricDistributionBoard",
+            ),
+            "OregonSolarReady",
+            (
+                "solarReadyPanelSize",
+                "solarReadyPanelMetal",
+                "solarReadyDistance",
+                "solarReadyRaceway",
+                "solarReadySize",
+                "solarReadyAtticAccess",
+                "solarReadyClearance",
+                "solarReadyAtticSize",
+                "solarReadyAtticMetal",
+                "solarReadyInsulation",
+                "solarReadyMarking",
+                "solarReadyReservation",
+                "solarReadyLabel",
+            ),
+            (
+                "QualifyingNewDwelling",
+                "RenewableException",
+                "LowResourceApproved",
+                "InfeasibilityApproved",
+                "OtherException",
+                "MainService",
+                "DualPoleReserved",
+                "ReservationLabel",
+                "AtticRaceway",
+                "BoxMeasurementVerified",
+                "PanelMetalBox",
+                "PanelMetalCover",
+                "AxisVerified",
+                "NonflexibleMetal",
+                "PullString",
+                "ContinuousRun",
+                "Accessible",
+                "AtticMetalBox",
+                "AtticCovered",
+                "AtticMarked",
+            ),
+            (
+                "Basis",
+            ),
+            (
+                "OrientedRoofMm2",
+                "SeparationUm",
+                "TradeSizeUm",
+                "VerticalUm",
+                "AboveInsulationUm",
+            ),
+        ),
+    ],
     "outdoorSupport": [
         (
             ("IfcCondenser", "IfcUnitaryEquipment", "IfcChiller"),
@@ -7204,6 +7259,13 @@ def profile_records(entries, products, confirmed, key, surveyed_boxes=None):
                     from return_air_ifc import return_air
 
                 record.update(return_air(product, a, trace))
+            if key == "solarReady":
+                if __package__:
+                    from .solar_ready_ifc import solar_ready
+                else:
+                    from solar_ready_ifc import solar_ready
+
+                record.update(solar_ready(product, a, trace))
             if key == "solarLoop":
                 if __package__:
                     from .solar_loop_ifc import solar_loop

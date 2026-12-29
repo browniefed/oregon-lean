@@ -605,6 +605,19 @@ ADVICE = {
     "solarLoopFreezeStandard": "Correct the freeze protection design and renew the independent standards review.",
     "solarLoopDrainBack": "Correct the drain-back installation and verify the referenced subsection.",
     "solarLoopFreezeValve": "Correct the freeze protection valve arrangement and document its installation review.",
+    "solarReadyPanelSize": "Provide a square metal junction box meeting both dimensions and confirm its size.",
+    "solarReadyPanelMetal": "Provide the required metal box and metal cover.",
+    "solarReadyDistance": "Relocate the box within the allowed horizontal or vertical separation.",
+    "solarReadyRaceway": "Provide a continuous nonflexible metal route with a pull string.",
+    "solarReadySize": "Select a raceway with an adequate nominal size.",
+    "solarReadyAtticAccess": "Provide access to the attic termination and verify the approach.",
+    "solarReadyClearance": "Move the termination to a location with sufficient vertical clearance.",
+    "solarReadyAtticSize": "Provide an attic box meeting both minimum dimensions.",
+    "solarReadyAtticMetal": "Provide a metal box with a suitable cover at the attic endpoint.",
+    "solarReadyInsulation": "Raise the attic junction box above the finished insulation by the required distance.",
+    "solarReadyMarking": "Apply the prescribed attic solar marking and verify it on site.",
+    "solarReadyReservation": "Reserve sufficient space for a future dual-pole solar breaker.",
+    "solarReadyLabel": "Apply the corrected future solar label to the reserved breaker space.",
     "homeOutdoorSupport": "Provide a suitable foundation or pad. Verify grade clearance, support capacity and installation instructions.",
     "homeOutdoorAttachment": "Check the installed model and revision, then correct the support and fastening to match its installation instructions.",
     "hpwhInstructions": "Correct the drain installation against the instructions for the installed water heater.",
@@ -1684,6 +1697,19 @@ ISSUE = {
     "solarLoopFreezeStandard": "The freeze protection design failed its standards review.",
     "solarLoopDrainBack": "The drain-back installation failed its separate review.",
     "solarLoopFreezeValve": "The freeze protection valve installation failed its separate review.",
+    "solarReadyPanelSize": "The panel-side box is too small on at least one axis.",
+    "solarReadyPanelMetal": "The panel-side box or cover fails the material review.",
+    "solarReadyDistance": "The verified box separation exceeds the panel limit.",
+    "solarReadyRaceway": "The attic raceway fails a construction or continuity check.",
+    "solarReadySize": "The raceway trade size falls below the selected minimum.",
+    "solarReadyAtticAccess": "The attic termination failed its access review.",
+    "solarReadyClearance": "The attic termination lacks vertical clearance.",
+    "solarReadyAtticSize": "The attic box is too small on at least one axis.",
+    "solarReadyAtticMetal": "The attic box fails the material or cover review.",
+    "solarReadyInsulation": "The box is too close to the insulation.",
+    "solarReadyMarking": "The attic box lacks the required solar identification.",
+    "solarReadyReservation": "The main panel lacks the required breaker reservation.",
+    "solarReadyLabel": "The reserved solar breaker space lacks the required identification.",
     "homeOutdoorSupport": "The inspected outdoor equipment lacks a supporting foundation or pad.",
     "homeOutdoorAttachment": "The inspected installation lacks the required support or fastening.",
     "hpwhInstructions": "The general condensate installation differs from the reviewed instructions.",
@@ -2271,6 +2297,11 @@ def header(finding, item, sources):
         "outsideCheck": spec["excluded"],
         "source": sources[rule],
     }
+    if rule in ("solarReadyReservation", "solarReadyLabel") and "solarReady" in spec:
+        result["relatedCitation"] = "R324.7.4, 2023 ORSC issued errata"
+        result["relatedSource"] = (
+            "https://www.oregon.gov/bcd/codes-stand/Documents/23orsc-errata.pdf#page=1"
+        )
     if rule in ("commonVentPilot", "commonVentEntry") and "commonVent" in spec:
         result["relatedCitation"] = "M1804.3.2.1, item 4"
         result["relatedSource"] = sources[rule].split("#")[0] + "#page=175"
@@ -3359,6 +3390,9 @@ def explain(finding, item, sources, facts):
     elif "solarLoop" in spec:
         result["why"] = finding["reason"]
         result.update(spec["solarLoop"])
+    elif "solarReady" in spec:
+        result["why"] = finding["reason"]
+        result.update(spec["solarReady"])
     elif rule in ("homeOutdoorSupport", "homeOutdoorAttachment"):
         result["why"] = finding["reason"]
     elif rule in (

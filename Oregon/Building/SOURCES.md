@@ -1194,3 +1194,17 @@ The ICC 900/SRCC 300, M2301.2.6.1 and M2301.2.6.2 determinations require
 independent records. Verify the rest of M2301 in the integrated edition.
 M2302.1 directs photovoltaic work to R324 and the applicable electrical
 code. Keep those reviews separate from thermal loop findings.
+
+### Solar-ready sources
+
+Use [R324.7.2–4 on page 77 of the 2023 marked summary](https://www.oregon.gov/bcd/codes-stand/Documents/23orsc-summaryofamendments.pdf#page=77)
+with the [issued errata, page 1](https://www.oregon.gov/bcd/codes-stand/Documents/23orsc-errata.pdf#page=1).
+The [panel survey](README.md#solar-ready-main-panels-and-attic-raceways)
+checks a single dual-pole reservation and its identification. The
+duplicate reservation was struck. Verify the actual panel and junction
+box wording against the applicable edition. The reviewer must confirm
+any installed or pending renewable system exception, approved documentation
+of solar resource below 80 percent or approved infeasibility finding.
+The roof area threshold uses 600 square feet or the printed 55.74 square
+metres on the stated basis. Confirm definitions under R202, measurement
+references, eligibility and official determinations independently.

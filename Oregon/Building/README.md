@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 1085 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 1098 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and [IFC examples for each registered check](#ifc-examples-by-rule). | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -198,8 +198,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-192 stored models with 205 manifests and 120 generated models. Each of the
-1085 rules reaches at least one `conditionMet` or `conditionFailed`
+193 stored models with 206 manifests and 120 generated models. Each of the
+1098 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad`, `liftPowerOpening`, `accessAffected`,
 `accessElevatorRequired` and `osscAssemblyPrimary`. For these triggers,
@@ -6788,3 +6788,34 @@ This [amendment survey](SOURCES.md#solar-thermal-sources) covers one
 fluid-bearing collector at a time. Missing or ambiguous assignments
 cannot establish a deficiency or a pass. Use a separate review for
 potable service, other components and photovoltaic installations.
+
+### Solar-ready main panels and attic raceways
+
+The [IFC4 example](../../tools/fixtures/building/solar-ready.json)
+uses a dedicated IfcGroup with ObjectType SolarReady. Its only assignment
+contains an IfcElectricDistributionBoard DISTRIBUTIONBOARD and two
+IfcJunctionBox USERDEFINED occurrences with roles PanelBox and AtticBox.
+Confirm the three members with the manifest IDs and `groupConfirmed`.
+Additional group assignments, unsupported geometry and unresolved
+identities leave the survey incomplete.
+
+- Confirm the permit edition and qualifying new R-3 dwelling or townhouse.
+  Include the official's exception findings and the reviewed plan area
+  oriented from 90 to 270 degrees relative to true north in OrientedRoofMm2.
+  Document the treatment of boundary orientations. Use US or SI as
+  reviewed for the entire survey. The small-area exception is strict.
+- Use OregonSolarReady on the main panel. The adapter measures both box
+  faces from the local rectangular extrusion profiles. Give a conservative
+  `dimensionErrorUm` for all four dimensions. Confirm those faces represent
+  the relevant dimensions. Check the square panel box shape separately.
+- Record the verified horizontal or vertical separation, nominal raceway
+  size, vertical clearance and height above insulation in micrometres
+  with absolute errors. The example uses measured center spacing for
+  the separation. Confirm the measurement convention for the project.
+  Materials, access, continuity, markings and reservations need inspection.
+- The [corrected panel checks](SOURCES.md#solar-ready-sources) are
+  independent of the raceway path in Lean. Verify the label only after
+  confirming the reservation. The IFC adapter needs a complete group
+  even for panel checks. For a panel without the two modeled boxes, use
+  the reviewed JSON record directly. Roof terminations, the metal-clad
+  cable exception and alternate approved panels need separate review.
