@@ -236,6 +236,19 @@ ADVICE = {
     "ofcLoadDiagram": "Obtain approval and complete the required diagram submission or posting.",
     "ofcLoadPosting": "Provide visible load information for each intended layout near the designated doorway.",
     "ofcLoadSign": "Install and maintain a permanent legible sign with an approved design.",
+    "osscClaimTenantLoad": "Verify the building or tenant load and review assembly classification.",
+    "osscClaimRoomLoad": "Check the accessory room area alternative and verify the load.",
+    "osscClaimRoomArea": "Check the accessory room load alternative and verify the area.",
+    "osscClaimWorshipLoad": "Verify the room load and review separate occupancy treatment.",
+    "osscClaimKitchenBusiness": "Recheck the kitchen boundary and evaluate factory classification.",
+    "osscClaimLockupLoad": "Verify the combined holding cell load and review the lockup arrangement.",
+    "osscClaimEducationCount": "Verify simultaneous attendance and review the appropriate use group.",
+    "osscClaimWorshipEducation": "Review the load and classification of the religious education space.",
+    "osscClaimDayCareCount": "Check ages, schedule and enrollment and review the small facility provision.",
+    "osscClaimDayCareSmall": "Verify the child count and review educational occupancy requirements.",
+    "osscClaimKitchenFactory": "Recheck the kitchen boundary and evaluate business classification.",
+    "osscClaimBeverageModerate": "Verify alcohol content and review low hazard classification.",
+    "osscClaimBeverageLow": "Verify alcohol content and review moderate hazard classification.",
     "homeOutdoorSupport": "Provide a suitable foundation or pad. Verify grade clearance, support capacity and installation instructions.",
     "homeOutdoorAttachment": "Check the installed model and revision, then correct the support and fastening to match its installation instructions.",
     "hpwhInstructions": "Correct the drain installation against the instructions for the installed water heater.",
@@ -946,6 +959,19 @@ ISSUE = {
     "ofcLoadDiagram": "An official diagram condition remains unmet.",
     "ofcLoadPosting": "The assembly space lacks adequate load posting.",
     "ofcLoadSign": "A load sign design or maintenance condition failed.",
+    "osscClaimTenantLoad": "The occupant load is too high for the claimed small assembly building or tenant space classification.",
+    "osscClaimRoomLoad": "The accessory room exceeds the load limit for this ground.",
+    "osscClaimRoomArea": "The accessory room exceeds the area limit for this ground.",
+    "osscClaimWorshipLoad": "The occupant load is too high to treat the accessory religious room as part of the place of worship.",
+    "osscClaimKitchenBusiness": "The food processing or kitchen area is too large for the claimed business classification.",
+    "osscClaimLockupLoad": "The combined holding cell occupant load is too high for a lockup in a business building.",
+    "osscClaimEducationCount": "Too few persons use the space at one time to support the claimed educational classification.",
+    "osscClaimWorshipEducation": "The occupant load is too high for the claimed assembly classification of the religious educational room.",
+    "osscClaimDayCareCount": "Too few children receive care to support the claimed educational day care classification.",
+    "osscClaimDayCareSmall": "Too many children receive care to treat the facility as part of the primary occupancy.",
+    "osscClaimKitchenFactory": "The food processing or kitchen area is too small for the claimed moderate hazard factory classification.",
+    "osscClaimBeverageModerate": "The beverage alcohol content is too low for the claimed moderate hazard factory classification.",
+    "osscClaimBeverageLow": "The beverage alcohol content is too high for the claimed low hazard factory classification.",
     "homeOutdoorSupport": "The inspected outdoor equipment lacks a supporting foundation or pad.",
     "homeOutdoorAttachment": "The inspected installation lacks the required support or fastening.",
     "hpwhInstructions": "The general condensate installation differs from the reviewed instructions.",
@@ -2422,6 +2448,9 @@ def explain(finding, item, sources, facts):
     elif "occupantLoad" in spec:
         result["why"] = finding["reason"]
         result.update(spec["occupantLoad"])
+    elif "occupancy" in spec:
+        result["why"] = finding["reason"]
+        result.update(spec["occupancy"])
     elif rule in ("homeOutdoorSupport", "homeOutdoorAttachment"):
         result["why"] = finding["reason"]
     elif rule in (

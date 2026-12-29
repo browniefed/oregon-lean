@@ -863,6 +863,19 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | ofcLoadDiagram | 2025 OFC | Officially required increase diagram | determination |
 | ofcLoadPosting | 2025 OFC | Assembly load posting | determination |
 | ofcLoadSign | 2025 OFC | Assembly load sign quality | determination |
+| osscClaimTenantLoad | 2025 OSSC | Small assembly tenant occupant load | determination |
+| osscClaimRoomLoad | 2025 OSSC | Accessory assembly room occupant load | determination |
+| osscClaimRoomArea | 2025 OSSC | Accessory assembly room area | determination |
+| osscClaimWorshipLoad | 2025 OSSC | Accessory religious room occupant load | determination |
+| osscClaimKitchenBusiness | 2025 OSSC | Standalone kitchen area as business | determination |
+| osscClaimLockupLoad | 2025 OSSC | Lockup holding cell combined load | determination |
+| osscClaimEducationCount | 2025 OSSC | Educational use person count | determination |
+| osscClaimWorshipEducation | 2025 OSSC | Religious educational room occupant load | determination |
+| osscClaimDayCareCount | 2025 OSSC | Educational day care child count | determination |
+| osscClaimDayCareSmall | 2025 OSSC | Small day care child count | determination |
+| osscClaimKitchenFactory | 2025 OSSC | Standalone kitchen area as factory | determination |
+| osscClaimBeverageModerate | 2025 OSSC | Beverage alcohol content as moderate hazard | determination |
+| osscClaimBeverageLow | 2025 OSSC | Beverage alcohol content as low hazard | determination |
 | homeOutdoorSupport | 2023 ORSC | Support for independent outdoor ground-supported equipment | determination |
 | homeOutdoorAttachment | 2023 ORSC | Attachment required by the manufacturer | determination |
 | hpwhInstructions | 2025 OMSC | Heat pump water heater drain installation instructions | determination |

@@ -1,0 +1,13 @@
+identifier,page,printedPage,topic,rules,gap
+303.1.1,1,65,Building or tenant space,osscClaimTenantLoad,Verify the complete assembly use
+303.1.2(1),1,65,Accessory room load,osscClaimRoomLoad,Review the independent area alternative
+303.1.2(2),1,65,Accessory room area,osscClaimRoomArea,Review the independent load alternative
+303.1.4,1,65,Worship accessory,osscClaimWorshipLoad,Confirm the setting and separate occupancy scope
+304.1,3,67,Kitchen business claim,osscClaimKitchenBusiness,Exclude associated dining facilities
+304.5(4),3,67,Holding cells,osscClaimLockupLoad,Verify the statutory definition and remaining safety conditions
+305.1,3,67,Education,osscClaimEducationCount,Verify grade and actual simultaneous use
+305.1.1,3,67,Religious education,osscClaimWorshipEducation,Confirm accessory status
+305.2,3,67,Day care,osscClaimDayCareCount,Verify ages and duration and other classifications
+305.2.2,3,67,Small day care,osscClaimDayCareSmall,Verify primary occupancy and exceptions
+306.2,4,68,Factory criteria,osscClaimKitchenFactory osscClaimBeverageModerate,Review manufacturing use and hazards and confirm the measurement basis
+306.3,5,69,Low hazard beverage,osscClaimBeverageLow,Verify measurement basis and all other hazards

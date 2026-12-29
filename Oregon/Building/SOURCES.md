@@ -658,3 +658,17 @@ with the area bound without rounding a fractional population. Resolve
 special seating, mixed functions, approvals and outdoor use separately.
 The increased-load density cap applies only to a proposed increase. Check
 instructions about diagram submission and posting separately.
+
+### Structural use and occupancy sample
+
+The [2025 OSSC sample](https://shop.iccsafe.org/media/wysiwyg/material/5102L25-Sample.pdf)
+provides printed pages 65–70. The [selected locators](../../audit/ossc-2025-occupancy.csv)
+stop before the incomplete hazardous materials table. Check [BCD errata](https://www.oregon.gov/bcd/codes-stand/Documents/25ossc-errata.pdf)
+and verify the appropriate edition and all qualifying uses separately.
+
+For §§303–306 check accessory status, religious use, association with dining,
+educational grades, day care ages and hours, and special exclusions. Count
+all holding cells together under §304.5 item 4 and verify the statutory
+definition, smoke barrier, suppression and detection independently. Confirm
+the basis of alcohol content with the authority. Treat every number as one
+condition of the selected claim.

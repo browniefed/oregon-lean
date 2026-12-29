@@ -1374,6 +1374,12 @@ def inventory(request):
             index.append(("energy", name, r["provision"], "partial", int(page)))
     for area, name, filename, source_rule in [
         (
+            "structural",
+            "ICC 2025 Oregon Structural Specialty Code sample",
+            "ossc-2025-occupancy.csv",
+            "osscClaimTenantLoad",
+        ),
+        (
             "fire",
             "ICC 2025 Oregon Fire Code sample",
             "ofc-2025-sample.csv",

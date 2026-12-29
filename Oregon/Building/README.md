@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 716 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 729 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and [IFC examples for each registered check](#ifc-examples-by-rule). | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -187,8 +187,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-134 stored models with 147 manifests and 120 generated models. Each of the
-716 rules reaches at least one `conditionMet` or `conditionFailed`
+135 stored models with 148 manifests and 120 generated models. Each of the
+729 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad`, `liftPowerOpening`, `accessAffected`,
 `accessElevatorRequired` and `osscAssemblyPrimary`. For these triggers,
@@ -5364,3 +5364,21 @@ and for occupiable area when reviewing an increase. The latter record
 needs separate confirmation of other conditions at the higher load.
 Official diagram requirements, assembly postings and maintenance are
 inspection inputs. No sign text or private references are needed in notices.
+
+### Structural occupancy claims
+
+[Occupancy](Occupancy.lean) tests one quantitative condition for a use
+the reviewer identifies. The [example](../../tools/fixtures/building/occupancy.json)
+uses the same OccupancyArea boundary as the occupant load reader with an
+OregonOccupancy property set. Supply a `Claim` matching the selector
+suffix in lower camel case, for example `roomArea`. Confirm the use and
+scope, all nonnumeric predicates, the authority and the unit basis. Test
+alternative grounds independently. Failing either accessory assembly claim
+alone cannot rule out the other ground.
+
+Area comes from the model. Supply occupant load, simultaneous headcount
+or alcohol in hundredths of a percent as an integer reading with absolute
+error. Confirm the alcohol measurement basis separately. Round uncertainty
+outward, including any rounding of the reading. The reported bounds are
+inclusive at the precision of the integer unit. Review zero or ambiguous
+readings. No check assigns a final occupancy group.

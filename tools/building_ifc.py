@@ -3811,6 +3811,44 @@ INSPECTION_PROFILES = {
             (),
         ),
     ],
+    "occupancy": [
+        (
+            (
+                "IfcSpace",
+            ),
+            "OregonOccupancy",
+            (
+                "osscClaimTenantLoad",
+                "osscClaimRoomLoad",
+                "osscClaimRoomArea",
+                "osscClaimWorshipLoad",
+                "osscClaimKitchenBusiness",
+                "osscClaimLockupLoad",
+                "osscClaimEducationCount",
+                "osscClaimWorshipEducation",
+                "osscClaimDayCareCount",
+                "osscClaimDayCareSmall",
+                "osscClaimKitchenFactory",
+                "osscClaimBeverageModerate",
+                "osscClaimBeverageLow",
+            ),
+            (
+                "AuthorityConfirmed",
+                "UseConfirmed",
+                "AlternateOrException",
+                "AlcoholBasisConfirmed",
+            ),
+            (
+                "Claim",
+                "Basis",
+            ),
+            (
+                "OccupantLoad",
+                "Headcount",
+                "AlcoholBp",
+            ),
+        ),
+    ],
     "outdoorSupport": [
         (
             ("IfcCondenser", "IfcUnitaryEquipment", "IfcChiller"),
@@ -4920,6 +4958,18 @@ def profile_records(entries, products, confirmed, key):
                 else:
                     from occupancy_area_ifc import occupancy_area
 
+                record.update(occupancy_area(product, a, trace))
+            if key == "occupancy":
+                if __package__:
+                    from .occupancy_area_ifc import occupancy_area
+                else:
+                    from occupancy_area_ifc import occupancy_area
+
+                claim = record.get("claim")
+                require(isinstance(claim, str) and claim, "identify the occupancy claim")
+                rule = "osscClaim" + claim[0].upper() + claim[1:]
+                require(rule in rules and claim[0].islower(), "verify the occupancy claim")
+                rules = (rule,)
                 record.update(occupancy_area(product, a, trace))
             if key == "wiringSupport":
                 if __package__:
