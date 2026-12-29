@@ -28,3 +28,17 @@ by the rectangular reader. For positive real-export regression, set
 (SHA-256 `8647e24ea0c0e2f4188fad6222662c1004de55978f9a0d0e1190445e149dbd6c`).
 Run `python tools/test_duct_profile_ifc.py` to exercise all 594 ducts.
 The rectangular profile was verified for 434. Review the other 160 separately.
+
+### Faceted hollow duct
+
+```sh
+python tools/round_duct_ifc.py tools/fixtures/ifc-reference/Building-Hvac.ifc \
+  '38WbwIGD90nB_3T2BTU5Ed' 0
+```
+
+This example uses zero added survey error to isolate model precision.
+The mesh has twelve sides. It measures 200 mm across the outside corners
+and about 193.186 mm between opposite outside faces. The reader reports
+both measurements, the corresponding inside spans and the axial extent
+of this body. The nominal diameter, flow area of any intended circular
+section, total duct run and legal applicability require separate evidence.
