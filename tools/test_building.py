@@ -2797,15 +2797,18 @@ class Building(unittest.TestCase):
                 ("837-040-0140", 4),
             ],
         )
-        self.assertEqual(
+        self.assertCountEqual(
             [
-                r["page"]
+                (r["source"], r["page"])
                 for r in find("residential", "R110")
                 if r["identifier"] == "R110"
             ],
-            [14],
+            [("BCD 26orsc-ch01", 14), ("ORSC 2023 amendment summary", 13)],
         )
-        self.assertEqual([r["page"] for r in find("residential", "M1502.6")], [4])
+        self.assertCountEqual(
+            [(r["source"], r["page"]) for r in find("residential", "M1502.6")],
+            [("BCD 23orsc-errata", 4), ("ORSC 2023 amendment summary", 168)],
+        )
         self.assertFalse(find("residential", "R905.6"))
         self.assertEqual(find("fire", "306."), [])
 
