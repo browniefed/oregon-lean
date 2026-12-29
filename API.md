@@ -571,6 +571,16 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | envelopeCeiling26 | 2026 ORSC | Edge and field insulation for advanced ceiling framing | determination |
 | envelopePerimeter26 | 2026 ORSC | Slab perimeter coverage, extent and exterior insulation burial | determination |
 | envelopeHydronic26 | 2026 ORSC | Underside coverage and insulation beneath a hydronically heated slab | determination |
+| insulationAttic26 | 2026 ORSC | Above-ceiling application, venting, roof slope and headroom | determination |
+| insulationDepth26 | 2026 ORSC | Insulation depth markers or spray foam certification | determination |
+| insulationVent26 | 2026 ORSC | Insulation separation and protective sleeve at a qualifying chimney or vent | determination |
+| insulationRecess26 | 2026 ORSC | Contact rating and selected recessed lighting installation route | determination |
+| insulationBaffle26 | 2026 ORSC | Attic vent protection and insulation deflection | determination |
+| insulationBuried26 | 2026 ORSC | Below-grade exterior insulation protection and drainage | determination |
+| insulationHatch26 | 2026 ORSC | Hatch insulation relative to the verified ceiling requirement and horizontal sealing | determination |
+| insulationDam26 | 2026 ORSC | Permanent retention of loose fill at access points | determination |
+| insulationDoor26 | 2026 ORSC | Vertical access door U-factor against the verified exterior door requirement | determination |
+| insulationStair26 | 2026 ORSC | Pull-down stair thermal rating, framed area and perimeter seal | determination |
 | mdDuctListing | 2010 OMDISC | Underfloor HVAC duct product listing | determination |
 | mdDuctInsulation | 2010 OMDISC | Insulation rating of manufactured dwelling duct material | determination |
 | mdDuctVapor | 2010 OMDISC | Permeance rating of the duct vapor retarder | determination |

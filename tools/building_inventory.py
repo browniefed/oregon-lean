@@ -800,6 +800,16 @@ def inventory(request):
                 "Recheck the ORSC energy locators against the reviewed chapter"
             )
         energy_links = {
+            "N1104.2.1": ["insulationAttic26"],
+            "N1104.2.2": ["insulationDepth26"],
+            "N1104.2.5": ["insulationVent26", "insulationRecess26"],
+            "N1104.2.6": ["insulationBaffle26"],
+            "N1104.2.7": ["insulationBuried26"],
+            "N1104.2.8": ["insulationRecess26"],
+            "N1104.2.9.1": ["insulationHatch26"],
+            "N1104.2.9.1.1": ["insulationHatch26", "insulationDam26"],
+            "N1104.2.9.2": ["insulationDoor26"],
+            "N1104.2.9.3": ["insulationStair26"],
             "N1102.3(1)": ["envelopeAlteration26"],
             "N1104.4.1": ["envelopeLabel26"],
             "N1104.4.2": ["envelopeSolarium26"],

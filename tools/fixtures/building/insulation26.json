@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "sha256": "339df085fdd0060294b8125788f43fd8949e956541c8d3d6a064ee03c384f497",
+  "coverageConfirmed": true,
+  "insulationReviews": {
+    "0000000000000000001000": {
+      "recordRef": "PRIVATE-INS-1",
+      "source": "PRIVATE-INS",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "edition": "2026 ORSC"
+    },
+    "0000000000000000002000": {
+      "recordRef": "PRIVATE-INS-2",
+      "source": "PRIVATE-INS",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "edition": "2026 ORSC"
+    },
+    "0000000000000000003000": {
+      "recordRef": "PRIVATE-INS-3",
+      "source": "PRIVATE-INS",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "edition": "2026 ORSC"
+    },
+    "0000000000000000004000": {
+      "recordRef": "PRIVATE-INS-4",
+      "source": "PRIVATE-INS",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "edition": "2026 ORSC"
+    }
+  }
+}

@@ -4,6 +4,16 @@ import csv
 from pathlib import Path
 
 ADVICE = {
+    "insulationAttic26": "Review the application method and attic geometry and document a qualifying installation.",
+    "insulationDepth26": "Correct the marker layout and lettering or obtain the required installed foam certification.",
+    "insulationVent26": "Have a qualified installer restore the clearance and permanent noncombustible sleeve.",
+    "insulationRecess26": "Confirm the contact rating and correct the selected fixture or enclosure detail.",
+    "insulationBaffle26": "Provide durable rigid baffles and clear the ventilation paths.",
+    "insulationBuried26": "Review the wall assembly and correct the affected protection or drainage detail.",
+    "insulationHatch26": "Match the verified ceiling insulation requirement and complete horizontal hatch seals.",
+    "insulationDam26": "Install a permanent retainer to prevent spillage and preserve insulation depth.",
+    "insulationDoor26": "Select a door meeting the applicable exterior door rating.",
+    "insulationStair26": "Recheck the opening and use a suitably rated stair with a continuous perimeter seal.",
     "envelopeLabel26": "Provide the verified product label in the required position through inspection.",
     "envelopeSolarium26": "Obtain a consolidated label identifying every glazed surface.",
     "envelopeAlteration26": "Select lower transmittance units or document an applicable architectural exception for review.",
@@ -407,6 +417,16 @@ ADVICE = {
 # Written for a recipient who can consult the cited edition separately.
 # No interpolation of measurements, private reasons, limits or source excerpts.
 ISSUE = {
+    "insulationAttic26": "The attic survey identifies a venting, slope or headroom deficiency.",
+    "insulationDepth26": "The depth markers or foam certification fail a checked requirement.",
+    "insulationVent26": "The clearance or sleeve at an unlisted vent is inadequate.",
+    "insulationRecess26": "The fixture fails a rating, sealing or installation check.",
+    "insulationBaffle26": "A baffle or ventilation opening fails the inspection.",
+    "insulationBuried26": "Below-grade insulation has a material, extent, protection or drainage defect.",
+    "insulationHatch26": "The hatch insulation or weather stripping is inadequate.",
+    "insulationDam26": "A permanent loose-fill retainer is missing or inadequate.",
+    "insulationDoor26": "The access door transmittance exceeds the verified maximum.",
+    "insulationStair26": "The stair fails a thermal, opening area or weather stripping requirement.",
     "envelopeLabel26": "A required label is missing or fails a placement, content or retention check.",
     "envelopeSolarium26": "A solarium lacks a single complete glazing description.",
     "envelopeAlteration26": "The highest alteration window transmittance exceeds the confirmed limit.",
@@ -1547,6 +1567,20 @@ def explain(finding, item, sources, facts):
     ):
         result["why"] = failure_reason(rule, spec) if failed else finding["reason"]
         result.update(spec["envelopeOpenings"])
+    elif rule in (
+        "insulationAttic26",
+        "insulationDepth26",
+        "insulationVent26",
+        "insulationRecess26",
+        "insulationBaffle26",
+        "insulationBuried26",
+        "insulationHatch26",
+        "insulationDam26",
+        "insulationDoor26",
+        "insulationStair26",
+    ):
+        result["why"] = failure_reason(rule, spec) if failed else finding["reason"]
+        result.update(spec["insulation"])
     elif rule in (
         "mdDuctListing",
         "mdDuctInsulation",

@@ -7671,7 +7671,7 @@ class Building(unittest.TestCase):
             registry = [
                 row for row in csv.DictReader(f) if row["status"] == "experimental"
             ]
-        self.assertEqual(len(registry), 409)
+        self.assertEqual(len(registry), 419)
         self.assertEqual(set(ADVICE), {r["rule"] for r in registry})
         examples = [{"rule": row["rule"], "subject": "inventory"} for row in registry]
         result = query({"action": "building", "facts": examples})
@@ -8437,6 +8437,48 @@ class IFC(unittest.TestCase):
                         rule=rule,
                         envelopeOpeningsReview={**record, **updates},
                     ),
+                    state,
+                )
+            )
+        self.assertEqual(statuses([f for f, _ in cases]), [s for _, s in cases])
+
+    def test_ifc_insulation(self):
+        src = self.check_energy_records("insulation")
+        facts, _ = self.changed(src)
+        record = facts[0]["insulationReview"]
+        cases = []
+        for rule, updates, state in [
+            (
+                "insulationVent26",
+                {
+                    "unlistedVent": True,
+                    "lengthUnit": "mm",
+                    "ventGapMilli": {"value": 76000, "error": 1},
+                    "sleevePermanent": True,
+                    "sleeveNoncombustible": True,
+                },
+                REVIEW,
+            ),
+            (
+                "insulationVent26",
+                {"unlistedVent": True, "lengthUnit": "unknown"},
+                MISSING,
+            ),
+            ("insulationStair26", {"pullDownStair": False}, "inapplicable"),
+            (
+                "insulationDam26",
+                {"looseFill": True, "damInstalled": True, "damPermanent": None},
+                MISSING,
+            ),
+            (
+                "insulationHatch26",
+                {"accessHatch": True, "ceilingVerified": False},
+                REVIEW,
+            ),
+        ]:
+            cases.append(
+                (
+                    dict(facts[0], rule=rule, insulationReview={**record, **updates}),
                     state,
                 )
             )
