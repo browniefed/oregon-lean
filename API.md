@@ -963,6 +963,19 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | grayMarkDurability | 2026 OPSC | Commercial graywater marking quality | determination |
 | grayMarkIdentification | 2026 OPSC | Graywater piping identification | determination |
 | grayMarkInterval | 2026 OPSC | Graywater marking interval | determination |
+| grayWaterIsolation | 2026 OPSC | Graywater sources and potable separation | determination |
+| grayWaterListing | 2026 OPSC | Graywater system and component listing | determination |
+| grayWaterDischarge | 2026 OPSC | Graywater exterior discharge | determination |
+| grayWaterInstallation | 2026 OPSC | Graywater installation and identification | determination |
+| grayWaterTesting | 2026 OPSC | Graywater flow and leak testing | determination |
+| grayWaterAnchoring | 2026 OPSC | Holding tank restraint and inspection | determination |
+| grayWaterAccess | 2026 OPSC | Holding tank venting and inspection opening | determination |
+| grayWaterSignage | 2026 OPSC | Holding tank capacity and identification | determination |
+| grayWaterOverflow | 2026 OPSC | Holding tank overflow protection | determination |
+| grayWaterSize | 2026 OPSC | Holding tank overflow size | determination |
+| grayWaterConnections | 2026 OPSC | Holding tank connections and vent sizing | determination |
+| grayWaterMaterial | 2026 OPSC | Holding tank material and certification | determination |
+| grayWaterValves | 2026 OPSC | Graywater valve accessibility | determination |
 | homeOutdoorSupport | 2023 ORSC | Support for independent outdoor ground-supported equipment | determination |
 | homeOutdoorAttachment | 2023 ORSC | Attachment required by the manufacturer | determination |
 | hpwhInstructions | 2025 OMSC | Heat pump water heater drain installation instructions | determination |

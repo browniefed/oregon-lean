@@ -795,3 +795,11 @@ lists it as 08-02 under record 15. Record 14 concerns traffic signals.
 Use the October 2026 revision for this 2026 OPSC review. Page 3 items
 17–19 supply the marking checks. The model review covers repeated markings
 on straight pipes with explicit evidence of the identification method.
+
+The [holding tank checks](GrayWater.lean) refer to the same plumbing
+decision, page 2 for the scope and items 1–12 and page 3 for items 13–16.
+Verify listed equipment against the named standard editions or the
+accredited program. Obtain the installation documents, inspection and
+flow test records, discharge approvals where applicable and the vent
+sizing calculation under OPSC Table 703.2. The screen records the
+reviewer's determination on the calculation. It does not implement that table.

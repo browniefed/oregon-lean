@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "sha256": "6be2d78ccec65aeedc4ee1e218854ad9e77d57cb7a67e27ae5fd21d564a87c45",
+  "coverageConfirmed": true,
+  "grayWaterReviews": {
+    "0000000000000000000022": {
+      "edition": "2026 OPSC",
+      "recordRef": "PRIVATE-TANK-22",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "sizesConfirmed": true,
+      "errorUm": 0,
+      "inlet": "0000000000000000000082",
+      "overflow": "0000000000000000000087"
+    },
+    "0000000000000000000092": {
+      "edition": "2026 OPSC",
+      "recordRef": "PRIVATE-TANK-92",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "sizesConfirmed": true,
+      "errorUm": 0,
+      "inlet": "0000000000000000000152",
+      "overflow": "0000000000000000000157"
+    }
+  }
+}

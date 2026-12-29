@@ -4331,6 +4331,90 @@ INSPECTION_PROFILES = {
             (),
         ),
     ],
+    "grayWater": [
+        (
+            (
+                "IfcTank",
+            ),
+            "OregonGrayWater",
+            (
+                "grayWaterIsolation",
+                "grayWaterListing",
+                "grayWaterDischarge",
+                "grayWaterInstallation",
+                "grayWaterTesting",
+                "grayWaterAnchoring",
+                "grayWaterAccess",
+                "grayWaterSignage",
+                "grayWaterOverflow",
+                "grayWaterSize",
+                "grayWaterConnections",
+                "grayWaterMaterial",
+                "grayWaterValves",
+            ),
+            (
+                "SamChosen",
+                "SamConfirmed",
+                "AppealOrAlternate",
+                "ApartmentBuilding",
+                "ChildcareOrSchool",
+                "OtherCollectionOrDistribution",
+                "ApprovedSourcesOnly",
+                "IncludesToiletOrUrinalWaste",
+                "IncludesKitchenOrDishwasherWaste",
+                "IncludesOtherContaminatedWaste",
+                "DirectPotableConnection",
+                "OtherOpscRequirementsMet",
+                "ListedNsf350",
+                "ListedZ1324",
+                "ListedCsaB128",
+                "ListedAnsiProgram",
+                "StandardsEditionConfirmed",
+                "StandardSystemComponents",
+                "ComponentsOpscOrAnsiListed",
+                "DischargesOutsideStructure",
+                "DeqApproved",
+                "ComponentsManufacturerIdentified",
+                "InstallationMatchesManufacturer",
+                "InstallationMatchesListing",
+                "FlowTestPerformed",
+                "LinesAndComponentsWatertight",
+                "TankInstalledPerInstructions",
+                "TankInstalledPerListing",
+                "TankAnchoredAgainstOverturning",
+                "TankFilledToOverflowForInspection",
+                "TankSeamsAndJointsExposed",
+                "TankWatertightDuringInspection",
+                "TankVentedPerChapter9",
+                "LockingGasketedAccess",
+                "ApprovedEquivalentAccess",
+                "AccessAllowsInspectionAndCleaning",
+                "RatedCapacityMarked",
+                "NonpotableSignMarked",
+                "HasOverflowDrain",
+                "OverflowGravityDrain",
+                "BackwaterValveProtected",
+                "OverflowConnectedToBuildingDrainOrSewer",
+                "HasSepticTank",
+                "OverflowUpstreamOfSeptic",
+                "OverflowHasShutoffValve",
+                "VentSizedPerTable7032",
+                "UnionsOrEquivalentOnTankPiping",
+                "AlternateTankMaterial",
+                "TankSolidDurableMaterial",
+                "TankCorrosionDecayProtected",
+                "TankConstructionWatertight",
+                "TankMeetsRecognizedStandards",
+                "TankAnsiListed",
+                "AllValvesAccessible",
+            ),
+            (
+                "Occupancy",
+                "WaterUse",
+            ),
+            (),
+        ),
+    ],
     "outdoorSupport": [
         (
             ("IfcCondenser", "IfcUnitaryEquipment", "IfcChiller"),
@@ -5561,6 +5645,13 @@ def profile_records(entries, products, confirmed, key):
                     from gray_mark_ifc import gray_mark
 
                 record.update(gray_mark(product, a, trace))
+            if key == "grayWater":
+                if __package__:
+                    from .gray_water_ifc import gray_water
+                else:
+                    from gray_water_ifc import gray_water
+
+                record.update(gray_water(product, a, trace))
             if key == "wiringSupport":
                 if __package__:
                     from .wiring_support_ifc import supports

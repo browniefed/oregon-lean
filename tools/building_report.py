@@ -322,6 +322,19 @@ ADVICE = {
     "grayMarkDurability": "Renew indistinct or temporary markings so they remain recognizable.",
     "grayMarkIdentification": "Verify pipe color, continuous tape, paint, the prescribed legend or an equivalent international symbol.",
     "grayMarkInterval": "Add markings along the run and verify the longest remaining gap.",
+    "grayWaterIsolation": "Trace each collection source and isolate the potable system.",
+    "grayWaterListing": "Reconcile the system certification and each component approval with the permit record.",
+    "grayWaterDischarge": "Keep the discharge inside the served structure or document environmental approval.",
+    "grayWaterInstallation": "Identify each manufacturer and reconcile equipment and installation with its listing.",
+    "grayWaterTesting": "Verify delivery at the point of use, correct leakage and repeat the flow test.",
+    "grayWaterAnchoring": "Verify restraint, installation details, tank fill and joint exposure for a leak inspection.",
+    "grayWaterAccess": "Verify venting and a secure access opening suitable for inspection and cleaning.",
+    "grayWaterSignage": "Verify permanent capacity information and the required nonpotable identification.",
+    "grayWaterOverflow": "Check gravity routing, drainage connection, backflow protection and valve arrangement.",
+    "grayWaterSize": "Compare the nominal sizes and resize an undersized overflow.",
+    "grayWaterConnections": "Verify the fixture unit calculation and disconnect fittings at every tank connection.",
+    "grayWaterMaterial": "Verify durability, water tightness, protection and certification or obtain review of alternate material.",
+    "grayWaterValves": "Restore access to every valve and confirm the complete inventory.",
     "homeOutdoorSupport": "Provide a suitable foundation or pad. Verify grade clearance, support capacity and installation instructions.",
     "homeOutdoorAttachment": "Check the installed model and revision, then correct the support and fastening to match its installation instructions.",
     "hpwhInstructions": "Correct the drain installation against the instructions for the installed water heater.",
@@ -1118,6 +1131,19 @@ ISSUE = {
     "grayMarkDurability": "The inspected pipe markings lack durability or clarity.",
     "grayMarkIdentification": "The pipe lacks a qualifying identification method.",
     "grayMarkInterval": "A measured gap between markings exceeds the limit.",
+    "grayWaterIsolation": "The survey identifies an excluded source or a direct potable connection.",
+    "grayWaterListing": "The system or component records identify a listing or code deficiency.",
+    "grayWaterDischarge": "The exterior discharge lacks the required environmental approval.",
+    "grayWaterInstallation": "The installed components cannot be reconciled with identification or installation requirements.",
+    "grayWaterTesting": "The reviewed system lacks the required flow test or leaks.",
+    "grayWaterAnchoring": "Tank installation, restraint or inspection conditions are deficient.",
+    "grayWaterAccess": "Venting or service access is inadequate.",
+    "grayWaterSignage": "The tank lacks a required permanent marking.",
+    "grayWaterOverflow": "The overflow path or its protection is deficient.",
+    "grayWaterSize": "The overflow is smaller than the inlet.",
+    "grayWaterConnections": "The vent sizing or connection fittings are deficient.",
+    "grayWaterMaterial": "The tank material or certification record identifies a deficiency.",
+    "grayWaterValves": "At least one valve is inaccessible.",
     "homeOutdoorSupport": "The inspected outdoor equipment lacks a supporting foundation or pad.",
     "homeOutdoorAttachment": "The inspected installation lacks the required support or fastening.",
     "hpwhInstructions": "The general condensate installation differs from the reviewed instructions.",
@@ -2636,6 +2662,9 @@ def explain(finding, item, sources, facts):
     elif "grayMark" in spec:
         result["why"] = finding["reason"]
         result.update(spec["grayMark"])
+    elif "grayWater" in spec:
+        result["why"] = finding["reason"]
+        result.update(spec["grayWater"])
     elif rule in ("homeOutdoorSupport", "homeOutdoorAttachment"):
         result["why"] = finding["reason"]
     elif rule in (

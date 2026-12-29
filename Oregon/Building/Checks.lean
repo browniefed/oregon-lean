@@ -87,6 +87,7 @@ import Oregon.Building.CommercialAAV
 import Oregon.Building.HomeAAV
 import Oregon.Building.SmartStat
 import Oregon.Building.GrayMark
+import Oregon.Building.GrayWater
 import Oregon.Building.OutdoorSupport
 import Oregon.Building.HeatPumpDrain
 import Oregon.Building.RooftopReplacement
@@ -261,6 +262,10 @@ inductive Rule where
   | homeAAVStandards
   | thermostat23Smart
   | grayMarkDurability | grayMarkIdentification | grayMarkInterval
+  | grayWaterIsolation | grayWaterListing | grayWaterDischarge | grayWaterInstallation
+  | grayWaterTesting | grayWaterAnchoring | grayWaterAccess | grayWaterSignage
+  | grayWaterOverflow | grayWaterSize | grayWaterConnections | grayWaterMaterial
+  | grayWaterValves
   | homeOutdoorSupport | homeOutdoorAttachment
   | hpwhInstructions | hpwhDisposal | hpwhFreeze | hpwhOutlet | hpwhCold
   | rtuWeight | rtuDimensions | rtuSupport | rtuPosition | rtuCurb | rtuDocuments
@@ -1996,6 +2001,45 @@ def spec : Rule → Spec
   | .grayMarkInterval => ⟨"2026 OPSC", "SAM 08-02 / 08-04 item 19",
     "Graywater marking interval",
     "One marked pipe run in an eligible graywater installation. Confirm the system scope, actual identification and complete end coverage separately.", "determination", 1, false⟩
+  | .grayWaterIsolation => ⟨"2026 OPSC", "SAM 08-02 / 08-04 scope",
+    "Graywater sources and potable separation",
+    "Single graywater holding tank with reviewed system evidence. Confirm occupancy and flushing use. Alternate materials and collection or distribution systems require review.", "determination", 1, false⟩
+  | .grayWaterListing => ⟨"2026 OPSC", "SAM 08-02 / 08-04 items 1–3",
+    "Graywater system and component listing",
+    "Single graywater holding tank with reviewed system evidence. Confirm occupancy and flushing use. Alternate materials and collection or distribution systems require review.", "determination", 1, false⟩
+  | .grayWaterDischarge => ⟨"2026 OPSC", "SAM 08-02 / 08-04 item 4",
+    "Graywater exterior discharge",
+    "Single graywater holding tank with reviewed system evidence. Confirm occupancy and flushing use. Alternate materials and collection or distribution systems require review.", "determination", 1, false⟩
+  | .grayWaterInstallation => ⟨"2026 OPSC", "SAM 08-02 / 08-04 items 5–6",
+    "Graywater installation and identification",
+    "Single graywater holding tank with reviewed system evidence. Confirm occupancy and flushing use. Alternate materials and collection or distribution systems require review.", "determination", 1, false⟩
+  | .grayWaterTesting => ⟨"2026 OPSC", "SAM 08-02 / 08-04 item 7",
+    "Graywater flow and leak testing",
+    "Single graywater holding tank with reviewed system evidence. Confirm occupancy and flushing use. Alternate materials and collection or distribution systems require review.", "determination", 1, false⟩
+  | .grayWaterAnchoring => ⟨"2026 OPSC", "SAM 08-02 / 08-04 item 8",
+    "Holding tank restraint and inspection",
+    "Single graywater holding tank with reviewed system evidence. Confirm occupancy and flushing use. Alternate materials and collection or distribution systems require review.", "determination", 1, false⟩
+  | .grayWaterAccess => ⟨"2026 OPSC", "SAM 08-02 / 08-04 item 9",
+    "Holding tank venting and inspection opening",
+    "Single graywater holding tank with reviewed system evidence. Confirm occupancy and flushing use. Alternate materials and collection or distribution systems require review.", "determination", 1, false⟩
+  | .grayWaterSignage => ⟨"2026 OPSC", "SAM 08-02 / 08-04 item 10",
+    "Holding tank capacity and identification",
+    "Single graywater holding tank with reviewed system evidence. Confirm occupancy and flushing use. Alternate materials and collection or distribution systems require review.", "determination", 1, false⟩
+  | .grayWaterOverflow => ⟨"2026 OPSC", "SAM 08-02 / 08-04 item 11",
+    "Holding tank overflow protection",
+    "Single graywater holding tank with reviewed system evidence. Confirm occupancy and flushing use. Alternate materials and collection or distribution systems require review.", "determination", 1, false⟩
+  | .grayWaterSize => ⟨"2026 OPSC", "SAM 08-02 / 08-04 item 12",
+    "Holding tank overflow size",
+    "Single graywater holding tank with reviewed system evidence. Confirm occupancy and flushing use. Alternate materials and collection or distribution systems require review.", "determination", 1, false⟩
+  | .grayWaterConnections => ⟨"2026 OPSC", "SAM 08-02 / 08-04 item 12",
+    "Holding tank connections and vent sizing",
+    "Single graywater holding tank with reviewed system evidence. Confirm occupancy and flushing use. Alternate materials and collection or distribution systems require review.", "determination", 1, false⟩
+  | .grayWaterMaterial => ⟨"2026 OPSC", "SAM 08-02 / 08-04 items 13–14",
+    "Holding tank material and certification",
+    "Single graywater holding tank with reviewed system evidence. Confirm occupancy and flushing use. Alternate materials and collection or distribution systems require review.", "determination", 1, false⟩
+  | .grayWaterValves => ⟨"2026 OPSC", "SAM 08-02 / 08-04 item 15",
+    "Graywater valve accessibility",
+    "Single graywater holding tank with reviewed system evidence. Confirm occupancy and flushing use. Alternate materials and collection or distribution systems require review.", "determination", 1, false⟩
   | .homeOutdoorSupport => ⟨"2023 ORSC", "BCD interpretation 25-02 answer 1",
     "Foundation or pad for independent outdoor ground-supported mechanical equipment",
     "Verify the support design, grade clearance, permit edition and structural loads separately.", "determination", 1, false⟩
@@ -2916,6 +2960,7 @@ structure Facts where
   homeAAVReview : Option HomeAAV.Record := none
   smartStatReview : Option SmartStat.Record := none
   grayMarkReview : Option GrayMark.Record := none
+  grayWaterReview : Option GrayWater.Record := none
   outdoorSupportReview : Option OutdoorSupport.Record := none
   heatPumpDrainReview : Option HeatPumpDrain.Record := none
   rooftopReplacementReview : Option RooftopReplacement.Record := none
@@ -4201,6 +4246,22 @@ def Rule.grayMarkKind : Rule → Option GrayMark.Check
   | .grayMarkInterval => some .interval
   | _ => none
 
+def Rule.grayWaterKind : Rule → Option GrayWater.Check
+  | .grayWaterIsolation => some .isolation
+  | .grayWaterListing => some .listing
+  | .grayWaterDischarge => some .discharge
+  | .grayWaterInstallation => some .installation
+  | .grayWaterTesting => some .testing
+  | .grayWaterAnchoring => some .anchoring
+  | .grayWaterAccess => some .access
+  | .grayWaterSignage => some .signage
+  | .grayWaterOverflow => some .overflow
+  | .grayWaterSize => some .size
+  | .grayWaterConnections => some .connections
+  | .grayWaterMaterial => some .material
+  | .grayWaterValves => some .valves
+  | _ => none
+
 def Rule.outdoorSupportKind : Rule → Option OutdoorSupport.Check
   | .homeOutdoorSupport => some .support
   | .homeOutdoorAttachment => some .attachment
@@ -4345,6 +4406,9 @@ def smartStatResult (f : Facts) : Option Equipment.Finding := do
 
 def grayMarkResult (f : Facts) : Option Equipment.Finding := do
   GrayMark.evaluate (← f.rule.grayMarkKind) (← f.grayMarkReview)
+
+def grayWaterResult (f : Facts) : Option Equipment.Finding := do
+  GrayWater.evaluate (← f.rule.grayWaterKind) (← f.grayWaterReview)
 
 def outdoorSupportResult (f : Facts) : Option Equipment.Finding := do
   OutdoorSupport.evaluate (← f.rule.outdoorSupportKind) (← f.outdoorSupportReview)
@@ -4524,6 +4588,10 @@ def smartStatFacts (f : Facts) : Facts :=
 def grayMarkFacts (f : Facts) : Facts :=
   if f.rule.grayMarkKind.isNone then f
   else { f with measured := (grayMarkResult f).bind Equipment.Finding.value, uncertainty := some 0 }
+
+def grayWaterFacts (f : Facts) : Facts :=
+  if f.rule.grayWaterKind.isNone then f
+  else { f with measured := (grayWaterResult f).bind Equipment.Finding.value, uncertainty := some 0 }
 
 def outdoorSupportFacts (f : Facts) : Facts :=
   if f.rule.outdoorSupportKind.isNone then f
@@ -6840,6 +6908,19 @@ def grayMarkStop (f : Facts) : Option (Stop × String) := Id.run do
       return some (.review, "Use the determination derived from the gray mark evidence.")
     return none
 
+def grayWaterStop (f : Facts) : Option (Stop × String) := Id.run do
+  if f.rule.grayWaterKind.isNone then return none
+  if f.coverageConfirmed != some true then
+    return some (.missing, "Verify the complete gray water survey.")
+  match grayWaterResult f with
+  | none => return some (.missing, "Complete the gray water record for this check.")
+  | some (.outside reason) => return some (.outside, reason)
+  | some (.review reason) => return some (.review, reason)
+  | some result =>
+    if result.value != f.measured || f.uncertainty != some 0 then
+      return some (.review, "Use the determination derived from the gray water evidence.")
+    return none
+
 def outdoorSupportStop (f : Facts) : Option (Stop × String) := Id.run do
   if f.rule.outdoorSupportKind.isNone then return none
   if f.coverageConfirmed != some true then
@@ -7560,7 +7641,7 @@ private def disciplineGuards : List (Facts → Option (Stop × String)) := [
   exhaustFanStop, houseAirStop, wiringSupportStop, egressVolumeStop,
   egressWidthStop, occupantLoadStop, occupancyStop, egressProjectionStop,
   simpleEnergyStop, simpleHvacStop, simpleLightingStop, roomLightingStop,
-  exteriorLightingStop, dryerLouverStop, stallHeadStop, serviceBarrierStop, commercialAAVStop, homeAAVStop, smartStatStop, grayMarkStop, outdoorSupportStop, heatPumpDrainStop,
+  exteriorLightingStop, dryerLouverStop, stallHeadStop, serviceBarrierStop, commercialAAVStop, homeAAVStop, smartStatStop, grayMarkStop, grayWaterStop, outdoorSupportStop, heatPumpDrainStop,
   rooftopReplacementStop, thermalProductStop, plumbingSafetyStop, receptacleStop,
   legacyWiringStop, manufacturedDuctStop, homeLightStop, heatMeasureStop,
   showerStop, energyFormStop, energyProjectStop, lightingStop,
@@ -7777,6 +7858,7 @@ def report (facts : Array Facts) : Except String Json := do
     let f := homeAAVFacts f
     let f := smartStatFacts f
     let f := grayMarkFacts f
+    let f := grayWaterFacts f
     let f := outdoorSupportFacts f
     let f := heatPumpDrainFacts f
     let f := rooftopReplacementFacts f
@@ -7933,6 +8015,8 @@ def report (facts : Array Facts) : Except String Json := do
       ((smartStatResult f).map Equipment.Finding.reason).getD reason
     else if f.rule.grayMarkKind.isSome && (status == conditionMet || status == conditionFailed) then
       ((grayMarkResult f).map Equipment.Finding.reason).getD reason
+    else if f.rule.grayWaterKind.isSome && (status == conditionMet || status == conditionFailed) then
+      ((grayWaterResult f).map Equipment.Finding.reason).getD reason
     else if f.rule.outdoorSupportKind.isSome && (status == conditionMet || status == conditionFailed) then
       ((outdoorSupportResult f).map Equipment.Finding.reason).getD reason
     else if f.rule.heatPumpDrainKind.isSome && (status == conditionMet || status == conditionFailed) then
@@ -7989,7 +8073,7 @@ def report (facts : Array Facts) : Except String Json := do
     let hideSurvey := (f.rule.boilerCheck || f.rule == Rule.elevatorPath || f.rule == Rule.elevatorAccess ||
       f.rule == Rule.elevatorDrains || f.rule.pipeCheck || f.rule.accessBase == Rule.applianceService || f.rule.elevation ||
       f.rule.pitCheck || f.rule.guardCheck || f.rule.hydrogenCheck || f.rule.recordCheck ||
-      f.rule.refrigerantKind.isSome || f.rule.ductKind.isSome || f.rule.residentialFanKind.isSome || f.rule.climateKind.isSome || f.rule.splitKind.isSome || f.rule.pipeInsulationKind.isSome || f.rule.rampKind.isSome || f.rule.elevatorPitKind.isSome || f.rule.adaDoorKind.isSome || f.rule.fixtureSettingKind.isSome || f.rule.liftDisconnectKind.isSome || f.rule.liftPowerKind.isSome || f.rule.energyRatingKind.isSome || f.rule.fenestrationKind.isSome || f.rule.supplementalHeatKind.isSome || f.rule.airBarrierKind.isSome || f.rule.simulationKind.isSome || f.rule.envelopeOpeningsKind.isSome || f.rule.insulationKind.isSome || f.rule.fixtureEfficiencyKind.isSome || f.rule.roomAccessoryKind.isSome || f.rule.accessibleToiletKind.isSome || f.rule.accessibleBasinKind.isSome || f.rule.accessibleUrinalKind.isSome || f.rule.accessibleShowerKind.isSome || f.rule.r3ExpansionKind.isSome || f.rule.accessScopeKind.isSome || f.rule.structuralErrataKind.isSome || f.rule.alternativeApprovalKind.isSome || f.rule.tanklessKind.isSome || f.rule.wetVentKind.isSome || f.rule.vesselKind.isSome || f.rule.fireAlarmKind.isSome || f.rule.faultCurrentKind.isSome || f.rule.measurePackageKind.isSome || f.rule.zoneControlKind.isSome || f.rule.energySummaryKind.isSome || f.rule.fireTurnKind.isSome || f.rule.doorDefaultKind.isSome || f.rule.aerialKind.isSome || f.rule.parkServiceKind.isSome || f.rule.parkWalkKind.isSome || f.rule.parkLightingKind.isSome || f.rule.parkLotKind.isSome || f.rule.accessTravelKind.isSome || f.rule.parkPlayKind.isSome || f.rule.parkExtentKind.isSome || f.rule.accessAlternateKind.isSome || f.rule.parkingSignKind.isSome || f.rule.exhaustFanKind.isSome || f.rule.houseAirKind.isSome || f.rule.wiringSupportKind.isSome || f.rule.egressVolumeKind.isSome || f.rule.egressWidthKind.isSome || f.rule.occupantLoadKind.isSome || f.rule.occupancyKind.isSome || f.rule.egressProjectionKind.isSome || f.rule.simpleEnergyKind.isSome || f.rule.simpleHvacKind.isSome || f.rule.simpleLightingKind.isSome || f.rule.roomLightingKind.isSome || f.rule.exteriorLightingKind.isSome || f.rule.dryerLouverKind.isSome || f.rule.stallHeadKind.isSome || f.rule.serviceBarrierKind.isSome || f.rule.commercialAAVKind.isSome || f.rule.homeAAVKind.isSome || f.rule.smartStatKind.isSome || f.rule.grayMarkKind.isSome || f.rule.outdoorSupportKind.isSome || f.rule.heatPumpDrainKind.isSome || f.rule.rooftopReplacementKind.isSome || f.rule.thermalProductKind.isSome || f.rule.plumbingSafetyKind.isSome || f.rule.receptacleKind.isSome || f.rule.legacyWiringKind.isSome || f.rule.manufacturedDuctKind.isSome || f.rule.homeLightKind.isSome || f.rule.heatMeasureKind.isSome || f.rule.showerKind.isSome || f.rule.energyFormKind.isSome || f.rule.energyProjectKind.isSome || f.rule.lightingKind.isSome || f.rule.energySystemKind.isSome || f.rule.energyHVACKind.isSome || f.rule.garageKind.isSome || f.rule.repairCheck || f.rule.interfaceKind.isSome || f.rule.serviceAccess || f.rule.installationCheck || f.rule.locationCheck || f.rule.structureCheck || f.rule.equipmentCheck || f.rule.exitDevice || f.rule.lightRecord || f.rule.adaBay || f.rule.adaCountCheck) && (gate f).isSome
+      f.rule.refrigerantKind.isSome || f.rule.ductKind.isSome || f.rule.residentialFanKind.isSome || f.rule.climateKind.isSome || f.rule.splitKind.isSome || f.rule.pipeInsulationKind.isSome || f.rule.rampKind.isSome || f.rule.elevatorPitKind.isSome || f.rule.adaDoorKind.isSome || f.rule.fixtureSettingKind.isSome || f.rule.liftDisconnectKind.isSome || f.rule.liftPowerKind.isSome || f.rule.energyRatingKind.isSome || f.rule.fenestrationKind.isSome || f.rule.supplementalHeatKind.isSome || f.rule.airBarrierKind.isSome || f.rule.simulationKind.isSome || f.rule.envelopeOpeningsKind.isSome || f.rule.insulationKind.isSome || f.rule.fixtureEfficiencyKind.isSome || f.rule.roomAccessoryKind.isSome || f.rule.accessibleToiletKind.isSome || f.rule.accessibleBasinKind.isSome || f.rule.accessibleUrinalKind.isSome || f.rule.accessibleShowerKind.isSome || f.rule.r3ExpansionKind.isSome || f.rule.accessScopeKind.isSome || f.rule.structuralErrataKind.isSome || f.rule.alternativeApprovalKind.isSome || f.rule.tanklessKind.isSome || f.rule.wetVentKind.isSome || f.rule.vesselKind.isSome || f.rule.fireAlarmKind.isSome || f.rule.faultCurrentKind.isSome || f.rule.measurePackageKind.isSome || f.rule.zoneControlKind.isSome || f.rule.energySummaryKind.isSome || f.rule.fireTurnKind.isSome || f.rule.doorDefaultKind.isSome || f.rule.aerialKind.isSome || f.rule.parkServiceKind.isSome || f.rule.parkWalkKind.isSome || f.rule.parkLightingKind.isSome || f.rule.parkLotKind.isSome || f.rule.accessTravelKind.isSome || f.rule.parkPlayKind.isSome || f.rule.parkExtentKind.isSome || f.rule.accessAlternateKind.isSome || f.rule.parkingSignKind.isSome || f.rule.exhaustFanKind.isSome || f.rule.houseAirKind.isSome || f.rule.wiringSupportKind.isSome || f.rule.egressVolumeKind.isSome || f.rule.egressWidthKind.isSome || f.rule.occupantLoadKind.isSome || f.rule.occupancyKind.isSome || f.rule.egressProjectionKind.isSome || f.rule.simpleEnergyKind.isSome || f.rule.simpleHvacKind.isSome || f.rule.simpleLightingKind.isSome || f.rule.roomLightingKind.isSome || f.rule.exteriorLightingKind.isSome || f.rule.dryerLouverKind.isSome || f.rule.stallHeadKind.isSome || f.rule.serviceBarrierKind.isSome || f.rule.commercialAAVKind.isSome || f.rule.homeAAVKind.isSome || f.rule.smartStatKind.isSome || f.rule.grayMarkKind.isSome || f.rule.grayWaterKind.isSome || f.rule.outdoorSupportKind.isSome || f.rule.heatPumpDrainKind.isSome || f.rule.rooftopReplacementKind.isSome || f.rule.thermalProductKind.isSome || f.rule.plumbingSafetyKind.isSome || f.rule.receptacleKind.isSome || f.rule.legacyWiringKind.isSome || f.rule.manufacturedDuctKind.isSome || f.rule.homeLightKind.isSome || f.rule.heatMeasureKind.isSome || f.rule.showerKind.isSome || f.rule.energyFormKind.isSome || f.rule.energyProjectKind.isSome || f.rule.lightingKind.isSome || f.rule.energySystemKind.isSome || f.rule.energyHVACKind.isSome || f.rule.garageKind.isSome || f.rule.repairCheck || f.rule.interfaceKind.isSome || f.rule.serviceAccess || f.rule.installationCheck || f.rule.locationCheck || f.rule.structureCheck || f.rule.equipmentCheck || f.rule.exitDevice || f.rule.lightRecord || f.rule.adaBay || f.rule.adaCountCheck) && (gate f).isSome
     let metadata := if hideSurvey || ((f.rule.protection || f.rule.loftCheck || f.rule.pdxFire || f.rule.grade || f.rule == Rule.escapeOpenings) && (gate f).isSome) ||
         (cleanoutStop f).isSome || (f.rule.limited && (specialSpaceStop f).isSome) ||
         (f.rule == Rule.dedicatedHeight && (dedicatedStop f).isSome) ||
@@ -8266,6 +8350,12 @@ def report (facts : Array Facts) : Except String Json := do
       | some k, some r =>
         if status == conditionMet || status == conditionFailed then
           metadata.setObjVal! "grayMark" (GrayMark.metrics k r)
+        else metadata
+      | _, _ => metadata
+    let metadata := match f.rule.grayWaterKind, f.grayWaterReview with
+      | some k, some r =>
+        if status == conditionMet || status == conditionFailed then
+          metadata.setObjVal! "grayWater" (GrayWater.metrics k r)
         else metadata
       | _, _ => metadata
     let metadata := match f.rule.refrigerantKind, f.refrigerantReview with

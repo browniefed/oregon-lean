@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 802 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 815 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and [IFC examples for each registered check](#ifc-examples-by-rule). | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -198,8 +198,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-149 stored models with 162 manifests and 120 generated models. Each of the
-802 rules reaches at least one `conditionMet` or `conditionFailed`
+150 stored models with 163 manifests and 120 generated models. Each of the
+815 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad`, `liftPowerOpening`, `accessAffected`,
 `accessElevatorRequired` and `osscAssemblyPrimary`. For these triggers,
@@ -5760,3 +5760,29 @@ endpoints. This endpoint convention establishes the survey extent.
 It imposes no additional marking rule. Provide `errorUm` per station
 and confirm `marksConfirmed`. The largest gap controls the result.
 Unsupported geometry, incomplete runs and missing evidence require review.
+
+### Graywater holding tanks and system inspections
+
+[GrayWater](GrayWater.lean) uses one record per holding tank. Review
+the entire system and repeat for every tank. Confirm residential or
+commercial occupancy, the exclusions for apartments and specified
+commercial uses, and toilet or urinal flushing service. Route alternate
+materials and other collection or distribution arrangements to review.
+These checks cannot authorize water reuse or establish other OPSC duties.
+
+In the [example](../../tools/fixtures/building/gray-water.json),
+`grayWaterReviews` identifies a USERDEFINED IfcTank with ObjectType
+GrayWaterHoldingTank. Name the tank-to-pipe IfcRelConnectsElements
+GrayWaterInlet and GrayWaterOverflow. Match each IfcPipeSegment GlobalId
+to `inlet` and `overflow`. Supply the occurrence property
+Pset_PipeSegmentTypeCommon.NominalDiameter with explicit metre or
+millimetre units. Confirm these are nominal designations with
+`sizesConfirmed` and supply `errorUm` per size. A confirmed whole
+millimetre designation can support equality. Outside diameter is not
+a substitute. Multiple inlets or overflow branches need separate review.
+
+OregonGrayWater holds independent evidence of source isolation, listings,
+component approvals, discharge, testing, inspection and access. Reviewers
+must verify drainage routing, backflow protection and vent calculations
+separately. IFC pipe connections only link the size readings. See also
+the [pipe marking review](#graywater-pipe-marking).
