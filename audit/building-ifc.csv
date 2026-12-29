@@ -240,6 +240,21 @@ energy,renewableAllocation,energy-project.json extra/undersized-solar-array.json
 energy,renewableBasis,energy-project.json extra/undersized-solar-array.json,extra/omitted-energy-references.json,,,
 energy,renewableCredit,extra/omitted-energy-references.json,energy-project.json,extra/undersized-solar-array.json,,
 energy,renewableMinimum,energy-project.json extra/omitted-energy-references.json,extra/undersized-solar-array.json,,,
+energy,roomLightOfficeGarage,room-lighting.json,room-lighting.json,,,room-lighting.json
+energy,roomLightOfficeManual,room-lighting.json,room-lighting.json,,,room-lighting.json
+energy,roomLightOfficeSensor,room-lighting.json,room-lighting.json,,,room-lighting.json
+energy,roomLightOfficeShutoff,room-lighting.json,room-lighting.json,,,room-lighting.json
+energy,roomLightOfficeTravel,room-lighting.json,room-lighting.json,,,room-lighting.json
+energy,roomLightRetailDaylight,room-lighting.json,room-lighting.json,,,room-lighting.json
+energy,roomLightRetailGarage,room-lighting.json,room-lighting.json,,,room-lighting.json
+energy,roomLightRetailSales,room-lighting.json,room-lighting.json,,,room-lighting.json
+energy,roomLightRetailSensor,room-lighting.json,room-lighting.json,,,room-lighting.json
+energy,roomLightRetailShutoff,room-lighting.json,room-lighting.json,,,room-lighting.json
+energy,roomLightRetailTravel,room-lighting.json,room-lighting.json,,,room-lighting.json
+energy,roomLightSchoolGarage,room-lighting.json,room-lighting.json,,,room-lighting.json
+energy,roomLightSchoolSensor,room-lighting.json,room-lighting.json,,,room-lighting.json
+energy,roomLightSchoolShutoff,room-lighting.json,room-lighting.json,,,room-lighting.json
+energy,roomLightSchoolTravel,room-lighting.json,room-lighting.json,,,room-lighting.json
 energy,sharedRecovery,extra/shared-ventilation.json,extra/rejected-shared-ventilation.json,,,energy-hvac.json extra/oversized-supplemental-heat.json
 energy,simpleEnvelopeCurb,simple-energy.json,simple-energy.json,simple-energy.json,,
 energy,simpleEnvelopeGross,simple-energy.json,simple-energy.json,,,

@@ -899,6 +899,21 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | simpleSystemSupplemental | 2025 OEESC | Heat pump auxiliary lockout | determination |
 | simpleSystemOutdoor | 2025 OEESC | Auxiliary stage and outdoor thermostat | determination |
 | worksheetLightInterior | 2025 OEESC | Single-use building interior lighting power density | determination |
+| roomLightOfficeShutoff | 2025 OEESC | Office building space shutoff | determination |
+| roomLightOfficeManual | 2025 OEESC | Office building manual control | determination |
+| roomLightOfficeSensor | 2025 OEESC | Office building occupant sensing | determination |
+| roomLightOfficeTravel | 2025 OEESC | Office building circulation lighting | determination |
+| roomLightOfficeGarage | 2025 OEESC | Office building covered garage controls | determination |
+| roomLightRetailShutoff | 2025 OEESC | Retail building space shutoff | determination |
+| roomLightRetailSales | 2025 OEESC | Retail building sales lighting | determination |
+| roomLightRetailSensor | 2025 OEESC | Retail building occupant sensing | determination |
+| roomLightRetailDaylight | 2025 OEESC | Retail building retail daylight controls | determination |
+| roomLightRetailTravel | 2025 OEESC | Retail building circulation lighting | determination |
+| roomLightRetailGarage | 2025 OEESC | Retail building covered garage controls | determination |
+| roomLightSchoolShutoff | 2025 OEESC | School building space shutoff | determination |
+| roomLightSchoolSensor | 2025 OEESC | School building occupant sensing | determination |
+| roomLightSchoolTravel | 2025 OEESC | School building circulation lighting | determination |
+| roomLightSchoolGarage | 2025 OEESC | School building covered garage controls | determination |
 | homeOutdoorSupport | 2023 ORSC | Support for independent outdoor ground-supported equipment | determination |
 | homeOutdoorAttachment | 2023 ORSC | Attachment required by the manufacturer | determination |
 | hpwhInstructions | 2025 OMSC | Heat pump water heater drain installation instructions | determination |

@@ -3992,6 +3992,53 @@ INSPECTION_PROFILES = {
             (),
         ),
     ],
+    "roomLighting": [
+        (
+            (
+                "IfcSpace",
+            ),
+            "OregonRoomLighting",
+            (
+                "roomLightOfficeShutoff",
+                "roomLightOfficeManual",
+                "roomLightOfficeSensor",
+                "roomLightOfficeTravel",
+                "roomLightOfficeGarage",
+                "roomLightRetailShutoff",
+                "roomLightRetailSales",
+                "roomLightRetailSensor",
+                "roomLightRetailDaylight",
+                "roomLightRetailTravel",
+                "roomLightRetailGarage",
+                "roomLightSchoolShutoff",
+                "roomLightSchoolSensor",
+                "roomLightSchoolTravel",
+                "roomLightSchoolGarage",
+            ),
+            (
+                "NewBuilding",
+                "MethodConfirmed",
+                "AlternateOrException",
+                "AutomaticSpaceOff",
+                "ManualOff",
+                "BuildingVacancyOff",
+                "SingleDeviceConfirmed",
+                "SalesAutomatic",
+                "OtherLightingOff",
+                "Toplighting",
+                "ContinuousDimming",
+            ),
+            (
+                "UseClass",
+                "Room",
+                "SensorMode",
+            ),
+            (
+                "ReductionBps",
+                "DelaySeconds",
+            ),
+        ),
+    ],
     "outdoorSupport": [
         (
             ("IfcCondenser", "IfcUnitaryEquipment", "IfcChiller"),
@@ -5156,6 +5203,16 @@ def profile_records(entries, products, confirmed, key):
                     "singleInteriorUseConfirmed", "noGarageOrExteriorConfirmed", "areaBasisConfirmed"
                 ):
                     record[flag] = a[flag]
+            if key == "roomLighting":
+                if __package__:
+                    from .room_lighting_ifc import room_lighting
+                else:
+                    from room_lighting_ifc import room_lighting
+
+                use = record.get("useClass")
+                require(use in ("office", "retail", "school"), "verify the building use")
+                rules = tuple(x for x in rules if x.startswith("roomLight" + use.title()))
+                record.update(room_lighting(product, a, trace))
             if key == "wiringSupport":
                 if __package__:
                     from .wiring_support_ifc import supports

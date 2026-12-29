@@ -272,6 +272,21 @@ ADVICE = {
     "simpleSystemSupplemental": "Block unnecessary backup operation during steady demand and recovery and verify defrost behavior.",
     "simpleSystemOutdoor": "Restrict auxiliary heat to the last stage below the outdoor cutoff.",
     "worksheetLightInterior": "Reduce total fixture input power below the allowed density or verify another method.",
+    "roomLightOfficeShutoff": "Provide automatic vacancy or schedule control or document the low lighting load.",
+    "roomLightOfficeManual": "Provide local power reduction and full shutoff.",
+    "roomLightOfficeSensor": "Provide occupant sensing with the start mode required for this room.",
+    "roomLightOfficeTravel": "Verify occupant sensing, inactivity setback and building vacancy shutoff.",
+    "roomLightOfficeGarage": "Review the entire device area, occupant sensing and timed power reduction.",
+    "roomLightRetailShutoff": "Provide automatic vacancy or schedule control or document the low lighting load.",
+    "roomLightRetailSales": "Program the after-hours reduction and shut off other sales lighting.",
+    "roomLightRetailSensor": "Provide occupant sensing with the start mode required for this room.",
+    "roomLightRetailDaylight": "Provide continuous daylight dimming in the toplit room.",
+    "roomLightRetailTravel": "Verify occupant sensing, inactivity setback and building vacancy shutoff.",
+    "roomLightRetailGarage": "Review the entire device area, occupant sensing and timed power reduction.",
+    "roomLightSchoolShutoff": "Provide automatic vacancy or schedule control or document the low lighting load.",
+    "roomLightSchoolSensor": "Provide occupant sensing with the start mode required for this room.",
+    "roomLightSchoolTravel": "Verify occupant sensing, inactivity setback and building vacancy shutoff.",
+    "roomLightSchoolGarage": "Review the entire device area, occupant sensing and timed power reduction.",
     "homeOutdoorSupport": "Provide a suitable foundation or pad. Verify grade clearance, support capacity and installation instructions.",
     "homeOutdoorAttachment": "Check the installed model and revision, then correct the support and fastening to match its installation instructions.",
     "hpwhInstructions": "Correct the drain installation against the instructions for the installed water heater.",
@@ -1018,6 +1033,21 @@ ISSUE = {
     "simpleSystemSupplemental": "The heat pump can energize unnecessary backup heat.",
     "simpleSystemOutdoor": "The auxiliary heat staging or outdoor lockout is inadequate.",
     "worksheetLightInterior": "The proposed interior lighting power reaches or exceeds the worksheet limit.",
+    "roomLightOfficeShutoff": "The space lacks shutoff above the low-load allowance.",
+    "roomLightOfficeManual": "Manual control cannot provide both reduction and shutoff.",
+    "roomLightOfficeSensor": "The sensor or its start mode does not suit the room.",
+    "roomLightOfficeTravel": "The circulation controls miss a required sensing, setback or shutoff condition.",
+    "roomLightOfficeGarage": "Device coverage or occupancy setback falls outside the garage requirements.",
+    "roomLightRetailShutoff": "The space lacks shutoff above the low-load allowance.",
+    "roomLightRetailSales": "The after-hours lighting sequence misses the required reduction or shutoff.",
+    "roomLightRetailSensor": "The sensor or its start mode does not suit the room.",
+    "roomLightRetailDaylight": "The toplit room lacks continuous daylight dimming.",
+    "roomLightRetailTravel": "The circulation controls miss a required sensing, setback or shutoff condition.",
+    "roomLightRetailGarage": "Device coverage or occupancy setback falls outside the garage requirements.",
+    "roomLightSchoolShutoff": "The space lacks shutoff above the low-load allowance.",
+    "roomLightSchoolSensor": "The sensor or its start mode does not suit the room.",
+    "roomLightSchoolTravel": "The circulation controls miss a required sensing, setback or shutoff condition.",
+    "roomLightSchoolGarage": "Device coverage or occupancy setback falls outside the garage requirements.",
     "homeOutdoorSupport": "The inspected outdoor equipment lacks a supporting foundation or pad.",
     "homeOutdoorAttachment": "The inspected installation lacks the required support or fastening.",
     "hpwhInstructions": "The general condensate installation differs from the reviewed instructions.",
@@ -2509,6 +2539,9 @@ def explain(finding, item, sources, facts):
     elif "simpleLighting" in spec:
         result["why"] = finding["reason"]
         result.update(spec["simpleLighting"])
+    elif "roomLighting" in spec:
+        result["why"] = finding["reason"]
+        result.update(spec["roomLighting"])
     elif rule in ("homeOutdoorSupport", "homeOutdoorAttachment"):
         result["why"] = finding["reason"]
     elif rule in (

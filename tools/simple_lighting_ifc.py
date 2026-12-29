@@ -26,6 +26,7 @@ CONFIRMATIONS = {
 ERRORS = {"areaErrorMilliFt2", "inputErrorMilliW"}
 SUPPLIED_TOTALS = {
     "fixturecount",
+    "areamm2",
     "grossmillift2",
     "areamillift2",
     "inputmilliw",
@@ -206,38 +207,43 @@ def simple_lighting(building, entry, trace):
         )
         detail = {}
         area = _floor_area(building, entry["areaErrorMilliFt2"], detail)
-        unit = _watts(model)
         spaces = _spaces(building)
         lights = model.by_type("IfcLightFixture")
-        require(
-            lights
-            and {light.GlobalId for light in lights}
-            == _references(entry["fixtures"], "list each fixture once"),
-            "review all light fixtures in the model",
-        )
-        fixtures = {}
-        exact = conversion = Fraction(0)
-        for light in sorted(lights, key=lambda obj: obj.GlobalId):
-            record = _fixture(light, spaces)
-            fixtures[light.GlobalId] = record
-            watts = record["inputW"]
-            exact += Fraction(watts) * 1000
-            conversion += Fraction(ulp(watts)) * 1000
-        # Bound STEP decoding for each input, then round only the total to mW.
-        value = round(exact)
-        rounding = ceil(abs(exact - value) + conversion)
-        error = entry["inputErrorMilliW"]
-        trace.update(
-            detail,
-            fixtures=fixtures,
-            inputUnitStepId=unit.id(),
-            inputErrorMilliW=error,
-            inputRoundingMilliW=rounding,
-        )
-        return {
-            "grossMilliFt2": area,
-            "inputMilliW": {"value": value, "error": error + rounding},
-            "fixtureCount": len(fixtures),
-        }
+        total = lighting_total(model, lights, spaces, entry, detail)
+        trace.update(detail)
+        return {"grossMilliFt2": area, **total}
     except (AttributeError, IndexError, TypeError, RuntimeError, OverflowError) as exc:
         raise ValueError("invalid IFC lighting inventory or input evidence") from exc
+
+
+def lighting_total(model, lights, spaces, entry, trace):
+    """Bound aggregate input for the nominated spatial inventory."""
+    unit = _watts(model)
+    require(
+        lights
+        and {light.GlobalId for light in lights}
+        == _references(entry["fixtures"], "list each fixture once"),
+        "review all light fixtures in the reviewed inventory",
+    )
+    fixtures = {}
+    exact = conversion = Fraction(0)
+    for light in sorted(lights, key=lambda obj: obj.GlobalId):
+        record = _fixture(light, spaces)
+        fixtures[light.GlobalId] = record
+        watts = record["inputW"]
+        exact += Fraction(watts) * 1000
+        conversion += Fraction(ulp(watts)) * 1000
+    # Bound STEP decoding for each input, then round only the total to mW.
+    value = round(exact)
+    rounding = ceil(abs(exact - value) + conversion)
+    error = entry["inputErrorMilliW"]
+    trace.update(
+        fixtures=fixtures,
+        inputUnitStepId=unit.id(),
+        inputErrorMilliW=error,
+        inputRoundingMilliW=rounding,
+    )
+    return {
+        "inputMilliW": {"value": value, "error": error + rounding},
+        "fixtureCount": len(fixtures),
+    }

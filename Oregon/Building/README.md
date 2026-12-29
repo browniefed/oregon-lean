@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 752 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 767 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and [IFC examples for each registered check](#ifc-examples-by-rule). | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -198,8 +198,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-140 stored models with 153 manifests and 120 generated models. Each of the
-752 rules reaches at least one `conditionMet` or `conditionFailed`
+141 stored models with 154 manifests and 120 generated models. Each of the
+767 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad`, `liftPowerOpening`, `accessAffected`,
 `accessElevatorRequired` and `osscAssemblyPrimary`. For these triggers,
@@ -5500,3 +5500,38 @@ sums power before rounding and converts gross floor area. A direct
 `simpleLightingReview` uses `fixtureCount`, `inputMilliW` and
 `grossMilliFt2` with the same scope confirmations. Mixed uses, garage
 allocations, exterior loads and unresolved eligibility need separate review.
+
+### Simplified lighting controls
+
+[RoomLighting](RoomLighting.lean) checks the control sequence for one
+reviewed room in a new office, retail or school building. A covered garage
+survey covers the entire area served by one device. Confirm the method,
+room classification, completeness of the lighting schedule and accuracy
+of control settings independently. The [example](../../tools/fixtures/building/room-lighting.json)
+combines independent test cases for all three uses.
+
+* Use an upright rectangular IFC4 IfcSpace with ObjectType
+  `LightingControlArea`, PredefinedType USERDEFINED and the
+  `OregonRoomLighting` property set. Directly contain the complete fixture
+  inventory with the same occurrence inputs as the interior power check.
+* Each `roomLightingReviews` entry needs the standard review fields,
+  `fixtures`, `fixturesConfirmed`, `areaConfirmed`, absolute per-face
+  `errorUm` and total `inputErrorMilliW`. Extraction supplies the
+  `roomLightingReview` fields `areaMm2`, `fixtureCount` and `inputMilliW`.
+* Supply `NewBuilding`, `MethodConfirmed`, `AlternateOrException`,
+  `UseClass` (office, retail or school) and `Room`. Room names follow
+  `ordinary` in Lean plus stair, corridor and coveredGarage. Distinguish
+  retail stock rooms from storage. Route uncovered decks to exterior review.
+* `AutomaticSpaceOff` covers all lights under actual or scheduled vacancy.
+  A low load can satisfy only that check. Use `SensorMode` of manual, auto
+  or none. Verify `ManualOff` for ordinary office-building rooms,
+  `BuildingVacancyOff` for circulation, and `SingleDeviceConfirmed` for garages.
+* `ReductionBps` is the guaranteed reduction in basis points under the
+  relevant sequence (manual, inactivity or retail after-hours general
+  lighting). `DelaySeconds` measures inactivity. Both require an integer
+  Error companion. Retail sales also need `SalesAutomatic` and
+  `OtherLightingOff`. For ordinary retail rooms verify `Toplighting`
+  and where applicable `ContinuousDimming`.
+
+The model measures the survey footprint and power. It cannot establish
+sensor operation, design intent or commissioning from those quantities.

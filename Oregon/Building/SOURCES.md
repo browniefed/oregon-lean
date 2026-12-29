@@ -714,3 +714,9 @@ uses a strict interior density comparison. Equality fails that particular
 worksheet condition. Keep garage, exterior and interior calculations
 separate. Confirm method eligibility, all control requirements, applicable
 alteration provisions and credits before relying on the worksheet.
+
+[Lighting worksheet Parts IIA–IIC](https://www.oregon.gov/bcd/codes-stand/Documents/oeesc-simple-building-lighting.pdf#page=2)
+supply separate office, retail and school control checks on pages 2–4.
+The space shutoff allowance leaves the additional controls in force.
+Treat mixed sensor modes, uncovered parking, omissions from the worksheet
+and uncertain method eligibility as separate review items.
