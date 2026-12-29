@@ -6079,6 +6079,58 @@ INSPECTION_PROFILES = {
             ),
         ),
     ],
+    "gasHold": [
+        (
+            ("IfcPipeSegment",),
+            "OregonGasHold",
+            (
+                "gasHoldActivation",
+                "gasHoldVisual",
+                "gasHoldRough",
+                "gasHoldFinalStage",
+                "gasHoldInstrument",
+                "gasHoldIsolation",
+                "gasHoldGauge",
+                "gasHoldListing",
+                "gasHoldPressure",
+                "gasHoldDuration",
+                "gasHoldDrop",
+            ),
+            (
+                "ChapterApplies",
+                "Permanent",
+                "LpGas",
+                "FirstStageConfirmed",
+                "Nfpa58",
+                "OtherException",
+                "MeterActivated",
+                "ApprovalBeforeActivation",
+                "VisualVerified",
+                "RoughSequence",
+                "SizeVerified",
+                "MaterialVerified",
+                "InstallationVerified",
+                "FinalSequence",
+                "DeviceVerified",
+                "CalibrationVerified",
+                "SourceIsolated",
+                "MechanicalGauge",
+                "ListingVerified",
+                "Homogeneous",
+                "Welded",
+                "PerceptibleDrop",
+            ),
+            (
+                "LpSegment",
+                "ScalePsi",
+                "Basis",
+            ),
+            (
+                "ServiceMilliInWC",
+                "MinimumMilliPsi",
+            ),
+        ),
+    ],
     "outdoorSupport": [
         (
             ("IfcCondenser", "IfcUnitaryEquipment", "IfcChiller"),
@@ -7534,6 +7586,15 @@ def profile_records(entries, products, confirmed, key, surveyed_boxes=None):
                 survey = gas_regulator(product, a, trace)
                 require(bool(survey), "verify the discharge and complete LP receptor inventory")
                 record.update(survey)
+            if key == "gasHold":
+                if __package__:
+                    from .gas_hold_ifc import gas_hold
+                else:
+                    from gas_hold_ifc import gas_hold
+
+                hold = gas_hold(product, a, trace)
+                require(bool(hold), "verify the completed pressure hold task and actual times")
+                record.update(hold)
             if key == "solarReady":
                 if __package__:
                     from .solar_ready_ifc import solar_ready

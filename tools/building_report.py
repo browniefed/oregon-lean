@@ -681,6 +681,17 @@ ADVICE = {
     "gasRegulatorOutlet": "Route the vent to an approved exterior location and recheck its clearances.",
     "gasRegulatorIndependent": "Provide a dedicated independent route and verify the entire run.",
     "gasRegulatorLength": "Revise the route to satisfy the applicable instructions and verify its length again.",
+    "gasHoldActivation": "Refer the service record and approval history to the utility and building official.",
+    "gasHoldVisual": "Refer the inspection record to the building official for resolution.",
+    "gasHoldRough": "Resolve the recorded timing, sizing, materials or installation deficiency with the inspector.",
+    "gasHoldFinalStage": "Reconcile concealment and attachment milestones with the final inspection record.",
+    "gasHoldInstrument": "Refer the instrument and calibration documentation to the responsible inspector.",
+    "gasHoldIsolation": "Refer the validity of this record to the responsible inspector.",
+    "gasHoldGauge": "Have the inspector reconcile the instrument identification and service classification.",
+    "gasHoldListing": "Resolve the instrument listing or labeling discrepancy with the reviewer.",
+    "gasHoldPressure": "Refer the recorded minimum, service classification and welded status to the inspector.",
+    "gasHoldDuration": "Refer the actual hold timestamps and test record to the inspector.",
+    "gasHoldDrop": "Refer the pressure loss observation and supporting record to the responsible official.",
     "homeOutdoorSupport": "Provide a suitable foundation or pad. Verify grade clearance, support capacity and installation instructions.",
     "homeOutdoorAttachment": "Check the installed model and revision, then correct the support and fastening to match its installation instructions.",
     "hpwhInstructions": "Correct the drain installation against the instructions for the installed water heater.",
@@ -1836,6 +1847,17 @@ ISSUE = {
     "gasRegulatorOutlet": "The surveyed vent does not discharge outdoors.",
     "gasRegulatorIndependent": "The vent route is shared or serves multiple devices.",
     "gasRegulatorLength": "The run exceeds the documented manufacturer limit.",
+    "gasHoldActivation": "The activation record does not establish the required prior approval.",
+    "gasHoldVisual": "The inspection record identifies a missing visual examination.",
+    "gasHoldRough": "The rough inspection record shows a timing or installation deficiency.",
+    "gasHoldFinalStage": "The recorded final inspection was out of sequence.",
+    "gasHoldInstrument": "The instrument record identifies a suitability or calibration deficiency.",
+    "gasHoldIsolation": "The record identifies a source isolation deficiency.",
+    "gasHoldGauge": "The recorded mechanical gauge scale does not match the upper service band.",
+    "gasHoldListing": "The documented use conflicts with the gauge listing.",
+    "gasHoldPressure": "The documented minimum pressure falls short for the assigned branch.",
+    "gasHoldDuration": "The completed hold interval was too short for the assigned branch.",
+    "gasHoldDrop": "The completed record reports a perceptible pressure drop.",
     "homeOutdoorSupport": "The inspected outdoor equipment lacks a supporting foundation or pad.",
     "homeOutdoorAttachment": "The inspected installation lacks the required support or fastening.",
     "hpwhInstructions": "The general condensate installation differs from the reviewed instructions.",
@@ -2444,7 +2466,7 @@ def header(finding, item, sources):
     if fixed_head_check(rule, spec):
         result["checkScope"] = "Eligibility and installed height under the fixed shower head exception"
     if spec.get("lpScope") is True or "gasRegulator" in spec:
-        provision = "ORSC G2403" if "gasRegulator" in spec else "OMSC C202"
+        provision = "ORSC G2403" if "gasRegulator" in spec or "gasHold" in spec else "OMSC C202"
         result["scopeCitation"] = f"Oregon BCD interpretation 93-79, {provision}"
         result["scopeSource"] = (
             "https://www.oregon.gov/bcd/codes-stand/Documents/"
@@ -3537,6 +3559,9 @@ def explain(finding, item, sources, facts):
     elif "gasRegulator" in spec:
         result["why"] = finding["reason"]
         result.update(spec["gasRegulator"])
+    elif "gasHold" in spec:
+        result["why"] = finding["reason"]
+        result.update(spec["gasHold"])
     elif rule in ("homeOutdoorSupport", "homeOutdoorAttachment"):
         result["why"] = finding["reason"]
     elif rule in (

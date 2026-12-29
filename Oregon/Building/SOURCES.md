@@ -1276,3 +1276,20 @@ to the relevant authorities. Verify the NFPA 58 class, impact protection
 detail, material eligibility, G2421.4 and product instructions separately.
 These screens cover a subset of G2421.4.1. Other gases and other regulator
 classes can require vent review independently of this LP installation.
+
+## Residential fuel gas inspection records
+
+Use the [2023 ORSC summary, page 181](https://www.oregon.gov/bcd/codes-stand/Documents/23orsc-summaryofamendments.pdf#page=181)
+for G2401.1 scope and G2401.2.1 activation, and
+[page 186](https://www.oregon.gov/bcd/codes-stand/Documents/23orsc-summaryofamendments.pdf#page=186)
+for the Oregon G2417 inspection and measurement provisions. The summaries
+include deleted text. Distinguish the state replacement from the unadopted IRC
+subsections on that page. Check the integrated edition for unaffected language.
+Use the [LP delivery boundary](#residential-lp-regulator-sources) for LP records.
+
+The ORSC exception names NFPA 58. Keep it separate from the NFPA 54 route in
+the 2025 OMSC correction. Refer exceptional records and their implications
+for inspection and service activation to the reviewing authority. Resolve
+the gauge scale wording separately from the pressure and duration bands.
+Lower-band gauge scale, ambiguous service pressures and pressure-loss
+observations on welded or higher-pressure runs require independent review.

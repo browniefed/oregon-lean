@@ -1255,7 +1255,7 @@ def inventory(request):
             if rules:
                 found.add(key)
             gap = "Check the marked changes, later corrections and applicability against the integrated edition."
-            if rules and identifier.startswith(("G2421.", "M15", "M16", "M17", "M18", "M19", "M20", "M21", "M22", "M23", "R324.", "R330.")):
+            if rules and identifier.startswith(("G24", "M15", "M16", "M17", "M18", "M19", "M20", "M21", "M22", "M23", "R324.", "R330.")):
                 gap = " ".join(dict.fromkeys(
                     check["next"] for check in checks if check["rule"] in rules
                 ))

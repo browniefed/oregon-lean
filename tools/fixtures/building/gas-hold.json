@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "sha256": "b2bf20f6d902b4f449eb65260aac9e1a1023628e0419baaefb26c347f0b26649",
+  "coverageConfirmed": true,
+  "gasHoldReviews": {
+    "0000000000000000000029": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-HOLD-0",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "task": "0000000000000000000032",
+      "holdConfirmed": true,
+      "timeErrorSeconds": 0
+    },
+    "0000000000000000000072": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-HOLD-1",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "task": "0000000000000000000075",
+      "holdConfirmed": true,
+      "timeErrorSeconds": 0
+    },
+    "0000000000000000000115": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-HOLD-2",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "task": "0000000000000000000118",
+      "holdConfirmed": true,
+      "timeErrorSeconds": 0
+    },
+    "0000000000000000000160": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-HOLD-3",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "task": "0000000000000000000163",
+      "holdConfirmed": true,
+      "timeErrorSeconds": 0
+    },
+    "0000000000000000000205": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-HOLD-4",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "task": "0000000000000000000208",
+      "holdConfirmed": true,
+      "timeErrorSeconds": 1
+    }
+  }
+}

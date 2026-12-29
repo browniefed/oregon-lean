@@ -1388,6 +1388,17 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | gasRegulatorOutlet | 2023 ORSC | Relief vent destination | determination |
 | gasRegulatorIndependent | 2023 ORSC | Dedicated vent routing | determination |
 | gasRegulatorLength | 2023 ORSC | Regulator vent length against instructions | determination |
+| gasHoldActivation | 2023 ORSC | Prior approval for documented meter activation | determination |
+| gasHoldVisual | 2023 ORSC | Visual examination record | determination |
+| gasHoldRough | 2023 ORSC | Rough inspection sequence and determinations | determination |
+| gasHoldFinalStage | 2023 ORSC | Final inspection sequence | determination |
+| gasHoldInstrument | 2023 ORSC | Instrument suitability and calibration record | determination |
+| gasHoldIsolation | 2023 ORSC | Source isolation record | determination |
+| gasHoldGauge | 2023 ORSC | Upper service band mechanical gauge scale | determination |
+| gasHoldListing | 2023 ORSC | Mechanical gauge listing review | determination |
+| gasHoldPressure | 2023 ORSC | Recorded minimum pressure for the reviewed segment | determination |
+| gasHoldDuration | 2023 ORSC | Recorded pressure hold duration | determination |
+| gasHoldDrop | 2023 ORSC | Lower band nonwelded pressure loss observation | determination |
 | homeOutdoorSupport | 2023 ORSC | Support for independent outdoor ground-supported equipment | determination |
 | homeOutdoorAttachment | 2023 ORSC | Attachment required by the manufacturer | determination |
 | hpwhInstructions | 2025 OMSC | Heat pump water heater drain installation instructions | determination |

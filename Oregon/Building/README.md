@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 1161 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 1172 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and [IFC examples for each registered check](#ifc-examples-by-rule). | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -165,7 +165,7 @@ python3.12 -m venv dist/ifc-env
 dist/ifc-env/bin/python -m pip install -r tools/requirements-ifc.txt
 dist/ifc-env/bin/python tools/building_ifc.py tools/fixtures/building/service.ifc tools/fixtures/building/service.json
 dist/ifc-env/bin/python -m unittest discover -s tools -p 'test_building.py' -v
-dist/ifc-env/bin/python -m unittest discover -s tools -p 'test_*geometry_ifc.py' -v
+dist/ifc-env/bin/python -m unittest discover -s tools -p 'test_*ifc*.py' -v
 dist/ifc-env/bin/python -m unittest discover -s tools -p 'test_survey_context.py' -v
 dist/ifc-env/bin/python -m unittest discover -s tools -p 'test_*shower*.py' -v
 ```
@@ -198,8 +198,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-197 stored models with 210 manifests and 120 generated models. Each of the
-1161 rules reaches at least one `conditionMet` or `conditionFailed`
+198 stored models with 211 manifests and 120 generated models. Each of the
+1172 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad`, `liftPowerOpening`, `accessAffected`,
 `accessElevatorRequired` and `osscAssemblyPrimary`. For these triggers,
@@ -6937,3 +6937,32 @@ the device connection on a confirmed common sizing basis, and the total
 run to the limit for the installed product. These four readings and their
 absolute errors are in micrometres. Review material, exterior discharge
 and dedicated routing separately. Breather-only lines need separate review.
+
+### Completed residential fuel gas inspection records
+
+The [inspection screens](GasHold.lean) review existing evidence for one
+homogeneous permanent segment under the [2023 ORSC](SOURCES.md#residential-fuel-gas-inspection-records).
+They cannot authorize gas service or prescribe a testing procedure.
+
+Link an untyped IfcPipeSegment RIGIDSEGMENT with OregonGasHold to one
+completed IfcTask of type USERDEFINED with ObjectType PressureHold. Its
+private IfcTaskTime supplies ActualStart and ActualFinish as UTC timestamps
+with whole seconds and a final Z. In [gasHoldReviews](../../tools/fixtures/building/gas-hold.json)
+supply the task GlobalId and combined absolute timeErrorSeconds. Set
+holdConfirmed only after checking that the actual times delimit the
+continuous hold on this segment. Missing, shared, scheduled-only or
+conflicting task evidence blocks a finding.
+
+- Verify ChapterApplies, Permanent, fuel type and the LP delivery boundary
+  where applicable. Confirm the NFPA 58 and other exception determinations.
+- Verify the visual examination, prior meter approval, rough and final
+  inspection sequence against official records. RoughSequence covers
+  permitted installation before concealment and attachments. FinalSequence
+  covers the applicable concealment and attachment milestones. Leave
+  ambiguous records unanswered for inspector review.
+- Use the US basis. ServiceMilliInWC is the service reading in thousandths
+  of an inch of water column. MinimumMilliPsi is the recorded minimum in
+  thousandths of a pound per square inch. Supply each absolute error.
+  For mechanical gauges in the upper band, ScalePsi distinguishes a
+  documented `100` scale from a confirmed `other` scale. Leave it absent
+  when unknown. Review listing, calibration and isolation separately.

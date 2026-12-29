@@ -16,7 +16,7 @@ class SectionReview(unittest.TestCase):
     def test_book_totals(self):
         for sku, counts in {
             "5102L25": (436, 7, 18),
-            "5110L23": (274, 28, 269),
+            "5110L23": (274, 30, 280),
             "5130L25": (241, 10, 100),
             "5141L25": (506, 5, 27),
             "5145F26": (507, 3, 19),
@@ -57,6 +57,13 @@ class SectionReview(unittest.TestCase):
         self.assertEqual(set(residential["outsideIndex"]), {"R332"})
         self.assertEqual(len(residential["outsideIndex"]["R332"]), 11)
         self.assertIn("loftFloorArea", residential["outsideIndex"]["R332"])
+        rows = {r["identifier"]: r for r in residential["sections"]}
+        for section, rule in (
+            ("G2401", "gasHoldActivation"),
+            ("G2417", "gasHoldDuration"),
+            ("G2421", "gasRegulatorOpening"),
+        ):
+            self.assertIn(rule, rows[section]["ifcBothOutcomes"])
 
     def test_filter_and_mixed_references(self):
         mechanical = report("5130L25", prefix="306.1", discipline="mechanical")
