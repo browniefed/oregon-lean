@@ -287,6 +287,10 @@ ADVICE = {
     "roomLightSchoolSensor": "Provide occupant sensing with the start mode required for this room.",
     "roomLightSchoolTravel": "Verify occupant sensing, inactivity setback and building vacancy shutoff.",
     "roomLightSchoolGarage": "Review the entire device area, occupant sensing and timed power reduction.",
+    "exteriorLightPower": "Confirm the measured lighting area and reduce connected input or review other allowed allocations.",
+    "exteriorLightDaylight": "Verify automatic daylight shutoff across the entire zone.",
+    "exteriorLightNonoperating": "Program shutoff or sufficient power reduction throughout nonoperating hours.",
+    "exteriorLightParkingMotion": "Check mounting heights, sensor coverage, power reduction and the inactivity timer.",
     "homeOutdoorSupport": "Provide a suitable foundation or pad. Verify grade clearance, support capacity and installation instructions.",
     "homeOutdoorAttachment": "Check the installed model and revision, then correct the support and fastening to match its installation instructions.",
     "hpwhInstructions": "Correct the drain installation against the instructions for the installed water heater.",
@@ -1048,6 +1052,10 @@ ISSUE = {
     "roomLightSchoolSensor": "The sensor or its start mode does not suit the room.",
     "roomLightSchoolTravel": "The circulation controls miss a required sensing, setback or shutoff condition.",
     "roomLightSchoolGarage": "Device coverage or occupancy setback falls outside the garage requirements.",
+    "exteriorLightPower": "Zone power exceeds the selected stand-alone area allowance.",
+    "exteriorLightDaylight": "The exterior zone lacks automatic daylight shutoff.",
+    "exteriorLightNonoperating": "The after-hours control sequence leaves too much exterior power on.",
+    "exteriorLightParkingMotion": "The parking control fails its occupancy response or timing requirement.",
     "homeOutdoorSupport": "The inspected outdoor equipment lacks a supporting foundation or pad.",
     "homeOutdoorAttachment": "The inspected installation lacks the required support or fastening.",
     "hpwhInstructions": "The general condensate installation differs from the reviewed instructions.",
@@ -2542,6 +2550,9 @@ def explain(finding, item, sources, facts):
     elif "roomLighting" in spec:
         result["why"] = finding["reason"]
         result.update(spec["roomLighting"])
+    elif "exteriorLighting" in spec:
+        result["why"] = finding["reason"]
+        result.update(spec["exteriorLighting"])
     elif rule in ("homeOutdoorSupport", "homeOutdoorAttachment"):
         result["why"] = finding["reason"]
     elif rule in (

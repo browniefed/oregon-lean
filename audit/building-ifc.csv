@@ -211,6 +211,10 @@ energy,energyCredits,extra/full-credit-schedule.json,credits.json,,,
 energy,energyDoorException,energy-systems.json extra/dedicated-data-power.json,extra/manual-receptacle-control.json,,,
 energy,energyElectricalBasis,extra/omitted-energy-references.json,energy-project.json extra/undersized-solar-array.json,,,
 energy,energyVentilationBasis,energy-project.json extra/undersized-solar-array.json,extra/omitted-energy-references.json,,,
+energy,exteriorLightDaylight,exterior-lighting.json,exterior-lighting.json,,,
+energy,exteriorLightNonoperating,exterior-lighting.json,exterior-lighting.json,,,exterior-lighting.json
+energy,exteriorLightParkingMotion,exterior-lighting.json,exterior-lighting.json,,,exterior-lighting.json
+energy,exteriorLightPower,exterior-lighting.json,exterior-lighting.json,,,
 energy,exteriorLightingControls,extra/relamped-suite.json,energy-lighting.json extra/new-space.json extra/verified-new-space.json,,,
 energy,exteriorLightingPower,energy-lighting.json extra/new-space.json,extra/relamped-suite.json,extra/verified-new-space.json,,
 energy,exteriorSiteAllowance,energy-lighting.json extra/new-space.json extra/relamped-suite.json,extra/verified-new-space.json,,,

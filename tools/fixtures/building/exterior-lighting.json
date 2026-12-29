@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "sha256": "fe54420438d68b494863aa98686480c42eb64ee77ede18d191d51b53f606c28d",
+  "coverageConfirmed": true,
+  "exteriorLightingReviews": {
+    "0000000000000000000028": {
+      "edition": "2025 OEESC",
+      "recordRef": "PRIVATE-PATH-28",
+      "source": "PRIVATE-SURVEY",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "errorUm": 0,
+      "areaConfirmed": true,
+      "fixturesConfirmed": true,
+      "fixtures": [
+        "0000000000000000000032"
+      ],
+      "inputErrorMilliW": 2
+    },
+    "0000000000000000000061": {
+      "edition": "2025 OEESC",
+      "recordRef": "PRIVATE-PATH-61",
+      "source": "PRIVATE-SURVEY",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "errorUm": 0,
+      "areaConfirmed": true,
+      "fixturesConfirmed": true,
+      "fixtures": [
+        "0000000000000000000065"
+      ],
+      "inputErrorMilliW": 2
+    },
+    "0000000000000000000094": {
+      "edition": "2025 OEESC",
+      "recordRef": "PRIVATE-PATH-94",
+      "source": "PRIVATE-SURVEY",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "errorUm": 0,
+      "areaConfirmed": true,
+      "fixturesConfirmed": true,
+      "fixtures": [
+        "0000000000000000000098"
+      ],
+      "inputErrorMilliW": 2,
+      "mountPointsConfirmed": true
+    },
+    "0000000000000000000128": {
+      "edition": "2025 OEESC",
+      "recordRef": "PRIVATE-PATH-128",
+      "source": "PRIVATE-SURVEY",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "errorUm": 0,
+      "areaConfirmed": true,
+      "fixturesConfirmed": true,
+      "fixtures": [
+        "0000000000000000000132"
+      ],
+      "inputErrorMilliW": 2,
+      "mountPointsConfirmed": true
+    },
+    "0000000000000000000162": {
+      "edition": "2025 OEESC",
+      "recordRef": "PRIVATE-PATH-162",
+      "source": "PRIVATE-SURVEY",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "errorUm": 0,
+      "areaConfirmed": true,
+      "fixturesConfirmed": true,
+      "fixtures": [
+        "0000000000000000000166"
+      ],
+      "inputErrorMilliW": 2
+    },
+    "0000000000000000000195": {
+      "edition": "2025 OEESC",
+      "recordRef": "PRIVATE-PATH-195",
+      "source": "PRIVATE-SURVEY",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "errorUm": 0,
+      "areaConfirmed": true,
+      "fixturesConfirmed": true,
+      "fixtures": [
+        "0000000000000000000199"
+      ],
+      "inputErrorMilliW": 2
+    }
+  }
+}

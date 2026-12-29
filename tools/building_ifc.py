@@ -4039,6 +4039,43 @@ INSPECTION_PROFILES = {
             ),
         ),
     ],
+    "exteriorLighting": [
+        (
+            (
+                "IfcSpace",
+            ),
+            "OregonExteriorLighting",
+            (
+                "exteriorLightPower",
+                "exteriorLightDaylight",
+                "exteriorLightNonoperating",
+                "exteriorLightParkingMotion",
+            ),
+            (
+                "NewBuilding",
+                "MethodConfirmed",
+                "EntireZoneConfirmed",
+                "SingleExteriorUseConfirmed",
+                "SeparateFromInteriorConfirmed",
+                "AreaBasisConfirmed",
+                "AlternateOrException",
+                "BaseAllowanceClaimed",
+                "UniformControlsConfirmed",
+                "DaylightShutoff",
+                "NonoperatingShutoff",
+                "NonoperatingReductionControl",
+                "OccupancyControl",
+            ),
+            (
+                "AreaType",
+            ),
+            (
+                "NonoperatingInputMilliW",
+                "InactiveInputMilliW",
+                "TimeoutSeconds",
+            ),
+        ),
+    ],
     "outdoorSupport": [
         (
             ("IfcCondenser", "IfcUnitaryEquipment", "IfcChiller"),
@@ -5213,6 +5250,13 @@ def profile_records(entries, products, confirmed, key):
                 require(use in ("office", "retail", "school"), "verify the building use")
                 rules = tuple(x for x in rules if x.startswith("roomLight" + use.title()))
                 record.update(room_lighting(product, a, trace))
+            if key == "exteriorLighting":
+                if __package__:
+                    from .room_lighting_ifc import room_lighting
+                else:
+                    from room_lighting_ifc import room_lighting
+
+                record.update(room_lighting(product, a, trace, exterior=record.get("areaType", "")))
             if key == "wiringSupport":
                 if __package__:
                     from .wiring_support_ifc import supports

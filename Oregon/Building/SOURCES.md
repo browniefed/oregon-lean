@@ -720,3 +720,9 @@ supply separate office, retail and school control checks on pages 2–4.
 The space shutoff allowance leaves the additional controls in force.
 Treat mixed sensor modes, uncovered parking, omissions from the worksheet
 and uncertain method eligibility as separate review items.
+
+[Lighting worksheet Part IID](https://www.oregon.gov/bcd/codes-stand/Documents/oeesc-simple-building-lighting.pdf#page=5)
+and the uncovered garage note on page 1 inform the exterior lighting
+checks. Verify the allocation of the site allowance before interpreting a
+zone result. The power screen excludes linear entry allowances. Immediate
+setback counts as zero elapsed seconds when explicitly documented.

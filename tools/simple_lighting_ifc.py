@@ -49,7 +49,7 @@ def _watts(model):
     return unit
 
 
-def _input_property(obj):
+def _input_property(obj, exterior=False):
     """Find the sole occurrence input, including checks for indirect overrides."""
     fixture = obj.is_a("IfcLightFixture")
     sets, readings = [], []
@@ -79,8 +79,8 @@ def _input_property(obj):
                     require(
                         prop.is_a("IfcPropertySingleValue")
                         and prop.NominalValue.is_a("IfcBoolean")
-                        and prop.NominalValue.wrappedValue is False,
-                        "resolve exterior designations on reviewed interior lighting",
+                        and prop.NominalValue.wrappedValue is exterior,
+                        "resolve inconsistent interior or exterior lighting designations",
                     )
                 if name == "inputpower":
                     readings.append((definition, prop))
@@ -148,7 +148,7 @@ def _spaces(building):
     return spaces
 
 
-def _fixture(light, spaces):
+def _fixture(light, spaces, exterior=False):
     links = light.ContainedInStructure
     require(
         len(links) == 1
@@ -159,9 +159,9 @@ def _fixture(light, spaces):
         and not light.Nests
         and not light.IsTypedBy
         and not light.IsDeclaredBy,
-        "locate each untyped fixture directly in exactly one interior space",
+        "locate each untyped fixture directly in exactly one surveyed space",
     )
-    definition, prop = _input_property(light)
+    definition, prop = _input_property(light, exterior)
     watts = prop.NominalValue.wrappedValue
     require(
         type(watts) is float and isfinite(watts) and watts > 0,
@@ -216,7 +216,7 @@ def simple_lighting(building, entry, trace):
         raise ValueError("invalid IFC lighting inventory or input evidence") from exc
 
 
-def lighting_total(model, lights, spaces, entry, trace):
+def lighting_total(model, lights, spaces, entry, trace, *, exterior=False):
     """Bound aggregate input for the nominated spatial inventory."""
     unit = _watts(model)
     require(
@@ -228,7 +228,7 @@ def lighting_total(model, lights, spaces, entry, trace):
     fixtures = {}
     exact = conversion = Fraction(0)
     for light in sorted(lights, key=lambda obj: obj.GlobalId):
-        record = _fixture(light, spaces)
+        record = _fixture(light, spaces, exterior)
         fixtures[light.GlobalId] = record
         watts = record["inputW"]
         exact += Fraction(watts) * 1000

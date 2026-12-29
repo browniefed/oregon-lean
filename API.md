@@ -914,6 +914,10 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | roomLightSchoolSensor | 2025 OEESC | School building occupant sensing | determination |
 | roomLightSchoolTravel | 2025 OEESC | School building circulation lighting | determination |
 | roomLightSchoolGarage | 2025 OEESC | School building covered garage controls | determination |
+| exteriorLightPower | 2025 OEESC | Exterior zone power density | determination |
+| exteriorLightDaylight | 2025 OEESC | Exterior daylight shutoff | determination |
+| exteriorLightNonoperating | 2025 OEESC | After-hours exterior lighting | determination |
+| exteriorLightParkingMotion | 2025 OEESC | Parking lighting inactivity controls | determination |
 | homeOutdoorSupport | 2023 ORSC | Support for independent outdoor ground-supported equipment | determination |
 | homeOutdoorAttachment | 2023 ORSC | Attachment required by the manufacturer | determination |
 | hpwhInstructions | 2025 OMSC | Heat pump water heater drain installation instructions | determination |
