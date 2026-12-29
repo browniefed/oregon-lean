@@ -8744,6 +8744,28 @@ class IFC(unittest.TestCase):
             statuses(facts + [bad[0], remote[0]]), [REVIEW] + [MISSING] * 5
         )
 
+    def test_ifc_skylight_geometry(self):
+        path = DATA / "skylight-geometry.ifc"
+        self.manifest = json.loads(path.with_suffix(".json").read_text())
+        rows = review(path, self.manifest, findings_only=True)["findings"]
+        self.assertEqual([r["status"] for r in rows], [MET])
+        self.assertNotIn("PRIVATE", json.dumps(rows))
+        src = path.read_text()
+        above, _ = self.changed(src.replace("800.,500.", "800.,501."))
+        entry = next(iter(self.manifest["skylightGeometry"].values()))
+        entry["spanErrorUm"] = 1
+        uncertain, _ = self.changed(src)
+        self.manifest["disciplines"].remove("architecture")
+        incomplete, _ = self.changed(src)
+        self.assertEqual(
+            statuses(above + uncertain + incomplete), [FAIL, REVIEW, MISSING]
+        )
+        self.manifest["thermalProductReviews"] = {
+            entry["skylights"][0]: dict(entry, checks=["thermalSkyShare26"])
+        }
+        with self.assertRaisesRegex(ValueError, "one source"):
+            self.changed(src)
+
     def test_ifc_thermal_product(self):
         src = self.check_inspection_records("thermal-product")
         facts, _ = self.changed(src)

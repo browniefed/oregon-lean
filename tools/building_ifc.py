@@ -10289,6 +10289,7 @@ def extract(path, assertions):
         or fire
         or grades
         or rooms
+        or assertions.get("skylightGeometry")
         or assertions.get("toiletGeometry")
         or assertions.get("rooftopGeometry")
         or assertions.get("roomAccessories")
@@ -10590,6 +10591,21 @@ def extract(path, assertions):
         facts.extend(rooftop_facts)
     record_facts, profile_details = inspection_profiles(assertions, by_id, confirmed)
     facts.extend(record_facts)
+    skylight_details = {}
+    if "skylightGeometry" in assertions:
+        if __package__:
+            from .skylight_geometry_ifc import measure as measure_skylights
+        else:
+            from skylight_geometry_ifc import measure as measure_skylights
+        sky_facts, skylight_details = measure_skylights(
+            assertions["skylightGeometry"], by_id, boxes, surveyed
+        )
+        require(
+            not sky_facts
+            or not any(f["rule"] == "thermalSkyShare26" for f in record_facts),
+            "choose one source for the whole-building skylight share",
+        )
+        facts.extend(sky_facts)
     power_facts, power_details = lift_power_reviews(
         assertions.get("liftPowerReviews", {}), by_id, confirmed
     )
@@ -10869,6 +10885,7 @@ def extract(path, assertions):
         "alterationWindowReviews": window_details,
         "roomAccessories": accessory_details,
         "toiletGeometry": toilet_details,
+        "skylightGeometry": skylight_details,
         "rooftopGeometry": rooftop_details,
         **profile_details,
         "liftPowerReviews": power_details,

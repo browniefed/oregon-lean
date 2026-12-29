@@ -149,7 +149,7 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-89 stored models with 100 manifests and 117 generated models. Each of the
+90 stored models with 101 manifests and 117 generated models. Each of the
 474 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad` and `liftPowerOpening`. For those two,
@@ -2255,6 +2255,24 @@ not certify eligibility, the approved design or compliance with other laws.
   and SI legend measurements between the two published limits by review.
   Record assigned U-factors in thousandths of Btu/(h·ft²·°F).
   Check the skylight area notice separately from actual area limits.
+
+#### Geometry for the residential skylight testing exception
+
+The [glazing model](../../tools/fixtures/building/skylight-geometry.ifc)
+and [manifest](../../tools/fixtures/building/skylight-geometry.json)
+measure the building-wide share for `thermalSkyShare26`. Use one building.
+In `skylightGeometry`, identify every horizontal skylight, vertical window
+and opaque door. Confirm the rectangles represent net glass, all door
+panels are opaque and the inventory covers all glazing. Each pane needs
+a unique containment path. Other glazing, cutouts, assemblies, overlapping
+solids, unsupported geometry and missing disciplines require separate
+review. Select this source only when those assumptions hold.
+
+The reader propagates `spanErrorUm` through both spans of each pane and
+rounds the area bounds outward in square millimetres. Lean checks the
+skylight subtotal against all glass including those same skylights.
+Uncertainty crossing the limit needs review. Use the inspection record
+path separately for cases such as sloped skylights or glazed doors.
 
 #### 2026 energy rating path
 

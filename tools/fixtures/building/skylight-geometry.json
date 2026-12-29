@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "sha256": "71f4662ed87cbd2c709752162bf5757cbd79851d5d1c029247946d59fae1e442",
+  "coverageConfirmed": true,
+  "disciplines": [
+    "architecture",
+    "structure",
+    "electrical",
+    "mechanical",
+    "plumbing",
+    "fire"
+  ],
+  "skylightGeometry": {
+    "0000000000000000000010": {
+      "source": "PRIVATE-SYNTHETIC-SURVEY",
+      "edition": "2026 ORSC",
+      "recordRef": "PRIVATE-GLAZING-10",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "newOrAddition": true,
+      "netGlazingConfirmed": true,
+      "noOtherGlazingConfirmed": true,
+      "spanErrorUm": 0,
+      "windows": [
+        "0000000000000000000020",
+        "0000000000000000000030"
+      ],
+      "skylights": [
+        "0000000000000000000040",
+        "0000000000000000000050"
+      ],
+      "opaqueDoors": [
+        "0000000000000000000060"
+      ]
+    }
+  }
+}
