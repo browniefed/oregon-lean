@@ -43,6 +43,7 @@ import Oregon.Building.AccessibleToilet
 import Oregon.Building.AccessibleBasin
 import Oregon.Building.AccessibleUrinal
 import Oregon.Building.AccessibleShower
+import Oregon.Building.R3Expansion
 import Oregon.Building.OutdoorSupport
 import Oregon.Building.HeatPumpDrain
 import Oregon.Building.RooftopReplacement
@@ -129,6 +130,12 @@ inductive Rule where
   | adaShowerSeat | adaShowerOperation | adaShowerSpray
   | adaShowerWater | adaShowerThreshold | adaShowerEnclosure
   | adaUrinalHeight | adaUrinalDepth | adaUrinalFloor | adaUrinalControls
+  | r3Stories | r3Height | r3Roof | r3Dwellings
+  | r3Multifamily | r3TotalArea | r3Occupancy | r3SharedArea
+  | r3Partitions | r3Horizontal | r3SameLot | r3Residence
+  | r3Alarms | r3Exterior | r3Escape | r3EnergyBasis
+  | r3EnergyMeasure | r3Prescriptive | r3FloorLoad | r3SharedLoad
+  | r3Conversion
   | homeOutdoorSupport | homeOutdoorAttachment
   | hpwhInstructions | hpwhDisposal | hpwhFreeze | hpwhOutlet | hpwhCold
   | rtuWeight | rtuDimensions | rtuSupport | rtuPosition | rtuCurb | rtuDocuments
@@ -1062,6 +1069,69 @@ def spec : Rule → Spec
   | .adaShowerEnclosure => ⟨"2010 ADA", "608.8",
     "Shower enclosure access and transfer",
     "Review the open and closed positions in use.", "determination", 1, false⟩
+  | .r3Stories => ⟨"2025 OSSC", "SAM 26-02 scope 1",
+    "R-3 stories above grade plane",
+    "Applies only to this elected alternate. Verify remaining OSSC duties and eligibility independently.", "determination", 1, false⟩
+  | .r3Height => ⟨"2025 OSSC", "SAM 26-02 scope 1",
+    "R-3 building height",
+    "Applies only to this elected alternate. Verify remaining OSSC duties and eligibility independently.", "determination", 1, false⟩
+  | .r3Roof => ⟨"2025 OSSC", "SAM 26-02 scope 1",
+    "R-3 occupied roof location",
+    "Applies only to this elected alternate. Verify remaining OSSC duties and eligibility independently.", "determination", 1, false⟩
+  | .r3Dwellings => ⟨"2025 OSSC", "SAM 26-02 scope 2",
+    "R-3 dwelling count",
+    "Applies only to this elected alternate. Verify remaining OSSC duties and eligibility independently.", "determination", 1, false⟩
+  | .r3Multifamily => ⟨"2025 OSSC", "SAM 26-02 scope 3",
+    "Four-unit multifamily accessibility review",
+    "Applies only to this elected alternate. Verify remaining OSSC duties and eligibility independently.", "determination", 1, false⟩
+  | .r3TotalArea => ⟨"2025 OSSC", "SAM 26-02 scope 4",
+    "R-3 total building area",
+    "Applies only to this elected alternate. Verify remaining OSSC duties and eligibility independently.", "determination", 1, false⟩
+  | .r3Occupancy => ⟨"2025 OSSC", "SAM 26-02 scope 5",
+    "R-3 mixed uses and private vehicle storage",
+    "Applies only to this elected alternate. Verify remaining OSSC duties and eligibility independently.", "determination", 1, false⟩
+  | .r3SharedArea => ⟨"2025 OSSC", "SAM 26-02 scope 5",
+    "Aggregate shared utility and storage area",
+    "Applies only to this elected alternate. Verify remaining OSSC duties and eligibility independently.", "determination", 1, false⟩
+  | .r3Partitions => ⟨"2025 OSSC", "SAM 26-02 scope 6",
+    "Vertical separation between dwellings and shared spaces",
+    "Applies only to this elected alternate. Verify remaining OSSC duties and eligibility independently.", "determination", 1, false⟩
+  | .r3Horizontal => ⟨"2025 OSSC", "SAM 26-02 scope 6",
+    "Horizontal separation between dwellings and shared spaces",
+    "Applies only to this elected alternate. Verify remaining OSSC duties and eligibility independently.", "determination", 1, false⟩
+  | .r3SameLot => ⟨"2025 OSSC", "SAM 26-02 scope 7",
+    "R-3 fire separation on a common lot",
+    "Applies only to this elected alternate. Verify remaining OSSC duties and eligibility independently.", "determination", 1, false⟩
+  | .r3Residence => ⟨"2025 OSSC", "SAM 26-02 scope 8",
+    "Residential use of R-3 dwellings",
+    "Applies only to this elected alternate. Verify remaining OSSC duties and eligibility independently.", "determination", 1, false⟩
+  | .r3Alarms => ⟨"2025 OSSC", "SAM 26-02 safeguard 2",
+    "R-3 local smoke and carbon monoxide alarms",
+    "Applies only to this elected alternate. Verify remaining OSSC duties and eligibility independently.", "determination", 1, false⟩
+  | .r3Exterior => ⟨"2025 OSSC", "SAM 26-02 safeguard 3",
+    "Distance for claimed exterior wall or opening relief",
+    "Applies only to this elected alternate. Verify remaining OSSC duties and eligibility independently.", "determination", 1, false⟩
+  | .r3Escape => ⟨"2025 OSSC", "SAM 26-02 safeguard 4",
+    "R-3 emergency escape and rescue openings",
+    "Applies only to this elected alternate. Verify remaining OSSC duties and eligibility independently.", "determination", 1, false⟩
+  | .r3EnergyBasis => ⟨"2025 OSSC", "SAM 26-02 energy 2",
+    "Simplified R-3 energy design assumptions",
+    "Applies only to this elected alternate. Verify remaining OSSC duties and eligibility independently.", "determination", 1, false⟩
+  | .r3EnergyMeasure => ⟨"2025 OSSC", "SAM 26-02 energy 2 Table N1102.3(2)",
+    "Qualifying energy measure in each R-3 dwelling",
+    "Applies only to this elected alternate. Verify remaining OSSC duties and eligibility independently.", "determination", 1, false⟩
+  | .r3Prescriptive => ⟨"2025 OSSC", "SAM 26-02 structural 1",
+    "R-3 prescriptive structural design limitations",
+    "Applies only to this elected alternate. Verify remaining OSSC duties and eligibility independently.", "determination", 1, false⟩
+  | .r3FloorLoad => ⟨"2025 OSSC", "SAM 26-02 structural 2a",
+    "R-3 design live load for residential floors",
+    "Applies only to this elected alternate. Verify remaining OSSC duties and eligibility independently.", "determination", 1, false⟩
+  | .r3SharedLoad => ⟨"2025 OSSC", "SAM 26-02 structural 2b",
+    "R-3 design live load for circulation and shared spaces",
+    "Applies only to this elected alternate. Verify remaining OSSC duties and eligibility independently.", "determination", 1, false⟩
+  | .r3Conversion => ⟨"2025 OSSC", "SAM 26-02 existing buildings",
+    "Method for converting a legally existing building",
+    "Applies only to this elected alternate. Verify remaining OSSC duties and eligibility independently.", "determination", 1, false⟩
   | .homeOutdoorSupport => ⟨"2023 ORSC", "BCD interpretation 25-02 answer 1",
     "Foundation or pad for independent outdoor ground-supported mechanical equipment",
     "Verify the support design, grade clearance, permit edition and structural loads separately.", "determination", 1, false⟩
@@ -1926,6 +1996,7 @@ structure Facts where
   accessibleBasinReview : Option AccessibleBasin.Record := none
   accessibleShowerReview : Option AccessibleShower.Record := none
   accessibleUrinalReview : Option AccessibleUrinal.Record := none
+  r3ExpansionReview : Option R3Expansion.Record := none
   outdoorSupportReview : Option OutdoorSupport.Record := none
   heatPumpDrainReview : Option HeatPumpDrain.Record := none
   rooftopReplacementReview : Option RooftopReplacement.Record := none
@@ -2810,6 +2881,30 @@ def accessibleShowerFacts (f : Facts) : Facts :=
   if f.rule.accessibleShowerKind.isNone then f
   else { f with measured := (accessibleShowerResult f).bind Equipment.Finding.value, uncertainty := some 0 }
 
+def Rule.r3ExpansionKind : Rule → Option R3Expansion.Check
+  | .r3Stories => some .stories
+  | .r3Height => some .height
+  | .r3Roof => some .roof
+  | .r3Dwellings => some .dwellings
+  | .r3Multifamily => some .multifamily
+  | .r3TotalArea => some .totalArea
+  | .r3Occupancy => some .occupancy
+  | .r3SharedArea => some .sharedArea
+  | .r3Partitions => some .partitions
+  | .r3Horizontal => some .horizontal
+  | .r3SameLot => some .sameLot
+  | .r3Residence => some .residence
+  | .r3Alarms => some .alarms
+  | .r3Exterior => some .exterior
+  | .r3Escape => some .escape
+  | .r3EnergyBasis => some .energyBasis
+  | .r3EnergyMeasure => some .energyMeasure
+  | .r3Prescriptive => some .prescriptive
+  | .r3FloorLoad => some .floorLoad
+  | .r3SharedLoad => some .sharedLoad
+  | .r3Conversion => some .conversion
+  | _ => none
+
 def Rule.outdoorSupportKind : Rule → Option OutdoorSupport.Check
   | .homeOutdoorSupport => some .support
   | .homeOutdoorAttachment => some .attachment
@@ -2823,8 +2918,15 @@ def Rule.heatPumpDrainKind : Rule → Option HeatPumpDrain.Check
   | .hpwhCold => some .coldClimate
   | _ => none
 
+def r3ExpansionResult (f : Facts) : Option Equipment.Finding := do
+  R3Expansion.evaluate (← f.rule.r3ExpansionKind) (← f.r3ExpansionReview)
+
 def outdoorSupportResult (f : Facts) : Option Equipment.Finding := do
   OutdoorSupport.evaluate (← f.rule.outdoorSupportKind) (← f.outdoorSupportReview)
+
+def r3ExpansionFacts (f : Facts) : Facts :=
+  if f.rule.r3ExpansionKind.isNone then f
+  else { f with measured := (r3ExpansionResult f).bind Equipment.Finding.value, uncertainty := some 0 }
 
 def outdoorSupportFacts (f : Facts) : Facts :=
   if f.rule.outdoorSupportKind.isNone then f
@@ -4542,6 +4644,19 @@ def accessibleShowerStop (f : Facts) : Option (Stop × String) := Id.run do
       return some (.review, "Use the determination derived from the accessible shower evidence.")
     return none
 
+def r3ExpansionStop (f : Facts) : Option (Stop × String) := Id.run do
+  if f.rule.r3ExpansionKind.isNone then return none
+  if f.coverageConfirmed != some true then
+    return some (.missing, "Verify the complete r3 expansion survey.")
+  match r3ExpansionResult f with
+  | none => return some (.missing, "Complete the r3 expansion record for this check.")
+  | some (.outside reason) => return some (.outside, reason)
+  | some (.review reason) => return some (.review, reason)
+  | some result =>
+    if result.value != f.measured || f.uncertainty != some 0 then
+      return some (.review, "Use the determination derived from the r3 expansion evidence.")
+    return none
+
 def outdoorSupportStop (f : Facts) : Option (Stop × String) := Id.run do
   if f.rule.outdoorSupportKind.isNone then return none
   if f.coverageConfirmed != some true then
@@ -5287,6 +5402,7 @@ def preflight (f : Facts) : Option (Stop × String) :=
   else if (accessibleBasinStop f).isSome then accessibleBasinStop f
   else if (accessibleUrinalStop f).isSome then accessibleUrinalStop f
   else if (accessibleShowerStop f).isSome then accessibleShowerStop f
+  else if (r3ExpansionStop f).isSome then r3ExpansionStop f
   else if (outdoorSupportStop f).isSome then outdoorSupportStop f
   else if (heatPumpDrainStop f).isSome then heatPumpDrainStop f
   else if (rooftopReplacementStop f).isSome then rooftopReplacementStop f
@@ -5474,6 +5590,7 @@ def report (facts : Array Facts) : Except String Json := do
     let f := accessibleBasinFacts f
     let f := accessibleUrinalFacts f
     let f := accessibleShowerFacts f
+    let f := r3ExpansionFacts f
     let f := outdoorSupportFacts f
     let f := heatPumpDrainFacts f
     let f := rooftopReplacementFacts f
@@ -5542,6 +5659,8 @@ def report (facts : Array Facts) : Except String Json := do
       ((accessibleUrinalResult f).map Equipment.Finding.reason).getD reason
     else if f.rule.accessibleShowerKind.isSome && (status == conditionMet || status == conditionFailed) then
       ((accessibleShowerResult f).map Equipment.Finding.reason).getD reason
+    else if f.rule.r3ExpansionKind.isSome && (status == conditionMet || status == conditionFailed) then
+      ((r3ExpansionResult f).map Equipment.Finding.reason).getD reason
     else if f.rule.outdoorSupportKind.isSome && (status == conditionMet || status == conditionFailed) then
       ((outdoorSupportResult f).map Equipment.Finding.reason).getD reason
     else if f.rule.heatPumpDrainKind.isSome && (status == conditionMet || status == conditionFailed) then
@@ -5598,7 +5717,7 @@ def report (facts : Array Facts) : Except String Json := do
     let hideSurvey := (f.rule.boilerCheck || f.rule == Rule.elevatorPath || f.rule == Rule.elevatorAccess ||
       f.rule == Rule.elevatorDrains || f.rule.pipeCheck || f.rule.accessBase == Rule.applianceService || f.rule.elevation ||
       f.rule.pitCheck || f.rule.guardCheck || f.rule.hydrogenCheck || f.rule.recordCheck ||
-      f.rule.refrigerantKind.isSome || f.rule.ductKind.isSome || f.rule.residentialFanKind.isSome || f.rule.climateKind.isSome || f.rule.splitKind.isSome || f.rule.pipeInsulationKind.isSome || f.rule.rampKind.isSome || f.rule.elevatorPitKind.isSome || f.rule.adaDoorKind.isSome || f.rule.fixtureSettingKind.isSome || f.rule.liftDisconnectKind.isSome || f.rule.liftPowerKind.isSome || f.rule.energyRatingKind.isSome || f.rule.fenestrationKind.isSome || f.rule.supplementalHeatKind.isSome || f.rule.airBarrierKind.isSome || f.rule.simulationKind.isSome || f.rule.envelopeOpeningsKind.isSome || f.rule.insulationKind.isSome || f.rule.fixtureEfficiencyKind.isSome || f.rule.roomAccessoryKind.isSome || f.rule.accessibleToiletKind.isSome || f.rule.accessibleBasinKind.isSome || f.rule.accessibleUrinalKind.isSome || f.rule.accessibleShowerKind.isSome || f.rule.outdoorSupportKind.isSome || f.rule.heatPumpDrainKind.isSome || f.rule.rooftopReplacementKind.isSome || f.rule.thermalProductKind.isSome || f.rule.plumbingSafetyKind.isSome || f.rule.receptacleKind.isSome || f.rule.legacyWiringKind.isSome || f.rule.manufacturedDuctKind.isSome || f.rule.homeLightKind.isSome || f.rule.heatMeasureKind.isSome || f.rule.showerKind.isSome || f.rule.energyFormKind.isSome || f.rule.energyProjectKind.isSome || f.rule.lightingKind.isSome || f.rule.energySystemKind.isSome || f.rule.energyHVACKind.isSome || f.rule.garageKind.isSome || f.rule.repairCheck || f.rule.interfaceKind.isSome || f.rule.serviceAccess || f.rule.installationCheck || f.rule.locationCheck || f.rule.structureCheck || f.rule.equipmentCheck || f.rule.exitDevice || f.rule.lightRecord || f.rule.adaBay || f.rule.adaCountCheck) && (gate f).isSome
+      f.rule.refrigerantKind.isSome || f.rule.ductKind.isSome || f.rule.residentialFanKind.isSome || f.rule.climateKind.isSome || f.rule.splitKind.isSome || f.rule.pipeInsulationKind.isSome || f.rule.rampKind.isSome || f.rule.elevatorPitKind.isSome || f.rule.adaDoorKind.isSome || f.rule.fixtureSettingKind.isSome || f.rule.liftDisconnectKind.isSome || f.rule.liftPowerKind.isSome || f.rule.energyRatingKind.isSome || f.rule.fenestrationKind.isSome || f.rule.supplementalHeatKind.isSome || f.rule.airBarrierKind.isSome || f.rule.simulationKind.isSome || f.rule.envelopeOpeningsKind.isSome || f.rule.insulationKind.isSome || f.rule.fixtureEfficiencyKind.isSome || f.rule.roomAccessoryKind.isSome || f.rule.accessibleToiletKind.isSome || f.rule.accessibleBasinKind.isSome || f.rule.accessibleUrinalKind.isSome || f.rule.accessibleShowerKind.isSome || f.rule.r3ExpansionKind.isSome || f.rule.outdoorSupportKind.isSome || f.rule.heatPumpDrainKind.isSome || f.rule.rooftopReplacementKind.isSome || f.rule.thermalProductKind.isSome || f.rule.plumbingSafetyKind.isSome || f.rule.receptacleKind.isSome || f.rule.legacyWiringKind.isSome || f.rule.manufacturedDuctKind.isSome || f.rule.homeLightKind.isSome || f.rule.heatMeasureKind.isSome || f.rule.showerKind.isSome || f.rule.energyFormKind.isSome || f.rule.energyProjectKind.isSome || f.rule.lightingKind.isSome || f.rule.energySystemKind.isSome || f.rule.energyHVACKind.isSome || f.rule.garageKind.isSome || f.rule.repairCheck || f.rule.interfaceKind.isSome || f.rule.serviceAccess || f.rule.installationCheck || f.rule.locationCheck || f.rule.structureCheck || f.rule.equipmentCheck || f.rule.exitDevice || f.rule.lightRecord || f.rule.adaBay || f.rule.adaCountCheck) && (gate f).isSome
     let metadata := if hideSurvey || ((f.rule.protection || f.rule.loftCheck || f.rule.pdxFire || f.rule.grade || f.rule == Rule.escapeOpenings) && (gate f).isSome) ||
         (cleanoutStop f).isSome || (f.rule.limited && (specialSpaceStop f).isSome) ||
         (f.rule == Rule.dedicatedHeight && (dedicatedStop f).isSome) ||
@@ -5613,6 +5732,12 @@ def report (facts : Array Facts) : Except String Json := do
         f.mechanicalRecord.any (fun (r : MechanicalRecord.Record) => r.lpGas == some true) then
         metadata.setObjVal! "lpScope" (toJson true)
       else metadata
+    let metadata := match f.rule.r3ExpansionKind, f.r3ExpansionReview with
+      | some k, some r =>
+        if status == conditionMet || status == conditionFailed then
+          metadata.setObjVal! "r3Expansion" (R3Expansion.metrics k r)
+        else metadata
+      | _, _ => metadata
     let metadata := match f.rule.refrigerantKind, f.refrigerantReview with
       | some k, some r =>
         if status == conditionMet || status == conditionFailed then

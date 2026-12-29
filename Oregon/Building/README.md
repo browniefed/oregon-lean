@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 531 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 552 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and [IFC examples for each registered check](#ifc-examples-by-rule). | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -168,8 +168,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-103 stored models with 114 manifests and 120 generated models. Each of the
-531 rules reaches at least one `conditionMet` or `conditionFailed`
+104 stored models with 115 manifests and 120 generated models. Each of the
+552 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad` and `liftPowerOpening`. For those two,
 the contrary examples require review. See `gravity_never_failed` in
@@ -4497,3 +4497,39 @@ Searches included NEC, NFPA 70, 110.26(A), ASHRAE, IFC, IfcOpenShell, building,
 mechanical, electrical, plumbing, fire and accessibility terms. No end-to-end
 Oregon equivalent was identified. Index coverage, ambiguous abbreviations and
 private repositories limit that conclusion.
+
+## Group R-3 design expansion
+
+[Statewide Alternate Method 26-02](https://www.oregon.gov/bcd/codes-stand/Documents/sam-26-02-r3expansion.pdf)
+is optional. Pin the 2025 OSSC, verify its applicability and record the
+applicant's election for this project. The [21 checks](R3Expansion.lean)
+address individual conditions. Even a complete set of positive findings
+leaves other requirements open, including egress, sprinkler design, fire
+assemblies, the full accessibility analysis and structural capacity.
+
+See the [IFC4 example](../../tools/fixtures/building/r3-expansion.ifc)
+and [review file](../../tools/fixtures/building/r3-expansion.json).
+For each IfcBuilding, supply an OregonR3Expansion occurrence property set
+with a matching RecordRef and a r3ExpansionReviews entry. Use whole
+IfcBuildingStorey children, each with direct IfcSpace children where present.
+Use USERDEFINED spaces with ObjectType R3Dwelling for individual units.
+Confirm all stories, the aboveGrade subset and the unit-to-record mapping.
+The importer compares these with aggregation relationships. Legal grade,
+unit boundaries and occupancy remain reviewer decisions. Represent each
+dwelling once. Route split or nested representations to review.
+
+The building record supplies height and controlling fire separation in
+micrometres, aggregate areas in square micrometres and design live loads in
+thousandths of a pound per square foot. Each integer requires a matching
+Error property in the same units. Review the controlling values over the
+entire building. The floor and shared load checks treat the specified load
+as a minimum. The exterior distance condition applies only to claimed relief.
+The alarm, separation and opening flags require documented inspections.
+
+For the ORSC11 energy option, attach one OregonR3Measure record to each
+dwelling, matched to its private reference. Select one qualifying measure
+per unit. Rating inputs use thousandths, including AFUE as a fraction.
+The reported dwelling ordinal follows sorted GlobalId order in the private
+trace. A missing energy record leaves the count usable. The standard OSSC13
+path requires separate review. StructuralPath selects ORSC or engineered.
+Neither path verifies the underlying engineering calculations.

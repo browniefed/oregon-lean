@@ -522,6 +522,27 @@ structural,alteredCapacity,extra/repaired-members.json,repair.json,,,
 structural,criticalRepair,extra/repaired-members.json,repair.json,,,
 structural,gravityLoad,extra/load-boundary.json,,gravity.json,,
 structural,gravityRetrofit,extra/repaired-members.json,repair.json,,,
+structural,r3Alarms,r3-expansion.json,r3-expansion.json,,r3-expansion.json,
+structural,r3Conversion,r3-expansion.json,r3-expansion.json,,r3-expansion.json,
+structural,r3Dwellings,r3-expansion.json,r3-expansion.json,,,
+structural,r3EnergyBasis,r3-expansion.json,r3-expansion.json,,r3-expansion.json,r3-expansion.json
+structural,r3EnergyMeasure,r3-expansion.json,r3-expansion.json,,r3-expansion.json,r3-expansion.json
+structural,r3Escape,r3-expansion.json,r3-expansion.json,,r3-expansion.json,
+structural,r3Exterior,r3-expansion.json,r3-expansion.json,,r3-expansion.json,
+structural,r3FloorLoad,r3-expansion.json,r3-expansion.json,,,r3-expansion.json
+structural,r3Height,r3-expansion.json,r3-expansion.json,,r3-expansion.json,
+structural,r3Horizontal,r3-expansion.json,r3-expansion.json,,r3-expansion.json,
+structural,r3Multifamily,r3-expansion.json,r3-expansion.json,r3-expansion.json,,r3-expansion.json
+structural,r3Occupancy,r3-expansion.json,r3-expansion.json,,r3-expansion.json,
+structural,r3Partitions,r3-expansion.json,r3-expansion.json,,r3-expansion.json,
+structural,r3Prescriptive,r3-expansion.json,r3-expansion.json,,,r3-expansion.json
+structural,r3Residence,r3-expansion.json,r3-expansion.json,,r3-expansion.json,
+structural,r3Roof,r3-expansion.json,r3-expansion.json,,r3-expansion.json,
+structural,r3SameLot,r3-expansion.json,r3-expansion.json,,r3-expansion.json,
+structural,r3SharedArea,r3-expansion.json,r3-expansion.json,,r3-expansion.json,
+structural,r3SharedLoad,r3-expansion.json,r3-expansion.json,,,r3-expansion.json
+structural,r3Stories,r3-expansion.json,r3-expansion.json,,,
+structural,r3TotalArea,r3-expansion.json,r3-expansion.json,,r3-expansion.json,
 structural,roofLayerWeight,roofing.json,extra/heavy-roof-layer.json,,,
 structural,rtuCurb,rooftop-replacement.json,rooftop-replacement.json,rooftop-replacement.json,,
 structural,rtuDimensions,rooftop-geometry.json rooftop-replacement.json,rooftop-geometry.json rooftop-replacement.json,,,

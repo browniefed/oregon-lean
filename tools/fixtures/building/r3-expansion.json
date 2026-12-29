@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "sha256": "04861f1daee1ccc65a9ec441cfe7cbfd154b218e64862f0405e5bffd7cdec8ed",
+  "coverageConfirmed": true,
+  "r3ExpansionReviews": {
+    "0000000000000000000021": {
+      "edition": "2025 OSSC",
+      "recordRef": "PRIVATE-BUILDING-21",
+      "source": "PRIVATE-SURVEY",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "stories": [
+        "0000000000000000000062",
+        "0000000000000000000063",
+        "0000000000000000000064"
+      ],
+      "aboveGrade": [
+        "0000000000000000000062",
+        "0000000000000000000063",
+        "0000000000000000000064"
+      ],
+      "storiesConfirmed": true,
+      "unitsConfirmed": true,
+      "units": {
+        "0000000000000000000066": "PRIVATE-ENERGY-66",
+        "0000000000000000000079": "PRIVATE-ENERGY-79",
+        "0000000000000000000090": "PRIVATE-ENERGY-90",
+        "0000000000000000000103": "PRIVATE-ENERGY-103"
+      }
+    },
+    "0000000000000000000119": {
+      "edition": "2025 OSSC",
+      "recordRef": "PRIVATE-BUILDING-119",
+      "source": "PRIVATE-SURVEY",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "stories": [
+        "0000000000000000000160",
+        "0000000000000000000161",
+        "0000000000000000000162",
+        "0000000000000000000163"
+      ],
+      "aboveGrade": [
+        "0000000000000000000160",
+        "0000000000000000000161",
+        "0000000000000000000162",
+        "0000000000000000000163"
+      ],
+      "storiesConfirmed": true,
+      "unitsConfirmed": true,
+      "units": {
+        "0000000000000000000165": "PRIVATE-ENERGY-165",
+        "0000000000000000000178": "PRIVATE-ENERGY-178",
+        "0000000000000000000189": "PRIVATE-ENERGY-189",
+        "0000000000000000000202": "PRIVATE-ENERGY-202"
+      }
+    },
+    "0000000000000000000219": {
+      "edition": "2025 OSSC",
+      "recordRef": "PRIVATE-BUILDING-219",
+      "source": "PRIVATE-SURVEY",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "stories": [
+        "0000000000000000000232"
+      ],
+      "aboveGrade": [
+        "0000000000000000000232"
+      ],
+      "storiesConfirmed": true,
+      "unitsConfirmed": true,
+      "units": {
+        "0000000000000000000234": "PRIVATE-ENERGY-234",
+        "0000000000000000000235": "PRIVATE-ENERGY-235",
+        "0000000000000000000236": "PRIVATE-ENERGY-236",
+        "0000000000000000000237": "PRIVATE-ENERGY-237",
+        "0000000000000000000238": "PRIVATE-ENERGY-238"
+      }
+    },
+    "0000000000000000000240": {
+      "edition": "2025 OSSC",
+      "recordRef": "PRIVATE-BUILDING-240",
+      "source": "PRIVATE-SURVEY",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "stories": [
+        "0000000000000000000251"
+      ],
+      "aboveGrade": [
+        "0000000000000000000251"
+      ],
+      "storiesConfirmed": true,
+      "unitsConfirmed": true,
+      "units": {
+        "0000000000000000000252": "PRIVATE-UNIT"
+      }
+    }
+  }
+}

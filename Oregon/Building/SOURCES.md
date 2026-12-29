@@ -331,3 +331,12 @@ An index, cross-reference or deleted text can match. OCR errors, line wraps
 and split blocks can hide matches. A hit does not establish applicability
 and an empty result does not prove the provision is absent. Check the page,
 its continuation, exceptions and adopted edition before changing a rule.
+
+### Group R-3 alternate
+
+The November 2026 [statewide alternate](https://www.oregon.gov/bcd/codes-stand/Documents/sam-26-02-r3expansion.pdf)
+is record 117 (2026-02) in the Oregon BCD index. The PDF uses 26-02.
+Match by type, URL and digest to distinguish it from similarly numbered
+interpretations. Pages 1–3 support the elected 2025 OSSC checks, including
+the restricted subset of 2026 ORSC energy measures. Confirm the current
+status, full Chapter 11 pathway and other OSSC provisions independently.

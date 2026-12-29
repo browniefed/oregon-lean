@@ -2638,6 +2638,74 @@ INSPECTION_PROFILES = {
             ),
         ),
     ],
+    "r3Expansion": [
+        (
+            (
+                "IfcBuilding",
+            ),
+            "OregonR3Expansion",
+            (
+                "r3Stories",
+                "r3Height",
+                "r3Roof",
+                "r3Dwellings",
+                "r3Multifamily",
+                "r3TotalArea",
+                "r3Occupancy",
+                "r3SharedArea",
+                "r3Partitions",
+                "r3Horizontal",
+                "r3SameLot",
+                "r3Residence",
+                "r3Alarms",
+                "r3Exterior",
+                "r3Escape",
+                "r3EnergyBasis",
+                "r3EnergyMeasure",
+                "r3Prescriptive",
+                "r3FloorLoad",
+                "r3SharedLoad",
+                "r3Conversion",
+            ),
+            (
+                "Elected",
+                "OccupiedRoofAboveThird",
+                "TypeBAddressed",
+                "OtherOccupancy",
+                "GarageOrCarport",
+                "Partitions708",
+                "Horizontal711",
+                "OtherBuildingOnLot",
+                "SameBuildingAnalysis",
+                "LotSeparationAddressed",
+                "ResidentialOnly",
+                "PublicAccommodation",
+                "AlarmsReviewed",
+                "WallReliefClaimed",
+                "EscapeReviewed",
+                "DwellingBasis",
+                "SplitSystemsHeatPumps",
+                "ConditionedDuctsInside",
+                "PrescriptiveLimits",
+                "SharedLoadsApply",
+                "Conversion",
+                "LegallyExisting",
+                "Chapter34Prescriptive",
+            ),
+            (
+                "EnergyPath",
+                "StructuralPath",
+            ),
+            (
+                "HeightUm",
+                "TotalAreaUm2",
+                "SharedAreaUm2",
+                "MinFireDistanceUm",
+                "FloorMilliPsf",
+                "SharedMilliPsf",
+            ),
+        ),
+    ],
     "outdoorSupport": [
         (
             ("IfcCondenser", "IfcUnitaryEquipment", "IfcChiller"),
@@ -3335,6 +3403,47 @@ INSPECTION_PROFILES = {
 }
 
 
+def r3_measures(spaces, entry, trace):
+    """Bind each elected measure to its reviewed dwelling, without using plan labels."""
+    flags = (
+        "Prescriptive", "Selected", "CombustionInside", "Sealed", "DirectOutdoor",
+        "EnergyStar", "ShowerRecovery", "AllElectric", "PrimaryZoneReplacement",
+        "BedroomControls",
+    )
+    ratings = ("Afue", "Hspf2", "Seer2", "Cop", "Uef")
+    fields = dict.fromkeys(flags, "IfcBoolean")
+    fields.update(dict.fromkeys(("Selection", "System"), "IfcLabel"))
+    for key in ratings:
+        fields[key] = fields[key + "Error"] = "IfcInteger"
+    for space in spaces:
+        guid = space.GlobalId
+        ref = entry["units"][guid]
+        data, _ = inspection_record(
+            space, "OregonR3Measure", ref, fields, trace["units"][guid]
+        )
+        pack_readings(data, ratings)
+        dwelling = {
+            key: data.pop(key)
+            for key in ("selection", "allElectric", "primaryZoneReplacement", "bedroomControls")
+            if key in data
+        }
+        data.update(
+            recordRef=ref,
+            recordConfirmed=entry.get("recordConfirmed") is True,
+            inventoryConfirmed=entry.get("inventoryConfirmed") is True,
+        )
+        yield dict(dwelling, equipment=data)
+
+
+def pack_readings(record, quantities):
+    for name in quantities:
+        field = name[0].lower() + name[1:]
+        value = record.pop(field, None)
+        error = record.pop(field + "Error", None)
+        if value is not None and error is not None:
+            record[field] = {"value": value, "error": error}
+
+
 def profile_records(entries, products, confirmed, key):
     require(
         isinstance(entries, dict) and set(entries) <= products.keys(),
@@ -3458,12 +3567,17 @@ def profile_records(entries, products, confirmed, key):
                     record["product"] in products_by_class[product.is_a()],
                     "reconcile IFC class and reviewed opening type",
                 )
-            for name in quantities:
-                field = name[0].lower() + name[1:]
-                value = record.pop(field, None)
-                error = record.pop(field + "Error", None)
-                if value is not None and error is not None:
-                    record[field] = {"value": value, "error": error}
+            pack_readings(record, quantities)
+            if key == "r3Expansion":
+                from r3_spatial import inventory
+
+                stories, units = inventory(product, a, trace)
+                record.update(storiesAboveGrade=stories, unitCount=len(units))
+                if record.get("energyPath") == "ORSC11" and record.get("elected"):
+                    try:
+                        record["units"] = list(r3_measures(units, a, trace))
+                    except (TypeError, ValueError, KeyError, AttributeError, IndexError) as exc:
+                        trace["energyProblem"] = str(exc)
         except (TypeError, ValueError, KeyError, AttributeError, IndexError) as exc:
             trace["problem"] = str(exc)
             record = {}

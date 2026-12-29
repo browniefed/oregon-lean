@@ -56,6 +56,27 @@ ADVICE = {
     "rtuPosition": "Retain the existing location or submit the relocated installation for structural review.",
     "rtuCurb": "Check direct mounting compatibility or submit the changed support arrangement for structural review.",
     "rtuDocuments": "Attach specifications for both units, document attachment to the curb and record the replacement conditions on the application.",
+    "r3Stories": "Recheck the legal story count and revise the building massing or design path.",
+    "r3Height": "Confirm the grade plane and reduce the building height or change design paths.",
+    "r3Roof": "Relocate the occupied roof or use a different design path.",
+    "r3Dwellings": "Reconcile the unit schedule and revise the dwelling count or occupancy path.",
+    "r3Multifamily": "Document the covered dwelling analysis and Type B design under OSSC 1108.6.3.2 and 1108.7.",
+    "r3TotalArea": "Reconcile all floor areas and reduce total area or use another design path.",
+    "r3Occupancy": "Separate excluded uses from the proposed building or change its design path.",
+    "r3SharedArea": "Reduce the combined utility and storage footprint or change design paths.",
+    "r3Partitions": "Review one-hour partition assemblies and continuity under OSSC 708.",
+    "r3Horizontal": "Review rated floor and ceiling assemblies under OSSC 711.",
+    "r3SameLot": "Document fire separation between independently evaluated buildings on the lot.",
+    "r3Residence": "Resolve transient and public uses with the authority before selecting an occupancy.",
+    "r3Alarms": "Check each dwelling against OSSC Chapter 9 or the allowed ORSC R310 and R311 path.",
+    "r3Exterior": "Increase the controlling separation or review ordinary Chapter 7 protection.",
+    "r3Escape": "Verify each required emergency opening against OSSC Chapter 10.",
+    "r3EnergyBasis": "Review each dwelling separately, confirm split heat pumps and keep conditioned-air ducts inside the envelope.",
+    "r3EnergyMeasure": "Check each selected system and rating under measure 1, 2 or 5 of the 2026 ORSC table. Verify associated installation conditions.",
+    "r3Prescriptive": "Verify all 2026 ORSC design limitations or obtain an engineered design.",
+    "r3FloorLoad": "Have the designer verify floor loads and revise the design for the required capacity.",
+    "r3SharedLoad": "Recheck the controlling corridor, stair and shared-space loads with the structural designer.",
+    "r3Conversion": "Document the Chapter 34 prescriptive conversion analysis.",
     "homeOutdoorSupport": "Provide a suitable foundation or pad. Verify grade clearance, support capacity and installation instructions.",
     "homeOutdoorAttachment": "Check the installed model and revision, then correct the support and fastening to match its installation instructions.",
     "hpwhInstructions": "Correct the drain installation against the instructions for the installed water heater.",
@@ -581,6 +602,27 @@ ISSUE = {
     "rtuPosition": "The replacement has moved from its prior location.",
     "rtuCurb": "The replacement uses a curb adapter or a differently sized curb.",
     "rtuDocuments": "The application lacks required supporting documentation.",
+    "r3Stories": "The alternate allows fewer above-grade stories than the survey records.",
+    "r3Height": "The building exceeds the height limit for this alternate.",
+    "r3Roof": "The occupied roof is too high for this design path.",
+    "r3Dwellings": "There are too many dwellings for the alternate.",
+    "r3Multifamily": "The design omits the required multifamily accessibility review.",
+    "r3TotalArea": "Total building area exceeds the limit for the alternate.",
+    "r3Occupancy": "The building includes an excluded occupancy, private garage or carport.",
+    "r3SharedArea": "Shared storage and utility areas together exceed the allowance.",
+    "r3Partitions": "The vertical separation review identified a fire partition deficiency.",
+    "r3Horizontal": "The horizontal separation review identified an assembly deficiency.",
+    "r3SameLot": "The independent fire separation analysis for buildings on this lot is deficient.",
+    "r3Residence": "The intended use is incompatible with the residential alternate.",
+    "r3Alarms": "The dwelling alarm review identified a deficiency.",
+    "r3Exterior": "The distance is insufficient for the claimed wall or opening relief.",
+    "r3Escape": "The emergency escape and rescue opening review identified a deficiency.",
+    "r3EnergyBasis": "The simplified energy design assumptions are unmet.",
+    "r3EnergyMeasure": "At least one dwelling lacks a qualifying selected energy measure.",
+    "r3Prescriptive": "The design falls outside the prescriptive structural limits.",
+    "r3FloorLoad": "The residential floor design load falls below the required load.",
+    "r3SharedLoad": "The design load for circulation or shared areas falls below the required load.",
+    "r3Conversion": "The recorded conversion method is incompatible with the alternate.",
     "homeOutdoorSupport": "The inspected outdoor equipment lacks a supporting foundation or pad.",
     "homeOutdoorAttachment": "The inspected installation lacks the required support or fastening.",
     "hpwhInstructions": "The general condensate installation differs from the reviewed instructions.",
@@ -1619,7 +1661,7 @@ def fixture_target(result, reading, limit, *, maximum=False):
     result["change"] = direction + " by " + quantity(abs(target - reading["value"]), "um")
 
 
-def shower_changes(comparisons):
+def interval_changes(comparisons):
     """Suggest midpoint changes only for intervals wholly outside a Lean bound."""
     changes = {}
     for key, span in comparisons.items():
@@ -1917,7 +1959,7 @@ def explain(finding, item, sources, facts):
         result["why"] = finding["reason"]
         result.update(spec["accessibleShower"])
         if failed:
-            changes = shower_changes(result["comparisons"])
+            changes = interval_changes(result["comparisons"])
             if changes:
                 result["adjustments"] = changes
     elif rule in (
@@ -1932,6 +1974,11 @@ def explain(finding, item, sources, facts):
             fixture_target(result, result["fixtureDepthUm"], result["minimumDepthUm"])
         if failed and rule == "adaUrinalHeight" and result["urinalType"] == "wallHung":
             fixture_target(result, result["rimHeightUm"], result["maximumRimHeightUm"], maximum=True)
+    elif "r3Expansion" in spec:
+        result["why"] = finding["reason"]
+        result.update(spec["r3Expansion"])
+        if failed and result.get("comparison"):
+            result["adjustments"] = interval_changes({rule: result["comparison"]})
     elif rule in ("homeOutdoorSupport", "homeOutdoorAttachment"):
         result["why"] = finding["reason"]
     elif rule in (

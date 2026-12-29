@@ -278,19 +278,19 @@ def plumbing_crosswalk(toc, sources, index, topics):
 
 
 def interpretation_links(checks, sources, index, topics):
-    """Match individual checks to the exact BCD interpretation and archived hash."""
+    """Match individual checks to the exact BCD decision and archived hash."""
     selected = [
         r
         for r in checks
         if r["status"] == "experimental"
-        and r["provision"].startswith("BCD interpretation ")
+        and r["provision"].startswith(("BCD interpretation ", "SAM 26-02 "))
     ]
     if not selected:
         return
     documents = {
         r["url"]: r
         for r in building_supplements.entries()
-        if r["type"] == "Code interpretation" and not r["rescinded"]
+        if r["type"] in ("Code interpretation", "Alternate method") and not r["rescinded"]
     }
     groups = {}
     for r in selected:
@@ -300,7 +300,13 @@ def interpretation_links(checks, sources, index, topics):
             not doc
             or r["discipline"] not in doc["disciplines"]
             or r["sha256"] != doc.get("sha256")
-            or not r["provision"].startswith(f'BCD interpretation {doc["number"]} ')
+            or not (
+                (doc["type"] == "Code interpretation"
+                 and r["provision"].startswith(f'BCD interpretation {doc["number"]} '))
+                or (doc["type"] == "Alternate method" and doc["id"] == 117
+                    and doc["number"] == "2026-02"
+                    and r["provision"].startswith("SAM 26-02 "))
+            )
             or not page.isdigit()
             or int(page) < 1
         ):

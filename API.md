@@ -668,6 +668,27 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | adaShowerWater | 2010 ADA | Delivered shower water temperature | determination |
 | adaShowerThreshold | 2010 ADA | Shower threshold height and profile | determination |
 | adaShowerEnclosure | 2010 ADA | Shower enclosure access and transfer | determination |
+| r3Stories | 2025 OSSC | R-3 stories above grade plane | determination |
+| r3Height | 2025 OSSC | R-3 building height | determination |
+| r3Roof | 2025 OSSC | R-3 occupied roof location | determination |
+| r3Dwellings | 2025 OSSC | R-3 dwelling count | determination |
+| r3Multifamily | 2025 OSSC | Four-unit multifamily accessibility review | determination |
+| r3TotalArea | 2025 OSSC | R-3 total building area | determination |
+| r3Occupancy | 2025 OSSC | R-3 mixed uses and private vehicle storage | determination |
+| r3SharedArea | 2025 OSSC | Aggregate shared utility and storage area | determination |
+| r3Partitions | 2025 OSSC | Vertical separation between dwellings and shared spaces | determination |
+| r3Horizontal | 2025 OSSC | Horizontal separation between dwellings and shared spaces | determination |
+| r3SameLot | 2025 OSSC | R-3 fire separation on a common lot | determination |
+| r3Residence | 2025 OSSC | Residential use of R-3 dwellings | determination |
+| r3Alarms | 2025 OSSC | R-3 local smoke and carbon monoxide alarms | determination |
+| r3Exterior | 2025 OSSC | Distance for claimed exterior wall or opening relief | determination |
+| r3Escape | 2025 OSSC | R-3 emergency escape and rescue openings | determination |
+| r3EnergyBasis | 2025 OSSC | Simplified R-3 energy design assumptions | determination |
+| r3EnergyMeasure | 2025 OSSC | Qualifying energy measure in each R-3 dwelling | determination |
+| r3Prescriptive | 2025 OSSC | R-3 prescriptive structural design limitations | determination |
+| r3FloorLoad | 2025 OSSC | R-3 design live load for residential floors | determination |
+| r3SharedLoad | 2025 OSSC | R-3 design live load for circulation and shared spaces | determination |
+| r3Conversion | 2025 OSSC | Method for converting a legally existing building | determination |
 | homeOutdoorSupport | 2023 ORSC | Support for independent outdoor ground-supported equipment | determination |
 | homeOutdoorAttachment | 2023 ORSC | Attachment required by the manufacturer | determination |
 | hpwhInstructions | 2025 OMSC | Heat pump water heater drain installation instructions | determination |

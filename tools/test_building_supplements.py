@@ -161,6 +161,7 @@ class Integrity(unittest.TestCase):
                 "hpwhInstructions",
             },
         )
+        self.assertEqual(len(by_id[117]["experimentalChecks"]), 21)
         self.assertIn("rtuWeight", {r["rule"] for r in by_id[59]["experimentalChecks"]})
         self.assertIn(
             "shaftRated", {r["rule"] for r in by_id[112]["experimentalChecks"]}
