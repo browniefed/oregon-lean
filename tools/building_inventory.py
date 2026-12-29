@@ -283,10 +283,10 @@ def ada_chapters(checks, sources, index, topics):
         and r["edition"] == "2010 ADA"
         and r["sha256"] == ada_locators.PDF_SHA256
     }
-    ramps = {
+    dimensions = {
         r["provision"]: r
         for r in checks
-        if r["rule"] in registered and r["rule"].startswith("adaRamp")
+        if r["rule"] in registered and r["rule"].startswith(("adaRamp", "adaDoor"))
     }
     for row in ada_locators.decode(ada_locators.SNAPSHOT.read_bytes()):
         number, kind, page = row["identifier"], row["kind"], int(row["page"])
@@ -298,11 +298,11 @@ def ada_chapters(checks, sources, index, topics):
             if note
             else "Review the provision, related exceptions and federal applicability."
         )
-        if kind == "subsection" and number in ramps:
-            ramp = ramps.pop(number)
-            if ramp["source"] != f"{ada_locators.URL}#page={page}":
-                raise ValueError(f"Reconcile the DOJ ramp reference at {number}")
-            rules, gap = [ramp["rule"]], ramp["next"]
+        if kind == "subsection" and number in dimensions:
+            dimension = dimensions.pop(number)
+            if dimension["source"] != f"{ada_locators.URL}#page={page}":
+                raise ValueError(f"Reconcile the DOJ dimension reference at {number}")
+            rules, gap = [dimension["rule"]], dimension["next"]
         if note and (
             int(note["page"]) != page
             or int(note["printedPage"]) != page - 4
@@ -328,7 +328,7 @@ def ada_chapters(checks, sources, index, topics):
                 page,
             )
         )
-    if links or ramps:
+    if links or dimensions:
         raise ValueError("Unmatched DOJ references")
 
 

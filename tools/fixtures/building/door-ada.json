@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "sha256": "d879404fcb24e8360b713ed8858730b0d698121a219baa73969cd49647a43748",
+  "coverageConfirmed": true,
+  "disciplines": [
+    "architecture",
+    "structure",
+    "electrical",
+    "mechanical",
+    "plumbing",
+    "fire"
+  ],
+  "adaDoors": {
+    "0000000000000000000010": {
+      "source": "PRIVATE-SYNTHETIC-SURVEY",
+      "edition": "2010 ADA",
+      "unitBasis": "US",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "uncertainty": 0,
+      "stop": "0000000000000000000020",
+      "threshold": "0000000000000000000030",
+      "floor": "0000000000000000000040",
+      "jambs": [
+        "0000000000000000000050",
+        "0000000000000000000060"
+      ],
+      "newConstruction": true,
+      "accessibleRoute": true,
+      "manualSwinging": true,
+      "singleLeaf": true,
+      "openNinetyConfirmed": true,
+      "projectionsAccounted": true,
+      "bevelConfirmed": false,
+      "userPassage": true
+    }
+  }
+}

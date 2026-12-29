@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 338 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 343 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and five additional checks on supplied facts. | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -149,8 +149,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-65 stored models with 76 manifests and 15 generated models. Each of the
-338 rules reaches at least one `conditionMet` or `conditionFailed`
+67 stored models with 78 manifests and 15 generated models. Each of the
+343 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Some examples rely on inspection records, product
 ratings and reviewer assertions. This audit measures execution of the
 registered rules. It cannot measure the percentage of each code covered,
@@ -574,7 +574,9 @@ exceptions, full surveyed extent and all six disciplines.
 
 * Use `ElevatorPath` for a straight path and `ElevatorAccess` for the
   required maintenance direction. The positive local Y end must touch
-  the named `componentRef`. A reviewer confirms a complete, governing
+  the named `componentRef`. Identify the floor slab in `floor`. The path
+  starts at its approach edge. Survey the full component height, center
+  the approach on the face and span the full face for service. A reviewer confirms a complete, governing
   survey in `maintenanceConfirmed` and `footprintConfirmed`. A narrow
   arbitrary sample cannot establish a failure. Intrusions require a new
   survey. Lean compares the local X width or Y depth with the applicable
@@ -590,6 +592,44 @@ exceptions, full surveyed extent and all six disciplines.
 The example path meets the SI minimum, the maintenance space falls short
 and the room contains a floor drain. The drain theorem proves that a
 passing count is zero. It assumes accurate survey evidence.
+
+### Adjacent elevator pits
+
+The [paired pits](../../tools/fixtures/building/elevator-pits.ifc) and
+[guard survey](../../tools/fixtures/building/elevator-pits.json) illustrate
+Table 2-L §2.2.3.1. Oregon removed the difference in floor elevation as a
+trigger. Check adjacent pits even if the two floors are level.
+
+`elevatorPits` identifies an IfcRailing guard and two USERDEFINED
+`ElevatorPit` spaces. The rectangular model must span the common edge.
+Confirm both space bases represent finished pit floors and that the top
+represents the lowest guard height. The adapter subtracts the higher
+floor elevation. Missing geometry needs review. An absent guard can be
+reported through a documented `elevatorPitReview` in the direct API.
+
+Supply the material, opening survey and access door observations from
+the referenced record. A solid guard envelope cannot establish any of
+these facts. Enter a perforated guard's limiting sphere diameter as
+`largestOpeningUm` with `value` and `error`. Equality goes to review.
+If no recognized unit basis is provided, a numeric outcome requires
+agreement between the SI and US comparisons.
+
+### Accessible swinging doors
+
+The [door example](../../tools/fixtures/building/door-ada.ifc) and
+[survey](../../tools/fixtures/building/door-ada.json) address two
+[2010 ADA](https://www.ada.gov/assets/pdfs/2010-design-standards.pdf#page=123)
+conditions for new single-leaf manual doors. Verify federal scope and
+exceptions separately from Oregon accessibility requirements.
+
+Each `adaDoors` entry identifies the open leaf, latch stop, two parallel
+jambs, full-depth threshold and level floor. The adapter measures the gap
+from the leaf face to the stop, opening depth and threshold rise. The
+reviewer confirms the right-angle opening, projections and bevel. A
+rectangular envelope cannot verify a bevel. Uncertain depth near the
+wider opening trigger needs a width sufficient for both possible cases
+to pass. Unmodeled projections require review. The sample width passes
+and the threshold fails. Survey maneuvering space separately.
 
 ### Heating boiler clearance
 

@@ -2948,6 +2948,116 @@ class Building(unittest.TestCase):
                 self.assertIsNone(row["spec"]["limit"])
                 self.assertNotIn("stallFailures", row["spec"])
 
+    def test_pit_and_door_records(self):
+        cases = []
+
+        def check(rule, expected, **changes):
+            pit = rule.startswith("elevatorPit")
+            group = "elevatorPitReview" if pit else "adaDoorReview"
+            record = (
+                {
+                    "recordRef": "PRIVATE",
+                    "recordConfirmed": True,
+                    "adjacentPit": True,
+                    "guardPresent": True,
+                    "installationConfirmed": True,
+                    "higherFloorConfirmed": True,
+                    "lowestTopConfirmed": True,
+                    "accessDoor": False,
+                    "openingSurveyComplete": True,
+                    "perforated": True,
+                }
+                if pit
+                else {
+                    "accessibleRoute": True,
+                    "manualSwinging": True,
+                    "userPassage": True,
+                    "singleLeaf": True,
+                    "newConstruction": True,
+                    "openNinetyConfirmed": True,
+                    "projectionsAccounted": True,
+                    "thresholdProvided": True,
+                }
+            )
+            f = {
+                "rule": rule,
+                "edition": "2024 Oregon Elevator Specialty Code" if pit else "2010 ADA",
+                "unit": "determination",
+                "subject": "PRIVATE",
+                "evidenceRef": "PRIVATE",
+                "exceptionsCleared": True,
+                "scopeConfirmed": True,
+                "coverageConfirmed": True,
+                "measured": 1,
+                "uncertainty": 0,
+                group: {**record, "unitBasis": "US", **changes},
+            }
+            cases.append((f, expected))
+
+        def read(n, e=0):
+            return {"value": n, "error": e}
+
+        check("elevatorPitMaterial", MISSING, guardMaterial="metal", recordRef="")
+        check("elevatorPitMaterial", FAIL, guardPresent=False)
+        check("elevatorPitMaterial", FAIL, guardMaterial="wood")
+        check(
+            "elevatorPitOpenings",
+            FAIL,
+            perforated=False,
+            accessDoor=True,
+            doorSelfClosing=False,
+        )
+        check("elevatorPitOpenings", REVIEW, largestOpeningUm=read(50800))
+        check("elevatorPitOpenings", MET, largestOpeningUm=read(50400))
+        check("elevatorPitOpenings", FAIL, largestOpeningUm=read(50400), unitBasis="SI")
+        check(
+            "elevatorPitHeight",
+            REVIEW,
+            unitBasis=None,
+            topAboveHigherFloorUm=read(2003000),
+        )
+        check("elevatorPitHeight", FAIL, topAboveHigherFloorUm=read(2003000))
+        check("elevatorPitHeight", MET, topAboveHigherFloorUm=read(2006600))
+        check("adaDoorWidth", MISSING, openNinetyConfirmed=False)
+        for status, d in [
+            (MET, read(609600)),
+            (REVIEW, read(609600, 1)),
+            (FAIL, read(609601)),
+        ]:
+            check("adaDoorWidth", status, openingDepthUm=d, clearWidthUm=read(812800))
+        check("adaDoorThreshold", MISSING, thresholdHeightUm=read(12700))
+        check(
+            "adaDoorThreshold", MET, thresholdHeightUm=read(12700), bevelConfirmed=True
+        )
+        check(
+            "adaDoorThreshold",
+            FAIL,
+            thresholdHeightUm=read(12700),
+            bevelConfirmed=False,
+        )
+        check(
+            "adaDoorThreshold",
+            REVIEW,
+            thresholdHeightUm=read(12700, 1),
+            bevelConfirmed=True,
+        )
+        result = query({"action": "buildingNotice", "facts": [f for f, _ in cases]})
+        self.assertNotIn("PRIVATE", json.dumps(result))
+        self.assertEqual(
+            [r["status"] for r in result["findings"]], [v for _, v in cases]
+        )
+        rows = query(
+            {
+                "action": "buildingInventory",
+                "discipline": "accessibility",
+                "prefix": "404.2.",
+            }
+        )["locators"]
+        self.assertEqual(
+            [(r["page"], r["rules"]) for r in rows if r["rules"]],
+            [(123, ["adaDoorWidth"]), (128, ["adaDoorThreshold"])],
+        )
+
     def test_elevator(self):
         base = {
             "edition": "2024 Oregon Elevator Specialty Code",
@@ -3408,6 +3518,8 @@ class Building(unittest.TestCase):
                 "adaRampSlope",
                 "adaRampCross",
                 "adaRampRise",
+                "adaDoorWidth",
+                "adaDoorThreshold",
             },
         )
         self.assertTrue(
@@ -7137,7 +7249,7 @@ class Building(unittest.TestCase):
             registry = [
                 row for row in csv.DictReader(f) if row["status"] == "experimental"
             ]
-        self.assertEqual(len(registry), 338)
+        self.assertEqual(len(registry), 343)
         self.assertEqual(set(ADVICE), {r["rule"] for r in registry})
         examples = [{"rule": row["rule"], "subject": "inventory"} for row in registry]
         result = query({"action": "building", "facts": examples})
@@ -7702,6 +7814,42 @@ class IFC(unittest.TestCase):
         self.addCleanup(folder.cleanup)
         self.path = Path(folder.name) / "example.ifc"
 
+    def test_ifc_pit_and_door(self):
+        cases = []
+
+        def check(text, expected):
+            facts, _ = self.changed(text)
+            self.assertEqual(len(facts), len(expected))
+            cases.extend(zip(facts, expected))
+
+        path = DATA / "door-ada.ifc"
+        src = path.read_text()
+        self.manifest = json.loads(path.with_suffix(".json").read_text())
+        rows = review(path, self.manifest, findings_only=True)["findings"]
+        self.assertEqual(rows[0]["clearWidthUm"]["value"], 840000)
+        self.assertEqual(rows[1]["thresholdHeightUm"]["value"], 15000)
+        self.assertNotIn("PRIVATE", json.dumps(rows))
+        check(src, [MET, FAIL])
+        check(src.replace("442.5,120.", "400.,120."), [MISSING] * 2)
+        check(
+            src.replace("900.,45.", "900.,85.").replace("-427.5,550.", "-407.5,550."),
+            [FAIL, FAIL],
+        )
+        check(src.replace("#34,#4,#7,15.", "#34,#4,#7,6."), [MET, MET])
+        self.manifest["adaDoors"][PANEL]["openNinetyConfirmed"] = False
+        check(src, [MISSING, FAIL])
+        path = DATA / "elevator-pits.ifc"
+        src = path.read_text()
+        self.manifest = json.loads(path.with_suffix(".json").read_text())
+        check(src, [MET] * 3)
+        check(src.replace("50.,2400.", "50.,2399."), [MISSING] * 3)
+        check(src.replace("#34,#4,#7,2100.", "#34,#4,#7,1999."), [MET, MET, FAIL])
+        self.manifest["elevatorPits"][DUCT]["guardMaterial"] = "wood"
+        check(src, [FAIL, MET, MET])
+        self.manifest["disciplines"] = ["mechanical"]
+        check(src, [MISSING] * 3)
+        self.assertEqual(statuses([f for f, _ in cases]), [v for _, v in cases])
+
     def test_ifc_elevator(self):
         path = DATA / "elevator.ifc"
         src = path.read_text()
@@ -7718,6 +7866,13 @@ class IFC(unittest.TestCase):
             self.assertEqual(len(facts), 3)
             cases.extend(zip(facts, expected))
 
+        check(
+            src.replace("1500.0,0.0,-100.0", "1500.0,0.0,2900.0"), [MET, FAIL, MISSING]
+        )
+        check(src.replace("1500.0,0.0,-100.0", "1950.0,0.0,-100.0"), [MET, FAIL, FAIL])
+        check(src.replace("FLOORWASTE", "GULLYTRAP"), [MET, FAIL, FAIL])
+        check(src.replace("2100.0", "1.0"), [MISSING, MISSING, FAIL])
+        check(src.replace("800.0,550.0", "1.0,550.0"), [MET, MISSING, FAIL])
         check(src.replace("1500.0,0.0,-100.0", "2200.0,0.0,-100.0"), [MET, FAIL, MET])
         check(
             src.replace("1500.0,0.0,-100.0", "2000.0,0.0,-100.0"), [MET, FAIL, MISSING]
@@ -7778,6 +7933,8 @@ class IFC(unittest.TestCase):
         )
         a["uncertainty"] = 1
         check(src, [FAIL, REVIEW])
+        a["objects"][beam] = "equipment"
+        check(src.replace("2714.4", "2000.0"), [MISSING] * 2)
         a["objects"][beam] = "unknown"
         check(src, [MISSING] * 2)
         a["objects"].pop(beam)

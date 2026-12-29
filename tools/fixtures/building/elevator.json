@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "sha256": "c12edf62c3a0ab496f7a551c702b7286cdcab02b7d8fee9dd4327659e27bf71d",
+  "sha256": "d98e7c6398c530939d90aa5f6ff45c2eedbe28def9ff7e3c1e3cc527e0a32fde",
   "coverageConfirmed": true,
   "disciplines": [
     "architecture",
@@ -21,7 +21,8 @@
       "componentRef": "0000000000000000000040",
       "maintenanceConfirmed": true,
       "unitBasis": "SI",
-      "uncertainty": 0
+      "uncertainty": 0,
+      "floor": "0000000000000000000070"
     },
     "0000000000000000000020": {
       "rule": "elevatorAccess",
@@ -33,7 +34,8 @@
       "componentRef": "0000000000000000000040",
       "maintenanceConfirmed": true,
       "unitBasis": "SI",
-      "uncertainty": 0
+      "uncertainty": 0,
+      "floor": "0000000000000000000070"
     },
     "0000000000000000000030": {
       "rule": "elevatorDrains",
@@ -46,7 +48,8 @@
       "drainInventoryConfirmed": true,
       "objects": {
         "0000000000000000000040": "other",
-        "0000000000000000000050": "drain"
+        "0000000000000000000050": "drain",
+        "0000000000000000000070": "other"
       }
     }
   }

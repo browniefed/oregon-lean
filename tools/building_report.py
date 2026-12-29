@@ -4,6 +4,11 @@ import csv
 from pathlib import Path
 
 ADVICE = {
+    "adaDoorWidth": "Increase the clear opening and recheck the depth and hardware projections.",
+    "adaDoorThreshold": "Lower or remove the threshold or provide the required bevel where eligible.",
+    "elevatorPitMaterial": "Provide a continuous metal guard and check the separation and opening details.",
+    "elevatorPitOpenings": "Review the largest opening and restore the self-closing action of any access door.",
+    "elevatorPitHeight": "Raise the lowest guard top and recheck it against the higher pit floor.",
     "elevatorPath": "Widen the clear path to the component and verify the route after relocation.",
     "elevatorAccess": "Move the obstruction or component and recheck the full service envelope.",
     "elevatorDrains": "Coordinate a drainage redesign outside the restricted space and verify the revised layout.",
@@ -336,6 +341,11 @@ ADVICE = {
 # Written for a recipient who can consult the cited edition separately.
 # No interpolation of measurements, private reasons, limits or source excerpts.
 ISSUE = {
+    "adaDoorWidth": "The open leaf and opposite stop leave too little clear width.",
+    "adaDoorThreshold": "The threshold rise or edge profile falls outside the allowed range.",
+    "elevatorPitMaterial": "A qualifying metal guard was not established between the pits.",
+    "elevatorPitOpenings": "The guard fails the opening or self-closing door check.",
+    "elevatorPitHeight": "The pit guard ends too low above the higher floor.",
     "elevatorPath": "The surveyed maintenance path is too narrow.",
     "elevatorAccess": "The service direction has insufficient clearance.",
     "elevatorDrains": "The surveyed elevator equipment space contains a drain.",
@@ -1301,6 +1311,12 @@ def explain(finding, item, sources, facts):
     elif rule in ("adaRampSlope", "adaRampCross", "adaRampRise"):
         result["why"] = failure_reason(rule, spec) if failed else finding["reason"]
         result.update(spec["ramp"])
+    elif rule in ("elevatorPitMaterial", "elevatorPitOpenings", "elevatorPitHeight"):
+        result["why"] = failure_reason(rule, spec) if failed else finding["reason"]
+        result.update(spec["elevatorPit"])
+    elif rule in ("adaDoorWidth", "adaDoorThreshold"):
+        result["why"] = failure_reason(rule, spec) if failed else finding["reason"]
+        result.update(spec["adaDoor"])
     elif rule in (
         "mdDuctListing",
         "mdDuctInsulation",

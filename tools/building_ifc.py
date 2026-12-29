@@ -2302,6 +2302,112 @@ def duct_survey(group, a, products, scale, context, trace):
     return survey
 
 
+def accessible_door_measurements(guid, a, products, boxes, trace):
+    """One rectangular threshold between parallel jambs, an open leaf and its opposite stop."""
+    stop, threshold, floor = a["stop"], a["threshold"], a["floor"]
+    jambs = a["jambs"]
+    require(isinstance(jambs, list) and len(jambs) == 2, "identify both jambs")
+    ids = {guid, stop, threshold, floor, *jambs}
+    require(
+        len(ids) == 6 and ids <= boxes.keys(), "identify six distinct survey solids"
+    )
+    require(
+        products[guid].is_a("IfcDoor")
+        and products[guid].OperationType in ("SINGLE_SWING_LEFT", "SINGLE_SWING_RIGHT")
+        and products[floor].is_a("IfcSlab")
+        and all(products[g].is_a("IfcWall") for g in jambs)
+        and products[stop].ObjectType == "DoorStop"
+        and products[threshold].ObjectType == "DoorThreshold",
+        "verify the door, jambs, floor, stop and threshold",
+    )
+    sill = boxes[threshold]
+    width, depth, rise = sill[4:]
+    x, y, z, w, d, h = local_box(sill, boxes[floor])
+    require(
+        z + h == 0 and 2 * abs(x) + width <= w and 2 * abs(y) + depth <= d,
+        "verify a continuous level floor below the threshold",
+    )
+    for side, (x, y, z, w, d, h) in zip(
+        (-1, 1), sorted(local_box(sill, boxes[j]) for j in jambs)
+    ):
+        require(
+            2 * x == side * (width + w)
+            and y == 0
+            and d == depth
+            and z == 0
+            and h > rise,
+            "check the full opening depth at both jambs",
+        )
+    x, y, z, w, d, h = local_box(sill, boxes[guid])
+    sx, sy, sz, sw, sd, sh = local_box(sill, boxes[stop])
+    require(
+        (boxes[guid][3] - sill[3]) % 2 == 1
+        and d > w
+        and 2 * abs(x) + w == width
+        and x * sx < 0
+        and 2 * abs(sx) + sw == width
+        and 2 * abs(sy) + sd <= depth
+        and 2 * abs(y - sy) < d + sd
+        and z >= rise
+        and sz >= rise
+        and min(z + h, sz + sh) > max(z, sz),
+        "verify the open leaf and opposite stop at the opening",
+    )
+    gap = width - w - sw
+    require(gap > 0, "resolve intersecting leaf and stop")
+    passage = (*sill[:3], sill[3], width, depth, max(z + h, sz + sh))
+    trace["intrusions"] = [
+        key
+        for _, _, key, _ in intrusions(
+            passage, {key: b for key, b in boxes.items() if key not in ids}
+        )
+    ]
+    require(not trace["intrusions"], "resolve additional projections at the doorway")
+    e = a["uncertainty"]
+    require(type(e) is int and e >= 0, "verify the door measurement uncertainty")
+
+    def read(value):
+        return {"value": int(value), "error": e + int(value != int(value))}
+
+    return {
+        "clearWidthUm": read(gap),
+        "openingDepthUm": read(depth),
+        "thresholdHeightUm": read(rise),
+        "thresholdProvided": True,
+    }
+
+
+def accessible_doors(entries, products, boxes, surveyed):
+    facts, details = [], {}
+    require(set(entries) <= products.keys(), "unknown accessible door")
+    for guid, a in sorted(entries.items()):
+        trace = details[guid] = {}
+        record = {
+            k: a.get(k)
+            for k in (
+                "unitBasis",
+                "newConstruction",
+                "accessibleRoute",
+                "manualSwinging",
+                "singleLeaf",
+                "openNinetyConfirmed",
+                "projectionsAccounted",
+                "bevelConfirmed",
+                "userPassage",
+            )
+        }
+        try:
+            require(surveyed, "verify all disciplines and geometry")
+            record.update(accessible_door_measurements(guid, a, products, boxes, trace))
+        except (TypeError, ValueError, KeyError, IndexError, AttributeError) as exc:
+            trace["problem"] = str(exc)
+        for rule in ("adaDoorWidth", "adaDoorThreshold"):
+            fact = base_fact(a, guid, rule, "determination", "problem" not in trace)
+            fact["adaDoorReview"] = record
+            facts.append(fact)
+    return facts, details
+
+
 def elevator_spaces(entries, products, boxes, surveyed, scale, context):
     """Reviewed rectangular service volumes and complete inventories of drain inlets."""
     facts, details = [], {}
@@ -2349,25 +2455,26 @@ def elevator_spaces(entries, products, boxes, surveyed, scale, context):
                 inside = trace["drains"] = []
                 for key, role in sorted(roles.items()):
                     obj = products[key]
-                    if obj.is_a("IfcWasteTerminal"):
-                        require(
-                            obj.PredefinedType in ("FLOORWASTE", "FLOORTRAP")
-                            and role == "drain",
-                            "reconcile waste terminals with the drain inventory",
-                        )
-                    if role == "other":
-                        continue
-                    # The reviewed inlet is the top face, including flush installations.
+                    # Top face is the reviewed inlet, including a flush floor installation.
                     x, y, z, w, d, h = local_box(region, boxes[key])
                     if (
                         z + h < 0
-                        or z + h >= region[6]
+                        or z >= region[6]
                         or 2 * abs(x) > region[4] + w
                         or 2 * abs(y) > region[5] + d
                     ):
                         continue
+                    if obj.is_a("IfcWasteTerminal"):
+                        require(
+                            role == "drain",
+                            "reconcile waste terminals with the drain inventory",
+                        )
+                    if role == "other":
+                        continue
                     require(
-                        2 * abs(x) + w < region[4] and 2 * abs(y) + d < region[5],
+                        z + h < region[6]
+                        and 2 * abs(x) + w <= region[4]
+                        and 2 * abs(y) + d <= region[5],
                         "resolve inlet on room boundary",
                     )
                     inside.append(key)
@@ -2380,18 +2487,37 @@ def elevator_spaces(entries, products, boxes, surveyed, scale, context):
                 )
                 component = a["componentRef"]
                 require(
-                    component in boxes and products[component].is_a("IfcElement"),
+                    component in boxes
+                    and products[component].is_a("IfcElement")
+                    and len(boxes) > 1,
                     "identify the maintained component",
                 )
                 # Each volume must terminate at the nominated component on its local +Y face.
                 x, y, z, w, d, h = local_box(region, boxes[component])
                 require(
                     2 * y == d + region[5]
-                    and 2 * abs(x) < w + region[4]
-                    and z < region[6]
-                    and z + h > 0,
+                    and z >= 0
+                    and z + h <= region[6]
+                    and (2 * abs(x) <= w if path else 2 * abs(x) + w <= region[4]),
                     "link the end of the survey to the component face",
                 )
+                floor = a["floor"]
+                require(
+                    products[floor].is_a("IfcSlab") and floor != component,
+                    "verify approach floor",
+                )
+                fx, fy, fz, fw, fd, fh = local_box(region, boxes[floor])
+                require(
+                    fz + fh == 0
+                    and 2 * abs(fx) + region[4] <= fw
+                    and 2 * abs(fy) + region[5] <= fd,
+                    "verify the approach lies on the surveyed floor",
+                )
+                if path:
+                    require(
+                        2 * fy - fd == -region[5],
+                        "start the straight path at the nominated floor edge",
+                    )
                 trace["intrusions"] = [
                     key for _, _, key, _ in intrusions(region, boxes)
                 ]
@@ -2445,6 +2571,24 @@ def heating_boilers(entries, products, boxes, surveyed):
             top, top_id = probe, None
             squared, side_id = probe**2, None
             for key, role in sorted(roles.items()):
+                if role == "equipment":
+                    require(
+                        not any(
+                            products[key].is_a(t)
+                            for t in (
+                                "IfcBeam",
+                                "IfcColumn",
+                                "IfcMember",
+                                "IfcPlate",
+                                "IfcRoof",
+                                "IfcSlab",
+                                "IfcWall",
+                                "IfcFooting",
+                                "IfcPile",
+                            )
+                        ),
+                        "reconcile structural elements with the survey classification",
+                    )
                 x, y, z, w, d, h = local_box(body, boxes[key])
                 dx, dy = abs(x) - (width + w) / 2, abs(y) - (depth + d) / 2
                 if z < height and z + h > 0:
@@ -8942,6 +9086,8 @@ def extract(path, assertions):
         or assertions.get("pipeInsulationReviews")
         or assertions.get("homeLightReviews")
         or assertions.get("heatMeasureReviews")
+        or assertions.get("elevatorPits")
+        or assertions.get("adaDoors")
         or assertions.get("elevatorSpaces")
         or assertions.get("heatingBoilers")
         or assertions.get("manufacturedDuctReviews")
@@ -9159,6 +9305,20 @@ def extract(path, assertions):
         assertions.get("heatMeasureReviews", {}), by_id, confirmed
     )
     facts.extend(heat_measures)
+    pit_guard_details = {}
+    if assertions.get("elevatorPits"):
+        if __package__:
+            from .elevator_pit_ifc import elevator_pits
+        else:
+            from elevator_pit_ifc import elevator_pits
+        pit_guard_facts, pit_guard_details = elevator_pits(
+            assertions["elevatorPits"], by_id, boxes, scale, context, surveyed
+        )
+        facts.extend(pit_guard_facts)
+    door_facts, door_details = accessible_doors(
+        assertions.get("adaDoors", {}), by_id, boxes, surveyed
+    )
+    facts.extend(door_facts)
     elevator_facts, elevator_details = elevator_spaces(
         assertions.get("elevatorSpaces", {}), by_id, boxes, surveyed, scale, context
     )
@@ -9405,6 +9565,8 @@ def extract(path, assertions):
         "pipeInsulationReviews": insulation_details,
         "homeLightReviews": home_light_details,
         "heatMeasureReviews": heat_measure_details,
+        "elevatorPits": pit_guard_details,
+        "adaDoors": door_details,
         "elevatorSpaces": elevator_details,
         "heatingBoilers": boiler_details,
         "manufacturedDuctReviews": md_details,

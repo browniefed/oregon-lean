@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "sha256": "8f96f44d48688af3d3aece38dca812d7b9e3f90a71f40c6889e2ca79de740035",
+  "coverageConfirmed": true,
+  "disciplines": [
+    "architecture",
+    "structure",
+    "electrical",
+    "mechanical",
+    "plumbing",
+    "fire"
+  ],
+  "elevatorPits": {
+    "0000000000000000000030": {
+      "source": "PRIVATE-SYNTHETIC-SURVEY",
+      "edition": "2024 Oregon Elevator Specialty Code",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "unitBasis": "SI",
+      "uncertainty": 0,
+      "footprintConfirmed": true,
+      "pits": [
+        "0000000000000000000010",
+        "0000000000000000000020"
+      ],
+      "guardMaterial": "steel",
+      "perforated": false,
+      "accessDoor": false,
+      "higherFloorConfirmed": true,
+      "lowestTopConfirmed": true,
+      "installationConfirmed": true,
+      "recordConfirmed": true,
+      "openingSurveyComplete": true
+    }
+  }
+}

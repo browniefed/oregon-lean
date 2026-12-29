@@ -285,6 +285,7 @@ For manufactured dwellings, query
 `{"action":"buildingInventory","discipline":"manufactured","prefix":"10-2"}`.
 Use `source` to distinguish the 2010 installation code from the separate 2002
 park chapter. Check `kind` for same-numbered tables and provisions.
+See [adjacent pits](Oregon/Building/README.md#adjacent-elevator-pits) and [accessible doors](Oregon/Building/README.md#accessible-swinging-doors) for geometry and record requirements.
 For accessibility, use a numeric prefix such as `405.2`. The DOJ chapter
 index identifies each provision, figure and table separately by `kind`.
 A `marker` of `repeat` preserves another occurrence of a number. Some
@@ -484,6 +485,11 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | adaRampSlope | 2010 ADA | Running slope of a straight new accessible ramp run | determination |
 | adaRampCross | 2010 ADA | Cross slope of a straight new accessible ramp run | determination |
 | adaRampRise | 2010 ADA | Vertical rise along a single new accessible ramp run | determination |
+| elevatorPitMaterial | 2024 Oregon Elevator Specialty Code | Presence and material of the guard between adjacent elevator pits | determination |
+| elevatorPitOpenings | 2024 Oregon Elevator Specialty Code | Opening and access door survey of the elevator pit guard | determination |
+| elevatorPitHeight | 2024 Oregon Elevator Specialty Code | Lowest guard top relative to the higher of the adjacent pit floors | determination |
+| adaDoorWidth | 2010 ADA | Clear opening of one new manual swinging door on an accessible route | determination |
+| adaDoorThreshold | 2010 ADA | Threshold height and bevel of a new manual swinging door on an accessible route | determination |
 | mdDuctListing | 2010 OMDISC | Underfloor HVAC duct product listing | determination |
 | mdDuctInsulation | 2010 OMDISC | Insulation rating of manufactured dwelling duct material | determination |
 | mdDuctVapor | 2010 OMDISC | Permeance rating of the duct vapor retarder | determination |

@@ -1,6 +1,8 @@
 discipline,rule,conditionMet,conditionFailed,requiresReview,missingEvidence,inapplicable
 accessibility,adaAisleSide,extra/angled-van.json,,,,ada.json extra/angled-van.json surface.json
 accessibility,adaCount,ada.json extra/angled-van.json,,,,
+accessibility,adaDoorThreshold,,door-ada.json,,,
+accessibility,adaDoorWidth,door-ada.json,,,,
 accessibility,adaFinish,surface.json,,,ada.json extra/angled-van.json,
 accessibility,adaHeadroom,,ada.json extra/angled-van.json,,,ada.json extra/angled-van.json surface.json
 accessibility,adaLayout,ada.json extra/angled-van.json surface.json,,,,
@@ -51,6 +53,9 @@ electrical,replacementDepth,service.replacement.json,,,,
 elevator,elevatorAccess,,elevator.json,,,
 elevator,elevatorDrains,,elevator.json,,,
 elevator,elevatorPath,elevator.json,,,,
+elevator,elevatorPitHeight,elevator-pits.json,,,,
+elevator,elevatorPitMaterial,elevator-pits.json,,,,
+elevator,elevatorPitOpenings,elevator-pits.json,,,,
 energy,barrierReview,,extra/barrier-and-renewables.json,,,energy-forms.json extra/leakage-boundary.json
 energy,blowerPath,energy-forms.json extra/barrier-and-renewables.json extra/leakage-boundary.json,,,,
 energy,blowerProvider,energy-forms.json extra/barrier-and-renewables.json extra/leakage-boundary.json,,,,

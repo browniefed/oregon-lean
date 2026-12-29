@@ -56,7 +56,7 @@ class Specialty(unittest.TestCase):
             ("boiler", "Supplement 3", "1", 2),
             ("boiler", "1.6.3", "1", 1),
             ("elevator", "Appendix A", "", 6),
-            ("elevator", "2.2.3.1", "", 1),
+            ("elevator", "2.1.4", "", 1),
         ]:
             r = inventory({"discipline": area, "prefix": prefix})
             (row,) = r["locators"]
@@ -96,6 +96,10 @@ class Specialty(unittest.TestCase):
             ]
             return next(r for r in rows if r["identifier"] == identifier)
 
+        self.assertEqual(
+            locate("2.2.3.1")["rules"],
+            ["elevatorPitMaterial", "elevatorPitOpenings", "elevatorPitHeight"],
+        )
         for identifier in ("4.3", "5.9", "5.11"):
             self.assertEqual(locate(identifier)["scope"], "not-adopted")
         for identifier, rule in [
