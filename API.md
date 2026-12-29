@@ -988,6 +988,11 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | boilerBankPowerBank | 2024 OBPVSC | Power boiler battery separation | determination |
 | boilerBankHeatingBank | 2024 OBPVSC | Heating boiler battery separation | determination |
 | boilerBankManhole | 2024 OBPVSC | Heating boiler manhole entry clearance | determination |
+| liftRoomSign | 2024 Oregon Elevator Specialty Code | Elevator access door signage | determination |
+| liftRoomMaterials | 2024 Oregon Elevator Specialty Code | Elevator door sign materials | determination |
+| liftRoomLighting | 2024 Oregon Elevator Specialty Code | Elevator service floor lighting | determination |
+| liftRoomEquipment | 2024 Oregon Elevator Specialty Code | Elevator room equipment use | determination |
+| liftRoomSecurity | 2024 Oregon Elevator Specialty Code | Elevator room security components | determination |
 | homeOutdoorSupport | 2023 ORSC | Support for independent outdoor ground-supported equipment | determination |
 | homeOutdoorAttachment | 2023 ORSC | Attachment required by the manufacturer | determination |
 | hpwhInstructions | 2025 OMSC | Heat pump water heater drain installation instructions | determination |

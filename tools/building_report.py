@@ -343,6 +343,11 @@ ADVICE = {
     "boilerBankPowerBank": "Increase spacing to the closest boiler in this battery or review the applicable installation instructions.",
     "boilerBankHeatingBank": "Increase the separation between the affected heating boilers.",
     "boilerBankManhole": "Clear the entry path above the opening or document the accepted alternate arrangement.",
+    "liftRoomSign": "Post and verify the prescribed sign on the outside of every applicable access door.",
+    "liftRoomMaterials": "Review the sign, frame and any window insert for durable nonbreakable construction.",
+    "liftRoomLighting": "Revise illumination so it covers all floor areas needed for equipment access.",
+    "liftRoomEquipment": "Relocate unrelated equipment or document the specific division approval.",
+    "liftRoomSecurity": "Relocate unrelated security equipment and verify that retained interfaces and relays serve elevator control exclusively.",
     "homeOutdoorSupport": "Provide a suitable foundation or pad. Verify grade clearance, support capacity and installation instructions.",
     "homeOutdoorAttachment": "Check the installed model and revision, then correct the support and fastening to match its installation instructions.",
     "hpwhInstructions": "Correct the drain installation against the instructions for the installed water heater.",
@@ -1160,6 +1165,11 @@ ISSUE = {
     "boilerBankPowerBank": "Power boilers in the same battery are too close together.",
     "boilerBankHeatingBank": "Heating boilers in the same battery are too close together.",
     "boilerBankManhole": "An obstruction limits entry at the heating boiler manhole.",
+    "liftRoomSign": "An access door lacks the required exterior sign or wording.",
+    "liftRoomMaterials": "The inspected sign assembly lacks durability or resistance to breakage.",
+    "liftRoomLighting": "Lighting does not adequately cover the equipment access floor.",
+    "liftRoomEquipment": "Unrelated equipment occupies the room without approval.",
+    "liftRoomSecurity": "The security installation includes equipment outside the elevator control exception.",
     "homeOutdoorSupport": "The inspected outdoor equipment lacks a supporting foundation or pad.",
     "homeOutdoorAttachment": "The inspected installation lacks the required support or fastening.",
     "hpwhInstructions": "The general condensate installation differs from the reviewed instructions.",
@@ -2687,6 +2697,9 @@ def explain(finding, item, sources, facts):
     elif "boilerBank" in spec:
         result["why"] = finding["reason"]
         result.update(spec["boilerBank"])
+    elif "liftRoom" in spec:
+        result["why"] = finding["reason"]
+        result.update(spec["liftRoom"])
     elif rule in ("homeOutdoorSupport", "homeOutdoorAttachment"):
         result["why"] = finding["reason"]
     elif rule in (

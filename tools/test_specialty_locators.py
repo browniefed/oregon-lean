@@ -117,11 +117,26 @@ class Specialty(unittest.TestCase):
         for identifier, rule in [
             ("2.7.2.1", "elevatorPath"),
             ("2.7.2.3", "elevatorAccess"),
-            ("2.8.1", "elevatorDrains"),
+            ("2.7.9.1.1", "liftRoomLighting"),
         ]:
             row = locate(identifier)
             self.assertEqual(row["scope"], "partial")
             self.assertEqual(row["rules"], [rule])
+
+        self.assertEqual(locate("2.7.3.4.8")["rules"], ["liftRoomSign", "liftRoomMaterials"])
+        self.assertEqual(
+            locate("2.8.1")["rules"], ["elevatorDrains", "liftRoomEquipment", "liftRoomSecurity"]
+        )
+
+    def test_wrong_access_door_page(self):
+        rules = [r for r in records("OctoberRules", "077") if r["citation"] in sp.RULES]
+        _, _, _, url, digest = sp.TABLES["elevator"]
+        misplaced = {
+            "discipline": "elevator", "status": "experimental", "rule": "liftRoomSign",
+            "provision": "Table 2-L 2.7.3.4.8", "source": url + "#page=1", "sha256": digest,
+        }
+        with self.assertRaisesRegex(ValueError, "elevator register"):
+            sp.catalog({"elevator"}, rules, {}, [], {}, [misplaced])
 
     def test_drift(self):
         with self.assertRaises(ValueError):

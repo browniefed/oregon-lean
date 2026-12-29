@@ -4476,6 +4476,33 @@ INSPECTION_PROFILES = {
             (),
         ),
     ],
+    "liftRoom": [
+        (
+            (
+                "IfcSpace",
+            ),
+            "OregonLiftRoom",
+            (
+                "liftRoomSign",
+                "liftRoomMaterials",
+                "liftRoomLighting",
+                "liftRoomEquipment",
+                "liftRoomSecurity",
+            ),
+            (
+                "AppealOrAlternate",
+                "WithinMachineRoom",
+                "RequiredLegendVerified",
+                "OutsideFaceVerified",
+                "AssembliesDurable",
+                "AssembliesBreakResistant",
+                "AccessFloorLightingDistributed",
+                "BcdApproval",
+            ),
+            (),
+            (),
+        ),
+    ],
     "outdoorSupport": [
         (
             ("IfcCondenser", "IfcUnitaryEquipment", "IfcChiller"),
@@ -5727,6 +5754,13 @@ def profile_records(entries, products, confirmed, key, surveyed_boxes=None):
                     from boiler_bank_ifc import boiler_bank
 
                 record.update(boiler_bank(product, a, trace, surveyed_boxes, record))
+            if key == "liftRoom":
+                if __package__:
+                    from .lift_room_ifc import lift_room
+                else:
+                    from lift_room_ifc import lift_room
+
+                record.update(lift_room(product, a, trace))
             if key == "wiringSupport":
                 if __package__:
                     from .wiring_support_ifc import supports

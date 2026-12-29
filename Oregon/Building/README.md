@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 823 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 828 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and [IFC examples for each registered check](#ifc-examples-by-rule). | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -198,8 +198,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-152 stored models with 165 manifests and 120 generated models. Each of the
-823 rules reaches at least one `conditionMet` or `conditionFailed`
+153 stored models with 166 manifests and 120 generated models. Each of the
+828 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad`, `liftPowerOpening`, `accessAffected`,
 `accessElevatorRequired` and `osscAssemblyPrimary`. For these triggers,
@@ -5838,3 +5838,30 @@ footprint. Confirm that the vertical prism captures every obstruction to
 entry. The reader uses the lowest overlapping solid above it. Use null
 for boilers without a manhole. Side openings, multiple openings,
 offset approaches and complex obstructions need individual review.
+
+### Elevator equipment rooms and access doors
+
+[LiftRoom](LiftRoom.lean) covers signs, sign materials, floor lighting,
+equipment use and security components. It excludes hoistways. Review
+drains separately with `elevatorDrains`. Enter the surveyed room as an
+IfcSpace with PredefinedType USERDEFINED and ObjectType MachineRoom,
+MachinerySpace, ControlSpace or ControlRoom. For the latter three,
+confirm whether the space lies inside the machine room. See the
+[model](../../tools/fixtures/building/lift-room.ifc) and
+[review](../../tools/fixtures/building/lift-room.json).
+
+In `liftRoomReviews`, supply a complete list of door GlobalIds matched
+by physical IfcRelSpaceBoundary records. Assign each LiftRoomSign
+IfcAnnotation to one IfcDoor via IfcRelAssignsToProduct and contain it
+outside the room. Confirm the survey with `doorsConfirmed` and
+`signsConfirmed`. A reviewer must check the actual mounting face, wording,
+materials including any frame and insert, and lighting distribution. The
+reader does not extract the wording or infer illumination from fixtures.
+
+List every directly contained element under `equipment` by id and role,
+and affirm `equipmentConfirmed`. The supported roles are elevator,
+unrelated, security, exclusiveElevatorSecurityInterface and
+exclusiveElevatorSecurityRelay. The last two require documented exclusive
+use for elevator control. An unclassified or incomplete inventory cannot
+support a pass. Assess specific BCD approvals independently. A claimed
+approval for unrelated equipment cannot clear the security check.

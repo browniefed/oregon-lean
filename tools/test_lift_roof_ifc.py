@@ -16,7 +16,7 @@ def guid(n):
 
 
 ENTRY = {
-    "edition": "2026 OESC",
+    "edition": "2024 Oregon Elevator Specialty Code",
     "recordRef": "PRIVATE-ROOF",
     "source": "PRIVATE-SURVEY",
     "scopeConfirmed": True,

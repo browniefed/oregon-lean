@@ -191,12 +191,15 @@ def catalog(selected, rules, sources, index, topics, checks=()):
                 )
             ]
             if active:
-                if any(c["sha256"] != digest for c in active):
+                if any(
+                    c["sha256"] != digest or c["source"] != f'{url}#page={r["page"]}'
+                    for c in active
+                ):
                     raise ValueError(f"Check the {area} register against {table}")
                 scope = "partial"
                 topic.update(
                     rules=[c["rule"] for c in active],
-                    gap=" | ".join(c["next"] for c in active),
+                    gap=" | ".join(dict.fromkeys(c["next"] for c in active)),
                 )
         index.append((area, table, r["identifier"], scope, int(r["page"])))
 

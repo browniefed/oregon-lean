@@ -817,3 +817,9 @@ boiler side limit also uses a different printed SI value from the heating
 boiler side limit. Confirm the manufacturer route and any jurisdictional
 decision separately. Section 1.6.3 strikes the former exit test and
 refers exit review to OSSC Chapter 10.
+
+[Oregon Table 2-L, page 2](https://www.oregon.gov/bcd/codes-stand/Documents/24elevcode-table-2L-2024Jan.pdf#page=2)
+supplies the equipment-room sign and lighting provisions (§§2.7.3.4.8
+and 2.7.9.1.1) and the equipment and security checks (§§2.8.1 and
+2.8.1.2). Verify the exact legend at the source. The inventory links
+the latter checks to the parent heading alongside the drain provision.

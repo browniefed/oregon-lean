@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "sha256": "295790886873f4f8a2a043f84d8039f6b64a86796825239dc96602302ef4ff4a",
+  "coverageConfirmed": true,
+  "liftRoomReviews": {
+    "0000000000000000000025": {
+      "edition": "2024 Oregon Elevator Specialty Code",
+      "recordRef": "PRIVATE-ROOM-25",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "doors": [
+        "0000000000000000000026"
+      ],
+      "equipment": [
+        {
+          "id": "0000000000000000000030",
+          "role": "elevator"
+        },
+        {
+          "id": "0000000000000000000031",
+          "role": "exclusiveElevatorSecurityRelay"
+        }
+      ],
+      "equipmentConfirmed": true,
+      "doorsConfirmed": true,
+      "signsConfirmed": true
+    },
+    "0000000000000000000044": {
+      "edition": "2024 Oregon Elevator Specialty Code",
+      "recordRef": "PRIVATE-ROOM-44",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "doors": [
+        "0000000000000000000045"
+      ],
+      "equipment": [
+        {
+          "id": "0000000000000000000049",
+          "role": "unrelated"
+        },
+        {
+          "id": "0000000000000000000050",
+          "role": "security"
+        }
+      ],
+      "equipmentConfirmed": true,
+      "doorsConfirmed": true,
+      "signsConfirmed": true
+    }
+  }
+}
