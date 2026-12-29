@@ -2,7 +2,7 @@ identifier,page,printedPage,topic,rules,gap
 D103.1,28,28,Hydrant road,pdxHydrantWidth,Confirm local modifications and shoulder exclusions
 D103.2,29,29,Longitudinal grade,pdxFireGrade,Verify the adopted language and any special grade approval at intersections and turnarounds
 D103.3,29,29,Turn geometry,pdxTurnInside pdxTurnOutside,Confirm integrated wording and accepted minimums plus vehicle path and road width
-D103.3.2,29,29,Approach and departure,,Requires vehicle design data and approval
+D103.3.2,29,29,Approach and departure,,Confirm whether this profile is covered and obtain the apparatus limits and fire code official approval
 D103.4,29,29,Dead end,pdxDeadEndWidth,Resolve shared endpoint and fractional gap plus turnaround design and special approvals
 D103.5,29,29,Gate opening,pdxGateWidth,Verify gate category and turning requirements on both approaches
 D103.5,30,30,Gate operation,pdxGateMotion,Check locks and emergency operation plus listing and bollard alternatives

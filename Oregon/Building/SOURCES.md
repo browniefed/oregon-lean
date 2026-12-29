@@ -30,6 +30,7 @@ Certification programs and data sources may require separate checks.
 | 6 | ICC A117.1 | Confirm the edition against OSSC chapter 35. The [state development matrix](https://www.oregon.gov/bcd/codes-stand/Documents/2025-ossc-matrix.pdf#page=10) points to 2017. Start with routes, parking, doors, maneuvering clearances and toilet rooms. |
 | 7 | ANSI/ASHRAE/IES 90.1-2022 | Start with independently authorized findings on §11.5.1, Table 11.5.1-1 footnotes, project adjustments, eligibility and exceptions. Observe the [publisher's AI restrictions](https://www.ashrae.org/technical-resources/standards-and-guidelines/read-only-versions-of-ashrae-standards). |
 | 8 | 2026 and 2023 Oregon Residential Specialty Codes | 2026 chapters 1 and 11 located. Verify integrated editions, low-rise mechanical provisions, referenced standards and phase-in rules. |
+| 9 | 2026 Portland Fire Code | Verify the integrated text for §§501.1, 504.3 and Appendix D, especially D103.3, D103.3.2 and D105.1, against the local ordinance and later corrections. |
 
 For complete coverage, obtain the remaining chapters of each book, adopted
 appendices, errata and dated supplements. Prefer integrated Oregon editions.
@@ -441,6 +442,14 @@ lists additional measures in Table N1102.3(2). Require project-specific
 resolution before deciding that disclosure. Review N1110.6.4.1 and
 N1110.6.4.2 for the contents of simulation reports.
 
+### Portland integrated edition
+
+The [ICC publication details, page 2](https://shop.iccsafe.org/media/wysiwyg/material/5145F26-TOC.pdf#page=2)
+identify separate loose-leaf and PDF editions. The first printing is dated
+June 2026. Verify the applicable corrections and project dates independently
+against the [local ordinance](https://www.portland.gov/council/documents/ordinance/passed/192231).
+The publisher preview supplies bibliographic evidence only.
+
 ### Portland turn geometry
 
 [Ordinance 192231](https://www.portland.gov/council/documents/ordinance/passed/192231)
@@ -461,3 +470,12 @@ Verify the selected cell privately and check the associated
 Note f defines insulated construction with a break, while i and k address
 products without one. Confirm the latter route before applying a correction.
 Clarify unusual products, unavailable rows and undersized gaps separately.
+
+### Portland apparatus approach and departure
+
+[Exhibit B, D103.3.2, page 29](https://efiles.portlandoregon.gov/record/18133808/file/document/#page=29)
+requires a project-specific review. Confirm that the provision covers
+the surveyed profile, identify the responding apparatus and verify both
+approach and departure limits with the fire code official. Keep the
+approval tied to that profile. Neither the longitudinal grade check nor
+the turn radii establish this approval.
