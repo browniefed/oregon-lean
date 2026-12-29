@@ -119,8 +119,14 @@ class Coverage(unittest.TestCase):
 
     def test_contrary_examples(self):
         # These scope checks cannot report a violation. See gravity_never_failed,
-        # opening_never_failed and AccessScope.failed_presence.
-        triggers = {"gravityLoad", "liftPowerOpening", "accessAffected", "accessElevatorRequired"}
+        # opening_never_failed, AccessScope.failed_presence and assembly_never_failed.
+        triggers = {
+            "gravityLoad",
+            "liftPowerOpening",
+            "accessAffected",
+            "accessElevatorRequired",
+            "osscAssemblyPrimary",
+        }
         evidence = {r["rule"]: r for r in rows("building-ifc.csv")}
         self.assertTrue(triggers <= evidence.keys())
         for rule, r in evidence.items():

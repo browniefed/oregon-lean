@@ -349,3 +349,11 @@ supply the definitions and elevator criteria. The [state interpretation
 (record 81, pages 1–2) addresses the private affected-building branch.
 Single-level elevator applicability and claimed state exceptions remain
 review items. Confirm the project classification and separate federal duties.
+
+### Oregon structural corrections
+
+Use the [June 2026 errata for the 2025 OSSC](https://www.oregon.gov/bcd/codes-stand/Documents/25ossc-errata.pdf)
+with the integrated edition. Page 2 supports the assembly classification and
+emergency responder communications checks. Page 3 supports the individual
+fireproofing and weld inspection checks. Verify struck entries against the
+rendered tables, especially the inspection frequency columns.

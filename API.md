@@ -692,6 +692,11 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | accessAffected | 2025 ORS | Oregon affected-building trigger for one reviewed use | determination |
 | accessElevatorRequired | 2025 ORS | Oregon elevator requirement for the reviewed use | determination |
 | accessElevatorProvided | 2025 ORS | Elevator presence where required under Oregon law | determination |
+| osscAssemblyPrimary | 2025 OSSC | Assembly share triggering primary occupancy assignment | determination |
+| osscSfrmThickness | 2025 OSSC | Individual sprayed fireproofing thickness reading | determination |
+| osscErcesBackbone | 2025 OSSC | Emergency responder communication system backbone protection | determination |
+| osscErcesConnection | 2025 OSSC | Emergency responder communication system connection protection | determination |
+| osscWeldInspection | 2025 OSSC | Periodic inspection of selected fillet and deck welds | determination |
 | homeOutdoorSupport | 2023 ORSC | Support for independent outdoor ground-supported equipment | determination |
 | homeOutdoorAttachment | 2023 ORSC | Attachment required by the manufacturer | determination |
 | hpwhInstructions | 2025 OMSC | Heat pump water heater drain installation instructions | determination |

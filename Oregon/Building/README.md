@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 555 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 560 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and [IFC examples for each registered check](#ifc-examples-by-rule). | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -168,14 +168,15 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-105 stored models with 116 manifests and 120 generated models. Each of the
-555 rules reaches at least one `conditionMet` or `conditionFailed`
+106 stored models with 117 manifests and 120 generated models. Each of the
+560 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
-decision except `gravityLoad`, `liftPowerOpening`, `accessAffected` and
-`accessElevatorRequired`. For these triggers,
+decision except `gravityLoad`, `liftPowerOpening`, `accessAffected`,
+`accessElevatorRequired` and `osscAssemblyPrimary`. For these triggers,
 the contrary examples require review. See `gravity_never_failed` in
-[Checks](Checks.lean), `opening_never_failed` in [LiftPower](LiftPower.lean)
-and `failed_presence` in [AccessScope](AccessScope.lean).
+[Checks](Checks.lean), `opening_never_failed` in [LiftPower](LiftPower.lean),
+`failed_presence` in [AccessScope](AccessScope.lean) and
+`assembly_never_failed` in [StructuralErrata](StructuralErrata.lean).
 Some examples rely on inspection records, product
 ratings and reviewer assertions. This audit measures execution of the
 registered rules. It cannot measure the percentage of each code covered,
@@ -4554,3 +4555,28 @@ overlapping uses separately. Church cases require a confirmed Group A use.
 The affected-building and elevator tests use different thresholds for some
 private uses. Do not infer elevator absence from an incomplete IFC export.
 The presence check leaves accessible routes and equipment design open.
+
+## Corrected structural provisions
+
+[StructuralErrata](StructuralErrata.lean) uses building-level inspection
+records. See [the IFC example](../../tools/fixtures/building/structural-errata.ifc)
+and its [manifest](../../tools/fixtures/building/structural-errata.json).
+Bind structuralErrataReviews to an OregonStructuralErrata occurrence set on
+IfcBuilding. Confirm the 2025 OSSC in both the review entry and the set.
+Pair each reading with its absolute Error property.
+
+* osscAssemblyPrimary flags an assembly majority by design occupant load
+  or floor area. Use persons and square millimetres. A positive result
+  establishes a classification trigger only.
+* osscSfrmThickness checks one reading in micrometres against its approved
+  design thickness. Select US or SI before comparing. Verify ASTM E605
+  and sampling independently. Repeat for other samples and review the average.
+* osscErcesBackbone and osscErcesConnection compare separate protection
+  ratings in minutes. Confirm the story category, installation and method.
+  Review any alternative connection protection separately.
+* osscWeldInspection checks the periodic inspection record for a qualifying
+  single-pass fillet or deck weld. Resolve the special inspection scope
+  first. Supply fillet size in micrometres with its uncertainty.
+
+The model binds evidence to a reviewed building. It cannot substitute for
+sampling, a field inspection or the complete special inspection schedule.

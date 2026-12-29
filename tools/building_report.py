@@ -80,6 +80,11 @@ ADVICE = {
     "accessAffected": "Verify the facility classification, floor inventory and applicable accessibility standards.",
     "accessElevatorRequired": "Resolve any exception with the authority and document the elevator design.",
     "accessElevatorProvided": "Provide elevator service or document a specific applicable state exception with the authority.",
+    "osscAssemblyPrimary": "Confirm the building totals and resolve the primary occupancy before assigning risk category.",
+    "osscSfrmThickness": "Review the approved design and sampling record, repair deficient protection and repeat inspection.",
+    "osscErcesBackbone": "Review the rated enclosure, listed cable or approved alternative with the authority.",
+    "osscErcesConnection": "Correct the connection protection and verify its rating or obtain an approved equivalent.",
+    "osscWeldInspection": "Arrange the applicable special inspection and resolve missing inspection evidence with the authority.",
     "homeOutdoorSupport": "Provide a suitable foundation or pad. Verify grade clearance, support capacity and installation instructions.",
     "homeOutdoorAttachment": "Check the installed model and revision, then correct the support and fastening to match its installation instructions.",
     "hpwhInstructions": "Correct the drain installation against the instructions for the installed water heater.",
@@ -629,6 +634,11 @@ ISSUE = {
     "accessAffected": "The affected-building classification requires further review.",
     "accessElevatorRequired": "The elevator requirement requires further review.",
     "accessElevatorProvided": "The verified building inventory lacks a required elevator.",
+    "osscAssemblyPrimary": "The primary occupancy classification needs review.",
+    "osscSfrmThickness": "The sampled fireproofing is thinner than permitted for the reviewed design.",
+    "osscErcesBackbone": "The backbone protection rating is insufficient.",
+    "osscErcesConnection": "The connection protection rating is insufficient.",
+    "osscWeldInspection": "The reviewed weld lacks the required periodic inspection.",
     "homeOutdoorSupport": "The inspected outdoor equipment lacks a supporting foundation or pad.",
     "homeOutdoorAttachment": "The inspected installation lacks the required support or fastening.",
     "hpwhInstructions": "The general condensate installation differs from the reviewed instructions.",
@@ -1988,6 +1998,9 @@ def explain(finding, item, sources, facts):
     elif "accessScope" in spec:
         result["why"] = finding["reason"]
         result.update(spec["accessScope"])
+    elif "structuralErrata" in spec:
+        result["why"] = finding["reason"]
+        result.update(spec["structuralErrata"])
     elif rule in ("homeOutdoorSupport", "homeOutdoorAttachment"):
         result["why"] = finding["reason"]
     elif rule in (

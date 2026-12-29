@@ -800,6 +800,24 @@ def inventory(request):
                         scope = "partial"
                 elif name == "BCD 25oeesc":
                     topics[len(index)] = {"sha256": energy_hash}
+                elif name == "BCD 25ossc-errata" and identifier in (
+                    "918", "1604.5", "1705.2", "1705.15.4.1"
+                ):
+                    rules, gap = {
+                        "918": (["osscErcesBackbone", "osscErcesConnection"],
+                                "Only corrected protection items in 918.4. Review system listing, penetrations and design."),
+                        "1604.5": (["osscAssemblyPrimary"],
+                                   "Only footnote c. Verify the resulting risk category separately."),
+                        "1705.2": (["osscWeldInspection"],
+                                   "Only the two corrected weld rows. Check inspection exemptions and other welds."),
+                        "1705.15.4.1": (["osscSfrmThickness"],
+                                        "Check sampling procedures and average thickness separately."),
+                    }[identifier]
+                    linked = [r for r in checks if r["rule"] in rules]
+                    scope, page = "partial", 2 if identifier in ("918", "1604.5") else 3
+                    topics[len(index)] = {
+                        "rules": rules, "sha256": linked[0]["sha256"], "gap": gap,
+                    }
                 elif name == "BCD 25ossc-ch34-amendments":
                     # Page numbers refer to the effective April amendment.
                     # The errata for the same section have a separate entry.

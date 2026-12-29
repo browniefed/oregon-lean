@@ -2736,6 +2736,48 @@ INSPECTION_PROFILES = {
             ),
         ),
     ],
+    "structuralErrata": [
+        (
+            (
+                "IfcBuilding",
+            ),
+            "OregonStructuralErrata",
+            (
+                "osscAssemblyPrimary",
+                "osscSfrmThickness",
+                "osscErcesBackbone",
+                "osscErcesConnection",
+                "osscWeldInspection",
+            ),
+            (
+                "AstmE605Confirmed",
+                "SamplingConfirmed",
+                "ErcesInstalled",
+                "FourOrMoreStories",
+                "AlternativeApproved",
+                "ConnectionAlternative",
+                "SpecialInspectionRequired",
+                "PeriodicInspection",
+            ),
+            (
+                "Edition",
+                "UnitBasis",
+                "BackboneMethod",
+                "WeldType",
+            ),
+            (
+                "AssemblyOccupantLoad",
+                "BuildingOccupantLoad",
+                "AssemblyFloorAreaMm2",
+                "BuildingAreaMm2",
+                "DesignThicknessUm",
+                "IndividualThicknessUm",
+                "BackboneRatingMinutes",
+                "ConnectionRatingMinutes",
+                "FilletSizeUm",
+            ),
+        ),
+    ],
     "outdoorSupport": [
         (
             ("IfcCondenser", "IfcUnitaryEquipment", "IfcChiller"),
