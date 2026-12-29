@@ -350,6 +350,13 @@ class GarageAppliance(unittest.TestCase):
                 ),
                 "unit": lambda: self.set(PROPERTY, Unit=self.model[5]),
                 "no value": lambda: self.set(PROPERTY, NominalValue=None),
+                "property alias": lambda: self.set(
+                    PSET,
+                    HasProperties=[
+                        self.model[PROPERTY],
+                        self.model.createIfcPropertySingleValue(" recordref "),
+                    ],
+                ),
                 "duplicate property": lambda: self.set(
                     PSET,
                     HasProperties=[

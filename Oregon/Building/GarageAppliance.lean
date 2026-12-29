@@ -18,6 +18,7 @@ structure Record where
   inventoryConfirmed : Option Bool := none
   mechanicalApplies : Option Bool := none
   gasApplies : Option Bool := none
+  stateBoilerJurisdiction : Option Bool := none
   heatingAppliance : Option Bool := none
   otherException : Option Bool := none
   location : Option String := none
@@ -122,6 +123,7 @@ def evaluate (k : Check) (r : Record) : Option Finding := do
   guard (r.recordConfirmed == some true && r.inventoryConfirmed == some true &&
     r.recordRef.any (fun ref => !ref.trimAscii.isEmpty))
   if !(← r.heatingAppliance) then return .outside "This survey covers heating appliances only."
+  if ← r.stateBoilerJurisdiction then return .review "Refer the installation to the state boiler program."
   let applies ← if mechanical k then r.mechanicalApplies else r.gasApplies
   if !applies then return .outside "The reviewer excluded this chapter for the appliance."
   if ← r.otherException then return .review "Verify the additional exception before relying on this record."

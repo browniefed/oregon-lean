@@ -15,6 +15,7 @@ def survey(suffix="GasIgnition", **changes):
         "mechanicalApplies": True,
         "gasApplies": True,
         "heatingAppliance": True,
+        "stateBoilerJurisdiction": False,
         "otherException": False,
         "location": "privateGarage",
         "hasIgnition": True,
@@ -98,6 +99,8 @@ class GarageAppliance(unittest.TestCase):
     def test_scope_and_protection(self):
         cases = [
             (survey(), MISSING),
+            (survey(stateBoilerJurisdiction=None, ignitionUm=reading(500000)), MISSING),
+            (survey(stateBoilerJurisdiction=True, ignitionUm=reading(500000)), REVIEW),
             (survey(ignitionUm=reading(500000), gasApplies=False), OUT),
             (
                 survey(

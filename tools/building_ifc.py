@@ -793,6 +793,25 @@ def named_values(items):
     return result
 
 
+def require_review_reference(pset, ref):
+    """Bind one local observation to its manifest without ambiguous field names."""
+    (definition,) = pset.file.get_inverse(pset)
+    fields = named_values(pset.HasProperties)
+    names = {name.strip().casefold() for name in fields}
+    mark = fields["RecordRef"]
+    require(
+        len(names) == len(fields)
+        and all(names)
+        and definition.RelatingPropertyDefinition == pset
+        and mark.is_a() == "IfcPropertySingleValue"
+        and mark.Unit is None
+        and mark.NominalValue is not None
+        and mark.NominalValue.is_a() == "IfcIdentifier"
+        and mark.NominalValue.wrappedValue == ref,
+        "match a single unambiguous occurrence record to the reviewed reference",
+    )
+
+
 def si_quantity(q, project, kind, name, scales, *, allow_zero=False):
     unit = q.Unit
     if unit is None:
@@ -6224,6 +6243,7 @@ INSPECTION_PROFILES = {
             (
                 "MechanicalApplies",
                 "GasApplies",
+                "StateBoilerJurisdiction",
                 "HeatingAppliance",
                 "OtherException",
                 "InsideOrMounted",
@@ -6293,6 +6313,59 @@ INSPECTION_PROFILES = {
                 "ExhaustFlow",
                 "SupplyFlow",
             ),
+        ),
+    ],
+    "floodService": [
+        (
+            (
+                "IfcBoiler",
+                "IfcUnitaryEquipment",
+                "IfcElectricDistributionBoard",
+                "IfcDuctSegment",
+                "IfcSanitaryTerminal",
+                "IfcTank",
+            ),
+            "OregonFloodService",
+            (
+                "floodServiceElevation",
+                "floodServiceMount",
+                "floodServicePenetration",
+                "floodServiceWater",
+                "floodServiceLoads",
+                "floodServiceGasElevation",
+                "floodServiceTank",
+                "floodServiceCoastalTank",
+                "floodServicePlatform",
+            ),
+            (
+                "WorkCovered",
+                "OtherException",
+                "FloodHazard",
+                "RequiredElevationVerified",
+                "MountedOnBreakaway",
+                "PenetratesBreakaway",
+                "ProtectedAlternative",
+                "WaterEntryPrevented",
+                "WaterAccumulationPrevented",
+                "HydrostaticResistance",
+                "HydrodynamicResistance",
+                "BuoyancyResistance",
+                "GasApplies",
+                "GasException",
+                "RegulatedTank",
+                "AboveGround",
+                "OnPlatform",
+                "Cantilevered",
+                "KneeBraced",
+                "CompliantFoundation",
+                "FloatAnchorage",
+                "CollapseAnchorage",
+                "LateralAnchorage",
+            ),
+            (
+                "ElevationSource",
+            ),
+            (),
         ),
     ],
     "outdoorSupport": [
@@ -7786,6 +7859,13 @@ def profile_records(entries, products, confirmed, key, surveyed_boxes=None):
                 survey = gas_makeup(product, a, trace)
                 require(bool(survey), "verify the individual fan and its round makeup air passage")
                 record.update(survey)
+            if key == "floodService":
+                if __package__:
+                    from .combustion_air_ifc import flood_service
+                else:
+                    from combustion_air_ifc import flood_service
+
+                record.update(flood_service(product, a, trace))
             if key == "solarReady":
                 if __package__:
                     from .solar_ready_ifc import solar_ready

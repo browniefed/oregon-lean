@@ -26,14 +26,14 @@ at all.
 from math import ceil, floor
 
 if __package__:
-    from .building_ifc import named_values, require, review_context
+    from .building_ifc import require, require_review_reference, review_context
     from .ductless_disconnect_ifc import _local
     from .exhaust_opening_ifc import _box
     from .inspection_cycle_ifc import _identified
     from .park_lot_ifc import _project
     from .solar_loop_ifc import _component, _groups, _named
 else:
-    from building_ifc import named_values, require, review_context
+    from building_ifc import require, require_review_reference, review_context
     from ductless_disconnect_ifc import _local
     from exhaust_opening_ifc import _box
     from inspection_cycle_ifc import _identified
@@ -57,17 +57,7 @@ def _record(product, ref, unique):
     """The appliance's one direct record, bound to the reviewed reference."""
     _local(product, SURVEY_SET, unique)
     (pset,) = _named(product, SURVEY_SET)
-    (definition,) = product.file.get_inverse(pset)
-    mark = named_values(pset.HasProperties)["RecordRef"]
-    require(
-        definition.RelatingPropertyDefinition == pset
-        and mark.is_a() == "IfcPropertySingleValue"
-        and mark.Unit is None
-        and mark.NominalValue is not None
-        and mark.NominalValue.is_a() == "IfcIdentifier"
-        and mark.NominalValue.wrappedValue == ref,
-        "match the garage appliance record to the reviewed one",
-    )
+    require_review_reference(pset, ref)
 
 
 def _inventory(product, entry, unique):

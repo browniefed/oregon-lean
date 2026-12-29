@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 1201 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 1210 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and [IFC examples for each registered check](#ifc-examples-by-rule). | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -198,8 +198,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-201 stored models with 214 manifests and 120 generated models. Each of the
-1201 rules reaches at least one `conditionMet` or `conditionFailed`
+202 stored models with 215 manifests and 120 generated models. Each of the
+1210 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad`, `liftPowerOpening`, `accessAffected`,
 `accessElevatorRequired` and `osscAssemblyPrimary`. For these triggers,
@@ -7007,6 +7007,9 @@ omitting a group member blocks a decision.
 Use the [2023 ORSC source notes](SOURCES.md#residential-garage-heating-equipment)
 and [example survey](../../tools/fixtures/building/garage-appliance.json).
 For each heater, establish MechanicalApplies and GasApplies separately.
+StateBoilerJurisdiction must be resolved independently even for an
+IfcBoiler WATER. A positive determination sends the survey for state
+review. A missing determination blocks a decision.
 Select Location `privateGarage`, `garage` for another garage,
 `communicatingNonliving` for a nonliving space directly connected to a
 private garage, or `other`. Set MechanicalException and GasException only
@@ -7055,3 +7058,38 @@ error includes dimensionErrorUm plus model and rounding uncertainty.
 The reviewer supplies the flow evidence. An absent or unreadable survey
 blocks the IFC batch for this fan. Direct facts support interference
 review without geometry and route equivalent areas to separate review.
+
+### Flood elevations for services and tanks
+
+Use the [survey example](../../tools/fixtures/building/flood-service.json)
+and [source notes](SOURCES.md#flood-elevations-for-services-and-tanks).
+Bind a local OregonFloodService occurrence record to one floodServiceReviews
+entry per item. The accepted untyped IFC4 subjects are a GasFurnace
+IfcUnitaryEquipment USERDEFINED, a water boiler,
+distribution board, rigid duct, wash hand basin and storage tank.
+Assign one exclusive FloodDatum proxy directly to each item using
+IfcRelAssignsToProduct. Name the proxy in datum and confirm its top face
+represents the required elevation across the entire item in datumConfirmed.
+Use rectangular extrusions with cardinal placements. Give positionErrorUm
+per box. The reader derives the asset class, bottom and datum heights
+from IFC and combines positional, conversion and model uncertainties.
+Public findings can show a signed relative margin without absolute heights.
+
+WorkCovered records the reviewed project and replacement scope. FloodHazard
+and RequiredElevationVerified record separate determinations. ElevationSource
+identifies R322.2.1 or R322.3.2. Set ProtectedAlternative only after checking
+whether the low installation claims protection. A claim leaves the overall
+elevation decision open even if both narrower protection checks are met.
+Assess breakaway wall mounting and penetrations independently. Identify
+fuel gas scope and exception claims explicitly for furnaces. Boiler
+elevations can be measured but always route to jurisdiction review here.
+
+For tanks, verify regulated scope and aboveground placement. Under
+R322.2.4, a low tank
+with incomplete anchorage evidence has no definitive failure unless a
+required restraint is known to be deficient. A verified anchorage route
+can resolve an uncertain elevation. For R322.3.9 the separate coastal
+check requires elevation even with anchorage. For an elevated platform,
+confirm cantilever support from the building, knee bracing to the building
+or a qualifying foundation. The alternative checks depend on
+reviewed evidence. The model cannot establish installed anchorage strength.

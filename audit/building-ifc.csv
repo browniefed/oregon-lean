@@ -220,7 +220,7 @@ electrical,outletProductIdentification,outlet-product.json,outlet-product.json,,
 electrical,outletProductTamper,outlet-product.json,outlet-product.json,,,outlet-product.json
 electrical,outletProductWet,outlet-product.json,outlet-product.json,,,outlet-product.json
 electrical,panelControls,electrical.json extra/balanced-door.json,extra/short-push-pad.json,,,
-electrical,panelDepth,dedicated.json extra/clear-control-side.json extra/high-duct.json extra/low-fire-clearance.json extra/tight-crawl-hatch.json fire-height.json openings.json panel.json service-width.json special.json,cleanout-height.json extra/blocked-panel-front.json extra/low-cleanout-height.json service.json,,ductless-disconnect.json extra/deep-leaves.json motor-protection.json panel-protection.json passages.json pump-protection.json service-current.json solar-ready.json,extra/tight-crawl-hatch.json special.json
+electrical,panelDepth,dedicated.json extra/clear-control-side.json extra/high-duct.json extra/low-fire-clearance.json extra/tight-crawl-hatch.json fire-height.json openings.json panel.json service-width.json special.json,cleanout-height.json extra/blocked-panel-front.json extra/low-cleanout-height.json service.json,,ductless-disconnect.json extra/deep-leaves.json flood-service.json motor-protection.json panel-protection.json passages.json pump-protection.json service-current.json solar-ready.json,extra/tight-crawl-hatch.json special.json
 electrical,panelHeight,openings.json panel.json,extra/blocked-panel-front.json,,,
 electrical,panelLighting,electrical.json extra/balanced-door.json lighting.json,extra/short-push-pad.json,,,
 electrical,panelOpening,extra/deep-leaves.json openings.json passages.json,extra/blocked-panel-front.json,,,
@@ -481,7 +481,7 @@ manufactured,parkWalkSurface,park-walk.json,park-walk.json,,,
 manufactured,parkWalkWidth,park-walk.json,park-walk.json,park-walk.json,,
 mechanical,a2lStandard,refrigerant.json,extra/revised-refrigerant-risers.json,,,
 mechanical,altMechanical,alternative-approval.json,alternative-approval.json,,,
-mechanical,applianceDepth,attic.json cleanout-height.json extra/blocked-panel-front.json extra/clear-control-side.json extra/clear-service-area.json extra/cramped-attic-passage.json extra/duct-across-attic-passage.json extra/low-cleanout-height.json extra/low-fire-clearance.json extra/raised-overhead-unit.json extra/shallow-replacement.json extra/shifted-pit-unit.json extra/unguarded-roof-edge.json fire-height.json mounting.json openings.json panel.json service.json service.replacement.json,extra/low-open-guard.json extra/short-underfloor-lining.json extra/tight-pit.json guard.json pit.json service-area.json service-width.json underfloor.json,,common-vent.json ductless-disconnect.json energy-hvac.json extra/oversized-supplemental-heat.json extra/rejected-shared-ventilation.json extra/shared-ventilation.json fans26.json garage-appliance.json heat-measures.2023.json heat-measures.json heat-pump-drain.json oil-vent.json pv-location.json residential-heater.json rooftop-geometry.json rooftop-replacement.json simple-hvac.json smart-stat.json,
+mechanical,applianceDepth,attic.json cleanout-height.json extra/blocked-panel-front.json extra/clear-control-side.json extra/clear-service-area.json extra/cramped-attic-passage.json extra/duct-across-attic-passage.json extra/low-cleanout-height.json extra/low-fire-clearance.json extra/raised-overhead-unit.json extra/shallow-replacement.json extra/shifted-pit-unit.json extra/unguarded-roof-edge.json fire-height.json mounting.json openings.json panel.json service.json service.replacement.json,extra/low-open-guard.json extra/short-underfloor-lining.json extra/tight-pit.json guard.json pit.json service-area.json service-width.json underfloor.json,,common-vent.json ductless-disconnect.json energy-hvac.json extra/oversized-supplemental-heat.json extra/rejected-shared-ventilation.json extra/shared-ventilation.json fans26.json flood-service.json garage-appliance.json heat-measures.2023.json heat-measures.json heat-pump-drain.json oil-vent.json pv-location.json residential-heater.json rooftop-geometry.json rooftop-replacement.json simple-hvac.json smart-stat.json,
 mechanical,applianceGrade,mounting.json,extra/raised-overhead-unit.json,,,
 mechanical,applianceListing,equipment.json,extra/relabeled-boiler.json,,,
 mechanical,applianceOpeningLong,attic.json extra/duct-across-attic-passage.json underfloor.json,extra/cramped-attic-passage.json extra/short-underfloor-lining.json,,,
@@ -838,6 +838,15 @@ residential,exhaustOpeningMechanical,exhaust-opening.json,exhaust-opening.json,,
 residential,exhaustOpeningWindow,exhaust-opening.json,exhaust-opening.json,,,
 residential,fanEfficacy26,fans26.json,fans26.json,fans26.json,,
 residential,fanSupply26,fans26.json,fans26.json,,,fans26.json
+residential,floodServiceCoastalTank,flood-service.json,flood-service.json,flood-service.json,,flood-service.json
+residential,floodServiceElevation,flood-service.json,flood-service.json,flood-service.json,,
+residential,floodServiceGasElevation,flood-service.json,flood-service.json,flood-service.json,,flood-service.json
+residential,floodServiceLoads,flood-service.json,flood-service.json,flood-service.json,,flood-service.json
+residential,floodServiceMount,flood-service.json,flood-service.json,flood-service.json,,
+residential,floodServicePenetration,flood-service.json,flood-service.json,flood-service.json,,
+residential,floodServicePlatform,flood-service.json,flood-service.json,flood-service.json,,flood-service.json
+residential,floodServiceTank,flood-service.json,flood-service.json,flood-service.json,,flood-service.json
+residential,floodServiceWater,flood-service.json,flood-service.json,flood-service.json,,flood-service.json
 residential,garageApplianceAnchorage,garage-appliance.json,garage-appliance.json,,,
 residential,garageApplianceBarrier,garage-appliance.json,garage-appliance.json,,,garage-appliance.json
 residential,garageApplianceClearance,garage-appliance.json,garage-appliance.json,garage-appliance.json,,garage-appliance.json

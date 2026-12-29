@@ -721,6 +721,15 @@ ADVICE = {
     "gasMakeupDestination": "Route makeup air to the affected area and confirm delivery.",
     "gasMakeupQuantity": "Increase the available supply and verify the two flows under matching conditions.",
     "gasMakeupDuct": "Increase the clear duct diameter or document an equivalent area for separate review.",
+    "floodServiceElevation": "Raise the equipment or have the protected installation reviewed under the applicable exception.",
+    "floodServiceMount": "Move the mounting to a suitable independent support and confirm the revised load path.",
+    "floodServicePenetration": "Reroute the service away from breakaway walls and verify routing on site.",
+    "floodServiceWater": "Prevent both water entry and accumulation throughout the design flood or elevate the item.",
+    "floodServiceLoads": "Review static and moving water loads and uplift with the designer or elevate the item.",
+    "floodServiceGasElevation": "Raise the furnace or submit the applicable gas and flood provisions for exception review.",
+    "floodServiceCoastalTank": "Raise the tank to the verified coastal elevation and review its support.",
+    "floodServicePlatform": "Document a cantilever, knee bracing to the building or a qualifying foundation.",
+    "floodServiceTank": "Raise the tank or verify anchorage against flotation, collapse and sideways displacement.",
     "homeOutdoorSupport": "Provide a suitable foundation or pad. Verify grade clearance, support capacity and installation instructions.",
     "homeOutdoorAttachment": "Check the installed model and revision, then correct the support and fastening to match its installation instructions.",
     "hpwhInstructions": "Correct the drain installation against the instructions for the installed water heater.",
@@ -1916,6 +1925,15 @@ ISSUE = {
     "gasMakeupDestination": "The required makeup air does not reach the ventilated area.",
     "gasMakeupQuantity": "The available makeup airflow falls short of exhaust demand.",
     "gasMakeupDuct": "The round makeup air duct has too little clear diameter.",
+    "floodServiceElevation": "The service item is below its verified flood elevation.",
+    "floodServiceMount": "The service item is mounted on a breakaway wall.",
+    "floodServicePenetration": "The service item penetrates a breakaway wall.",
+    "floodServiceWater": "The low installation lacks the reviewed water protection.",
+    "floodServiceLoads": "The reviewed low installation lacks flood load resistance.",
+    "floodServiceGasElevation": "The gas furnace is below its verified flood elevation.",
+    "floodServiceCoastalTank": "The tank falls below the coastal elevation.",
+    "floodServicePlatform": "The tank platform lacks a qualifying support arrangement.",
+    "floodServiceTank": "The low tank lacks adequate anchorage for the base flood.",
     "homeOutdoorSupport": "The inspected outdoor equipment lacks a supporting foundation or pad.",
     "homeOutdoorAttachment": "The inspected installation lacks the required support or fastening.",
     "hpwhInstructions": "The general condensate installation differs from the reviewed instructions.",
@@ -3636,6 +3654,9 @@ def explain(finding, item, sources, facts):
     elif "gasMakeup" in spec:
         result["why"] = finding["reason"]
         result.update(spec["gasMakeup"])
+    elif "floodService" in spec:
+        result["why"] = finding["reason"]
+        result.update(spec["floodService"])
     elif rule in ("homeOutdoorSupport", "homeOutdoorAttachment"):
         result["why"] = finding["reason"]
     elif rule in (

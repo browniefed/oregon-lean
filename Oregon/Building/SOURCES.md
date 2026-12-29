@@ -163,6 +163,12 @@ and PyMuPDF. Only the Oregon tables and adoption rules have been checked.
 
 ## Mechanical verification
 
+Oregon BCD's [mechanical program page](https://www.oregon.gov/bcd/codes-stand/Pages/mechanical.aspx)
+links the integrated edition, corrections and [code update training](https://vimeo.com/1161519105).
+Use the training chapter markers to prioritize review of general regulations
+at 00:39, ventilation at 01:51, exhaust at 06:16 and refrigeration at 07:34.
+Confirm each provision in the adopted edition before encoding a threshold.
+
 The [six-page Oregon sample](https://shop.iccsafe.org/media/wysiwyg/material/5130L25-Sample.pdf)
 covers printed pages 29–34 only. The [access inventory](../../audit/omsc-2025-access.csv)
 links the provisions reviewed so far to their checks. The
@@ -1354,3 +1360,37 @@ quantity as available capacity at least equal to exhaust demand. Excess
 capacity alone cannot establish safe operation or actual system balance.
 Check simultaneous exhaust, pressure effects, equivalent duct areas and
 the separate M1502 and M1503 requirements independently.
+
+## Flood elevations for services and tanks
+
+Use [2023 ORSC summary pp. 69–71](https://www.oregon.gov/bcd/codes-stand/Documents/23orsc-summaryofamendments.pdf#page=69).
+R322.1.4 addresses the design flood elevation. Confirm the applicable
+installation elevation independently under R322.2.1 or R322.3.2. Obtain
+the administrator's determination, the site's vertical reference, the
+applicable flood zone and a survey tying that elevation to model coordinates.
+Do not substitute ground level, an arbitrary model origin or an unadjusted
+base flood level. Review coastal construction and the applicability of
+replacement work, including substantial improvements, for the project.
+
+For R322.1.6 keep breakaway wall restrictions independent of elevation.
+The marked source omits part of the exception. A below-level protection
+claim needs the integrated edition, the referenced ASCE 24 edition and
+design and installation evidence. Neither a water review nor a load
+review settles the exception. For a gas furnace, review the separate
+[G2404.7 exception on p. 182](https://www.oregon.gov/bcd/codes-stand/Documents/23orsc-summaryofamendments.pdf#page=182)
+in the full edition before clearing it. The tank alternative is limited to
+regulated aboveground tanks under R322.2.4. Verify R101.2 and base flood
+anchorage separately. Verify local adoption for detached tanks, fuel
+jurisdiction and pressure vessel status before setting RegulatedTank.
+The [coastal tank provision on page 72](https://www.oregon.gov/bcd/codes-stand/Documents/23orsc-summaryofamendments.pdf#page=72)
+requires a separate elevation review. Verify the platform support route
+and applicable R322.3 foundation design. Manufactured dwelling guidance
+has a different scope.
+
+[Chapter 20 on page 177](https://www.oregon.gov/bcd/codes-stand/Documents/23orsc-summaryofamendments.pdf#page=177)
+directs boiler review to the state program. Confirm jurisdiction separately
+for heating equipment in garage reviews. An IFC classification alone cannot
+establish whether an item is regulated as a boiler or a water heater.
+Route other exceptions, including any electrical allowance, for review
+against the integrated edition. Independently check breakaway wall
+connections even where a protection exception may apply.

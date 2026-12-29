@@ -1428,6 +1428,15 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | gasMakeupDestination | 2023 ORSC | Makeup air delivery to the ventilated area | determination |
 | gasMakeupQuantity | 2023 ORSC | Makeup airflow for an individual exhaust appliance | determination |
 | gasMakeupDuct | 2023 ORSC | Clear diameter of a round makeup air duct | determination |
+| floodServiceElevation | 2023 ORSC | Service equipment flood elevation | determination |
+| floodServiceMount | 2023 ORSC | Service mounting at breakaway walls | determination |
+| floodServicePenetration | 2023 ORSC | Service penetrations at breakaway walls | determination |
+| floodServiceWater | 2023 ORSC | Water protection below the flood elevation | determination |
+| floodServiceLoads | 2023 ORSC | Flood load resistance below the required elevation | determination |
+| floodServiceGasElevation | 2023 ORSC | Fuel gas furnace flood elevation | determination |
+| floodServiceTank | 2023 ORSC | Aboveground tank elevation or anchorage | determination |
+| floodServiceCoastalTank | 2023 ORSC | Coastal aboveground tank elevation | determination |
+| floodServicePlatform | 2023 ORSC | Coastal tank platform support | determination |
 | homeOutdoorSupport | 2023 ORSC | Support for independent outdoor ground-supported equipment | determination |
 | homeOutdoorAttachment | 2023 ORSC | Attachment required by the manufacturer | determination |
 | hpwhInstructions | 2025 OMSC | Heat pump water heater drain installation instructions | determination |
