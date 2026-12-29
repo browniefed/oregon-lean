@@ -33,6 +33,33 @@ the [OSSC errata](https://www.oregon.gov/bcd/codes-stand/Documents/25ossc-errata
 before selecting editions for existing buildings. Record the title, edition,
 printing or revision date, source, and scope of authorized use alongside each file.
 
+## Boiler and elevator sources
+
+The [specialty standards list](../../audit/building-specialty-standards.csv)
+identifies the separate publications and editions referenced in the
+October rule snapshot. Prioritize ANSI/NB 23 (2023) parts 1–4 and
+ASME A17.1 (2019) for comparison with the Oregon amendments. For other
+projects, select the standard by equipment, work type and installation date.
+Confirm that the license covers the intended review.
+
+* [Oregon boilers and pressure vessels](https://www.oregon.gov/bcd/codes-stand/Pages/boiler-pressure-vessels.aspx)
+  references nine publications. Verify ORS 480.510–480.670, OAR 918-225,
+  equipment exemptions, superseding Oregon rules and the specific BPVC
+  sections listed in OAR 918-225-0430(2)(c). [Table 2-B](https://www.oregon.gov/bcd/codes-stand/Documents/24obpvsc-table2B.pdf)
+  changes the inspection code. Keep its four parts distinct.
+* [Oregon elevators](https://www.oregon.gov/bcd/codes-stand/Pages/elevators.aspx)
+  references seven ASME publications. Compare [Table 2-L](https://www.oregon.gov/bcd/codes-stand/Documents/24elevcode-table-2L-2024Jan.pdf)
+  with A17.1. Verify OAR 918-400-0455 and 0458, including the historical
+  A17.3 inspection transition. Keep the elevator edition separate from the
+  electrical code.
+
+The [amendment index](../../audit/building-specialty-amendments.csv)
+lists the left-column provision identifiers and PDF pages. It includes
+supplements, exclusions and an appendix entry. Check each original row,
+including added or struck text, before using it. Reproduce the snapshot
+with `python tools/specialty_locators.py --boiler path/to/table2B.pdf --elevator path/to/table2L.pdf`
+and PyMuPDF. Only the Oregon tables and adoption rules have been checked.
+
 ## Mechanical verification
 
 The [six-page Oregon sample](https://shop.iccsafe.org/media/wysiwyg/material/5130L25-Sample.pdf)

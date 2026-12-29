@@ -15,6 +15,7 @@ if __package__:
         opsc_locators,
         orsc_energy_locators,
         orsc_summary_locators,
+        specialty_locators,
     )
 else:
     import ada_locators
@@ -22,6 +23,7 @@ else:
     import opsc_locators
     import orsc_energy_locators
     import orsc_summary_locators
+    import specialty_locators
 
 ROOT = Path(__file__).resolve().parents[1]
 AUDIT = ROOT / "audit"
@@ -427,6 +429,9 @@ def inventory(request):
         "6-2025": "fire",
     }
     topics = {}
+    specialty_locators.catalog(
+        selected, records("OctoberRules", "077"), sources, index, topics
+    )
     if "manufactured" in selected:
         manufactured_chapters(checks, sources, index, topics)
     for r in records("BuildingStandards", "000"):

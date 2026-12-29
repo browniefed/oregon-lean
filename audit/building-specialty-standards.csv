@@ -1,0 +1,17 @@
+discipline,authority,clause,standard,edition,scope
+boiler,OAR 918-225-0430,(2)(b),ANSI/NB 23,2023,Parts 1–4 with Table 2-B
+boiler,OAR 918-225-0430,(2)(c),ASME BPVC,2023,"Sections I, II (A–D), IV, V, VIII (Divisions 1–3), IX, X and XIII"
+boiler,OAR 918-225-0430,(2)(d),ASME B31.1,2024,Power piping
+boiler,OAR 918-225-0430,(2)(e),ASME B31.3,2022,Process piping
+boiler,OAR 918-225-0430,(2)(f),ASME B31.5,2022,Refrigeration piping
+boiler,OAR 918-225-0430,(2)(g),ASME B31.9,2023,Building service piping
+boiler,OAR 918-225-0430,(2)(h),NFPA 85,2023,Combustion hazards
+boiler,OAR 918-225-0430,(2)(i),ASME CSD-1,2021,Automatic boiler controls and safety devices
+boiler,OAR 918-225-0430,(2)(j),ASME PVHO-1,2023,Human occupancy pressure vessels
+elevator,OAR 918-400-0455,(1)(a),ASME A17.1,2019,Elevators and escalators with Table 2-L
+elevator,OAR 918-400-0455,(1)(b),ASME A17.2,2020,Inspection guide
+elevator,OAR 918-400-0455,(1)(c),ASME A17.3,2020,Existing elevators and escalators subject to the historical phase-in
+elevator,OAR 918-400-0455,(1)(d),ASME A17.6,2022,Suspension and governor systems
+elevator,OAR 918-400-0455,(1)(e),ASME A18.1,2020,Platform and stairway chair lifts
+elevator,OAR 918-400-0455,(1)(f),ASME A90.1,2015,Belt manlifts
+elevator,OAR 918-400-0455,(1)(g),ASME A17.7,2007 (R2012),Performance path

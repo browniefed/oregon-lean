@@ -272,6 +272,11 @@ locators. For example, query
 to see separate width and door-motion topics. Selected NEC, OMSC, OPSC and ORSC locators include
 `printedPage`, `sha256`, `topic`, `rules` and `gap`. Their `scope` is
 `partial` for a related experimental check or `review` for unimplemented topics.
+For `boiler` and `elevator`, search by standard (such as `ASME B31.`)
+or section (such as `1.6.3`). A `reference` row gives the adopting rule,
+clause and standard edition. An `amendment` row identifies a starting page
+in Table 2-B or 2-L. Use the boiler `part` alongside its section number.
+See the [source checklist](Oregon/Building/SOURCES.md#boiler-and-elevator-sources).
 For manufactured dwellings, query
 `{"action":"buildingInventory","discipline":"manufactured","prefix":"10-2"}`.
 Use `source` to distinguish the 2010 installation code from the separate 2002

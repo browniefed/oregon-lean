@@ -1,0 +1,153 @@
+"""Adoption and Oregon amendment references for boiler and elevator review."""
+
+import argparse
+import csv
+import hashlib
+import io
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+SNAPSHOT = ROOT / "audit/building-specialty-amendments.csv"
+SNAPSHOT_SHA256 = "9a95051ed91eedfc44b8f6675a2303c2a0b34ca5f1723ce91cf73fda57030323"
+TABLES = {
+    "boiler": (
+        "Table 2-B",
+        "ANSI/NB 23",
+        "OAR 918-225-0430",
+        "https://www.oregon.gov/bcd/codes-stand/Documents/24obpvsc-table2B.pdf",
+        "b2fb3868078600dba82e02d4ae62ce68b879504399ed08ab50a0f33e2504fafe",
+    ),
+    "elevator": (
+        "Table 2-L",
+        "ASME A17.1",
+        "OAR 918-400-0458",
+        "https://www.oregon.gov/bcd/codes-stand/Documents/24elevcode-table-2L-2024Jan.pdf",
+        "3e6f5440ee1989a6a0f094c41a6e9775de90e2daa20d0c641420670a64503925",
+    ),
+}
+RULES = {
+    "OAR 918-225-0430": "f6e915c97af90b6edb9003b584a30a3ff09108851c6752ad9b5a60485bf58159",
+    "OAR 918-400-0455": "fa2fcf1e2ac5f66b9ea92d76631e705794d1f9a6b20e2d1bb37e11ebfdb03583",
+    "OAR 918-400-0458": "e6362a4607cdca43168b82c2709515811bc42c2e6663c371db6e77d064196c84",
+}
+STANDARDS = ROOT / "audit/building-specialty-standards.csv"
+STANDARDS_SHA256 = "8deb5e32ffb30353cca6ec06f4eff1b3a102f3aa7604c2f3360b3335a095fb88"
+
+
+def cached(discipline):
+    url = TABLES[discipline][3]
+    return (
+        ROOT / ".sources/next/files" / f"{hashlib.sha256(url.encode()).hexdigest()}.pdf"
+    )
+
+
+def headings(area, path):
+    raw = path.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != TABLES[area][4]:
+        raise ValueError(f"Review the changed Oregon {area} amendments")
+    import fitz
+
+    part = ""
+    with fitz.open(stream=raw, filetype="pdf") as doc:
+        for page in doc:
+            for block in page.get_text("dict", flags=0)["blocks"]:
+                for line in block.get("lines", ()):
+                    # Labels in the left column only. Ignore mentions in the change text.
+                    if line["bbox"][0] >= 52:
+                        continue
+                    text = " ".join("".join(s["text"] for s in line["spans"]).split())
+                    m = re.match(r"PART ([1-4])—", text)
+                    if m:
+                        part = m[1]
+                        continue
+                    if area == "boiler":
+                        match = re.fullmatch(
+                            r"(?:OBPVSC )?(Supplement \d+|\d+(?:\.\d+)+(?:\(a\))?)",
+                            text,
+                        )
+                    else:
+                        match = re.fullmatch(
+                            r"(?:Section )?(Appendix A|\d+(?:\.\d+)+)", text
+                        )
+                    if match:
+                        yield area, part, match[1], page.number + 1
+
+
+def generate(boiler, elevator):
+    out = io.StringIO()
+    writer = csv.writer(out, lineterminator="\n")
+    writer.writerow(["discipline", "part", "identifier", "page"])
+    writer.writerows(headings("boiler", boiler))
+    writer.writerows(headings("elevator", elevator))
+    return out.getvalue().encode("ascii")
+
+
+def read(path, digest):
+    raw = path.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != digest:
+        raise ValueError(f"Recheck the specialty inventory in {path.name}")
+    return csv.DictReader(io.StringIO(raw.decode("utf-8")))
+
+
+def catalog(selected, rules, sources, index, topics):
+    areas = TABLES.keys() & selected
+    if not areas:
+        return
+    needed = {TABLES[a][2] for a in areas}
+    standards = [
+        r for r in read(STANDARDS, STANDARDS_SHA256) if r["discipline"] in areas
+    ]
+    needed.update(r["authority"] for r in standards)
+    for rule in rules:
+        citation = rule["citation"]
+        if citation in needed:
+            if hashlib.sha256(rule["text"].encode()).hexdigest() != RULES[citation]:
+                raise ValueError(f"Review {citation} before using the adoption list")
+            sources[citation] = rule["source"]
+            needed.remove(citation)
+    if needed:
+        raise ValueError("Missing Oregon specialty adoption rule")
+    for r in standards:
+        area = r["discipline"]
+        topics[len(index)] = {
+            "kind": "reference",
+            "standardEdition": r["edition"],
+            "clause": r["clause"],
+            "topic": r["scope"],
+            "rules": [],
+            "gap": "Verify the applicable portions, Oregon changes and authorized source edition.",
+        }
+        index.append((area, r["authority"], r["standard"], "review", None))
+    for r in read(SNAPSHOT, SNAPSHOT_SHA256):
+        area = r["discipline"]
+        if area not in areas:
+            continue
+        table, standard, authority, url, digest = TABLES[area]
+        sources[table] = url
+        edition = next(s["edition"] for s in standards if s["standard"] == standard)
+        topics[len(index)] = {
+            "kind": "amendment",
+            "part": r["part"],
+            "standard": standard,
+            "standardEdition": edition,
+            "authority": authority,
+            "sha256": digest,
+            "rules": [],
+            "gap": "Verify change marks, exclusions and the underlying standard before applying.",
+        }
+        index.append((area, table, r["identifier"], "review", int(r["page"])))
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    for area in TABLES:
+        parser.add_argument("--" + area, type=Path, default=cached(area))
+    parser.add_argument("--write", action="store_true")
+    args = parser.parse_args()
+    data = generate(args.boiler, args.elevator)
+    if args.write:
+        SNAPSHOT.write_bytes(data)
+    elif data != SNAPSHOT.read_bytes():
+        raise SystemExit("Regenerated specialty table locations differ")
+    print(len(data.splitlines()) - 1, "locations", hashlib.sha256(data).hexdigest())
