@@ -359,6 +359,10 @@ ADVICE = {
     "dumbwaiterAscent": "Provide a permanent stair or ladder to the high access panel and review the corresponding installation requirements.",
     "dumbwaiterLadder": "Correct the fixed ladder design or installation and document a new Oregon OSHA review.",
     "dumbwaiterStairs": "Correct the stair installation against the referenced elevator stair provision and repeat the inspection.",
+    "liftRecallLocation": "Provide a suitable initiating device at this location and confirm its connection to the recall system.",
+    "liftRecallDetector": "Use smoke detection or document why local conditions call for a different automatic detector.",
+    "liftRecallInstallation": "Correct the installation findings and repeat the applicable fire alarm standard review.",
+    "liftRecallOutdoorOperation": "Correct the controls and repeat the recall test for the outdoor lobby devices.",
     "homeOutdoorSupport": "Provide a suitable foundation or pad. Verify grade clearance, support capacity and installation instructions.",
     "homeOutdoorAttachment": "Check the installed model and revision, then correct the support and fastening to match its installation instructions.",
     "hpwhInstructions": "Correct the drain installation against the instructions for the installed water heater.",
@@ -1192,6 +1196,10 @@ ISSUE = {
     "dumbwaiterAscent": "The panel height triggers permanent access and neither route is confirmed permanent.",
     "dumbwaiterLadder": "The fixed ladder review identifies a design or installation deficiency.",
     "dumbwaiterStairs": "The provided stair fails the referenced stair review.",
+    "liftRecallLocation": "The reviewed location lacks a required recall detector.",
+    "liftRecallDetector": "The environment does not justify the alternative detector selection.",
+    "liftRecallInstallation": "The installation review identifies a recall detector deficiency.",
+    "liftRecallOutdoorOperation": "The installed outdoor lobby detector failed the recall operation check.",
     "homeOutdoorSupport": "The inspected outdoor equipment lacks a supporting foundation or pad.",
     "homeOutdoorAttachment": "The inspected installation lacks the required support or fastening.",
     "hpwhInstructions": "The general condensate installation differs from the reviewed instructions.",
@@ -2728,6 +2736,9 @@ def explain(finding, item, sources, facts):
     elif "dumbwaiter" in spec:
         result["why"] = finding["reason"]
         result.update(spec["dumbwaiter"])
+    elif "liftRecall" in spec:
+        result["why"] = finding["reason"]
+        result.update(spec["liftRecall"])
     elif rule in ("homeOutdoorSupport", "homeOutdoorAttachment"):
         result["why"] = finding["reason"]
     elif rule in (

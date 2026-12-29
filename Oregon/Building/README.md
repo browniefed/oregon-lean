@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 839 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 843 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and [IFC examples for each registered check](#ifc-examples-by-rule). | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -198,8 +198,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-155 stored models with 168 manifests and 120 generated models. Each of the
-839 rules reaches at least one `conditionMet` or `conditionFailed`
+156 stored models with 169 manifests and 120 generated models. Each of the
+843 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad`, `liftPowerOpening`, `accessAffected`,
 `accessElevatorRequired` and `osscAssemblyPrimary`. For these triggers,
@@ -5920,3 +5920,31 @@ The panel height trigger is inclusive and uses the reviewed UnitBasis
 equipment location and service route separately. An inventory entry
 alone establishes neither permanence nor compliance with the referenced
 stair or occupational safety standards.
+
+### Elevator recall detectors
+
+[LiftRecall](LiftRecall.lean) checks detector presence, selection,
+installation review and outdoor lobby operation separately. A device
+can be present and still fail selection or testing. Use one reviewed
+record per associated space. Confirm all served lobbies and equipment
+locations independently. The reader cannot discover an omitted space.
+
+See the [model](../../tools/fixtures/building/lift-recall.ifc)
+and [manifest](../../tools/fixtures/building/lift-recall.json).
+Each `liftRecallReviews` entry targets an untyped USERDEFINED IfcSpace.
+Use LiftLobby, MachineRoom, MachinerySpace, ControlSpace, ControlRoom or
+LiftHoistway as ObjectType. Under `devices`, list every directly contained
+IfcSensor and IfcFireSuppressionTerminal by GlobalId. Only SMOKESENSOR,
+HEATSENSOR and SPRINKLER are supported. Nested or referenced devices
+and conflicting classifications invalidate the inventory. Set
+`devicesConfirmed` after verifying the survey, including empty lists.
+
+List only the sensors confirmed to initiate Phase I recall under `recall`.
+A smoke sensor serving another system does not satisfy the location check.
+The OregonLiftRecall property set records jurisdiction, association with
+the elevator, direct outdoor exposure, machinery classification, smoke
+detection suitability and independent installation and operational tests.
+An exposed lobby without detectors has no location duty under this check.
+Where a detector is installed for recall, verify its operation separately.
+The hoistway trigger uses the sprinkler inventory. A sprinkler itself
+cannot be counted as a recall detector.

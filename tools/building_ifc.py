@@ -4570,6 +4570,32 @@ INSPECTION_PROFILES = {
             (),
         ),
     ],
+    "liftRecall": [
+        (
+            (
+                "IfcSpace",
+            ),
+            "OregonLiftRecall",
+            (
+                "liftRecallLocation",
+                "liftRecallDetector",
+                "liftRecallInstallation",
+                "liftRecallOutdoorOperation",
+            ),
+            (
+                "AppealOrAlternate",
+                "NonNbcc",
+                "Associated",
+                "DirectlyOutside",
+                "DrivingMachineOrController",
+                "SmokeUnsuitable",
+                "Nfpa72Verified",
+                "OutdoorOperationVerified",
+            ),
+            (),
+            (),
+        ),
+    ],
     "outdoorSupport": [
         (
             ("IfcCondenser", "IfcUnitaryEquipment", "IfcChiller"),
@@ -5849,6 +5875,13 @@ def profile_records(entries, products, confirmed, key, surveyed_boxes=None):
                     )),
                     "reconcile the permanent or fixed equipment with the route",
                 )
+            if key == "liftRecall":
+                if __package__:
+                    from .lift_recall_ifc import lift_recall
+                else:
+                    from lift_recall_ifc import lift_recall
+
+                record.update(lift_recall(product, a, trace))
             if key == "wiringSupport":
                 if __package__:
                     from .wiring_support_ifc import supports

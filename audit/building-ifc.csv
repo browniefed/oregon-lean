@@ -201,6 +201,10 @@ elevator,homeLiftLighting,home-lift.json,home-lift.json,,,home-lift.json
 elevator,homeLiftLock,home-lift.json,home-lift.json,,,home-lift.json
 elevator,homeLiftOutsideAccess,home-lift.json,home-lift.json,,,home-lift.json
 elevator,homeLiftReach,home-lift.json,home-lift.json,,,home-lift.json
+elevator,liftRecallDetector,lift-recall.json,lift-recall.json,,,lift-recall.json
+elevator,liftRecallInstallation,lift-recall.json,lift-recall.json,,,lift-recall.json
+elevator,liftRecallLocation,lift-recall.json,lift-recall.json,,,lift-recall.json
+elevator,liftRecallOutdoorOperation,lift-recall.json,lift-recall.json,,,lift-recall.json
 elevator,liftRoofConstruction,lift-roof.json,lift-roof.json,,,
 elevator,liftRoofIllumination,lift-roof.json,lift-roof.json,,,
 elevator,liftRoofRailings,lift-roof.json,lift-roof.json,,,

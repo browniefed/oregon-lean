@@ -834,3 +834,10 @@ control spaces, and inclined hoistways still need individual review.
 §7.1.7.4 supplies the dumbwaiter route checks. The rule uses its own
 access provisions. The fixed ladder and stair checks require separate
 reviews against Oregon OSHA and §2.7.3.3.4 respectively.
+
+[Oregon Table 2-L, page 2](https://www.oregon.gov/bcd/codes-stand/Documents/24elevcode-table-2L-2024Jan.pdf#page=2)
+§2.27.3.2.1 covers Phase I detector locations, selection and the referral
+to NFPA 72. The outdoor lobby qualification and operation check come from
+[page 3](https://www.oregon.gov/bcd/codes-stand/Documents/24elevcode-table-2L-2024Jan.pdf#page=3)
+§2.27.3.2.8(a). Control units, wiring, existing systems and annunciator
+checks in paragraphs (b) through (e) remain separate review items.

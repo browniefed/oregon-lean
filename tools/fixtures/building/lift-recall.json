@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "sha256": "c45f1028b6a00c3c23f72b6e166fb13a7ab33d35bb569a42c54539983c8b9258",
+  "coverageConfirmed": true,
+  "liftRecallReviews": {
+    "0000000000000000000024": {
+      "edition": "2024 Oregon Elevator Specialty Code",
+      "recordRef": "PRIVATE-SPACE-24",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "devicesConfirmed": true,
+      "devices": [
+        "0000000000000000000025"
+      ],
+      "recall": [
+        "0000000000000000000025"
+      ]
+    },
+    "0000000000000000000036": {
+      "edition": "2024 Oregon Elevator Specialty Code",
+      "recordRef": "PRIVATE-SPACE-36",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "devicesConfirmed": true,
+      "devices": [
+        "0000000000000000000037"
+      ],
+      "recall": []
+    },
+    "0000000000000000000045": {
+      "edition": "2024 Oregon Elevator Specialty Code",
+      "recordRef": "PRIVATE-SPACE-45",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "devicesConfirmed": true,
+      "devices": [
+        "0000000000000000000046"
+      ],
+      "recall": [
+        "0000000000000000000046"
+      ]
+    },
+    "0000000000000000000058": {
+      "edition": "2024 Oregon Elevator Specialty Code",
+      "recordRef": "PRIVATE-SPACE-58",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "devicesConfirmed": true,
+      "devices": [
+        "0000000000000000000059"
+      ],
+      "recall": [
+        "0000000000000000000059"
+      ]
+    },
+    "0000000000000000000071": {
+      "edition": "2024 Oregon Elevator Specialty Code",
+      "recordRef": "PRIVATE-SPACE-71",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "devicesConfirmed": true,
+      "devices": [
+        "0000000000000000000072"
+      ],
+      "recall": []
+    },
+    "0000000000000000000080": {
+      "edition": "2024 Oregon Elevator Specialty Code",
+      "recordRef": "PRIVATE-SPACE-80",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "devicesConfirmed": true,
+      "devices": [
+        "0000000000000000000081"
+      ],
+      "recall": [
+        "0000000000000000000081"
+      ]
+    }
+  }
+}
