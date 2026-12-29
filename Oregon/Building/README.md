@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 785 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 789 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and [IFC examples for each registered check](#ifc-examples-by-rule). | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -198,8 +198,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-145 stored models with 158 manifests and 120 generated models. Each of the
-785 rules reaches at least one `conditionMet` or `conditionFailed`
+146 stored models with 159 manifests and 120 generated models. Each of the
+789 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad`, `liftPowerOpening`, `accessAffected`,
 `accessElevatorRequired` and `osscAssemblyPrimary`. For these triggers,
@@ -5669,3 +5669,28 @@ of uninterrupted vertical construction. Exact contact within uncertainty
 requires review. The positive geometry fixture uses slightly overlapping
 survey volumes to demonstrate interval coverage. This does not prescribe
 construction joints or approve intersections.
+
+### Existing Portland commercial and industrial air admittance valves
+
+[CommercialAAV](CommercialAAV.lean) checks the BOD 19-09 alternative
+for new fixtures in an existing commercial or industrial building. Confirm
+the determination applies to this permit. Supply `BuildingClass` as
+commercial or industrial and `WorkScope` as alteration, remodel, addition
+or fixtureInstallation. Separately document why normal venting is
+precluded, the product listing and agency, standards and test evidence,
+and whether the service and location are eligible.
+
+Use [commercialAAVReviews](../../tools/fixtures/building/commercial-aav.json)
+with a USERDEFINED IfcValve of ObjectType AirAdmittanceValve.
+The OregonCommercialAAV property set holds the inspection inputs.
+Directly contain the valve in one reviewed USERDEFINED IfcSpace with
+ObjectType SupplyAirPlenum, ReturnAirPlenum or ReviewedNonPlenum.
+Match the space GlobalId in `host` and affirm `hostConfirmed`.
+Extraction supplies `inAirPlenum` for `commercialAAVReview`. This uses
+the reviewed host assignment and does not infer service from proximity.
+
+Specify `ValveApplication` as stack, individualOrBranch or dual. A
+confirmed listing requires independent evidence. The public report omits
+free-text agency and application strings. Explicit failure of the applicable
+standard is distinct from missing documentation. Check other OPSC,
+manufacturer and access requirements independently.

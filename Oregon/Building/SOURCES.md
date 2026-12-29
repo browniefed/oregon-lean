@@ -764,3 +764,12 @@ supports [two partial checks](../../audit/portland-bod-97-01.csv) of the
 service separation alternative. Confirm its use with the applicable OESC
 Article 230 and OSSC Chapter 7. Verify opening protection, penetrations,
 listed assembly details, all joints and other service requirements separately.
+
+[Portland BOD 19-09](https://www.portland.gov/ppd/code-policy/documents/bod-19-09-air-admittance-valves/download)
+covers [commercial and industrial valve alternatives](../../audit/portland-bod-19-09.csv).
+The [city page](https://www.portland.gov/ppd/code-policy/building-official-determinations/bod-19-09-air-admittance-valves)
+and PDF disagree on the May 2024 revision day. Use the registered PDF
+hash and confirm applicability to the 2026 OPSC permit. The city cites
+both performance standards. Check the [ASSE application categories](https://asse-plumbing.org/standards/product-standards/)
+and confirm the required editions and treatment of a single applicable
+standard with Portland. The checker does not substitute a later edition.

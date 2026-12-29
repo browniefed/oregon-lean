@@ -946,6 +946,10 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | stallHeadImpact | 2025 OSSC | Vehicle protection for pipes and ducts | determination |
 | serviceBarrierRating | 2026 OESC | Portland service separation fire rating | determination |
 | serviceBarrierContinuity | 2026 OESC | Portland service separation continuity | determination |
+| commercialAAVJustification | 2026 OPSC | Portland commercial vent alternative justification | determination |
+| commercialAAVListing | 2026 OPSC | Portland commercial valve listing | determination |
+| commercialAAVStandards | 2026 OPSC | Portland commercial valve standards evidence | determination |
+| commercialAAVInstallation | 2026 OPSC | Portland commercial valve service and location | determination |
 | homeOutdoorSupport | 2023 ORSC | Support for independent outdoor ground-supported equipment | determination |
 | homeOutdoorAttachment | 2023 ORSC | Attachment required by the manufacturer | determination |
 | hpwhInstructions | 2025 OMSC | Heat pump water heater drain installation instructions | determination |

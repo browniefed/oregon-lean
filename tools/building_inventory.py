@@ -1487,6 +1487,12 @@ def inventory(request):
             "serviceBarrierRating",
         ),
         (
+            "plumbing",
+            "Portland BOD 19-09",
+            "portland-bod-19-09.csv",
+            "commercialAAVJustification",
+        ),
+        (
             "mechanical",
             "Portland BOD 19-08",
             "portland-dryer-louver.csv",

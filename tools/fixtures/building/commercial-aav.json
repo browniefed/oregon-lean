@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "sha256": "dc7bf8b37ffa45986a9cda9f8ffc91b001f9e6fb3fa63c606fe3d2eae4597bf9",
+  "coverageConfirmed": true,
+  "commercialAAVReviews": {
+    "0000000000000000000022": {
+      "edition": "2026 OPSC",
+      "recordRef": "PRIVATE-VALVE-22",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "host": "0000000000000000000021",
+      "hostConfirmed": true
+    },
+    "0000000000000000000053": {
+      "edition": "2026 OPSC",
+      "recordRef": "PRIVATE-VALVE-53",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "host": "0000000000000000000052",
+      "hostConfirmed": true
+    }
+  }
+}

@@ -305,6 +305,10 @@ ADVICE = {
     "stallHeadImpact": "Provide approved protection against vehicle damage.",
     "serviceBarrierRating": "Verify the rated assembly and applicable structural fire barrier details.",
     "serviceBarrierContinuity": "Complete the vertical separation from the approved base to roof sheathing and verify both joints.",
+    "commercialAAVJustification": "Document why the structure or fixture isolation prevents conventional venting.",
+    "commercialAAVListing": "Verify the product listing and confirm the listing agency.",
+    "commercialAAVStandards": "Verify material, performance and testing evidence with the applicable editions.",
+    "commercialAAVInstallation": "Check the waste service and relocate the valve outside any supply or return plenum.",
     "homeOutdoorSupport": "Provide a suitable foundation or pad. Verify grade clearance, support capacity and installation instructions.",
     "homeOutdoorAttachment": "Check the installed model and revision, then correct the support and fastening to match its installation instructions.",
     "hpwhInstructions": "Correct the drain installation against the instructions for the installed water heater.",
@@ -1084,6 +1088,10 @@ ISSUE = {
     "stallHeadImpact": "The projected service lacks approved impact protection.",
     "serviceBarrierRating": "The selected service barrier lacks the required rating.",
     "serviceBarrierContinuity": "The service barrier is interrupted or fails to reach an interface.",
+    "commercialAAVJustification": "The stated conditions do not preclude a conventional vent.",
+    "commercialAAVListing": "The product lacks a confirmed listing by a recognized agency.",
+    "commercialAAVStandards": "The valve evidence fails a required standard or test.",
+    "commercialAAVInstallation": "The installation uses an excluded service or plenum.",
     "homeOutdoorSupport": "The inspected outdoor equipment lacks a supporting foundation or pad.",
     "homeOutdoorAttachment": "The inspected installation lacks the required support or fastening.",
     "hpwhInstructions": "The general condensate installation differs from the reviewed instructions.",
@@ -2590,6 +2598,9 @@ def explain(finding, item, sources, facts):
     elif "serviceBarrier" in spec:
         result["why"] = finding["reason"]
         result.update(spec["serviceBarrier"])
+    elif "commercialAAV" in spec:
+        result["why"] = finding["reason"]
+        result.update(spec["commercialAAV"])
     elif rule in ("homeOutdoorSupport", "homeOutdoorAttachment"):
         result["why"] = finding["reason"]
     elif rule in (

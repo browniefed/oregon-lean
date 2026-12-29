@@ -4176,6 +4176,50 @@ INSPECTION_PROFILES = {
             (),
         ),
     ],
+    "commercialAAV": [
+        (
+            (
+                "IfcValve",
+            ),
+            "OregonCommercialAAV",
+            (
+                "commercialAAVJustification",
+                "commercialAAVListing",
+                "commercialAAVStandards",
+                "commercialAAVInstallation",
+            ),
+            (
+                "PortlandConfirmed",
+                "DeterminationConfirmed",
+                "ExistingBuilding",
+                "NewFixtures",
+                "AavAlternative",
+                "AppealOrAlternate",
+                "StructuralPreclusion",
+                "IsolatedLocationPreclusion",
+                "AavListed",
+                "ListingAgencyApproved",
+                "Nsf14Met",
+                "Asse1050Met",
+                "Asse1051Met",
+                "StandardsEditionConfirmed",
+                "EnduranceTested",
+                "AirTightnessTested",
+                "PressureContainmentTested",
+                "FrostClosureTested",
+                "ServesSump",
+                "ServesChemicalWaste",
+                "ServesInterceptor",
+            ),
+            (
+                "BuildingClass",
+                "WorkScope",
+                "ListingAgency",
+                "ValveApplication",
+            ),
+            (),
+        ),
+    ],
     "outdoorSupport": [
         (
             ("IfcCondenser", "IfcUnitaryEquipment", "IfcChiller"),
@@ -5378,6 +5422,13 @@ def profile_records(entries, products, confirmed, key):
                     from service_barrier_ifc import service_barrier
 
                 record.update(service_barrier(product, a, trace))
+            if key == "commercialAAV":
+                if __package__:
+                    from .commercial_aav_ifc import commercial_aav
+                else:
+                    from commercial_aav_ifc import commercial_aav
+
+                record.update(commercial_aav(product, a, trace))
             if key == "wiringSupport":
                 if __package__:
                     from .wiring_support_ifc import supports

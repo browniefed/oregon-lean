@@ -29,6 +29,7 @@ cleanout-height.json,IfcSpace,USERDEFINED,,,equipment spaces,cleanoutHeight
 cleanout-height.json,IfcUnitaryEquipment,AIRHANDLER,,,equipment spaces,applianceDepth
 cleanout-width.json,IfcSpace,USERDEFINED,,,spaces,cleanoutWidth
 cleanout.json,IfcPipeFitting,USERDEFINED,OregonCleanout,,cleanouts,cleanoutFront cleanoutPath
+commercial-aav.json,IfcValve,USERDEFINED,OregonCommercialAAV,,commercialAAVReviews,commercialAAVInstallation commercialAAVJustification commercialAAVListing commercialAAVStandards
 compartment-geometry.json,IfcSanitaryTerminal,TOILETPAN,,,compartmentGeometry,adaCompartmentDepth adaCompartmentWidth
 controls26.json,IfcDistributionSystem,AIRCONDITIONING,OregonControlScope,,climateReviews,humidistat26 thermostat26
 controls26.json,IfcUnitaryControlElement,HUMIDISTAT,OregonControlReview,,climateReviews,humidityLower26 humidityUpper26
