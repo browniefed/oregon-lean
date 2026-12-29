@@ -7707,7 +7707,7 @@ class Building(unittest.TestCase):
             registry = [
                 row for row in csv.DictReader(f) if row["status"] == "experimental"
             ]
-        self.assertEqual(len(registry), 498)
+        self.assertEqual(len(registry), 508)
         self.assertEqual(set(ADVICE), {r["rule"] for r in registry})
         examples = [{"rule": row["rule"], "subject": "inventory"} for row in registry]
         result = query({"action": "building", "facts": examples})
@@ -8742,6 +8742,61 @@ class IFC(unittest.TestCase):
         remote, _ = self.changed(src.replace("-900.,0.,1190.", "-2100.,0.,1190."))
         self.assertEqual(
             statuses(facts + [bad[0], remote[0]]), [REVIEW] + [MISSING] * 5
+        )
+
+    def test_ifc_legacy_wiring(self):
+        src = self.check_inspection_records("legacy-wiring")
+        facts, _ = self.changed(src)
+        self.assertEqual(len(facts), 20)
+        cases, expected = [], []
+
+        def check(name, status, **fields):
+            base = next(f for f in facts if f["rule"] == "legacy" + name)
+            cases.append(
+                dict(
+                    base, legacyWiringReview=dict(base["legacyWiringReview"], **fields)
+                )
+            )
+            expected.append(status)
+
+        for f in facts[:10]:
+            name = f["rule"][6:]
+            check(name, MISSING, inventoryConfirmed=None)
+            check(name, "inapplicable", existingConcealed=False)
+        check(
+            "Survey",
+            MET,
+            inspector="certifiedElectricalInspector",
+            contractorEmployerLicensed=None,
+        )
+        check("Survey", MISSING, inspector="unknown")
+        check("Repairs", REVIEW, electricalChanges=False)
+        check("Work", REVIEW, electricalChanges=False)
+        check("Insulation", MET, form="loose")
+        check("Flame", MISSING, astmE84EditionConfirmed=None)
+        check("Smoke", REVIEW, smokeDensity={"value": 450, "error": 1})
+        check("Enclosure", FAIL, protectiveEnclosures=False)
+        check("Sides", REVIEW, protectiveEnclosures=False)
+        check("Sides", FAIL, minSideUm={"value": 76199, "error": 0})
+        check("Sides", REVIEW, minSideUm={"value": 115000, "error": 0})
+        check("Height", "inapplicable", exposedConnections=False)
+        check("Protection", MET, devices="breakers", adaptersVerified=None)
+        check("Protection", MISSING, devices="typeS", adaptersVerified=None)
+        check("Protection", FAIL, devices="other")
+        self.assertEqual(statuses(cases), expected)
+        missing, _ = self.changed(src.replace("'MaxSideUmError'", "'Unknown'"))
+        self.assertEqual(
+            statuses([f for f in missing if f["rule"] == "legacySides"]), [MISSING] * 2
+        )
+        rows = query(
+            {
+                "action": "buildingInventory",
+                "discipline": "electrical",
+                "prefix": "394.12",
+            }
+        )["locators"]
+        self.assertEqual(
+            {r for l in rows for r in l.get("rules", [])}, {f["rule"] for f in facts}
         )
 
     def test_ifc_receptacles(self):

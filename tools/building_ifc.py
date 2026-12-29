@@ -2352,6 +2352,50 @@ LIFT_POWER_PROFILES = {
 # Each profile lists the supported IFC classes, occurrence set, fixed selectors
 # and typed fields. Interval values need an explicit error in the same unit.
 INSPECTION_PROFILES = {
+    "legacyWiring": [
+        (
+            ("IfcSpace",),
+            "OregonLegacyWiring",
+            (
+                "legacySurvey",
+                "legacyRepairs",
+                "legacyWork",
+                "legacyInsulation",
+                "legacyFlame",
+                "legacySmoke",
+                "legacyEnclosure",
+                "legacySides",
+                "legacyHeight",
+                "legacyProtection",
+            ),
+            (
+                "ExistingConcealed",
+                "InsulationWork",
+                "VisibleInspected",
+                "ContractorEmployerLicensed",
+                "DefectsFound",
+                "RepairedBeforeInsulation",
+                "ElectricalChanges",
+                "CertifiedInspection",
+                "AstmE84EditionConfirmed",
+                "ExposedConnections",
+                "ProtectiveEnclosures",
+                "FlameResistant",
+                "Nonconducting",
+                "OpenTop",
+                "AmpacityVerified",
+                "AdaptersVerified",
+            ),
+            ("Inspector", "Form", "Devices"),
+            (
+                "FlameSpread",
+                "SmokeDensity",
+                "MinSideUm",
+                "MaxSideUm",
+                "MinAboveInsulationUm",
+            ),
+        ),
+    ],
     "receptacle": [
         (
             ("IfcSpace", "IfcUnitaryEquipment", "IfcBoiler", "IfcFan"),

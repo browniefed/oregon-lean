@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 498 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 508 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and [IFC examples for each registered check](#ifc-examples-by-rule). | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -149,8 +149,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-94 stored models with 105 manifests and 117 generated models. Each of the
-498 rules reaches at least one `conditionMet` or `conditionFailed`
+95 stored models with 106 manifests and 117 generated models. Each of the
+508 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad` and `liftPowerOpening`. For those two,
 the contrary examples require review. See `gravity_never_failed` in
@@ -379,6 +379,27 @@ go to review. Report lengths in micrometres and areas in square millimetres.
   Confirm both the level and distance. Failure concerns this allowance.
   Review the underlying service outlet obligation, disconnect wiring,
   location restrictions and any cooler exception separately.
+
+### Insulation around existing knob-and-tube wiring
+
+Use the [work area example](../../tools/fixtures/building/legacy-wiring26.ifc)
+and [manifest](../../tools/fixtures/building/legacy-wiring26.json) with the
+[Oregon exception on page 13](https://www.oregon.gov/bcd/codes-stand/Documents/26oesc-table1-E.pdf#page=13).
+Bind one complete `OregonLegacyWiring` inspection to each affected IfcSpace
+under `legacyWiringReviews`. This checks selected conditions for adding
+insulation where concealed knob-and-tube wiring already exists. It does
+not authorize wiring work or verify the underlying NEC prohibitions.
+
+Confirm that the inspector reviewed the visible wiring. For a general
+supervising electrician verify employment by a licensed electrical
+contractor. Include repairs in the electrical work history. Match each
+insulation product to its ASTM E84-21A report. Review work areas with
+different materials separately. Supply both side clearance extrema and
+the smallest vertical projection above the final insulation level across
+all exposed connections. Use micrometres with explicit errors. For device
+inventories, `mixed` means breakers and type S fuses only. Confirm the
+60 °C ampacity column of Table 310.16 and check type S adapters under
+240.53 separately. The tool records that review without calculating ampacity.
 
 ### Panel working spaces
 

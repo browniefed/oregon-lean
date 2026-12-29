@@ -644,6 +644,19 @@ def inventory(request):
                             else "Verify section scope and egress. OSSC installation checks require independent confirmation of the controlling provision."
                         ),
                     }
+                elif name == "BCD 26oesc-table1-E" and identifier == "394.12":
+                    scope = "partial"
+                    matched = [
+                        row
+                        for row in checks
+                        if row["rule"].startswith("legacy")
+                        and row["provision"].startswith("394.12 exception")
+                    ]
+                    topics[len(index)] = {
+                        "rules": [row["rule"] for row in matched],
+                        "sha256": matched[0]["sha256"],
+                        "gap": "Review unchanged prohibitions and verify the referenced conductor and fuse tables independently.",
+                    }
                 elif name == "BCD 26oesc-table1-E" and identifier in (
                     "210.52(J)",
                     "210.52(E)(3)",

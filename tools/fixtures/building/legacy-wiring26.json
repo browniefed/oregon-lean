@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "sha256": "6e1081e99dc25482424d2ce146ceb0b55e825e176ca2ad6adffaf5a2bb0100e2",
+  "coverageConfirmed": true,
+  "legacyWiringReviews": {
+    "0000000000000000000100": {
+      "edition": "2026 OESC",
+      "source": "PRIVATE-INSPECTION",
+      "recordRef": "PRIVATE-WIRING-100",
+      "scopeConfirmed": true,
+      "inventoryConfirmed": true,
+      "recordConfirmed": true,
+      "exceptionsCleared": true
+    },
+    "0000000000000000000200": {
+      "edition": "2026 OESC",
+      "source": "PRIVATE-INSPECTION",
+      "recordRef": "PRIVATE-WIRING-200",
+      "scopeConfirmed": true,
+      "inventoryConfirmed": true,
+      "recordConfirmed": true,
+      "exceptionsCleared": true
+    }
+  }
+}

@@ -667,6 +667,16 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | receptacleOutdoor | 2026 OESC | Balcony, deck or porch receptacle near a dwelling unit | determination |
 | receptacleHeight | 2026 OESC | Outdoor receptacle height above the walking surface | determination |
 | receptacleHvac | 2026 OESC | Existing outlet relied on when replacing heating or cooling equipment | determination |
+| legacySurvey | 2026 OESC | Inspection of visible knob-and-tube wiring | determination |
+| legacyRepairs | 2026 OESC | Defect repairs before insulating | determination |
+| legacyWork | 2026 OESC | Certified inspection after electrical work | determination |
+| legacyInsulation | 2026 OESC | Insulation type around existing concealed wiring | determination |
+| legacyFlame | 2026 OESC | Insulation flame spread rating | determination |
+| legacySmoke | 2026 OESC | Insulation smoke density rating | determination |
+| legacyEnclosure | 2026 OESC | Protection of exposed splices and connections | determination |
+| legacySides | 2026 OESC | Side clearance extrema at exposed connections | determination |
+| legacyHeight | 2026 OESC | Minimum enclosure projection above final insulation | determination |
+| legacyProtection | 2026 OESC | Overcurrent device type and independent rating review | determination |
 | mdDuctListing | 2010 OMDISC | Underfloor HVAC duct product listing | determination |
 | mdDuctInsulation | 2010 OMDISC | Insulation rating of manufactured dwelling duct material | determination |
 | mdDuctVapor | 2010 OMDISC | Permeance rating of the duct vapor retarder | determination |

@@ -47,6 +47,7 @@ import Oregon.Building.RooftopReplacement
 import Oregon.Building.ThermalProduct
 import Oregon.Building.PlumbingSafety
 import Oregon.Building.Receptacle
+import Oregon.Building.LegacyWiring
 import Oregon.Building.ManufacturedDuct
 import Oregon.Building.Parking
 import Oregon.Building.MechanicalRecord
@@ -124,6 +125,7 @@ inductive Rule where
   | thermalVolume26 | thermalSunroom26 | thermalFeature26 | thermalSkyShare26 | thermalTesting26 | thermalSkyBuild26 | thermalSkyDefault26 | thermalWindowLabel26 | thermalSkyLabel26 | thermalSunLabel26 | thermalSkyCalculated26 | thermalDistribution26
   | tankRestraint | tankUpperStrap | tankLowerStrap | tankControlGap | tankPan | tankPanDepth | tankPanSize | tankPanDrain | reliefSize | reliefPath | reliefMaterial | reliefDestination | reliefExterior | reliefEnd | reliefProtection | standpipeHeight | standpipeTrap | standpipeAccess | standpipeRoom
   | receptacleAlcove | receptacleHallway | receptacleOutdoor | receptacleHeight | receptacleHvac
+  | legacySurvey | legacyRepairs | legacyWork | legacyInsulation | legacyFlame | legacySmoke | legacyEnclosure | legacySides | legacyHeight | legacyProtection
   | mdDuctListing | mdDuctInsulation | mdDuctVapor | mdDuctBore | mdDuctGap | mdDuctSupport | mdDuctCondition
   | elevatorPath | elevatorAccess | elevatorDrains
   | boilerSides | boilerTop
@@ -1128,6 +1130,36 @@ def spec : Rule → Spec
   | .receptacleHvac => ⟨"2026 OESC", "210.63(A) Exception No. 2",
     "Existing outlet relied on when replacing heating or cooling equipment",
     "Review the parent service outlet rule and the measurement path separately, since only the replacement allowance is screened.", "determination", 1, false⟩
+  | .legacySurvey => ⟨"2026 OESC", "394.12 exception item 1",
+    "Inspection of visible knob-and-tube wiring",
+    "Confirm the surveyed extent and the inspector and employer credentials.", "determination", 1, false⟩
+  | .legacyRepairs => ⟨"2026 OESC", "394.12 exception item 2",
+    "Defect repairs before insulating",
+    "Verify the complete defect log and inspection history separately.", "determination", 1, false⟩
+  | .legacyWork => ⟨"2026 OESC", "394.12 exception item 3",
+    "Certified inspection after electrical work",
+    "Verify the scope of repairs, alterations and extensions.", "determination", 1, false⟩
+  | .legacyInsulation => ⟨"2026 OESC", "394.12 exception item 4",
+    "Insulation type around existing concealed wiring",
+    "Verify the exact product and installation process.", "determination", 1, false⟩
+  | .legacyFlame => ⟨"2026 OESC", "394.12 exception item 4",
+    "Insulation flame spread rating",
+    "Confirm the specified ASTM test edition and product identity.", "determination", 1, false⟩
+  | .legacySmoke => ⟨"2026 OESC", "394.12 exception item 4",
+    "Insulation smoke density rating",
+    "Confirm the specified ASTM test edition and product identity.", "determination", 1, false⟩
+  | .legacyEnclosure => ⟨"2026 OESC", "394.12 exception item 5",
+    "Protection of exposed splices and connections",
+    "Confirm all connections and check clearances independently.", "determination", 1, false⟩
+  | .legacySides => ⟨"2026 OESC", "394.12 exception item 5",
+    "Side clearance extrema at exposed connections",
+    "Measure every side of every applicable enclosure.", "determination", 1, false⟩
+  | .legacyHeight => ⟨"2026 OESC", "394.12 exception item 5",
+    "Minimum enclosure projection above final insulation",
+    "Verify the installed insulation surface and every enclosure edge.", "determination", 1, false⟩
+  | .legacyProtection => ⟨"2026 OESC", "394.12 exception item 6",
+    "Overcurrent device type and independent rating review",
+    "Verify the referenced NEC ampacity and fuse adapter requirements separately.", "determination", 1, false⟩
   | .mdDuctListing => ⟨"2010 OMDISC", "8-5.2",
     "Underfloor HVAC duct product listing",
     "Check the exact model and listing scope independently.", "determination", 1, false⟩
@@ -1819,6 +1851,7 @@ structure Facts where
   thermalProductReview : Option ThermalProduct.Record := none
   plumbingSafetyReview : Option PlumbingSafety.Record := none
   receptacleReview : Option Receptacle.Record := none
+  legacyWiringReview : Option LegacyWiring.Record := none
   manufacturedDuctReview : Option ManufacturedDuct.Record := none
   homeLightReview : Option HomeLight.Record := none
   heatMeasureReview : Option HeatMeasure.Record := none
@@ -2759,6 +2792,26 @@ def receptacleResult (f : Facts) : Option Equipment.Finding := do
 def receptacleFacts (f : Facts) : Facts :=
   if f.rule.receptacleKind.isNone then f
   else { f with measured := (receptacleResult f).bind Equipment.Finding.value, uncertainty := some 0 }
+
+def Rule.legacyWiringKind : Rule → Option LegacyWiring.Check
+  | .legacySurvey => some .survey
+  | .legacyRepairs => some .repairs
+  | .legacyWork => some .electricalWork
+  | .legacyInsulation => some .material
+  | .legacyFlame => some .flame
+  | .legacySmoke => some .smoke
+  | .legacyEnclosure => some .enclosure
+  | .legacySides => some .sides
+  | .legacyHeight => some .vertical
+  | .legacyProtection => some .protection
+  | _ => none
+
+def legacyWiringResult (f : Facts) : Option Equipment.Finding := do
+  LegacyWiring.evaluate (← f.rule.legacyWiringKind) (← f.legacyWiringReview)
+
+def legacyWiringFacts (f : Facts) : Facts :=
+  if f.rule.legacyWiringKind.isNone then f
+  else { f with measured := (legacyWiringResult f).bind Equipment.Finding.value, uncertainty := some 0 }
 
 def Rule.manufacturedDuctKind : Rule → Option ManufacturedDuct.Check
   | .mdDuctListing => some .listed
@@ -4408,6 +4461,19 @@ def receptacleStop (f : Facts) : Option (Stop × String) := Id.run do
       return some (.review, "Use the determination derived from the receptacle evidence.")
     return none
 
+def legacyWiringStop (f : Facts) : Option (Stop × String) := Id.run do
+  if f.rule.legacyWiringKind.isNone then return none
+  if f.coverageConfirmed != some true then
+    return some (.missing, "Verify the complete wiring survey.")
+  match legacyWiringResult f with
+  | none => return some (.missing, "Complete the wiring record for this check.")
+  | some (.outside reason) => return some (.outside, reason)
+  | some (.review reason) => return some (.review, reason)
+  | some result =>
+    if result.value != f.measured || f.uncertainty != some 0 then
+      return some (.review, "Use the determination derived from the wiring evidence.")
+    return none
+
 def manufacturedDuctStop (f : Facts) : Option (Stop × String) := Id.run do
   if f.rule.manufacturedDuctKind.isNone then return none
   if f.coverageConfirmed != some true then
@@ -5060,6 +5126,7 @@ def preflight (f : Facts) : Option (Stop × String) :=
   else if (thermalProductStop f).isSome then thermalProductStop f
   else if (plumbingSafetyStop f).isSome then plumbingSafetyStop f
   else if (receptacleStop f).isSome then receptacleStop f
+  else if (legacyWiringStop f).isSome then legacyWiringStop f
   else if (manufacturedDuctStop f).isSome then manufacturedDuctStop f
   else if (homeLightStop f).isSome then homeLightStop f
   else if (heatMeasureStop f).isSome then heatMeasureStop f
@@ -5244,6 +5311,7 @@ def report (facts : Array Facts) : Except String Json := do
     let f := thermalProductFacts f
     let f := plumbingSafetyFacts f
     let f := receptacleFacts f
+    let f := legacyWiringFacts f
     let f := manufacturedDuctFacts f
     let f := homeLightFacts f
     let f := heatMeasureFacts f
@@ -5313,6 +5381,8 @@ def report (facts : Array Facts) : Except String Json := do
       ((plumbingSafetyResult f).map Equipment.Finding.reason).getD reason
     else if f.rule.receptacleKind.isSome && (status == conditionMet || status == conditionFailed) then
       ((receptacleResult f).map Equipment.Finding.reason).getD reason
+    else if f.rule.legacyWiringKind.isSome && (status == conditionMet || status == conditionFailed) then
+      ((legacyWiringResult f).map Equipment.Finding.reason).getD reason
     else if f.rule.manufacturedDuctKind.isSome && (status == conditionMet || status == conditionFailed) then
       ((manufacturedDuctResult f).map Equipment.Finding.reason).getD reason
     else if f.rule.homeLightKind.isSome && (status == conditionMet || status == conditionFailed) then
@@ -5355,7 +5425,7 @@ def report (facts : Array Facts) : Except String Json := do
     let hideSurvey := (f.rule.boilerCheck || f.rule == Rule.elevatorPath || f.rule == Rule.elevatorAccess ||
       f.rule == Rule.elevatorDrains || f.rule.pipeCheck || f.rule.accessBase == Rule.applianceService || f.rule.elevation ||
       f.rule.pitCheck || f.rule.guardCheck || f.rule.hydrogenCheck || f.rule.recordCheck ||
-      f.rule.refrigerantKind.isSome || f.rule.ductKind.isSome || f.rule.residentialFanKind.isSome || f.rule.climateKind.isSome || f.rule.splitKind.isSome || f.rule.pipeInsulationKind.isSome || f.rule.rampKind.isSome || f.rule.elevatorPitKind.isSome || f.rule.adaDoorKind.isSome || f.rule.fixtureSettingKind.isSome || f.rule.liftDisconnectKind.isSome || f.rule.liftPowerKind.isSome || f.rule.energyRatingKind.isSome || f.rule.fenestrationKind.isSome || f.rule.supplementalHeatKind.isSome || f.rule.airBarrierKind.isSome || f.rule.simulationKind.isSome || f.rule.envelopeOpeningsKind.isSome || f.rule.insulationKind.isSome || f.rule.fixtureEfficiencyKind.isSome || f.rule.roomAccessoryKind.isSome || f.rule.accessibleToiletKind.isSome || f.rule.accessibleBasinKind.isSome || f.rule.accessibleUrinalKind.isSome || f.rule.heatPumpDrainKind.isSome || f.rule.rooftopReplacementKind.isSome || f.rule.thermalProductKind.isSome || f.rule.plumbingSafetyKind.isSome || f.rule.receptacleKind.isSome || f.rule.manufacturedDuctKind.isSome || f.rule.homeLightKind.isSome || f.rule.heatMeasureKind.isSome || f.rule.showerKind.isSome || f.rule.energyFormKind.isSome || f.rule.energyProjectKind.isSome || f.rule.lightingKind.isSome || f.rule.energySystemKind.isSome || f.rule.energyHVACKind.isSome || f.rule.garageKind.isSome || f.rule.repairCheck || f.rule.interfaceKind.isSome || f.rule.serviceAccess || f.rule.installationCheck || f.rule.locationCheck || f.rule.structureCheck || f.rule.equipmentCheck || f.rule.exitDevice || f.rule.lightRecord || f.rule.adaBay || f.rule.adaCountCheck) && (gate f).isSome
+      f.rule.refrigerantKind.isSome || f.rule.ductKind.isSome || f.rule.residentialFanKind.isSome || f.rule.climateKind.isSome || f.rule.splitKind.isSome || f.rule.pipeInsulationKind.isSome || f.rule.rampKind.isSome || f.rule.elevatorPitKind.isSome || f.rule.adaDoorKind.isSome || f.rule.fixtureSettingKind.isSome || f.rule.liftDisconnectKind.isSome || f.rule.liftPowerKind.isSome || f.rule.energyRatingKind.isSome || f.rule.fenestrationKind.isSome || f.rule.supplementalHeatKind.isSome || f.rule.airBarrierKind.isSome || f.rule.simulationKind.isSome || f.rule.envelopeOpeningsKind.isSome || f.rule.insulationKind.isSome || f.rule.fixtureEfficiencyKind.isSome || f.rule.roomAccessoryKind.isSome || f.rule.accessibleToiletKind.isSome || f.rule.accessibleBasinKind.isSome || f.rule.accessibleUrinalKind.isSome || f.rule.heatPumpDrainKind.isSome || f.rule.rooftopReplacementKind.isSome || f.rule.thermalProductKind.isSome || f.rule.plumbingSafetyKind.isSome || f.rule.receptacleKind.isSome || f.rule.legacyWiringKind.isSome || f.rule.manufacturedDuctKind.isSome || f.rule.homeLightKind.isSome || f.rule.heatMeasureKind.isSome || f.rule.showerKind.isSome || f.rule.energyFormKind.isSome || f.rule.energyProjectKind.isSome || f.rule.lightingKind.isSome || f.rule.energySystemKind.isSome || f.rule.energyHVACKind.isSome || f.rule.garageKind.isSome || f.rule.repairCheck || f.rule.interfaceKind.isSome || f.rule.serviceAccess || f.rule.installationCheck || f.rule.locationCheck || f.rule.structureCheck || f.rule.equipmentCheck || f.rule.exitDevice || f.rule.lightRecord || f.rule.adaBay || f.rule.adaCountCheck) && (gate f).isSome
     let metadata := if hideSurvey || ((f.rule.protection || f.rule.loftCheck || f.rule.pdxFire || f.rule.grade || f.rule == Rule.escapeOpenings) && (gate f).isSome) ||
         (cleanoutStop f).isSome || (f.rule.limited && (specialSpaceStop f).isSome) ||
         (f.rule == Rule.dedicatedHeight && (dedicatedStop f).isSome) ||
@@ -5538,6 +5608,12 @@ def report (facts : Array Facts) : Except String Json := do
       | some k, some r =>
         if status == conditionMet || status == conditionFailed then
           metadata.setObjVal! "receptacle" (Receptacle.metrics k r)
+        else metadata
+      | _, _ => metadata
+    let metadata := match f.rule.legacyWiringKind, f.legacyWiringReview with
+      | some k, some r =>
+        if status == conditionMet || status == conditionFailed then
+          metadata.setObjVal! "legacyWiring" (LegacyWiring.metrics k r)
         else metadata
       | _, _ => metadata
     let metadata := match f.rule.manufacturedDuctKind, f.manufacturedDuctReview with

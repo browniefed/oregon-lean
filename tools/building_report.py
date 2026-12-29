@@ -4,6 +4,16 @@ import csv
 from pathlib import Path
 
 ADVICE = {
+    "legacySurvey": "Document inspection by a qualified reviewer and verify the employment condition where applicable.",
+    "legacyRepairs": "Have a qualified electrician address the defects and verify the sequence of work.",
+    "legacyWork": "Obtain the electrical inspection and resolve any remaining defects.",
+    "legacyInsulation": "Review an eligible loose or rolled product and verify its ratings separately.",
+    "legacyFlame": "Select a qualifying product and verify the matching test report.",
+    "legacySmoke": "Review the tested smoke rating before selecting a replacement product.",
+    "legacyEnclosure": "Provide suitable open-top protective enclosures and verify construction materials.",
+    "legacySides": "Review the closest and farthest side clearances and adjust the protective enclosure.",
+    "legacyHeight": "Review final insulation depth and increase the effective enclosure projection.",
+    "legacyProtection": "Have the electrical reviewer verify all protective devices and applicable adapter limits.",
     "receptacleAlcove": "Install a receptacle within the alcove and recheck the hallway outlet count separately.",
     "receptacleHallway": "Provide the required hallway outlets without relying on the alcove outlet.",
     "receptacleOutdoor": "Provide a receptacle accessible from the space or document the exclusion that applies.",
@@ -496,6 +506,16 @@ ADVICE = {
 # Written for a recipient who can consult the cited edition separately.
 # No interpolation of measurements, private reasons, limits or source excerpts.
 ISSUE = {
+    "legacySurvey": "The visible wiring inspection or inspector qualification is deficient.",
+    "legacyRepairs": "Identified wiring defects were not corrected before insulation.",
+    "legacyWork": "The electrical work lacks the required certified inspection.",
+    "legacyInsulation": "The insulation type falls outside the selected exception.",
+    "legacyFlame": "The documented flame spread rating exceeds the limit.",
+    "legacySmoke": "The documented smoke rating exceeds the limit.",
+    "legacyEnclosure": "Some connections lack the specified enclosure protection.",
+    "legacySides": "A connection side clearance is outside the permitted range.",
+    "legacyHeight": "Enclosure height above the insulation is insufficient.",
+    "legacyProtection": "The device type, rating or fuse adapter review identified a deficiency.",
     "receptacleAlcove": "The defined alcove has no receptacle of its own.",
     "receptacleHallway": "The alcove outlet is also counted toward the required hallway outlets.",
     "receptacleOutdoor": "No receptacle is accessible from the balcony, deck or porch.",
@@ -1851,6 +1871,20 @@ def explain(finding, item, sources, facts):
     ):
         result["why"] = failure_reason(rule, spec) if failed else finding["reason"]
         result.update(spec["receptacle"])
+    elif rule in (
+        "legacySurvey",
+        "legacyRepairs",
+        "legacyWork",
+        "legacyInsulation",
+        "legacyFlame",
+        "legacySmoke",
+        "legacyEnclosure",
+        "legacySides",
+        "legacyHeight",
+        "legacyProtection",
+    ):
+        result["why"] = failure_reason(rule, spec) if failed else finding["reason"]
+        result.update(spec["legacyWiring"])
     elif rule in (
         "mdDuctListing",
         "mdDuctInsulation",
