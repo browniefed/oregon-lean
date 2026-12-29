@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 300 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 312 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and five additional checks on supplied facts. | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -114,8 +114,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-59 stored models with 65 manifests and 15 generated models. Each of the
-300 rules reaches at least one `conditionMet` or `conditionFailed`
+60 stored models with 67 manifests and 15 generated models. Each of the
+312 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Some examples rely on inspection records, product
 ratings and reviewer assertions. This audit measures execution of the
 registered rules. It cannot measure the percentage of each code covered,
@@ -1871,6 +1871,61 @@ of the insulation and inspect all relevant damage mechanisms. Include
 changes of insulation rating or location before assessing the initial
 heater length. A segment that starts exactly at the distance boundary
 has no positive length within it. Other insulation triggers still apply.
+
+### Heating and water heating measures
+
+[HeatMeasure.lean](HeatMeasure.lean) checks individual equipment options
+for the first two additional measures in the
+[2023 table](https://www.oregon.gov/bcd/codes-stand/Documents/23orsc-summaryofamendments.pdf#page=146)
+with [May corrections](https://www.oregon.gov/bcd/codes-stand/Documents/23orsc-errata.pdf#page=3)
+or the [2026 table](https://www.oregon.gov/bcd/codes-stand/Documents/26orsc-ch11.pdf#page=3).
+The [archived 2023 chapter](https://web.archive.org/web/20240927152026/https://www.oregon.gov/bcd/codes-stand/Documents/23orsc/23orsc-ch11-oct2023.pdf#page=3)
+helps distinguish deleted ratings from their replacements. The checks
+treat the 2023 heating values as minima and the old and new air source
+ratings as separate pairs. A mixed pair alone goes to review in 2023.
+Only the newer pair counts in 2026.
+
+Run the same synthetic equipment with either edition manifest.
+The adapter also flags missing appliance access evidence for nine
+unitary equipment objects. These examples have no service geometry.
+
+```sh
+cd tools/fixtures/building
+for manifest in heat-measures.2023.json heat-measures.json
+do
+  ../../../dist/ifc-env/bin/python ../../building_ifc.py heat-measures.ifc "$manifest" --qualitative
+done
+```
+
+Each `heatMeasureReviews` entry links one listed system to its equipment
+GlobalId. Supply common scope and edition fields, `prescriptive`,
+`recordRef`, `recordConfirmed`, `inventoryConfirmed` and `system`.
+The occurrence set `OregonHeatMeasure` must have a matching `RecordRef`
+(IfcIdentifier), `System` (IfcLabel) and `Selected` (IfcBoolean).
+Use IfcInteger ratings in thousandths with absolute uncertainties in the
+same units under `errors`, keyed by lower-case rating name without
+`Milli`. For example, AFUE of 94% uses `AfueMilli` equal to 940.
+
+| System | IFC occurrence | Evidence |
+| --- | --- | --- |
+| gasFurnace or gasBoiler | IfcUnitaryEquipment or IfcBoiler respectively | AfueMilli |
+| airSource | IfcUnitaryEquipment | Hspf2Milli and Seer2Milli, or HspfMilli and SeerMilli for the earlier edition |
+| groundSource | IfcUnitaryEquipment | CopMilli or EnergyStar |
+| naturalGasWater or propaneWater | IfcBoiler WATER | UefMilli, ShowerRecovery and for the earlier recovery path Instantaneous |
+| electricPumpWater | IfcUnitaryEquipment | UefMilli |
+
+For the heating measure, separately verify `CombustionInside` across all
+appliances in the envelope, including backup heat. Where applicable,
+`Sealed` and `DirectOutdoor` describe every affected appliance.
+`ShowerRecovery` requires installed recovery at a qualifying shower or
+tub-shower. Use IfcBoolean for these findings and for `EnergyStar`.
+The adapter reads recorded findings. Verify the installation and certified
+equipment match, including every applicable rating alternative, before
+confirming the inventory. Geometry alone cannot prove these claims.
+
+Review eligibility, permit edition, the full appliance schedule and any
+measure combinations separately. Passing one condition never awards a
+measure, increases a duct exception count or certifies a dwelling.
 
 ### Residential lighting
 

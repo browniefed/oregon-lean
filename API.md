@@ -213,6 +213,13 @@ For direct JSON, provide lower camel case fields with `value` and
 `error` pairs for `lowMilli`, `highMilli`, `milliR` and `startUm` where
 applicable. Only fluid temperatures accept negative values.
 
+For [heating and water heating measures](Oregon/Building/README.md#heating-and-water-heating-measures),
+use `heatMeasureReview` with the selected system, verified inventory and
+lower camel case fields. Ratings such as `afue`, `hspf2`, `seer2`, `cop`
+and `uef` use integer `value` and `error` in thousandths. For HVAC also
+evaluate the matching `combustionMeasure23` or `combustionMeasure26`.
+The results describe independent conditions within a selected option.
+
 Use `homeLightReview` for the [2026 residential lighting checks](Oregon/Building/README.md#residential-lighting).
 Supply lower camel case fields. For numeric comparisons use `input` in
 milliwatts, `flux` in millilumens and `elapsedSeconds` in seconds as
@@ -510,6 +517,18 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | homeNotice26 | 2026 ORSC | Written lighting compliance notification to the official at final inspection | determination |
 | homeVacancy26 | 2026 ORSC | Manual dimmer or timed automatic shutoff in a designated room | determination |
 | homeManual26 | 2026 ORSC | Manual on and off capability in a designated room | determination |
+| gasMeasure23 | 2023 ORSC | Gas furnace or boiler efficiency option | determination |
+| airMeasure23 | 2023 ORSC | Air source heat pump rating pair | determination |
+| groundMeasure23 | 2023 ORSC | Ground source heat pump efficiency or certification | determination |
+| combustionMeasure23 | 2023 ORSC | Combustion air for the selected heating measure | determination |
+| gasWaterMeasure23 | 2023 ORSC | Gas water heater efficiency and drain heat recovery options | determination |
+| pumpWaterMeasure23 | 2023 ORSC | Electric heat pump water heater efficiency option | determination |
+| gasMeasure26 | 2026 ORSC | Gas furnace or boiler efficiency option | determination |
+| airMeasure26 | 2026 ORSC | Air source heat pump rating pair | determination |
+| groundMeasure26 | 2026 ORSC | Ground source heat pump efficiency or certification | determination |
+| combustionMeasure26 | 2026 ORSC | Combustion air for the selected heating measure | determination |
+| gasWaterMeasure26 | 2026 ORSC | Gas water heater efficiency and drain heat recovery options | determination |
+| pumpWaterMeasure26 | 2026 ORSC | Electric heat pump water heater efficiency option | determination |
 | showerFlow | 2026 OPSC | Single showerhead or body spray flow at its rated test pressure | determination |
 | showerReduction | 2026 OPSC | Conformity of an installed temperature-actuated flow reduction device | determination |
 | showerValve | 2026 OPSC | Use of a flow reduction device as the sole shower temperature safeguard | determination |

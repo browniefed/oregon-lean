@@ -17,6 +17,7 @@ import Oregon.Building.Climate
 import Oregon.Building.Split
 import Oregon.Building.PipeInsulation
 import Oregon.Building.HomeLight
+import Oregon.Building.HeatMeasure
 import Oregon.Building.Shower
 import Oregon.Building.EnergyForms
 import Oregon.Building.EnergyProject
@@ -89,6 +90,7 @@ inductive Rule where
   | splitOperation26 | splitFirstStage26 | splitBackup26 | splitException26
   | mechanicalPipeR26 | waterPipeR26 | heaterPipeR26 | pipeShield26 | pipeTape26
   | homeInterior26 | homeExterior26 | homeNotice26 | homeVacancy26 | homeManual26
+  | gasMeasure23 | airMeasure23 | groundMeasure23 | combustionMeasure23 | gasWaterMeasure23 | pumpWaterMeasure23 | gasMeasure26 | airMeasure26 | groundMeasure26 | combustionMeasure26 | gasWaterMeasure26 | pumpWaterMeasure26
   | showerFlow | showerReduction | showerValve | showerCurb
   | showerOpening | showerFloodDepth | showerFloodTime | showerFloodBarrier
   | showerFloodPlug | showerWatertight
@@ -807,6 +809,42 @@ def spec : Rule → Spec
   | .homeManual26 => ⟨"2026 ORSC", "N1107.4",
     "Manual on and off capability in a designated room",
     "Actual accessibility, operation and control sequence", "determination", 1, false⟩
+  | .gasMeasure23 => ⟨"2023 ORSC", "Table N1101.1(2), measure 1",
+    "Gas furnace or boiler efficiency option",
+    "Selected rating option only. Verify eligibility, full appliance inventory, measure combinations and all other project conditions.", "determination", 1, false⟩
+  | .airMeasure23 => ⟨"2023 ORSC", "Table N1101.1(2), measure 1",
+    "Air source heat pump rating pair",
+    "Selected rating option only. Verify eligibility, full appliance inventory, measure combinations and all other project conditions.", "determination", 1, false⟩
+  | .groundMeasure23 => ⟨"2023 ORSC", "Table N1101.1(2), measure 1",
+    "Ground source heat pump efficiency or certification",
+    "Selected rating option only. Verify eligibility, full appliance inventory, measure combinations and all other project conditions.", "determination", 1, false⟩
+  | .combustionMeasure23 => ⟨"2023 ORSC", "Table N1101.1(2), measure 1",
+    "Combustion air for the selected heating measure",
+    "Selected rating option only. Verify eligibility, full appliance inventory, measure combinations and all other project conditions.", "determination", 1, false⟩
+  | .gasWaterMeasure23 => ⟨"2023 ORSC", "Table N1101.1(2), measure 2",
+    "Gas water heater efficiency and drain heat recovery options",
+    "Selected rating option only. Verify eligibility, full appliance inventory, measure combinations and all other project conditions.", "determination", 1, false⟩
+  | .pumpWaterMeasure23 => ⟨"2023 ORSC", "Table N1101.1(2), measure 2",
+    "Electric heat pump water heater efficiency option",
+    "Selected rating option only. Verify eligibility, full appliance inventory, measure combinations and all other project conditions.", "determination", 1, false⟩
+  | .gasMeasure26 => ⟨"2026 ORSC", "Table N1102.3(2), measure 1",
+    "Gas furnace or boiler efficiency option",
+    "Selected rating option only. Verify eligibility, full appliance inventory, measure combinations and all other project conditions.", "determination", 1, false⟩
+  | .airMeasure26 => ⟨"2026 ORSC", "Table N1102.3(2), measure 1",
+    "Air source heat pump rating pair",
+    "Selected rating option only. Verify eligibility, full appliance inventory, measure combinations and all other project conditions.", "determination", 1, false⟩
+  | .groundMeasure26 => ⟨"2026 ORSC", "Table N1102.3(2), measure 1",
+    "Ground source heat pump efficiency or certification",
+    "Selected rating option only. Verify eligibility, full appliance inventory, measure combinations and all other project conditions.", "determination", 1, false⟩
+  | .combustionMeasure26 => ⟨"2026 ORSC", "Table N1102.3(2), measure 1",
+    "Combustion air for the selected heating measure",
+    "Selected rating option only. Verify eligibility, full appliance inventory, measure combinations and all other project conditions.", "determination", 1, false⟩
+  | .gasWaterMeasure26 => ⟨"2026 ORSC", "Table N1102.3(2), measure 2",
+    "Gas water heater efficiency and drain heat recovery options",
+    "Selected rating option only. Verify eligibility, full appliance inventory, measure combinations and all other project conditions.", "determination", 1, false⟩
+  | .pumpWaterMeasure26 => ⟨"2026 ORSC", "Table N1102.3(2), measure 2",
+    "Electric heat pump water heater efficiency option",
+    "Selected rating option only. Verify eligibility, full appliance inventory, measure combinations and all other project conditions.", "determination", 1, false⟩
   | .showerFlow => ⟨"2026 OPSC", "408.3",
     "Single showerhead or body spray flow at its rated test pressure",
     "Aggregate flow, field pressure and product listing", "determination", 1, false⟩
@@ -1139,6 +1177,7 @@ structure Facts where
   splitReview : Option Split.Record := none
   pipeInsulationReview : Option PipeInsulation.Record := none
   homeLightReview : Option HomeLight.Record := none
+  heatMeasureReview : Option HeatMeasure.Record := none
   showerReview : Option Shower.Record := none
   energyFormReview : Option EnergyForms.Record := none
   energyProjectReview : Option EnergyProject.Record := none
@@ -1674,6 +1713,28 @@ def homeLightResult (f : Facts) : Option Equipment.Finding := do
 def homeLightFacts (f : Facts) : Facts :=
   if f.rule.homeLightKind.isNone then f
   else { f with measured := (homeLightResult f).bind Equipment.Finding.value, uncertainty := some 0 }
+
+def Rule.heatMeasureKind : Rule → Option HeatMeasure.Check
+  | .gasMeasure23 => some ⟨.gas, false⟩
+  | .airMeasure23 => some ⟨.air, false⟩
+  | .groundMeasure23 => some ⟨.ground, false⟩
+  | .combustionMeasure23 => some ⟨.combustion, false⟩
+  | .gasWaterMeasure23 => some ⟨.gasWater, false⟩
+  | .pumpWaterMeasure23 => some ⟨.pumpWater, false⟩
+  | .gasMeasure26 => some ⟨.gas, true⟩
+  | .airMeasure26 => some ⟨.air, true⟩
+  | .groundMeasure26 => some ⟨.ground, true⟩
+  | .combustionMeasure26 => some ⟨.combustion, true⟩
+  | .gasWaterMeasure26 => some ⟨.gasWater, true⟩
+  | .pumpWaterMeasure26 => some ⟨.pumpWater, true⟩
+  | _ => none
+
+def heatMeasureResult (f : Facts) : Option Equipment.Finding := do
+  HeatMeasure.evaluate (← f.rule.heatMeasureKind) (← f.heatMeasureReview)
+
+def heatMeasureFacts (f : Facts) : Facts :=
+  if f.rule.heatMeasureKind.isNone then f
+  else { f with measured := (heatMeasureResult f).bind Equipment.Finding.value, uncertainty := some 0 }
 
 def Rule.showerKind : Rule → Option Shower.Check
   | .showerFlow => some .flow
@@ -2973,6 +3034,19 @@ def homeLightStop (f : Facts) : Option (Stop × String) := Id.run do
       return some (.review, "Use the determination derived from the residential lighting evidence.")
     return none
 
+def heatMeasureStop (f : Facts) : Option (Stop × String) := Id.run do
+  if f.rule.heatMeasureKind.isNone then return none
+  if f.coverageConfirmed != some true then
+    return some (.missing, "Verify the complete equipment inventory.")
+  match heatMeasureResult f with
+  | none => return some (.missing, "Complete the equipment efficiency record for this check.")
+  | some (.outside reason) => return some (.outside, reason)
+  | some (.review reason) => return some (.review, reason)
+  | some result =>
+    if result.value != f.measured || f.uncertainty != some 0 then
+      return some (.review, "Use the determination derived from the equipment rating evidence.")
+    return none
+
 def showerStop (f : Facts) : Option (Stop × String) := Id.run do
   if f.rule.showerKind.isNone then return none
   if f.coverageConfirmed != some true then
@@ -3505,6 +3579,7 @@ def preflight (f : Facts) : Option (Stop × String) :=
   else if (splitStop f).isSome then splitStop f
   else if (pipeInsulationStop f).isSome then pipeInsulationStop f
   else if (homeLightStop f).isSome then homeLightStop f
+  else if (heatMeasureStop f).isSome then heatMeasureStop f
   else if (showerStop f).isSome then showerStop f
   else if (energyFormStop f).isSome then energyFormStop f
   else if (energyProjectStop f).isSome then energyProjectStop f
@@ -3655,6 +3730,7 @@ def report (facts : Array Facts) : Except String Json := do
     let f := splitFacts f
     let f := pipeInsulationFacts f
     let f := homeLightFacts f
+    let f := heatMeasureFacts f
     let f := showerFacts f
     let f := energyFormFacts f
     let f := energyProjectFacts f
@@ -3677,6 +3753,8 @@ def report (facts : Array Facts) : Except String Json := do
       ((pipeInsulationResult f).map Equipment.Finding.reason).getD reason
     else if f.rule.homeLightKind.isSome && (status == conditionMet || status == conditionFailed) then
       ((homeLightResult f).map Equipment.Finding.reason).getD reason
+    else if f.rule.heatMeasureKind.isSome && (status == conditionMet || status == conditionFailed) then
+      ((heatMeasureResult f).map Equipment.Finding.reason).getD reason
     else if f.rule.showerKind.isSome && (status == conditionMet || status == conditionFailed) then
       ((showerResult f).map Equipment.Finding.reason).getD reason
     else if f.rule.energyFormKind.isSome && (status == conditionMet || status == conditionFailed) then
@@ -3709,7 +3787,7 @@ def report (facts : Array Facts) : Except String Json := do
       toJson (spec f.rule) else toJson (selectedSpec f)
     let hideSurvey := (f.rule.pipeCheck || f.rule == Rule.applianceService || f.rule.elevation ||
       f.rule.pitCheck || f.rule.guardCheck || f.rule.hydrogenCheck || f.rule.recordCheck ||
-      f.rule.refrigerantKind.isSome || f.rule.ductKind.isSome || f.rule.residentialFanKind.isSome || f.rule.climateKind.isSome || f.rule.splitKind.isSome || f.rule.pipeInsulationKind.isSome || f.rule.homeLightKind.isSome || f.rule.showerKind.isSome || f.rule.energyFormKind.isSome || f.rule.energyProjectKind.isSome || f.rule.lightingKind.isSome || f.rule.energySystemKind.isSome || f.rule.energyHVACKind.isSome || f.rule.garageKind.isSome || f.rule.repairCheck || f.rule.interfaceKind.isSome || f.rule.serviceAccess || f.rule.installationCheck || f.rule.locationCheck || f.rule.structureCheck || f.rule.equipmentCheck || f.rule.exitDevice || f.rule.lightRecord || f.rule.adaBay || f.rule.adaCountCheck) && (gate f).isSome
+      f.rule.refrigerantKind.isSome || f.rule.ductKind.isSome || f.rule.residentialFanKind.isSome || f.rule.climateKind.isSome || f.rule.splitKind.isSome || f.rule.pipeInsulationKind.isSome || f.rule.homeLightKind.isSome || f.rule.heatMeasureKind.isSome || f.rule.showerKind.isSome || f.rule.energyFormKind.isSome || f.rule.energyProjectKind.isSome || f.rule.lightingKind.isSome || f.rule.energySystemKind.isSome || f.rule.energyHVACKind.isSome || f.rule.garageKind.isSome || f.rule.repairCheck || f.rule.interfaceKind.isSome || f.rule.serviceAccess || f.rule.installationCheck || f.rule.locationCheck || f.rule.structureCheck || f.rule.equipmentCheck || f.rule.exitDevice || f.rule.lightRecord || f.rule.adaBay || f.rule.adaCountCheck) && (gate f).isSome
     let metadata := if hideSurvey || ((f.rule.protection || f.rule.loftCheck || f.rule.pdxFire || f.rule.grade || f.rule == Rule.escapeOpenings) && (gate f).isSome) ||
         (cleanoutStop f).isSome || (f.rule.limited && (specialSpaceStop f).isSome) ||
         (f.rule == Rule.dedicatedHeight && (dedicatedStop f).isSome) ||
@@ -3760,6 +3838,12 @@ def report (facts : Array Facts) : Except String Json := do
       | some k, some r =>
         if status == conditionMet || status == conditionFailed then
           metadata.setObjVal! "homeLight" (HomeLight.metrics k r)
+        else metadata
+      | _, _ => metadata
+    let metadata := match f.rule.heatMeasureKind, f.heatMeasureReview with
+      | some k, some r =>
+        if status == conditionMet || status == conditionFailed then
+          metadata.setObjVal! "heatMeasure" (HeatMeasure.metrics k r)
         else metadata
       | _, _ => metadata
     let metadata := match f.rule.showerKind, f.showerReview with

@@ -711,6 +711,148 @@ class Building(unittest.TestCase):
         check("pipeTape", FAIL, weatherExposed=True, adhesiveTape=True)
         self.assertEqual(statuses(cases), expected)
 
+    def test_heat_measures(self):
+        cases, expected = [], []
+
+        def rating(value, error=0):
+            return {"value": value, "error": error}
+
+        def check(kind, state, yr="26", **fields):
+            system = {
+                "gas": "gasBoiler",
+                "air": "airSource",
+                "ground": "groundSource",
+                "combustion": "airSource",
+                "gasWater": "propaneWater",
+                "pumpWater": "electricPumpWater",
+            }[kind]
+            cases.append(
+                {
+                    "rule": kind + "Measure" + yr,
+                    "unit": "determination",
+                    "subject": "PRIVATE",
+                    "edition": "20" + yr + " ORSC",
+                    "evidenceRef": "PRIVATE",
+                    "scopeConfirmed": True,
+                    "exceptionsCleared": True,
+                    "coverageConfirmed": True,
+                    "heatMeasureReview": {
+                        "recordRef": "PRIVATE",
+                        "recordConfirmed": True,
+                        "inventoryConfirmed": True,
+                        "prescriptive": True,
+                        "selected": True,
+                        "system": system,
+                        **fields,
+                    },
+                }
+            )
+            expected.append(state)
+
+        for yr in ("23", "26"):
+            for delta, error, state in [
+                (0, 0, MET),
+                (-1, 0, FAIL),
+                (-1, 1, REVIEW),
+                (0, 1, REVIEW),
+                (1, 1, MET),
+            ]:
+                check(
+                    "gas",
+                    state,
+                    yr,
+                    afue=rating((940 if yr == "23" else 950) + delta, error),
+                )
+                check(
+                    "air",
+                    state,
+                    yr,
+                    hspf2=rating(8500),
+                    seer2=rating(15000 + delta, error),
+                )
+                check(
+                    "ground",
+                    state,
+                    yr,
+                    energyStar=False,
+                    cop=rating(3500 + delta, error),
+                )
+                check("pumpWater", state, yr, uef=rating(3450 + delta, error))
+                check(
+                    "gasWater",
+                    state,
+                    yr,
+                    uef=rating(800 + delta, error),
+                    showerRecovery=True,
+                    instantaneous=True,
+                )
+                check(
+                    "gasWater",
+                    state,
+                    yr,
+                    uef=rating(900 + delta, error),
+                    showerRecovery=False,
+                )
+            check("gasWater", MET, yr, uef=rating(900))
+            check(
+                "gasWater",
+                MET,
+                yr,
+                uef=rating(900, 1),
+                showerRecovery=True,
+                instantaneous=True,
+            )
+            check("gasWater", MISSING, yr, uef=rating(899))
+            check("ground", MET, yr, energyStar=True)
+            check("ground", MISSING, yr, cop=rating(3499))
+            check("combustion", MISSING, yr, combustionInside=True, sealed=True)
+            check("combustion", "inapplicable", yr, combustionInside=False)
+            check("air", MISSING, yr, hspf2=rating(8500))
+            check("gas", REVIEW, yr, afue=rating(95000))
+            check("gas", MISSING, yr, afue=rating(950), inventoryConfirmed=False)
+            check("gas", "inapplicable", yr, selected=False)
+            check("gas", MISSING, yr, afue=rating(950), system="airSource")
+        check("air", FAIL, "23", hspf=rating(10000), seer=rating(14000))
+        check(
+            "air",
+            MET,
+            "23",
+            hspf=rating(10000),
+            seer=rating(16000),
+            hspf2=rating(8400),
+            seer2=rating(14000),
+        )
+        check(
+            "air",
+            FAIL,
+            "23",
+            hspf=rating(9999),
+            seer=rating(16000),
+            hspf2=rating(8500),
+            seer2=rating(14999),
+        )
+        check("air", REVIEW, "23", hspf=rating(10000), seer2=rating(15000))
+        check("air", MISSING, hspf=rating(10000), seer=rating(16000))
+        check("gasWater", MISSING, "23", uef=rating(800), showerRecovery=True)
+        check("gasWater", MET, uef=rating(800), showerRecovery=True)
+        self.assertEqual(statuses(cases), expected)
+        locators = query(
+            {
+                "action": "buildingInventory",
+                "discipline": "residential",
+                "prefix": "N1101.1(2)",
+            }
+        )["locators"]
+        self.assertEqual(
+            {
+                rule
+                for row in locators
+                for rule in row["rules"]
+                if rule.endswith("Measure23")
+            },
+            {f["rule"] for f in cases if f["edition"] == "2023 ORSC"},
+        )
+
     def test_home_light(self):
         cases, expected = [], []
 
@@ -6662,7 +6804,7 @@ class Building(unittest.TestCase):
             registry = [
                 row for row in csv.DictReader(f) if row["status"] == "experimental"
             ]
-        self.assertEqual(len(registry), 300)
+        self.assertEqual(len(registry), 312)
         self.assertEqual(set(ADVICE), {r["rule"] for r in registry})
         examples = [{"rule": row["rule"], "subject": "inventory"} for row in registry]
         result = query({"action": "building", "facts": examples})
@@ -9725,6 +9867,78 @@ END-""",
         check(15, FAIL)
         a[str(100).zfill(22)]["inventoryConfirmed"] = False
         check(0, MISSING)
+        self.assertEqual(statuses(cases), expected)
+
+    def test_ifc_heat_measures(self):
+        path = DATA / "heat-measures.ifc"
+        src = path.read_text()
+        outside = "inapplicable"
+        for revised, suffix in [(False, ".2023.json"), (True, ".json")]:
+            self.manifest = json.loads(path.with_suffix(suffix).read_text())
+            expected = [
+                MET,
+                MET,
+                FAIL,
+                FAIL,
+                FAIL if revised else MET,
+                outside,
+                MET,
+                outside,
+                FAIL,
+                outside,
+                MISSING if revised else MET,
+                outside,
+                MET,
+                outside,
+                FAIL,
+                outside,
+                MET,
+                MET if revised else FAIL,
+                FAIL,
+                MET,
+                FAIL,
+            ]
+            for qualitative in (True, False):
+                rows = review(
+                    path,
+                    self.manifest,
+                    qualitative=qualitative,
+                    findings_only=not qualitative,
+                )["findings"]
+                self.assertEqual(
+                    [r["status"] for r in rows if r["rule"] == "applianceDepth"],
+                    [MISSING] * 9,
+                )
+                rows = [r for r in rows if r["rule"] != "applianceDepth"]
+                self.assertEqual([r["status"] for r in rows], expected)
+                self.assertNotRegex(json.dumps(rows), r"PRIVATE|00000000000000000001")
+                self.assertTrue(rows[0]["source"].endswith("#page=3"))
+                self.assertTrue(
+                    rows[16]["source"].endswith("#page=3" if revised else "#page=146")
+                )
+                if qualitative:
+                    self.assertNotRegex(
+                        json.dumps(rows), r"15000|3450|3499|directOutdoor"
+                    )
+                else:
+                    self.assertEqual(rows[6]["seer2"]["value"], 15000)
+        cases, expected = [], []
+
+        def check(i, state, old="", new=""):
+            self.assertIn(old, src)
+            facts, _ = self.changed(src.replace(old, new) if old else src)
+            cases.append([f for f in facts if f["rule"] != "applianceDepth"][i])
+            expected.append(state)
+
+        check(0, MISSING, "PRIVATE-HEAT-100", "UNKNOWN")
+        check(0, MISSING, "IFCINTEGER(950)", "IFCREAL(950.)")
+        check(0, MISSING, "IFCLABEL('gasBoiler')", "IFCLABEL('gasFurnace')")
+        check(16, MISSING, ".WATER.", ".STEAM.")
+        reviews = self.manifest["heatMeasureReviews"]
+        reviews[str(400).zfill(22)]["errors"]["seer2"] = 1
+        check(6, REVIEW)
+        reviews[str(400).zfill(22)]["errors"].clear()
+        check(6, MISSING)
         self.assertEqual(statuses(cases), expected)
 
     def test_ifc_home_light(self):

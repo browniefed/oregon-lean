@@ -456,7 +456,12 @@ def inventory(request):
                 elif name == "BCD 23orsc-errata" and identifier.startswith("N"):
                     rules = {
                         "N1101.1": ["ductMeasures"],
-                        "N1101.1(2)": ["ductMeasures"],
+                        "N1101.1(2)": [
+                            "ductMeasures",
+                            "gasMeasure23",
+                            "airMeasure23",
+                            "groundMeasure23",
+                        ],
                         "N1105.3": ["ductMeasures"],
                         "N1105.3.2": [
                             "ductWrap",
@@ -488,6 +493,26 @@ def inventory(request):
                     }
                 index.append((area, name, identifier, scope, page))
     if "residential" in selected:
+        summary = "ORSC 2023 amendment summary"
+        measure_rows = [
+            r
+            for r in checks
+            if r["rule"]
+            in ("combustionMeasure23", "gasWaterMeasure23", "pumpWaterMeasure23")
+        ]
+        if (
+            len(measure_rows) != 3
+            or len({(r["source"], r["sha256"]) for r in measure_rows}) != 1
+        ):
+            raise ValueError("Reconcile the reviewed 2023 measure sources")
+        sources[summary], page = measure_rows[0]["source"].split("#page=")
+        topics[len(index)] = {
+            "kind": "table",
+            "sha256": measure_rows[0]["sha256"],
+            "rules": [r["rule"] for r in measure_rows],
+            "gap": "Check the heating measure footnote and water heater alternatives against the integrated text. See the errata for rating pairs.",
+        }
+        index.append(("residential", summary, "N1101.1(2)", "partial", int(page)))
         chapter = "ORSC 2026 Chapter 11"
         sources[chapter] = orsc_energy_locators.URL
         raw = orsc_energy_locators.SNAPSHOT.read_bytes()
@@ -519,6 +544,14 @@ def inventory(request):
             "N1107.2": ["homeInterior26", "homeNotice26"],
             "N1107.3": ["homeExterior26"],
             "N1107.4": ["homeVacancy26", "homeManual26"],
+            "N1102.3(2)": [
+                "gasMeasure26",
+                "airMeasure26",
+                "groundMeasure26",
+                "combustionMeasure26",
+                "gasWaterMeasure26",
+                "pumpWaterMeasure26",
+            ],
             "N1105.6": ["fanEfficacy26"],
             "N1105.7": ["fanSupply26"],
             "N1102.3.1": ["ductMeasures26", "ductCooling26", "splitException26"],
@@ -561,7 +594,7 @@ def inventory(request):
                 if marker == "heading"
                 and (
                     kind == "subsection"
-                    or (kind == "table" and identifier == "N1105.6")
+                    or (kind == "table" and identifier in ("N1105.6", "N1102.3(2)"))
                 )
                 else []
             )

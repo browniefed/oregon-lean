@@ -2115,6 +2115,80 @@ def home_light_reviews(entries, products, confirmed):
     return facts, details
 
 
+def heat_measure_reviews(entries, products, confirmed):
+    """Match a reviewed equipment option to a typed, occurrence-level rating record."""
+    facts, details = [], {}
+    systems = {
+        "gasFurnace": ("gas", "IfcUnitaryEquipment"),
+        "gasBoiler": ("gas", "IfcBoiler"),
+        "airSource": ("air", "IfcUnitaryEquipment"),
+        "groundSource": ("ground", "IfcUnitaryEquipment"),
+        "naturalGasWater": ("gasWater", "IfcBoiler"),
+        "propaneWater": ("gasWater", "IfcBoiler"),
+        "electricPumpWater": ("pumpWater", "IfcUnitaryEquipment"),
+    }
+    ratings = ("Afue", "Hspf", "Seer", "Hspf2", "Seer2", "Cop", "Uef")
+    fields = dict.fromkeys(
+        (
+            "Selected",
+            "EnergyStar",
+            "CombustionInside",
+            "Sealed",
+            "DirectOutdoor",
+            "Instantaneous",
+            "ShowerRecovery",
+        ),
+        "IfcBoolean",
+    )
+    fields.update(
+        {"System": "IfcLabel", **{s + "Milli": "IfcInteger" for s in ratings}}
+    )
+    for guid, a in sorted(entries.items()):
+        system = a["system"]
+        require(system in systems, "identify a supported equipment alternative")
+        kind, entity = systems[system]
+        suffix = {"2023 ORSC": "23", "2026 ORSC": "26"}.get(a.get("edition"))
+        require(suffix, "select the residential edition for equipment ratings")
+        trace = details[guid] = {}
+        record = {}
+        try:
+            obj = products[guid]
+            require(
+                obj.is_a(entity)
+                and (kind != "gasWater" or obj.PredefinedType == "WATER"),
+                "verify rated equipment class",
+            )
+            values, _ = inspection_record(
+                obj, "OregonHeatMeasure", a["recordRef"], fields, trace
+            )
+            require(
+                values.get("system") == system, "match the listed equipment and option"
+            )
+            for field in ratings:
+                key = field.lower()
+                if key + "Milli" in values:
+                    values[key] = energy_point(
+                        values.pop(key + "Milli"), a["errors"][key]
+                    )
+            record = dict(
+                values,
+                recordRef=a["recordRef"],
+                recordConfirmed=a.get("recordConfirmed"),
+                inventoryConfirmed=a.get("inventoryConfirmed"),
+                prescriptive=a.get("prescriptive"),
+            )
+        except VENTILATION_ERRORS as exc:
+            trace["problem"] = str(exc)
+        keys = [kind] + (["combustion"] if kind in ("gas", "air", "ground") else [])
+        for key in keys:
+            fact = base_fact(
+                a, guid, key + "Measure" + suffix, "determination", confirmed
+            )
+            fact["heatMeasureReview"] = record
+            facts.append(fact)
+    return facts, details
+
+
 def duct_spaces(ids, products, scale, context, trace):
     require(
         isinstance(ids, list) and ids and len(ids) == len(set(ids)),
@@ -8428,6 +8502,7 @@ def extract(path, assertions):
         or assertions.get("splitReviews")
         or assertions.get("pipeInsulationReviews")
         or assertions.get("homeLightReviews")
+        or assertions.get("heatMeasureReviews")
         or assertions.get("ductReviews")
         or assertions.get("showerReviews")
         or assertions.get("energyFormReviews")
@@ -8620,6 +8695,10 @@ def extract(path, assertions):
         assertions.get("homeLightReviews", {}), by_id, confirmed
     )
     facts.extend(home_lights)
+    heat_measures, heat_measure_details = heat_measure_reviews(
+        assertions.get("heatMeasureReviews", {}), by_id, confirmed
+    )
+    facts.extend(heat_measures)
     ducts, duct_details = duct_reviews(
         assertions.get("ductReviews", {}), model, by_id, scale, context, confirmed
     )
@@ -8841,6 +8920,7 @@ def extract(path, assertions):
         "splitReviews": split_details,
         "pipeInsulationReviews": insulation_details,
         "homeLightReviews": home_light_details,
+        "heatMeasureReviews": heat_measure_details,
         "ductReviews": duct_details,
         "showerReviews": shower_details,
         "energyFormReviews": form_details,

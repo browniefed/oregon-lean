@@ -4,6 +4,18 @@ import csv
 from pathlib import Path
 
 ADVICE = {
+    "gasMeasure23": "Verify the certified annual fuel utilization efficiency and select qualifying equipment or another measure.",
+    "airMeasure23": "Verify matched heating and cooling ratings from the same test generation or select another measure.",
+    "groundMeasure23": "Verify the coefficient of performance or qualifying certification and revise the equipment selection.",
+    "combustionMeasure23": "Provide sealed direct outdoor combustion air and verify all affected appliances.",
+    "gasWaterMeasure23": "Verify the water heater rating and eligible shower drain heat recovery or select a qualifying heater.",
+    "pumpWaterMeasure23": "Verify the uniform energy factor and revise the water heater selection.",
+    "gasMeasure26": "Verify the certified annual fuel utilization efficiency and select qualifying equipment or another measure.",
+    "airMeasure26": "Verify matched heating and cooling ratings from the same test generation or select another measure.",
+    "groundMeasure26": "Verify the coefficient of performance or qualifying certification and revise the equipment selection.",
+    "combustionMeasure26": "Provide sealed direct outdoor combustion air and verify all affected appliances.",
+    "gasWaterMeasure26": "Verify the water heater rating and eligible shower drain heat recovery or select a qualifying heater.",
+    "pumpWaterMeasure26": "Verify the uniform energy factor and revise the water heater selection.",
     "homeInterior26": "Select qualifying lamps or a qualifying luminaire and verify the installed ratings.",
     "homeExterior26": "Specify qualifying sources or replace the fixture and verify the exterior installation.",
     "homeNotice26": "Provide written confirmation of fixture compliance to the building official and document delivery.",
@@ -309,6 +321,18 @@ ADVICE = {
 # Written for a recipient who can consult the cited edition separately.
 # No interpolation of measurements, private reasons, limits or source excerpts.
 ISSUE = {
+    "gasMeasure23": "The selected furnace or boiler falls below the gas heating option.",
+    "airMeasure23": "No complete rating pair meets the claimed air source heat pump option.",
+    "groundMeasure23": "The selected ground source unit lacks qualifying performance or certification.",
+    "combustionMeasure23": "Indoor combustion appliances lack verified sealed outdoor air delivery.",
+    "gasWaterMeasure23": "The gas water heater and documented recovery arrangement fall short of the selected option.",
+    "pumpWaterMeasure23": "The electric heat pump water heater falls below the selected efficiency option.",
+    "gasMeasure26": "The selected furnace or boiler falls below the gas heating option.",
+    "airMeasure26": "No complete rating pair meets the claimed air source heat pump option.",
+    "groundMeasure26": "The selected ground source unit lacks qualifying performance or certification.",
+    "combustionMeasure26": "Indoor combustion appliances lack verified sealed outdoor air delivery.",
+    "gasWaterMeasure26": "The gas water heater and documented recovery arrangement fall short of the selected option.",
+    "pumpWaterMeasure26": "The electric heat pump water heater falls below the selected efficiency option.",
     "homeInterior26": "Neither the installed sources nor the fixture qualify for the interior lighting requirement.",
     "homeExterior26": "The building-mounted exterior fixture and its sources fall short.",
     "homeNotice26": "The final inspection record lacks the required written lighting notification.",
@@ -876,6 +900,21 @@ HOME_LIGHT_RULES = {
     "homeManual26",
 }
 
+HEAT_MEASURE_RULES = {
+    "gasMeasure23",
+    "airMeasure23",
+    "groundMeasure23",
+    "combustionMeasure23",
+    "gasWaterMeasure23",
+    "pumpWaterMeasure23",
+    "gasMeasure26",
+    "airMeasure26",
+    "groundMeasure26",
+    "combustionMeasure26",
+    "gasWaterMeasure26",
+    "pumpWaterMeasure26",
+}
+
 SHOWER_RULES = {
     "showerFlow",
     "showerReduction",
@@ -1181,6 +1220,9 @@ def explain(finding, item, sources, facts):
     elif rule in HOME_LIGHT_RULES:
         result["why"] = failure_reason(rule, spec) if failed else finding["reason"]
         result.update(spec["homeLight"])
+    elif rule in HEAT_MEASURE_RULES:
+        result["why"] = failure_reason(rule, spec) if failed else finding["reason"]
+        result.update(spec["heatMeasure"])
     elif rule in SHOWER_RULES:
         result["why"] = failure_reason(rule, spec) if failed else finding["reason"]
         result.update(spec["shower"])

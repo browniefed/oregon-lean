@@ -1,0 +1,190 @@
+{
+  "schema": 1,
+  "sha256": "72afe72c000a380bd623113097947f7a72f73d5aaffcad87a42978fe87be7298",
+  "coverageConfirmed": true,
+  "heatMeasureReviews": {
+    "0000000000000000000100": {
+      "source": "PRIVATE",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordRef": "PRIVATE-HEAT-100",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "prescriptive": true,
+      "system": "gasBoiler",
+      "errors": {
+        "afue": 0
+      },
+      "edition": "2023 ORSC"
+    },
+    "0000000000000000000200": {
+      "source": "PRIVATE",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordRef": "PRIVATE-HEAT-200",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "prescriptive": true,
+      "system": "gasFurnace",
+      "errors": {
+        "afue": 0
+      },
+      "edition": "2023 ORSC"
+    },
+    "0000000000000000000300": {
+      "source": "PRIVATE",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordRef": "PRIVATE-HEAT-300",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "prescriptive": true,
+      "system": "gasFurnace",
+      "errors": {
+        "afue": 0
+      },
+      "edition": "2023 ORSC"
+    },
+    "0000000000000000000400": {
+      "source": "PRIVATE",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordRef": "PRIVATE-HEAT-400",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "prescriptive": true,
+      "system": "airSource",
+      "errors": {
+        "hspf2": 0,
+        "seer2": 0
+      },
+      "edition": "2023 ORSC"
+    },
+    "0000000000000000000500": {
+      "source": "PRIVATE",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordRef": "PRIVATE-HEAT-500",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "prescriptive": true,
+      "system": "airSource",
+      "errors": {
+        "hspf2": 0,
+        "seer2": 0
+      },
+      "edition": "2023 ORSC"
+    },
+    "0000000000000000000600": {
+      "source": "PRIVATE",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordRef": "PRIVATE-HEAT-600",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "prescriptive": true,
+      "system": "airSource",
+      "errors": {
+        "hspf": 0,
+        "seer": 0
+      },
+      "edition": "2023 ORSC"
+    },
+    "0000000000000000000700": {
+      "source": "PRIVATE",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordRef": "PRIVATE-HEAT-700",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "prescriptive": true,
+      "system": "groundSource",
+      "errors": {},
+      "edition": "2023 ORSC"
+    },
+    "0000000000000000000800": {
+      "source": "PRIVATE",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordRef": "PRIVATE-HEAT-800",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "prescriptive": true,
+      "system": "groundSource",
+      "errors": {
+        "cop": 0
+      },
+      "edition": "2023 ORSC"
+    },
+    "0000000000000000000900": {
+      "source": "PRIVATE",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordRef": "PRIVATE-HEAT-900",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "prescriptive": true,
+      "system": "propaneWater",
+      "errors": {
+        "uef": 0
+      },
+      "edition": "2023 ORSC"
+    },
+    "0000000000000000001000": {
+      "source": "PRIVATE",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordRef": "PRIVATE-HEAT-1000",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "prescriptive": true,
+      "system": "naturalGasWater",
+      "errors": {
+        "uef": 0
+      },
+      "edition": "2023 ORSC"
+    },
+    "0000000000000000001100": {
+      "source": "PRIVATE",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordRef": "PRIVATE-HEAT-1100",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "prescriptive": true,
+      "system": "naturalGasWater",
+      "errors": {
+        "uef": 0
+      },
+      "edition": "2023 ORSC"
+    },
+    "0000000000000000001200": {
+      "source": "PRIVATE",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordRef": "PRIVATE-HEAT-1200",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "prescriptive": true,
+      "system": "electricPumpWater",
+      "errors": {
+        "uef": 0
+      },
+      "edition": "2023 ORSC"
+    },
+    "0000000000000000001300": {
+      "source": "PRIVATE",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordRef": "PRIVATE-HEAT-1300",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "prescriptive": true,
+      "system": "electricPumpWater",
+      "errors": {
+        "uef": 0
+      },
+      "edition": "2023 ORSC"
+    }
+  }
+}
