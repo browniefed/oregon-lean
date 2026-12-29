@@ -10708,9 +10708,11 @@ class IFC(unittest.TestCase):
         return extract(self.path, self.manifest)
 
     def test_ifc_register(self):
-        from building_coverage import AUDIT, inventory
+        from building_coverage import AUDIT, audits
 
-        self.assertEqual(inventory(), (AUDIT / "building-ifc.csv").read_text())
+        coverage, subjects = audits()
+        self.assertEqual(coverage, (AUDIT / "building-ifc.csv").read_text())
+        self.assertEqual(subjects, (AUDIT / "building-ifc-subjects.csv").read_text())
 
     @unittest.skipUnless(
         importlib.util.find_spec("pytest"), "install pytest for IFC EXPRESS validation"

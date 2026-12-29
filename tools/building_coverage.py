@@ -1,8 +1,10 @@
 """Map registered building checks to synthetic IFC evidence and observed Lean results."""
 
+import argparse
 import csv
 import io
 import json
+import re
 from collections import defaultdict
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -54,7 +56,65 @@ def check_exports(decision, facts, products):
             raise ValueError("Private IFC identifier in public findings")
 
 
-def inventory():
+def subject_profiles(path, manifest, facts):
+    """Observe the example subjects. Presence does not imply a rule used a set."""
+    import ifcopenshell
+
+    model = ifcopenshell.open(str(path))
+    groups = sorted(
+        set(manifest) - {"schema", "sha256", "coverageConfirmed", "disciplines"}
+    )
+    by_subject = defaultdict(set)
+    for fact in facts:
+        by_subject[fact["subject"]].add(fact["rule"])
+    subjects = {}
+    for entity in model.by_type("IfcRoot"):
+        guid = entity.GlobalId
+        if guid in by_subject:
+            if guid in subjects:
+                raise ValueError(f"Ambiguous example subject in {path.name}")
+            subjects[guid] = entity
+    if subjects.keys() != by_subject.keys():
+        raise ValueError(f"Unresolved example subject in {path.name}")
+    profiles = defaultdict(set)
+    for guid, subject in subjects.items():
+        props, quantities = set(), set()
+        for rel in getattr(subject, "IsDefinedBy", ()):
+            if not rel.is_a("IfcRelDefinesByProperties"):
+                continue
+            definition = rel.RelatingPropertyDefinition
+            if definition.is_a("IfcPropertySet"):
+                props.add(definition.Name)
+            elif definition.is_a("IfcElementQuantity"):
+                quantities.add(definition.Name)
+            else:
+                raise ValueError(f"Review new property definition in {path.name}")
+        kind = subject.is_a()
+        predefined = getattr(subject, "PredefinedType", None)
+        # Do not emit project labels, values, identifiers or nested manifest data.
+        names = [kind, *props, *quantities, *groups, *by_subject[guid]]
+        if predefined is not None:
+            names.append(predefined)
+        if any(
+            not name
+            or not re.fullmatch(r"[A-Za-z][A-Za-z0-9_.]*", name)
+            or "PRIVATE" in name.upper()
+            or name in subjects
+            for name in names
+        ):
+            raise ValueError(f"Review unexpected example field in {path.name}")
+        profile = (
+            kind,
+            predefined or "",
+            " ".join(sorted(props)),
+            " ".join(sorted(quantities)),
+            " ".join(groups),
+        )
+        profiles[profile].update(by_subject[guid])
+    return profiles
+
+
+def audits():
     """Only use checked-in examples. Never serialize project facts or private identifiers."""
     with (AUDIT / "building-checks.csv").open() as f:
         rules = {
@@ -63,9 +123,16 @@ def inventory():
             if row["status"] == "experimental"
         }
     facts, origins, products = [], [], set()
+    observed = []
 
     def collect(path, manifest, prefix=""):
-        items, trace = extract(path, json.loads(manifest.read_text()))
+        assertions = json.loads(manifest.read_text())
+        items, trace = extract(path, assertions)
+        profiles = subject_profiles(path, assertions, items)
+        for profile, checks in profiles.items():
+            observed.append(
+                (prefix + manifest.name, *profile, " ".join(sorted(checks)))
+            )
         products.update(trace["products"])
         if not items:
             raise ValueError(f"No checks extracted from {manifest.name}")
@@ -107,8 +174,32 @@ def inventory():
         writer.writerow(
             [rules[rule], rule, *(" ".join(sorted(by_rule[rule][s])) for s in OUTCOMES)]
         )
-    return buf.getvalue()
+    subjects = io.StringIO()
+    writer = csv.writer(subjects, lineterminator="\n")
+    writer.writerow(
+        [
+            "manifest",
+            "ifcClass",
+            "predefinedType",
+            "propertySets",
+            "quantitySets",
+            "manifestGroups",
+            "rules",
+        ]
+    )
+    writer.writerows(sorted(observed))
+    return buf.getvalue(), subjects.getvalue()
+
+
+def inventory():
+    return audits()[0]
 
 
 if __name__ == "__main__":
-    print(inventory(), end="")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--subjects", action="store_true", help="list synthetic IFC subject profiles"
+    )
+    args = parser.parse_args()
+    coverage, subjects = audits()
+    print(subjects if args.subjects else coverage, end="")

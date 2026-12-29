@@ -1,6 +1,8 @@
 """Cross-check source and IFC accounting without requiring IfcOpenShell."""
 
+import json
 import unittest
+from unittest.mock import patch
 
 from building_inventory import ROOT, coverage_summary, ifc_examples, inventory, rows
 
@@ -34,6 +36,51 @@ class Coverage(unittest.TestCase):
         ):
             with self.assertRaisesRegex(ValueError, "experimental rule"):
                 inventory(bad)
+
+    def test_subject_profiles(self):
+        result = inventory({"rule": "adaRollInSize"})
+        examples = {e["manifest"]: e for e in result["ifcExamples"]}
+        for name, group, sets in (
+            ("rollin-geometry.json", "rollinGeometry", []),
+            ("ada-shower.json", "accessibleShowerReviews", ["OregonAccessibleShower"]),
+        ):
+            self.assertEqual(examples[name]["manifestGroups"], [group])
+            self.assertEqual(
+                examples[name]["subjectProfiles"],
+                [
+                    {
+                        "ifcClass": "IfcSanitaryTerminal",
+                        "predefinedType": "SHOWER",
+                        "propertySets": sets,
+                        "quantitySets": [],
+                    }
+                ],
+            )
+        self.assertNotIn("PRIVATE", json.dumps(examples))
+        roof = inventory({"rule": "roofLayerWeight"})["ifcExamples"]
+        generated = next(e for e in roof if e["generated"])
+        self.assertEqual(
+            generated["subjectProfiles"][0]["quantitySets"], ["OregonRoofLayer"]
+        )
+        service = inventory({"rule": "applianceDepth"})["ifcExamples"]
+        item = next(e for e in service if e["manifest"] == "service.json")
+        self.assertEqual(
+            [p["ifcClass"] for p in item["subjectProfiles"]], ["IfcUnitaryEquipment"]
+        )
+
+    def test_profile_join_requires_consistent_examples(self):
+        evidence = rows("building-ifc.csv")
+        sample = next(
+            r
+            for r in rows("building-ifc-subjects.csv")
+            if "adaShowerWater" in r["rules"].split()
+        )
+        other = {**sample, "manifest": "unknown.json"}
+        conflict = {**sample, "manifestGroups": "different"}
+        for profiles in ([], [other], [sample, conflict], [sample, sample]):
+            mocked = patch("building_inventory.rows", return_value=profiles)
+            with mocked, self.assertRaises(ValueError):
+                ifc_examples(evidence, "accessibility", "adaShowerWater")
 
     def test_all_example_paths(self):
         fixtures = ROOT / "tools/fixtures/building"

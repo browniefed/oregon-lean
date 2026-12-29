@@ -459,6 +459,28 @@ def ifc_examples(evidence, discipline, rule):
                     },
                 )
                 example["outcomes"].append(status)
+    for profile in rows("building-ifc-subjects.csv"):
+        if rule not in profile["rules"].split():
+            continue
+        name = profile["manifest"]
+        if name not in examples:
+            raise ValueError("IFC subject lacks a matching rule example")
+        example = examples[name]
+        groups = profile["manifestGroups"].split()
+        if example.setdefault("manifestGroups", groups) != groups:
+            raise ValueError("Conflicting IFC example manifest groups")
+        subject = {
+            "ifcClass": profile["ifcClass"],
+            "predefinedType": profile["predefinedType"] or None,
+            "propertySets": profile["propertySets"].split(),
+            "quantitySets": profile["quantitySets"].split(),
+        }
+        profiles = example.setdefault("subjectProfiles", [])
+        if subject in profiles:
+            raise ValueError("Duplicate IFC example subject profile")
+        profiles.append(subject)
+    if any("subjectProfiles" not in item for item in examples.values()):
+        raise ValueError("Missing IFC example subject profile")
     return sorted(
         examples.values(), key=lambda item: (item["generated"], item["manifest"])
     )

@@ -1,0 +1,367 @@
+manifest,ifcClass,predefinedType,propertySets,quantitySets,manifestGroups,rules
+access.json,IfcBoiler,WATER,OregonAccessReview,,accessReviews,atticElectrical removalFit serviceDisruption
+access.residential.json,IfcBoiler,WATER,OregonAccessReview,,accessReviews,homeAtticPower homeRemoval
+ada-accessories.json,IfcBuildingElementProxy,USERDEFINED,,,roomAccessories,adaMirrorHeight adaShelfHeight
+ada-basin.json,IfcSanitaryTerminal,SINK,OregonAccessibleBasin,,accessibleBasinReviews,adaBasinAlcove adaBasinCabinet adaBasinFaucet adaBasinFloor adaBasinHeight adaBasinKnee adaBasinMetering adaBasinPipes adaBasinToe
+ada-basin.json,IfcSanitaryTerminal,WASHHANDBASIN,OregonAccessibleBasin,,accessibleBasinReviews,adaBasinAlcove adaBasinCabinet adaBasinFaucet adaBasinFloor adaBasinHeight adaBasinKnee adaBasinMetering adaBasinPipes adaBasinToe
+ada-shower.json,IfcSanitaryTerminal,SHOWER,OregonAccessibleShower,,accessibleShowerReviews,adaAlternateControls adaAlternateEntry adaAlternateSize adaRollInClearance adaRollInControls adaRollInEntry adaRollInSize adaShowerBars adaShowerEnclosure adaShowerOperation adaShowerSeat adaShowerSpray adaShowerThreshold adaShowerWater adaTransferClearance adaTransferControls adaTransferEntry adaTransferSize
+ada-toilet.json,IfcSanitaryTerminal,TOILETPAN,OregonAccessibleToilet,,accessibleToiletReviews,adaToiletClearance adaToiletDispenser adaToiletFlush adaToiletLocation adaToiletOverlap adaToiletRearBar adaToiletSeat adaToiletSideBar
+ada-urinal.json,IfcSanitaryTerminal,URINAL,OregonAccessibleUrinal,,accessibleUrinalReviews,adaUrinalControls adaUrinalDepth adaUrinalFloor adaUrinalHeight
+ada.json,IfcGroup,,,,adaAisles adaFacilities parkingAisles parkingLots spaces,adaCount adaVanCount parkingCount parkingReservedCount parkingVanCount
+ada.json,IfcSpace,PARKING,,,adaAisles adaFacilities parkingAisles parkingLots spaces,adaAisleSide adaFinish adaHeadroom adaLayout adaLength adaLevel adaOpenings adaOverhang adaSignContent adaSignHeight adaSlope adaWidths parkingIntrusions parkingWidth
+ada.json,IfcSpace,USERDEFINED,,,adaAisles adaFacilities parkingAisles parkingLots spaces,parkingAisleSide parkingAisleWidth parkingIntrusions
+air-barrier26.json,IfcBuilding,,OregonAirBarrier,,airBarrierReviews,airAttic26 airBath26 airBlower26 airBoots26 airBoxes26 airCeiling26 airContinuity26 airDuctTest26 airFloor26 airGarage26 airGeneral26 airJoints26 airKnee26 airLights26 airPlate26 airRim26 airSealant26 airShaft26 airWalls26
+attic.json,IfcSpace,USERDEFINED,,,applianceOpenings applianceRoutes equipment,applianceOpeningLong applianceOpeningShort applianceRouteHeight applianceRouteLength applianceRouteWidth atticFloorWidth
+attic.json,IfcUnitaryEquipment,AIRHANDLER,,,applianceOpenings applianceRoutes equipment,applianceDepth
+attic.residential.json,IfcSpace,USERDEFINED,,,applianceOpenings applianceRoutes equipment,homeAtticDeck homeOpeningLong homeOpeningShort homeRouteHeight homeRouteLength homeRouteWidth
+backup26.json,IfcCompressor,SCROLL,OregonSupplementalHeat,,supplementalHeatReviews,backupEvent26 backupLockout26
+basin-geometry.json,IfcSanitaryTerminal,SINK,,,basinGeometry,adaBasinHeight
+basin-geometry.json,IfcSanitaryTerminal,WASHHANDBASIN,,,basinGeometry,adaBasinHeight
+boiler.json,IfcBoiler,WATER,,,heatingBoilers,boilerSides boilerTop
+cleanout-height.json,IfcElectricDistributionBoard,DISTRIBUTIONBOARD,,,equipment spaces,panelDepth
+cleanout-height.json,IfcSpace,USERDEFINED,,,equipment spaces,cleanoutHeight
+cleanout-height.json,IfcUnitaryEquipment,AIRHANDLER,,,equipment spaces,applianceDepth
+cleanout-width.json,IfcSpace,USERDEFINED,,,spaces,cleanoutWidth
+cleanout.json,IfcPipeFitting,USERDEFINED,OregonCleanout,,cleanouts,cleanoutFront cleanoutPath
+compartment-geometry.json,IfcSanitaryTerminal,TOILETPAN,,,compartmentGeometry,adaCompartmentDepth adaCompartmentWidth
+controls26.json,IfcDistributionSystem,AIRCONDITIONING,OregonControlScope,,climateReviews,humidistat26 thermostat26
+controls26.json,IfcUnitaryControlElement,HUMIDISTAT,OregonControlReview,,climateReviews,humidityLower26 humidityUpper26
+controls26.json,IfcUnitaryControlElement,THERMOSTAT,OregonControlReview,,climateReviews,smartThermostat26 temperatureBand26 temperatureHigh26 temperatureLow26 temperatureReset26 temperatureSequence26 temperatureSetback26
+credits.json,IfcBuilding,,OregonEnergyCredits,,quantities,energyCredits
+credits.office.json,IfcBuilding,,OregonEnergyCredits,,quantities,officeCredits
+dedicated.json,IfcElectricDistributionBoard,DISTRIBUTIONBOARD,,,dedicatedSpaces equipment,dedicatedHeight panelDepth
+door-ada.json,IfcDoor,DOOR,,,adaDoors,adaDoorThreshold adaDoorWidth
+door-tested.json,IfcDoor,DOOR,ADA2010DoorTest,,adaDoorTests,adaDoorCloser adaDoorForce adaDoorHardware adaDoorSpring
+ducts.json,IfcGroup,,OregonDuctReview,,ductReviews,ductCover ductCrawlFloor ductDepthMarkers ductFill ductMeasures ductOutsideLength ductSeamOverlap ductSeamSeal ductVapor ductWrap
+ducts26.json,IfcGroup,,OregonDuctReview,,ductReviews,ductOutsideLength26 ductWrap26
+ducts26.json,IfcGroup,,OregonDuctReview OregonDuctTest,,ductReviews,ductBlower26 ductCooling26 ductCover26 ductCrawlFloor26 ductDepthMarkers26 ductFill26 ductLeakage26 ductMeasures26 ductReport26 ductSeamOverlap26 ductSeamSeal26 ductTest26 ductVapor26 ductWrap26
+dwelling-access.json,IfcBoiler,WATER,OregonAccessReview,,accessReviews,dwellingAccess
+electrical.high-voltage.json,IfcDoor,DOOR,OregonExitDevice OregonOpeningTravel,,openings quantities,balancedPad electricalLocks exitActuator exitForce exitListing personnelHardware personnelOpening
+electrical.high-voltage.json,IfcSpace,USERDEFINED,OregonWorkingControls OregonWorkingLight,,openings quantities,highVoltageControls highVoltageLighting lightingService
+electrical.json,IfcDoor,DOOR,OregonExitDevice OregonOpeningTravel,,openings quantities,balancedPad exitActuator exitForce exitListing personnelHardware personnelOpening
+electrical.json,IfcSpace,USERDEFINED,OregonWorkingControls OregonWorkingLight,,openings quantities,panelControls panelLighting
+elevator-pits.json,IfcRailing,GUARDRAIL,,,elevatorPits,elevatorPitHeight elevatorPitMaterial elevatorPitOpenings
+elevator.json,IfcSpace,USERDEFINED,,,elevatorSpaces,elevatorAccess elevatorDrains elevatorPath
+energy-forms.json,IfcBuilding,,OregonAirForm OregonBlowerDoor OregonCreditForm,OregonLeakageAreas,energyFormReviews,barrierReview blowerPath blowerProvider blowerRate blowerRecords blowerRepairs creditAchievement creditAdditions creditBase creditLocations creditSoftware creditTotal deferredCredits
+energy-hvac.json,IfcSpace,NOTDEFINED,OregonDwellingVentilation,,energyHVACReviews,dwellingRecovery sharedRecovery
+energy-hvac.json,IfcSpace,NOTDEFINED,OregonRadiantReview,,energyHVACReviews,radiantControls radiantFootprint
+energy-hvac.json,IfcSpace,NOTDEFINED,OregonZoneTest,,energyHVACReviews,zoneShutoff
+energy-hvac.json,IfcUnitaryEquipment,ROOFTOPUNIT,OregonPackagedHeat,,energyHVACReviews,applianceDepth packagedFirstStage packagedSelection packagedSupplemental
+energy-lighting.json,IfcSpace,NOTDEFINED,,,lightingReviews,exteriorLightingControls exteriorLightingPower exteriorSiteAllowance
+energy-lighting.json,IfcSpace,NOTDEFINED,OregonLightingArea,,lightingReviews,dwellingEfficacy interiorLightingControls interiorLightingPower lightingArea newSpaceLighting
+energy-project.json,IfcBuilding,,OregonEnergyReferences OregonEnvelopeTest OregonRenewableClaim,,energyProjectReviews,compressedAirBasis creditAdjustmentBasis energyElectricalBasis energyVentilationBasis leakageException leakageSubmission onSiteBasis renewableAllocation renewableBasis renewableCredit renewableMinimum
+energy-project.json,IfcSpace,NOTDEFINED,OregonEnvelopeSpace OregonRadiantReview,,energyProjectReviews,radiantClassification spaceApproval
+energy-rating26.json,IfcBuilding,,OregonEnergyRating,,energyRatingReviews,eriEnvelope26 eriOccupancy26 eriPermit26 eriScore26 eriSoftware26 eriVerification26
+energy-systems.json,IfcBuilding,,OregonEnergyBasis OregonEnergyCredits OregonMonitoring,,energySystemReviews,buildingMonitoring computerPath electricMonitoring powerAlternative voltageDropBasis
+energy-systems.json,IfcDistributionSystem,AIRCONDITIONING,OregonDataSystem,,energySystemReviews,dataHVAC
+energy-systems.json,IfcDistributionSystem,ELECTRICAL,OregonDataSystem,,energySystemReviews,dataPower dedicatedPower
+energy-systems.json,IfcDoor,DOOR,OregonDoorEnergy,,energySystemReviews,energyDoorException
+energy-systems.json,IfcOutlet,POWEROUTLET,OregonOutletReview,,energySystemReviews,outletControl outletException
+envelope-openings26.json,IfcBuilding,,OregonEnvelopeOpenings,,envelopeOpeningsReviews,envelopeAlteration26 envelopeBelowGrade26 envelopeCeiling26 envelopeHeaders26 envelopeHydronic26 envelopeLabel26 envelopePerimeter26 envelopeSolarium26
+equipment.json,IfcBoiler,WATER,OregonEquipmentReview,,equipmentReviews,applianceListing coastalWalls componentMarks floodProtection fuelConversion fuelInput fuelSuitability labelAgency labelInspection labelLab labelStaff labelTesting nameplateIdentity nameplateRatings repairApproval seismicSupport vibrationRestraint windSupport
+escape.json,IfcSpace,INTERNAL,,,escapeRooms,escapeOpenings
+extension.json,IfcPipeSegment,RIGIDSEGMENT,,,cleanouts,cleanoutExtension
+extra/accepted-connections.json,IfcBoiler,WATER,OregonInterfaceReview,,interfaceReviews,electricalInterface gasInterface hvacEnergy plumbingInterface
+extra/accepted-connections.json,IfcSpace,NOTDEFINED,OregonInterfaceReview,,interfaceReviews,rodentEntry
+extra/aisle-in-roadway.json,IfcGroup,,,,adaAisles adaFacilities parkingAisles parkingLots spaces,adaCount adaVanCount parkingCount parkingReservedCount parkingVanCount
+extra/aisle-in-roadway.json,IfcSpace,PARKING,,,adaAisles adaFacilities parkingAisles parkingLots spaces,adaAisleSide adaFinish adaHeadroom adaLayout adaLength adaLevel adaOpenings adaOverhang adaSignContent adaSignHeight adaSlope adaWidths parkingIntrusions parkingWidth
+extra/aisle-in-roadway.json,IfcSpace,USERDEFINED,,,adaAisles adaFacilities parkingAisles parkingLots spaces,parkingAisleSide parkingAisleWidth parkingIntrusions
+extra/aisle-lip.json,IfcSpace,PARKING,,,adaAisles,adaAisleSide adaFinish adaHeadroom adaLayout adaLength adaLevel adaOpenings adaOverhang adaSignContent adaSignHeight adaSlope adaWidths
+extra/all-accessible-lot.json,IfcGroup,,,,parkingLots,parkingCount parkingReservedCount parkingVanCount
+extra/angled-van.json,IfcGroup,,,,adaAisles adaFacilities parkingAisles parkingLots spaces,adaCount adaVanCount parkingCount parkingReservedCount parkingVanCount
+extra/angled-van.json,IfcSpace,PARKING,,,adaAisles adaFacilities parkingAisles parkingLots spaces,adaAisleSide adaFinish adaHeadroom adaLayout adaLength adaLevel adaOpenings adaOverhang adaSignContent adaSignHeight adaSlope adaWidths parkingIntrusions parkingWidth
+extra/angled-van.json,IfcSpace,USERDEFINED,,,adaAisles adaFacilities parkingAisles parkingLots spaces,parkingAisleSide parkingAisleWidth parkingIntrusions
+extra/attic-light.json,IfcBoiler,WATER,OregonAccessReview,,accessReviews,homeAtticPower homeRemoval
+extra/balanced-door.json,IfcDoor,DOOR,OregonExitDevice OregonOpeningTravel,,openings quantities,balancedPad exitActuator exitForce exitListing personnelHardware personnelOpening
+extra/balanced-door.json,IfcSpace,USERDEFINED,OregonWorkingControls OregonWorkingLight,,openings quantities,panelControls panelLighting
+extra/barrier-and-renewables.json,IfcBuilding,,OregonAirForm OregonBlowerDoor OregonCreditForm,OregonLeakageAreas,energyFormReviews,barrierReview blowerPath blowerProvider blowerRate blowerRecords blowerRepairs creditAchievement creditAdditions creditBase creditLocations creditSoftware creditTotal deferredCredits
+extra/blocked-panel-front.json,IfcDoor,DOOR,OregonOpeningTravel,,equipment openings workingSpaces,personnelOpening
+extra/blocked-panel-front.json,IfcElectricDistributionBoard,DISTRIBUTIONBOARD,OregonOpeningTravel,,equipment openings workingSpaces,panelDepth panelOpening
+extra/blocked-panel-front.json,IfcSpace,USERDEFINED,,,equipment openings workingSpaces,panelHeight panelWidth
+extra/blocked-panel-front.json,IfcUnitaryEquipment,AIRHANDLER,,,equipment openings workingSpaces,applianceDepth
+extra/care-location.json,IfcBoiler,WATER,OregonLocationReview,,locationReviews,careAppliance combustionSource damageBarrier enclosureListing fuelRoom hazardLocation locationConditions outdoorLocation shaftIntrusion
+extra/care-location.json,IfcDuctSegment,RIGIDSEGMENT,OregonLocationReview,,locationReviews,careAppliance combustionSource damageBarrier enclosureListing fuelRoom hazardLocation locationConditions outdoorLocation shaftIntrusion
+extra/clear-attic-service.json,IfcSpace,USERDEFINED,,,applianceService equipment,homeService
+extra/clear-control-side.json,IfcElectricDistributionBoard,DISTRIBUTIONBOARD,,,equipment spaces,panelDepth
+extra/clear-control-side.json,IfcSpace,USERDEFINED,,,equipment spaces,applianceWidth
+extra/clear-control-side.json,IfcUnitaryEquipment,AIRHANDLER,,,equipment spaces,applianceDepth
+extra/clear-loft.json,IfcSlab,FLOOR,,,sleepingLofts,loftBelow loftFloorArea loftHeadroom loftHighArea loftIncline loftPitchMax loftPitchMin loftPitchSpread loftRoomShare loftRungRating loftRungWidth
+extra/clear-service-area.json,IfcSpace,USERDEFINED,,,applianceService equipment,applianceService
+extra/clear-service-area.json,IfcUnitaryEquipment,AIRHANDLER,,,applianceService equipment,applianceDepth
+extra/clear-van-route.json,IfcGroup,,,,adaAisles adaFacilities parkingAisles parkingLots spaces,adaCount adaVanCount parkingCount parkingReservedCount parkingVanCount
+extra/clear-van-route.json,IfcSpace,PARKING,,,adaAisles adaFacilities parkingAisles parkingLots spaces,adaAisleSide adaFinish adaHeadroom adaLayout adaLength adaLevel adaOpenings adaOverhang adaSignContent adaSignHeight adaSlope adaWidths parkingIntrusions parkingWidth
+extra/clear-van-route.json,IfcSpace,USERDEFINED,,,adaAisles adaFacilities parkingAisles parkingLots spaces,parkingAisleSide parkingAisleWidth parkingIntrusions
+extra/cold-formed-partition.json,IfcMember,CHORD,OregonStructureReview,,structureReviews,assemblyProtection coldFormedCut engineeredWood steelAlteration structureSafety trussApproval trussLoad woodAlteration
+extra/cold-formed-partition.json,IfcSlab,FLOOR,OregonStructureReview,,structureReviews,assemblyProtection coldFormedCut engineeredWood steelAlteration structureSafety trussApproval trussLoad woodAlteration
+extra/continuous-support.json,IfcDiscreteAccessory,USERDEFINED,OregonSupportReview,,pipeRuns,pipeAttachment pipeContact pipeLoads pipeSeismic
+extra/continuous-support.json,IfcGroup,,OregonPipeRun,,pipeRuns,pipeContinuous pipeGuides pipeSpacing
+extra/cramped-attic-passage.json,IfcSpace,USERDEFINED,,,applianceOpenings applianceRoutes equipment,applianceOpeningLong applianceOpeningShort applianceRouteHeight applianceRouteLength applianceRouteWidth atticFloorWidth
+extra/cramped-attic-passage.json,IfcUnitaryEquipment,AIRHANDLER,,,applianceOpenings applianceRoutes equipment,applianceDepth
+extra/cramped-attic.json,IfcSpace,USERDEFINED,,,applianceOpenings applianceRoutes equipment,homeAtticDeck homeOpeningLong homeOpeningShort homeRouteHeight homeRouteLength homeRouteWidth
+extra/cramped-cleanout.json,IfcPipeFitting,USERDEFINED,OregonCleanout,,cleanouts,cleanoutFront cleanoutPath
+extra/cramped-crawlspace.json,IfcSpace,USERDEFINED,,,applianceOpenings applianceRoutes equipment,homeLining homeOpeningLong homeOpeningShort homeRouteHeight homeRouteLength homeRouteWidth
+extra/curbed-shower-retest.json,IfcSanitaryTerminal,SHOWER,OregonShowerReview,OregonShowerLengths,showerReviews,showerCurb showerFloodBarrier showerFloodDepth showerFloodPlug showerFloodTime showerOpening showerReduction showerValve showerWatertight
+extra/curbed-shower-retest.json,IfcSanitaryTerminal,USERDEFINED,OregonShowerReview,,showerReviews,showerFlow
+extra/curbless-test.json,IfcSanitaryTerminal,SHOWER,OregonShowerReview,OregonShowerLengths,showerReviews,showerCurb showerFloodBarrier showerFloodDepth showerFloodPlug showerFloodTime showerOpening showerReduction showerValve showerWatertight
+extra/curbless-test.json,IfcSanitaryTerminal,USERDEFINED,OregonShowerReview,,showerReviews,showerFlow
+extra/dedicated-data-power.json,IfcBuilding,,OregonEnergyBasis OregonEnergyCredits OregonMonitoring,,energySystemReviews,buildingMonitoring computerPath electricMonitoring powerAlternative voltageDropBasis
+extra/dedicated-data-power.json,IfcDistributionSystem,AIRCONDITIONING,OregonDataSystem,,energySystemReviews,dataHVAC
+extra/dedicated-data-power.json,IfcDistributionSystem,ELECTRICAL,OregonDataSystem,,energySystemReviews,dataPower dedicatedPower
+extra/dedicated-data-power.json,IfcDoor,DOOR,OregonDoorEnergy,,energySystemReviews,energyDoorException
+extra/dedicated-data-power.json,IfcOutlet,POWEROUTLET,OregonOutletReview,,energySystemReviews,outletControl outletException
+extra/deep-leaves.json,IfcElectricDistributionBoard,DISTRIBUTIONBOARD,OregonOpeningTravel,,electricalPassages equipment openings,largeAccess openPassage panelDepth panelOpening
+extra/driver-side-aisle.json,IfcSpace,PARKING,,,parkingAisles,parkingIntrusions
+extra/driver-side-aisle.json,IfcSpace,USERDEFINED,,,parkingAisles,parkingAisleSide parkingAisleWidth parkingIntrusions
+extra/driver-side-van.json,IfcGroup,,,,adaAisles adaFacilities parkingAisles parkingLots spaces,adaCount adaVanCount parkingCount parkingReservedCount parkingVanCount
+extra/driver-side-van.json,IfcSpace,PARKING,,,adaAisles adaFacilities parkingAisles parkingLots spaces,adaAisleSide adaFinish adaHeadroom adaLayout adaLength adaLevel adaOpenings adaOverhang adaSignContent adaSignHeight adaSlope adaWidths parkingIntrusions parkingWidth
+extra/driver-side-van.json,IfcSpace,USERDEFINED,,,adaAisles adaFacilities parkingAisles parkingLots spaces,parkingAisleSide parkingAisleWidth parkingIntrusions
+extra/duct-across-attic-passage.json,IfcSpace,USERDEFINED,,,applianceOpenings applianceRoutes equipment,applianceOpeningLong applianceOpeningShort applianceRouteHeight applianceRouteLength applianceRouteWidth atticFloorWidth
+extra/duct-across-attic-passage.json,IfcUnitaryEquipment,AIRHANDLER,,,applianceOpenings applianceRoutes equipment,applianceDepth
+extra/duct-routes.json,IfcGroup,,OregonDuctReview,,ductReviews,ductCover ductCrawlFloor ductDepthMarkers ductFill ductMeasures ductOutsideLength ductSeamOverlap ductSeamSeal ductVapor ductWrap
+extra/duct-routes26.json,IfcGroup,,OregonDuctReview,,ductReviews,ductOutsideLength26 ductWrap26
+extra/duct-routes26.json,IfcGroup,,OregonDuctReview OregonDuctTest,,ductReviews,ductBlower26 ductCooling26 ductCover26 ductCrawlFloor26 ductDepthMarkers26 ductFill26 ductLeakage26 ductMeasures26 ductReport26 ductSeamOverlap26 ductSeamSeal26 ductTest26 ductVapor26 ductWrap26
+extra/egress-window.json,IfcSpace,INTERNAL,,,escapeRooms,escapeOpenings
+extra/fast-spring.json,IfcDoor,DOOR,ADA2010DoorTest,,adaDoorTests,adaDoorCloser adaDoorForce adaDoorHardware adaDoorSpring
+extra/five-foot-van-aisle.json,IfcGroup,,,,adaAisles adaFacilities parkingAisles parkingLots spaces,adaCount adaVanCount parkingCount parkingReservedCount parkingVanCount
+extra/five-foot-van-aisle.json,IfcSpace,PARKING,,,adaAisles adaFacilities parkingAisles parkingLots spaces,adaAisleSide adaFinish adaHeadroom adaLayout adaLength adaLevel adaOpenings adaOverhang adaSignContent adaSignHeight adaSlope adaWidths parkingIntrusions parkingWidth
+extra/five-foot-van-aisle.json,IfcSpace,USERDEFINED,,,adaAisles adaFacilities parkingAisles parkingLots spaces,parkingAisleSide parkingAisleWidth parkingIntrusions
+extra/full-credit-schedule.json,IfcBuilding,,OregonEnergyCredits,,quantities,energyCredits
+extra/full-office-credits.json,IfcBuilding,,OregonEnergyCredits,,quantities,officeCredits
+extra/garage-plant-room.json,IfcBoiler,WATER,OregonInstallationReview,,installationReviews,areaMarking combustibleGap garageSeparation hydrogenInstallation ignitionZone installationTerms plantProtection
+extra/gentle-pdx-grade.json,IfcAnnotation,,,,fireProfiles,pdxFireGrade
+extra/gentle-yamhill-grade.json,IfcAnnotation,,,,fireProfiles,yamhillFireGrade
+extra/gravel-aisle.json,IfcSpace,PARKING,,,adaAisles,adaAisleSide adaFinish adaHeadroom adaLayout adaLength adaLevel adaOpenings adaOverhang adaSignContent adaSignHeight adaSlope adaWidths
+extra/guided-riser.json,IfcDiscreteAccessory,USERDEFINED,OregonSupportReview,,pipeRuns,pipeAttachment pipeContact pipeLoads pipeSeismic
+extra/guided-riser.json,IfcGroup,,OregonPipeRun,,pipeRuns,pipeContinuous pipeGuides pipeSpacing
+extra/heavy-fast-door.json,IfcDoor,DOOR,ADA2010DoorTest,,adaDoorTests,adaDoorCloser adaDoorForce adaDoorHardware adaDoorSpring
+extra/heavy-roof-layer.json,IfcCovering,ROOFING,,OregonRoofLayer,quantities,roofLayerWeight
+extra/high-duct.json,IfcElectricDistributionBoard,DISTRIBUTIONBOARD,,,dedicatedSpaces equipment,dedicatedHeight panelDepth
+extra/high-garage-setback.json,IfcSpace,NOTDEFINED,OregonGarageReview,,garageReviews,garageDetection garageFanPower garageLowFlow garageMechanical garageSystems
+extra/hydrogen-garage.json,IfcBoiler,WATER,OregonInstallationReview,,installationReviews,areaMarking combustibleGap garageSeparation hydrogenInstallation ignitionZone installationTerms plantProtection
+extra/inspected-air-barrier.json,IfcBuilding,,OregonAirForm OregonBlowerDoor OregonCreditForm,OregonLeakageAreas,energyFormReviews,barrierReview blowerPath blowerProvider blowerRate blowerRecords blowerRepairs creditAchievement creditAdditions creditBase creditLocations creditSoftware creditTotal deferredCredits
+extra/lead-cradle.json,IfcDiscreteAccessory,USERDEFINED,OregonSupportReview,,pipeRuns,pipeAttachment pipeContact pipeLoads pipeSeismic
+extra/lead-cradle.json,IfcGroup,,OregonPipeRun,,pipeRuns,pipeContinuous pipeGuides pipeSpacing
+extra/leakage-boundary.json,IfcBuilding,,OregonAirForm OregonBlowerDoor OregonCreditForm,OregonLeakageAreas,energyFormReviews,barrierReview blowerPath blowerProvider blowerRate blowerRecords blowerRepairs creditAchievement creditAdditions creditBase creditLocations creditSoftware creditTotal deferredCredits
+extra/leaky-envelope-test.json,IfcBuilding,,OregonAirForm OregonBlowerDoor OregonCreditForm,OregonLeakageAreas,energyFormReviews,barrierReview blowerPath blowerProvider blowerRate blowerRecords blowerRepairs creditAchievement creditAdditions creditBase creditLocations creditSoftware creditTotal deferredCredits
+extra/lift-control-conflict.json,IfcOutlet,POWEROUTLET,OregonLiftReceptacle,,liftPowerReviews,liftPowerGfci
+extra/lift-control-conflict.json,IfcSwitchingDevice,SWITCHDISCONNECTOR,OregonLiftOperation,,liftPowerReviews,liftPowerAutoClose liftPowerOpening liftPowerRemote liftPowerRestore
+extra/load-boundary.json,IfcBeam,BEAM,OregonDesignGravity,,quantities,gravityLoad
+extra/long-cleanout-extension.json,IfcPipeSegment,RIGIDSEGMENT,,,cleanouts,cleanoutExtension
+extra/long-dead-end-fire.json,IfcSpace,USERDEFINED,,,fireAccess,pdxDeadEndWidth pdxGateMotion pdxGateWidth pdxHydrantWidth pdxLaneSigns
+extra/low-cleanout-height.json,IfcElectricDistributionBoard,DISTRIBUTIONBOARD,,,equipment spaces,panelDepth
+extra/low-cleanout-height.json,IfcSpace,USERDEFINED,,,equipment spaces,cleanoutHeight
+extra/low-cleanout-height.json,IfcUnitaryEquipment,AIRHANDLER,,,equipment spaces,applianceDepth
+extra/low-fire-clearance.json,IfcElectricDistributionBoard,DISTRIBUTIONBOARD,,,equipment spaces,panelDepth
+extra/low-fire-clearance.json,IfcSpace,USERDEFINED,,,equipment spaces,fireRoadHeight
+extra/low-fire-clearance.json,IfcUnitaryEquipment,AIRHANDLER,,,equipment spaces,applianceDepth
+extra/low-open-guard.json,IfcSpace,USERDEFINED,,,equipment guardSurveys,guardEnds guardGap guardHeight guardPresent
+extra/low-open-guard.json,IfcUnitaryEquipment,AIRHANDLER,,,equipment guardSurveys,applianceDepth guardEnds guardGap guardHeight guardPresent
+extra/lower-beam.json,IfcBoiler,WATER,,,heatingBoilers,boilerSides boilerTop
+extra/manual-receptacle-control.json,IfcBuilding,,OregonEnergyBasis OregonEnergyCredits OregonMonitoring,,energySystemReviews,buildingMonitoring computerPath electricMonitoring powerAlternative voltageDropBasis
+extra/manual-receptacle-control.json,IfcDistributionSystem,AIRCONDITIONING,OregonDataSystem,,energySystemReviews,dataHVAC
+extra/manual-receptacle-control.json,IfcDistributionSystem,ELECTRICAL,OregonDataSystem,,energySystemReviews,dataPower dedicatedPower
+extra/manual-receptacle-control.json,IfcDoor,DOOR,OregonDoorEnergy,,energySystemReviews,energyDoorException
+extra/manual-receptacle-control.json,IfcOutlet,POWEROUTLET,OregonOutletReview,,energySystemReviews,outletControl outletException
+extra/md-duct-overhead.json,IfcDuctSegment,FLEXIBLESEGMENT,OregonManufacturedDuct,,manufacturedDuctReviews,mdDuctBore mdDuctCondition mdDuctGap mdDuctInsulation mdDuctListing mdDuctSupport mdDuctVapor
+extra/md-duct-review.json,IfcDuctSegment,FLEXIBLESEGMENT,OregonManufacturedDuct,,manufacturedDuctReviews,mdDuctBore mdDuctCondition mdDuctGap mdDuctInsulation mdDuctListing mdDuctSupport mdDuctVapor
+extra/missing-van-legend.json,IfcGroup,,,,adaAisles adaFacilities parkingAisles parkingLots spaces,adaCount adaVanCount parkingCount parkingReservedCount parkingVanCount
+extra/missing-van-legend.json,IfcSpace,PARKING,,,adaAisles adaFacilities parkingAisles parkingLots spaces,adaAisleSide adaFinish adaHeadroom adaLayout adaLength adaLevel adaOpenings adaOverhang adaSignContent adaSignHeight adaSlope adaWidths parkingIntrusions parkingWidth
+extra/missing-van-legend.json,IfcSpace,USERDEFINED,,,adaAisles adaFacilities parkingAisles parkingLots spaces,parkingAisleSide parkingAisleWidth parkingIntrusions
+extra/narrow-approach.json,IfcSpace,USERDEFINED,,,elevatorSpaces,elevatorAccess elevatorDrains elevatorPath
+extra/narrow-attic-hatch.json,IfcBoiler,WATER,OregonAccessReview,,accessReviews,atticElectrical removalFit serviceDisruption
+extra/narrow-cleanout-width.json,IfcSpace,USERDEFINED,,,spaces,cleanoutWidth
+extra/narrow-compartment-door.json,IfcBoiler,WATER,OregonAccessReview,,accessReviews,dwellingAccess
+extra/narrow-fire-road.json,IfcSpace,USERDEFINED,,,spaces,fireRoadWidth
+extra/new-space.json,IfcSpace,NOTDEFINED,,,lightingReviews,exteriorLightingControls exteriorLightingPower exteriorSiteAllowance
+extra/new-space.json,IfcSpace,NOTDEFINED,OregonLightingArea,,lightingReviews,dwellingEfficacy interiorLightingControls interiorLightingPower lightingArea newSpaceLighting
+extra/omitted-energy-references.json,IfcBuilding,,OregonEnergyReferences OregonEnvelopeTest OregonRenewableClaim,,energyProjectReviews,compressedAirBasis creditAdjustmentBasis energyElectricalBasis energyVentilationBasis leakageException leakageSubmission onSiteBasis renewableAllocation renewableBasis renewableCredit renewableMinimum
+extra/omitted-energy-references.json,IfcSpace,NOTDEFINED,OregonEnvelopeSpace OregonRadiantReview,,energyProjectReviews,radiantClassification spaceApproval
+extra/outdoor-air-boiler.json,IfcBoiler,WATER,OregonLocationReview,,locationReviews,careAppliance combustionSource damageBarrier enclosureListing fuelRoom hazardLocation locationConditions outdoorLocation shaftIntrusion
+extra/outdoor-air-boiler.json,IfcDuctSegment,RIGIDSEGMENT,OregonLocationReview,,locationReviews,careAppliance combustionSource damageBarrier enclosureListing fuelRoom hazardLocation locationConditions outdoorLocation shaftIntrusion
+extra/outdoor-appliance.json,IfcBoiler,WATER,OregonLocationReview,,locationReviews,careAppliance combustionSource damageBarrier enclosureListing fuelRoom hazardLocation locationConditions outdoorLocation shaftIntrusion
+extra/outdoor-appliance.json,IfcDuctSegment,RIGIDSEGMENT,OregonLocationReview,,locationReviews,careAppliance combustionSource damageBarrier enclosureListing fuelRoom hazardLocation locationConditions outdoorLocation shaftIntrusion
+extra/oversized-hydrogen-room.json,IfcSpace,USERDEFINED,,,hydrogenRooms,h2Band h2Floor h2FreeArea h2Ignition h2Output h2Pair h2Short
+extra/oversized-loft.json,IfcSlab,FLOOR,,,sleepingLofts,loftBelow loftFloorArea loftHeadroom loftHighArea loftRoomShare
+extra/oversized-supplemental-heat.json,IfcSpace,NOTDEFINED,OregonDwellingVentilation,,energyHVACReviews,dwellingRecovery sharedRecovery
+extra/oversized-supplemental-heat.json,IfcSpace,NOTDEFINED,OregonRadiantReview,,energyHVACReviews,radiantControls radiantFootprint
+extra/oversized-supplemental-heat.json,IfcSpace,NOTDEFINED,OregonZoneTest,,energyHVACReviews,zoneShutoff
+extra/oversized-supplemental-heat.json,IfcUnitaryEquipment,ROOFTOPUNIT,OregonPackagedHeat,,energyHVACReviews,applianceDepth packagedFirstStage packagedSelection packagedSupplemental
+extra/raised-overhead-unit.json,IfcUnitaryEquipment,AIRHANDLER,,,applianceElevations equipment,applianceDepth applianceGrade garageHeight ignitionHeight
+extra/regraded-stall.json,IfcSpace,PARKING,,,adaAisles,adaAisleSide adaFinish adaHeadroom adaLayout adaLength adaLevel adaOpenings adaOverhang adaSignContent adaSignHeight adaSlope adaWidths
+extra/rejected-shared-ventilation.json,IfcSpace,NOTDEFINED,OregonDwellingVentilation,,energyHVACReviews,dwellingRecovery sharedRecovery
+extra/rejected-shared-ventilation.json,IfcSpace,NOTDEFINED,OregonRadiantReview,,energyHVACReviews,radiantControls radiantFootprint
+extra/rejected-shared-ventilation.json,IfcSpace,NOTDEFINED,OregonZoneTest,,energyHVACReviews,zoneShutoff
+extra/rejected-shared-ventilation.json,IfcUnitaryEquipment,ROOFTOPUNIT,OregonPackagedHeat,,energyHVACReviews,applianceDepth packagedFirstStage packagedSelection packagedSupplemental
+extra/relabeled-boiler.json,IfcBoiler,WATER,OregonEquipmentReview,,equipmentReviews,applianceListing coastalWalls componentMarks floodProtection fuelConversion fuelInput fuelSuitability labelAgency labelInspection labelLab labelStaff labelTesting nameplateIdentity nameplateRatings repairApproval seismicSupport vibrationRestraint windSupport
+extra/relamped-suite.json,IfcSpace,NOTDEFINED,,,lightingReviews,exteriorLightingControls exteriorLightingPower exteriorSiteAllowance
+extra/relamped-suite.json,IfcSpace,NOTDEFINED,OregonLightingArea,,lightingReviews,dwellingEfficacy interiorLightingControls interiorLightingPower lightingArea newSpaceLighting
+extra/remote-crawlspace-light.json,IfcBoiler,WATER,OregonAccessReview,,accessReviews,homeRemoval homeUnderfloorPower
+extra/remote-disconnects.json,IfcSwitchingDevice,SWITCHDISCONNECTOR,,,liftDisconnects,liftDisconnectControl liftDisconnectController liftDisconnectDoor liftDisconnectGroup liftDisconnectRunway liftDisconnectSight liftDisconnectSwing
+extra/renewable-review.json,IfcBuilding,,OregonAirForm OregonBlowerDoor OregonCreditForm,OregonLeakageAreas,energyFormReviews,barrierReview blowerPath blowerProvider blowerRate blowerRecords blowerRepairs creditAchievement creditAdditions creditBase creditLocations creditSoftware creditTotal deferredCredits
+extra/repaired-members.json,IfcBeam,BEAM,OregonGravityForces OregonRepairReview,,repairReviews,alteredCapacity criticalRepair gravityRetrofit snowRepair
+extra/revised-refrigerant-risers.json,IfcDistributionSystem,REFRIGERATION,OregonRefrigerantReview,,refrigerantReviews,a2lStandard shaftCharge shaftExterior shaftRated shaftTested shaftWater
+extra/sealed-envelope-retest.json,IfcBuilding,,OregonAirForm OregonBlowerDoor OregonCreditForm,OregonLeakageAreas,energyFormReviews,barrierReview blowerPath blowerProvider blowerRate blowerRecords blowerRepairs creditAchievement creditAdditions creditBase creditLocations creditSoftware creditTotal deferredCredits
+extra/shallow-replacement.json,IfcElectricDistributionBoard,DISTRIBUTIONBOARD,,,equipment,replacementDepth
+extra/shallow-replacement.json,IfcUnitaryEquipment,AIRHANDLER,,,equipment,applianceDepth
+extra/shared-garage-controls.json,IfcSpace,NOTDEFINED,OregonGarageReview,,garageReviews,garageDetection garageFanPower garageLowFlow garageMechanical garageSystems
+extra/shared-ventilation.json,IfcSpace,NOTDEFINED,OregonDwellingVentilation,,energyHVACReviews,dwellingRecovery sharedRecovery
+extra/shared-ventilation.json,IfcSpace,NOTDEFINED,OregonRadiantReview,,energyHVACReviews,radiantControls radiantFootprint
+extra/shared-ventilation.json,IfcSpace,NOTDEFINED,OregonZoneTest,,energyHVACReviews,zoneShutoff
+extra/shared-ventilation.json,IfcUnitaryEquipment,ROOFTOPUNIT,OregonPackagedHeat,,energyHVACReviews,applianceDepth packagedFirstStage packagedSelection packagedSupplemental
+extra/shifted-pit-unit.json,IfcSpace,USERDEFINED,,,appliancePits equipment,pitControl pitFloor pitLining pitSafeguards pitSides
+extra/shifted-pit-unit.json,IfcUnitaryEquipment,AIRHANDLER,,,appliancePits equipment,applianceDepth
+extra/short-aisle.json,IfcGroup,,,,adaAisles adaFacilities,adaCount adaVanCount
+extra/short-aisle.json,IfcSpace,PARKING,,,adaAisles adaFacilities,adaAisleSide adaFinish adaHeadroom adaLayout adaLength adaLevel adaOpenings adaOverhang adaSignContent adaSignHeight adaSlope adaWidths
+extra/short-guard.json,IfcRailing,GUARDRAIL,,,elevatorPits,elevatorPitHeight elevatorPitMaterial elevatorPitOpenings
+extra/short-push-pad.json,IfcDoor,DOOR,OregonExitDevice OregonOpeningTravel,,openings quantities,balancedPad exitActuator exitForce exitListing personnelHardware personnelOpening
+extra/short-push-pad.json,IfcSpace,USERDEFINED,OregonWorkingControls OregonWorkingLight,,openings quantities,panelControls panelLighting
+extra/short-underfloor-lining.json,IfcSpace,USERDEFINED,,,applianceOpenings applianceRoutes equipment,applianceOpeningLong applianceOpeningShort applianceRouteHeight applianceRouteLength applianceRouteWidth underfloorLining
+extra/short-underfloor-lining.json,IfcUnitaryEquipment,AIRHANDLER,,,applianceOpenings applianceRoutes equipment,applianceDepth
+extra/single-aisle.json,IfcSpace,PARKING,,,parkingAisles,parkingIntrusions
+extra/single-aisle.json,IfcSpace,USERDEFINED,,,parkingAisles,parkingAisleSide parkingAisleWidth parkingIntrusions
+extra/small-new-building.json,IfcBuilding,,OregonAirForm OregonBlowerDoor OregonCreditForm,OregonLeakageAreas,energyFormReviews,barrierReview blowerPath blowerProvider blowerRate blowerRecords blowerRepairs creditAchievement creditAdditions creditBase creditLocations creditSoftware creditTotal deferredCredits
+extra/spring-door.json,IfcDoor,DOOR,ADA2010DoorTest,,adaDoorTests,adaDoorCloser adaDoorForce adaDoorHardware adaDoorSpring
+extra/steel-members.json,IfcMember,CHORD,OregonStructureReview,,structureReviews,assemblyProtection coldFormedCut engineeredWood steelAlteration structureSafety trussApproval trussLoad woodAlteration
+extra/steel-members.json,IfcSlab,FLOOR,OregonStructureReview,,structureReviews,assemblyProtection coldFormedCut engineeredWood steelAlteration structureSafety trussApproval trussLoad woodAlteration
+extra/storage-closet-boiler.json,IfcBoiler,WATER,OregonLocationReview,,locationReviews,careAppliance combustionSource damageBarrier enclosureListing fuelRoom hazardLocation locationConditions outdoorLocation shaftIntrusion
+extra/storage-closet-boiler.json,IfcDuctSegment,RIGIDSEGMENT,OregonLocationReview,,locationReviews,careAppliance combustionSource damageBarrier enclosureListing fuelRoom hazardLocation locationConditions outdoorLocation shaftIntrusion
+extra/thick-leaf.json,IfcDoor,DOOR,,,adaDoors,adaDoorThreshold adaDoorWidth
+extra/thin-nail-plate.json,IfcPipeSegment,RIGIDSEGMENT,,,pipeProtection,nailExtension nailThickness
+extra/thin-short-shield.json,IfcPipeSegment,RIGIDSEGMENT,,,pipeProtection,shieldExtension shieldThickness
+extra/tight-crawl-hatch.json,IfcElectricDistributionBoard,DISTRIBUTIONBOARD,,,equipment specialSpaces,panelDepth rearDepth
+extra/tight-crawl-hatch.json,IfcSpace,USERDEFINED,,,equipment specialSpaces,limitedLong limitedShort
+extra/tight-pit.json,IfcSpace,USERDEFINED,,,appliancePits equipment,pitControl pitFloor pitLining pitSafeguards pitSides
+extra/tight-pit.json,IfcUnitaryEquipment,AIRHANDLER,,,appliancePits equipment,applianceDepth
+extra/tight-stalls.json,IfcSanitaryTerminal,TOILETPAN,,,fixtureSettings,fixtureSettingFront fixtureSettingSide fixtureSettingSpacing
+extra/truss-concurrence.json,IfcMember,CHORD,OregonStructureReview,,structureReviews,assemblyProtection coldFormedCut engineeredWood steelAlteration structureSafety trussApproval trussLoad woodAlteration
+extra/truss-concurrence.json,IfcSlab,FLOOR,OregonStructureReview,,structureReviews,assemblyProtection coldFormedCut engineeredWood steelAlteration structureSafety trussApproval trussLoad woodAlteration
+extra/unapproved-hydrogen-design.json,IfcSpace,USERDEFINED,,,hydrogenRooms,h2Engineered
+extra/undersized-solar-array.json,IfcBuilding,,OregonEnergyReferences OregonEnvelopeTest OregonRenewableClaim,,energyProjectReviews,compressedAirBasis creditAdjustmentBasis energyElectricalBasis energyVentilationBasis leakageException leakageSubmission onSiteBasis renewableAllocation renewableBasis renewableCredit renewableMinimum
+extra/undersized-solar-array.json,IfcSpace,NOTDEFINED,OregonEnvelopeSpace OregonRadiantReview,,energyProjectReviews,radiantClassification spaceApproval
+extra/undesignated-lot.json,IfcGroup,,,,adaFacilities parkingLots,adaCount adaVanCount parkingCount parkingReservedCount parkingVanCount
+extra/uneven-ladder.json,IfcSlab,FLOOR,,,sleepingLofts,loftBelow loftFloorArea loftHeadroom loftHighArea loftIncline loftPitchMax loftPitchMin loftPitchSpread loftRoomShare loftRungRating loftRungWidth
+extra/unguarded-roof-edge.json,IfcSpace,USERDEFINED,,,equipment guardSurveys,guardEnds guardGap guardHeight guardPresent
+extra/unguarded-roof-edge.json,IfcUnitaryEquipment,AIRHANDLER,,,equipment guardSurveys,applianceDepth guardEnds guardGap guardHeight guardPresent
+extra/unlocked-vault.json,IfcDoor,DOOR,OregonExitDevice OregonOpeningTravel,,openings quantities,balancedPad electricalLocks exitActuator exitForce exitListing personnelHardware personnelOpening
+extra/unlocked-vault.json,IfcSpace,USERDEFINED,OregonWorkingControls OregonWorkingLight,,openings quantities,highVoltageControls highVoltageLighting lightingService
+extra/unverified-curbless-barrier.json,IfcSanitaryTerminal,SHOWER,OregonShowerReview,OregonShowerLengths,showerReviews,showerCurb showerFloodBarrier showerFloodDepth showerFloodPlug showerFloodTime showerOpening showerReduction showerValve showerWatertight
+extra/unverified-curbless-barrier.json,IfcSanitaryTerminal,USERDEFINED,OregonShowerReview,,showerReviews,showerFlow
+extra/verified-new-space.json,IfcSpace,NOTDEFINED,,,lightingReviews,exteriorLightingControls exteriorLightingPower exteriorSiteAllowance
+extra/verified-new-space.json,IfcSpace,NOTDEFINED,OregonLightingArea,,lightingReviews,dwellingEfficacy interiorLightingControls interiorLightingPower lightingArea newSpaceLighting
+extra/vertical-guides.json,IfcDiscreteAccessory,USERDEFINED,OregonSupportReview,,pipeRuns,pipeAttachment pipeContact pipeLoads pipeSeismic
+extra/vertical-guides.json,IfcGroup,,OregonPipeRun,,pipeRuns,pipeContinuous pipeGuides pipeSpacing
+extra/welded-gas-test.json,IfcDistributionSystem,FIREPROTECTION,OregonHoodReview,,mechanicalRecords,hoodSuppression
+extra/welded-gas-test.json,IfcDistributionSystem,GAS,OregonGasTest,,mechanicalRecords,gasTestDrop gasTestDuration gasTestPressure
+extra/wide-drain-slot.json,IfcSpace,PARKING,,,adaAisles,adaAisleSide adaFinish adaHeadroom adaLayout adaLength adaLevel adaOpenings adaOverhang adaSignContent adaSignHeight adaSlope adaWidths
+extra/wide-hydrant-road.json,IfcSpace,USERDEFINED,,,fireAccess,pdxDeadEndWidth pdxGateMotion pdxGateWidth pdxHydrantWidth pdxLaneSigns
+extra/wide-low-louver.json,IfcSpace,USERDEFINED,,,hydrogenRooms,h2Band h2Floor h2FreeArea h2Ignition h2Output h2Pair h2Short
+fans26.json,IfcAirToAirHeatRecovery,ROTARYWHEEL,OregonFanPoint.1 OregonResidentialFan,,residentialFanReviews,fanEfficacy26 fanSupply26
+fans26.json,IfcFan,TUBEAXIAL,OregonFanPoint.1 OregonFanPoint.2 OregonResidentialFan,,residentialFanReviews,fanEfficacy26 fanSupply26
+fans26.json,IfcFan,TUBEAXIAL,OregonFanPoint.1 OregonResidentialFan,,residentialFanReviews,fanEfficacy26 fanSupply26
+fans26.json,IfcUnitaryEquipment,AIRHANDLER,OregonResidentialFan,,residentialFanReviews,applianceDepth fanEfficacy26 fanSupply26
+fenestration26.json,IfcWindow,WINDOW,OregonFenestration,,fenestrationReviews,openingGlass26 openingListing26 openingRate26 openingSeal26 openingTest26
+fire-height.json,IfcElectricDistributionBoard,DISTRIBUTIONBOARD,,,equipment spaces,panelDepth
+fire-height.json,IfcSpace,USERDEFINED,,,equipment spaces,fireRoadHeight
+fire-height.json,IfcUnitaryEquipment,AIRHANDLER,,,equipment spaces,applianceDepth
+fire-width.json,IfcSpace,USERDEFINED,,,spaces,fireRoadWidth
+fire.json,IfcSpace,USERDEFINED,,,fireAccess,pdxDeadEndWidth pdxGateMotion pdxGateWidth pdxHydrantWidth pdxLaneSigns
+fixture-efficiency26.json,IfcSanitaryTerminal,SINK,OregonFixtureEfficiency,,fixtureEfficiencyReviews,kitchenRate26
+fixture-efficiency26.json,IfcSanitaryTerminal,URINAL,OregonFixtureEfficiency,,fixtureEfficiencyReviews,urinalVolume26
+fixture-efficiency26.json,IfcSanitaryTerminal,WASHHANDBASIN,OregonFixtureEfficiency,,fixtureEfficiencyReviews,lavatoryRate26
+fixture-setting.json,IfcSanitaryTerminal,TOILETPAN,,,fixtureSettings,fixtureSettingFront fixtureSettingSide fixtureSettingSpacing
+garage.json,IfcSpace,NOTDEFINED,OregonGarageReview,,garageReviews,garageDetection garageFanPower garageLowFlow garageMechanical garageSystems
+grade.json,IfcAnnotation,,,,fireProfiles,pdxFireGrade
+grade.yamhill.json,IfcAnnotation,,,,fireProfiles,yamhillFireGrade
+gravity.json,IfcBeam,BEAM,OregonDesignGravity,,quantities,gravityLoad
+guard.json,IfcSpace,USERDEFINED,,,equipment guardSurveys,guardEnds guardGap guardHeight guardPresent
+guard.json,IfcUnitaryEquipment,AIRHANDLER,,,equipment guardSurveys,applianceDepth guardEnds guardGap guardHeight guardPresent
+heat-measures.2023.json,IfcBoiler,WATER,OregonHeatMeasure,,heatMeasureReviews,combustionMeasure23 gasMeasure23 gasWaterMeasure23
+heat-measures.2023.json,IfcUnitaryEquipment,USERDEFINED,OregonHeatMeasure,,heatMeasureReviews,airMeasure23 applianceDepth combustionMeasure23 gasMeasure23 groundMeasure23 pumpWaterMeasure23
+heat-measures.json,IfcBoiler,WATER,OregonHeatMeasure,,heatMeasureReviews,combustionMeasure26 gasMeasure26 gasWaterMeasure26
+heat-measures.json,IfcUnitaryEquipment,USERDEFINED,OregonHeatMeasure,,heatMeasureReviews,airMeasure26 applianceDepth combustionMeasure26 gasMeasure26 groundMeasure26 pumpWaterMeasure26
+heat-pump-drain.json,IfcUnitaryEquipment,USERDEFINED,OregonHeatPumpDrain,,heatPumpDrainReviews,applianceDepth hpwhCold hpwhDisposal hpwhFreeze hpwhInstructions hpwhOutlet
+home-access.json,IfcBoiler,WATER,OregonAccessReview,,accessReviews,homeRemoval homeUnderfloorPower
+home-light26.json,IfcBuilding,,OregonHomeLighting,,homeLightReviews,homeNotice26
+home-light26.json,IfcLightFixture,POINTSOURCE,OregonHomeLighting,,homeLightReviews,homeInterior26 homeManual26 homeVacancy26
+home-light26.json,IfcLightFixture,POINTSOURCE,OregonHomeLighting OregonLightingRatings,,homeLightReviews,homeExterior26 homeInterior26 homeManual26 homeVacancy26
+hydrogen.engineered.json,IfcSpace,USERDEFINED,,,hydrogenRooms,h2Engineered
+hydrogen.json,IfcSpace,USERDEFINED,,,hydrogenRooms,h2Band h2Floor h2FreeArea h2Ignition h2Output h2Pair h2Short
+installation.json,IfcBoiler,WATER,OregonInstallationReview,,installationReviews,areaMarking combustibleGap garageSeparation hydrogenInstallation ignitionZone installationTerms plantProtection
+insulation26.json,IfcBuilding,,OregonInsulation,,insulationReviews,insulationAccess26 insulationAttic26 insulationBaffle26 insulationBatt26 insulationBuried26 insulationCover26 insulationDam26 insulationDepth26 insulationDoor26 insulationExposure26 insulationHatch26 insulationProduct26 insulationRecess26 insulationStair26 insulationVapor26 insulationVent26
+interfaces.json,IfcBoiler,WATER,OregonInterfaceReview,,interfaceReviews,electricalInterface gasInterface hvacEnergy plumbingInterface
+interfaces.json,IfcSpace,NOTDEFINED,OregonInterfaceReview,,interfaceReviews,rodentEntry
+ladder.json,IfcSlab,FLOOR,,,sleepingLofts,loftBelow loftFloorArea loftHeadroom loftHighArea loftIncline loftPitchMax loftPitchMin loftPitchSpread loftRoomShare loftRungRating loftRungWidth
+legacy-wiring26.json,IfcSpace,SPACE,OregonLegacyWiring,,legacyWiringReviews,legacyEnclosure legacyFlame legacyHeight legacyInsulation legacyProtection legacyRepairs legacySides legacySmoke legacySurvey legacyWork
+lift-disconnect.json,IfcSwitchingDevice,SWITCHDISCONNECTOR,,,liftDisconnects,liftDisconnectControl liftDisconnectController liftDisconnectDoor liftDisconnectGroup liftDisconnectRunway liftDisconnectSight liftDisconnectSwing
+lift-power.json,IfcOutlet,POWEROUTLET,OregonLiftReceptacle,,liftPowerReviews,liftPowerGfci
+lift-power.json,IfcSwitchingDevice,SWITCHDISCONNECTOR,OregonLiftOperation,,liftPowerReviews,liftPowerAutoClose liftPowerOpening liftPowerRemote liftPowerRestore
+lighting.json,IfcSpace,USERDEFINED,OregonWorkingLight,,quantities,panelLighting
+location.json,IfcBoiler,WATER,OregonLocationReview,,locationReviews,careAppliance combustionSource damageBarrier enclosureListing fuelRoom hazardLocation locationConditions outdoorLocation shaftIntrusion
+location.json,IfcDuctSegment,RIGIDSEGMENT,OregonLocationReview,,locationReviews,careAppliance combustionSource damageBarrier enclosureListing fuelRoom hazardLocation locationConditions outdoorLocation shaftIntrusion
+loft.json,IfcSlab,FLOOR,,,sleepingLofts,loftBelow loftFloorArea loftHeadroom loftHighArea loftRoomShare
+md-ducts.json,IfcDuctSegment,FLEXIBLESEGMENT,OregonManufacturedDuct,,manufacturedDuctReviews,mdDuctBore mdDuctCondition mdDuctGap mdDuctInsulation mdDuctListing mdDuctSupport mdDuctVapor
+mounting.json,IfcUnitaryEquipment,AIRHANDLER,,,applianceElevations equipment,applianceDepth applianceGrade garageHeight ignitionHeight
+openings.json,IfcDoor,DOOR,OregonOpeningTravel,,equipment openings workingSpaces,personnelOpening
+openings.json,IfcElectricDistributionBoard,DISTRIBUTIONBOARD,OregonOpeningTravel,,equipment openings workingSpaces,panelDepth panelOpening
+openings.json,IfcSpace,USERDEFINED,,,equipment openings workingSpaces,panelHeight panelWidth
+openings.json,IfcUnitaryEquipment,AIRHANDLER,,,equipment openings workingSpaces,applianceDepth
+panel.json,IfcElectricDistributionBoard,DISTRIBUTIONBOARD,,,equipment workingSpaces,panelDepth
+panel.json,IfcSpace,USERDEFINED,,,equipment workingSpaces,panelHeight panelWidth
+panel.json,IfcUnitaryEquipment,AIRHANDLER,,,equipment workingSpaces,applianceDepth
+parking.json,IfcGroup,,,,parkingAisles parkingLots spaces,parkingCount parkingReservedCount parkingVanCount
+parking.json,IfcSpace,PARKING,,,parkingAisles parkingLots spaces,parkingIntrusions parkingWidth
+parking.json,IfcSpace,USERDEFINED,,,parkingAisles parkingLots spaces,parkingAisleSide parkingAisleWidth parkingIntrusions
+passages.json,IfcElectricDistributionBoard,DISTRIBUTIONBOARD,OregonOpeningTravel,,electricalPassages equipment openings,largeAccess openPassage panelDepth panelOpening
+pipe-r26.json,IfcPipeSegment,RIGIDSEGMENT,OregonPipeInsulation,,pipeInsulationReviews,heaterPipeR26 mechanicalPipeR26 pipeShield26 pipeTape26 waterPipeR26
+pit.json,IfcSpace,USERDEFINED,,,appliancePits equipment,pitControl pitFloor pitLining pitSafeguards pitSides
+pit.json,IfcUnitaryEquipment,AIRHANDLER,,,appliancePits equipment,applianceDepth
+plumbing-safety26.json,IfcPipeSegment,NOTDEFINED,OregonPlumbingSafety,,plumbingSafetyReviews,reliefDestination reliefEnd reliefExterior reliefMaterial reliefPath reliefProtection reliefSize standpipeAccess standpipeHeight standpipeRoom standpipeTrap
+plumbing-safety26.json,IfcTank,NOTDEFINED,OregonPlumbingSafety,,plumbingSafetyReviews,tankControlGap tankLowerStrap tankPan tankPanDepth tankPanDrain tankPanSize tankRestraint tankUpperStrap
+ramps.json,IfcRampFlight,STRAIGHT,,,adaRamps,adaRampCross adaRampRise adaRampSlope
+receptacle-geometry.json,IfcSpace,USERDEFINED,,,receptacleGeometry,receptacleAlcove receptacleHallway receptacleHeight receptacleOutdoor
+receptacle26.json,IfcFan,NOTDEFINED,OregonReceptacle,,receptacleReviews,receptacleHvac
+receptacle26.json,IfcSpace,SPACE,OregonReceptacle,,receptacleReviews,receptacleAlcove receptacleHallway receptacleHeight receptacleOutdoor
+records.json,IfcDistributionSystem,FIREPROTECTION,OregonHoodReview,,mechanicalRecords,hoodSuppression
+records.json,IfcDistributionSystem,GAS,OregonGasTest,,mechanicalRecords,gasTestDrop gasTestDuration gasTestPressure
+refrigerant.json,IfcDistributionSystem,REFRIGERATION,OregonRefrigerantReview,,refrigerantReviews,a2lStandard shaftCharge shaftExterior shaftRated shaftTested shaftWater
+repair.json,IfcBeam,BEAM,OregonGravityForces OregonRepairReview,,repairReviews,alteredCapacity criticalRepair gravityRetrofit snowRepair
+rollin-geometry.json,IfcSanitaryTerminal,SHOWER,,,rollinGeometry,adaRollInClearance adaRollInEntry adaRollInSize
+roofing.json,IfcCovering,ROOFING,,OregonRoofLayer,quantities,roofLayerWeight
+rooftop-geometry.json,IfcUnitaryEquipment,ROOFTOPUNIT,Pset_UnitaryEquipmentTypeCommon,Qto_UnitaryEquipmentBaseQuantities,rooftopGeometry,applianceDepth rtuDimensions rtuWeight
+rooftop-replacement.json,IfcUnitaryEquipment,ROOFTOPUNIT,OregonRooftopReplacement,,rooftopReplacementReviews,applianceDepth rtuCurb rtuDimensions rtuDocuments rtuPosition rtuSupport rtuWeight
+service-area.json,IfcSpace,USERDEFINED,,,applianceService equipment,applianceService
+service-area.json,IfcUnitaryEquipment,AIRHANDLER,,,applianceService equipment,applianceDepth
+service-area.residential.json,IfcSpace,USERDEFINED,,,applianceService equipment,homeService
+service-width.json,IfcElectricDistributionBoard,DISTRIBUTIONBOARD,,,equipment spaces,panelDepth
+service-width.json,IfcSpace,USERDEFINED,,,equipment spaces,applianceWidth
+service-width.json,IfcUnitaryEquipment,AIRHANDLER,,,equipment spaces,applianceDepth
+service.json,IfcElectricDistributionBoard,DISTRIBUTIONBOARD,,,equipment,panelDepth
+service.json,IfcUnitaryEquipment,AIRHANDLER,,,equipment,applianceDepth
+service.replacement.json,IfcElectricDistributionBoard,DISTRIBUTIONBOARD,,,equipment,replacementDepth
+service.replacement.json,IfcUnitaryEquipment,AIRHANDLER,,,equipment,applianceDepth
+shield.json,IfcPipeSegment,RIGIDSEGMENT,,,pipeProtection,shieldExtension shieldThickness
+shield.plumbing.json,IfcPipeSegment,RIGIDSEGMENT,,,pipeProtection,nailExtension nailThickness
+showers.json,IfcSanitaryTerminal,SHOWER,OregonShowerReview,OregonShowerLengths,showerReviews,showerCurb showerFloodBarrier showerFloodDepth showerFloodPlug showerFloodTime showerOpening showerReduction showerValve showerWatertight
+showers.json,IfcSanitaryTerminal,USERDEFINED,OregonShowerReview,,showerReviews,showerFlow
+simulation26.json,IfcBuilding,,OregonSimulation,,simulationReviews,simAnnual26 simEnvelope26 simInputs26 simOccupancy26 simPermit26 simTool26 simVendor26
+skylight-geometry.json,IfcBuilding,,,,skylightGeometry,thermalSkyShare26
+special.json,IfcElectricDistributionBoard,DISTRIBUTIONBOARD,,,equipment specialSpaces,panelDepth rearDepth
+special.json,IfcSpace,USERDEFINED,,,equipment specialSpaces,limitedLong limitedShort
+split26.json,IfcDistributionSystem,AIRCONDITIONING,OregonSplitReview,,splitReviews,splitBackup26 splitException26 splitFirstStage26 splitOperation26
+standpipe-geometry.json,IfcPipeSegment,RIGIDSEGMENT,,,standpipeGeometry,standpipeHeight standpipeTrap
+structure.json,IfcMember,CHORD,OregonStructureReview,,structureReviews,assemblyProtection coldFormedCut engineeredWood steelAlteration structureSafety trussApproval trussLoad woodAlteration
+structure.json,IfcSlab,FLOOR,OregonStructureReview,,structureReviews,assemblyProtection coldFormedCut engineeredWood steelAlteration structureSafety trussApproval trussLoad woodAlteration
+supports.json,IfcDiscreteAccessory,USERDEFINED,OregonSupportReview,,pipeRuns,pipeAttachment pipeContact pipeLoads pipeSeismic
+supports.json,IfcGroup,,OregonPipeRun,,pipeRuns,pipeContinuous pipeGuides pipeSpacing
+surface.json,IfcSpace,PARKING,,,adaAisles,adaAisleSide adaFinish adaHeadroom adaLayout adaLength adaLevel adaOpenings adaOverhang adaSignContent adaSignHeight adaSlope adaWidths
+tank-geometry.json,IfcTank,STORAGE,,,tankGeometry,tankControlGap tankLowerStrap tankUpperStrap
+thermal-product26.json,IfcBuilding,,OregonThermalProduct,,thermalProductReviews,thermalSunLabel26 thermalSunroom26
+thermal-product26.json,IfcDoor,DOOR,OregonThermalProduct,,thermalProductReviews,thermalTesting26
+thermal-product26.json,IfcWindow,SKYLIGHT,OregonThermalProduct,,thermalProductReviews,thermalSkyBuild26 thermalSkyCalculated26 thermalSkyDefault26 thermalSkyLabel26 thermalSkyShare26
+thermal-product26.json,IfcWindow,WINDOW,OregonThermalProduct,,thermalProductReviews,thermalDistribution26 thermalFeature26 thermalVolume26 thermalWindowLabel26
+toilet-geometry.json,IfcSanitaryTerminal,TOILETPAN,,,toiletGeometry,adaToiletLocation adaToiletRearBar adaToiletSeat adaToiletSideBar
+underfloor.json,IfcSpace,USERDEFINED,,,applianceOpenings applianceRoutes equipment,applianceOpeningLong applianceOpeningShort applianceRouteHeight applianceRouteLength applianceRouteWidth underfloorLining
+underfloor.json,IfcUnitaryEquipment,AIRHANDLER,,,applianceOpenings applianceRoutes equipment,applianceDepth
+underfloor.residential.json,IfcSpace,USERDEFINED,,,applianceOpenings applianceRoutes equipment,homeLining homeOpeningLong homeOpeningShort homeRouteHeight homeRouteLength homeRouteWidth
+urinal-geometry.json,IfcSanitaryTerminal,URINAL,,,urinalGeometry,adaUrinalDepth adaUrinalHeight
+window-u26.json,IfcWindow,WINDOW,Pset_WindowCommon,,alterationWindowReviews,envelopeAlteration26

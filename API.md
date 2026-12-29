@@ -281,6 +281,11 @@ This selects the rule’s discipline and returns all its source records in
 `checks`. Each item in `ifcExamples` pairs a model with its review manifest
 and lists observed `outcomes`. For example, `basin-geometry.json` uses
 direct measurements and `ada-basin.json` uses inspection records.
+`subjectProfiles` lists observed `ifcClass`, `predefinedType` (nullable),
+`propertySets` and `quantitySets` for the selected rule's subjects.
+`manifestGroups` lists the review sections of the whole example.
+These observations describe synthetic inputs. A set on the subject may serve
+another check and a check may also use related objects or reviewer assertions.
 When `generated` is false, look in [the fixtures](tools/fixtures/building).
 Otherwise use [the example generator](Oregon/Building/README.md#ifc-examples-by-rule).
 The lookup needs no IFC installation. A conflicting discipline or unknown

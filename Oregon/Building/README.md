@@ -155,7 +155,14 @@ python3 tools/law.py '{"action":"buildingInventory","rule":"adaBasinHeight"}'
 ```
 
 The `ifcExamples` list includes stored and generated file pairs with the
-outcomes observed for that rule. A single model may cover multiple fixtures.
+outcomes observed for that rule. The [subject index](../../audit/building-ifc-subjects.csv)
+gives the IFC classes, direct predefined types, occurrence property sets
+and quantity sets observed on those subjects. The manifest groups cover
+the whole file. For example, `adaRollInSize` can use the `rollinGeometry`
+survey with bare shower receptors or `accessibleShowerReviews` with the
+`OregonAccessibleShower` property set. Other objects and review evidence
+may be needed. Consult the adapter and fixture for the exact inputs.
+A single model may cover multiple fixtures.
 
 The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
@@ -184,11 +191,13 @@ dist/ifc-env/bin/python tools/building_examples.py dist/extra
 dist/ifc-env/bin/python tools/building_ifc.py dist/extra/curbless-test.ifc dist/extra/curbless-test.json --qualitative
 dist/ifc-env/bin/python tools/building_coverage.py > dist/building-ifc.csv
 diff -u audit/building-ifc.csv dist/building-ifc.csv
+dist/ifc-env/bin/python tools/building_coverage.py --subjects > dist/building-ifc-subjects.csv
+diff -u audit/building-ifc-subjects.csv dist/building-ifc-subjects.csv
 ```
 
 The [audit tool](../../tools/building_coverage.py) generates the extra
 models in a temporary directory automatically. The IFC suite compares the
-result with the checked-in audit and rejects any rule that only returns
+results with both checked-in CSVs and rejects any rule that only returns
 inapplicable, missing evidence or review. When adding a rule, include an
 IFC example, inspect the diff and update the audit. Retain independent
 boundary tests for missing evidence, uncertainty and exceptions.
