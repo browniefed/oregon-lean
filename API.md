@@ -1276,6 +1276,34 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | chimneyLower | 2023 ORSC | Minimum effective chimney area | determination |
 | chimneyPassage | 2023 ORSC | Chimney passageway review | determination |
 | chimneyCleanout | 2023 ORSC | Connector height and cleanout | determination |
+| hydronicStaticLoad | 2023 ORSC | Hydronic piping hydrostatic resistance | determination |
+| hydronicDynamicLoad | 2023 ORSC | Hydronic piping hydrodynamic resistance | determination |
+| hydronicBuoyancy | 2023 ORSC | Hydronic piping buoyancy resistance | determination |
+| hydronicLoopStatic | 2023 ORSC | Ground loop hydrostatic resistance | determination |
+| hydronicLoopDynamic | 2023 ORSC | Ground loop hydrodynamic resistance | determination |
+| hydronicLoopBuoyancy | 2023 ORSC | Ground loop buoyancy resistance | determination |
+| hydronicPriorTest | 2023 ORSC | Floor heating pressure test before placement | determination |
+| hydronicPour | 2023 ORSC | Operating pressure during concrete placement | determination |
+| oilStorageQuantity | 2023 ORSC | Indoor fuel oil storage total | determination |
+| oilTankListing | 2023 ORSC | Fuel oil supply tank listing | determination |
+| oilTankLabel | 2023 ORSC | Fuel oil supply tank label | determination |
+| oilTankIndoor | 2023 ORSC | Indoor oil tank product review | determination |
+| oilTankSupports | 2023 ORSC | Indoor fuel tank support construction | determination |
+| oilTankStability | 2023 ORSC | Indoor fuel tank stability | determination |
+| oilTankFoundation | 2023 ORSC | Buried oil tank excavation | determination |
+| residentialHeaterFlood | 2023 ORSC | Water heater and controls flood protection | determination |
+| residentialHeaterInstructions | 2023 ORSC | Water heater installation instructions | determination |
+| residentialHeaterPlumbing | 2023 ORSC | Water heater plumbing and residential review | determination |
+| residentialHeaterAttic | 2023 ORSC | Water heater attic review | determination |
+| residentialHeaterGas | 2023 ORSC | Gas water heater review | determination |
+| residentialHeaterElectric | 2023 ORSC | Domestic electric water heater review | determination |
+| residentialHeaterOil | 2023 ORSC | Oil water heater review | determination |
+| residentialHeaterSolar | 2023 ORSC | Solar thermal water heater review | determination |
+| residentialHeaterSolid | 2023 ORSC | Solid fuel water heater review | determination |
+| residentialHeaterPoolInstructions | 2023 ORSC | Pool and spa heater installation instructions | determination |
+| residentialHeaterPoolOil | 2023 ORSC | Oil pool heater review | determination |
+| residentialHeaterPoolElectric | 2023 ORSC | Electric pool and spa heater review | determination |
+| residentialHeaterHeatPump | 2023 ORSC | Pool and spa heat pump product review | determination |
 | homeOutdoorSupport | 2023 ORSC | Support for independent outdoor ground-supported equipment | determination |
 | homeOutdoorAttachment | 2023 ORSC | Attachment required by the manufacturer | determination |
 | hpwhInstructions | 2025 OMSC | Heat pump water heater drain installation instructions | determination |

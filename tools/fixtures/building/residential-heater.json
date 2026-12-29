@@ -1,0 +1,183 @@
+{
+  "schema": 1,
+  "sha256": "7098aa2ce4b24315ff8730ecfb646ff6adc92bec3b25795a8d3abae472fb5f37",
+  "coverageConfirmed": true,
+  "residentialHeaterReviews": {
+    "0000000000000000000032": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-HEATER-0",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "classificationConfirmed": true,
+      "room": "0000000000000000000023"
+    },
+    "0000000000000000000056": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-HEATER-1",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "classificationConfirmed": true,
+      "room": "0000000000000000000023"
+    },
+    "0000000000000000000080": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-HEATER-2",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "classificationConfirmed": true,
+      "room": "0000000000000000000022"
+    },
+    "0000000000000000000103": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-HEATER-3",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "classificationConfirmed": true,
+      "room": "0000000000000000000022"
+    },
+    "0000000000000000000126": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-HEATER-4",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "classificationConfirmed": true,
+      "room": "0000000000000000000022"
+    },
+    "0000000000000000000150": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-HEATER-5",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "classificationConfirmed": true,
+      "room": "0000000000000000000022"
+    },
+    "0000000000000000000174": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-HEATER-6",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "classificationConfirmed": true,
+      "room": "0000000000000000000022"
+    },
+    "0000000000000000000197": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-HEATER-7",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "classificationConfirmed": true,
+      "room": "0000000000000000000022"
+    },
+    "0000000000000000000220": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-HEATER-8",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "classificationConfirmed": true,
+      "room": "0000000000000000000022"
+    },
+    "0000000000000000000243": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-HEATER-9",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "classificationConfirmed": true,
+      "room": "0000000000000000000022"
+    },
+    "0000000000000000000266": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-HEATER-10",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "classificationConfirmed": true,
+      "room": "0000000000000000000022"
+    },
+    "0000000000000000000283": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-HEATER-11",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "classificationConfirmed": true,
+      "room": "0000000000000000000022"
+    },
+    "0000000000000000000300": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-HEATER-12",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "classificationConfirmed": true,
+      "room": "0000000000000000000022"
+    },
+    "0000000000000000000318": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-HEATER-13",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "classificationConfirmed": true,
+      "room": "0000000000000000000022"
+    },
+    "0000000000000000000336": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-HEATER-14",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "classificationConfirmed": true,
+      "room": "0000000000000000000022"
+    },
+    "0000000000000000000354": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-HEATER-15",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "classificationConfirmed": true,
+      "room": "0000000000000000000022"
+    }
+  }
+}

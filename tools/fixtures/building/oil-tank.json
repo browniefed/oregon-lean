@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "sha256": "495b902fe782a7c552e2717e15220f8a130bc1ea93b38e7c3256fa3ef83c844c",
+  "coverageConfirmed": true,
+  "oilTankReviews": {
+    "0000000000000000000029": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-TANK-0",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "classificationConfirmed": true
+    },
+    "0000000000000000000050": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-TANK-1",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "classificationConfirmed": true
+    },
+    "0000000000000000000071": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-TANK-2",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "classificationConfirmed": true
+    },
+    "0000000000000000000088": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-TANK-3",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "classificationConfirmed": true
+    }
+  }
+}

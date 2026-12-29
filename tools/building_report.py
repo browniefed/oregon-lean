@@ -569,6 +569,34 @@ ADVICE = {
     "chimneyLower": "Have the designer check the largest connector and the combined area and resize the vent system.",
     "chimneyPassage": "Resolve the passageway findings with the responsible reviewer and document the corrected condition.",
     "chimneyCleanout": "Check the entry elevation and cleanout or verify the constrained installation and adjacent capped tee.",
+    "hydronicStaticLoad": "Have the designer check hydrostatic effects through the verified flood elevation.",
+    "hydronicDynamicLoad": "Review flood flow forces and revise the piping restraint design.",
+    "hydronicBuoyancy": "Verify uplift and revise the piping restraint design.",
+    "hydronicLoopStatic": "Verify the ground loop design against the administrator-confirmed flood elevation.",
+    "hydronicLoopDynamic": "Have the engineer review flood flow effects on the loop and revise the design.",
+    "hydronicLoopBuoyancy": "Review buoyancy effects on the loop and revise the anchorage.",
+    "hydronicPriorTest": "Verify the pre-pour test sequence with the inspector and resolve any missed inspection before relying on the installation.",
+    "hydronicPour": "Review the full pour log with the installer and inspect the circuit for damage before acceptance.",
+    "oilStorageQuantity": "Reconcile the indoor inventory and reduce storage or document a conforming space or water heating installation.",
+    "oilTankListing": "Verify the tank identification and select a listed product for the intended use.",
+    "oilTankLabel": "Obtain the required product identification from the listing organization or replace the tank.",
+    "oilTankIndoor": "Resolve the indoor tank product standard with the responsible reviewer.",
+    "oilTankSupports": "Have the designer provide rigid noncombustible support and inspect the installed assembly.",
+    "oilTankStability": "Have the designer address movement and settlement for the loaded tank.",
+    "oilTankFoundation": "Obtain a foundation protection or revised excavation design from the responsible engineer.",
+    "residentialHeaterFlood": "Review heater and control locations with the floodplain administrator and resolve the protection findings.",
+    "residentialHeaterInstructions": "Have the installer reconcile the installation with the applicable instructions.",
+    "residentialHeaterPlumbing": "Resolve the referenced plumbing and residential findings with the responsible reviewers.",
+    "residentialHeaterAttic": "Verify the attic access and service provisions and correct the documented deficiencies.",
+    "residentialHeaterGas": "Resolve the fuel gas review for this heater with the qualified installer.",
+    "residentialHeaterElectric": "Verify the domestic electric product certification and resolve the discrepancy.",
+    "residentialHeaterOil": "Verify the oil heater product certification and resolve the discrepancy.",
+    "residentialHeaterSolar": "Resolve both the solar thermal installation and product findings.",
+    "residentialHeaterSolid": "Verify the solid fuel heater product certification and resolve the discrepancy.",
+    "residentialHeaterPoolInstructions": "Reconcile the installation with the applicable manufacturer instructions.",
+    "residentialHeaterPoolOil": "Verify the oil pool heater certification for this use.",
+    "residentialHeaterPoolElectric": "Verify the electrical heater certification for the intended application.",
+    "residentialHeaterHeatPump": "Provide a compatible heat pump with a verified product standard for this service.",
     "homeOutdoorSupport": "Provide a suitable foundation or pad. Verify grade clearance, support capacity and installation instructions.",
     "homeOutdoorAttachment": "Check the installed model and revision, then correct the support and fastening to match its installation instructions.",
     "hpwhInstructions": "Correct the drain installation against the instructions for the installed water heater.",
@@ -1612,6 +1640,34 @@ ISSUE = {
     "chimneyLower": "The effective passage is undersized for the connector assembly.",
     "chimneyPassage": "The passageway review identified a discrepancy.",
     "chimneyCleanout": "The inspected entry height or cleanout arrangement fails the selected route.",
+    "hydronicStaticLoad": "The piping design review found inadequate hydrostatic resistance.",
+    "hydronicDynamicLoad": "The piping design review found inadequate hydrodynamic resistance.",
+    "hydronicBuoyancy": "The piping design does not adequately resist buoyancy.",
+    "hydronicLoopStatic": "The ground loop lacks adequate hydrostatic resistance.",
+    "hydronicLoopDynamic": "The ground loop lacks adequate hydrodynamic resistance.",
+    "hydronicLoopBuoyancy": "The ground loop design does not adequately resist buoyancy.",
+    "hydronicPriorTest": "The floor circuit lacks a conforming pressure test before concrete placement.",
+    "hydronicPour": "The floor circuit pressure departed from the proposed operating pressure.",
+    "oilStorageQuantity": "Indoor fuel oil exceeds the ordinary storage limit without a qualifying heating arrangement.",
+    "oilTankListing": "The supply tank lacks a qualifying listing.",
+    "oilTankLabel": "The supply tank lacks a qualifying label.",
+    "oilTankIndoor": "The indoor tank product review identified a discrepancy.",
+    "oilTankSupports": "The tank supports lack rigidity or noncombustible construction.",
+    "oilTankStability": "The tank support arrangement permits settlement or shifting.",
+    "oilTankFoundation": "The excavation threatens an existing foundation.",
+    "residentialHeaterFlood": "The heater or its controls lack verified flood protection.",
+    "residentialHeaterInstructions": "The installation conflicts with the water heater instructions.",
+    "residentialHeaterPlumbing": "The plumbing or residential review identified a discrepancy.",
+    "residentialHeaterAttic": "The attic installation review identified a discrepancy.",
+    "residentialHeaterGas": "The gas installation review identified a discrepancy.",
+    "residentialHeaterElectric": "The domestic electric heater failed the product review.",
+    "residentialHeaterOil": "The oil water heater failed the product review.",
+    "residentialHeaterSolar": "The solar installation or product has a review discrepancy.",
+    "residentialHeaterSolid": "The solid fuel water heater failed the product review.",
+    "residentialHeaterPoolInstructions": "The installation conflicts with the pool or spa heater instructions.",
+    "residentialHeaterPoolOil": "The oil pool heater failed the product review.",
+    "residentialHeaterPoolElectric": "The electric pool or spa heater failed the product review.",
+    "residentialHeaterHeatPump": "The heat pump equipment failed both product review routes.",
     "homeOutdoorSupport": "The inspected outdoor equipment lacks a supporting foundation or pad.",
     "homeOutdoorAttachment": "The inspected installation lacks the required support or fastening.",
     "hpwhInstructions": "The general condensate installation differs from the reviewed instructions.",
@@ -3272,6 +3328,18 @@ def explain(finding, item, sources, facts):
     elif "chimney" in spec:
         result["why"] = finding["reason"]
         result.update(spec["chimney"])
+    elif "hydronic" in spec:
+        result["why"] = finding["reason"]
+        result.update(spec["hydronic"])
+    elif "oilStorage" in spec:
+        result["why"] = finding["reason"]
+        result.update(spec["oilStorage"])
+    elif "oilTank" in spec:
+        result["why"] = finding["reason"]
+        result.update(spec["oilTank"])
+    elif "residentialHeater" in spec:
+        result["why"] = finding["reason"]
+        result.update(spec["residentialHeater"])
     elif rule in ("homeOutdoorSupport", "homeOutdoorAttachment"):
         result["why"] = finding["reason"]
     elif rule in (

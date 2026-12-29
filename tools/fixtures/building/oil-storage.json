@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "sha256": "b6a09f08951af9ce38365a2a92fa3f4d6741a51a4aa7ad285d5b2b3856b01941",
+  "coverageConfirmed": true,
+  "oilStorageReviews": {
+    "0000000000000000000021": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-STORAGE-0",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "tanks": [
+        "0000000000000000000029",
+        "0000000000000000000042"
+      ],
+      "tanksConfirmed": true
+    }
+  }
+}

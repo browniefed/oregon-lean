@@ -1162,3 +1162,23 @@ area measurement and the project unit basis. The two entry thresholds
 use the published US and SI values independently. Review M1801.3.2 and
 Chapter 10 in the integrated book. No reconstruction or replacement is
 certified by the existing-condition survey.
+
+### Residential heating sources
+
+The [2023 Oregon marked summary, pages 177–179](https://www.oregon.gov/bcd/codes-stand/Documents/23orsc-summaryofamendments.pdf#page=177)
+supports these [reviewed installations](README.md#residential-water-heating-hydronic-piping-and-fuel-oil).
+
+- Page 177 covers M2001.4, M2005.1 and M2006.1. The flood check covers
+  water heaters and controls. The deleted boiler language and deleted
+  portable spa standard supply no tests. Confirm jurisdiction and obtain
+  the separate plumbing, product, flood and cross-chapter determinations.
+- Page 178 separates the hydronic and ground loop flood provisions
+  (M2101.29.1 and M2105.22.1). Review R322 requirements independently.
+  M2103.5 relies on a separate M2103.4 test record. The pour comparison
+  assumes no additional tolerance beyond the reported uncertainty.
+- Page 179 supports M2201.1 through M2201.3. The indoor survey uses a
+  building total and distinguishes 2498 L from exactly 660 US gallons.
+  Confirm that interpretation and unit basis for the project. NFPA 31
+  conformity remains an external finding. Outdoor installations and the
+  deleted underground product, separation, cover and corrosion provisions
+  are outside these checks.

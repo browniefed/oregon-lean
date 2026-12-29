@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "sha256": "3e8e7b025aefefaf69c11d0eb528259b5f4723ac720450781f8c1abdcb4083a4",
+  "coverageConfirmed": true,
+  "hydronicReviews": {
+    "0000000000000000000029": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-PIPE-0",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "system": "0000000000000000000031",
+      "systemConfirmed": true
+    },
+    "0000000000000000000049": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-PIPE-1",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "system": "0000000000000000000051",
+      "systemConfirmed": true
+    },
+    "0000000000000000000069": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-PIPE-2",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "system": "0000000000000000000071",
+      "systemConfirmed": true
+    },
+    "0000000000000000000089": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-PIPE-3",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "system": "0000000000000000000091",
+      "systemConfirmed": true
+    },
+    "0000000000000000000109": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-PIPE-4",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "system": "0000000000000000000111",
+      "systemConfirmed": true
+    },
+    "0000000000000000000139": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-PIPE-5",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "system": "0000000000000000000141",
+      "systemConfirmed": true
+    },
+    "0000000000000000000169": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-PIPE-6",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "system": "0000000000000000000171",
+      "systemConfirmed": true
+    }
+  }
+}

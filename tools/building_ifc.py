@@ -5606,6 +5606,142 @@ INSPECTION_PROFILES = {
             ),
         ),
     ],
+    "hydronic": [
+        (
+            (
+                "IfcPipeSegment",
+            ),
+            "OregonHydronic",
+            (
+                "hydronicStaticLoad",
+                "hydronicDynamicLoad",
+                "hydronicBuoyancy",
+                "hydronicLoopStatic",
+                "hydronicLoopDynamic",
+                "hydronicLoopBuoyancy",
+                "hydronicPriorTest",
+                "hydronicPour",
+            ),
+            (
+                "OtherException",
+                "AdministratorHazard",
+                "FloodElevationVerified",
+                "StaticResistance",
+                "DynamicResistance",
+                "BuoyancyResistance",
+                "EmbeddedInConcrete",
+                "TestBeforePour",
+                "TestConforming",
+                "FullPourLog",
+            ),
+            (),
+            (
+                "OperatingPa",
+                "MinimumPa",
+                "MaximumPa",
+            ),
+        ),
+    ],
+    "oilStorage": [
+        (
+            (
+                "IfcBuilding",
+            ),
+            "OregonOilStorage",
+            (
+                "oilStorageQuantity",
+            ),
+            (
+                "OtherException",
+                "SpaceOrWaterHeatingOnly",
+                "Nfpa31Conforming",
+            ),
+            (
+                "Basis",
+            ),
+            (),
+        ),
+    ],
+    "oilTank": [
+        (
+            (
+                "IfcTank",
+            ),
+            "OregonOilTank",
+            (
+                "oilTankListing",
+                "oilTankLabel",
+                "oilTankIndoor",
+                "oilTankSupports",
+                "oilTankStability",
+                "oilTankFoundation",
+            ),
+            (
+                "RegulatedTank",
+                "OtherException",
+                "Listed",
+                "Labeled",
+                "Ul80Conforming",
+                "Rigid",
+                "Noncombustible",
+                "SettlementPrevented",
+                "ShiftingPrevented",
+                "FoundationsProtected",
+            ),
+            (),
+            (),
+        ),
+    ],
+    "residentialHeater": [
+        (
+            (
+                "IfcUnitaryEquipment",
+            ),
+            "OregonResidentialHeater",
+            (
+                "residentialHeaterFlood",
+                "residentialHeaterInstructions",
+                "residentialHeaterPlumbing",
+                "residentialHeaterAttic",
+                "residentialHeaterGas",
+                "residentialHeaterElectric",
+                "residentialHeaterOil",
+                "residentialHeaterSolar",
+                "residentialHeaterSolid",
+                "residentialHeaterPoolInstructions",
+                "residentialHeaterPoolOil",
+                "residentialHeaterPoolElectric",
+                "residentialHeaterHeatPump",
+            ),
+            (
+                "OtherException",
+                "StateBoilerJurisdiction",
+                "PortableResidentialSpa",
+                "FloodHazard",
+                "HeaterFloodCompliant",
+                "ControlsFloodCompliant",
+                "InstructionsFollowed",
+                "PlumbingCompliant",
+                "OtherOrscCompliant",
+                "AtticCompliant",
+                "Chapter24Compliant",
+                "Domestic",
+                "Ul174",
+                "Ul732",
+                "Chapter23Compliant",
+                "Srcc300",
+                "Ul2523",
+                "Ul726",
+                "Ul1261",
+                "Ul1995",
+                "Csa236",
+            ),
+            (
+                "Fuel",
+            ),
+            (),
+        ),
+    ],
     "outdoorSupport": [
         (
             ("IfcCondenser", "IfcUnitaryEquipment", "IfcChiller"),
@@ -7031,6 +7167,30 @@ def profile_records(entries, products, confirmed, key, surveyed_boxes=None):
                     from return_air_ifc import return_air
 
                 record.update(return_air(product, a, trace))
+            if key == "hydronic":
+                if __package__:
+                    from .hydronic_ifc import hydronic
+                else:
+                    from hydronic_ifc import hydronic
+
+                record.update(hydronic(product, a, trace))
+            if key == "oilStorage":
+                if __package__:
+                    from .oil_storage_ifc import oil_storage
+                else:
+                    from oil_storage_ifc import oil_storage
+
+                record.update(oil_storage(product, a, trace))
+            if key in ("oilTank", "residentialHeater"):
+                if __package__:
+                    from .residential_plant_ifc import heater, oil_tank
+                else:
+                    from residential_plant_ifc import heater, oil_tank
+
+                if key == "oilTank":
+                    record.update(oil_tank(product, a))
+                else:
+                    record.update(heater(product, a, trace))
             if key == "commonVent":
                 if __package__:
                     from .common_vent_ifc import common_vent

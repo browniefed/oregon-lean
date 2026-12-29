@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 1049 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 1077 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and [IFC examples for each registered check](#ifc-examples-by-rule). | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -198,8 +198,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-185 stored models with 198 manifests and 120 generated models. Each of the
-1049 rules reaches at least one `conditionMet` or `conditionFailed`
+191 stored models with 204 manifests and 120 generated models. Each of the
+1077 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad`, `liftPowerOpening`, `accessAffected`,
 `accessElevatorRequired` and `osscAssemblyPrimary`. For these triggers,
@@ -6720,3 +6720,43 @@ entry. Also run CommonVent for the connection checks.
   of the measured height. Retain the separate M1801.3.2 assessment under
   the inspection reference. Omit PassageReviewedConforming if unavailable.
   Mixed routes or alternative approvals require review.
+
+### Residential water heating, hydronic piping and fuel oil
+
+These 2023 ORSC checks use reviewed IFC4 occurrences. Supply the project
+edition, scope, exception review and inventory confirmations for each
+manifest entry. Each property set must have its own matching RecordRef.
+The [source notes](SOURCES.md#residential-heating-sources) describe the
+scope of the underlying amendments.
+
+- [Heaters](../../tools/fixtures/building/residential-heater.json) use
+  IfcUnitaryEquipment USERDEFINED with WaterHeater, PoolHeater or SpaHeater
+  as ObjectType. Confirm classification and name the directly containing
+  IfcSpace in `room`. Attic and NonAtticRoom are explicit room roles.
+  OregonResidentialHeater supplies the heating method and applicable
+  product and installation reviews. Omit unrelated standards. Resolve
+  state boiler jurisdiction before using the results. A portable spa
+  or unclear heat pump classification needs separate review.
+- [Pipes](../../tools/fixtures/building/hydronic.json) use an IfcPipeSegment
+  assigned to one confirmed IfcDistributionSystem. Hydronic and FloorHeating
+  use HEATING. GroundSourceLoop uses USERDEFINED. OregonHydronic carries
+  the administrator's finding, design flood elevation review and resistance
+  determinations. For embedded floor heat, supply the prior test review
+  separately from the complete pour log. Record the proposed operating
+  pressure, minimum and maximum in Pa, each with an absolute error bound.
+  Only confirmed equality throughout the pour meets this pressure check.
+- [Individual tanks](../../tools/fixtures/building/oil-tank.json) use
+  IfcTank STORAGE with IndoorFuelOil or UndergroundFuelOil. Confirm the
+  classification and document listing, labeling and the relevant support,
+  product or excavation review in OregonOilTank.
+- [Building inventory](../../tools/fixtures/building/oil-storage.json)
+  uses OregonOilStorage on the only IfcBuilding. Confirm and list every
+  directly contained indoor fuel oil tank. Each OregonOilQuantity reports
+  StoredMl and StoredMlError for the same survey. The adapter adds actual
+  stored volumes and absolute errors. Unresolved storage tanks block the
+  survey. Separate models for [excess](../../tools/fixtures/building/oil-storage-over.json)
+  and [uncertain volume](../../tools/fixtures/building/oil-storage-uncertain.json)
+  show how findings differ. Use SI for the printed litre limit or US for
+  the gallon limit. Above it, confirm exclusive space or water heating
+  use and provide an independent NFPA 31 determination. Refer mixed or
+  alternative arrangements for review.
