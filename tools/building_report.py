@@ -706,6 +706,17 @@ ADVICE = {
     "gasPipePressure": "Reconcile the service record and material selection with the responsible designer.",
     "gasPipeSupports": "Have the designer verify the support selection and capacity for this pipe.",
     "gasPipeVibration": "Obtain a corrected support layout and verify vibration control with the reviewer.",
+    "garageApplianceAnchorage": "Have the installer reconcile the fastening detail and approval with the reviewer.",
+    "garageApplianceMechanicalIgnition": "Confirm the applicable exception or have the installer revise the ignition source elevation.",
+    "garageApplianceBarrier": "Verify vehicle paths and obtain an approved protection design for this location.",
+    "garageApplianceDesignedVentilation": "Reconcile the approved design and documented air provision with the mechanical reviewer.",
+    "garageApplianceListing": "Verify product listing and labeling for this application or document the alternative approval and evaluation.",
+    "garageApplianceTrussDesign": "Refer the alteration to the structural designer and obtain approval of the nonprescriptive design.",
+    "garageApplianceTrussCapacity": "Have the structural designer verify capacity for the revised load.",
+    "garageApplianceWood": "Obtain the applicable manufacturer recommendation or a design addressing the specific alteration.",
+    "garageApplianceDesignedAir": "Review the approved method and documented combustion, ventilation and dilution air with the designer.",
+    "garageApplianceGasIgnition": "Verify the fuel gas exception and revised ignition elevation with the installer.",
+    "garageApplianceClearance": "Review the measured appliance height and vehicle impact protection options with the building official.",
     "homeOutdoorSupport": "Provide a suitable foundation or pad. Verify grade clearance, support capacity and installation instructions.",
     "homeOutdoorAttachment": "Check the installed model and revision, then correct the support and fastening to match its installation instructions.",
     "hpwhInstructions": "Correct the drain installation against the instructions for the installed water heater.",
@@ -1886,6 +1897,17 @@ ISSUE = {
     "gasPipePressure": "The operating pressure interval exceeds the applicable plastic pipe limit.",
     "gasPipeSupports": "The reviewed supports failed a suitability, strength or quality check.",
     "gasPipeVibration": "The support spacing review identifies excessive vibration.",
+    "garageApplianceAnchorage": "The appliance fastening lacks the required approval.",
+    "garageApplianceMechanicalIgnition": "The lowest reviewed ignition source falls below the mechanical minimum.",
+    "garageApplianceBarrier": "The exposed appliance lacks an approved barrier.",
+    "garageApplianceDesignedVentilation": "The special ventilation review found a design or air supply deficiency.",
+    "garageApplianceListing": "The product record fails the listing or alternative approval check.",
+    "garageApplianceTrussDesign": "The reviewed alteration lacks design approval.",
+    "garageApplianceTrussCapacity": "The reviewed truss has no verified capacity for the added load.",
+    "garageApplianceWood": "Neither the manufacturer nor the design supports the modification.",
+    "garageApplianceDesignedAir": "The combustion air review found a method or supply deficiency.",
+    "garageApplianceGasIgnition": "The reviewed ignition source falls below the fuel gas minimum.",
+    "garageApplianceClearance": "The unprotected appliance has insufficient clearance above the floor.",
     "homeOutdoorSupport": "The inspected outdoor equipment lacks a supporting foundation or pad.",
     "homeOutdoorAttachment": "The inspected installation lacks the required support or fastening.",
     "hpwhInstructions": "The general condensate installation differs from the reviewed instructions.",
@@ -2473,6 +2495,12 @@ def header(finding, item, sources):
         "outsideCheck": spec["excluded"],
         "source": sources[rule],
     }
+    if rule == "garageApplianceAnchorage" and "garageAppliance" in spec:
+        result["relatedCitation"] = "Oregon BCD interpretation 25-02, answer 1"
+        result["relatedSource"] = (
+            "https://www.oregon.gov/bcd/codes-stand/Documents/"
+            "interp-25-02-outdoor-mech-equip.pdf#page=1"
+        )
     if rule == "pvRoofFraming" and "pvRoof" in spec:
         result["relatedCitation"] = "R324.4.1 Exception 1.3, 2023 ORSC issued errata"
         result["relatedSource"] = (
@@ -3594,6 +3622,9 @@ def explain(finding, item, sources, facts):
     elif "gasPipe" in spec:
         result["why"] = finding["reason"]
         result.update(spec["gasPipe"])
+    elif "garageAppliance" in spec:
+        result["why"] = finding["reason"]
+        result.update(spec["garageAppliance"])
     elif rule in ("homeOutdoorSupport", "homeOutdoorAttachment"):
         result["why"] = finding["reason"]
     elif rule in (

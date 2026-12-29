@@ -1313,3 +1313,25 @@ Confirm them against the applicable integrated edition before clearing the
 exception and scope gates. The [LP delivery boundary](#residential-lp-regulator-sources)
 applies to these records. Verify actual electrical bonding, installation
 approvals, sizing design, listings, inspection and maintenance independently.
+
+## Residential garage heating equipment
+
+Use the [2023 residential summary, pages 164–165](https://www.oregon.gov/bcd/codes-stand/Documents/23orsc-summaryofamendments.pdf#page=164)
+for the M1307 provisions and the illustrative vehicle paths. The figure
+alone cannot establish exposure, protection or approval. Confirm the
+anchorage boundary in [BCD interpretation 25-02](https://www.oregon.gov/bcd/codes-stand/Documents/interp-25-02-outdoor-mech-equip.pdf).
+Review independent outdoor installations under the separate support checks.
+Water heater strapping and its plumbing references need separate review.
+
+[Pages 181–183](https://www.oregon.gov/bcd/codes-stand/Documents/23orsc-summaryofamendments.pdf#page=181)
+cover Chapter 24 scope, product acceptance, truss and engineered wood
+modifications, designed combustion air and G2408 garage conditions.
+Check [interpretation 94-05](https://www.oregon.gov/bcd/codes-stand/Documents/interp-94-05-productapprovals.pdf)
+and the actual R104.11 decision for alternate approvals.
+
+The mechanical ignition check includes a nonliving space with a direct
+opening to a private garage. Oregon deleted that extension from the fuel
+gas paragraph. Resolve chapter selection and any conflict independently.
+Both provisions retain exception language omitted from the summary.
+Verify the integrated edition before clearing these gates. The impact
+exception to G2408.3 applies only to the appliance clearance check.

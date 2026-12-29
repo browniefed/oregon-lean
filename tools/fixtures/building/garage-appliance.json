@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "sha256": "3018b83ed43909941486dad3fa4a3ebd274dde4fe89bea58c4ca2100cb8b2af5",
+  "coverageConfirmed": true,
+  "garageApplianceReviews": {
+    "0000000000000000000029": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-GARAGE-0",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "group": "0000000000000000000047",
+      "floor": "0000000000000000000037",
+      "ignition": "0000000000000000000045",
+      "surveyConfirmed": true,
+      "positionErrorUm": 10
+    },
+    "0000000000000000000094": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-GARAGE-1",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "group": "0000000000000000000112",
+      "floor": "0000000000000000000102",
+      "ignition": "0000000000000000000110",
+      "surveyConfirmed": true,
+      "positionErrorUm": 10
+    },
+    "0000000000000000000159": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-GARAGE-2",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "group": "0000000000000000000177",
+      "floor": "0000000000000000000167",
+      "ignition": "0000000000000000000175",
+      "surveyConfirmed": true,
+      "positionErrorUm": 10
+    },
+    "0000000000000000000224": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-GARAGE-3",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "group": "0000000000000000000242",
+      "floor": "0000000000000000000232",
+      "ignition": "0000000000000000000240",
+      "surveyConfirmed": true,
+      "positionErrorUm": 10
+    },
+    "0000000000000000000289": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-GARAGE-4",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "group": "0000000000000000000307",
+      "floor": "0000000000000000000297",
+      "ignition": "0000000000000000000305",
+      "surveyConfirmed": true,
+      "positionErrorUm": 10
+    }
+  }
+}

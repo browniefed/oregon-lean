@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 1186 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 1197 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and [IFC examples for each registered check](#ifc-examples-by-rule). | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -198,8 +198,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-199 stored models with 212 manifests and 120 generated models. Each of the
-1186 rules reaches at least one `conditionMet` or `conditionFailed`
+200 stored models with 213 manifests and 120 generated models. Each of the
+1197 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad`, `liftPowerOpening`, `accessAffected`,
 `accessElevatorRequired` and `osscAssemblyPrimary`. For these triggers,
@@ -7001,3 +7001,32 @@ omitting a group member blocks a decision.
   factory insulation and confirmation of joint protection. The cathodic
   route needs the system, an approved program, monitoring and maintenance.
   A finding on reliance on zinc alone leaves these routes to their own check.
+
+### Garage heating appliances
+
+Use the [2023 ORSC source notes](SOURCES.md#residential-garage-heating-equipment)
+and [example survey](../../tools/fixtures/building/garage-appliance.json).
+For each heater, establish MechanicalApplies and GasApplies separately.
+Select Location `privateGarage`, `garage` for another garage,
+`communicatingNonliving` for a nonliving space directly connected to a
+private garage, or `other`. Set MechanicalException and GasException only
+after reviewing the corresponding ignition provisions. Keep ImpactProtected
+separate from the ignition evidence and from the approved barrier review.
+InsideOrMounted records whether the appliance is inside or mounted to
+the regulated structure. Use the US or SI basis for each comparison.
+
+In garageApplianceReviews, name the exclusive GarageAppliance group,
+floor and ignition proxy. Attach OregonGarageAppliance to one untyped
+IfcUnitaryEquipment USERDEFINED GasFurnace or IfcBoiler WATER. The
+IfcSlab FLOOR or BASESLAB top must represent the actual floor. Use an
+IfcBuildingElementProxy USERDEFINED IgnitionSource for the lowest
+reviewed ignition source. Confirm these meanings with surveyConfirmed
+and give the combined relative error on each axis in positionErrorUm.
+
+The reader checks rectangular envelopes and containment with uncertainty.
+Contact with the floor or casing that cannot be resolved requires a
+separate survey. It computes both lower faces relative to the floor.
+The clearance check uses the appliance. Each ignition check uses the
+source. Product labels, approval, structure, ventilation and vehicle
+exposure remain reviewed inputs. Separate service access evidence can
+still be missing on a unit with known heights.

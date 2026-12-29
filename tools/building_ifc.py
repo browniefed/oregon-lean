@@ -6201,6 +6201,69 @@ INSPECTION_PROFILES = {
             ),
         ),
     ],
+    "garageAppliance": [
+        (
+            (
+                "IfcUnitaryEquipment",
+                "IfcBoiler",
+            ),
+            "OregonGarageAppliance",
+            (
+                "garageApplianceAnchorage",
+                "garageApplianceMechanicalIgnition",
+                "garageApplianceBarrier",
+                "garageApplianceDesignedVentilation",
+                "garageApplianceListing",
+                "garageApplianceTrussDesign",
+                "garageApplianceTrussCapacity",
+                "garageApplianceWood",
+                "garageApplianceDesignedAir",
+                "garageApplianceGasIgnition",
+                "garageApplianceClearance",
+            ),
+            (
+                "MechanicalApplies",
+                "GasApplies",
+                "HeatingAppliance",
+                "OtherException",
+                "InsideOrMounted",
+                "FixedDesign",
+                "AnchorageApproved",
+                "HasIgnition",
+                "VaporCapable",
+                "MechanicalException",
+                "GasException",
+                "SubjectToDamage",
+                "ApprovedBarrier",
+                "ImpactProtected",
+                "VentilationAlternative",
+                "VentilationApproved",
+                "VentilationAdequate",
+                "ListedForUse",
+                "LabeledForUse",
+                "AlternativeApproved",
+                "EvaluationApproved",
+                "TrussAltered",
+                "DesignApproved",
+                "AddedLoad",
+                "CapacityVerified",
+                "WoodCut",
+                "ManufacturerAllows",
+                "AlterationDesigned",
+                "DesignedAirSystem",
+                "MethodApproved",
+                "CombustionAdequate",
+                "VentilationAdequateGas",
+                "DilutionAdequate",
+            ),
+            (
+                "Location",
+                "Basis",
+            ),
+            (
+            ),
+        ),
+    ],
     "outdoorSupport": [
         (
             ("IfcCondenser", "IfcUnitaryEquipment", "IfcChiller"),
@@ -7674,6 +7737,15 @@ def profile_records(entries, products, confirmed, key, surveyed_boxes=None):
                 survey = gas_pipe(product, a, trace)
                 require(bool(survey), "verify the pipe material and complete building and slab survey")
                 record.update(survey)
+            if key == "garageAppliance":
+                if __package__:
+                    from .garage_appliance_ifc import garage_appliance
+                else:
+                    from garage_appliance_ifc import garage_appliance
+
+                heights = garage_appliance(product, a, trace)
+                require(bool(heights), "resolve the garage floor, appliance and ignition source survey")
+                record.update(heights)
             if key == "solarReady":
                 if __package__:
                     from .solar_ready_ifc import solar_ready

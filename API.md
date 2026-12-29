@@ -1413,6 +1413,17 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | gasPipePressure | 2023 ORSC | Plastic pipe operating pressure for the reviewed fuel | determination |
 | gasPipeSupports | 2023 ORSC | Support selection and capacity | determination |
 | gasPipeVibration | 2023 ORSC | Support spacing and vibration control | determination |
+| garageApplianceAnchorage | 2023 ORSC | Fixed heating appliance anchorage | determination |
+| garageApplianceMechanicalIgnition | 2023 ORSC | Mechanical garage ignition elevation | determination |
+| garageApplianceBarrier | 2023 ORSC | Vehicle damage protection | determination |
+| garageApplianceDesignedVentilation | 2023 ORSC | Special ventilation and dilution design | determination |
+| garageApplianceListing | 2023 ORSC | Fuel gas appliance approval for the intended use | determination |
+| garageApplianceTrussDesign | 2023 ORSC | Truss alteration approval | determination |
+| garageApplianceTrussCapacity | 2023 ORSC | Added appliance load on trusses | determination |
+| garageApplianceWood | 2023 ORSC | Engineered wood modifications for gas appliances | determination |
+| garageApplianceDesignedAir | 2023 ORSC | Designed combustion air supply | determination |
+| garageApplianceGasIgnition | 2023 ORSC | Fuel gas garage ignition elevation | determination |
+| garageApplianceClearance | 2023 ORSC | Private garage appliance clearance | determination |
 | homeOutdoorSupport | 2023 ORSC | Support for independent outdoor ground-supported equipment | determination |
 | homeOutdoorAttachment | 2023 ORSC | Attachment required by the manufacturer | determination |
 | hpwhInstructions | 2025 OMSC | Heat pump water heater drain installation instructions | determination |
