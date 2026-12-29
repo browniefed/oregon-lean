@@ -271,6 +271,7 @@ ADVICE = {
     "simpleSystemInterlock": "Interlock the thermostats that control equipment serving the same zone.",
     "simpleSystemSupplemental": "Block unnecessary backup operation during steady demand and recovery and verify defrost behavior.",
     "simpleSystemOutdoor": "Restrict auxiliary heat to the last stage below the outdoor cutoff.",
+    "worksheetLightInterior": "Reduce total fixture input power below the allowed density or verify another method.",
     "homeOutdoorSupport": "Provide a suitable foundation or pad. Verify grade clearance, support capacity and installation instructions.",
     "homeOutdoorAttachment": "Check the installed model and revision, then correct the support and fastening to match its installation instructions.",
     "hpwhInstructions": "Correct the drain installation against the instructions for the installed water heater.",
@@ -1016,6 +1017,7 @@ ISSUE = {
     "simpleSystemInterlock": "The separate thermostats lack an interlock.",
     "simpleSystemSupplemental": "The heat pump can energize unnecessary backup heat.",
     "simpleSystemOutdoor": "The auxiliary heat staging or outdoor lockout is inadequate.",
+    "worksheetLightInterior": "The proposed interior lighting power reaches or exceeds the worksheet limit.",
     "homeOutdoorSupport": "The inspected outdoor equipment lacks a supporting foundation or pad.",
     "homeOutdoorAttachment": "The inspected installation lacks the required support or fastening.",
     "hpwhInstructions": "The general condensate installation differs from the reviewed instructions.",
@@ -2504,6 +2506,9 @@ def explain(finding, item, sources, facts):
     elif "simpleHvac" in spec:
         result["why"] = finding["reason"]
         result.update(spec["simpleHvac"])
+    elif "simpleLighting" in spec:
+        result["why"] = finding["reason"]
+        result.update(spec["simpleLighting"])
     elif rule in ("homeOutdoorSupport", "homeOutdoorAttachment"):
         result["why"] = finding["reason"]
     elif rule in (

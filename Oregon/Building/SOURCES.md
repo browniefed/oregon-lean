@@ -708,3 +708,9 @@ sequence against both referenced control provisions, separate residential
 and guest-room cases, check heat pump exclusions and coordinate the
 [Oregon HVAC amendment checks](EnergyHVAC.lean). The checklist cannot
 establish the correctness of manufacturer data or control programming.
+
+[Part I of the BCD lighting worksheet](https://www.oregon.gov/bcd/codes-stand/Documents/oeesc-simple-building-lighting.pdf#page=1)
+uses a strict interior density comparison. Equality fails that particular
+worksheet condition. Keep garage, exterior and interior calculations
+separate. Confirm method eligibility, all control requirements, applicable
+alteration provisions and credits before relying on the worksheet.

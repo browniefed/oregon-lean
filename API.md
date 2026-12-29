@@ -898,6 +898,7 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | simpleSystemInterlock | 2025 OEESC | Separate heating and cooling control interlock | determination |
 | simpleSystemSupplemental | 2025 OEESC | Heat pump auxiliary lockout | determination |
 | simpleSystemOutdoor | 2025 OEESC | Auxiliary stage and outdoor thermostat | determination |
+| worksheetLightInterior | 2025 OEESC | Single-use building interior lighting power density | determination |
 | homeOutdoorSupport | 2023 ORSC | Support for independent outdoor ground-supported equipment | determination |
 | homeOutdoorAttachment | 2023 ORSC | Attachment required by the manufacturer | determination |
 | hpwhInstructions | 2025 OMSC | Heat pump water heater drain installation instructions | determination |

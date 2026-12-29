@@ -3972,6 +3972,26 @@ INSPECTION_PROFILES = {
             ),
         ),
     ],
+    "simpleLighting": [
+        (
+            (
+                "IfcBuilding",
+            ),
+            "OregonSimpleLighting",
+            (
+                "worksheetLightInterior",
+            ),
+            (
+                "NewBuilding",
+                "MethodConfirmed",
+                "AlternateOrException",
+            ),
+            (
+                "UseClass",
+            ),
+            (),
+        ),
+    ],
     "outdoorSupport": [
         (
             ("IfcCondenser", "IfcUnitaryEquipment", "IfcChiller"),
@@ -5125,6 +5145,17 @@ def profile_records(entries, products, confirmed, key):
                     from simple_hvac_ifc import simple_hvac
 
                 record.update(simple_hvac(product, a, trace))
+            if key == "simpleLighting":
+                if __package__:
+                    from .simple_lighting_ifc import simple_lighting
+                else:
+                    from simple_lighting_ifc import simple_lighting
+
+                record.update(simple_lighting(product, a, trace))
+                for flag in (
+                    "singleInteriorUseConfirmed", "noGarageOrExteriorConfirmed", "areaBasisConfirmed"
+                ):
+                    record[flag] = a[flag]
             if key == "wiringSupport":
                 if __package__:
                     from .wiring_support_ifc import supports

@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "sha256": "b0a111a1d39778d6e411dec30b1f53eb20791c82acfc280cc77cea08712bc985",
+  "coverageConfirmed": true,
+  "simpleLightingReviews": {
+    "0000000000000000000021": {
+      "edition": "2025 OEESC",
+      "recordRef": "PRIVATE-BUILDING-21",
+      "source": "PRIVATE-SURVEY",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "areaBasisConfirmed": true,
+      "areaErrorMilliFt2": 4,
+      "singleInteriorUseConfirmed": true,
+      "noGarageOrExteriorConfirmed": true,
+      "fixturesConfirmed": true,
+      "fixtures": [
+        "0000000000000000000036",
+        "0000000000000000000040"
+      ],
+      "inputErrorMilliW": 7
+    }
+  }
+}
