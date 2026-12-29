@@ -10207,6 +10207,8 @@ def extract(path, assertions):
         or fire
         or grades
         or rooms
+        or assertions.get("toiletGeometry")
+        or assertions.get("rooftopGeometry")
         or assertions.get("roomAccessories")
         or assertions.get("adaFacilities")
         or assertions.get("adaRamps")
@@ -10461,6 +10463,49 @@ def extract(path, assertions):
         assertions.get("roomAccessories", {}), by_id, boxes, confirmed
     )
     facts.extend(accessories)
+    toilet_details, rooftop_details = {}, {}
+    if "toiletGeometry" in assertions:
+        require(
+            isinstance(assertions["toiletGeometry"], dict)
+            and isinstance(assertions.get("accessibleToiletReviews", {}), dict),
+            "key toiletGeometry and accessibleToiletReviews by GlobalId",
+        )
+    if assertions.get("toiletGeometry"):
+        if __package__:
+            from .toilet_geometry_ifc import measure as measure_toilets
+        else:
+            from toilet_geometry_ifc import measure as measure_toilets
+        require(
+            not set(assertions["toiletGeometry"]).intersection(
+                assertions.get("accessibleToiletReviews", {})
+            ),
+            "choose one source of toilet measurements per fixture",
+        )
+        toilet_facts, toilet_details = measure_toilets(
+            assertions["toiletGeometry"], by_id, boxes, surveyed
+        )
+        facts.extend(toilet_facts)
+    if "rooftopGeometry" in assertions:
+        require(
+            isinstance(assertions["rooftopGeometry"], dict)
+            and isinstance(assertions.get("rooftopReplacementReviews", {}), dict),
+            "key rooftopGeometry and rooftopReplacementReviews by GlobalId",
+        )
+    if assertions.get("rooftopGeometry"):
+        if __package__:
+            from .rooftop_geometry_ifc import measure as measure_rooftop
+        else:
+            from rooftop_geometry_ifc import measure as measure_rooftop
+        require(
+            not set(assertions["rooftopGeometry"]).intersection(
+                assertions.get("rooftopReplacementReviews", {})
+            ),
+            "choose one source of rooftop replacement measurements per unit",
+        )
+        rooftop_facts, rooftop_details = measure_rooftop(
+            assertions["rooftopGeometry"], by_id, boxes, project, confirmed
+        )
+        facts.extend(rooftop_facts)
     record_facts, profile_details = inspection_profiles(assertions, by_id, confirmed)
     facts.extend(record_facts)
     power_facts, power_details = lift_power_reviews(
@@ -10741,6 +10786,8 @@ def extract(path, assertions):
         "elevatorPits": pit_guard_details,
         "alterationWindowReviews": window_details,
         "roomAccessories": accessory_details,
+        "toiletGeometry": toilet_details,
+        "rooftopGeometry": rooftop_details,
         **profile_details,
         "liftPowerReviews": power_details,
         "liftDisconnects": lift_details,

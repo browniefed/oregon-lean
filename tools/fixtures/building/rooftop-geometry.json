@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "sha256": "b406a6f32077c750d5cc88e7ec48e9dcf22704a0776c3d8cccf6e00fe9d66943",
+  "coverageConfirmed": true,
+  "rooftopGeometry": {
+    "0000000000000000000200": {
+      "existing": "0000000000000000000100",
+      "source": "PRIVATE-PAIR-200",
+      "edition": "2025 OSSC",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "inventoryConfirmed": true,
+      "rolesConfirmed": true,
+      "axesConfirmed": true,
+      "comparableSpecsConfirmed": true,
+      "dimensionErrorUm": 254,
+      "weightErrorGrams": 1
+    },
+    "0000000000000000000400": {
+      "existing": "0000000000000000000300",
+      "source": "PRIVATE-PAIR-400",
+      "edition": "2025 OSSC",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "inventoryConfirmed": true,
+      "rolesConfirmed": true,
+      "axesConfirmed": true,
+      "comparableSpecsConfirmed": true,
+      "dimensionErrorUm": 0,
+      "weightErrorGrams": 0
+    }
+  }
+}

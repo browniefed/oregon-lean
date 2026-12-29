@@ -149,7 +149,7 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-86 stored models with 97 manifests and 117 generated models. Each of the
+88 stored models with 99 manifests and 117 generated models. Each of the
 462 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad` and `liftPowerOpening`. For those two,
@@ -700,6 +700,25 @@ roof capacity. A same-size curb replacement goes to review.
 Use the `buildingInventory` prefix `BCD interpretation ` to find these and
 the water heater decisions by agency record, document hash and page.
 
+#### Comparing existing and proposed IFC units
+
+The [paired unit example](../../tools/fixtures/building/rooftop-geometry.ifc)
+and [manifest](../../tools/fixtures/building/rooftop-geometry.json) derive
+`rtuDimensions` and `rtuWeight` directly. Key `rooftopGeometry` by the new
+unit and supply the existing unit's GlobalId. Confirm roles, inventory,
+comparable manufacturer specifications and comparison axes. The reader
+checks occurrence status and reads `GrossWeight` from
+`Qto_UnitaryEquipmentBaseQuantities` in grams or kilograms. Both rectangular
+bodies are measured in the existing unit's frame with local X as length.
+Provide `dimensionErrorUm` and `weightErrorGrams` per measurement.
+Conversion includes rounding in each error interval.
+
+Keep the comparison file separate from service clearance studies. An
+existing and a proposed unit in one model do not represent simultaneous
+physical obstructions. Do not supply a second replacement review for the
+same new unit. Position, curb reuse, structural changes and documentation
+still need separate evidence.
+
 ### Heat pump water heater condensate
 
 [Oregon BCD interpretation 23-02](https://www.oregon.gov/bcd/codes-stand/Documents/interp-23-02-heatpumpwaterheater.pdf)
@@ -749,6 +768,21 @@ runs forward from the fixture front to the dispenser centerline.
 Check adult wheelchair use and any exceptions before relying on a result.
 Document §§309 and 609 inspections independently. This survey excludes
 compartment geometry, children’s layouts and ambulatory arrangements.
+
+#### Measuring a toilet assembly
+
+Use [the toilet model](../../tools/fixtures/building/toilet-geometry.ifc)
+and [geometry manifest](../../tools/fixtures/building/toilet-geometry.json)
+for direct location, seat and straight grab bar measurements. Key
+`toiletGeometry` by the toilet pan. Confirm its front and side axes,
+centerline, seat reference, absolute measurement error and complete survey.
+Nominate distinct rear and side walls, floor, seat and grab bars. Record a
+missing bar as absent only when verified. The reader uses cardinal solids,
+with no inference of a seat top or a centerline from an arbitrary mesh.
+Review operation, approach, grab bar suitability and any exceptions
+separately. Use a single evidence source per fixture. The geometry reader
+does not establish the whole clearance footprint, control location or
+dispenser compliance.
 
 ### Accessible lavatories and sinks
 

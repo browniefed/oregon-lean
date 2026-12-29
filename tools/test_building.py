@@ -8664,6 +8664,18 @@ class IFC(unittest.TestCase):
             cases.append((facts[0], state))
         self.assertEqual(statuses([f for f, _ in cases]), [s for _, s in cases])
 
+    def test_conflicting_surveys(self):
+        for name, profile, survey in [
+            ("toilet-geometry", "toiletGeometry", "accessibleToiletReviews"),
+            ("rooftop-geometry", "rooftopGeometry", "rooftopReplacementReviews"),
+        ]:
+            path = DATA / (name + ".ifc")
+            manifest = json.loads(path.with_suffix(".json").read_text())
+            guid = next(iter(manifest[profile]))
+            manifest[survey] = {guid: {}}
+            with self.assertRaisesRegex(ValueError, "choose one source"):
+                extract(path, manifest)
+
     def test_ifc_rooftop_replacement(self):
         src = self.check_inspection_records("rooftop-replacement", "", appliance=True)
         cases = []
