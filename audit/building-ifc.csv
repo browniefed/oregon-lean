@@ -8,6 +8,9 @@ accessibility,adaLength,ada.json extra/angled-van.json surface.json,,,,
 accessibility,adaLevel,surface.json,,,ada.json extra/angled-van.json,
 accessibility,adaOpenings,surface.json,,,ada.json extra/angled-van.json,
 accessibility,adaOverhang,,surface.json,,ada.json extra/angled-van.json,
+accessibility,adaRampCross,ramps.json,ramps.json,ramps.json,,
+accessibility,adaRampRise,ramps.json,ramps.json,ramps.json,,
+accessibility,adaRampSlope,ramps.json,ramps.json,ramps.json,,
 accessibility,adaSignContent,ada.json extra/angled-van.json,,,,surface.json
 accessibility,adaSignHeight,ada.json extra/angled-van.json,ada.json extra/angled-van.json,,,surface.json
 accessibility,adaSlope,,surface.json,,ada.json extra/angled-van.json,

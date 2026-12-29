@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 323 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 326 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and five additional checks on supplied facts. | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -136,8 +136,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-61 stored models with 72 manifests and 15 generated models. Each of the
-323 rules reaches at least one `conditionMet` or `conditionFailed`
+62 stored models with 73 manifests and 15 generated models. Each of the
+326 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Some examples rely on inspection records, product
 ratings and reviewer assertions. This audit measures execution of the
 registered rules. It cannot measure the percentage of each code covered,
@@ -2513,6 +2513,43 @@ positive intersection. The example has a column in a shared aisle.
 Expect a width match, an inapplicable side check, and an intrusion failure
 for the aisle alone. The checks do not simulate a parked vehicle blocking
 a ramp or establish the adequacy of the accessible route.
+
+### Federal accessible ramps
+
+[DOJ §§405.2, 405.3 and 405.6](https://www.ada.gov/assets/pdfs/2010-design-standards.pdf#page=131)
+supply three independent checks for a straight, planar ramp run in new
+construction. Confirm federal applicability and the entire run between
+landings. Existing sites go to review. The checks leave clear width between
+handrails, landings, drainage, surface quality, edge protection, curb ramps
+and Oregon requirements open.
+
+Run the example from the repository root.
+
+```sh
+dist/ifc-env/bin/python tools/building_ifc.py tools/fixtures/building/ramps.ifc tools/fixtures/building/ramps.json --qualitative
+```
+
+The [manifest](../../tools/fixtures/building/ramps.json) keys `adaRamps`
+by `IfcRampFlight` GlobalId. For the selected flight, confirm `travelAxis`
+as `localX`, `fullRunConfirmed`, `newConstruction`, `accessibleRoute`, the
+usual scope and coverage fields and a nonnegative `dimensionErrorUm`.
+This error bounds each **difference** between endpoints, including model
+rounding and field error. The adapter measures a rectangular, inclined,
+open `IfcTriangulatedFaceSet` with two triangles on a common diagonal.
+It accepts upright cardinal placements and reads the walking surface from
+the flight Body. No thickness or solid collision volume is inferred.
+The general obstruction survey flags this surface as unsupported so it
+cannot clear another object's workspace. A malformed or incomplete flight
+cannot establish any of the three conditions.
+
+For JSON, supply `rampReview` with the same three booleans, `straightPlanarRun`
+and `{value,error}` readings in micrometres for horizontal `runUm` and
+`spanUm`, longitudinal `riseUm` and transverse `crossRiseUm`. Use absolute
+differences. For rise, include top-level `unitBasis` of `US` or `SI` to
+choose the printed value. [Lean](Ramp.lean) compares ratios by integer
+multiplication. Both dimensions contribute uncertainty. In the example
+the first flight meets all three conditions exactly, the second exceeds
+all three limits, and the last straddles the boundaries.
 
 ### Federal accessible parking
 

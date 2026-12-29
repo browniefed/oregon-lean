@@ -4,6 +4,9 @@ import csv
 from pathlib import Path
 
 ADVICE = {
+    "adaRampSlope": "Extend the horizontal run or reduce the rise. Recheck landing locations.",
+    "adaRampCross": "Reduce the elevation difference between the sides and recheck drainage.",
+    "adaRampRise": "Reduce the rise per run or divide the route with a compliant intermediate landing.",
     "gasMeasure23": "Verify the certified annual fuel utilization efficiency and select qualifying equipment or another measure.",
     "airMeasure23": "Verify matched heating and cooling ratings from the same test generation or select another measure.",
     "groundMeasure23": "Verify the coefficient of performance or qualifying certification and revise the equipment selection.",
@@ -321,6 +324,9 @@ ADVICE = {
 # Written for a recipient who can consult the cited edition separately.
 # No interpolation of measurements, private reasons, limits or source excerpts.
 ISSUE = {
+    "adaRampSlope": "The ramp is too steep along the direction of travel.",
+    "adaRampCross": "The ramp slopes too steeply across its travel path.",
+    "adaRampRise": "This ramp run rises too far between landings.",
     "gasMeasure23": "The selected furnace or boiler falls below the gas heating option.",
     "airMeasure23": "No complete rating pair meets the claimed air source heat pump option.",
     "groundMeasure23": "The selected ground source unit lacks qualifying performance or certification.",
@@ -1249,6 +1255,9 @@ def explain(finding, item, sources, facts):
     elif rule in PIPE_INSULATION_RULES:
         result["why"] = failure_reason(rule, spec) if failed else finding["reason"]
         result.update(spec["pipeInsulation"])
+    elif rule in ("adaRampSlope", "adaRampCross", "adaRampRise"):
+        result["why"] = failure_reason(rule, spec) if failed else finding["reason"]
+        result.update(spec["ramp"])
     elif rule in HOME_LIGHT_RULES:
         result["why"] = failure_reason(rule, spec) if failed else finding["reason"]
         result.update(spec["homeLight"])

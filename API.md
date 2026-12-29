@@ -468,6 +468,9 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | pdxGateMotion | 2026 PFC | Gate movement category | motion |
 | fireRoadHeight | 2025 OFC | Yamhill commercial access road vertical clearance | um |
 | cleanoutWidth | 2026 OPSC | Minimum unobstructed underfloor path width | um |
+| adaRampSlope | 2010 ADA | Running slope of a straight new accessible ramp run | determination |
+| adaRampCross | 2010 ADA | Cross slope of a straight new accessible ramp run | determination |
+| adaRampRise | 2010 ADA | Vertical rise along a single new accessible ramp run | determination |
 | adaCount | 2010 ADA | Sum of facility shortages by parking use | shortfall |
 | adaVanCount | 2010 ADA | Van count from required accessible spaces | stalls |
 | adaWidths | 2010 ADA | Combined stall and aisle width options | pair |

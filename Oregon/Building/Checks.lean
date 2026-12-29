@@ -24,6 +24,7 @@ import Oregon.Building.EnergyProject
 import Oregon.Building.EnergyLighting
 import Oregon.Building.EnergySystems
 import Oregon.Building.Guard
+import Oregon.Building.Ramp
 import Oregon.Building.Parking
 import Oregon.Building.MechanicalRecord
 import Oregon.Building.Hydrogen
@@ -76,6 +77,7 @@ inductive Rule where
   | nailThickness | nailExtension | shieldThickness | shieldExtension
   | cleanoutPath | cleanoutFront | cleanoutExtension
   | cleanoutHeight | fireRoadHeight | applianceWidth
+  | adaRampSlope | adaRampCross | adaRampRise
   | adaCount | adaVanCount | adaWidths | adaLength | adaHeadroom | adaAisleSide | adaLayout
   | adaSignHeight | adaSignContent
   | adaSlope | adaLevel | adaFinish | adaOpenings | adaOverhang
@@ -588,6 +590,15 @@ def spec : Rule → Spec
     "Clear width of the access path to an underfloor cleanout",
     "Height, front clearance, extension alternatives and other cleanout requirements",
     "um", inches 30, false⟩
+  | .adaRampSlope => ⟨"2010 ADA", "405.2",
+    "Running slope of a straight new accessible ramp run",
+    "Review existing sites, transitions and separate runs.", "determination", 1, false⟩
+  | .adaRampCross => ⟨"2010 ADA", "405.3",
+    "Cross slope of a straight new accessible ramp run",
+    "Review drainage, surface condition and changes in level.", "determination", 1, false⟩
+  | .adaRampRise => ⟨"2010 ADA", "405.6",
+    "Vertical rise along a single new accessible ramp run",
+    "Review landings, clear widths, handrails and edge protection.", "determination", 1, false⟩
   | .adaCount => ⟨"2010 ADA", "104.2, 208.2–208.2.3.3",
     "Sum of accessible space shortages by use within one parking facility",
     "Transfers, locations, technical eligibility, state and local requirements", "shortfall", 0, true⟩
@@ -1211,6 +1222,7 @@ structure Facts where
   climateReview : Option Climate.Record := none
   splitReview : Option Split.Record := none
   pipeInsulationReview : Option PipeInsulation.Record := none
+  rampReview : Option Ramp.Record := none
   homeLightReview : Option HomeLight.Record := none
   heatMeasureReview : Option HeatMeasure.Record := none
   showerReview : Option Shower.Record := none
@@ -1757,6 +1769,19 @@ def pipeInsulationResult (f : Facts) : Option Equipment.Finding := do
 def pipeInsulationFacts (f : Facts) : Facts :=
   if f.rule.pipeInsulationKind.isNone then f
   else { f with measured := (pipeInsulationResult f).bind Equipment.Finding.value, uncertainty := some 0 }
+
+def Rule.rampKind : Rule → Option Ramp.Check
+  | .adaRampSlope => some .running
+  | .adaRampCross => some .cross
+  | .adaRampRise => some .rise
+  | _ => none
+
+def rampResult (f : Facts) : Option Equipment.Finding := do
+  Ramp.evaluate (← f.rule.rampKind) (← f.rampReview) f.unitBasis
+
+def rampFacts (f : Facts) : Facts :=
+  if f.rule.rampKind.isNone then f
+  else { f with measured := (rampResult f).bind Equipment.Finding.value, uncertainty := some 0 }
 
 def Rule.homeLightKind : Rule → Option HomeLight.Check
   | .homeInterior26 => some .interior
@@ -3085,6 +3110,19 @@ def pipeInsulationStop (f : Facts) : Option (Stop × String) := Id.run do
       return some (.review, "Use the determination derived from the pipe insulation evidence.")
     return none
 
+def rampStop (f : Facts) : Option (Stop × String) := Id.run do
+  if f.rule.rampKind.isNone then return none
+  if f.coverageConfirmed != some true then
+    return some (.missing, "Verify the complete ramp run survey.")
+  match rampResult f with
+  | none => return some (.missing, "Complete the ramp record for this check.")
+  | some (.outside reason) => return some (.outside, reason)
+  | some (.review reason) => return some (.review, reason)
+  | some result =>
+    if result.value != f.measured || f.uncertainty != some 0 then
+      return some (.review, "Use the determination derived from the ramp evidence.")
+    return none
+
 def homeLightStop (f : Facts) : Option (Stop × String) := Id.run do
   if f.rule.homeLightKind.isNone then return none
   if f.coverageConfirmed != some true then
@@ -3667,6 +3705,7 @@ def preflight (f : Facts) : Option (Stop × String) :=
   else if (climateStop f).isSome then climateStop f
   else if (splitStop f).isSome then splitStop f
   else if (pipeInsulationStop f).isSome then pipeInsulationStop f
+  else if (rampStop f).isSome then rampStop f
   else if (homeLightStop f).isSome then homeLightStop f
   else if (heatMeasureStop f).isSome then heatMeasureStop f
   else if (showerStop f).isSome then showerStop f
@@ -3819,6 +3858,7 @@ def report (facts : Array Facts) : Except String Json := do
     let f := climateFacts f
     let f := splitFacts f
     let f := pipeInsulationFacts f
+    let f := rampFacts f
     let f := homeLightFacts f
     let f := heatMeasureFacts f
     let f := showerFacts f
@@ -3841,6 +3881,8 @@ def report (facts : Array Facts) : Except String Json := do
       ((splitResult f).map Equipment.Finding.reason).getD reason
     else if f.rule.pipeInsulationKind.isSome && (status == conditionMet || status == conditionFailed) then
       ((pipeInsulationResult f).map Equipment.Finding.reason).getD reason
+    else if f.rule.rampKind.isSome && (status == conditionMet || status == conditionFailed) then
+      ((rampResult f).map Equipment.Finding.reason).getD reason
     else if f.rule.homeLightKind.isSome && (status == conditionMet || status == conditionFailed) then
       ((homeLightResult f).map Equipment.Finding.reason).getD reason
     else if f.rule.heatMeasureKind.isSome && (status == conditionMet || status == conditionFailed) then
@@ -3880,7 +3922,7 @@ def report (facts : Array Facts) : Except String Json := do
     else toJson (selectedSpec f)
     let hideSurvey := (f.rule.pipeCheck || f.rule.accessBase == Rule.applianceService || f.rule.elevation ||
       f.rule.pitCheck || f.rule.guardCheck || f.rule.hydrogenCheck || f.rule.recordCheck ||
-      f.rule.refrigerantKind.isSome || f.rule.ductKind.isSome || f.rule.residentialFanKind.isSome || f.rule.climateKind.isSome || f.rule.splitKind.isSome || f.rule.pipeInsulationKind.isSome || f.rule.homeLightKind.isSome || f.rule.heatMeasureKind.isSome || f.rule.showerKind.isSome || f.rule.energyFormKind.isSome || f.rule.energyProjectKind.isSome || f.rule.lightingKind.isSome || f.rule.energySystemKind.isSome || f.rule.energyHVACKind.isSome || f.rule.garageKind.isSome || f.rule.repairCheck || f.rule.interfaceKind.isSome || f.rule.serviceAccess || f.rule.installationCheck || f.rule.locationCheck || f.rule.structureCheck || f.rule.equipmentCheck || f.rule.exitDevice || f.rule.lightRecord || f.rule.adaBay || f.rule.adaCountCheck) && (gate f).isSome
+      f.rule.refrigerantKind.isSome || f.rule.ductKind.isSome || f.rule.residentialFanKind.isSome || f.rule.climateKind.isSome || f.rule.splitKind.isSome || f.rule.pipeInsulationKind.isSome || f.rule.rampKind.isSome || f.rule.homeLightKind.isSome || f.rule.heatMeasureKind.isSome || f.rule.showerKind.isSome || f.rule.energyFormKind.isSome || f.rule.energyProjectKind.isSome || f.rule.lightingKind.isSome || f.rule.energySystemKind.isSome || f.rule.energyHVACKind.isSome || f.rule.garageKind.isSome || f.rule.repairCheck || f.rule.interfaceKind.isSome || f.rule.serviceAccess || f.rule.installationCheck || f.rule.locationCheck || f.rule.structureCheck || f.rule.equipmentCheck || f.rule.exitDevice || f.rule.lightRecord || f.rule.adaBay || f.rule.adaCountCheck) && (gate f).isSome
     let metadata := if hideSurvey || ((f.rule.protection || f.rule.loftCheck || f.rule.pdxFire || f.rule.grade || f.rule == Rule.escapeOpenings) && (gate f).isSome) ||
         (cleanoutStop f).isSome || (f.rule.limited && (specialSpaceStop f).isSome) ||
         (f.rule == Rule.dedicatedHeight && (dedicatedStop f).isSome) ||
@@ -3925,6 +3967,12 @@ def report (facts : Array Facts) : Except String Json := do
       | some k, some r =>
         if status == conditionMet || status == conditionFailed then
           metadata.setObjVal! "pipeInsulation" (PipeInsulation.metrics k r)
+        else metadata
+      | _, _ => metadata
+    let metadata := match f.rule.rampKind, f.rampReview with
+      | some k, some r =>
+        if status == conditionMet || status == conditionFailed then
+          metadata.setObjVal! "ramp" (Ramp.metrics k r f.unitBasis)
         else metadata
       | _, _ => metadata
     let metadata := match f.rule.homeLightKind, f.homeLightReview with

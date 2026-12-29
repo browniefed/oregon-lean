@@ -277,6 +277,11 @@ def ada_chapters(checks, sources, index, topics):
         and r["edition"] == "2010 ADA"
         and r["sha256"] == ada_locators.PDF_SHA256
     }
+    ramps = {
+        r["provision"]: r
+        for r in checks
+        if r["rule"] in registered and r["rule"].startswith("adaRamp")
+    }
     for row in ada_locators.decode(ada_locators.SNAPSHOT.read_bytes()):
         number, kind, page = row["identifier"], row["kind"], int(row["page"])
         # Annotate only the provision, never a similarly numbered diagram or table.
@@ -287,6 +292,11 @@ def ada_chapters(checks, sources, index, topics):
             if note
             else "Review the provision, related exceptions and federal applicability."
         )
+        if kind == "subsection" and number in ramps:
+            ramp = ramps.pop(number)
+            if ramp["source"] != f"{ada_locators.URL}#page={page}":
+                raise ValueError(f"Reconcile the DOJ ramp reference at {number}")
+            rules, gap = [ramp["rule"]], ramp["next"]
         if note and (
             int(note["page"]) != page
             or int(note["printedPage"]) != page - 4
@@ -312,8 +322,8 @@ def ada_chapters(checks, sources, index, topics):
                 page,
             )
         )
-    if links:
-        raise ValueError("Unmatched DOJ parking references")
+    if links or ramps:
+        raise ValueError("Unmatched DOJ references")
 
 
 def inventory(request):

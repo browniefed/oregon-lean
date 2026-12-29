@@ -2948,6 +2948,84 @@ class Building(unittest.TestCase):
                 self.assertIsNone(row["spec"]["limit"])
                 self.assertNotIn("stallFailures", row["spec"])
 
+    def test_ramp(self):
+        def reading(n, e=0):
+            return {"value": n, "error": e}
+
+        base = {
+            "subject": "PRIVATE",
+            "evidenceRef": "PRIVATE",
+            "edition": "2010 ADA",
+            "scopeConfirmed": True,
+            "exceptionsCleared": True,
+            "coverageConfirmed": True,
+            "unit": "determination",
+            "measured": 1,
+            "uncertainty": 0,
+        }
+        record = {
+            "newConstruction": True,
+            "accessibleRoute": True,
+            "straightPlanarRun": True,
+            "fullRunConfirmed": True,
+            "runUm": reading(9120000),
+            "riseUm": reading(760000),
+            "spanUm": reading(1200000),
+            "crossRiseUm": reading(25000),
+        }
+        cases = []
+
+        def add(kind, expected, basis="SI", **changes):
+            cases.append(
+                (
+                    {
+                        **base,
+                        "rule": "adaRamp" + kind,
+                        "unitBasis": basis,
+                        "rampReview": {**record, **changes},
+                    },
+                    expected,
+                )
+            )
+
+        for kind in ("Slope", "Cross", "Rise"):
+            add(kind, MET)
+            add(kind, MISSING, fullRunConfirmed=False)
+            add(kind, MISSING, runUm=reading(1, 1))
+            add(kind, REVIEW, newConstruction=False)
+            add(kind, "inapplicable", accessibleRoute=False)
+            add(kind, REVIEW, straightPlanarRun=False)
+            add(kind, MISSING, newConstruction=None)
+        add("Slope", FAIL, runUm=reading(9119999))
+        add("Slope", REVIEW, runUm=reading(9119999, 1))
+        add("Slope", MET, runUm=reading(9120013, 1), riseUm=reading(760000, 1))
+        add("Slope", FAIL, runUm=reading(9119986, 1), riseUm=reading(760000, 1))
+        add("Cross", FAIL, crossRiseUm=reading(25001))
+        add("Cross", REVIEW, crossRiseUm=reading(25001, 1))
+        add("Cross", MISSING, crossRiseUm=None)
+        add("Rise", MET, "US", riseUm=reading(762000))
+        add("Rise", FAIL, "SI", riseUm=reading(762000))
+        add("Rise", REVIEW, "SI", riseUm=reading(760000, 1))
+        add("Rise", MISSING, None)
+        add("Rise", REVIEW, "unknown")
+        self.assertEqual(statuses([f for f, _ in cases]), [s for _, s in cases])
+        rows = query(
+            {
+                "action": "buildingInventory",
+                "discipline": "accessibility",
+                "prefix": "405.",
+            }
+        )["locators"]
+        self.assertEqual(
+            [(r["identifier"], r["rules"]) for r in rows if r["rules"]],
+            [
+                ("405.2", ["adaRampSlope"]),
+                ("405.3", ["adaRampCross"]),
+                ("405.6", ["adaRampRise"]),
+            ],
+        )
+        self.assertTrue(all(r["kind"] == "subsection" for r in rows if r["rules"]))
+
     def test_federal_counts(self):
         base = {
             "edition": "2010 ADA",
@@ -3078,7 +3156,14 @@ class Building(unittest.TestCase):
         ada = {item["rule"] for item in inv["checks"] if item["edition"] == "2010 ADA"}
         self.assertEqual(
             {name for row in inv["locators"] for name in row["rules"]},
-            ada - {"adaCount", "adaVanCount"},
+            ada
+            - {
+                "adaCount",
+                "adaVanCount",
+                "adaRampSlope",
+                "adaRampCross",
+                "adaRampRise",
+            },
         )
         self.assertTrue(
             all(row["gap"] and row["page"] >= 153 for row in inv["locators"])
@@ -6807,7 +6892,7 @@ class Building(unittest.TestCase):
             registry = [
                 row for row in csv.DictReader(f) if row["status"] == "experimental"
             ]
-        self.assertEqual(len(registry), 323)
+        self.assertEqual(len(registry), 326)
         self.assertEqual(set(ADVICE), {r["rule"] for r in registry})
         examples = [{"rule": row["rule"], "subject": "inventory"} for row in registry]
         result = query({"action": "building", "facts": examples})
@@ -7371,6 +7456,53 @@ class IFC(unittest.TestCase):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
         self.path = Path(folder.name) / "example.ifc"
+
+    def test_ifc_ramp(self):
+        path = DATA / "ramps.ifc"
+        src = path.read_text()
+        self.manifest = json.loads(path.with_suffix(".json").read_text())
+        expected = [MET] * 3 + [FAIL] * 3 + [REVIEW] * 3
+        for qualitative in (True, False):
+            items = review(
+                path,
+                self.manifest,
+                findings_only=not qualitative,
+                qualitative=qualitative,
+            )["findings"]
+            self.assertEqual([r["status"] for r in items], expected)
+            self.assertNotIn("PRIVATE", json.dumps(items))
+            self.assertIn("horizontal", items[3]["nextStep"])
+            if qualitative:
+                self.assertNotIn("riseUm", json.dumps(items))
+                self.assertNotIn("763000", json.dumps(items))
+            else:
+                self.assertEqual(items[3]["riseUm"]["value"], 763000)
+        cases = []
+
+        def check(text, status):
+            facts, _ = self.changed(text)
+            cases.extend((f, status) for f in facts[:3])
+
+        check(
+            src.replace(
+                "#9=IFCLOCALPLACEMENT($,#4);",
+                "#9=IFCLOCALPLACEMENT($,#901);\n#901=IFCAXIS2PLACEMENT3D(#6,#7,#8);",
+            ),
+            MET,
+        )
+        check(src.replace("785.", "786."), MISSING)
+        check(src.replace("(1,3,4)", "(1,2,4)"), MISSING)
+        check(src.replace("(1,3,4)", "(1,2,3)"), MISSING)
+        check(src.replace(".STRAIGHT.", ".SPIRAL."), MISSING)
+        entry = self.manifest["adaRamps"][str(100).zfill(22)]
+        entry.update(travelAxis="guessed", riseUm=1)
+        check(src, MISSING)
+        entry.update(travelAxis="localX", dimensionErrorUm=False)
+        check(src, MISSING)
+        entry.update(dimensionErrorUm=0)
+        self.manifest["coverageConfirmed"] = False
+        check(src, MISSING)
+        self.assertEqual(statuses([f for f, _ in cases]), [s for _, s in cases])
 
     def test_ifc_interfaces(self):
         path = DATA / "interfaces.ifc"

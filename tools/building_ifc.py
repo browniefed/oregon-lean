@@ -8010,6 +8010,92 @@ def parking_overhang(b, entry, stall, aisle, products, scale, context, trace):
         trace["parkingProblem"] = str(exc)
 
 
+def ramp_surface(obj, scale, context, entry):
+    """Complete rectangular walking surface, along the flight's confirmed local X axis."""
+    require(
+        obj.is_a("IfcRampFlight")
+        and obj.PredefinedType == "STRAIGHT"
+        and obj.ObjectPlacement
+        and obj.Representation
+        and not obj.HasOpenings
+        and not obj.IsDecomposedBy
+        and not obj.IsNestedBy,
+        "expected one straight flight without openings or parts",
+    )
+    placed_frame(obj.ObjectPlacement, scale, 0, 0, 0, 0)
+    (rep,) = obj.Representation.Representations
+    (mesh,) = rep.Items
+    require(
+        rep.ContextOfItems == context
+        and rep.RepresentationIdentifier == "Body"
+        and rep.RepresentationType == "Tessellation"
+        and mesh.is_a("IfcTriangulatedFaceSet")
+        and not mesh.Closed
+        and mesh.PnIndex is None
+        and len(mesh.CoordIndex) == 2,
+        "expected one open, directly indexed ramp surface",
+    )
+    points = [
+        tuple(integral_um(Fraction(str(n)) * scale) for n in point)
+        for point in mesh.Coordinates.CoordList
+    ]
+    heights = {(x, y): z for x, y, z in points}
+    require(len(heights) == len(points) == 4, "expected four distinct plan corners")
+    x0, x1 = sorted({x for x, y in heights})
+    y0, y1 = sorted({y for x, y in heights})
+    a, b, c, d = (heights[xy] for xy in ((x0, y0), (x1, y0), (x1, y1), (x0, y1)))
+    require(a + c == b + d and a != b, "expected a single inclined plane")
+    first, second = (set(f) for f in mesh.CoordIndex)
+    require(
+        len(first) == len(second) == 3 and first | second == {1, 2, 3, 4},
+        "invalid ramp triangles",
+    )
+    i, j = first & second
+    require(
+        points[i - 1][0] != points[j - 1][0] and points[i - 1][1] != points[j - 1][1],
+        "triangles must share a diagonal",
+    )
+
+    def reading(n):
+        error = entry.get("dimensionErrorUm")
+        require(
+            type(error) is int and error >= 0,
+            "confirm the error bound for each dimension",
+        )
+        return {"value": abs(n), "error": error}
+
+    return {
+        "runUm": reading(x1 - x0),
+        "spanUm": reading(y1 - y0),
+        "riseUm": reading(b - a),
+        "crossRiseUm": reading(d - a),
+        "straightPlanarRun": True,
+    }
+
+
+def ramp_facts(entries, products, scale, context, confirmed):
+    facts, details = [], {}
+    require(set(entries) <= products.keys(), "unknown ramp flight")
+    for guid, entry in sorted(entries.items()):
+        obj = products[guid]
+        trace = details[guid] = {"entity": obj.is_a()}
+        record = {}
+        try:
+            require(entry.get("travelAxis") == "localX", "confirm the travel axis")
+            record = ramp_surface(obj, scale, context, entry)
+            trace["dimensions"] = record.copy()
+            for key in ("newConstruction", "accessibleRoute", "fullRunConfirmed"):
+                if type(entry.get(key)) is bool:
+                    record[key] = entry[key]
+        except (ValueError, TypeError, AttributeError, IndexError, KeyError) as exc:
+            trace["problem"] = str(exc)
+        for rule in ("adaRampSlope", "adaRampCross", "adaRampRise"):
+            fact = base_fact(entry, guid, rule, "determination", confirmed)
+            fact.update(rampReview=record, unitBasis=entry.get("unitBasis"))
+            facts.append(fact)
+    return facts, details
+
+
 def ada_aisles(entries, products, boxes, scale, context, confirmed, surveyed):
     facts, details, assigned = [], {}, set()
     site = sum(
@@ -8542,6 +8628,7 @@ def extract(path, assertions):
         or grades
         or rooms
         or assertions.get("adaFacilities")
+        or assertions.get("adaRamps")
         or assertions.get("adaAisles")
         or assertions.get("refrigerantReviews")
         or assertions.get("residentialFanReviews")
@@ -8945,6 +9032,10 @@ def extract(path, assertions):
         assertions.get("adaFacilities", {}), model, by_id, confirmed
     )
     facts.extend(ada_counts)
+    ramps, ramp_details = ramp_facts(
+        assertions.get("adaRamps", {}), by_id, scale, context, confirmed
+    )
+    facts.extend(ramps)
     ada_checks, ada_details = ada_aisles(
         assertions.get("adaAisles", {}),
         by_id,
@@ -9017,6 +9108,7 @@ def extract(path, assertions):
         "electricalPassages": passage_details,
         "quantities": quantity_details,
         "adaFacilities": ada_lots,
+        "adaRamps": ramp_details,
         "adaAisles": ada_details,
         "parkingLots": lot_details,
         "parkingAisles": aisle_details,
