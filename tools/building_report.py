@@ -119,6 +119,7 @@ ADVICE = {
     "dwellingMeasureUa": "Review heat loss calculations and improve the proposed envelope or choose another measure.",
     "dwellingMeasureVentilation": "Review the recovery unit and combined fans, address leakage and obtain independent test results.",
     "dwellingMeasureRenewable": "Confirm the conditioned area and installed capacity or select another measure.",
+    "zoneControlInput": "Provide accessible manual or automatic control of each affected input and confirm its ability to reduce or stop delivery.",
     "homeOutdoorSupport": "Provide a suitable foundation or pad. Verify grade clearance, support capacity and installation instructions.",
     "homeOutdoorAttachment": "Check the installed model and revision, then correct the support and fastening to match its installation instructions.",
     "hpwhInstructions": "Correct the drain installation against the instructions for the installed water heater.",
@@ -712,6 +713,7 @@ ISSUE = {
     "dwellingMeasureUa": "The proposed envelope heat loss is too high relative to the reference.",
     "dwellingMeasureVentilation": "The ventilation or independent leakage evidence fails the selected performance criteria.",
     "dwellingMeasureRenewable": "The installed on-site renewable generation does not satisfy the capacity criterion.",
+    "zoneControlInput": "A heating or cooling input lacks an accessible means of restriction or shutoff.",
     "homeOutdoorSupport": "The inspected outdoor equipment lacks a supporting foundation or pad.",
     "homeOutdoorAttachment": "The inspected installation lacks the required support or fastening.",
     "hpwhInstructions": "The general condensate installation differs from the reviewed instructions.",
@@ -2128,6 +2130,9 @@ def explain(finding, item, sources, facts):
             changes = interval_changes(result["comparisons"])
             if changes:
                 result["adjustments"] = changes
+    elif "zoneControl" in spec:
+        result["why"] = finding["reason"]
+        result.update(spec["zoneControl"])
     elif rule in ("homeOutdoorSupport", "homeOutdoorAttachment"):
         result["why"] = finding["reason"]
     elif rule in (

@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "sha256": "6e028a75672e4c6afa2dcab30d931ce5670c835364271f6030a9f27d12645c87",
+  "coverageConfirmed": true,
+  "zoneControlReviews": {
+    "0000000000000000000022": {
+      "edition": "2026 ORSC",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "recordRef": "PRIVATE-FLOOR-22",
+      "source": "PRIVATE-SCHEDULE",
+      "systems": [
+        "0000000000000000000027"
+      ]
+    },
+    "0000000000000000000024": {
+      "edition": "2026 ORSC",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "recordRef": "PRIVATE-FLOOR-24",
+      "source": "PRIVATE-SCHEDULE",
+      "systems": [
+        "0000000000000000000044"
+      ]
+    }
+  }
+}

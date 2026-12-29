@@ -384,3 +384,5 @@ vessel.json,IfcBoiler,WATER,OregonVessel,,vesselReviews,vesselFarmBoiler vesselI
 vessel.json,IfcTank,NOTDEFINED,OregonVessel,,vesselReviews,vesselAssembly vesselFarmTank vesselLowPressure vesselSmall vesselStorage
 wet-vent.json,IfcSanitaryTerminal,TOILETPAN,OregonWetVent,,wetVentReviews,wetVentLastConnection
 window-u26.json,IfcWindow,WINDOW,Pset_WindowCommon,,alterationWindowReviews,envelopeAlteration26
+zone-control.json,IfcBuildingStorey,,OregonZoneControl,,zoneControlReviews,zoneControlInput
+zone-control.json,IfcSpace,INTERNAL,OregonZoneControl,,zoneControlReviews,zoneControlInput

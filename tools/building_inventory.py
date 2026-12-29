@@ -1103,7 +1103,7 @@ def inventory(request):
                 "temperatureSequence26",
                 "temperatureBand26",
             ],
-            "N1105.4.3": ["thermostat26"],
+            "N1105.4.3": ["thermostat26", "zoneControlInput"],
             "N1105.4.1.1": ["temperatureSetback26", "temperatureReset26"],
             "N1105.4.1.2": ["smartThermostat26"],
             "N1105.4.2": ["humidistat26", "humidityUpper26", "humidityLower26"],

@@ -732,6 +732,7 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | dwellingMeasureUa | 2026 ORSC | Envelope heat loss reduction against the standard reference | determination |
 | dwellingMeasureVentilation | 2026 ORSC | Heat recovery, fan efficacy and independent air leakage test | determination |
 | dwellingMeasureRenewable | 2026 ORSC | On-site renewable capacity for conditioned area | determination |
+| zoneControlInput | 2026 ORSC | Accessible heating and cooling restriction by zone or floor | determination |
 | homeOutdoorSupport | 2023 ORSC | Support for independent outdoor ground-supported equipment | determination |
 | homeOutdoorAttachment | 2023 ORSC | Attachment required by the manufacturer | determination |
 | hpwhInstructions | 2025 OMSC | Heat pump water heater drain installation instructions | determination |

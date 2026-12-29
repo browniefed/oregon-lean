@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 599 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 600 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and [IFC examples for each registered check](#ifc-examples-by-rule). | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -168,8 +168,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-114 stored models with 127 manifests and 120 generated models. Each of the
-599 rules reaches at least one `conditionMet` or `conditionFailed`
+115 stored models with 128 manifests and 120 generated models. Each of the
+600 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad`, `liftPowerOpening`, `accessAffected`,
 `accessElevatorRequired` and `osscAssemblyPrimary`. For these triggers,
@@ -4841,3 +4841,26 @@ The count check requires sufficient selections and evidence for each one.
 Resolve any failed or ambiguous individual credit before relying on that
 count. The separate duct and split-system records retain their own reviewed
 counts. Use a consistent schedule across all three records.
+
+## Heating and cooling input controls
+
+[ZoneControl](ZoneControl.lean) covers a second part of
+[2026 ORSC N1105.4.3](https://www.oregon.gov/bcd/codes-stand/Documents/26orsc-ch11.pdf#page=15).
+Use the [IFC model](../../tools/fixtures/building/zone-control.ifc)
+and [manifest](../../tools/fixtures/building/zone-control.json) as examples.
+The thermostat inventory remains a separate system check.
+
+Supply one OregonZoneControl occurrence survey on each entire IfcBuildingStorey
+or IfcSpace representing a confirmed whole zone. List the GlobalIds of the
+directly serving HVAC systems under systems in each zoneControlReviews
+entry. Verify the boundary and complete system inventory independently.
+Split representations, indirect connections and multi-space zones need
+further review. Confirm that the selected survey covers every input to
+that floor or zone. The importer reconciles IfcRelServicesBuildings
+assignments. It cannot establish the installed controls' behavior.
+
+Use Location ordinary, basement or garage. Confirm Heated and Cooled.
+For each active service record HeatMode or CoolMode as manual, automatic,
+both or absent. Confirm ready accessibility and the ability to restrict
+or stop that input in HeatAccessible and HeatRestricted or their cooling
+counterparts. Partially conditioned basements and garages require review.

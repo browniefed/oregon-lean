@@ -3036,6 +3036,35 @@ INSPECTION_PROFILES = {
             ),
         ),
     ],
+    "zoneControl": [
+        (
+            (
+                "IfcBuildingStorey",
+                "IfcSpace",
+            ),
+            "OregonZoneControl",
+            (
+                "zoneControlInput",
+            ),
+            (
+                "Prescriptive",
+                "BoundaryConfirmed",
+                "ExceptionOrAlternate",
+                "Heated",
+                "Cooled",
+                "HeatAccessible",
+                "CoolAccessible",
+                "HeatRestricted",
+                "CoolRestricted",
+            ),
+            (
+                "Location",
+                "HeatMode",
+                "CoolMode",
+            ),
+            (),
+        ),
+    ],
     "outdoorSupport": [
         (
             ("IfcCondenser", "IfcUnitaryEquipment", "IfcChiller"),
@@ -3948,6 +3977,31 @@ def profile_records(entries, products, confirmed, key):
                     or (product.is_a("IfcDoor") and kind == "glazedDoor"),
                     "verify the surveyed fenestration product type",
                 )
+            if key == "zoneControl":
+                require(product.CompositionType == "ELEMENT", "confirm the whole zone or floor boundary")
+                systems = [
+                    rel.RelatingSystem for rel in product.ServicedBySystems
+                    if rel.RelatingSystem.is_a("IfcDistributionSystem")
+                    and rel.RelatingSystem.PredefinedType in CLIMATE_TYPES
+                ]
+                ids = [system.GlobalId for system in systems]
+                trace["systems"] = ids
+                require(
+                    isinstance(a.get("systems"), list)
+                    and len(set(ids)) == len(ids)
+                    and sorted(ids) == sorted(a["systems"]),
+                    "reconcile directly assigned HVAC systems with the complete inventory",
+                )
+                if record.get("heated") or record.get("cooled"):
+                    require(
+                        any(system.PredefinedType in ("HEATING", "AIRCONDITIONING") for system in systems),
+                        "identify a serving conditioning system",
+                    )
+                if record.get("cooled"):
+                    require(
+                        any(system.PredefinedType == "AIRCONDITIONING" for system in systems),
+                        "verify the cooling system assignment",
+                    )
             if key == "fireAlarm":
                 record["noOtherLoads"] = alarm_circuit(product, a, trace)
             if key == "vessel":

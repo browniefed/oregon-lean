@@ -423,3 +423,10 @@ for the credit options and restrictions. Verify the direction of the
 printed U-factor inequalities for measures 3 and 4 with BCD before automating
 those thresholds. Retain independent review for the early credits, reference
 design, duct exception and cooling eligibility.
+
+### HVAC zoning
+
+[2026 ORSC N1105.4.3, page 15](https://www.oregon.gov/bcd/codes-stand/Documents/26orsc-ch11.pdf#page=15)
+covers both the system thermostat and area controls. Verify actual
+accessibility, the zone or floor boundaries, service coverage and any
+excluded areas against the installation.
