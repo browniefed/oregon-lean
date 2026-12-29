@@ -378,6 +378,25 @@ ADVICE = {
     "pressureHistoryRemote": "Address the rejected equipment results with the inspector and repeat the affected examination.",
     "pressureHistoryAlteration": "Process the reduction as an alteration and verify the applicable records and approvals.",
     "pressureHistoryRerating": "Resolve the findings under the referenced alteration standard and document independent verification.",
+    "inspectionCyclePowerInternal": "Reconcile the internal history with the inspector, document any authorized departure and arrange any outstanding inspection.",
+    "inspectionCyclePowerExternal": "Reconcile the external history with the inspector, document any authorized departure and arrange any outstanding inspection.",
+    "inspectionCycleCastExternal": "Reconcile the external history with the inspector, document any authorized departure and arrange any outstanding inspection.",
+    "inspectionCycleSteamInternal": "Reconcile the internal history with the inspector, document any authorized departure and arrange any outstanding inspection.",
+    "inspectionCycleSteamExternal": "Reconcile the external history with the inspector, document any authorized departure and arrange any outstanding inspection.",
+    "inspectionCycleWaterInternal": "Reconcile the internal history with the inspector, document any authorized departure and arrange any outstanding inspection.",
+    "inspectionCycleWaterExternal": "Reconcile the external history with the inspector, document any authorized departure and arrange any outstanding inspection.",
+    "inspectionCycleAmmoniaExternal": "Reconcile the external history with the inspector, document any authorized departure and arrange any outstanding inspection.",
+    "inspectionCycleAirInternal": "Reconcile the internal history with the inspector, document any authorized departure and arrange any outstanding inspection.",
+    "inspectionCycleAirExternal": "Reconcile the external history with the inspector, document any authorized departure and arrange any outstanding inspection.",
+    "inspectionCycleBeverageInternal": "Reconcile the internal history with the inspector, document any authorized departure and arrange any outstanding inspection.",
+    "inspectionCycleBeverageExternal": "Reconcile the external history with the inspector, document any authorized departure and arrange any outstanding inspection.",
+    "inspectionCycleExposedInternal": "Reconcile the internal history with the inspector, document any authorized departure and arrange any outstanding inspection.",
+    "inspectionCycleExposedExternal": "Reconcile the external history with the inspector, document any authorized departure and arrange any outstanding inspection.",
+    "inspectionCycleResidualExternal": "Reconcile the external history with the inspector, document any authorized departure and arrange any outstanding inspection.",
+    "inspectionCycleHazardInternal": "Reconcile the internal history with the inspector, document any authorized departure and arrange any outstanding inspection.",
+    "inspectionCycleHazardExternal": "Reconcile the external history with the inspector, document any authorized departure and arrange any outstanding inspection.",
+    "inspectionCycleAssemblyInternal": "Reconcile the internal history with the inspector, document any authorized departure and arrange any outstanding inspection.",
+    "inspectionCycleAssemblyExternal": "Reconcile the external history with the inspector, document any authorized departure and arrange any outstanding inspection.",
     "homeOutdoorSupport": "Provide a suitable foundation or pad. Verify grade clearance, support capacity and installation instructions.",
     "homeOutdoorAttachment": "Check the installed model and revision, then correct the support and fastening to match its installation instructions.",
     "hpwhInstructions": "Correct the drain installation against the instructions for the installed water heater.",
@@ -1230,6 +1249,25 @@ ISSUE = {
     "pressureHistoryRemote": "The inspector did not accept all remote visual equipment results.",
     "pressureHistoryAlteration": "The pressure rating decrease was not treated as an alteration.",
     "pressureHistoryRerating": "The alteration review identifies a deficiency in the pressure rating reduction.",
+    "inspectionCyclePowerInternal": "The internal inspection gap exceeds the interval for this equipment class.",
+    "inspectionCyclePowerExternal": "The external inspection gap exceeds the interval for this equipment class.",
+    "inspectionCycleCastExternal": "The external inspection gap exceeds the interval for this equipment class.",
+    "inspectionCycleSteamInternal": "The internal inspection gap exceeds the interval for this equipment class.",
+    "inspectionCycleSteamExternal": "The external inspection gap exceeds the interval for this equipment class.",
+    "inspectionCycleWaterInternal": "The internal inspection gap exceeds the interval for this equipment class.",
+    "inspectionCycleWaterExternal": "The external inspection gap exceeds the interval for this equipment class.",
+    "inspectionCycleAmmoniaExternal": "The external inspection gap exceeds the interval for this equipment class.",
+    "inspectionCycleAirInternal": "The internal inspection gap exceeds the interval for this equipment class.",
+    "inspectionCycleAirExternal": "The external inspection gap exceeds the interval for this equipment class.",
+    "inspectionCycleBeverageInternal": "The internal inspection gap exceeds the interval for this equipment class.",
+    "inspectionCycleBeverageExternal": "The external inspection gap exceeds the interval for this equipment class.",
+    "inspectionCycleExposedInternal": "The internal inspection gap exceeds the interval for this equipment class.",
+    "inspectionCycleExposedExternal": "The external inspection gap exceeds the interval for this equipment class.",
+    "inspectionCycleResidualExternal": "The external inspection gap exceeds the interval for this equipment class.",
+    "inspectionCycleHazardInternal": "The internal inspection gap exceeds the interval for this equipment class.",
+    "inspectionCycleHazardExternal": "The external inspection gap exceeds the interval for this equipment class.",
+    "inspectionCycleAssemblyInternal": "The internal inspection gap exceeds the interval for this equipment class.",
+    "inspectionCycleAssemblyExternal": "The external inspection gap exceeds the interval for this equipment class.",
     "homeOutdoorSupport": "The inspected outdoor equipment lacks a supporting foundation or pad.",
     "homeOutdoorAttachment": "The inspected installation lacks the required support or fastening.",
     "hpwhInstructions": "The general condensate installation differs from the reviewed instructions.",
@@ -2778,6 +2816,9 @@ def explain(finding, item, sources, facts):
     elif "pressureHistory" in spec:
         result["why"] = finding["reason"]
         result.update(spec["pressureHistory"])
+    elif "inspectionCycle" in spec:
+        result["why"] = finding["reason"]
+        result.update(spec["inspectionCycle"])
     elif rule in ("homeOutdoorSupport", "homeOutdoorAttachment"):
         result["why"] = finding["reason"]
     elif rule in (

@@ -129,9 +129,19 @@ class Specialty(unittest.TestCase):
         self.assertEqual(
             [r["identifier"] for r in rows], [f"{sp.SCHEDULE}({n})" for n in numbers]
         )
-        for row in rows:
-            self.assertEqual(row["scope"], "review")
-            self.assertEqual(row["rules"], [])
+        classes = (
+            "Power", "Cast", "Steam", "Water", "Ammonia", "Air", "Beverage",
+            "Exposed", "Residual", "Hazard", "Assembly",
+        )
+        for number, row in enumerate(rows, 1):
+            self.assertEqual(row["scope"], "partial" if number <= len(classes) else "review")
+            expected = []
+            if number <= len(classes):
+                prefix = "inspectionCycle" + classes[number - 1]
+                if number not in (2, 5, 9):
+                    expected.append(prefix + "Internal")
+                expected.append(prefix + "External")
+            self.assertEqual(row["rules"], expected)
             self.assertEqual(row["sha256"], sp.RULES[sp.SCHEDULE])
         self.assertEqual([n for n, r in enumerate(rows, 1) if "comparison" in r], [9, 13, 16])
         self.assertEqual(rows[8]["comparison"]["rule"], sp.BOARD_PACKET + "#page=28")
@@ -209,6 +219,21 @@ class Specialty(unittest.TestCase):
         self.assertEqual(
             locate("2.8.1")["rules"], ["elevatorDrains", "liftRoomEquipment", "liftRoomSecurity"]
         )
+
+    def test_schedule_source_binding(self):
+        rules = [r for r in records("OctoberRules", "077") if r["citation"] in sp.RULES]
+        schedule = next(r for r in rules if r["citation"] == sp.SCHEDULE)
+        row = {
+            "discipline": "boiler",
+            "status": "experimental",
+            "rule": "inspectionCyclePowerInternal",
+            "provision": sp.SCHEDULE + "(1)(a)",
+            "source": schedule["source"],
+            "sha256": sp.RULES[sp.SCHEDULE],
+        }
+        for bad in (dict(row, sha256="unverified"), dict(row, source="unverified")):
+            with self.assertRaisesRegex(ValueError, "inspection schedule register"):
+                sp.catalog({"boiler"}, rules, {}, [], {}, [bad])
 
     def test_wrong_access_door_page(self):
         rules = [r for r in records("OctoberRules", "077") if r["citation"] in sp.RULES]

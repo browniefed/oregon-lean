@@ -4702,6 +4702,83 @@ INSPECTION_PROFILES = {
             (),
         ),
     ],
+    "inspectionCycle": [
+        (
+            (
+                "IfcBoiler",
+            ),
+            "OregonInspectionCycle",
+            (
+                "inspectionCyclePowerInternal",
+                "inspectionCyclePowerExternal",
+                "inspectionCycleCastExternal",
+                "inspectionCycleSteamInternal",
+                "inspectionCycleSteamExternal",
+                "inspectionCycleWaterInternal",
+                "inspectionCycleWaterExternal",
+            ),
+            (
+                "ClassificationConfirmed",
+                "AnniversaryBasisConfirmed",
+                "SpecialPermission",
+                "AdditionalOrders",
+                "InternalExtension",
+                "InternalPairAccepted",
+                "ExternalPairAccepted",
+                "Power",
+                "CastIron",
+                "LowSteam",
+                "HotWaterHeatingOrSupply",
+                "InternalAccessible",
+                "ExternalUnderPressure",
+                "ExternalNormalOperation",
+            ),
+            (),
+            (),
+        ),
+        (
+            (
+                "IfcTank",
+            ),
+            "OregonInspectionCycle",
+            (
+                "inspectionCycleAmmoniaExternal",
+                "inspectionCycleAirInternal",
+                "inspectionCycleAirExternal",
+                "inspectionCycleBeverageInternal",
+                "inspectionCycleBeverageExternal",
+                "inspectionCycleExposedInternal",
+                "inspectionCycleExposedExternal",
+                "inspectionCycleResidualExternal",
+                "inspectionCycleHazardInternal",
+                "inspectionCycleHazardExternal",
+                "inspectionCycleAssemblyInternal",
+                "inspectionCycleAssemblyExternal",
+            ),
+            (
+                "ClassificationConfirmed",
+                "AnniversaryBasisConfirmed",
+                "SpecialPermission",
+                "AdditionalOrders",
+                "InternalWaiver",
+                "InternalPairAccepted",
+                "ExternalPairAccepted",
+                "FertilizerAmmonia",
+                "FixedAirOnly",
+                "BeverageCo2OrHydropneumatic",
+                "Unfired",
+                "PublicAssembly",
+                "InternalCorrosion",
+                "Erosion",
+                "SeriousShortExposureRisk",
+            ),
+            (),
+            (
+                "VolumeMilliFt3",
+                "OperatingMilliPsig",
+            ),
+        ),
+    ],
     "outdoorSupport": [
         (
             ("IfcCondenser", "IfcUnitaryEquipment", "IfcChiller"),
@@ -6014,6 +6091,13 @@ def profile_records(entries, products, confirmed, key, surveyed_boxes=None):
                     from pressure_history_ifc import pressure_history
 
                 record.update(pressure_history(product, a, trace))
+            if key == "inspectionCycle":
+                if __package__:
+                    from .inspection_cycle_ifc import inspection_cycle
+                else:
+                    from inspection_cycle_ifc import inspection_cycle
+
+                record.update(inspection_cycle(product, a, trace))
             if key == "wiringSupport":
                 if __package__:
                     from .wiring_support_ifc import supports

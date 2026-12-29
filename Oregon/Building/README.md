@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 858 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 877 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and [IFC examples for each registered check](#ifc-examples-by-rule). | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -198,8 +198,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-159 stored models with 172 manifests and 120 generated models. Each of the
-858 rules reaches at least one `conditionMet` or `conditionFailed`
+160 stored models with 173 manifests and 120 generated models. Each of the
+877 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad`, `liftPowerOpening`, `accessAffected`,
 `accessElevatorRequired` and `osscAssemblyPrimary`. For these triggers,
@@ -6047,3 +6047,45 @@ and new ratings.
   classification and independent conformity review. If the intervals
   allow both a reduction and no reduction, resolve the uncertainty.
   A missing comparison does not establish that the rating stayed the same.
+
+### Boiler and pressure vessel inspection intervals
+
+[InspectionCycle](InspectionCycle.lean) and [InspectionDates](InspectionDates.lean)
+compare the latest pair of accepted internal or external inspection dates.
+See the [IFC4 fixture](../../tools/fixtures/building/inspection-cycle.ifc),
+[manifest](../../tools/fixtures/building/inspection-cycle.json) and
+[source notes](SOURCES.md#boiler-and-pressure-vessel-inspection-schedules).
+A passing pair says nothing about earlier gaps, current status, the quality
+of the examination, other tests or the next due date.
+
+- Use `inspectionCycleReviews` keyed by IfcBoiler WATER or STEAM or
+  IfcTank PRESSUREVESSEL. Match the private RecordRef in OregonInspectionCycle.
+  Include every classified task GlobalId in `inspections`, even open tasks.
+  Set `inspectionsConfirmed` only after reconciling the work log and site time.
+- Assign each USERDEFINED IfcTask to that occurrence alone via
+  IfcRelAssignsToProcess. Use ObjectType InternalInspection or ExternalInspection.
+  Completed tasks require Status Completed and a separate IfcTaskTime
+  with ActualFinish in local `YYYY-MM-DDThh:mm:ss`. Forecasts, offset times,
+  shared tasks and conflicting assignments cannot establish a pair. A
+  same-day repeat counts once. Scheduled dates do not count.
+- Set InternalPairAccepted or ExternalPairAccepted only after verifying
+  two completed, consecutive, qualifying dates as of the review. Check all
+  intervening work and the effective rules for the whole period. Direct
+  facts use `internalPrevious` and `internalNext` or their external equivalents
+  in YYYY-MM-DD format. Next means the later completion. No clock is read.
+- Confirm classification and the inclusive calendar anniversary basis.
+  Leap-day anniversaries falling in a common year need review on February 28
+  and March 1. Identify any special permission, additional orders, internal
+  extension or inspector waiver. Review the resulting variations separately.
+- For boilers document all four legal classifications independently. Verify
+  construction access for internal checks and normal pressurized operation
+  at both external exams. A cast iron boiler that also meets a service class
+  needs classification review.
+- For vessels document use, public assembly location, firing, corrosion and
+  erosion exposure. Base SeriousShortExposureRisk on the safety data sheet.
+  For eligible fixed air or beverage candidates, provide VolumeMilliFt3 and
+  OperatingMilliPsig in thousandths of a cubic foot and thousandths of
+  operating gauge psi with an integer Error companion for each reading.
+  Resolve overlapping classes and uncertainty at a decisive limit. The
+  four-year check concerns external inspection only. Confirm any internal
+  duty with BCD before relying on a schedule.

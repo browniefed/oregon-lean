@@ -141,7 +141,7 @@ SCHEDULE_CONFLICT = (
 )
 
 
-def _schedule(index, topics):
+def _schedule(index, topics, checks, source):
     for number, label in enumerate(SCHEDULE_TOPICS, 1):
         topic = {
             "kind": "inspectionSchedule",
@@ -159,8 +159,25 @@ def _schedule(index, topics):
                     "sha256": BOARD_SHA256,
                 },
             )
+        identifier = f"{SCHEDULE}({number})"
+        active = [
+            check for check in checks
+            if check["discipline"] == "boiler"
+            and check["status"] == "experimental"
+            and check["provision"].startswith(identifier)
+        ]
+        for check in active:
+            if check["source"] != source or check["sha256"] != RULES[SCHEDULE]:
+                raise ValueError("Reconcile the inspection schedule register with OctoberRules")
+        if active:
+            topic["rules"] = [check["rule"] for check in active]
+            if number != 9:
+                topic["gap"] = (
+                    "Verify jurisdiction, the calendar basis, special permissions, extensions and "
+                    "any orders. One completed pair cannot establish current inspection status."
+                )
         topics[len(index)] = topic
-        index.append(("boiler", SCHEDULE, f"{SCHEDULE}({number})", "review", None))
+        index.append(("boiler", SCHEDULE, identifier, "partial" if active else "review", None))
 
 
 def catalog(selected, rules, sources, index, topics, checks=()):
@@ -184,7 +201,7 @@ def catalog(selected, rules, sources, index, topics, checks=()):
     if needed:
         raise ValueError("Missing Oregon specialty adoption rule")
     if "boiler" in areas:
-        _schedule(index, topics)
+        _schedule(index, topics, checks, sources[SCHEDULE])
     for r in standards:
         area = r["discipline"]
         topics[len(index)] = {

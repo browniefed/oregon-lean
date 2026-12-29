@@ -866,7 +866,7 @@ for pressure unit conversions.
 
 Table 2-B Part 2 §1.5.2.1 refers to
 [OAR 918-225-0570](https://secure.sos.state.or.us/oard/viewSingleRule.action?ruleVrsnRsn=243647).
-The inventory has one review entry per numbered subsection. To see them,
+The inventory has one entry per numbered subsection. To see them,
 send `{"action":"buildingInventory","discipline":"boiler","prefix":"OAR 918-225-0570"}`.
 
 The March 2025 Board of Boiler Rules packet includes a 2023 compilation.
@@ -878,3 +878,21 @@ also lists internal inspection with a potential waiver. Confirm the current
 attachment, vessel classification and internal inspection duty with BCD
 before computing a due date. The inventory flags the discrepancy under
 (9), (13) and (16). It does not schedule inspections.
+
+The [interval checks](InspectionCycle.lean) use the OctoberRules 077
+snapshot of (1) through (11). The source hash in the register covers the
+UTF-8 rule text, including its notes. It is independent of the board packet.
+Check the edition in force for both inspections and confirm the agency's
+calendar basis. The comparison measures a historical gap. It does not
+establish how BCD calculates deadlines or permit expiration.
+
+For external boiler inspections, review normal operation under
+[OAR 918-225-0560(1)(b)](https://secure.sos.state.or.us/oard/viewSingleRule.action?ruleVrsnRsn=250406)
+along with the pressure requirement. Confirm any internal boiler extension
+under [OAR 918-225-0590](https://secure.sos.state.or.us/oard/viewSingleRule.action?ruleVrsnRsn=323404).
+The packet shows the earlier provisions on pages 27 and 29. For
+extensions use the rule as amended effective April 1, 2025. The
+[board memo on page 115](https://www.oregon.gov/bcd/boards/Documents/boiler-20250304-agenda.pdf#page=115)
+explains the change to the shutdown schedule.
+Review alternate inspection methods and the inspector's actual waiver
+decision under (13). Additional orders under (14) can affect either kind.

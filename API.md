@@ -1023,6 +1023,25 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | pressureHistoryRemote | 2024 OBPVSC | Remote visual inspection process and equipment | determination |
 | pressureHistoryAlteration | 2024 OBPVSC | Pressure reduction alteration classification | determination |
 | pressureHistoryRerating | 2024 OBPVSC | Pressure reduction conformity review | determination |
+| inspectionCyclePowerInternal | 2024 OBPVSC | Power boiler internal inspection interval | determination |
+| inspectionCyclePowerExternal | 2024 OBPVSC | Power boiler external inspection interval | determination |
+| inspectionCycleCastExternal | 2024 OBPVSC | Cast iron boiler external inspection interval | determination |
+| inspectionCycleSteamInternal | 2024 OBPVSC | Low pressure steam boiler internal inspection interval | determination |
+| inspectionCycleSteamExternal | 2024 OBPVSC | Low pressure steam boiler external inspection interval | determination |
+| inspectionCycleWaterInternal | 2024 OBPVSC | Hot water heating or supply boiler internal inspection interval | determination |
+| inspectionCycleWaterExternal | 2024 OBPVSC | Hot water heating or supply boiler external inspection interval | determination |
+| inspectionCycleAmmoniaExternal | 2024 OBPVSC | Fertilizer ammonia vessel external inspection interval | determination |
+| inspectionCycleAirInternal | 2024 OBPVSC | Small fixed air vessel internal inspection interval | determination |
+| inspectionCycleAirExternal | 2024 OBPVSC | Small fixed air vessel external inspection interval | determination |
+| inspectionCycleBeverageInternal | 2024 OBPVSC | Small beverage vessel internal inspection interval | determination |
+| inspectionCycleBeverageExternal | 2024 OBPVSC | Small beverage vessel external inspection interval | determination |
+| inspectionCycleExposedInternal | 2024 OBPVSC | Corrosion or erosion vessel internal inspection interval | determination |
+| inspectionCycleExposedExternal | 2024 OBPVSC | Corrosion or erosion vessel external inspection interval | determination |
+| inspectionCycleResidualExternal | 2024 OBPVSC | Other qualifying unfired vessel external inspection interval | determination |
+| inspectionCycleHazardInternal | 2024 OBPVSC | Serious exposure hazard vessel internal inspection interval | determination |
+| inspectionCycleHazardExternal | 2024 OBPVSC | Serious exposure hazard vessel external inspection interval | determination |
+| inspectionCycleAssemblyInternal | 2024 OBPVSC | Public assembly vessel internal inspection interval | determination |
+| inspectionCycleAssemblyExternal | 2024 OBPVSC | Public assembly vessel external inspection interval | determination |
 | homeOutdoorSupport | 2023 ORSC | Support for independent outdoor ground-supported equipment | determination |
 | homeOutdoorAttachment | 2023 ORSC | Attachment required by the manufacturer | determination |
 | hpwhInstructions | 2025 OMSC | Heat pump water heater drain installation instructions | determination |

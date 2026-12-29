@@ -1,0 +1,347 @@
+{
+  "schema": 1,
+  "sha256": "ccbd0c08ba331f59788614b65a29becb9e59519cf55355a53be2e91eca9aeba1",
+  "coverageConfirmed": true,
+  "inspectionCycleReviews": {
+    "0000000000000000000022": {
+      "edition": "2024 OBPVSC",
+      "recordRef": "PRIVATE-CYCLE-22",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "inspectionsConfirmed": true,
+      "inspections": [
+        "0000000000000000000025",
+        "0000000000000000000028",
+        "0000000000000000000031",
+        "0000000000000000000034"
+      ]
+    },
+    "0000000000000000000053": {
+      "edition": "2024 OBPVSC",
+      "recordRef": "PRIVATE-CYCLE-53",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "inspectionsConfirmed": true,
+      "inspections": [
+        "0000000000000000000056",
+        "0000000000000000000059",
+        "0000000000000000000062",
+        "0000000000000000000065"
+      ]
+    },
+    "0000000000000000000084": {
+      "edition": "2024 OBPVSC",
+      "recordRef": "PRIVATE-CYCLE-84",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "inspectionsConfirmed": true,
+      "inspections": [
+        "0000000000000000000087",
+        "0000000000000000000090"
+      ]
+    },
+    "0000000000000000000108": {
+      "edition": "2024 OBPVSC",
+      "recordRef": "PRIVATE-CYCLE-108",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "inspectionsConfirmed": true,
+      "inspections": [
+        "0000000000000000000111",
+        "0000000000000000000114"
+      ]
+    },
+    "0000000000000000000132": {
+      "edition": "2024 OBPVSC",
+      "recordRef": "PRIVATE-CYCLE-132",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "inspectionsConfirmed": true,
+      "inspections": [
+        "0000000000000000000135",
+        "0000000000000000000138",
+        "0000000000000000000141",
+        "0000000000000000000144"
+      ]
+    },
+    "0000000000000000000163": {
+      "edition": "2024 OBPVSC",
+      "recordRef": "PRIVATE-CYCLE-163",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "inspectionsConfirmed": true,
+      "inspections": [
+        "0000000000000000000166",
+        "0000000000000000000169",
+        "0000000000000000000172",
+        "0000000000000000000175"
+      ]
+    },
+    "0000000000000000000194": {
+      "edition": "2024 OBPVSC",
+      "recordRef": "PRIVATE-CYCLE-194",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "inspectionsConfirmed": true,
+      "inspections": [
+        "0000000000000000000197",
+        "0000000000000000000200",
+        "0000000000000000000203",
+        "0000000000000000000206"
+      ]
+    },
+    "0000000000000000000225": {
+      "edition": "2024 OBPVSC",
+      "recordRef": "PRIVATE-CYCLE-225",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "inspectionsConfirmed": true,
+      "inspections": [
+        "0000000000000000000228",
+        "0000000000000000000231",
+        "0000000000000000000234",
+        "0000000000000000000237"
+      ]
+    },
+    "0000000000000000000256": {
+      "edition": "2024 OBPVSC",
+      "recordRef": "PRIVATE-CYCLE-256",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "inspectionsConfirmed": true,
+      "inspections": [
+        "0000000000000000000259",
+        "0000000000000000000262"
+      ]
+    },
+    "0000000000000000000281": {
+      "edition": "2024 OBPVSC",
+      "recordRef": "PRIVATE-CYCLE-281",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "inspectionsConfirmed": true,
+      "inspections": [
+        "0000000000000000000284",
+        "0000000000000000000287"
+      ]
+    },
+    "0000000000000000000306": {
+      "edition": "2024 OBPVSC",
+      "recordRef": "PRIVATE-CYCLE-306",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "inspectionsConfirmed": true,
+      "inspections": [
+        "0000000000000000000309",
+        "0000000000000000000312",
+        "0000000000000000000315",
+        "0000000000000000000318"
+      ]
+    },
+    "0000000000000000000342": {
+      "edition": "2024 OBPVSC",
+      "recordRef": "PRIVATE-CYCLE-342",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "inspectionsConfirmed": true,
+      "inspections": [
+        "0000000000000000000345",
+        "0000000000000000000348",
+        "0000000000000000000351",
+        "0000000000000000000354"
+      ]
+    },
+    "0000000000000000000378": {
+      "edition": "2024 OBPVSC",
+      "recordRef": "PRIVATE-CYCLE-378",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "inspectionsConfirmed": true,
+      "inspections": [
+        "0000000000000000000381",
+        "0000000000000000000384",
+        "0000000000000000000387",
+        "0000000000000000000390"
+      ]
+    },
+    "0000000000000000000414": {
+      "edition": "2024 OBPVSC",
+      "recordRef": "PRIVATE-CYCLE-414",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "inspectionsConfirmed": true,
+      "inspections": [
+        "0000000000000000000417",
+        "0000000000000000000420",
+        "0000000000000000000423",
+        "0000000000000000000426"
+      ]
+    },
+    "0000000000000000000450": {
+      "edition": "2024 OBPVSC",
+      "recordRef": "PRIVATE-CYCLE-450",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "inspectionsConfirmed": true,
+      "inspections": [
+        "0000000000000000000453",
+        "0000000000000000000456",
+        "0000000000000000000459",
+        "0000000000000000000462"
+      ]
+    },
+    "0000000000000000000482": {
+      "edition": "2024 OBPVSC",
+      "recordRef": "PRIVATE-CYCLE-482",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "inspectionsConfirmed": true,
+      "inspections": [
+        "0000000000000000000485",
+        "0000000000000000000488",
+        "0000000000000000000491",
+        "0000000000000000000494"
+      ]
+    },
+    "0000000000000000000514": {
+      "edition": "2024 OBPVSC",
+      "recordRef": "PRIVATE-CYCLE-514",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "inspectionsConfirmed": true,
+      "inspections": [
+        "0000000000000000000517",
+        "0000000000000000000520"
+      ]
+    },
+    "0000000000000000000539": {
+      "edition": "2024 OBPVSC",
+      "recordRef": "PRIVATE-CYCLE-539",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "inspectionsConfirmed": true,
+      "inspections": [
+        "0000000000000000000542",
+        "0000000000000000000545"
+      ]
+    },
+    "0000000000000000000564": {
+      "edition": "2024 OBPVSC",
+      "recordRef": "PRIVATE-CYCLE-564",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "inspectionsConfirmed": true,
+      "inspections": [
+        "0000000000000000000567",
+        "0000000000000000000570",
+        "0000000000000000000573",
+        "0000000000000000000576"
+      ]
+    },
+    "0000000000000000000596": {
+      "edition": "2024 OBPVSC",
+      "recordRef": "PRIVATE-CYCLE-596",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "inspectionsConfirmed": true,
+      "inspections": [
+        "0000000000000000000599",
+        "0000000000000000000602",
+        "0000000000000000000605",
+        "0000000000000000000608"
+      ]
+    },
+    "0000000000000000000628": {
+      "edition": "2024 OBPVSC",
+      "recordRef": "PRIVATE-CYCLE-628",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "inspectionsConfirmed": true,
+      "inspections": [
+        "0000000000000000000631",
+        "0000000000000000000634",
+        "0000000000000000000637",
+        "0000000000000000000640"
+      ]
+    },
+    "0000000000000000000660": {
+      "edition": "2024 OBPVSC",
+      "recordRef": "PRIVATE-CYCLE-660",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "inspectionsConfirmed": true,
+      "inspections": [
+        "0000000000000000000663",
+        "0000000000000000000666",
+        "0000000000000000000669",
+        "0000000000000000000672"
+      ]
+    }
+  }
+}
