@@ -3215,6 +3215,55 @@ INSPECTION_PROFILES = {
             ),
         ),
     ],
+    "aerial": [
+        (
+            (
+                "IfcBuilding",
+            ),
+            "OregonAerial",
+            (
+                "pdxAerialAccess",
+                "pdxAerialSprinkler",
+                "pdxAerialAttic",
+                "pdxAerialStairs",
+                "pdxAerialSlope",
+                "pdxAerialRoofAccess",
+                "pdxAerialHatch",
+                "pdxAerialSignage",
+                "pdxAerialStandpipe",
+                "pdxAerialException",
+            ),
+            (
+                "AdoptionConfirmed",
+                "RulingOrException",
+                "GradePlaneConfirmed",
+                "RoofReferenceConfirmed",
+                "AerialAccessApproved",
+                "SprinklerApproved",
+                "CombustibleConcealedAttic",
+                "StairEnclosuresTwoHour",
+                "SlopeBasisConfirmed",
+                "RoofAccessFromAllStairs",
+                "OccupiedRoof",
+                "TopStoryDevice",
+                "HatchMeasureConfirmed",
+                "StairSignageConfirmed",
+                "StandpipesRequired",
+                "RoofStandpipe",
+            ),
+            (
+                "City",
+                "Modification",
+                "Route",
+            ),
+            (
+                "RoofSlopeBp",
+                "HandrailClearUm",
+                "HatchWidthUm",
+                "HatchLengthUm",
+            ),
+        ),
+    ],
     "outdoorSupport": [
         (
             ("IfcCondenser", "IfcUnitaryEquipment", "IfcChiller"),
@@ -4272,6 +4321,13 @@ def profile_records(entries, products, confirmed, key):
                     "reconcile IFC class and reviewed opening type",
                 )
             pack_readings(record, quantities)
+            if key == "aerial":
+                if __package__:
+                    from .aerial_height_ifc import roof_height
+                else:
+                    from aerial_height_ifc import roof_height
+
+                record["heightUm"] = roof_height(product, a, trace)
             if key == "doorDefault":
                 if __package__:
                     from .door_glazing_ifc import glazing_share
@@ -11618,7 +11674,7 @@ def extract(path, assertions):
         try:
             if (
                 product.is_a("IfcAnnotation")
-                and product.ObjectType in ("ParkingFinishGrid", "FireAccessTurn")
+                and product.ObjectType in ("ParkingFinishGrid", "FireAccessTurn", "AerialAccessHeight")
             ):
                 continue  # Nonphysical survey annotations are measured separately.
             if product.GlobalId in grades and product.is_a("IfcAnnotation"):

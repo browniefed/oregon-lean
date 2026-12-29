@@ -216,6 +216,16 @@ energy,zoneShutoff,extra/oversized-supplemental-heat.json,energy-hvac.json extra
 fire,fireRoadHeight,fire-height.json,extra/low-fire-clearance.json,,,
 fire,fireRoadWidth,fire-width.json,extra/narrow-fire-road.json,,,
 fire,pdxAccessSeparation,fire-separation.json,fire-separation.json,,,
+fire,pdxAerialAccess,aerial.json,aerial.json,aerial.json,,aerial.json
+fire,pdxAerialAttic,aerial.json,aerial.json,aerial.json,,aerial.json
+fire,pdxAerialException,aerial.json,aerial.json,aerial.json,,aerial.json
+fire,pdxAerialHatch,aerial.json,aerial.json,aerial.json,,aerial.json
+fire,pdxAerialRoofAccess,aerial.json,aerial.json,aerial.json,,aerial.json
+fire,pdxAerialSignage,aerial.json,aerial.json,aerial.json,,aerial.json
+fire,pdxAerialSlope,aerial.json,aerial.json,aerial.json,,aerial.json
+fire,pdxAerialSprinkler,aerial.json,aerial.json,aerial.json,,aerial.json
+fire,pdxAerialStairs,aerial.json,aerial.json,aerial.json,,aerial.json
+fire,pdxAerialStandpipe,aerial.json,aerial.json,aerial.json,,aerial.json
 fire,pdxDeadEndWidth,extra/wide-hydrant-road.json fire.json,extra/long-dead-end-fire.json,,,
 fire,pdxFireGrade,extra/gentle-pdx-grade.json,grade.json,,,
 fire,pdxGateMotion,extra/wide-hydrant-road.json fire.json,extra/long-dead-end-fire.json,,,

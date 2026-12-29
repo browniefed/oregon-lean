@@ -751,6 +751,16 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | doorDefaultCoating | 2026 ORSC | Glazed door coating eligibility | determination |
 | doorDefaultBreakMaterial | 2026 ORSC | Glazed door thermal break | determination |
 | doorDefaultRating | 2026 ORSC | Glazed door adjusted default rating | determination |
+| pdxAerialAccess | 2026 PFC | Aerial access approval above the roof height trigger | determination |
+| pdxAerialSprinkler | 2026 PFC | Aerial exception sprinkler approval | determination |
+| pdxAerialAttic | 2026 PFC | Aerial exception concealed attic condition | determination |
+| pdxAerialStairs | 2026 PFC | Aerial exception exit stair enclosure ratings | determination |
+| pdxAerialSlope | 2026 PFC | Aerial exception roof slope | determination |
+| pdxAerialRoofAccess | 2026 PFC | Aerial exception roof access from stairs | determination |
+| pdxAerialHatch | 2026 PFC | Aerial exception handrail and hatch clearances | determination |
+| pdxAerialSignage | 2026 PFC | Aerial exception roof stair signage | determination |
+| pdxAerialStandpipe | 2026 PFC | Aerial exception roof standpipe termination | determination |
+| pdxAerialException | 2026 PFC | Combined aerial access exception conditions | determination |
 | homeOutdoorSupport | 2023 ORSC | Support for independent outdoor ground-supported equipment | determination |
 | homeOutdoorAttachment | 2023 ORSC | Attachment required by the manufacturer | determination |
 | hpwhInstructions | 2025 OMSC | Heat pump water heater drain installation instructions | determination |

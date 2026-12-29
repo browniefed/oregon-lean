@@ -11,6 +11,7 @@ ada-urinal.json,IfcSanitaryTerminal,URINAL,OregonAccessibleUrinal,,accessibleUri
 ada.json,IfcGroup,,,,adaAisles adaFacilities parkingAisles parkingLots spaces,adaCount adaVanCount parkingCount parkingReservedCount parkingVanCount
 ada.json,IfcSpace,PARKING,,,adaAisles adaFacilities parkingAisles parkingLots spaces,adaAisleSide adaFinish adaHeadroom adaLayout adaLength adaLevel adaOpenings adaOverhang adaSignContent adaSignHeight adaSlope adaWidths parkingIntrusions parkingWidth
 ada.json,IfcSpace,USERDEFINED,,,adaAisles adaFacilities parkingAisles parkingLots spaces,parkingAisleSide parkingAisleWidth parkingIntrusions
+aerial.json,IfcBuilding,,OregonAerial,,aerialReviews,pdxAerialAccess pdxAerialAttic pdxAerialException pdxAerialHatch pdxAerialRoofAccess pdxAerialSignage pdxAerialSlope pdxAerialSprinkler pdxAerialStairs pdxAerialStandpipe
 air-barrier26.json,IfcBuilding,,OregonAirBarrier,,airBarrierReviews,airAttic26 airBath26 airBlower26 airBoots26 airBoxes26 airCeiling26 airContinuity26 airDuctTest26 airFloor26 airGarage26 airGeneral26 airJoints26 airKnee26 airLights26 airPlate26 airRim26 airSealant26 airShaft26 airWalls26
 alarm-circuit.json,IfcProtectiveDevice,CIRCUITBREAKER,OregonFireAlarm,,fireAlarmReviews,alarmCircuitDedicated alarmCircuitLegibility alarmCircuitLocation alarmCircuitMarking alarmCircuitProtection
 alternative-approval.json,IfcBuilding,,OregonAlternativeApproval,,alternativeApprovalReviews,altMechanical altResidential altStructural

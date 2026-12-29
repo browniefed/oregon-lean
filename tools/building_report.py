@@ -138,6 +138,16 @@ ADVICE = {
     "doorDefaultCoating": "Verify the coating rating or use a supported emissivity category.",
     "doorDefaultBreakMaterial": "Verify both conductivity and thickness before claiming the break.",
     "doorDefaultRating": "Recalculate from the verified row including all applicable spacer, divider and break adjustments.",
+    "pdxAerialAccess": "Obtain approval for the proposed aerial access roads or document an applicable exception.",
+    "pdxAerialSprinkler": "Confirm approved automatic sprinkler protection or provide approved aerial access.",
+    "pdxAerialAttic": "Resolve combustible concealed attic spaces or use the aerial access route.",
+    "pdxAerialStairs": "Verify each exit enclosure rating and correct any shortfall or provide approved aerial access.",
+    "pdxAerialSlope": "Reconcile the steepest roof slope with the exception or provide approved aerial access.",
+    "pdxAerialRoofAccess": "Obtain approval for roof access from every stairway or use the aerial access route.",
+    "pdxAerialHatch": "Verify clear dimensions with the authority and revise the opening or access route.",
+    "pdxAerialSignage": "Document and correct the required signs at every stair serving the roof.",
+    "pdxAerialStandpipe": "Verify a roof termination when standpipes are required or use the aerial access route.",
+    "pdxAerialException": "Resolve each failed exception condition or obtain approval for aerial access.",
     "homeOutdoorSupport": "Provide a suitable foundation or pad. Verify grade clearance, support capacity and installation instructions.",
     "homeOutdoorAttachment": "Check the installed model and revision, then correct the support and fastening to match its installation instructions.",
     "hpwhInstructions": "Correct the drain installation against the instructions for the installed water heater.",
@@ -750,6 +760,16 @@ ISSUE = {
     "doorDefaultCoating": "The coating exceeds the emissivity limit for the selected category.",
     "doorDefaultBreakMaterial": "The thermal break does not meet both material requirements.",
     "doorDefaultRating": "The assigned rating does not reconcile with the verified default and adjustments.",
+    "pdxAerialAccess": "The reviewed aerial access route lacks approval.",
+    "pdxAerialSprinkler": "The selected exception lacks an approved automatic sprinkler system.",
+    "pdxAerialAttic": "A combustible concealed attic conflicts with the selected exception.",
+    "pdxAerialStairs": "An exit stair enclosure falls short of the exception rating.",
+    "pdxAerialSlope": "The roof slope exceeds the exception limit.",
+    "pdxAerialRoofAccess": "Approved roof access from every stairway was not established.",
+    "pdxAerialHatch": "A handrail or hatch clearance is below the applicable minimum for the exception.",
+    "pdxAerialSignage": "The required roof stair signage is incomplete.",
+    "pdxAerialStandpipe": "A required standpipe does not reach the roof and no qualifying termination was identified.",
+    "pdxAerialException": "At least one condition of the selected aerial access exception failed.",
     "homeOutdoorSupport": "The inspected outdoor equipment lacks a supporting foundation or pad.",
     "homeOutdoorAttachment": "The inspected installation lacks the required support or fastening.",
     "hpwhInstructions": "The general condensate installation differs from the reviewed instructions.",
@@ -2178,6 +2198,9 @@ def explain(finding, item, sources, facts):
     elif "doorDefault" in spec:
         result["why"] = finding["reason"]
         result.update(spec["doorDefault"])
+    elif "aerial" in spec:
+        result["why"] = finding["reason"]
+        result.update(spec["aerial"])
     elif rule in ("homeOutdoorSupport", "homeOutdoorAttachment"):
         result["why"] = finding["reason"]
     elif rule in (

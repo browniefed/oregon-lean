@@ -479,3 +479,13 @@ the surveyed profile, identify the responding apparatus and verify both
 approach and departure limits with the fire code official. Keep the
 approval tied to that profile. Neither the longitudinal grade check nor
 the turn radii establish this approval.
+
+### Portland aerial access
+
+[Exhibit B, D105.1, page 31](https://efiles.portlandoregon.gov/record/18133808/file/document/#page=31)
+contains a strict roof height trigger and a local exception. The printed
+customary and SI hatch widths disagree. Their length equivalents also differ
+slightly. Preserve both bounds and route intermediate results to the
+authority. Check the integrated exception text, applicable fire access
+guide, road geometry, stair signage under §504.3 and standpipe applicability
+separately. The exhibit alone cannot establish project approval.

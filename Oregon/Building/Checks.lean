@@ -57,6 +57,7 @@ import Oregon.Building.ZoneControl
 import Oregon.Building.EnergySummary
 import Oregon.Building.FireTurn
 import Oregon.Building.DoorDefault
+import Oregon.Building.Aerial
 import Oregon.Building.OutdoorSupport
 import Oregon.Building.HeatPumpDrain
 import Oregon.Building.RooftopReplacement
@@ -171,6 +172,9 @@ inductive Rule where
   | pdxTurnInside | pdxTurnOutside
   | doorDefaultLite | doorDefaultGap | doorDefaultCoating | doorDefaultBreakMaterial
   | doorDefaultRating
+  | pdxAerialAccess | pdxAerialSprinkler | pdxAerialAttic | pdxAerialStairs
+  | pdxAerialSlope | pdxAerialRoofAccess | pdxAerialHatch | pdxAerialSignage
+  | pdxAerialStandpipe | pdxAerialException
   | homeOutdoorSupport | homeOutdoorAttachment
   | hpwhInstructions | hpwhDisposal | hpwhFreeze | hpwhOutlet | hpwhCold
   | rtuWeight | rtuDimensions | rtuSupport | rtuPosition | rtuCurb | rtuDocuments
@@ -1354,6 +1358,36 @@ def spec : Rule → Spec
   | .doorDefaultRating => ⟨"2026 ORSC", "Table N1114.3(2)",
     "Glazed door adjusted default rating",
     "Verify the low-volume route, product construction and underlying table entry separately.", "determination", 1, false⟩
+  | .pdxAerialAccess => ⟨"2026 PFC", "D105.1",
+    "Aerial access approval above the roof height trigger",
+    "Verify adopted text, special approvals and road layout. Exception checks address only the selected route.", "determination", 1, false⟩
+  | .pdxAerialSprinkler => ⟨"2026 PFC", "D105.1",
+    "Aerial exception sprinkler approval",
+    "Verify adopted text, special approvals and road layout. Exception checks address only the selected route.", "determination", 1, false⟩
+  | .pdxAerialAttic => ⟨"2026 PFC", "D105.1",
+    "Aerial exception concealed attic condition",
+    "Verify adopted text, special approvals and road layout. Exception checks address only the selected route.", "determination", 1, false⟩
+  | .pdxAerialStairs => ⟨"2026 PFC", "D105.1",
+    "Aerial exception exit stair enclosure ratings",
+    "Verify adopted text, special approvals and road layout. Exception checks address only the selected route.", "determination", 1, false⟩
+  | .pdxAerialSlope => ⟨"2026 PFC", "D105.1",
+    "Aerial exception roof slope",
+    "Verify adopted text, special approvals and road layout. Exception checks address only the selected route.", "determination", 1, false⟩
+  | .pdxAerialRoofAccess => ⟨"2026 PFC", "D105.1",
+    "Aerial exception roof access from stairs",
+    "Verify adopted text, special approvals and road layout. Exception checks address only the selected route.", "determination", 1, false⟩
+  | .pdxAerialHatch => ⟨"2026 PFC", "D105.1",
+    "Aerial exception handrail and hatch clearances",
+    "Verify adopted text, special approvals and road layout. Exception checks address only the selected route.", "determination", 1, false⟩
+  | .pdxAerialSignage => ⟨"2026 PFC", "D105.1",
+    "Aerial exception roof stair signage",
+    "Verify adopted text, special approvals and road layout. Exception checks address only the selected route.", "determination", 1, false⟩
+  | .pdxAerialStandpipe => ⟨"2026 PFC", "D105.1",
+    "Aerial exception roof standpipe termination",
+    "Verify adopted text, special approvals and road layout. Exception checks address only the selected route.", "determination", 1, false⟩
+  | .pdxAerialException => ⟨"2026 PFC", "D105.1",
+    "Combined aerial access exception conditions",
+    "Verify adopted text, special approvals and road layout. Exception checks address only the selected route.", "determination", 1, false⟩
   | .homeOutdoorSupport => ⟨"2023 ORSC", "BCD interpretation 25-02 answer 1",
     "Foundation or pad for independent outdoor ground-supported mechanical equipment",
     "Verify the support design, grade clearance, permit edition and structural loads separately.", "determination", 1, false⟩
@@ -2244,6 +2278,7 @@ structure Facts where
   energySummaryReview : Option EnergySummary.Record := none
   fireTurnReview : Option FireTurn.Record := none
   doorDefaultReview : Option DoorDefault.Record := none
+  aerialReview : Option Aerial.Record := none
   outdoorSupportReview : Option OutdoorSupport.Record := none
   heatPumpDrainReview : Option HeatPumpDrain.Record := none
   rooftopReplacementReview : Option RooftopReplacement.Record := none
@@ -3255,6 +3290,19 @@ def Rule.doorDefaultKind : Rule → Option DoorDefault.Check
   | .doorDefaultRating => some .rating
   | _ => none
 
+def Rule.aerialKind : Rule → Option Aerial.Check
+  | .pdxAerialAccess => some .access
+  | .pdxAerialSprinkler => some .sprinkler
+  | .pdxAerialAttic => some .attic
+  | .pdxAerialStairs => some .stairs
+  | .pdxAerialSlope => some .slope
+  | .pdxAerialRoofAccess => some .roofAccess
+  | .pdxAerialHatch => some .hatch
+  | .pdxAerialSignage => some .signage
+  | .pdxAerialStandpipe => some .standpipe
+  | .pdxAerialException => some .exception
+  | _ => none
+
 def Rule.outdoorSupportKind : Rule → Option OutdoorSupport.Check
   | .homeOutdoorSupport => some .support
   | .homeOutdoorAttachment => some .attachment
@@ -3309,6 +3357,9 @@ def fireTurnResult (f : Facts) : Option Equipment.Finding := do
 
 def doorDefaultResult (f : Facts) : Option Equipment.Finding := do
   DoorDefault.evaluate (← f.rule.doorDefaultKind) (← f.doorDefaultReview)
+
+def aerialResult (f : Facts) : Option Equipment.Finding := do
+  Aerial.evaluate (← f.rule.aerialKind) (← f.aerialReview)
 
 def outdoorSupportResult (f : Facts) : Option Equipment.Finding := do
   OutdoorSupport.evaluate (← f.rule.outdoorSupportKind) (← f.outdoorSupportReview)
@@ -3368,6 +3419,10 @@ def fireTurnFacts (f : Facts) : Facts :=
 def doorDefaultFacts (f : Facts) : Facts :=
   if f.rule.doorDefaultKind.isNone then f
   else { f with measured := (doorDefaultResult f).bind Equipment.Finding.value, uncertainty := some 0 }
+
+def aerialFacts (f : Facts) : Facts :=
+  if f.rule.aerialKind.isNone then f
+  else { f with measured := (aerialResult f).bind Equipment.Finding.value, uncertainty := some 0 }
 
 def outdoorSupportFacts (f : Facts) : Facts :=
   if f.rule.outdoorSupportKind.isNone then f
@@ -5294,6 +5349,19 @@ def doorDefaultStop (f : Facts) : Option (Stop × String) := Id.run do
       return some (.review, "Use the determination derived from the door default evidence.")
     return none
 
+def aerialStop (f : Facts) : Option (Stop × String) := Id.run do
+  if f.rule.aerialKind.isNone then return none
+  if f.coverageConfirmed != some true then
+    return some (.missing, "Verify the complete aerial survey.")
+  match aerialResult f with
+  | none => return some (.missing, "Complete the aerial record for this check.")
+  | some (.outside reason) => return some (.outside, reason)
+  | some (.review reason) => return some (.review, reason)
+  | some result =>
+    if result.value != f.measured || f.uncertainty != some 0 then
+      return some (.review, "Use the determination derived from the aerial evidence.")
+    return none
+
 def outdoorSupportStop (f : Facts) : Option (Stop × String) := Id.run do
   if f.rule.outdoorSupportKind.isNone then return none
   if f.coverageConfirmed != some true then
@@ -6053,6 +6121,7 @@ def preflight (f : Facts) : Option (Stop × String) :=
   else if (energySummaryStop f).isSome then energySummaryStop f
   else if (fireTurnStop f).isSome then fireTurnStop f
   else if (doorDefaultStop f).isSome then doorDefaultStop f
+  else if (aerialStop f).isSome then aerialStop f
   else if (outdoorSupportStop f).isSome then outdoorSupportStop f
   else if (heatPumpDrainStop f).isSome then heatPumpDrainStop f
   else if (rooftopReplacementStop f).isSome then rooftopReplacementStop f
@@ -6254,6 +6323,7 @@ def report (facts : Array Facts) : Except String Json := do
     let f := energySummaryFacts f
     let f := fireTurnFacts f
     let f := doorDefaultFacts f
+    let f := aerialFacts f
     let f := outdoorSupportFacts f
     let f := heatPumpDrainFacts f
     let f := rooftopReplacementFacts f
@@ -6350,6 +6420,8 @@ def report (facts : Array Facts) : Except String Json := do
       ((fireTurnResult f).map Equipment.Finding.reason).getD reason
     else if f.rule.doorDefaultKind.isSome && (status == conditionMet || status == conditionFailed) then
       ((doorDefaultResult f).map Equipment.Finding.reason).getD reason
+    else if f.rule.aerialKind.isSome && (status == conditionMet || status == conditionFailed) then
+      ((aerialResult f).map Equipment.Finding.reason).getD reason
     else if f.rule.outdoorSupportKind.isSome && (status == conditionMet || status == conditionFailed) then
       ((outdoorSupportResult f).map Equipment.Finding.reason).getD reason
     else if f.rule.heatPumpDrainKind.isSome && (status == conditionMet || status == conditionFailed) then
@@ -6406,7 +6478,7 @@ def report (facts : Array Facts) : Except String Json := do
     let hideSurvey := (f.rule.boilerCheck || f.rule == Rule.elevatorPath || f.rule == Rule.elevatorAccess ||
       f.rule == Rule.elevatorDrains || f.rule.pipeCheck || f.rule.accessBase == Rule.applianceService || f.rule.elevation ||
       f.rule.pitCheck || f.rule.guardCheck || f.rule.hydrogenCheck || f.rule.recordCheck ||
-      f.rule.refrigerantKind.isSome || f.rule.ductKind.isSome || f.rule.residentialFanKind.isSome || f.rule.climateKind.isSome || f.rule.splitKind.isSome || f.rule.pipeInsulationKind.isSome || f.rule.rampKind.isSome || f.rule.elevatorPitKind.isSome || f.rule.adaDoorKind.isSome || f.rule.fixtureSettingKind.isSome || f.rule.liftDisconnectKind.isSome || f.rule.liftPowerKind.isSome || f.rule.energyRatingKind.isSome || f.rule.fenestrationKind.isSome || f.rule.supplementalHeatKind.isSome || f.rule.airBarrierKind.isSome || f.rule.simulationKind.isSome || f.rule.envelopeOpeningsKind.isSome || f.rule.insulationKind.isSome || f.rule.fixtureEfficiencyKind.isSome || f.rule.roomAccessoryKind.isSome || f.rule.accessibleToiletKind.isSome || f.rule.accessibleBasinKind.isSome || f.rule.accessibleUrinalKind.isSome || f.rule.accessibleShowerKind.isSome || f.rule.r3ExpansionKind.isSome || f.rule.accessScopeKind.isSome || f.rule.structuralErrataKind.isSome || f.rule.alternativeApprovalKind.isSome || f.rule.tanklessKind.isSome || f.rule.wetVentKind.isSome || f.rule.vesselKind.isSome || f.rule.fireAlarmKind.isSome || f.rule.faultCurrentKind.isSome || f.rule.measurePackageKind.isSome || f.rule.zoneControlKind.isSome || f.rule.energySummaryKind.isSome || f.rule.fireTurnKind.isSome || f.rule.doorDefaultKind.isSome || f.rule.outdoorSupportKind.isSome || f.rule.heatPumpDrainKind.isSome || f.rule.rooftopReplacementKind.isSome || f.rule.thermalProductKind.isSome || f.rule.plumbingSafetyKind.isSome || f.rule.receptacleKind.isSome || f.rule.legacyWiringKind.isSome || f.rule.manufacturedDuctKind.isSome || f.rule.homeLightKind.isSome || f.rule.heatMeasureKind.isSome || f.rule.showerKind.isSome || f.rule.energyFormKind.isSome || f.rule.energyProjectKind.isSome || f.rule.lightingKind.isSome || f.rule.energySystemKind.isSome || f.rule.energyHVACKind.isSome || f.rule.garageKind.isSome || f.rule.repairCheck || f.rule.interfaceKind.isSome || f.rule.serviceAccess || f.rule.installationCheck || f.rule.locationCheck || f.rule.structureCheck || f.rule.equipmentCheck || f.rule.exitDevice || f.rule.lightRecord || f.rule.adaBay || f.rule.adaCountCheck) && (gate f).isSome
+      f.rule.refrigerantKind.isSome || f.rule.ductKind.isSome || f.rule.residentialFanKind.isSome || f.rule.climateKind.isSome || f.rule.splitKind.isSome || f.rule.pipeInsulationKind.isSome || f.rule.rampKind.isSome || f.rule.elevatorPitKind.isSome || f.rule.adaDoorKind.isSome || f.rule.fixtureSettingKind.isSome || f.rule.liftDisconnectKind.isSome || f.rule.liftPowerKind.isSome || f.rule.energyRatingKind.isSome || f.rule.fenestrationKind.isSome || f.rule.supplementalHeatKind.isSome || f.rule.airBarrierKind.isSome || f.rule.simulationKind.isSome || f.rule.envelopeOpeningsKind.isSome || f.rule.insulationKind.isSome || f.rule.fixtureEfficiencyKind.isSome || f.rule.roomAccessoryKind.isSome || f.rule.accessibleToiletKind.isSome || f.rule.accessibleBasinKind.isSome || f.rule.accessibleUrinalKind.isSome || f.rule.accessibleShowerKind.isSome || f.rule.r3ExpansionKind.isSome || f.rule.accessScopeKind.isSome || f.rule.structuralErrataKind.isSome || f.rule.alternativeApprovalKind.isSome || f.rule.tanklessKind.isSome || f.rule.wetVentKind.isSome || f.rule.vesselKind.isSome || f.rule.fireAlarmKind.isSome || f.rule.faultCurrentKind.isSome || f.rule.measurePackageKind.isSome || f.rule.zoneControlKind.isSome || f.rule.energySummaryKind.isSome || f.rule.fireTurnKind.isSome || f.rule.doorDefaultKind.isSome || f.rule.aerialKind.isSome || f.rule.outdoorSupportKind.isSome || f.rule.heatPumpDrainKind.isSome || f.rule.rooftopReplacementKind.isSome || f.rule.thermalProductKind.isSome || f.rule.plumbingSafetyKind.isSome || f.rule.receptacleKind.isSome || f.rule.legacyWiringKind.isSome || f.rule.manufacturedDuctKind.isSome || f.rule.homeLightKind.isSome || f.rule.heatMeasureKind.isSome || f.rule.showerKind.isSome || f.rule.energyFormKind.isSome || f.rule.energyProjectKind.isSome || f.rule.lightingKind.isSome || f.rule.energySystemKind.isSome || f.rule.energyHVACKind.isSome || f.rule.garageKind.isSome || f.rule.repairCheck || f.rule.interfaceKind.isSome || f.rule.serviceAccess || f.rule.installationCheck || f.rule.locationCheck || f.rule.structureCheck || f.rule.equipmentCheck || f.rule.exitDevice || f.rule.lightRecord || f.rule.adaBay || f.rule.adaCountCheck) && (gate f).isSome
     let metadata := if hideSurvey || ((f.rule.protection || f.rule.loftCheck || f.rule.pdxFire || f.rule.grade || f.rule == Rule.escapeOpenings) && (gate f).isSome) ||
         (cleanoutStop f).isSome || (f.rule.limited && (specialSpaceStop f).isSome) ||
         (f.rule == Rule.dedicatedHeight && (dedicatedStop f).isSome) ||
@@ -6503,6 +6575,12 @@ def report (facts : Array Facts) : Except String Json := do
       | some k, some r =>
         if status == conditionMet || status == conditionFailed then
           metadata.setObjVal! "doorDefault" (DoorDefault.metrics k r)
+        else metadata
+      | _, _ => metadata
+    let metadata := match f.rule.aerialKind, f.aerialReview with
+      | some k, some r =>
+        if status == conditionMet || status == conditionFailed then
+          metadata.setObjVal! "aerial" (Aerial.metrics k r)
         else metadata
       | _, _ => metadata
     let metadata := match f.rule.refrigerantKind, f.refrigerantReview with

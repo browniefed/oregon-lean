@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 618 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 628 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and [IFC examples for each registered check](#ifc-examples-by-rule). | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -168,8 +168,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-118 stored models with 131 manifests and 120 generated models. Each of the
-618 rules reaches at least one `conditionMet` or `conditionFailed`
+119 stored models with 132 manifests and 120 generated models. Each of the
+628 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad`, `liftPowerOpening`, `accessAffected`,
 `accessElevatorRequired` and `osscAssemblyPrimary`. For these triggers,
@@ -4951,3 +4951,35 @@ entry, including product eligibility. Use exact thousandths of customary
 U-factor for BaseMilliU and AssignedMilliU. Only the private record carries
 those inputs. The comparison checks the adjustments, without determining
 whether the installed assembly satisfies a project envelope target.
+
+## Portland aerial access
+
+[Aerial](Aerial.lean) screens a selected route under
+[Portland D105.1](https://efiles.portlandoregon.gov/record/18133808/file/document/#page=31).
+See the [survey](../../tools/fixtures/building/aerial.ifc) and its
+[manifest](../../tools/fixtures/building/aerial.json). Verify the adoption,
+jurisdiction, special approvals and applicability for each IfcBuilding.
+
+Provide an OregonAerial occurrence survey. In its aerialReviews entry,
+list each AerialAccessHeight IfcAnnotation GlobalId in heightSurveys.
+Confirm the established grade plane and complete roof feature inventory
+in gradeAndFeaturesConfirmed. Supply a nonnegative integer heightErrorUm
+covering the surveyed span. Directly contain the dimensions in the building
+and share its upright placement. Use Name Eave for a pitched-roof eave,
+WallIntersection for an exterior roof-wall junction or Parapet for the top
+of a parapet. Each Axis / Curve3D representation must hold one upward
+two-point vertical IfcPolyline starting at the common grade elevation.
+The importer takes the greatest span and includes model precision and
+conversion uncertainty. It cannot identify missing real-world features
+or determine the legal grade plane from an incomplete model.
+
+A height interval spanning the strict trigger needs review. Above the
+trigger use Route aerial for a decision on documented road approval, or
+exception for separate conditions and a combined result. The latter needs
+the complete building survey, including exit enclosure ratings, the
+steepest roof slope in hundredths of a percent, stair access, signage and
+standpipe requirements. Confirm all required stairs and access devices.
+For the unoccupied roof device option, record the narrowest clear rail
+spacing and clear hatch dimensions in micrometres. Verify the shorter side
+as width. Review measurements that meet only one of the conflicting printed
+values. An unsuccessful exception does not decide compliance by other routes.
