@@ -328,13 +328,17 @@ def ada_chapters(checks, sources, index, topics):
         raise ValueError("Unmatched DOJ references")
 
 
-def manufactured_chapters(sources, index, topics):
+def manufactured_chapters(checks, sources, index, topics):
     md = manufactured_locators
     sources["BCD park scope"] = (
         "https://www.oregon.gov/bcd/codes-stand/pages/parks.aspx"
     )
     for edition, (url, *_) in md.BOOKS.items():
         sources[edition] = url
+    links = {}
+    for check in checks:
+        if check["discipline"] == "manufactured" and check["status"] == "experimental":
+            links.setdefault((check["edition"], check["provision"]), []).append(check)
     for r in md.decode(md.SNAPSHOT.read_bytes()):
         edition = r["edition"]
         gap = (
@@ -342,16 +346,35 @@ def manufactured_chapters(sources, index, topics):
             if edition == md.INSTALL
             else "Verify park work under Division 600 and the 2005 amendments. Check separate permits."
         )
+        active = (
+            links.pop((edition, r["identifier"]), [])
+            if r["kind"] == "subsection"
+            else []
+        )
+        url, digest, *_ = md.BOOKS[edition]
+        if any(
+            c["sha256"] != digest or c["source"] != url + "#page=" + r["page"]
+            for c in active
+        ):
+            raise ValueError("Recheck manufactured dwelling page or edition")
         topics[len(index)] = {
             "kind": r["kind"],
             "printedPage": r["printedPage"],
-            "sha256": md.BOOKS[edition][1],
-            "rules": [],
-            "gap": gap,
+            "sha256": digest,
+            "rules": [c["rule"] for c in active],
+            "gap": " | ".join(c["next"] for c in active) or gap,
         }
         index.append(
-            ("manufactured", edition, r["identifier"], "review", int(r["page"]))
+            (
+                "manufactured",
+                edition,
+                r["identifier"],
+                "partial" if active else "review",
+                int(r["page"]),
+            )
         )
+    if links:
+        raise ValueError("Unmatched manufactured dwelling provision")
 
 
 def inventory(request):
@@ -405,7 +428,7 @@ def inventory(request):
     }
     topics = {}
     if "manufactured" in selected:
-        manufactured_chapters(sources, index, topics)
+        manufactured_chapters(checks, sources, index, topics)
     for r in records("BuildingStandards", "000"):
         name = r["citation"]
         area = books.get(

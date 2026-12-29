@@ -2948,6 +2948,101 @@ class Building(unittest.TestCase):
                 self.assertIsNone(row["spec"]["limit"])
                 self.assertNotIn("stallFailures", row["spec"])
 
+    def test_manufactured_duct(self):
+        def reading(n, e=0):
+            return {"value": n, "error": e}
+
+        base = {
+            "evidenceRef": "PRIVATE",
+            "subject": "PRIVATE",
+            "scopeConfirmed": True,
+            "coverageConfirmed": True,
+            "exceptionsCleared": True,
+            "edition": "2010 OMDISC",
+            "unit": "determination",
+            "measured": 1,
+            "uncertainty": 0,
+        }
+        common = {
+            "recordRef": "PRIVATE",
+            "recordConfirmed": True,
+            "underfloorHVAC": True,
+            "installationConfirmed": True,
+        }
+        tests = []
+
+        def check(suffix, status, **values):
+            tests.append(
+                (
+                    {
+                        **base,
+                        "rule": "mdDuct" + suffix,
+                        "manufacturedDuctReview": {**common, **values},
+                    },
+                    status,
+                )
+            )
+
+        check("Listing", MISSING, listedUL181=True, recordRef=" ")
+        check("Listing", MISSING, listedUL181=True, installationConfirmed=False)
+        check("Listing", "inapplicable", underfloorHVAC=False)
+        check("Listing", FAIL, listedUL181=False)
+        check("Listing", MET, listedUL181=True)
+        check("Support", REVIEW, supportMethod="PRIVATE")
+        check("Support", FAIL, supportMethod="none")
+        for method in ("strap", "masonryBlock", "pressureTreatedBlock"):
+            check("Support", MET, supportMethod=method)
+        for offset, state in [(-2, FAIL), (-1, REVIEW), (0, REVIEW), (1, MET)]:
+            check("Insulation", state, milliR=reading(8000 + offset, 1))
+            check("Vapor", state, milliPerm=reading(1000 - offset, 1))
+            check(
+                "Gap",
+                state,
+                outerEnvelopeConfirmed=True,
+                bearingSurfaceConfirmed=True,
+                clearanceUm=reading(25400 + offset, 1),
+                recordRef=None,
+                recordConfirmed=False,
+            )
+        check("Gap", MISSING, outerEnvelopeConfirmed=True, clearanceUm=reading(28000))
+        for delta, state in [(-3, FAIL), (-2, REVIEW), (1, REVIEW), (2, MET)]:
+            check(
+                "Bore",
+                state,
+                collarsConfirmed=True,
+                largestCollarUm=reading(200000, 1),
+                boreUm=reading(200000 + delta, 1),
+            )
+        check(
+            "Bore",
+            MISSING,
+            collarsConfirmed=True,
+            largestCollarUm=reading(0),
+            boreUm=reading(200000),
+        )
+        check(
+            "Condition",
+            MISSING,
+            undamaged=True,
+            penetrationsSealed=True,
+            instructionsFollowed=True,
+        )
+        r = query({"action": "buildingNotice", "facts": [f for f, _ in tests]})
+        self.assertNotIn("PRIVATE", json.dumps(r))
+        self.assertEqual([x["status"] for x in r["findings"]], [s for _, s in tests])
+        inv = query(
+            {
+                "action": "buildingInventory",
+                "discipline": "manufactured",
+                "prefix": "8-5",
+            }
+        )
+        self.assertEqual(
+            {rule for row in inv["locators"] for rule in row["rules"]},
+            {f["rule"] for f, _ in tests},
+        )
+        self.assertEqual(len(inv["checks"]), 7)
+
     def test_ramp(self):
         def reading(n, e=0):
             return {"value": n, "error": e}
@@ -6892,7 +6987,7 @@ class Building(unittest.TestCase):
             registry = [
                 row for row in csv.DictReader(f) if row["status"] == "experimental"
             ]
-        self.assertEqual(len(registry), 326)
+        self.assertEqual(len(registry), 333)
         self.assertEqual(set(ADVICE), {r["rule"] for r in registry})
         examples = [{"rule": row["rule"], "subject": "inventory"} for row in registry]
         result = query({"action": "building", "facts": examples})
@@ -7456,6 +7551,60 @@ class IFC(unittest.TestCase):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
         self.path = Path(folder.name) / "example.ifc"
+
+    def test_ifc_manufactured_duct(self):
+        path = DATA / "md-ducts.ifc"
+        src = path.read_text()
+        self.manifest = json.loads(path.with_suffix(".json").read_text())
+        for qualitative in (True, False):
+            rows = review(
+                path,
+                self.manifest,
+                findings_only=not qualitative,
+                qualitative=qualitative,
+            )["findings"]
+            self.assertEqual([f["status"] for f in rows], [MET] * 7 + [FAIL] * 7)
+            self.assertNotIn("PRIVATE", json.dumps(rows))
+            self.assertIn("damaged", rows[-1]["why"])
+            if qualitative:
+                self.assertNotIn("25400", json.dumps(rows))
+                self.assertNotIn("milliPerm", json.dumps(rows))
+            else:
+                self.assertEqual(rows[3]["boreUm"]["value"], 200000)
+                self.assertEqual(rows[4]["clearanceUm"]["value"], 25400)
+        cases = []
+
+        def check(text, expected):
+            facts, _ = self.changed(text)
+            cases.extend(zip(facts[:7], expected))
+
+        check(
+            src.replace("150.,100.,$,$", "150.,$,$,$"),
+            [MET] * 3 + [MISSING, MISSING, MET, MET],
+        )
+        check(
+            src.replace("5000.,3000.", "2000.,3000."), [MET] * 4 + [MISSING, MET, MET]
+        )
+        check(
+            src.replace("150.,100.,$,$", "150.,99.,$,$"),
+            [MET] * 3 + [FAIL, MET, MET, MET],
+        )
+        check(
+            src.replace("PRIVATE-DUCT-100", "WRONG"),
+            [MISSING] * 4 + [MET, MISSING, MISSING],
+        )
+        check(
+            src.replace("IFCINTEGER(8000)", "IFCREAL(8000.)"),
+            [MISSING] * 4 + [MET, MISSING, MISSING],
+        )
+        a = self.manifest["manufacturedDuctReviews"][str(100).zfill(22)]
+        a["geometryErrorUm"] = 1
+        check(src, [MET] * 3 + [REVIEW, REVIEW, MET, MET])
+        a["errors"] = {}
+        check(src, [MET, MISSING, MISSING, MISSING, REVIEW, MET, MET])
+        a["edition"] = "2002 OMD&P"
+        check(src, [REVIEW] * 7)
+        self.assertEqual(statuses([f for f, _ in cases]), [s for _, s in cases])
 
     def test_ifc_ramp(self):
         path = DATA / "ramps.ifc"

@@ -475,6 +475,13 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | adaRampSlope | 2010 ADA | Running slope of a straight new accessible ramp run | determination |
 | adaRampCross | 2010 ADA | Cross slope of a straight new accessible ramp run | determination |
 | adaRampRise | 2010 ADA | Vertical rise along a single new accessible ramp run | determination |
+| mdDuctListing | 2010 OMDISC | Underfloor HVAC duct product listing | determination |
+| mdDuctInsulation | 2010 OMDISC | Insulation rating of manufactured dwelling duct material | determination |
+| mdDuctVapor | 2010 OMDISC | Permeance rating of the duct vapor retarder | determination |
+| mdDuctBore | 2010 OMDISC | Duct inside diameter compared with the largest connected plenum collar | determination |
+| mdDuctGap | 2010 OMDISC | Lowest duct jacket above the governing flat surface | determination |
+| mdDuctSupport | 2010 OMDISC | Support method for an underfloor duct run | determination |
+| mdDuctCondition | 2010 OMDISC | Route, damage, sealing and installation review for an underfloor duct | determination |
 | adaCount | 2010 ADA | Sum of facility shortages by parking use | shortfall |
 | adaVanCount | 2010 ADA | Van count from required accessible spaces | stalls |
 | adaWidths | 2010 ADA | Combined stall and aisle width options | pair |

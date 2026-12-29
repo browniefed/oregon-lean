@@ -2302,6 +2302,113 @@ def duct_survey(group, a, products, scale, context, trace):
     return survey
 
 
+def md_duct_geometry(duct, entry, products, boxes, scale, context, record, trace):
+    require(
+        not duct.HasOpenings and not duct.IsDecomposedBy and not duct.IsNestedBy,
+        "verify an intact single duct segment",
+    )
+    ends, radius, inner = circular_axis(duct, scale, context)
+    require(
+        inner is not None and ends[0][2] == ends[1][2],
+        "verify horizontal duct with bore and jacket",
+    )
+    error = entry.get("geometryErrorUm")
+    require(type(error) is int and error >= 0, "supply the dimensional uncertainty")
+    record["boreUm"] = {"value": integral_um(2 * inner), "error": error}
+    guid = entry["slab"]
+    floor = products[guid]
+    require(
+        floor.is_a("IfcSlab")
+        and not floor.HasOpenings
+        and not floor.IsDecomposedBy
+        and not floor.IsNestedBy
+        and guid in boxes,
+        "verify a flat, continuous supporting slab",
+    )
+    require(
+        all(
+            p.GlobalId == guid or not (p.is_a("IfcSlab") or p.is_a("IfcFooting"))
+            for p in products.values()
+        ),
+        "review multiple potential bearing surfaces",
+    )
+    x, y, z, t, w, d, h = boxes[guid]
+    for px, py, _ in ends:
+        u, v = rotate(px - x, py - y, -t)
+        require(
+            abs(u) + radius <= w / 2 and abs(v) + radius <= d / 2,
+            "confirm slab coverage of the whole run",
+        )
+    gap = integral_um(ends[0][2] - radius - z - h)
+    require(gap >= 0, "resolve the duct intersecting or below the slab")
+    trace["slab"] = guid
+    trace["outerDiameterUm"] = integral_um(2 * radius)
+    record["clearanceUm"] = {"value": gap, "error": error}
+
+
+def md_duct_reviews(entries, products, boxes, scale, context, confirmed):
+    facts, details = [], {}
+    require(set(entries) <= products.keys(), "unknown manufactured dwelling duct")
+    types = {
+        "ListedUL181": "IfcBoolean",
+        "MilliR": "IfcInteger",
+        "MilliPerm": "IfcInteger",
+        "LargestCollarUm": "IfcInteger",
+        "SupportMethod": "IfcLabel",
+        "Undamaged": "IfcBoolean",
+        "PenetrationsSealed": "IfcBoolean",
+        "InstructionsFollowed": "IfcBoolean",
+        "RouteUnrestricted": "IfcBoolean",
+    }
+    for guid, a in sorted(entries.items()):
+        obj = products[guid]
+        trace = details[guid] = {"entity": obj.is_a()}
+        record = {}
+        if obj.is_a("IfcDuctSegment"):
+            for key in (
+                "installationConfirmed",
+                "underfloorHVAC",
+                "recordConfirmed",
+                "collarsConfirmed",
+                "bearingSurfaceConfirmed",
+                "outerEnvelopeConfirmed",
+            ):
+                if type(a.get(key)) is bool:
+                    record[key] = a[key]
+            try:
+                source, _ = inspection_record(
+                    obj, "OregonManufacturedDuct", a["recordRef"], types, trace
+                )
+                for key in ("milliR", "milliPerm", "largestCollarUm"):
+                    if key in source:
+                        error = a.get("errors", {}).get(key)
+                        value = source.pop(key)
+                        if type(error) is int and error >= 0:
+                            source[key] = {"value": value, "error": error}
+                record.update(source, recordRef=a["recordRef"])
+            except (ValueError, TypeError, AttributeError, IndexError, KeyError) as exc:
+                trace["recordProblem"] = str(exc)
+            try:
+                md_duct_geometry(obj, a, products, boxes, scale, context, record, trace)
+            except (ValueError, TypeError, AttributeError, IndexError, KeyError) as exc:
+                trace["geometryProblem"] = str(exc)
+        else:
+            trace["problem"] = "identify a duct segment"
+        for rule in (
+            "mdDuctListing",
+            "mdDuctInsulation",
+            "mdDuctVapor",
+            "mdDuctBore",
+            "mdDuctGap",
+            "mdDuctSupport",
+            "mdDuctCondition",
+        ):
+            fact = base_fact(a, guid, rule, "determination", confirmed)
+            fact["manufacturedDuctReview"] = record
+            facts.append(fact)
+    return facts, details
+
+
 def duct_reviews(entries, model, products, scale, context, confirmed):
     """Extract straight rectangular segments and reviewed records for a single exterior route."""
     facts, details = [], {}
@@ -5605,10 +5712,16 @@ def pipe_axis(product, scale, context):
         product.is_a("IfcPipeSegment") and product.ObjectPlacement,
         "expected a located pipe segment",
     )
+    points, radius, _ = circular_axis(product, scale, context)
+    return points, radius
+
+
+def circular_axis(product, scale, context):
     (rep,) = product.Representation.Representations
     (solid,) = rep.Items
     require(
-        rep.ContextOfItems == context
+        product.ObjectPlacement
+        and rep.ContextOfItems == context
         and rep.RepresentationIdentifier == "Body"
         and rep.RepresentationType == "AdvancedSweptSolid"
         and solid.is_a() == "IfcSweptDiskSolid"
@@ -5628,7 +5741,12 @@ def pipe_axis(product, scale, context):
     require(
         sum(n > 0 for n in delta) == 1, "verify a single nonzero cardinal pipe axis"
     )
-    return points, Fraction(str(solid.Radius)) * scale
+    inner = (
+        Fraction(str(solid.InnerRadius)) * scale
+        if solid.InnerRadius is not None
+        else None
+    )
+    return points, Fraction(str(solid.Radius)) * scale, inner
 
 
 def straight_pipe_spans(pipes, scale, context, detail):
@@ -8637,6 +8755,7 @@ def extract(path, assertions):
         or assertions.get("pipeInsulationReviews")
         or assertions.get("homeLightReviews")
         or assertions.get("heatMeasureReviews")
+        or assertions.get("manufacturedDuctReviews")
         or assertions.get("ductReviews")
         or assertions.get("showerReviews")
         or assertions.get("energyFormReviews")
@@ -8851,6 +8970,15 @@ def extract(path, assertions):
         assertions.get("heatMeasureReviews", {}), by_id, confirmed
     )
     facts.extend(heat_measures)
+    md_ducts, md_details = md_duct_reviews(
+        assertions.get("manufacturedDuctReviews", {}),
+        by_id,
+        boxes,
+        scale,
+        context,
+        confirmed,
+    )
+    facts.extend(md_ducts)
     ducts, duct_details = duct_reviews(
         assertions.get("ductReviews", {}), model, by_id, scale, context, confirmed
     )
@@ -9080,6 +9208,7 @@ def extract(path, assertions):
         "pipeInsulationReviews": insulation_details,
         "homeLightReviews": home_light_details,
         "heatMeasureReviews": heat_measure_details,
+        "manufacturedDuctReviews": md_details,
         "ductReviews": duct_details,
         "showerReviews": shower_details,
         "energyFormReviews": form_details,

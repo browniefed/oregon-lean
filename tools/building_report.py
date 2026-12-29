@@ -4,6 +4,13 @@ import csv
 from pathlib import Path
 
 ADVICE = {
+    "mdDuctListing": "Select a listed duct system and verify the supplied product against its listing.",
+    "mdDuctInsulation": "Specify adequately insulated duct material and recheck connections.",
+    "mdDuctVapor": "Choose a lower permeance retarder and verify its ratings and seams.",
+    "mdDuctBore": "Increase the duct bore to accommodate every connected collar and recheck the outside envelope.",
+    "mdDuctGap": "Raise the run with suitable supports and remeasure the lowest jacket point.",
+    "mdDuctSupport": "Install approved supports that maintain clearance and avoid compression.",
+    "mdDuctCondition": "Review the listed defects, remove airflow restrictions, repair damage and verify sealing and connections.",
     "adaRampSlope": "Extend the horizontal run or reduce the rise. Recheck landing locations.",
     "adaRampCross": "Reduce the elevation difference between the sides and recheck drainage.",
     "adaRampRise": "Reduce the rise per run or divide the route with a compliant intermediate landing.",
@@ -324,6 +331,13 @@ ADVICE = {
 # Written for a recipient who can consult the cited edition separately.
 # No interpolation of measurements, private reasons, limits or source excerpts.
 ISSUE = {
+    "mdDuctListing": "The product review found the required listing absent.",
+    "mdDuctInsulation": "The duct insulation rating falls below the minimum.",
+    "mdDuctVapor": "The vapor retarder allows too much moisture transmission.",
+    "mdDuctBore": "The duct bore is smaller than a connected plenum collar.",
+    "mdDuctGap": "The outside of the duct sits too close to the supporting surface.",
+    "mdDuctSupport": "The installation review found the duct unsupported.",
+    "mdDuctCondition": "The inspection found a problem with the route, condition, seals or installation.",
     "adaRampSlope": "The ramp is too steep along the direction of travel.",
     "adaRampCross": "The ramp slopes too steeply across its travel path.",
     "adaRampRise": "This ramp run rises too far between landings.",
@@ -1058,6 +1072,16 @@ FORM_CAUSES = {
 
 def failure_reason(rule, spec):
     # Never echo unknown codes or free-form review notes.
+    if rule == "mdDuctCondition":
+        issues = spec.get("manufacturedDuct", {}).get("issues", [])
+        reasons = {
+            "damage": "The duct is damaged or compressed.",
+            "sealing": "The inspection found an unsealed opening.",
+            "support or connection instructions": "Support or connection details conflict with installation instructions.",
+            "airflow restrictions": "The duct routing restricts airflow.",
+        }
+        if issues and all(k in reasons for k in issues):
+            return " ".join(reasons[k] for k in issues)
     if rule == "splitException26":
         issues = spec.get("split", {}).get("issues", [])
         reasons = {
@@ -1258,6 +1282,17 @@ def explain(finding, item, sources, facts):
     elif rule in ("adaRampSlope", "adaRampCross", "adaRampRise"):
         result["why"] = failure_reason(rule, spec) if failed else finding["reason"]
         result.update(spec["ramp"])
+    elif rule in (
+        "mdDuctListing",
+        "mdDuctInsulation",
+        "mdDuctVapor",
+        "mdDuctBore",
+        "mdDuctGap",
+        "mdDuctSupport",
+        "mdDuctCondition",
+    ):
+        result["why"] = failure_reason(rule, spec) if failed else finding["reason"]
+        result.update(spec["manufacturedDuct"])
     elif rule in HOME_LIGHT_RULES:
         result["why"] = failure_reason(rule, spec) if failed else finding["reason"]
         result.update(spec["homeLight"])

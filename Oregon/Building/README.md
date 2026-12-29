@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 326 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 333 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and five additional checks on supplied facts. | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -149,8 +149,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-62 stored models with 73 manifests and 15 generated models. Each of the
-326 rules reaches at least one `conditionMet` or `conditionFailed`
+63 stored models with 74 manifests and 15 generated models. Each of the
+333 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Some examples rely on inspection records, product
 ratings and reviewer assertions. This audit measures execution of the
 registered rules. It cannot measure the percentage of each code covered,
@@ -2526,6 +2526,48 @@ positive intersection. The example has a column in a shared aisle.
 Expect a width match, an inapplicable side check, and an intrusion failure
 for the aisle alone. The checks do not simulate a parked vehicle blocking
 a ramp or establish the adequacy of the accessible route.
+
+### Manufactured dwelling underfloor HVAC ducts
+
+[2010 OMDISC §8-5](https://www.oregon.gov/bcd/codes-stand/Documents/md-2010omdisc-codebook.pdf#page=61)
+covers underfloor heating and air conditioning ducts. Select the installation
+code independently from the park or residential code. The [Lean module](ManufacturedDuct.lean)
+evaluates listing, insulation, vapor permeance, bore relative to the largest
+connected plenum collar, clearance, support method and an inspection of route,
+damage, sealing and connections. Liner construction, field continuity, fitting
+details, turns, splices, specified joint fastening and additional installation
+instructions still need review.
+
+```sh
+dist/ifc-env/bin/python tools/building_ifc.py tools/fixtures/building/md-ducts.ifc tools/fixtures/building/md-ducts.json --qualitative
+```
+
+Key `manufacturedDuctReviews` by `IfcDuctSegment` GlobalId as in the
+[example](../../tools/fixtures/building/md-ducts.json). Confirm the installation
+scope, underfloor HVAC use, project coverage and exceptions. Match `recordRef`
+to an occurrence property set named `OregonManufacturedDuct`. It carries
+`ListedUL181`, `Undamaged`, `PenetrationsSealed`, `InstructionsFollowed`
+and `RouteUnrestricted` as reviewed booleans. Record `SupportMethod` as
+`strap`, `masonryBlock`, `pressureTreatedBlock` or `none`. Other methods
+need review. Use nonnegative integer `MilliR` and `MilliPerm` in thousandths
+of the US ratings and `LargestCollarUm` in micrometres. Supply a separate
+error bound for each in `errors`. Reviewers must verify the product evidence
+and the collar inventory.
+
+The geometry profile uses one straight horizontal hollow circular sweep.
+The inner surface represents the bore. Confirm the outer radius includes
+the installed jacket. Supply `geometryErrorUm` as a bound on each derived
+dimension. For the gap check only, identify the single governing rectangular
+slab and confirm complete coverage of the underlying surfaces. Multiple
+slabs, footings, openings or incomplete coverage block this measurement.
+The adapter cannot verify site conditions, concealed damage or a listing
+from shape alone. A missing product record leaves an independently measured
+gap available. A missing slab leaves the product checks available.
+
+For JSON, put the scope flags and evidence under `manufacturedDuctReview`.
+Use lower camel case and supply `{value,error}` for `milliR`, `milliPerm`,
+`largestCollarUm`, `boreUm` and `clearanceUm`. The bore check compares both
+uncertainty intervals. The qualifying example meets the boundaries exactly.
 
 ### Federal accessible ramps
 

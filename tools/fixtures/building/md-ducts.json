@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "sha256": "4d5e0b1e0887c2f3629559fb2a6c613a6e2588482728b23aa587028596fcf30d",
+  "coverageConfirmed": true,
+  "manufacturedDuctReviews": {
+    "0000000000000000000100": {
+      "edition": "2010 OMDISC",
+      "source": "PRIVATE-INSPECTION",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordRef": "PRIVATE-DUCT-100",
+      "recordConfirmed": true,
+      "installationConfirmed": true,
+      "underfloorHVAC": true,
+      "collarsConfirmed": true,
+      "bearingSurfaceConfirmed": true,
+      "outerEnvelopeConfirmed": true,
+      "slab": "0000000000000000000050",
+      "geometryErrorUm": 0,
+      "errors": {
+        "milliR": 0,
+        "milliPerm": 0,
+        "largestCollarUm": 0
+      }
+    },
+    "0000000000000000000200": {
+      "edition": "2010 OMDISC",
+      "source": "PRIVATE-INSPECTION",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordRef": "PRIVATE-DUCT-200",
+      "recordConfirmed": true,
+      "installationConfirmed": true,
+      "underfloorHVAC": true,
+      "collarsConfirmed": true,
+      "bearingSurfaceConfirmed": true,
+      "outerEnvelopeConfirmed": true,
+      "slab": "0000000000000000000050",
+      "geometryErrorUm": 0,
+      "errors": {
+        "milliR": 0,
+        "milliPerm": 0,
+        "largestCollarUm": 0
+      }
+    }
+  }
+}
