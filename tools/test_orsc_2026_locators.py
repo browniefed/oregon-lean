@@ -212,7 +212,12 @@ class Snapshot(unittest.TestCase):
             and r["identifier"] == "R109.1.7"
             and r["marker"] == "heading"
         )
-        self.assertEqual((row["marking"], row["rules"]), ("blue", []))
+        self.assertEqual((row["marking"], row["scope"]), ("blue", "partial"))
+        self.assertIn("summaryPosting", row["rules"])
+        self.assertEqual(len(row["rules"]), 11)
+        for ref in listed:
+            if ref.get("marker") == "cross-reference" and ref["identifier"] == "R109.1.7":
+                self.assertEqual(ref["rules"], [])
 
     def test_problems_are_reported(self):
         def broken(change):

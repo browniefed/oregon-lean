@@ -3065,6 +3065,85 @@ INSPECTION_PROFILES = {
             (),
         ),
     ],
+    "energySummary": [
+        (
+            (
+                "IfcBuilding",
+            ),
+            "OregonEnergySummary",
+            (
+                "summaryPosting",
+                "summaryLocation",
+                "summaryPermit",
+                "summaryInsulation",
+                "summaryGlazing",
+                "summaryEquipment",
+                "summaryLeakage",
+                "summarySolar",
+                "summaryReady",
+                "summaryRating",
+                "summarySimulated",
+            ),
+            (
+                "NewDwelling",
+                "Chapter11Selected",
+                "ExceptionOrAlternate",
+                "Posted",
+                "BuilderPrepared",
+                "PreparerApproved",
+                "Durable",
+                "Conspicuous",
+                "NearFurnace",
+                "NearPrimaryPanel",
+                "ControlsClear",
+                "DirectoryClear",
+                "DisconnectsClear",
+                "OtherElementsClear",
+                "PermitEditionShown",
+                "PathShown",
+                "MeasuresApply",
+                "TableReferenceResolved",
+                "SelectionsShown",
+                "EnvelopeRValues",
+                "DuctsOutsideConditioned",
+                "DuctRValues",
+                "GlazingPresent",
+                "GlazingU",
+                "SolarGain",
+                "MultipleValues",
+                "LargestAreaShown",
+                "WeightedAvailable",
+                "WeightedShown",
+                "TypesAndSizes",
+                "OrdinaryEquipment",
+                "EfficienciesShown",
+                "SpecialHeaters",
+                "HeaterCountsShown",
+                "HeaterLocationsShown",
+                "DuctTestRequired",
+                "DuctFinalShown",
+                "EnvelopeTestRequired",
+                "EnvelopeFinalShown",
+                "SolarInstalled",
+                "SolarLocations",
+                "ArrayCapacity",
+                "InverterEfficiency",
+                "TiltAndOrientation",
+                "ReadyZoneProvided",
+                "ReadyLocation",
+                "ReadyDimensions",
+                "EriDetermined",
+                "EriWithGeneration",
+                "EriWithoutGeneration",
+                "SimulationPermitDetails",
+                "SimulationOccupancyDetails",
+            ),
+            (
+                "Path",
+            ),
+            (),
+        ),
+    ],
     "outdoorSupport": [
         (
             ("IfcCondenser", "IfcUnitaryEquipment", "IfcChiller"),
@@ -3895,11 +3974,29 @@ def alarm_circuit(device, entry, trace):
     return not others
 
 
+def summary_documents(products):
+    """Index named posting references across all dwellings, including unselected ones."""
+    by_subject, by_ref = {}, {}
+    for product in products.values():
+        if not product.is_a("IfcBuilding"):
+            continue
+        for rel in product.HasAssociations:
+            if not rel.is_a("IfcRelAssociatesDocument"):
+                continue
+            doc = rel.RelatingDocument
+            if doc and doc.is_a("IfcDocumentReference") and doc.Name == "OregonEnergySummary":
+                by_subject.setdefault(product.GlobalId, []).append(doc)
+                by_ref.setdefault(doc.Identification, []).append(product.GlobalId)
+    return by_subject, by_ref
+
+
 def profile_records(entries, products, confirmed, key):
     require(
         isinstance(entries, dict) and set(entries) <= products.keys(),
         "unknown inspection record object",
     )
+    if key == "energySummary" and entries:
+        summaries, dwellings = summary_documents(products)
     facts, details = [], {}
     for guid, a in sorted(entries.items()):
         product = products[guid]
@@ -3977,6 +4074,15 @@ def profile_records(entries, products, confirmed, key):
                     or (product.is_a("IfcDoor") and kind == "glazedDoor"),
                     "verify the surveyed fenestration product type",
                 )
+            if key == "energySummary" and record.get("posted") is True:
+                docs = summaries.get(guid, [])
+                ref = a.get("summaryRef")
+                require(
+                    isinstance(ref, str) and ref.strip() and len(docs) == 1
+                    and dwellings.get(ref) == [guid],
+                    "match a unique dwelling summary document reference",
+                )
+                trace["summaryDocument"] = docs[0].id()
             if key == "zoneControl":
                 require(product.CompositionType == "ELEMENT", "confirm the whole zone or floor boundary")
                 systems = [

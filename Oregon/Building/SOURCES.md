@@ -430,3 +430,13 @@ design, duct exception and cooling eligibility.
 covers both the system thermostat and area controls. Verify actual
 accessibility, the zone or floor boundaries, service coverage and any
 excluded areas against the installation.
+
+### Dwelling energy posting
+
+[2026 ORSC R109.1.7, p. 13](https://www.oregon.gov/bcd/codes-stand/Documents/26orsc-ch01.pdf#page=13)
+ties the posting to use of Chapter 11, mandatory April 1, 2027. Verify the
+elected chapter during the transition. Item 1 references Table N1102.3(1).
+[Chapter 11, p. 3](https://www.oregon.gov/bcd/codes-stand/Documents/26orsc-ch11.pdf#page=3)
+lists additional measures in Table N1102.3(2). Require project-specific
+resolution before deciding that disclosure. Review N1110.6.4.1 and
+N1110.6.4.2 for the contents of simulation reports.

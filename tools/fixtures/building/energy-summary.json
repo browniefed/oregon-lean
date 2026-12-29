@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "sha256": "ac90a48c09bb1cc3a2d32e9fd26c77b6c15b27deee5dea892e543e25a85f015b",
+  "coverageConfirmed": true,
+  "energySummaryReviews": {
+    "0000000000000000000021": {
+      "edition": "2026 ORSC",
+      "recordRef": "PRIVATE-BUILDING-21",
+      "source": "PRIVATE-SURVEY",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "summaryRef": "PRIVATE-SUMMARY-21"
+    },
+    "0000000000000000000075": {
+      "edition": "2026 ORSC",
+      "recordRef": "PRIVATE-BUILDING-75",
+      "source": "PRIVATE-SURVEY",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "summaryRef": "PRIVATE-SUMMARY-75"
+    },
+    "0000000000000000000129": {
+      "edition": "2026 ORSC",
+      "recordRef": "PRIVATE-BUILDING-129",
+      "source": "PRIVATE-SURVEY",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "summaryRef": "PRIVATE-SUMMARY-129"
+    },
+    "0000000000000000000183": {
+      "edition": "2026 ORSC",
+      "recordRef": "PRIVATE-BUILDING-183",
+      "source": "PRIVATE-SURVEY",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "summaryRef": "PRIVATE-SUMMARY-183"
+    }
+  }
+}

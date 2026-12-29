@@ -120,6 +120,17 @@ ADVICE = {
     "dwellingMeasureVentilation": "Review the recovery unit and combined fans, address leakage and obtain independent test results.",
     "dwellingMeasureRenewable": "Confirm the conditioned area and installed capacity or select another measure.",
     "zoneControlInput": "Provide accessible manual or automatic control of each affected input and confirm its ability to reduce or stop delivery.",
+    "summaryPosting": "Post a durable summary completed by the builder or another approved preparer.",
+    "summaryLocation": "Place the summary visibly near the furnace or primary service panel while keeping labels, controls and disconnects clear.",
+    "summaryPermit": "Show the permitted edition and energy path and reconcile the selected measures with the approved schedule.",
+    "summaryInsulation": "Add the predominant installed insulation values for all applicable assemblies and exterior ducts.",
+    "summaryGlazing": "Include glazing performance and the representative and available weighted values for mixed components.",
+    "summaryEquipment": "List equipment types and sizes, applicable efficiencies and the number and location of special heaters.",
+    "summaryLeakage": "Transfer the final required leakage results from the verified test records.",
+    "summarySolar": "Show installed solar locations, array capacity, inverter efficiency, tilt and orientation.",
+    "summaryReady": "Record the location and dimensions of the designated solar-ready area.",
+    "summaryRating": "Report the confirmed energy ratings with and without on-site generation.",
+    "summarySimulated": "Include the verified information from both stages of the performance compliance reports.",
     "homeOutdoorSupport": "Provide a suitable foundation or pad. Verify grade clearance, support capacity and installation instructions.",
     "homeOutdoorAttachment": "Check the installed model and revision, then correct the support and fastening to match its installation instructions.",
     "hpwhInstructions": "Correct the drain installation against the instructions for the installed water heater.",
@@ -714,6 +725,17 @@ ISSUE = {
     "dwellingMeasureVentilation": "The ventilation or independent leakage evidence fails the selected performance criteria.",
     "dwellingMeasureRenewable": "The installed on-site renewable generation does not satisfy the capacity criterion.",
     "zoneControlInput": "A heating or cooling input lacks an accessible means of restriction or shutoff.",
+    "summaryPosting": "The summary is absent, not durable or lacks an authorized preparer.",
+    "summaryLocation": "The posting is misplaced, hard to see or obstructs another element.",
+    "summaryPermit": "A required permit or energy selection disclosure is missing.",
+    "summaryInsulation": "An installed insulation value is missing.",
+    "summaryGlazing": "A glazing or multi-value disclosure is incomplete.",
+    "summaryEquipment": "The equipment or heater listing omits required information.",
+    "summaryLeakage": "A required final leakage result is missing.",
+    "summarySolar": "The installed solar system description is incomplete.",
+    "summaryReady": "The solar-ready area description is incomplete.",
+    "summaryRating": "The energy rating comparison is incomplete.",
+    "summarySimulated": "The simulation information is incomplete for a required stage.",
     "homeOutdoorSupport": "The inspected outdoor equipment lacks a supporting foundation or pad.",
     "homeOutdoorAttachment": "The inspected installation lacks the required support or fastening.",
     "hpwhInstructions": "The general condensate installation differs from the reviewed instructions.",
@@ -2133,6 +2155,9 @@ def explain(finding, item, sources, facts):
     elif "zoneControl" in spec:
         result["why"] = finding["reason"]
         result.update(spec["zoneControl"])
+    elif "energySummary" in spec:
+        result["why"] = finding["reason"]
+        result.update(spec["energySummary"])
     elif rule in ("homeOutdoorSupport", "homeOutdoorAttachment"):
         result["why"] = finding["reason"]
     elif rule in (

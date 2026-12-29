@@ -539,6 +539,17 @@ residential,splitBackup26,split26.json,split26.json,,,
 residential,splitException26,split26.json,split26.json,,,
 residential,splitFirstStage26,split26.json,split26.json,,,
 residential,splitOperation26,split26.json,split26.json,,,
+residential,summaryEquipment,energy-summary.json,energy-summary.json,,,
+residential,summaryGlazing,energy-summary.json,energy-summary.json,,,
+residential,summaryInsulation,energy-summary.json,energy-summary.json,,,
+residential,summaryLeakage,energy-summary.json,energy-summary.json,,,
+residential,summaryLocation,energy-summary.json,energy-summary.json,,,
+residential,summaryPermit,energy-summary.json,energy-summary.json,,,
+residential,summaryPosting,energy-summary.json,energy-summary.json,,,
+residential,summaryRating,energy-summary.json,energy-summary.json,,,energy-summary.json
+residential,summaryReady,energy-summary.json,energy-summary.json,,,
+residential,summarySimulated,energy-summary.json,energy-summary.json,,,energy-summary.json
+residential,summarySolar,energy-summary.json,energy-summary.json,,,
 residential,temperatureBand26,controls26.json,controls26.json,,,controls26.json
 residential,temperatureHigh26,controls26.json,controls26.json,,,
 residential,temperatureLow26,controls26.json,controls26.json,,,

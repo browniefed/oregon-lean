@@ -733,6 +733,17 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | dwellingMeasureVentilation | 2026 ORSC | Heat recovery, fan efficacy and independent air leakage test | determination |
 | dwellingMeasureRenewable | 2026 ORSC | On-site renewable capacity for conditioned area | determination |
 | zoneControlInput | 2026 ORSC | Accessible heating and cooling restriction by zone or floor | determination |
+| summaryPosting | 2026 ORSC | Durable posting and authorized preparer | determination |
+| summaryLocation | 2026 ORSC | Visibility, location and unobstructed access | determination |
+| summaryPermit | 2026 ORSC | Permitted edition, energy path and applicable measures | determination |
+| summaryInsulation | 2026 ORSC | Installed envelope and exterior duct insulation disclosures | determination |
+| summaryGlazing | 2026 ORSC | Glazing performance and multiple envelope values | determination |
+| summaryEquipment | 2026 ORSC | Equipment details and special heater disclosures | determination |
+| summaryLeakage | 2026 ORSC | Final results of required leakage tests | determination |
+| summarySolar | 2026 ORSC | Installed solar system details | determination |
+| summaryReady | 2026 ORSC | Solar-ready zone details | determination |
+| summaryRating | 2026 ORSC | Energy ratings with and without generation | determination |
+| summarySimulated | 2026 ORSC | Permit and occupancy simulation disclosures | determination |
 | homeOutdoorSupport | 2023 ORSC | Support for independent outdoor ground-supported equipment | determination |
 | homeOutdoorAttachment | 2023 ORSC | Attachment required by the manufacturer | determination |
 | hpwhInstructions | 2025 OMSC | Heat pump water heater drain installation instructions | determination |

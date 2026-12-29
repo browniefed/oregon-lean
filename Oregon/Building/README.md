@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 600 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 611 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and [IFC examples for each registered check](#ifc-examples-by-rule). | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -168,8 +168,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-115 stored models with 128 manifests and 120 generated models. Each of the
-600 rules reaches at least one `conditionMet` or `conditionFailed`
+116 stored models with 129 manifests and 120 generated models. Each of the
+611 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad`, `liftPowerOpening`, `accessAffected`,
 `accessElevatorRequired` and `osscAssemblyPrimary`. For these triggers,
@@ -4864,3 +4864,30 @@ For each active service record HeatMode or CoolMode as manual, automatic,
 both or absent. Confirm ready accessibility and the ability to restrict
 or stop that input in HeatAccessible and HeatRestricted or their cooling
 counterparts. Partially conditioned basements and garages require review.
+
+## New dwelling energy summaries
+
+[EnergySummary](EnergySummary.lean) screens the posting and disclosures in
+[2026 ORSC R109.1.7](https://www.oregon.gov/bcd/codes-stand/Documents/26orsc-ch01.pdf#page=13).
+See the [four dwelling model](../../tools/fixtures/building/energy-summary.ifc)
+and [manifest](../../tools/fixtures/building/energy-summary.json).
+
+Use one IfcBuilding per dwelling with an OregonEnergySummary occurrence
+survey and an energySummaryReviews entry. When Posted is true, link the
+building through IfcRelAssociatesDocument to one IfcDocumentReference named
+OregonEnergySummary. Its Identification must match the private summaryRef
+and be unique across dwellings. The importer never opens the document.
+Verify the site, preparer, visibility, durability and content independently.
+A confirmed absent posting fails the posting check alone. Missing evidence
+cannot establish absence.
+
+Record Chapter11Selected from the permit. For applicable measures confirm
+TableReferenceResolved only after reconciling the printed reference with
+the approved schedule. Check multiple values across the whole envelope.
+Keep TypesAndSizes for the equipment inventory and report efficiencies for
+ordinary equipment, including in mixed installations. SpecialHeaters covers
+unvented gas room heaters, electric furnaces and electric baseboard units.
+Verify their count and locations. Refer disputed sizing requirements for review.
+Use Path prescriptive, eri or simulated. Report both ratings whenever determined
+and both reporting stages for a simulated design. Check the underlying test
+results, calculations and other required disclosures separately.

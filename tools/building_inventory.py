@@ -681,17 +681,30 @@ def inventory(request):
                     raise ValueError(
                         "ORSC administration headings differ from the corpus"
                     )
+                posting = [
+                    item["rule"] for item in checks
+                    if item["provision"] == "R109.1.7" and item["status"] == "experimental"
+                    and item["edition"] == "2026 ORSC" and item["sha256"] == digest
+                    and item["source"] == sources[name] + "#page=13"
+                ]
                 for row in chapter:
+                    rules = posting if (
+                        row.identifier == "R109.1.7" and row.marker == "heading" and row.page == 13
+                    ) else []
                     topics[len(index)] = {
                         "kind": row.kind,
                         "marker": row.marker,
                         "marking": row.marking,
                         "sha256": digest,
-                        "rules": [],
-                        "gap": "Verify adoption, reserved sections and current authority. References and reprints are not independent code requirements.",
+                        "rules": rules,
+                        "gap": (
+                            "Confirm Chapter 11 selection, the measure table reference and the underlying reports."
+                            if rules else
+                            "Verify adoption, reserved sections and current authority. References and reprints are not independent code requirements."
+                        ),
                     }
                     index.append(
-                        (area, name, row.identifier, "source-locator", row.page)
+                        (area, name, row.identifier, "partial" if rules else "source-locator", row.page)
                     )
                 continue
             if name == "BCD 23orsc-errata":
