@@ -7707,7 +7707,7 @@ class Building(unittest.TestCase):
             registry = [
                 row for row in csv.DictReader(f) if row["status"] == "experimental"
             ]
-        self.assertEqual(len(registry), 474)
+        self.assertEqual(len(registry), 493)
         self.assertEqual(set(ADVICE), {r["rule"] for r in registry})
         examples = [{"rule": row["rule"], "subject": "inventory"} for row in registry]
         result = query({"action": "building", "facts": examples})
@@ -8743,6 +8743,125 @@ class IFC(unittest.TestCase):
         self.assertEqual(
             statuses(facts + [bad[0], remote[0]]), [REVIEW] + [MISSING] * 5
         )
+
+    def test_ifc_plumbing_safety(self):
+        src = self.check_inspection_records("plumbing-safety")
+        facts, _ = self.changed(src)
+        self.assertEqual(len(facts), 38)
+        cases, expected = [], []
+
+        def check(rule, state, **overrides):
+            base = next(f for f in facts if f["rule"] == rule)
+            record = dict(base["plumbingSafetyReview"], **overrides)
+            cases.append(dict(base, plumbingSafetyReview=record))
+            expected.append(state)
+
+        def value(v, e=0):
+            return {"value": v, "error": e}
+
+        outside = "inapplicable"
+        for rule in {f["rule"] for f in facts}:
+            check(rule, MISSING, inventoryConfirmed=None)
+            check(rule, MISSING, recordConfirmed=False)
+            check(rule, MISSING, recordRef=" ")
+            check(rule, MISSING, service=None)
+        for rule in (
+            "tankUpperStrap",
+            "tankLowerStrap",
+            "tankControlGap",
+            "tankRestraint",
+        ):
+            check(rule, outside, dwelling="oneOrTwoFamily", seismicCategory="C")
+            check(rule, outside, dwelling="townhouse", seismicCategory="B")
+            check(rule, MET, dwelling="townhouse", seismicCategory="C")
+            check(rule, MISSING, dwelling=None)
+            check(rule, MISSING, seismicCategory="unclassified")
+            check(rule, outside, service="instantaneous")
+        check("tankRestraint", FAIL, restraint="none")
+        check("tankRestraint", MET, restraint="anchor")
+        check("tankUpperStrap", outside, restraint="anchor")
+        check("tankUpperStrap", REVIEW, tankHeightUm=value(1500000, 1))
+        check("tankUpperStrap", REVIEW, upperUm=value(1600000))
+        check("tankLowerStrap", REVIEW, lowerUm=value(500000, 1))
+        check("tankPan", outside, locationOrDamageTrigger=False)
+        check("tankPan", MISSING, replacement=True)
+        check("tankPan", outside, replacement=True, existingPanOrDrain=False)
+        check("tankPan", MET, replacement=True, existingPanOrDrain=True)
+        check("tankPan", outside, service="instantaneous")
+        check("reliefMaterial", MET, asmeConforming=True, temperatureAdequate=None)
+        check("reliefMaterial", MET, asmeConforming=None)
+        check("reliefMaterial", MISSING, asmeConforming=None, useApproved=False)
+        check("reliefSize", MISSING, sizesComparable=False)
+        check("reliefSize", REVIEW, outletSizeUm=value(19050, 1))
+        check("reliefDestination", MET, destination="drainAirGap")
+        check("reliefDestination", FAIL, destination="heaterPan")
+        check("reliefDestination", MISSING, destination="unconfirmed")
+        check("reliefExterior", outside, destination="onGradeConcreteGarage")
+        check("standpipeRoom", REVIEW, inCabinet=True, cabinetOpening=True)
+        check("standpipeRoom", FAIL, room="closet")
+        check("standpipeRoom", REVIEW, room="bath", washerInRoom=False)
+        check("standpipeRoom", MET, room="general", inCabinet=True, cabinetOpening=True)
+        for rule, key, us, si in [
+            ("tankControlGap", "controlsGapUm", (101600, None), (102000, None)),
+            ("tankPanDepth", "panDepthUm", (38100, None), (38000, None)),
+            ("tankPanSize", "drainDiameterUm", (19050, None), (20000, None)),
+            ("reliefExterior", "exteriorHeightUm", (152400, 609600), (152000, 610000)),
+            (
+                "standpipeHeight",
+                "standpipeHeightUm",
+                (457200, 762000),
+                (457000, 762000),
+            ),
+            ("standpipeTrap", "trapHeightUm", (152400, 457200), (152000, 457000)),
+        ]:
+            check(rule, MISSING, unitBasis=None)
+            check(rule, MISSING, **{key: None})
+            for basis, limits in (("US", us), ("SI", si)):
+                for x, sign in zip(limits, (-1, 1)):
+                    if x is None:
+                        continue
+                    check(rule, MET, unitBasis=basis, **{key: value(x)})
+                    check(rule, REVIEW, unitBasis=basis, **{key: value(x, 1)})
+                    check(rule, FAIL, unitBasis=basis, **{key: value(x + sign)})
+        for offset in range(0, len(cases), 50):
+            self.assertEqual(
+                statuses(cases[offset : offset + 50]), expected[offset : offset + 50]
+            )
+        wrong, _ = self.changed(src.replace("'washerStandpipe'", "'storageHeater'"))
+        self.assertEqual(
+            statuses([f for f in wrong if f["rule"] == "standpipeHeight"]),
+            [MISSING] * 2,
+        )
+        for section, page in [
+            ("507.2", 33),
+            ("507.4", 34),
+            ("608.5", 39),
+            ("804.1", 48),
+        ]:
+            locators = query(
+                {
+                    "action": "buildingInventory",
+                    "discipline": "plumbing",
+                    "prefix": section,
+                }
+            )["locators"]
+            selected = [
+                r for r in locators if r["source"] == "OPSC 2026 selected provisions"
+            ]
+            self.assertTrue(selected)
+            self.assertEqual({r["page"] for r in selected}, {page})
+
+    def test_ifc_standpipe_geometry(self):
+        src = self.check_inspection_records("standpipe-geometry", suffix="")
+        guid = next(iter(self.manifest["standpipeGeometry"]))
+        self.manifest["standpipeGeometry"][guid]["trapWeirAtBottomConfirmed"] = False
+        facts, _ = self.changed(src)
+        self.assertEqual(
+            statuses([f for f in facts if f["subject"] == guid]), [MISSING] * 2
+        )
+        self.manifest["plumbingSafetyReviews"] = {guid: {"checks": ["standpipeTrap"]}}
+        with self.assertRaisesRegex(ValueError, "one source"):
+            self.changed(src)
 
     def test_ifc_skylight_geometry(self):
         path = DATA / "skylight-geometry.ifc"

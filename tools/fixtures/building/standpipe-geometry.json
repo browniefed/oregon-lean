@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "sha256": "aeac875b905eea2da6ee579cb11df484204f9e842baa16439e6a21a229985754",
+  "coverageConfirmed": true,
+  "disciplines": [
+    "architecture",
+    "structure",
+    "electrical",
+    "mechanical",
+    "plumbing",
+    "fire"
+  ],
+  "standpipeGeometry": {
+    "0000000000000000000020": {
+      "source": "PRIVATE-SYNTHETIC-SURVEY",
+      "edition": "2026 OPSC",
+      "recordRef": "PRIVATE-WASHER-20",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "service": "washerStandpipe",
+      "unitBasis": "US",
+      "trap": "0000000000000000000030",
+      "finishedFloor": "0000000000000000000060",
+      "standpipeTopConfirmed": true,
+      "trapWeirAtBottomConfirmed": true,
+      "trapRoughInAtTopConfirmed": true,
+      "finishedFloorTopConfirmed": true,
+      "errors": {
+        "standpipeHeightUm": 1000,
+        "trapHeightUm": 500
+      }
+    },
+    "0000000000000000000040": {
+      "source": "PRIVATE-SYNTHETIC-SURVEY",
+      "edition": "2026 OPSC",
+      "recordRef": "PRIVATE-WASHER-40",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "service": "washerStandpipe",
+      "unitBasis": "SI",
+      "trap": "0000000000000000000050",
+      "finishedFloor": "0000000000000000000060",
+      "standpipeTopConfirmed": true,
+      "trapWeirAtBottomConfirmed": true,
+      "trapRoughInAtTopConfirmed": true,
+      "finishedFloorTopConfirmed": true,
+      "errors": {
+        "standpipeHeightUm": 1000,
+        "trapHeightUm": 500
+      }
+    }
+  }
+}

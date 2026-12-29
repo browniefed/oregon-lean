@@ -4,6 +4,25 @@ import csv
 from pathlib import Path
 
 ADVICE = {
+    "tankRestraint": "Provide a suitable restraint and verify its attachment with the design professional.",
+    "tankUpperStrap": "Check the base datum and relocate the upper strap into the required zone.",
+    "tankLowerStrap": "Relocate the lower strap within its zone while maintaining control clearance.",
+    "tankControlGap": "Increase separation from the controls and recheck the lower restraint zone.",
+    "tankPan": "Provide a watertight corrosion-resistant pan beneath the heater.",
+    "tankPanDepth": "Provide adequate pan depth and verify the drain and discharge point separately.",
+    "tankPanSize": "Increase the pan drain size and check the approved destination.",
+    "tankPanDrain": "Provide a visible approved discharge point and verify material compatibility and rating.",
+    "reliefSize": "Check all fittings and pipe segments and maintain full outlet size throughout.",
+    "reliefPath": "Have a qualified installer provide a clear discharge path without isolation.",
+    "reliefMaterial": "Verify operating temperature and approval or provide evidence of the specified material standard.",
+    "reliefDestination": "Provide an independent gravity route to an allowed destination away from the heater pan.",
+    "reliefExterior": "Check grade at the discharge point and adjust the termination elevation.",
+    "reliefEnd": "Provide a visible downward discharge with an unthreaded end.",
+    "reliefProtection": "Review drainage, freeze exposure and safe separation from people and structures.",
+    "standpipeHeight": "Adjust the receptor top relative to the confirmed trap weir.",
+    "standpipeTrap": "Verify the floor reference and adjust the rough-in elevation.",
+    "standpipeAccess": "Verify approval and capacity and provide access for inspection and cleaning.",
+    "standpipeRoom": "Review washer location and provide a suitable accessible receptor location.",
     "thermalVolume26": "Reconcile affiliate counts or use a different testing and labeling route.",
     "thermalSunroom26": "Check the attachment, story count and exterior glazing areas before choosing the compliance path.",
     "thermalFeature26": "Check the heated floor and feature glazing totals or provide the applicable labels.",
@@ -472,6 +491,25 @@ ADVICE = {
 # Written for a recipient who can consult the cited edition separately.
 # No interpolation of measurements, private reasons, limits or source excerpts.
 ISSUE = {
+    "tankRestraint": "The selected equipment lacks a verified restraint against horizontal movement.",
+    "tankUpperStrap": "The upper restraint falls outside the upper third of the heater.",
+    "tankLowerStrap": "The lower restraint falls outside the lower third of the heater.",
+    "tankControlGap": "The lower strap is too close to the controls.",
+    "tankPan": "The pan placement or protective construction is deficient.",
+    "tankPanDepth": "The installed pan is too shallow.",
+    "tankPanSize": "The pan drain diameter falls below the minimum.",
+    "tankPanDrain": "The pan drain has a destination, visibility or material deficiency.",
+    "reliefSize": "The relief path narrows below the valve outlet size.",
+    "reliefPath": "The relief path contains an obstruction, valve or isolation means.",
+    "reliefMaterial": "Neither material route is satisfied.",
+    "reliefDestination": "The discharge destination or gravity routing is deficient.",
+    "reliefExterior": "The exterior outlet is outside the permitted height range.",
+    "reliefEnd": "The discharge outlet has a direction, finish or visibility deficiency.",
+    "reliefProtection": "A discharge hazard remains unresolved in the survey.",
+    "standpipeHeight": "The standpipe rise is outside the permitted range.",
+    "standpipeTrap": "The trap rough-in falls outside the permitted height range.",
+    "standpipeAccess": "The receptor survey identifies an approval, capacity or access deficiency.",
+    "standpipeRoom": "The reviewed room or cabinet does not meet the selected placement conditions.",
     "thermalVolume26": "The installation count exceeds the low-volume definition for the selected class.",
     "thermalSunroom26": "The structure or glazing share falls outside the sunroom definition.",
     "thermalFeature26": "The feature glazing exceeds the area allowance for this exception.",
@@ -1771,6 +1809,29 @@ def explain(finding, item, sources, facts):
     ):
         result["why"] = failure_reason(rule, spec) if failed else finding["reason"]
         result.update(spec["thermalProduct"])
+    elif rule in (
+        "tankRestraint",
+        "tankUpperStrap",
+        "tankLowerStrap",
+        "tankControlGap",
+        "tankPan",
+        "tankPanDepth",
+        "tankPanSize",
+        "tankPanDrain",
+        "reliefSize",
+        "reliefPath",
+        "reliefMaterial",
+        "reliefDestination",
+        "reliefExterior",
+        "reliefEnd",
+        "reliefProtection",
+        "standpipeHeight",
+        "standpipeTrap",
+        "standpipeAccess",
+        "standpipeRoom",
+    ):
+        result["why"] = failure_reason(rule, spec) if failed else finding["reason"]
+        result.update(spec["plumbingSafety"])
     elif rule in (
         "mdDuctListing",
         "mdDuctInsulation",

@@ -643,6 +643,25 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | thermalSunLabel26 | 2026 ORSC | Selected sunroom label and complete surface schedule | determination |
 | thermalSkyCalculated26 | 2026 ORSC | Calculated skylight label for the glazing share route | determination |
 | thermalDistribution26 | 2026 ORSC | Division label design, seller authorization and lot size | determination |
+| tankRestraint | 2026 OPSC | Storage heater seismic restraint | determination |
+| tankUpperStrap | 2026 OPSC | Upper storage heater strap elevation | determination |
+| tankLowerStrap | 2026 OPSC | Lower storage heater strap elevation | determination |
+| tankControlGap | 2026 OPSC | Lower restraint clearance to heater controls | determination |
+| tankPan | 2026 OPSC | Storage heater pan location and construction | determination |
+| tankPanDepth | 2026 OPSC | Storage heater pan depth | determination |
+| tankPanSize | 2026 OPSC | Storage heater pan drain diameter | determination |
+| tankPanDrain | 2026 OPSC | Pan drain visibility and material approval | determination |
+| reliefSize | 2026 OPSC | Minimum discharge size through the receiving flood level | determination |
+| reliefPath | 2026 OPSC | Relief discharge restrictions | determination |
+| reliefMaterial | 2026 OPSC | Discharge material approval or alternative standard | determination |
+| reliefDestination | 2026 OPSC | Independent gravity discharge and receptor type | determination |
+| reliefExterior | 2026 OPSC | Exterior relief termination height | determination |
+| reliefEnd | 2026 OPSC | Relief outlet direction, finish and visibility | determination |
+| reliefProtection | 2026 OPSC | Protection from injury, damage, trapping and freezing | determination |
+| standpipeHeight | 2026 OPSC | Washer standpipe rise above the trap weir | determination |
+| standpipeTrap | 2026 OPSC | Washer trap rough-in height above the floor | determination |
+| standpipeAccess | 2026 OPSC | Washer receptor approval, capacity and service access | determination |
+| standpipeRoom | 2026 OPSC | Washer standpipe room and cabinet placement | determination |
 | mdDuctListing | 2010 OMDISC | Underfloor HVAC duct product listing | determination |
 | mdDuctInsulation | 2010 OMDISC | Insulation rating of manufactured dwelling duct material | determination |
 | mdDuctVapor | 2010 OMDISC | Permeance rating of the duct vapor retarder | determination |

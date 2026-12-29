@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "sha256": "93a7f9d7daa5bd4d33573151abbfb090ff31c9f3b3cb49db089056395eacff21",
+  "coverageConfirmed": true,
+  "plumbingSafetyReviews": {
+    "0000000000000000000100": {
+      "edition": "2026 OPSC",
+      "source": "PRIVATE-PIPING",
+      "recordRef": "PRIVATE-PLUMBING-100",
+      "scopeConfirmed": true,
+      "inventoryConfirmed": true,
+      "recordConfirmed": true,
+      "exceptionsCleared": true,
+      "checks": [
+        "tankRestraint",
+        "tankUpperStrap",
+        "tankLowerStrap",
+        "tankControlGap",
+        "tankPan",
+        "tankPanDepth",
+        "tankPanSize",
+        "tankPanDrain"
+      ]
+    },
+    "0000000000000000000200": {
+      "edition": "2026 OPSC",
+      "source": "PRIVATE-PIPING",
+      "recordRef": "PRIVATE-PLUMBING-200",
+      "scopeConfirmed": true,
+      "inventoryConfirmed": true,
+      "recordConfirmed": true,
+      "exceptionsCleared": true,
+      "checks": [
+        "reliefSize",
+        "reliefPath",
+        "reliefMaterial",
+        "reliefExterior",
+        "reliefEnd",
+        "reliefProtection"
+      ]
+    },
+    "0000000000000000000300": {
+      "edition": "2026 OPSC",
+      "source": "PRIVATE-PIPING",
+      "recordRef": "PRIVATE-PLUMBING-300",
+      "scopeConfirmed": true,
+      "inventoryConfirmed": true,
+      "recordConfirmed": true,
+      "exceptionsCleared": true,
+      "checks": [
+        "reliefDestination"
+      ]
+    },
+    "0000000000000000000400": {
+      "edition": "2026 OPSC",
+      "source": "PRIVATE-PIPING",
+      "recordRef": "PRIVATE-PLUMBING-400",
+      "scopeConfirmed": true,
+      "inventoryConfirmed": true,
+      "recordConfirmed": true,
+      "exceptionsCleared": true,
+      "checks": [
+        "standpipeHeight",
+        "standpipeTrap",
+        "standpipeAccess",
+        "standpipeRoom"
+      ]
+    },
+    "0000000000000000000500": {
+      "edition": "2026 OPSC",
+      "source": "PRIVATE-PIPING",
+      "recordRef": "PRIVATE-PLUMBING-500",
+      "scopeConfirmed": true,
+      "inventoryConfirmed": true,
+      "recordConfirmed": true,
+      "exceptionsCleared": true,
+      "checks": [
+        "tankRestraint",
+        "tankUpperStrap",
+        "tankLowerStrap",
+        "tankControlGap",
+        "tankPan",
+        "tankPanDepth",
+        "tankPanSize",
+        "tankPanDrain"
+      ]
+    },
+    "0000000000000000000600": {
+      "edition": "2026 OPSC",
+      "source": "PRIVATE-PIPING",
+      "recordRef": "PRIVATE-PLUMBING-600",
+      "scopeConfirmed": true,
+      "inventoryConfirmed": true,
+      "recordConfirmed": true,
+      "exceptionsCleared": true,
+      "checks": [
+        "reliefSize",
+        "reliefPath",
+        "reliefMaterial",
+        "reliefExterior",
+        "reliefEnd",
+        "reliefProtection"
+      ]
+    },
+    "0000000000000000000700": {
+      "edition": "2026 OPSC",
+      "source": "PRIVATE-PIPING",
+      "recordRef": "PRIVATE-PLUMBING-700",
+      "scopeConfirmed": true,
+      "inventoryConfirmed": true,
+      "recordConfirmed": true,
+      "exceptionsCleared": true,
+      "checks": [
+        "reliefDestination"
+      ]
+    },
+    "0000000000000000000800": {
+      "edition": "2026 OPSC",
+      "source": "PRIVATE-PIPING",
+      "recordRef": "PRIVATE-PLUMBING-800",
+      "scopeConfirmed": true,
+      "inventoryConfirmed": true,
+      "recordConfirmed": true,
+      "exceptionsCleared": true,
+      "checks": [
+        "standpipeHeight",
+        "standpipeTrap",
+        "standpipeAccess",
+        "standpipeRoom"
+      ]
+    }
+  }
+}

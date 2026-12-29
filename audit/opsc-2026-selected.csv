@@ -13,3 +13,22 @@ identifier,page,printedPage,topic,rules,gap
 407.2.1,26,26,Lavatory faucet rating,lavatoryRate26,Check public use and occupancy classifications plus statutory exceptions
 412.1,29,29,Flushing urinal volume and qualification,urinalVolume26,Check matching product standards and independent nonwater requirements
 420.2,30,30,Ordinary kitchen faucet rating,kitchenRate26,Confirm sink classification and any peak operation allowance
+507.2,33,33,Storage heater seismic restraint,tankRestraint,Verify the site category and dwelling class and review attachment capacity separately.
+507.2,33,33,Upper storage heater strap elevation,tankUpperStrap,Confirm the strapping method and attachment details separately.
+507.2,33,33,Lower storage heater strap elevation,tankLowerStrap,Review attachment and control spacing separately.
+507.2,33,33,Lower restraint clearance to heater controls,tankControlGap,Confirm the nearest controls and appropriate measurement direction.
+507.4,34,34,Storage heater pan location and construction,tankPan,Verify leak damage exposure and existing pan or drain on replacements.
+507.4,34,34,Storage heater pan depth,tankPanDepth,Check the effective depth and replacement exception.
+507.4,34,34,Storage heater pan drain diameter,tankPanSize,Confirm drain sizing basis and the discharge destination.
+507.4,34,34,Pan drain visibility and material approval,tankPanDrain,Confirm applicable approvals and review relief piping independently.
+608.5,39,39,Minimum discharge size through the receiving flood level,reliefSize,Confirm comparable size designations and full coverage through the receiving point.
+608.5,39,39,Relief discharge restrictions,reliefPath,Verify every connected fitting and possible means of isolation.
+608.5,39,39,Discharge material approval or alternative standard,reliefMaterial,Confirm the operating temperature and evidence for the chosen material route.
+608.5,39,39,Independent gravity discharge and receptor type,reliefDestination,Confirm the air gap or garage and exterior conditions and review the route separately.
+608.5,39,39,Exterior relief termination height,reliefExterior,"Confirm local grade, direction, visibility and hazard protection."
+608.5,39,39,"Relief outlet direction, finish and visibility",reliefEnd,Check receiving height and surrounding hazards independently.
+608.5,39,39,"Protection from injury, damage, trapping and freezing",reliefProtection,Obtain a complete site and climate review.
+804.1,48,48,Washer standpipe rise above the trap weir,standpipeHeight,Confirm the weir and receptor top and check trap rough-in separately.
+804.1,48,48,Washer trap rough-in height above the floor,standpipeTrap,Confirm the accepted rough-in datum and verify the entire trap location separately.
+804.1,48,48,"Washer receptor approval, capacity and service access",standpipeAccess,Review the room and enclosure independently.
+804.1,48,48,Washer standpipe room and cabinet placement,standpipeRoom,Resolve mixed room uses and overlapping cabinet exceptions.

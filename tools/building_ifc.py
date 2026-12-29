@@ -2352,6 +2352,89 @@ LIFT_POWER_PROFILES = {
 # Each profile lists the supported IFC classes, occurrence set, fixed selectors
 # and typed fields. Interval values need an explicit error in the same unit.
 INSPECTION_PROFILES = {
+    "plumbingSafety": [
+        (
+            ("IfcTank", "IfcBoiler", "IfcPipeSegment"),
+            "OregonPlumbingSafety",
+            (
+                "tankRestraint",
+                "tankUpperStrap",
+                "tankLowerStrap",
+                "tankControlGap",
+                "tankPan",
+                "tankPanDepth",
+                "tankPanSize",
+                "tankPanDrain",
+                "reliefSize",
+                "reliefPath",
+                "reliefMaterial",
+                "reliefDestination",
+                "reliefExterior",
+                "reliefEnd",
+                "reliefProtection",
+                "standpipeHeight",
+                "standpipeTrap",
+                "standpipeAccess",
+                "standpipeRoom",
+            ),
+            (
+                "ResistanceVerified",
+                "LocationOrDamageTrigger",
+                "Replacement",
+                "ExistingPanOrDrain",
+                "PanUnderHeater",
+                "Watertight",
+                "CorrosionResistant",
+                "ApprovedLocation",
+                "ReadilyVisible",
+                "RatedForHeater",
+                "ApprovedLiquid",
+                "SizesComparable",
+                "NoValves",
+                "NoObstructions",
+                "NoIsolation",
+                "AsmeConforming",
+                "TemperatureAdequate",
+                "UseApproved",
+                "IndependentGravity",
+                "Down",
+                "PlainEnd",
+                "Observable",
+                "InjuryAvoided",
+                "DamageAvoided",
+                "NoTraps",
+                "FreezeProtected",
+                "ReceptorApproved",
+                "SplashFloodProtected",
+                "InspectionAndCleaning",
+                "WasherInRoom",
+                "InCabinet",
+                "CabinetOpening",
+            ),
+            (
+                "Service",
+                "UnitBasis",
+                "Dwelling",
+                "SeismicCategory",
+                "Restraint",
+                "Destination",
+                "Room",
+            ),
+            (
+                "TankHeightUm",
+                "UpperUm",
+                "LowerUm",
+                "ControlsGapUm",
+                "PanDepthUm",
+                "DrainDiameterUm",
+                "OutletSizeUm",
+                "MinimumSizeUm",
+                "ExteriorHeightUm",
+                "StandpipeHeightUm",
+                "TrapHeightUm",
+            ),
+        ),
+    ],
     "thermalProduct": [
         (
             ("IfcBuilding", "IfcWindow", "IfcDoor"),
@@ -3079,6 +3162,16 @@ def profile_records(entries, products, confirmed, key):
                 "select distinct thermal product checks",
             )
             rules = checks
+        if key == "plumbingSafety":
+            checks = a.get("checks")
+            require(
+                isinstance(checks, list)
+                and checks
+                and all(name in rules for name in checks)
+                and len(set(checks)) == len(checks),
+                "select distinct plumbing installation checks",
+            )
+            rules = checks
         if key == "fixtureEfficiency":
             targets = {
                 "WASHHANDBASIN": ("lavatory", "lavatoryRate26"),
@@ -3123,6 +3216,19 @@ def profile_records(entries, products, confirmed, key):
                     )
                     or (product.is_a("IfcDoor") and kind == "glazedDoor"),
                     "verify the surveyed fenestration product type",
+                )
+            if key == "plumbingSafety":
+                service = record.get("service")
+                require(
+                    (
+                        product.is_a() in ("IfcTank", "IfcBoiler")
+                        and service in ("storageHeater", "instantaneous")
+                    )
+                    or (
+                        product.is_a("IfcPipeSegment")
+                        and service in ("washerStandpipe", "reliefDischarge")
+                    ),
+                    "verify the plumbing service and IFC class",
                 )
             if key == "heatPumpDrain":
                 require(
@@ -10289,6 +10395,7 @@ def extract(path, assertions):
         or fire
         or grades
         or rooms
+        or assertions.get("standpipeGeometry")
         or assertions.get("skylightGeometry")
         or assertions.get("toiletGeometry")
         or assertions.get("rooftopGeometry")
@@ -10591,6 +10698,21 @@ def extract(path, assertions):
         facts.extend(rooftop_facts)
     record_facts, profile_details = inspection_profiles(assertions, by_id, confirmed)
     facts.extend(record_facts)
+    standpipe_details = {}
+    if "standpipeGeometry" in assertions:
+        if __package__:
+            from .standpipe_geometry_ifc import measure as measure_standpipes
+        else:
+            from standpipe_geometry_ifc import measure as measure_standpipes
+        standpipe_facts, standpipe_details = measure_standpipes(
+            assertions["standpipeGeometry"], by_id, boxes, surveyed
+        )
+        measured = {(f["subject"], f["rule"]) for f in standpipe_facts}
+        require(
+            not any((f["subject"], f["rule"]) in measured for f in record_facts),
+            "choose one source for each standpipe dimension",
+        )
+        facts.extend(standpipe_facts)
     skylight_details = {}
     if "skylightGeometry" in assertions:
         if __package__:
@@ -10885,6 +11007,7 @@ def extract(path, assertions):
         "alterationWindowReviews": window_details,
         "roomAccessories": accessory_details,
         "toiletGeometry": toilet_details,
+        "standpipeGeometry": standpipe_details,
         "skylightGeometry": skylight_details,
         "rooftopGeometry": rooftop_details,
         **profile_details,

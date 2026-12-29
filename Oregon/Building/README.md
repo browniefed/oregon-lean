@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 474 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 493 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and [IFC examples for each registered check](#ifc-examples-by-rule). | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -149,8 +149,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-90 stored models with 101 manifests and 117 generated models. Each of the
-474 rules reaches at least one `conditionMet` or `conditionFailed`
+92 stored models with 103 manifests and 117 generated models. Each of the
+493 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad` and `liftPowerOpening`. For those two,
 the contrary examples require review. See `gravity_never_failed` in
@@ -2808,6 +2808,54 @@ the framing controls. Mechanical projection is measured above a sole member
 or below a top member. With the same geometry as in the example, a plumbing
 review on the SI basis would report a 3 mm shortfall on each side. A centered
 plate would need 6 mm more total length to address this dimension.
+
+### Storage heaters, relief drains and washer standpipes
+
+See [the installation checks](PlumbingSafety.lean) and the Oregon
+[amendment summary](https://www.oregon.gov/bcd/codes-stand/Documents/26opsc-change-summary.pdf#page=33)
+on pages 33–34, 39 and 48. Confirm the 2026 OPSC edition and installation
+scope. These checks use the marked amendments. Verify the integrated
+book, manufacturer requirements and any applicable approvals separately.
+
+Use [the property sets](../../tools/fixtures/building/plumbing-safety26.ifc)
+and [manifest](../../tools/fixtures/building/plumbing-safety26.json) for
+reviewed records. Key `plumbingSafetyReviews` by GlobalId, select the
+individual `checks` and bind `RecordRef` to `OregonPlumbingSafety`.
+Confirm every selected service. A tank type alone cannot identify a water
+heater. Enter dimensions and absolute errors in micrometres. Confirm
+`UnitBasis` as `US` or `SI` for the printed values being used.
+
+* **Storage heater** — Use `storageHeater` on IfcTank or IfcBoiler. Select
+  the dwelling class and site seismic category independently. Check
+  restraint before relying on strap geometry. Supply elevations above the
+  heater base, including uncertainty in the selected restraint point.
+  Anchors require their own design review. Pan applicability depends on
+  location or leak damage potential. On replacement, check for either
+  an existing drain or pan. Resolve retained equipment and partial
+  replacement cases with the reviewer.
+* **Relief piping** — Use `reliefDischarge` on an IfcPipeSegment for the
+  entire reviewed path of an installed relief valve. Supply comparable
+  nominal designations through the receiving flood level. Confirm
+  `drainAirGap`, `onGradeConcreteGarage`, `exterior` or a nonqualifying
+  destination. A heater pan is prohibited. Confirm ASME A112.4.1
+  conformity separately from the operating temperature and use approval
+  route. No check decides whether a valve must be installed.
+* **Clothes washer** — Use `washerStandpipe` on an IfcPipeSegment.
+  Confirm the height of the receptor above the trap weir separately from
+  the rough-in elevation above the floor. The reading alone cannot
+  establish that no portion of the trap is below the floor. Verify
+  cabinet access and room classification independently.
+
+#### Washer standpipe geometry
+
+The [standpipe model](../../tools/fixtures/building/standpipe-geometry.ifc)
+and [survey](../../tools/fixtures/building/standpipe-geometry.json)
+use a purpose-built IfcPipeFitting marker. Its lower face denotes the weir
+and its upper face denotes the reviewed rough-in datum. The vertical pipe
+starts on the upper face. An IfcSlab marks the finished floor. Confirm
+these conventions and the combined error of each difference explicitly.
+Ordinary fitting bounds cannot establish these elevations. Each measurement
+must have one source. A separate property set can cover access and room use.
 
 ### 2026 plumbing fixture efficiency
 
