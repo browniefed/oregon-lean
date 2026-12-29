@@ -571,6 +571,12 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | envelopeCeiling26 | 2026 ORSC | Edge and field insulation for advanced ceiling framing | determination |
 | envelopePerimeter26 | 2026 ORSC | Slab perimeter coverage, extent and exterior insulation burial | determination |
 | envelopeHydronic26 | 2026 ORSC | Underside coverage and insulation beneath a hydronically heated slab | determination |
+| insulationProduct26 | 2026 ORSC | Insulation listing and installation instructions | determination |
+| insulationBatt26 | 2026 ORSC | Batt contact where warm-side placement is practicable | determination |
+| insulationExposure26 | 2026 ORSC | Protection of exterior insulation | determination |
+| insulationAccess26 | 2026 ORSC | Equipment access across insulated areas | determination |
+| insulationVapor26 | 2026 ORSC | Vapor retarder installation review | determination |
+| insulationCover26 | 2026 ORSC | Crawl space ground cover during insulation work | determination |
 | insulationAttic26 | 2026 ORSC | Above-ceiling application, venting, roof slope and headroom | determination |
 | insulationDepth26 | 2026 ORSC | Insulation depth markers or spray foam certification | determination |
 | insulationVent26 | 2026 ORSC | Insulation separation and protective sleeve at a qualifying chimney or vent | determination |

@@ -7691,7 +7691,7 @@ class Building(unittest.TestCase):
             registry = [
                 row for row in csv.DictReader(f) if row["status"] == "experimental"
             ]
-        self.assertEqual(len(registry), 441)
+        self.assertEqual(len(registry), 447)
         self.assertEqual(set(ADVICE), {r["rule"] for r in registry})
         examples = [{"rule": row["rule"], "subject": "inventory"} for row in registry]
         result = query({"action": "building", "facts": examples})
@@ -8514,6 +8514,20 @@ class IFC(unittest.TestCase):
                 "insulationVent26",
                 {"unlistedVent": True, "lengthUnit": "unknown"},
                 MISSING,
+            ),
+            ("insulationProduct26", {"instructionsFollowed": None}, MISSING),
+            (
+                "insulationBatt26",
+                {"warmFaceFlush": False, "warmContactPracticable": False},
+                REVIEW,
+            ),
+            ("insulationExposure26", {"exteriorExposed": False}, "inapplicable"),
+            ("insulationAccess26", {"compressionAvoided": False}, FAIL),
+            ("insulationVapor26", {"vaporInstallationVerified": None}, MISSING),
+            (
+                "insulationCover26",
+                {"groundCoverPresent": False, "coverInstallationVerified": None},
+                FAIL,
             ),
             ("insulationStair26", {"pullDownStair": False}, "inapplicable"),
             (

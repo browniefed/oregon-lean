@@ -1,7 +1,7 @@
 import Oregon.Building.Garage
 import Oregon.Building.Equipment
 
-/-! 2026 ORSC N1104.2.1–N1104.2.9.3, Chapter 11 pp. 10–11. Selected insulation
+/-! 2026 ORSC N1104.2 and N1104.9, Chapter 11 pp. 10–11 and 14. Selected insulation
     installation decisions for one surveyed dwelling. The parent rule supplies
     the edition. Table values for the ceiling and the exterior door are taken
     from the reviewed record and are not looked up here. -/
@@ -11,6 +11,7 @@ open Garage (Reading)
 
 inductive Check where
   | attic | thickness | clearance | recessed | baffles | belowGrade
+  | product | batt | exposure | service | vapor | ground
   | hatch | retention | verticalDoor | pullDown
   deriving DecidableEq
 
@@ -24,6 +25,23 @@ structure Record where
   recordConfirmed : Option Bool := none
   inventoryConfirmed : Option Bool := none
   prescriptive : Option Bool := none
+  listingMatched : Option Bool := none
+  instructionsFollowed : Option Bool := none
+  battsInstalled : Option Bool := none
+  warmContactPracticable : Option Bool := none
+  warmFaceFlush : Option Bool := none
+  exteriorExposed : Option Bool := none
+  physicalProtection : Option Bool := none
+  solarProtection : Option Bool := none
+  equipmentAccessRequired : Option Bool := none
+  damageAvoided : Option Bool := none
+  compressionAvoided : Option Bool := none
+  vaporReviewApplies : Option Bool := none
+  vaporInstallationVerified : Option Bool := none
+  crawlSpace : Option Bool := none
+  insulationInstalled : Option Bool := none
+  groundCoverPresent : Option Bool := none
+  coverInstallationVerified : Option Bool := none
   lengthUnit : Option String := none
   areaUnit : Option String := none
   flowUnit : Option String := none
@@ -188,6 +206,32 @@ def evaluate (k : Check) (r : Record) : Option Finding := do
   if !(← r.prescriptive) then
     return .review "Confirm that the elected energy path applies the insulation installation section."
   match k with
+  | .product =>
+    assess "The surveyed installation follows its listing and instructions."
+      [(r.listingMatched,"product listing"), (r.instructionsFollowed,"installation instructions")]
+  | .batt =>
+    if !(← r.battsInstalled) then return .outside "No batts were installed."
+    if ← r.warmFaceFlush then return .met "The batts contact the warm face."
+    if !(← r.warmContactPracticable) then return .review "Review the cavity constraints and available alternatives."
+    return .failed "The batts miss practicable contact with the warm face."
+  | .exposure =>
+    if !(← r.exteriorExposed) then return .outside "No exterior exposure was identified."
+    assess "The insulation is protected against both hazards."
+      [(r.physicalProtection,"physical protection"), (r.solarProtection,"solar protection")]
+  | .service =>
+    if !(← r.equipmentAccessRequired) then return .outside "The surveyed area contains no equipment access path."
+    assess "The equipment path preserves the insulation."
+      [(r.damageAvoided,"access damage"), (r.compressionAvoided,"compression during access")]
+  | .vapor =>
+    if !(← r.vaporReviewApplies) then return .outside "No applicable vapor retarder was identified."
+    assess "The separate vapor retarder inspection confirms installation."
+      [(r.vaporInstallationVerified,"vapor retarder installation")]
+  | .ground =>
+    if !(← r.crawlSpace) then return .outside "The survey identifies no crawl space."
+    if !(← r.insulationInstalled) then return .outside "This survey covers no insulation installation."
+    if !(← r.groundCoverPresent) then return .failed "The crawl space lacks ground cover."
+    assess "The survey confirms ground cover and its installation."
+      [(r.coverInstallationVerified,"ground cover installation")]
   | .attic =>
     if !(← r.appliedFromAbove) then return .outside "No insulation was applied from above the ceiling."
     let verifiable ← r.verifiableApplication
@@ -332,6 +376,7 @@ def metrics (k : Check) (r : Record) : Json :=
   | .pullDown => Json.mkObj [area,("stairMilliU",toJson r.stairMilliU),("stairUCeilingMilli",toJson stairUCeiling),
       ("stairMilliR",toJson r.stairMilliR),("stairRFloorMilli",toJson stairRFloor),
       ("stairAreaMilli",toJson r.stairAreaMilli),("stairAreaCeilingMilli",toJson (r.areaUnit.bind stairAreaCeiling))]
+  | .product | .batt | .exposure | .service | .vapor | .ground => Json.mkObj []
   | .baffles | .belowGrade | .retention => Json.mkObj []
 
 section Tests
@@ -342,13 +387,30 @@ private def tag : Option Finding → String
 
 private def all : List Check :=
   [.attic, .thickness, .clearance, .recessed, .baffles, .belowGrade, .hatch, .retention,
-   .verticalDoor, .pullDown]
+   .verticalDoor, .pullDown, .product, .batt, .exposure, .service, .vapor, .ground]
 
 /-- Every selector applies and passes, in inch-pound units. -/
 private def good : Record :=
   { recordRef := some "Pset_Insulation", recordConfirmed := some true, inventoryConfirmed := some true,
     prescriptive := some true, lengthUnit := some "in", areaUnit := some "ft2", flowUnit := some "cfm",
     thermalUnit := some "IP",
+    listingMatched := some true,
+    instructionsFollowed := some true,
+    battsInstalled := some true,
+    warmContactPracticable := some true,
+    warmFaceFlush := some true,
+    exteriorExposed := some true,
+    physicalProtection := some true,
+    solarProtection := some true,
+    equipmentAccessRequired := some true,
+    damageAvoided := some true,
+    compressionAvoided := some true,
+    vaporReviewApplies := some true,
+    vaporInstallationVerified := some true,
+    crawlSpace := some true,
+    insulationInstalled := some true,
+    groundCoverPresent := some true,
+    coverInstallationVerified := some true,
     appliedFromAbove := some true, ventedAttic := some true, slopeMilli := some ⟨4000,0⟩,
     headroomMilli := some ⟨44000,0⟩, verifiableApplication := some false,
     fiberCeiling := some true, atticAreaMilli := some ⟨1200000,0⟩, markerCount := some ⟨4,0⟩,
@@ -372,6 +434,15 @@ private def good : Record :=
 
 private def metric : Record := { good with lengthUnit := some "mm", areaUnit := some "m2", flowUnit := some "L/s" }
 
+#guard tag (evaluate .batt { good with warmFaceFlush := some false, warmContactPracticable := some false }) == "review"
+#guard tag (evaluate .batt { good with warmFaceFlush := some false, warmContactPracticable := none }) == "unknown"
+#guard tag (evaluate .ground { good with groundCoverPresent := some false, coverInstallationVerified := none }) == "failed"
+#guard tag (evaluate .ground { good with insulationInstalled := some false }) == "outside"
+#guard tag (evaluate .ground { good with coverInstallationVerified := none }) == "unknown"
+#guard tag (evaluate .service { good with damageAvoided := none }) == "unknown"
+#guard tag (evaluate .exposure { good with solarProtection := some false }) == "failed"
+#guard tag (evaluate .product { good with instructionsFollowed := none }) == "unknown"
+#guard tag (evaluate .vapor { good with vaporInstallationVerified := none }) == "unknown"
 #guard all.all fun k => tag (evaluate k good) == "met"
 
 -- Attic slope and headroom, each side of the floor, and the low-slope allowance.

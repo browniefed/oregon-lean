@@ -106,6 +106,7 @@ inductive Rule where
   | airContinuity26 | airSealant26 | airJoints26 | airBlower26 | airDuctTest26 | airPlate26 | airGeneral26 | airCeiling26 | airAttic26 | airWalls26 | airKnee26 | airRim26 | airFloor26 | airShaft26 | airGarage26 | airLights26 | airBath26 | airBoxes26 | airBoots26
   | simAnnual26 | simEnvelope26 | simTool26 | simInputs26 | simVendor26 | simPermit26 | simOccupancy26
   | envelopeLabel26 | envelopeSolarium26 | envelopeAlteration26 | envelopeHeaders26 | envelopeBelowGrade26 | envelopeCeiling26 | envelopePerimeter26 | envelopeHydronic26
+  | insulationProduct26 | insulationBatt26 | insulationExposure26 | insulationAccess26 | insulationVapor26 | insulationCover26
   | insulationAttic26 | insulationDepth26 | insulationVent26 | insulationRecess26 | insulationBaffle26 | insulationBuried26 | insulationHatch26 | insulationDam26 | insulationDoor26 | insulationStair26
   | lavatoryRate26 | urinalVolume26 | kitchenRate26
   | adaMirrorHeight | adaShelfHeight
@@ -848,6 +849,24 @@ def spec : Rule → Spec
   | .envelopeHydronic26 => ⟨"2026 ORSC", "N1104.7.1",
     "Underside coverage and insulation beneath a hydronically heated slab",
     "Verify slab type, insulation properties and independent perimeter requirements", "determination", 1, false⟩
+  | .insulationProduct26 => ⟨"2026 ORSC", "N1104.2",
+    "Insulation listing and installation instructions",
+    "Verify material-specific standards and rating disclosures independently.", "determination", 1, false⟩
+  | .insulationBatt26 => ⟨"2026 ORSC", "N1104.2.3",
+    "Batt contact where warm-side placement is practicable",
+    "Confirm practicability and the warm face for each cavity.", "determination", 1, false⟩
+  | .insulationExposure26 => ⟨"2026 ORSC", "N1104.2.4",
+    "Protection of exterior insulation",
+    "Verify protection durability and product compatibility separately.", "determination", 1, false⟩
+  | .insulationAccess26 => ⟨"2026 ORSC", "N1104.2.9.1.1",
+    "Equipment access across insulated areas",
+    "Check service dimensions under the applicable mechanical rules separately.", "determination", 1, false⟩
+  | .insulationVapor26 => ⟨"2026 ORSC", "N1104.9.1",
+    "Vapor retarder installation review",
+    "Section R305 is an independent inspection input.", "determination", 1, false⟩
+  | .insulationCover26 => ⟨"2026 ORSC", "N1104.9.2",
+    "Crawl space ground cover during insulation work",
+    "Confirm Chapter 4 installation independently for new and existing construction.", "determination", 1, false⟩
   | .insulationAttic26 => ⟨"2026 ORSC", "N1104.2.1",
     "Above-ceiling application, venting, roof slope and headroom",
     "Verify the scope of any verifiable low-slope application allowance", "determination", 1, false⟩
@@ -2372,6 +2391,12 @@ def envelopeOpeningsFacts (f : Facts) : Facts :=
   else { f with measured := (envelopeOpeningsResult f).bind Equipment.Finding.value, uncertainty := some 0 }
 
 def Rule.insulationKind : Rule → Option Insulation.Check
+  | .insulationProduct26 => some .product
+  | .insulationBatt26 => some .batt
+  | .insulationExposure26 => some .exposure
+  | .insulationAccess26 => some .service
+  | .insulationVapor26 => some .vapor
+  | .insulationCover26 => some .ground
   | .insulationAttic26 => some .attic
   | .insulationDepth26 => some .thickness
   | .insulationVent26 => some .clearance

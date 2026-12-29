@@ -4,6 +4,12 @@ import csv
 from pathlib import Path
 
 ADVICE = {
+    "insulationProduct26": "Match the installed assembly to its listing and correct deviations from the installation instructions.",
+    "insulationBatt26": "Refit the batt against the verified warm face without gaps.",
+    "insulationExposure26": "Provide compatible protection against physical damage and solar exposure.",
+    "insulationAccess26": "Reroute access or provide a supported path that preserves insulation.",
+    "insulationVapor26": "Resolve the installation deficiency identified during the vapor retarder inspection.",
+    "insulationCover26": "Provide ground cover throughout the affected crawl space and recheck the installation.",
     "adaBasinFloor": "Check the approach direction, adjoining route and unobstructed floor area. Count only usable space beneath the fixture.",
     "adaBasinAlcove": "Widen the recess or reduce its depth and resurvey the clear approach.",
     "adaBasinKnee": "Move the apron, bowl or obstructions to clear the required knee profile.",
@@ -439,6 +445,12 @@ ADVICE = {
 # Written for a recipient who can consult the cited edition separately.
 # No interpolation of measurements, private reasons, limits or source excerpts.
 ISSUE = {
+    "insulationProduct26": "The installation conflicts with its listing or instructions.",
+    "insulationBatt26": "A practicable warm-side contact was missed.",
+    "insulationExposure26": "The survey identifies inadequate impact or sunlight protection.",
+    "insulationAccess26": "The access route damages or compresses insulation.",
+    "insulationVapor26": "The recorded vapor retarder inspection found a departure.",
+    "insulationCover26": "The required ground cover is absent or failed installation review.",
     "adaBasinFloor": "The approach or usable level floor space falls short.",
     "adaBasinAlcove": "The recessed approach is too narrow for its depth.",
     "adaBasinKnee": "The usable knee space is too small or the taper is unsuitable.",
@@ -1621,6 +1633,12 @@ def explain(finding, item, sources, facts):
         "insulationHatch26",
         "insulationDam26",
         "insulationDoor26",
+        "insulationProduct26",
+        "insulationBatt26",
+        "insulationExposure26",
+        "insulationAccess26",
+        "insulationVapor26",
+        "insulationCover26",
         "insulationStair26",
     ):
         result["why"] = failure_reason(rule, spec) if failed else finding["reason"]

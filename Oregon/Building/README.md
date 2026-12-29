@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 441 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 447 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and five additional checks on supplied facts. | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -150,7 +150,7 @@ rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
 83 stored models with 94 manifests and 117 generated models. Each of the
-441 rules reaches at least one `conditionMet` or `conditionFailed`
+447 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad` and `liftPowerOpening`. For those two,
 the contrary examples require review. See `gravity_never_failed` in
@@ -2114,6 +2114,16 @@ slope only. Review any request to waive headroom or ventilation. For
 tested fixtures confirm the pressure and test method independently
 before setting `TestVerified`. Evaluate pull-down stairs separately
 from ordinary access hatches.
+
+The [material and access checks](https://www.oregon.gov/bcd/codes-stand/Documents/26orsc-ch11.pdf#page=10)
+use reviewed installation records. Identify any exposed insulation and
+inspect both physical and solar protection. Document all equipment paths
+where servicing could compress or damage insulation. A gap at the warm
+face with unresolved feasibility needs further evidence or review.
+For [moisture control](https://www.oregon.gov/bcd/codes-stand/Documents/26orsc-ch11.pdf#page=14),
+record the independent R305 finding and Chapter 4 ground cover inspection.
+This also covers insulation installations in existing crawl spaces within
+the selected path. An unverified inspection cannot establish a pass.
 
 #### 2026 energy rating path
 
