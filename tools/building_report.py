@@ -597,6 +597,14 @@ ADVICE = {
     "residentialHeaterPoolOil": "Verify the oil pool heater certification for this use.",
     "residentialHeaterPoolElectric": "Verify the electrical heater certification for the intended application.",
     "residentialHeaterHeatPump": "Provide a compatible heat pump with a verified product standard for this service.",
+    "solarLoopRelief": "Provide suitable relief protection and have the installation reviewed.",
+    "solarLoopIsolation": "Revise the piping arrangement and verify relief access in every valve configuration.",
+    "solarLoopIndirectValve": "Select a conforming relief valve and document the independent standards review.",
+    "solarLoopPressure": "Have the designer coordinate the collector rating and valve setting and verify both records.",
+    "solarLoopWinter": "Provide freeze protection for the local design temperature and verify performance.",
+    "solarLoopFreezeStandard": "Correct the freeze protection design and renew the independent standards review.",
+    "solarLoopDrainBack": "Correct the drain-back installation and verify the referenced subsection.",
+    "solarLoopFreezeValve": "Correct the freeze protection valve arrangement and document its installation review.",
     "homeOutdoorSupport": "Provide a suitable foundation or pad. Verify grade clearance, support capacity and installation instructions.",
     "homeOutdoorAttachment": "Check the installed model and revision, then correct the support and fastening to match its installation instructions.",
     "hpwhInstructions": "Correct the drain installation against the instructions for the installed water heater.",
@@ -1668,6 +1676,14 @@ ISSUE = {
     "residentialHeaterPoolOil": "The oil pool heater failed the product review.",
     "residentialHeaterPoolElectric": "The electric pool or spa heater failed the product review.",
     "residentialHeaterHeatPump": "The heat pump equipment failed both product review routes.",
+    "solarLoopRelief": "The reviewed collector lacks effective pressure relief.",
+    "solarLoopIsolation": "A section can be isolated from relief protection.",
+    "solarLoopIndirectValve": "The indirect loop valve failed its standards review.",
+    "solarLoopPressure": "The collector working pressure rating falls below the relief setting.",
+    "solarLoopWinter": "The collector lacks adequate protection at the verified winter design temperature.",
+    "solarLoopFreezeStandard": "The freeze protection design failed its standards review.",
+    "solarLoopDrainBack": "The drain-back installation failed its separate review.",
+    "solarLoopFreezeValve": "The freeze protection valve installation failed its separate review.",
     "homeOutdoorSupport": "The inspected outdoor equipment lacks a supporting foundation or pad.",
     "homeOutdoorAttachment": "The inspected installation lacks the required support or fastening.",
     "hpwhInstructions": "The general condensate installation differs from the reviewed instructions.",
@@ -3340,6 +3356,9 @@ def explain(finding, item, sources, facts):
     elif "residentialHeater" in spec:
         result["why"] = finding["reason"]
         result.update(spec["residentialHeater"])
+    elif "solarLoop" in spec:
+        result["why"] = finding["reason"]
+        result.update(spec["solarLoop"])
     elif rule in ("homeOutdoorSupport", "homeOutdoorAttachment"):
         result["why"] = finding["reason"]
     elif rule in (

@@ -5742,6 +5742,43 @@ INSPECTION_PROFILES = {
             (),
         ),
     ],
+    "solarLoop": [
+        (
+            (
+                "IfcSolarDevice",
+            ),
+            "OregonSolarLoop",
+            (
+                "solarLoopRelief",
+                "solarLoopIsolation",
+                "solarLoopIndirectValve",
+                "solarLoopPressure",
+                "solarLoopWinter",
+                "solarLoopFreezeStandard",
+                "solarLoopDrainBack",
+                "solarLoopFreezeValve",
+            ),
+            (
+                "OtherException",
+                "NonpotableThermal",
+                "FluidBearing",
+                "ReliefProtected",
+                "NoIsolation",
+                "ValveStandard",
+                "WinterDesignVerified",
+                "FreezeProtected",
+                "FreezeStandard",
+                "DrainBack",
+                "DrainBackConforming",
+                "FreezeValve",
+                "FreezeValveConforming",
+            ),
+            (),
+            (
+                "RatingPa",
+            ),
+        ),
+    ],
     "outdoorSupport": [
         (
             ("IfcCondenser", "IfcUnitaryEquipment", "IfcChiller"),
@@ -7167,6 +7204,13 @@ def profile_records(entries, products, confirmed, key, surveyed_boxes=None):
                     from return_air_ifc import return_air
 
                 record.update(return_air(product, a, trace))
+            if key == "solarLoop":
+                if __package__:
+                    from .solar_loop_ifc import solar_loop
+                else:
+                    from solar_loop_ifc import solar_loop
+
+                record.update(solar_loop(product, a, trace))
             if key == "hydronic":
                 if __package__:
                     from .hydronic_ifc import hydronic

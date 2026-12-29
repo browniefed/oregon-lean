@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "sha256": "b2203022e8d914dedad066280e4b80ad41dcac9d04300fc3c2e61850b2793a5b",
+  "coverageConfirmed": true,
+  "solarLoopReviews": {
+    "0000000000000000000029": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-COLLECTOR-0",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "system": "0000000000000000000039",
+      "valve": "0000000000000000000037",
+      "loopConfirmed": true
+    },
+    "0000000000000000000070": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-COLLECTOR-1",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "system": "0000000000000000000080",
+      "valve": "0000000000000000000078",
+      "loopConfirmed": true
+    },
+    "0000000000000000000111": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-COLLECTOR-2",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "system": "0000000000000000000121",
+      "valve": "0000000000000000000119",
+      "loopConfirmed": true
+    },
+    "0000000000000000000151": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-COLLECTOR-3",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "system": "0000000000000000000161",
+      "valve": "0000000000000000000159",
+      "loopConfirmed": true
+    },
+    "0000000000000000000191": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-COLLECTOR-4",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "system": "0000000000000000000201",
+      "valve": "0000000000000000000199",
+      "loopConfirmed": true
+    }
+  }
+}

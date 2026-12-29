@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 1077 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 1085 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and [IFC examples for each registered check](#ifc-examples-by-rule). | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -198,8 +198,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-191 stored models with 204 manifests and 120 generated models. Each of the
-1077 rules reaches at least one `conditionMet` or `conditionFailed`
+192 stored models with 205 manifests and 120 generated models. Each of the
+1085 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad`, `liftPowerOpening`, `accessAffected`,
 `accessElevatorRequired` and `osscAssemblyPrimary`. For these triggers,
@@ -6760,3 +6760,31 @@ scope of the underlying amendments.
   the gallon limit. Above it, confirm exclusive space or water heating
   use and provide an independent NFPA 31 determination. Refer mixed or
   alternative arrangements for review.
+
+### Solar thermal loops
+
+The [IFC4 example](../../tools/fixtures/building/solar-loop.json)
+pairs each IfcSolarDevice SOLARCOLLECTOR with one IfcValve PRESSURERELIEF.
+Use a single IfcRelAssignsToGroup for the pair, with a HEATING
+IfcDistributionSystem named by ObjectType DirectSolarLoop or
+IndirectSolarLoop. Supply `system` and `valve` GlobalIds and confirm the
+assignment with `loopConfirmed`. The collector's OregonSolarLoop and
+the valve's OregonReliefSetting share the review reference.
+
+- Record RatingPa on the collector and SettingPa on the valve, each with
+  its absolute error in Pa. Lean compares the lowest possible rating with
+  the highest possible setting. A definite shortfall requires even the
+  highest rating to fall below the lowest setting. Overlap that leaves
+  the result uncertain requires review.
+- The assignment identifies the valve. A reviewer still has to confirm
+  effective protection and whether any piping arrangement can isolate a
+  section. Assess each remaining component separately.
+- Verify the local winter design temperature and freeze protection.
+  Record drain-back and freeze valve determinations separately whenever
+  those methods apply. Record the applicable equipment and installation
+  standards reviews independently.
+
+This [amendment survey](SOURCES.md#solar-thermal-sources) covers one
+fluid-bearing collector at a time. Missing or ambiguous assignments
+cannot establish a deficiency or a pass. Use a separate review for
+potable service, other components and photovoltaic installations.

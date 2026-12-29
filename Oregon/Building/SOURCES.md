@@ -1182,3 +1182,15 @@ supports these [reviewed installations](README.md#residential-water-heating-hydr
   conformity remains an external finding. Outdoor installations and the
   deleted underground product, separation, cover and corrosion provisions
   are outside these checks.
+
+### Solar thermal sources
+
+The [2023 ORSC summary, page 180](https://www.oregon.gov/bcd/codes-stand/Documents/23orsc-summaryofamendments.pdf#page=180)
+retains the relief and freeze protection branches of M2301.2.3 and
+M2301.2.6. The [collector survey](README.md#solar-thermal-loops) omits
+the deleted warm-climate exception and the deleted potable system
+cross-reference. Use Table R301.2 for the project winter design input.
+The ICC 900/SRCC 300, M2301.2.6.1 and M2301.2.6.2 determinations require
+independent records. Verify the rest of M2301 in the integrated edition.
+M2302.1 directs photovoltaic work to R324 and the applicable electrical
+code. Keep those reviews separate from thermal loop findings.

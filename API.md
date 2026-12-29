@@ -1304,6 +1304,14 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | residentialHeaterPoolOil | 2023 ORSC | Oil pool heater review | determination |
 | residentialHeaterPoolElectric | 2023 ORSC | Electric pool and spa heater review | determination |
 | residentialHeaterHeatPump | 2023 ORSC | Pool and spa heat pump product review | determination |
+| solarLoopRelief | 2023 ORSC | Collector relief protection | determination |
+| solarLoopIsolation | 2023 ORSC | Continuous relief access in the solar loop | determination |
+| solarLoopIndirectValve | 2023 ORSC | Indirect solar loop relief valve standard | determination |
+| solarLoopPressure | 2023 ORSC | Collector working pressure versus relief setting | determination |
+| solarLoopWinter | 2023 ORSC | Collector freeze protection at winter design conditions | determination |
+| solarLoopFreezeStandard | 2023 ORSC | Solar freeze protection standard | determination |
+| solarLoopDrainBack | 2023 ORSC | Solar drain-back review | determination |
+| solarLoopFreezeValve | 2023 ORSC | Solar freeze valve review | determination |
 | homeOutdoorSupport | 2023 ORSC | Support for independent outdoor ground-supported equipment | determination |
 | homeOutdoorAttachment | 2023 ORSC | Attachment required by the manufacturer | determination |
 | hpwhInstructions | 2025 OMSC | Heat pump water heater drain installation instructions | determination |

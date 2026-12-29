@@ -974,6 +974,14 @@ residential,simPermit26,simulation26.json,simulation26.json,,,simulation26.json
 residential,simTool26,simulation26.json,simulation26.json,,,
 residential,simVendor26,simulation26.json,simulation26.json,,,
 residential,smartThermostat26,controls26.json,controls26.json,,,
+residential,solarLoopDrainBack,solar-loop.json,solar-loop.json,,,solar-loop.json
+residential,solarLoopFreezeStandard,solar-loop.json,solar-loop.json,,,
+residential,solarLoopFreezeValve,solar-loop.json,solar-loop.json,,,solar-loop.json
+residential,solarLoopIndirectValve,solar-loop.json,solar-loop.json,,,solar-loop.json
+residential,solarLoopIsolation,solar-loop.json,solar-loop.json,,,
+residential,solarLoopPressure,solar-loop.json,solar-loop.json,solar-loop.json,,
+residential,solarLoopRelief,solar-loop.json,solar-loop.json,,,
+residential,solarLoopWinter,solar-loop.json,solar-loop.json,,,
 residential,splitBackup26,split26.json,split26.json,,,
 residential,splitException26,split26.json,split26.json,,,
 residential,splitFirstStage26,split26.json,split26.json,,,
