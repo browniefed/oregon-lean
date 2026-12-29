@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 611 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 613 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and [IFC examples for each registered check](#ifc-examples-by-rule). | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -168,8 +168,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-116 stored models with 129 manifests and 120 generated models. Each of the
-611 rules reaches at least one `conditionMet` or `conditionFailed`
+117 stored models with 130 manifests and 120 generated models. Each of the
+613 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad`, `liftPowerOpening`, `accessAffected`,
 `accessElevatorRequired` and `osscAssemblyPrimary`. For these triggers,
@@ -4891,3 +4891,29 @@ Verify their count and locations. Refer disputed sizing requirements for review.
 Use Path prescriptive, eri or simulated. Report both ratings whenever determined
 and both reporting stages for a simulated design. Check the underlying test
 results, calculations and other required disclosures separately.
+
+## Portland fire access turns
+
+[FireTurn](FireTurn.lean) compares the inside and outside radii of one
+reviewed turn under [D103.3](https://efiles.portlandoregon.gov/record/18133808/file/document/#page=29).
+The [example](../../tools/fixtures/building/fire-turn.ifc) and
+[manifest](../../tools/fixtures/building/fire-turn.json) demonstrate adequate
+radii, short radii, different centers and uncertainty at the limits.
+
+Supply a FireAccessTurn IfcAnnotation directly contained in the reviewed
+IfcSite. Each fireTurnReviews entry names the site GlobalId in site and
+provides a nonnegative integer surveyErrorUm for each radius. The
+OregonFireTurn occurrence survey identifies the applicable road, the
+center and both drivable edges. Use a single Axis / Curve2D representation
+with two circular arcs trimmed by parameters in radians, identical angular
+extents and sense, cardinal axes and upright placements. The importer
+orders the arcs geometrically and checks center agreement. It rejects
+unresolved endpoints and adds declared precision and numeric rounding
+to the survey error. Use metres or millimetres with explicit precision.
+A property value cannot substitute for the radius geometry.
+
+Confirm the inventory, integrated language, accepted minimum interpretation
+and applicable road standards independently. A modification, exception,
+uncertain comparison or conflicting center needs review. The findings
+cover only the two radii. Check roadway width, vehicle travel, grade,
+approach, departure and alternative designs separately.

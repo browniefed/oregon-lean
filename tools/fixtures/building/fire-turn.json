@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "sha256": "00f6cbb4d7bf3cf1ffecfa6c731300bffa78882c3ebd9eef73b7437e50e073fd",
+  "coverageConfirmed": true,
+  "fireTurnReviews": {
+    "0000000000000000000025": {
+      "edition": "2026 PFC",
+      "recordRef": "PRIVATE-TURN-25",
+      "source": "PRIVATE-ROAD",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "site": "0000000000000000000010",
+      "surveyErrorUm": 500
+    },
+    "0000000000000000000051": {
+      "edition": "2026 PFC",
+      "recordRef": "PRIVATE-TURN-51",
+      "source": "PRIVATE-ROAD",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "site": "0000000000000000000010",
+      "surveyErrorUm": 1
+    },
+    "0000000000000000000078": {
+      "edition": "2026 PFC",
+      "recordRef": "PRIVATE-TURN-78",
+      "source": "PRIVATE-ROAD",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "site": "0000000000000000000010",
+      "surveyErrorUm": 10
+    },
+    "0000000000000000000104": {
+      "edition": "2026 PFC",
+      "recordRef": "PRIVATE-TURN-104",
+      "source": "PRIVATE-ROAD",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "site": "0000000000000000000010",
+      "surveyErrorUm": 1
+    }
+  }
+}

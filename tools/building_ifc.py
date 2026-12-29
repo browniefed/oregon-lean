@@ -3144,6 +3144,33 @@ INSPECTION_PROFILES = {
             (),
         ),
     ],
+    "fireTurn": [
+        (
+            (
+                "IfcAnnotation",
+            ),
+            "OregonFireTurn",
+            (
+                "pdxTurnInside",
+                "pdxTurnOutside",
+            ),
+            (
+                "AdoptionConfirmed",
+                "MinimumInterpretationConfirmed",
+                "RoadStandardsCleared",
+                "ApparatusAccessRoad",
+                "TurnPresent",
+                "RulingOrException",
+                "CenterConfirmed",
+                "EdgesConfirmed",
+            ),
+            (
+                "City",
+                "Modification",
+            ),
+            (),
+        ),
+    ],
     "outdoorSupport": [
         (
             ("IfcCondenser", "IfcUnitaryEquipment", "IfcChiller"),
@@ -4201,6 +4228,28 @@ def profile_records(entries, products, confirmed, key):
                     "reconcile IFC class and reviewed opening type",
                 )
             pack_readings(record, quantities)
+            if key == "fireTurn":
+                if __package__:
+                    from .fire_turn_ifc import measure
+                else:
+                    from fire_turn_ifc import measure
+
+                (containment,) = product.ContainedInStructure
+                site = containment.RelatingStructure
+                error = a.get("surveyErrorUm")
+                require(
+                    site.is_a("IfcSite") and site.GlobalId == a.get("site")
+                    and type(error) is int and error >= 0,
+                    "match the reviewed site and supply survey uncertainty",
+                )
+                observed = measure(product, trace)
+                if not observed["commonCenter"]:
+                    record["centerConfirmed"] = False
+                for edge in ("inside", "outside"):
+                    reading = observed[edge + "Um"]
+                    record[edge + "RadiusUm"] = {
+                        "value": reading["value"], "error": reading["error"] + error,
+                    }
             if key == "accessScope" and ("elevators" in a or "elevatorsConfirmed" in a):
                 from access_elevators import evidence
 
@@ -11513,9 +11562,9 @@ def extract(path, assertions):
         try:
             if (
                 product.is_a("IfcAnnotation")
-                and product.ObjectType == "ParkingFinishGrid"
+                and product.ObjectType in ("ParkingFinishGrid", "FireAccessTurn")
             ):
-                continue  # Nonphysical finish survey, parsed against each nominated footprint.
+                continue  # Nonphysical survey annotations are measured separately.
             if product.GlobalId in grades and product.is_a("IfcAnnotation"):
                 profiles[product.GlobalId] = fire_stations(product, scale, context)
                 continue

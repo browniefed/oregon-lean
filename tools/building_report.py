@@ -131,6 +131,8 @@ ADVICE = {
     "summaryReady": "Record the location and dimensions of the designated solar-ready area.",
     "summaryRating": "Report the confirmed energy ratings with and without on-site generation.",
     "summarySimulated": "Include the verified information from both stages of the performance compliance reports.",
+    "pdxTurnInside": "Revise the inside edge to meet the confirmed turn radius and recheck the outside edge.",
+    "pdxTurnOutside": "Extend the outside edge from the confirmed center and verify the vehicle path.",
     "homeOutdoorSupport": "Provide a suitable foundation or pad. Verify grade clearance, support capacity and installation instructions.",
     "homeOutdoorAttachment": "Check the installed model and revision, then correct the support and fastening to match its installation instructions.",
     "hpwhInstructions": "Correct the drain installation against the instructions for the installed water heater.",
@@ -736,6 +738,8 @@ ISSUE = {
     "summaryReady": "The solar-ready area description is incomplete.",
     "summaryRating": "The energy rating comparison is incomplete.",
     "summarySimulated": "The simulation information is incomplete for a required stage.",
+    "pdxTurnInside": "The inside edge falls short of the confirmed turn radius.",
+    "pdxTurnOutside": "The outside edge falls short of the confirmed turn radius.",
     "homeOutdoorSupport": "The inspected outdoor equipment lacks a supporting foundation or pad.",
     "homeOutdoorAttachment": "The inspected installation lacks the required support or fastening.",
     "hpwhInstructions": "The general condensate installation differs from the reviewed instructions.",
@@ -2158,6 +2162,9 @@ def explain(finding, item, sources, facts):
     elif "energySummary" in spec:
         result["why"] = finding["reason"]
         result.update(spec["energySummary"])
+    elif "fireTurn" in spec:
+        result["why"] = finding["reason"]
+        result.update(spec["fireTurn"])
     elif rule in ("homeOutdoorSupport", "homeOutdoorAttachment"):
         result["why"] = finding["reason"]
     elif rule in (

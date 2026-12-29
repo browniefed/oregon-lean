@@ -222,6 +222,8 @@ fire,pdxGateMotion,extra/wide-hydrant-road.json fire.json,extra/long-dead-end-fi
 fire,pdxGateWidth,extra/wide-hydrant-road.json fire.json,extra/long-dead-end-fire.json,,,
 fire,pdxHydrantWidth,extra/wide-hydrant-road.json,extra/long-dead-end-fire.json fire.json,,,
 fire,pdxLaneSigns,extra/wide-hydrant-road.json fire.json,extra/long-dead-end-fire.json,,,
+fire,pdxTurnInside,fire-turn.json,fire-turn.json,fire-turn.json,,
+fire,pdxTurnOutside,fire-turn.json,fire-turn.json,fire-turn.json,,
 fire,yamhillFireGrade,extra/gentle-yamhill-grade.json,grade.yamhill.json,,,
 manufactured,mdDuctBore,extra/md-duct-review.json md-ducts.json,md-ducts.json,extra/md-duct-review.json,,extra/md-duct-overhead.json
 manufactured,mdDuctCondition,extra/md-duct-review.json md-ducts.json,extra/md-duct-review.json md-ducts.json,,,extra/md-duct-overhead.json

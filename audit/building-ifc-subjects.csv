@@ -274,6 +274,7 @@ fire-height.json,IfcElectricDistributionBoard,DISTRIBUTIONBOARD,,,equipment spac
 fire-height.json,IfcSpace,USERDEFINED,,,equipment spaces,fireRoadHeight
 fire-height.json,IfcUnitaryEquipment,AIRHANDLER,,,equipment spaces,applianceDepth
 fire-separation.json,IfcSpace,USERDEFINED,,,fireSeparation,pdxAccessSeparation
+fire-turn.json,IfcAnnotation,,OregonFireTurn,,fireTurnReviews,pdxTurnInside pdxTurnOutside
 fire-width.json,IfcSpace,USERDEFINED,,,spaces,fireRoadWidth
 fire.json,IfcSpace,USERDEFINED,,,fireAccess,pdxDeadEndWidth pdxGateMotion pdxGateWidth pdxHydrantWidth pdxLaneSigns
 fixture-efficiency26.json,IfcSanitaryTerminal,SINK,OregonFixtureEfficiency,,fixtureEfficiencyReviews,kitchenRate26

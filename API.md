@@ -744,6 +744,8 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | summaryReady | 2026 ORSC | Solar-ready zone details | determination |
 | summaryRating | 2026 ORSC | Energy ratings with and without generation | determination |
 | summarySimulated | 2026 ORSC | Permit and occupancy simulation disclosures | determination |
+| pdxTurnInside | 2026 PFC | Inside fire access turn radius | determination |
+| pdxTurnOutside | 2026 PFC | Outside fire access turn radius | determination |
 | homeOutdoorSupport | 2023 ORSC | Support for independent outdoor ground-supported equipment | determination |
 | homeOutdoorAttachment | 2023 ORSC | Attachment required by the manufacturer | determination |
 | hpwhInstructions | 2025 OMSC | Heat pump water heater drain installation instructions | determination |

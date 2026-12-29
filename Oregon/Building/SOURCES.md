@@ -440,3 +440,13 @@ elected chapter during the transition. Item 1 references Table N1102.3(1).
 lists additional measures in Table N1102.3(2). Require project-specific
 resolution before deciding that disclosure. Review N1110.6.4.1 and
 N1110.6.4.2 for the contents of simulation reports.
+
+### Portland turn geometry
+
+[Ordinance 192231](https://www.portland.gov/council/documents/ordinance/passed/192231)
+links [Exhibit B, D103.3, page 29](https://efiles.portlandoregon.gov/record/18133808/file/document/#page=29).
+The exhibit carries a draft watermark and lacks an operative verb before
+the two dimensions. Confirm the effective integrated code and the local
+authority's acceptance of minimum radii before comparing either edge.
+Convert the printed customary values exactly. The difference between
+those values does not establish a separate road width requirement.
