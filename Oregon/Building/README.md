@@ -31,6 +31,19 @@ amendment rows. Table 1-E can refer to a provision in the body of another
 row and repeats Article 100 for separate definitions. Always read the
 original document with its change markings.
 
+For `discipline: manufactured`, the [page index](../../audit/manufactured-oregon.csv)
+covers 364 headings and captions in the [2010 installation code](https://www.oregon.gov/bcd/codes-stand/Documents/md-2010omdisc-codebook.pdf)
+and 62 in [chapter 10 of the 2002 park code](https://www.oregon.gov/bcd/codes-stand/Documents/md-2002-mdparks-code.pdf#page=282).
+The [park program](https://www.oregon.gov/bcd/codes-stand/pages/parks.aspx)
+limits this older source to applicable park work. Verify the April 2005
+amendments and separate utility and installation permits. Use the returned
+source and kind alongside the identifier. Both books have a section 10-2.
+The installation book prints 8-3-2 and skips 8-2.2. The index keeps those
+choices and excludes administrative inserts, appendix references, unnumbered
+lists and park drawing sheets. Run `python tools/manufactured_locators.py`
+with PyMuPDF and the local source cache to verify both PDFs and regenerate
+the page list in memory.
+
 The [NEC working-space inventory](../../audit/nec-2026-working-space.csv)
 covers selected topics from the [local review](SOURCES.md#nec-verification).
 Search for `110.26` to see these alongside Oregon amendment locators.

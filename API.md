@@ -272,6 +272,10 @@ locators. For example, query
 to see separate width and door-motion topics. Selected NEC, OMSC, OPSC and ORSC locators include
 `printedPage`, `sha256`, `topic`, `rules` and `gap`. Their `scope` is
 `partial` for a related experimental check or `review` for unimplemented topics.
+For manufactured dwellings, query
+`{"action":"buildingInventory","discipline":"manufactured","prefix":"10-2"}`.
+Use `source` to distinguish the 2010 installation code from the separate 2002
+park chapter. Check `kind` for same-numbered tables and provisions.
 For accessibility, use a numeric prefix such as `405.2`. The DOJ chapter
 index identifies each provision, figure and table separately by `kind`.
 A `marker` of `repeat` preserves another occurrence of a number. Some

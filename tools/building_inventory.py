@@ -11,12 +11,14 @@ from pathlib import Path
 if __package__:
     from . import (
         ada_locators,
+        manufactured_locators,
         opsc_locators,
         orsc_energy_locators,
         orsc_summary_locators,
     )
 else:
     import ada_locators
+    import manufactured_locators
     import opsc_locators
     import orsc_energy_locators
     import orsc_summary_locators
@@ -326,6 +328,32 @@ def ada_chapters(checks, sources, index, topics):
         raise ValueError("Unmatched DOJ references")
 
 
+def manufactured_chapters(sources, index, topics):
+    md = manufactured_locators
+    sources["BCD park scope"] = (
+        "https://www.oregon.gov/bcd/codes-stand/pages/parks.aspx"
+    )
+    for edition, (url, *_) in md.BOOKS.items():
+        sources[edition] = url
+    for r in md.decode(md.SNAPSHOT.read_bytes()):
+        edition = r["edition"]
+        gap = (
+            "Check installation scope, manufacturer instructions and applicable OAR amendments."
+            if edition == md.INSTALL
+            else "Verify park work under Division 600 and the 2005 amendments. Check separate permits."
+        )
+        topics[len(index)] = {
+            "kind": r["kind"],
+            "printedPage": r["printedPage"],
+            "sha256": md.BOOKS[edition][1],
+            "rules": [],
+            "gap": gap,
+        }
+        index.append(
+            ("manufactured", edition, r["identifier"], "review", int(r["page"]))
+        )
+
+
 def inventory(request):
     editions = rows("building-editions.csv")
     discipline = request.get("discipline")
@@ -376,6 +404,8 @@ def inventory(request):
         "6-2025": "fire",
     }
     topics = {}
+    if "manufactured" in selected:
+        manufactured_chapters(sources, index, topics)
     for r in records("BuildingStandards", "000"):
         name = r["citation"]
         area = books.get(

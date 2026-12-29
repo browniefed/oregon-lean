@@ -2624,7 +2624,7 @@ class Building(unittest.TestCase):
         base = {"action": "buildingInventory"}
         report = query(base)
         self.assertFalse(report["complete"])
-        self.assertEqual(len(report["editions"]), 13)
+        self.assertEqual(len(report["editions"]), 15)
         self.assertTrue(
             all(r["authority"] in report["sources"] for r in report["editions"])
         )
