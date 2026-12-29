@@ -8851,6 +8851,24 @@ class IFC(unittest.TestCase):
             self.assertTrue(selected)
             self.assertEqual({r["page"] for r in selected}, {page})
 
+    def test_ifc_tank_geometry(self):
+        src = self.check_inspection_records("tank-geometry", suffix="")
+        guid = next(iter(self.manifest["tankGeometry"]))
+        entry = self.manifest["tankGeometry"][guid]
+        entry.update(dwelling="oneOrTwoFamily", seismicCategory="C")
+        facts, _ = self.changed(src)
+        self.assertEqual(
+            statuses([f for f in facts if f["subject"] == guid]), ["inapplicable"] * 3
+        )
+        entry["fullStrapExtentsConfirmed"] = False
+        facts, _ = self.changed(src)
+        self.assertEqual(
+            statuses([f for f in facts if f["subject"] == guid]), [MISSING] * 3
+        )
+        self.manifest["plumbingSafetyReviews"] = {guid: {"checks": ["tankControlGap"]}}
+        with self.assertRaisesRegex(ValueError, "one source"):
+            self.changed(src)
+
     def test_ifc_standpipe_geometry(self):
         src = self.check_inspection_records("standpipe-geometry", suffix="")
         guid = next(iter(self.manifest["standpipeGeometry"]))

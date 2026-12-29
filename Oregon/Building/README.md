@@ -149,7 +149,7 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-92 stored models with 103 manifests and 117 generated models. Each of the
+93 stored models with 104 manifests and 117 generated models. Each of the
 493 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad` and `liftPowerOpening`. For those two,
@@ -2845,6 +2845,19 @@ heater. Enter dimensions and absolute errors in micrometres. Confirm
   the rough-in elevation above the floor. The reading alone cannot
   establish that no portion of the trap is below the floor. Verify
   cabinet access and room classification independently.
+
+#### Storage heater strap geometry
+
+The [storage heater model](../../tools/fixtures/building/tank-geometry.ifc)
+and [survey](../../tools/fixtures/building/tank-geometry.json) use a
+vertical IfcTank and markers for both straps and the controls on its
+local +Y face. Identify each marker in `tankGeometry`. Confirm the base
+and top, the full extent of each strap, and the vertical clearance
+protocol for controls directly below the lower strap. Supply an absolute
+error per reading. The interval includes each strap's full vertical
+extent so a strap crossing a zone boundary goes to review. This does
+not establish the strength of a fastening or determine the seismic
+category from the model. Check those separately.
 
 #### Washer standpipe geometry
 

@@ -10395,6 +10395,7 @@ def extract(path, assertions):
         or fire
         or grades
         or rooms
+        or assertions.get("tankGeometry")
         or assertions.get("standpipeGeometry")
         or assertions.get("skylightGeometry")
         or assertions.get("toiletGeometry")
@@ -10698,21 +10699,30 @@ def extract(path, assertions):
         facts.extend(rooftop_facts)
     record_facts, profile_details = inspection_profiles(assertions, by_id, confirmed)
     facts.extend(record_facts)
-    standpipe_details = {}
+
+    def plumbing_geometry(key, measure):
+        readings, trace = measure(assertions[key], by_id, boxes, surveyed)
+        measured = {(f["subject"], f["rule"]) for f in readings}
+        require(
+            not any((f["subject"], f["rule"]) in measured for f in record_facts),
+            "choose one source for each plumbing dimension",
+        )
+        facts.extend(readings)
+        return trace
+
+    standpipe_details, tank_details = {}, {}
     if "standpipeGeometry" in assertions:
         if __package__:
             from .standpipe_geometry_ifc import measure as measure_standpipes
         else:
             from standpipe_geometry_ifc import measure as measure_standpipes
-        standpipe_facts, standpipe_details = measure_standpipes(
-            assertions["standpipeGeometry"], by_id, boxes, surveyed
-        )
-        measured = {(f["subject"], f["rule"]) for f in standpipe_facts}
-        require(
-            not any((f["subject"], f["rule"]) in measured for f in record_facts),
-            "choose one source for each standpipe dimension",
-        )
-        facts.extend(standpipe_facts)
+        standpipe_details = plumbing_geometry("standpipeGeometry", measure_standpipes)
+    if "tankGeometry" in assertions:
+        if __package__:
+            from .tank_geometry_ifc import measure as measure_tanks
+        else:
+            from tank_geometry_ifc import measure as measure_tanks
+        tank_details = plumbing_geometry("tankGeometry", measure_tanks)
     skylight_details = {}
     if "skylightGeometry" in assertions:
         if __package__:
@@ -11007,6 +11017,7 @@ def extract(path, assertions):
         "alterationWindowReviews": window_details,
         "roomAccessories": accessory_details,
         "toiletGeometry": toilet_details,
+        "tankGeometry": tank_details,
         "standpipeGeometry": standpipe_details,
         "skylightGeometry": skylight_details,
         "rooftopGeometry": rooftop_details,

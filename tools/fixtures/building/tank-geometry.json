@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "sha256": "bbcc3acb3722bbb0c9b886a60a7c12d39bd370b0d5f5f5defce07efe06f91a22",
+  "coverageConfirmed": true,
+  "disciplines": [
+    "architecture",
+    "structure",
+    "electrical",
+    "mechanical",
+    "plumbing",
+    "fire"
+  ],
+  "tankGeometry": {
+    "0000000000000000000020": {
+      "source": "PRIVATE-SYNTHETIC-SURVEY",
+      "edition": "2026 OPSC",
+      "recordRef": "PRIVATE-TANK-20",
+      "service": "storageHeater",
+      "restraint": "straps",
+      "dwelling": "oneOrTwoFamily",
+      "seismicCategory": "D1",
+      "unitBasis": "US",
+      "upperStrap": "0000000000000000000030",
+      "lowerStrap": "0000000000000000000040",
+      "controls": "0000000000000000000050",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "verticalStorageHeaterConfirmed": true,
+      "tankBaseAndTopConfirmed": true,
+      "fullStrapExtentsConfirmed": true,
+      "controlsEnvelopeConfirmed": true,
+      "verticalGapProtocolConfirmed": true,
+      "errors": {
+        "tankHeightUm": 1000,
+        "upperUm": 500,
+        "lowerUm": 500,
+        "controlsGapUm": 1000
+      }
+    },
+    "0000000000000000000060": {
+      "source": "PRIVATE-SYNTHETIC-SURVEY",
+      "edition": "2026 OPSC",
+      "recordRef": "PRIVATE-TANK-60",
+      "service": "storageHeater",
+      "restraint": "straps",
+      "dwelling": "townhouse",
+      "seismicCategory": "C",
+      "unitBasis": "SI",
+      "upperStrap": "0000000000000000000070",
+      "lowerStrap": "0000000000000000000080",
+      "controls": "0000000000000000000090",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "verticalStorageHeaterConfirmed": true,
+      "tankBaseAndTopConfirmed": true,
+      "fullStrapExtentsConfirmed": true,
+      "controlsEnvelopeConfirmed": true,
+      "verticalGapProtocolConfirmed": true,
+      "errors": {
+        "tankHeightUm": 1000,
+        "upperUm": 500,
+        "lowerUm": 500,
+        "controlsGapUm": 1000
+      }
+    }
+  }
+}
