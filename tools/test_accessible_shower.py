@@ -164,6 +164,51 @@ class AccessibleShower(unittest.TestCase):
         )
         self.check_cases(cases)
 
+    def test_optional_seat_is_still_folding(self):
+        cases = []
+        for kind in (ROLL, ALT):
+            for mobility in (True, False, None):
+                for seat, expected in (("fixed", FAIL), ("folding", MET)):
+                    cases.append(
+                        (
+                            fact(
+                                "ShowerSeat",
+                                kind,
+                                seatType=seat,
+                                mobilityGuestRoom=mobility,
+                                seat610=True,
+                            ),
+                            expected,
+                        )
+                    )
+            cases.extend(
+                [
+                    (fact("ShowerSeat", kind, seatType="fixed"), FAIL),
+                    (fact("ShowerSeat", kind, seatType="folding"), MISSING),
+                    (
+                        fact(
+                            "ShowerEnclosure",
+                            kind,
+                            seatType="none",
+                            mobilityGuestRoom=False,
+                            controlsUnobstructed=True,
+                        ),
+                        MET,
+                    ),
+                    (
+                        fact(
+                            "ShowerEnclosure",
+                            kind,
+                            seatType="folding",
+                            mobilityGuestRoom=False,
+                            controlsUnobstructed=True,
+                        ),
+                        MISSING,
+                    ),
+                ]
+            )
+        self.check_cases(cases)
+
     def test_hose_threshold_temperature(self):
         cases = []
         for basis, hose, step, water in [

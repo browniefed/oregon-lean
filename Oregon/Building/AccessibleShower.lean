@@ -151,11 +151,13 @@ def evidence (k : Check) (r : Record) (kind : String) (us : Bool) : Option Evide
                              ("type-specific bar layout and alignment", ← r.barLayoutVerified)] }
   | .showerSeat =>
     let seat ← r.seatType
-    let needed ← if kind == "transfer" then pure true else r.mobilityGuestRoom
-    if seat == "none" then return { inspections := [("required seating", !needed)] }
-    let fold := kind != "transfer" && needed
-    return { inspections := [("seat type", !fold || seat == "folding"),
-                             ("seat installation", ← r.seat610)] }
+    if seat == "none" then
+      let needed ← if kind == "transfer" then pure true else r.mobilityGuestRoom
+      return { inspections := [("required seating", !needed)] }
+    -- §608.4 determines presence. §610.3 governs a provided roll-in seat.
+    if kind != "transfer" && seat != "folding" then
+      return { inspections := [("folding seat in a roll-in shower", false)] }
+    return { inspections := [("seat installation", ← r.seat610)] }
   | .showerOperation =>
     return { inspections := [("operation of controls and fittings", ← r.controls3094)] }
   | .transferControls | .rollInControls | .alternateControls =>
@@ -213,8 +215,10 @@ def evidence (k : Check) (r : Record) (kind : String) (us : Bool) : Option Evide
     return { ranges := [("thresholdUm", ⟨x, "um", 0, some limit⟩)]
              inspections := checks }
   | .showerEnclosure =>
-    return { inspections := [("access to controls and spray", ← r.controlsUnobstructed),
-                             ("seat transfer", ← r.transferUnobstructed)] }
+    let access := [("access to controls and spray", ← r.controlsUnobstructed)]
+    if kind != "transfer" && r.seatType == some "none" && r.mobilityGuestRoom == some false then
+      return { inspections := access }
+    return { inspections := access ++ [("seat transfer", ← r.transferUnobstructed)] }
 
 def evaluate (k : Check) (r : Record) : Option Finding := do
   guard (r.recordConfirmed == some true && r.inventoryConfirmed == some true &&

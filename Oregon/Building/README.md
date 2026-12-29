@@ -1008,6 +1008,11 @@ runs along the entry face and inward runs perpendicular to it. Confirm
 the center points for inside dimensions and the control wall origin for
 transfer floor clearance. Confirm the position of the opening separately.
 
+For roll-in showers, guest room scope determines whether a seat is required.
+A provided seat must fold even when optional under §608.4. A transfer seat
+may be fixed or folding. For a verified optional unseated roll-in, the
+enclosure check still screens access to the controls and spray unit.
+
 Seat type, mobility guest room scope, bar layout, §§609 and 610 installation,
 §309.4 operation, spray modes, shutoff, threshold profile, §303 transitions
 and enclosure interference depend on inspections. The operation check

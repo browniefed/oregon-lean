@@ -1060,7 +1060,7 @@ def spec : Rule → Spec
     "Review type-specific layout and section 609 in the field.", "determination", 1, false⟩
   | .adaShowerSeat => ⟨"2010 ADA", "608.4",
     "Shower seat presence, type and inspection",
-    "Review dwelling exceptions and section 610 separately.", "determination", 1, false⟩
+    "Apply the folding requirement in 610.3 to every provided roll-in seat. Verify exceptions and installation separately.", "determination", 1, false⟩
   | .adaShowerOperation => ⟨"2010 ADA", "608.5",
     "Operation of shower controls, faucets and spray unit",
     "Review control locations under the applicable subsection.", "determination", 1, false⟩
