@@ -550,6 +550,13 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | airBath26 | 2026 ORSC | Barrier behind tubs and showers at exterior walls | determination |
 | airBoxes26 | 2026 ORSC | Electrical and communication box sealing or backing barrier | determination |
 | airBoots26 | 2026 ORSC | Register boot seals at thermal envelope penetrations | determination |
+| simAnnual26 | 2026 ORSC | Proposed and reference annual cost or substituted energy over both uncertainty intervals | determination |
+| simEnvelope26 | 2026 ORSC | Envelope conductance relative to the unscaled reference on the simulation path | determination |
+| simTool26 | 2026 ORSC | Tool approval and selected reference, sizing and hourly simulation capabilities | determination |
+| simInputs26 | 2026 ORSC | Approval of sources for supplemental simulation inputs | determination |
+| simVendor26 | 2026 ORSC | Software vendor test evidence and public disclosures for the version used | determination |
+| simPermit26 | 2026 ORSC | Proposed simulation report and worst-case or site-specific basis | determination |
+| simOccupancy26 | 2026 ORSC | Site-specific simulation report for the completed dwelling | determination |
 | mdDuctListing | 2010 OMDISC | Underfloor HVAC duct product listing | determination |
 | mdDuctInsulation | 2010 OMDISC | Insulation rating of manufactured dwelling duct material | determination |
 | mdDuctVapor | 2010 OMDISC | Permeance rating of the duct vapor retarder | determination |

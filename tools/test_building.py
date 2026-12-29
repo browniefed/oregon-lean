@@ -7671,7 +7671,7 @@ class Building(unittest.TestCase):
             registry = [
                 row for row in csv.DictReader(f) if row["status"] == "experimental"
             ]
-        self.assertEqual(len(registry), 394)
+        self.assertEqual(len(registry), 401)
         self.assertEqual(set(ADVICE), {r["rule"] for r in registry})
         examples = [{"rule": row["rule"], "subject": "inventory"} for row in registry]
         result = query({"action": "building", "facts": examples})
@@ -8328,6 +8328,29 @@ class IFC(unittest.TestCase):
         self.assertEqual(statuses([f for f, _ in cases]), [s for _, s in cases])
         export = query({"action": "buildingReport", "facts": [cases[1][0]]})
         self.assertNotIn("PRIVATE", json.dumps(export))
+
+    def test_ifc_simulation(self):
+        src = self.check_energy_records("simulation")
+        cases = []
+        for old, new, state in [
+            ("IFCINTEGER(84000)", "IFCINTEGER(85000)", REVIEW),
+            ("IFCINTEGER(84000)", "IFCINTEGER(86000)", FAIL),
+            ("'USD-cent'", "'Btu'", MISSING),
+            (
+                "'SimulationPath',$,IFCBOOLEAN(.T.)",
+                "'SimulationPath',$,IFCBOOLEAN(.F.)",
+                "inapplicable",
+            ),
+            (
+                "'AnnualPairVerified',$,IFCBOOLEAN(.T.)",
+                "'AnnualPairVerified',$,IFCBOOLEAN(.F.)",
+                REVIEW,
+            ),
+        ]:
+            self.assertIn(old, src)
+            facts, _ = self.changed(src.replace(old, new))
+            cases.append((facts[0], state))
+        self.assertEqual(statuses([f for f, _ in cases]), [s for _, s in cases])
 
     def test_ifc_energy_rating(self):
         path = DATA / "energy-rating26.ifc"

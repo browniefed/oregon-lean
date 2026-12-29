@@ -374,6 +374,13 @@ residential,pipeShield26,pipe-r26.json,pipe-r26.json,,,pipe-r26.json
 residential,pipeTape26,pipe-r26.json,pipe-r26.json,,,pipe-r26.json
 residential,pumpWaterMeasure23,heat-measures.2023.json,heat-measures.2023.json,,,
 residential,pumpWaterMeasure26,heat-measures.json,heat-measures.json,,,
+residential,simAnnual26,simulation26.json,simulation26.json,,,
+residential,simEnvelope26,simulation26.json,simulation26.json,,,
+residential,simInputs26,simulation26.json,simulation26.json,,,
+residential,simOccupancy26,simulation26.json,simulation26.json,,,simulation26.json
+residential,simPermit26,simulation26.json,simulation26.json,,,simulation26.json
+residential,simTool26,simulation26.json,simulation26.json,,,
+residential,simVendor26,simulation26.json,simulation26.json,,,
 residential,smartThermostat26,controls26.json,controls26.json,,,
 residential,splitBackup26,split26.json,split26.json,,,
 residential,splitException26,split26.json,split26.json,,,

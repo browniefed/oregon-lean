@@ -4,6 +4,13 @@ import csv
 from pathlib import Path
 
 ADVICE = {
+    "simAnnual26": "Reduce modeled heating, cooling or water heating demand and rerun both designs on the same basis.",
+    "simEnvelope26": "Improve the envelope and recheck both totals against the prescriptive baseline.",
+    "simTool26": "Document the required capabilities and obtain approval for this use before rerunning the model.",
+    "simInputs26": "Replace the affected inputs with approved data and rerun both designs.",
+    "simVendor26": "Verify the software version and obtain its public testing and disclosure evidence.",
+    "simPermit26": "Complete the proposed report and document site-specific or worst-case assumptions.",
+    "simOccupancy26": "Reconcile installed features against the inspection and complete the final analysis.",
     "airContinuity26": "Trace the thermal boundary and restore barrier continuity and correct placement at insulation.",
     "airSealant26": "Replace the sealing treatment with an approved air seal and reinspect.",
     "airJoints26": "Repair the affected joints or penetrations and verify approval of the sealing method.",
@@ -392,6 +399,13 @@ ADVICE = {
 # Written for a recipient who can consult the cited edition separately.
 # No interpolation of measurements, private reasons, limits or source excerpts.
 ISSUE = {
+    "simAnnual26": "The proposed annual result exceeds its reference allowance.",
+    "simEnvelope26": "The proposed envelope conductance exceeds the simulation allowance.",
+    "simTool26": "The selected tool lacks approval or a checked simulation capability.",
+    "simInputs26": "A supplemental input source lacks approval.",
+    "simVendor26": "The vendor record identifies a test or publication deficiency.",
+    "simPermit26": "The proposed simulation report lacks required evidence.",
+    "simOccupancy26": "The final simulation report lacks required confirmation or site evidence.",
     "airContinuity26": "The barrier record identifies a coverage, alignment or warm-side placement defect.",
     "airSealant26": "The record identifies permeable insulation used to seal leaks.",
     "airJoints26": "The exterior seal survey identifies a defect or missing approval.",
@@ -1494,6 +1508,17 @@ def explain(finding, item, sources, facts):
     ):
         result["why"] = failure_reason(rule, spec) if failed else finding["reason"]
         result.update(spec["airBarrier"])
+    elif rule in (
+        "simAnnual26",
+        "simEnvelope26",
+        "simTool26",
+        "simInputs26",
+        "simVendor26",
+        "simPermit26",
+        "simOccupancy26",
+    ):
+        result["why"] = failure_reason(rule, spec) if failed else finding["reason"]
+        result.update(spec["simulation"])
     elif rule in (
         "mdDuctListing",
         "mdDuctInsulation",

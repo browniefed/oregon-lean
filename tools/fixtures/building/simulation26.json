@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "sha256": "8538992f5502272ea19ec5061facb1374749658aae4c2e470fadc4df6824f602",
+  "coverageConfirmed": true,
+  "simulationReviews": {
+    "0000000000000000000100": {
+      "recordRef": "PRIVATE-SIM-1",
+      "source": "PRIVATE-SIM",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "edition": "2026 ORSC"
+    },
+    "0000000000000000000200": {
+      "recordRef": "PRIVATE-SIM-2",
+      "source": "PRIVATE-SIM",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "edition": "2026 ORSC"
+    },
+    "0000000000000000000300": {
+      "recordRef": "PRIVATE-SIM-3",
+      "source": "PRIVATE-SIM",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "edition": "2026 ORSC"
+    },
+    "0000000000000000000400": {
+      "recordRef": "PRIVATE-SIM-4",
+      "source": "PRIVATE-SIM",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "edition": "2026 ORSC"
+    }
+  }
+}

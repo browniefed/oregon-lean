@@ -800,6 +800,15 @@ def inventory(request):
                 "Recheck the ORSC energy locators against the reviewed chapter"
             )
         energy_links = {
+            "N1110.1": ["simAnnual26"],
+            "N1110.2": ["simAnnual26", "simEnvelope26"],
+            "N1110.4": ["simPermit26", "simOccupancy26"],
+            "N1110.5.1": ["simTool26"],
+            "N1110.5.3": ["simInputs26"],
+            "N1110.6.1": ["simTool26"],
+            "N1110.6.2": ["simVendor26"],
+            "N1110.6.4.1": ["simPermit26"],
+            "N1110.6.4.2": ["simOccupancy26"],
             "N1105.4.1.3": ["backupLockout26", "backupEvent26"],
             "N1104.3": ["openingRate26", "openingSeal26"],
             "N1104.4.3": ["openingRate26", "openingTest26", "openingListing26"],

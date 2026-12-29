@@ -2352,6 +2352,61 @@ LIFT_POWER_PROFILES = {
 # Each profile lists the supported IFC classes, occurrence set, fixed selectors
 # and typed fields. Interval values need an explicit error in the same unit.
 RESIDENTIAL_RECORDS = {
+    "simulation": [
+        (
+            ("IfcBuilding",),
+            "OregonSimulation",
+            (
+                "simAnnual26",
+                "simEnvelope26",
+                "simTool26",
+                "simInputs26",
+                "simVendor26",
+                "simPermit26",
+                "simOccupancy26",
+            ),
+            (
+                "SimulationPath",
+                "NewDwelling",
+                "AnnualPairVerified",
+                "TimeOfUseRequired",
+                "TimeOfUseApplied",
+                "SourceFactorsVerified",
+                "UaPairVerified",
+                "SoftwareApproved",
+                "AnnualDifferencesCovered",
+                "GeneratesBothDesigns",
+                "ReferenceSizing",
+                "HourlyYear",
+                "HourlyHvac",
+                "SupplementalInputs",
+                "InputSourcesApproved",
+                "VendorTested",
+                "ResultsPublished",
+                "FilesPublished",
+                "ModelerReportsPublished",
+                "SiteIdentified",
+                "AnalystNamed",
+                "ToolVersioned",
+                "SiteSpecific",
+                "WorstCase",
+                "InputsDocumented",
+                "FeaturesCertified",
+                "Renewable",
+                "RenewableReported",
+                "AnalystStatement",
+                "AsBuiltInputs",
+                "InspectionConfirmed",
+            ),
+            ("AnnualBasis", "AnnualUnit", "PriceSource", "UaUnit", "ReportStage"),
+            (
+                "ProposedAnnual",
+                "ReferenceAnnual",
+                "ProposedMilliUa",
+                "ReferenceMilliUa",
+            ),
+        ),
+    ],
     "airBarrier": [
         (
             ("IfcBuilding",),
@@ -9524,6 +9579,7 @@ def extract(path, assertions):
         or assertions.get("fenestrationReviews")
         or assertions.get("supplementalHeatReviews")
         or assertions.get("airBarrierReviews")
+        or assertions.get("simulationReviews")
         or assertions.get("liftPowerReviews")
         or assertions.get("liftDisconnects")
         or assertions.get("fixtureSettings")
@@ -9773,6 +9829,10 @@ def extract(path, assertions):
     facts.extend(extra)
     extra, airbarrier_details = energy_records(
         assertions.get("airBarrierReviews", {}), by_id, confirmed, "airBarrier"
+    )
+    facts.extend(extra)
+    extra, simulation_details = energy_records(
+        assertions.get("simulationReviews", {}), by_id, confirmed, "simulation"
     )
     facts.extend(extra)
     power_facts, power_details = lift_power_reviews(
@@ -10055,6 +10115,7 @@ def extract(path, assertions):
         "fenestrationReviews": fenestration_details,
         "supplementalHeatReviews": supplementalheat_details,
         "airBarrierReviews": airbarrier_details,
+        "simulationReviews": simulation_details,
         "liftPowerReviews": power_details,
         "liftDisconnects": lift_details,
         "fixtureSettings": setting_details,
