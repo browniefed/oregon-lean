@@ -1520,6 +1520,22 @@ def failure_advice(rule, spec):
     return ADVICE[rule]
 
 
+def mounting_review(result, spec):
+    if (
+        result["rule"] in ("adaToiletSideBar", "adaToiletRearBar")
+        and result["status"] == "requiresReview"
+        and spec.get("mountingConflict") is True
+    ):
+        result["why"] = "The model cannot confirm the inspected grab bar height or wall gap."
+        result["nextStep"] = (
+            "Measure from the finished floor to the top of the grip and from its nearest "
+            "surface to the finished wall. Reconcile the model and inspection before rerunning."
+        )
+        result["relatedCitation"] = "609.3–609.4"
+        result["relatedSource"] = result["source"].split("#")[0] + "#page=185"
+    return result
+
+
 def notice(finding, item, sources):
     """Build a fresh notice without touching the raw facts or quantitative report."""
     result = header(finding, item, sources)
@@ -1535,7 +1551,7 @@ def notice(finding, item, sources):
             )
     else:
         result["why"], result["nextStep"] = NOTICE_STATUS[status]
-    return result
+    return mounting_review(result, finding["spec"])
 
 
 def explain(finding, item, sources, facts):
@@ -1551,7 +1567,7 @@ def explain(finding, item, sources, facts):
         }[status]
         if rule == "gravityLoad" and status == "requiresReview":
             result["nextStep"] = ADVICE[rule]
-        return result
+        return mounting_review(result, spec)
     if (
         rule
         in (

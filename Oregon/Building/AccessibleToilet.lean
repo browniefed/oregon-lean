@@ -3,7 +3,8 @@ import Oregon.Building.Measurement
 /-! DOJ 2010 ADA §§604.2–604.7, PDF pp. 165–169. One reviewed adult
     wheelchair water closet. Compartment dimensions (§604.8) are separate.
     Readings and absolute errors use µm. The basis selects one published
-    dimension set throughout. §§309, 309.4 and 609 use inspection findings. -/
+    dimension set throughout. §§309, 309.4 and 609 require inspections.
+    Where available, check the mounting survey against §§609.3–4 (pp. 185–186). -/
 namespace Oregon.Building.AccessibleToilet
 open Lean Equipment
 open Garage (Reading)
@@ -12,6 +13,12 @@ open Measurement (Range)
 inductive Check where
   | location | clearance | overlap | seat | sideBar | rearBar | flush | dispenser
   deriving DecidableEq
+
+/-- The envelope encloses the straight gripping surface alone. -/
+structure Mounting where
+  topUm : Reading
+  wallGapUm : Reading
+  deriving FromJson, ToJson
 
 structure Record where
   recordRef : Option String := none
@@ -37,12 +44,14 @@ structure Record where
   /-- One straight bar on the nearest side wall, start measured from the rear. -/
   sideBarProvided : Option Bool := none
   sideBar609 : Option Bool := none
+  sideBarMounting : Option Mounting := none
   sideBarStartUm : Option Reading := none
   sideBarLengthUm : Option Reading := none
   /-- One continuous rear bar. Spans start at the fixture centerline and
       run toward the side wall and transfer side respectively (Fig. 604.5.2). -/
   rearBarProvided : Option Bool := none
   rearBar609 : Option Bool := none
+  rearBarMounting : Option Mounting := none
   rearWallSideUm : Option Reading := none
   rearOpenSideUm : Option Reading := none
   /-- "hand", "automatic" or a known nonqualifying "other". -/
@@ -156,6 +165,32 @@ theorem dimensions_sound (xs : List (String × Range)) (reason label : String) (
     | _ => simp [hd, Finding.value] at good
   · contradiction
 
+def mounting (k : Check) (r : Record) : Option Mounting :=
+  match k with
+  | .sideBar => r.sideBarMounting
+  | .rearBar => r.rearBarMounting
+  | _ => none
+
+def wallGap : Basis → Nat
+  | .us => 38100
+  | .si => 38000
+
+/-- A positive inspection independently establishes the fixed wall spacing.
+    The model can contradict it, but an interval containing the target alone
+    never establishes spacing. The full height interval must be in range. -/
+def Mounting.consistent (m : Mounting) (b : Basis) : Bool :=
+  m.wallGapUm.low ≤ wallGap b && wallGap b ≤ m.wallGapUm.high &&
+    dimension b 33 840 ≤ m.topUm.low && m.topUm.high ≤ dimension b 36 915
+
+theorem Mounting.sound (m : Mounting) (b : Basis) (h : m.consistent b = true)
+    (n : Nat) (lo : m.topUm.low ≤ n) (hi : n ≤ m.topUm.high) :
+    m.wallGapUm.low ≤ wallGap b ∧ wallGap b ≤ m.wallGapUm.high ∧
+    dimension b 33 840 ≤ n ∧ n ≤ dimension b 36 915 := by
+  simp only [consistent, Bool.and_eq_true, decide_eq_true_eq] at h
+  omega
+
+def mountingConflict := "Reconcile the gripping surface height and wall gap with the §609.3–4 inspection."
+
 def evaluate (k : Check) (r : Record) : Option Finding := do
   guard (r.recordConfirmed == some true && r.inventoryConfirmed == some true &&
     r.recordRef.any (fun ref => !ref.trimAscii.isEmpty))
@@ -168,6 +203,9 @@ def evaluate (k : Check) (r : Record) : Option Finding := do
   let xs ← comparisons k r b
   let inspection ← assess "Inspection complete." (facts k r)
   if inspection.value == some 0 then return inspection
+  if let some m := mounting k r then
+    if !m.consistent b then
+      return .review mountingConflict
   return dimensions xs
 
 theorem unconfirmed (k : Check) (r : Record) (h : r.recordConfirmed ≠ some true) :
@@ -177,7 +215,16 @@ def metrics (k : Check) (r : Record) : Json :=
   let b := r.unitBasis.bind basis
   let readings := b.bind (comparisons k r)
   let checks := (facts k r).map fun (v, label) => (label, toJson v)
-  Json.mkObj [
+  let survey := do
+    let m ← mounting k r
+    let units ← b
+    return Json.mkObj [
+      ("topUm", toJson m.topUm), ("wallGapUm", toJson m.wallGapUm),
+      ("minimumTopUm", toJson (dimension units 33 840)),
+      ("maximumTopUm", toJson (dimension units 36 915)),
+      ("requiredGapUm", toJson (wallGap units)),
+      ("consistent", toJson (m.consistent units))]
+  Json.mkObj <| (survey.toList.map fun x => ("mountingSurvey", x)) ++ [
     ("unitBasis", toJson (b.map fun | .us => "US" | .si => "SI")),
     ("comparisons", toJson (readings.map fun xs => Json.mkObj (xs.map fun (label, x) => (label, toJson x)))),
     ("inspection", Json.mkObj checks)]
@@ -227,6 +274,14 @@ private def inspected : Record where
   continuousUncontrolledFlow := some true
 
 private def si : Record := { inspected with unitBasis := some "SI" }
+
+#guard tag .sideBar { inspected with sideBarMounting := some ⟨⟨838200,0⟩,⟨38100,0⟩⟩ } == "met"
+#guard tag .sideBar { inspected with sideBarMounting := some ⟨⟨838200,1⟩,⟨38100,0⟩⟩ } == "review"
+#guard tag .rearBar { inspected with rearBarMounting := some ⟨⟨914400,0⟩,⟨38000,99⟩⟩ } == "review"
+#guard tag .rearBar { inspected with rearBarMounting := some ⟨⟨914400,0⟩,⟨38000,100⟩⟩ } == "met"
+#guard tag .rearBar { si with rearBarMounting := some ⟨⟨915000,0⟩,⟨38000,0⟩⟩ } == "met"
+#guard tag .rearBar { si with rearBarMounting := some ⟨⟨915001,0⟩,⟨38000,0⟩⟩ } == "review"
+#guard tag .rearBar { si with rearBar609 := none, rearBarMounting := some ⟨⟨840000,0⟩,⟨38000,0⟩⟩ } == "unknown"
 
 private def deficient : Record :=
   { si with recordRef := some "PRIVATE-30", centerlineUm := some ⟨480000,1000⟩,

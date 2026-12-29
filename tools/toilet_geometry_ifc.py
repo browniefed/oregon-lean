@@ -318,6 +318,11 @@ def _survey(guid, a, products, boxes, trace, require, local_box):
             record["rearWallSideUm"] = reading(bar_t[1])
             record["rearOpenSideUm"] = reading(-bar_t[0])
             trace.update(rearWallSideUm=str(bar_t[1]), rearOpenSideUm=str(-bar_t[0]))
+        # The reviewed bar box bounds the gripping surface, excluding brackets.
+        top = bar_z[1] - level
+        gap = wall - bar_t[1] if role == "sideBar" else bar_y[0] - rear
+        record[role + "Mounting"] = {"topUm": reading(top), "wallGapUm": reading(gap)}
+        trace[role + "Mounting"] = {"topUm": str(top), "wallGapUm": str(gap)}
     return record
 
 

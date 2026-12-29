@@ -96,7 +96,11 @@ class ToiletGeometry(unittest.TestCase):
     def test_fixture(self):
         record = self.expect(MET)
         self.assertEqual(
-            {k: v["value"] for k, v in record.items() if isinstance(v, dict)},
+            {
+                k: v["value"]
+                for k, v in record.items()
+                if isinstance(v, dict) and k.endswith("Um")
+            },
             {
                 "centerlineUm": 430000,
                 "seatTopUm": 450000,
@@ -106,10 +110,22 @@ class ToiletGeometry(unittest.TestCase):
                 "rearOpenSideUm": 620000,
             },
         )
+        for role in ("sideBar", "rearBar"):
+            self.assertEqual(
+                record[role + "Mounting"],
+                {
+                    "topUm": {"value": 880000, "error": 1000},
+                    "wallGapUm": {"value": 38000, "error": 1000},
+                },
+            )
         # The second room is turned a quarter turn with its wall on the other side.
         record = self.expect(FAIL, subject=B)
         self.assertEqual(
-            {k: v["value"] for k, v in record.items() if isinstance(v, dict)},
+            {
+                k: v["value"]
+                for k, v in record.items()
+                if isinstance(v, dict) and k.endswith("Um")
+            },
             {
                 "centerlineUm": 480000,
                 "seatTopUm": 500000,
@@ -126,6 +142,8 @@ class ToiletGeometry(unittest.TestCase):
             for n in range(20, 37):
                 self.assertNotIn(str(n).zfill(22), public)
         rows = review(MODEL, self.base, findings_only=True)["findings"]
+        self.assertEqual(rows[2]["mountingSurvey"]["requiredGapUm"], 38100)
+        self.assertEqual(rows[7]["mountingSurvey"]["requiredGapUm"], 38000)
         self.assertEqual([r["rule"] for r in rows], list(RULES) * 2)
         self.assertEqual([r["status"] for r in rows], [MET] * 4 + [FAIL] * 4)
         self.assertEqual(
@@ -137,9 +155,9 @@ class ToiletGeometry(unittest.TestCase):
         wall, seat = "(-530.,650.,0.)", "#4,#7,50.);"
         side, rear = "(-372.,490.,840.)", "(150.,-292.,840.)"
         for old, new, expected in [
-            (wall, "(-506.4,650.,0.)", [REVIEW, MET, MET, MET]),
-            (wall, "(-505.,650.,0.)", [FAIL, MET, MET, MET]),
-            (wall, "(-560.,650.,0.)", [FAIL, MET, MET, MET]),
+            (wall, "(-506.4,650.,0.)", [REVIEW, MET, REVIEW, MET]),
+            (wall, "(-505.,650.,0.)", [FAIL, MET, REVIEW, MET]),
+            (wall, "(-560.,650.,0.)", [FAIL, MET, REVIEW, MET]),
             (seat, "#4,#7,83.);", [MET, REVIEW, MET, MET]),
             (seat, "#4,#7,90.);", [MET, FAIL, MET, MET]),
             (side, "(-372.,505.,840.)", [MET, MET, REVIEW, MET]),
@@ -152,7 +170,9 @@ class ToiletGeometry(unittest.TestCase):
         self.expect(
             [MET, FAIL, FAIL, FAIL],
             subject=B,
-            text=self.move("(5350.,580.,0.)", "(5350.,550.,0.)"),
+            text=self.move("(5350.,580.,0.)", "(5350.,550.,0.)").replace(
+                "5525.,422.", "5525.,392."
+            ),
         )
         self.expect(
             [FAIL, FAIL, FAIL, MET],
@@ -163,8 +183,50 @@ class ToiletGeometry(unittest.TestCase):
         )
         record = self.expect(MET, text=self.move(wall, "(-530.0005,650.,0.)"))
         self.assertEqual(record["centerlineUm"], {"value": 430000, "error": 1001})
-        self.expect(MET, errorUm=0)
+        # The 38 mm model gap cannot corroborate a US inspection at zero error.
+        self.expect([MET, MET, REVIEW, REVIEW], errorUm=0)
+        self.expect(MET, errorUm=0, unitBasis="SI")
         self.finish()
+
+    def test_mounting(self):
+        side, rear = "(-372.,490.,840.)", "(150.,-292.,840.)"
+        for old, new, expected in [
+            (side, "(-372.,490.,200.)", [MET, MET, REVIEW, MET]),
+            (side, "(-225.,490.,840.)", [MET, MET, REVIEW, MET]),
+            (rear, "(150.,-292.,900.)", [MET, MET, MET, REVIEW]),
+            (rear, "(150.,-200.,840.)", [MET, MET, MET, REVIEW]),
+            (side, "(-372.,490.,799.2)", MET),
+            (side, "(-372.,490.,799.199)", [MET, MET, REVIEW, MET]),
+            (rear, "(150.,-292.,873.4)", MET),
+            (rear, "(150.,-292.,873.401)", [MET, MET, MET, REVIEW]),
+        ]:
+            self.expect(expected, text=self.move(old, new))
+        self.expect(
+            [MET, MET, MISSING, MET],
+            sideBar609=DROP,
+            text=self.move(side, "(-372.,490.,200.)"),
+        )
+        self.expect(
+            [MET, MET, FAIL, MET],
+            sideBar609=False,
+            text=self.move(side, "(-372.,490.,200.)"),
+        )
+        self.expect(MISSING, "unsupported manifest", sideBarMounting={"topUm": 880000})
+        self.finish()
+
+    def test_mounting_notices(self):
+        self.path.write_text(self.move("(-372.,490.,840.)", "(-372.,490.,200.)"))
+        self.base["sha256"] = hashlib.sha256(self.path.read_bytes()).hexdigest()
+        for options in ({"findings_only": True}, {"qualitative": True}):
+            result = review(self.path, self.base, **options)
+            side, rear = result["findings"][2:4]
+            self.assertEqual(side["status"], REVIEW)
+            self.assertEqual(side["relatedCitation"], "609.3–609.4")
+            self.assertTrue(side["relatedSource"].endswith("#page=185"))
+            self.assertIn("finished floor", side["nextStep"])
+            self.assertNotIn("relatedCitation", rear)
+            self.assertNotIn("PRIVATE", json.dumps(result))
+            self.assertNotIn(A, json.dumps(result))
 
     def test_competing_geometry(self):
         for subject, position, size, flooring in [
@@ -191,7 +253,10 @@ class ToiletGeometry(unittest.TestCase):
     def test_measurement_boundaries(self):
         # The finish and wall may be flush. Even a fractional micrometre
         # inside the survey spans changes the reference face.
-        for offset, expected, problem in [(0, MET, None), (0.0005, MISSING, "competing")]:
+        for offset, expected, problem in [
+            (0, MET, None),
+            (0.0005, MISSING, "competing"),
+        ]:
             self.expect(
                 expected,
                 problem,
@@ -223,10 +288,10 @@ class ToiletGeometry(unittest.TestCase):
         self.expect(MISSING, edition=DROP)
         # A bar outside the fixture corner supports a confirmed absence.
         away = self.move("(-372.,490.,840.)", "(-3000.,490.,840.)")
+        self.expect([MET, MET, FAIL, MET], text=away, sideBar=None, sideBarAbsent=True)
         self.expect(
-            [MET, MET, FAIL, MET], text=away, sideBar=None, sideBarAbsent=True
+            MISSING, "classify every grab bar", sideBar=None, sideBarAbsent=True
         )
-        self.expect(MISSING, "classify every grab bar", sideBar=None, sideBarAbsent=True)
         self.expect(MISSING, "identify each grab bar", rearBar=None)
         self.expect(MISSING, "reconcile the nominated grab bar", rearBarAbsent=True)
         self.finish()

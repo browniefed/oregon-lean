@@ -5566,6 +5566,8 @@ def report (facts : Array Facts) : Except String Json := do
       | some k, some r =>
         if status == conditionMet || status == conditionFailed then
           metadata.setObjVal! "accessibleToilet" (AccessibleToilet.metrics k r)
+        else if status == requiresReview && reason == AccessibleToilet.mountingConflict then
+          metadata.setObjVal! "mountingConflict" (toJson true)
         else metadata
       | _, _ => metadata
     let metadata := match f.rule.accessibleBasinKind, f.accessibleBasinReview with
