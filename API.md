@@ -1325,6 +1325,18 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | solarReadyMarking | 2023 ORSC | Attic solar box identification | determination |
 | solarReadyReservation | 2023 ORSC | Future solar dual-pole breaker reservation | determination |
 | solarReadyLabel | 2023 ORSC | Future solar breaker space identification | determination |
+| pvLocationZoning | 2023 ORSC | Local zoning for rooftop PV | determination |
+| pvLocationFlood | 2023 ORSC | PV flood hazard review | determination |
+| pvLocationEgress | 2023 ORSC | PV clearance of required egress | determination |
+| pvLocationEscape | 2023 ORSC | PV clearance at escape and rescue openings | determination |
+| pvLocationLight | 2023 ORSC | PV effect on required light | determination |
+| pvLocationVentilation | 2023 ORSC | PV effect on required ventilation | determination |
+| pvLocationFeatures | 2023 ORSC | Rooftop feature function with PV | determination |
+| pvLocationEquipment | 2023 ORSC | PV separation from serviceable mechanical equipment | determination |
+| pvLocationMechanical | 2023 ORSC | PV mechanical requirements review | determination |
+| pvLocationDrainage | 2023 ORSC | PV obstruction of roof drainage | determination |
+| pvLocationValleySupports | 2023 ORSC | PV supports and penetrations near valleys | determination |
+| pvLocationValleyHeight | 2023 ORSC | Vertical clearance under PV at a valley | determination |
 | homeOutdoorSupport | 2023 ORSC | Support for independent outdoor ground-supported equipment | determination |
 | homeOutdoorAttachment | 2023 ORSC | Attachment required by the manufacturer | determination |
 | hpwhInstructions | 2025 OMSC | Heat pump water heater drain installation instructions | determination |

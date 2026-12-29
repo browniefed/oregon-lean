@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 1098 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 1110 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and [IFC examples for each registered check](#ifc-examples-by-rule). | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -198,8 +198,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-193 stored models with 206 manifests and 120 generated models. Each of the
-1098 rules reaches at least one `conditionMet` or `conditionFailed`
+194 stored models with 207 manifests and 120 generated models. Each of the
+1110 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad`, `liftPowerOpening`, `accessAffected`,
 `accessElevatorRequired` and `osscAssemblyPrimary`. For these triggers,
@@ -6819,3 +6819,27 @@ identities leave the survey incomplete.
   even for panel checks. For a panel without the two modeled boxes, use
   the reviewed JSON record directly. Roof terminations, the metal-clad
   cable exception and alternate approved panels need separate review.
+
+### Rooftop PV siting and mechanical clearances
+
+The [PV location survey](../../tools/fixtures/building/pv-location.json)
+pairs one IfcSolarDevice SOLARPANEL with a rectangular PvEnvelope
+IfcBuildingElementProxy and all reviewed serviceable IfcUnitaryEquipment
+on the same roof. Assign them together in a dedicated PvLocation group.
+Supply the IDs, `equipmentConfirmed` and a conservative combined
+`clearanceErrorUm`. Confirm the envelope represents the actual occupied
+plan area of the system including attachments. Oversized bounds can
+create a spurious shortfall. Use separate review for nonrectangular
+footprints or equipment that the adapter cannot represent.
+
+The adapter checks that the footprint contains the panel in plan. It
+compares all assigned equipment rectangles with the footprint and
+reports the shortest horizontal gap. Lean requires PlanDistanceVerified
+before deciding clearance. An omitted group member invalidates the
+survey. A verified empty equipment list makes the check inapplicable.
+The reviewer remains responsible for finding equipment omitted from
+both the group and the manifest. Inspect egress, openings, drainage,
+valleys and the other [siting criteria](SOURCES.md#rooftop-pv-siting-sources)
+independently. Supply the closest support or penetration distance on
+either side of each valley and the smallest verified vertical gap under
+an allowed extension. Use the worst case across the surveyed roof.

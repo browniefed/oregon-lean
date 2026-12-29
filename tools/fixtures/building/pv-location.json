@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "sha256": "fc0b3dd4ccef99e40dae3f1a56b720c7fef1d8c258ba820b71d0fc4fcb5300b9",
+  "coverageConfirmed": true,
+  "pvLocationReviews": {
+    "0000000000000000000029": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-ROOF-0",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "group": "0000000000000000000055",
+      "envelope": "0000000000000000000037",
+      "equipment": [
+        "0000000000000000000045",
+        "0000000000000000000053"
+      ],
+      "equipmentConfirmed": true,
+      "clearanceErrorUm": 0
+    },
+    "0000000000000000000090": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-ROOF-1",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "group": "0000000000000000000116",
+      "envelope": "0000000000000000000098",
+      "equipment": [
+        "0000000000000000000106",
+        "0000000000000000000114"
+      ],
+      "equipmentConfirmed": true,
+      "clearanceErrorUm": 0
+    },
+    "0000000000000000000151": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-ROOF-2",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "group": "0000000000000000000177",
+      "envelope": "0000000000000000000159",
+      "equipment": [
+        "0000000000000000000167",
+        "0000000000000000000175"
+      ],
+      "equipmentConfirmed": true,
+      "clearanceErrorUm": 1000
+    },
+    "0000000000000000000212": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-ROOF-3",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "group": "0000000000000000000222",
+      "envelope": "0000000000000000000220",
+      "equipment": [],
+      "equipmentConfirmed": true,
+      "clearanceErrorUm": 0
+    }
+  }
+}

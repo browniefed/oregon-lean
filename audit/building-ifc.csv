@@ -481,7 +481,7 @@ manufactured,parkWalkSurface,park-walk.json,park-walk.json,,,
 manufactured,parkWalkWidth,park-walk.json,park-walk.json,park-walk.json,,
 mechanical,a2lStandard,refrigerant.json,extra/revised-refrigerant-risers.json,,,
 mechanical,altMechanical,alternative-approval.json,alternative-approval.json,,,
-mechanical,applianceDepth,attic.json cleanout-height.json extra/blocked-panel-front.json extra/clear-control-side.json extra/clear-service-area.json extra/cramped-attic-passage.json extra/duct-across-attic-passage.json extra/low-cleanout-height.json extra/low-fire-clearance.json extra/raised-overhead-unit.json extra/shallow-replacement.json extra/shifted-pit-unit.json extra/unguarded-roof-edge.json fire-height.json mounting.json openings.json panel.json service.json service.replacement.json,extra/low-open-guard.json extra/short-underfloor-lining.json extra/tight-pit.json guard.json pit.json service-area.json service-width.json underfloor.json,,common-vent.json ductless-disconnect.json energy-hvac.json extra/oversized-supplemental-heat.json extra/rejected-shared-ventilation.json extra/shared-ventilation.json fans26.json heat-measures.2023.json heat-measures.json heat-pump-drain.json oil-vent.json residential-heater.json rooftop-geometry.json rooftop-replacement.json simple-hvac.json smart-stat.json,
+mechanical,applianceDepth,attic.json cleanout-height.json extra/blocked-panel-front.json extra/clear-control-side.json extra/clear-service-area.json extra/cramped-attic-passage.json extra/duct-across-attic-passage.json extra/low-cleanout-height.json extra/low-fire-clearance.json extra/raised-overhead-unit.json extra/shallow-replacement.json extra/shifted-pit-unit.json extra/unguarded-roof-edge.json fire-height.json mounting.json openings.json panel.json service.json service.replacement.json,extra/low-open-guard.json extra/short-underfloor-lining.json extra/tight-pit.json guard.json pit.json service-area.json service-width.json underfloor.json,,common-vent.json ductless-disconnect.json energy-hvac.json extra/oversized-supplemental-heat.json extra/rejected-shared-ventilation.json extra/shared-ventilation.json fans26.json heat-measures.2023.json heat-measures.json heat-pump-drain.json oil-vent.json pv-location.json residential-heater.json rooftop-geometry.json rooftop-replacement.json simple-hvac.json smart-stat.json,
 mechanical,applianceGrade,mounting.json,extra/raised-overhead-unit.json,,,
 mechanical,applianceListing,equipment.json,extra/relabeled-boiler.json,,,
 mechanical,applianceOpeningLong,attic.json extra/duct-across-attic-passage.json underfloor.json,extra/cramped-attic-passage.json extra/short-underfloor-lining.json,,,
@@ -951,6 +951,18 @@ residential,poweredEquipmentLabeled,powered-equipment.json,powered-equipment.jso
 residential,poweredEquipmentListed,powered-equipment.json,powered-equipment.json,,,
 residential,pumpWaterMeasure23,heat-measures.2023.json,heat-measures.2023.json,,,
 residential,pumpWaterMeasure26,heat-measures.json,heat-measures.json,,,
+residential,pvLocationDrainage,pv-location.json,pv-location.json,,,
+residential,pvLocationEgress,pv-location.json,pv-location.json,,,
+residential,pvLocationEquipment,pv-location.json,pv-location.json,pv-location.json,,pv-location.json
+residential,pvLocationEscape,pv-location.json,pv-location.json,,,
+residential,pvLocationFeatures,pv-location.json,pv-location.json,,,
+residential,pvLocationFlood,pv-location.json,pv-location.json,,,
+residential,pvLocationLight,pv-location.json,pv-location.json,,,
+residential,pvLocationMechanical,pv-location.json,pv-location.json,,,
+residential,pvLocationValleyHeight,pv-location.json,pv-location.json,pv-location.json,,
+residential,pvLocationValleySupports,pv-location.json,pv-location.json,pv-location.json,,
+residential,pvLocationVentilation,pv-location.json,pv-location.json,,,
+residential,pvLocationZoning,pv-location.json,pv-location.json,,,
 residential,residentialHeaterAttic,residential-heater.json,residential-heater.json,,,residential-heater.json
 residential,residentialHeaterElectric,residential-heater.json,residential-heater.json,,,residential-heater.json
 residential,residentialHeaterFlood,residential-heater.json,residential-heater.json,,,residential-heater.json

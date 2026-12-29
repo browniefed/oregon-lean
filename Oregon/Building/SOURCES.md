@@ -1208,3 +1208,16 @@ of solar resource below 80 percent or approved infeasibility finding.
 The roof area threshold uses 600 square feet or the printed 55.74 square
 metres on the stated basis. Confirm definitions under R202, measurement
 references, eligibility and official determinations independently.
+
+### Rooftop PV siting sources
+
+The [2023 ORSC summary, page 76](https://www.oregon.gov/bcd/codes-stand/Documents/23orsc-summaryofamendments.pdf#page=76)
+supports the [R324.6.1–7 survey](README.md#rooftop-pv-siting-and-mechanical-clearances).
+R324.6.6 uses a 762 mm equipment clearance. Check the horizontal
+measurement convention for the project. Mechanical requirements,
+municipal zoning and R322 remain independent determinations. Under
+R324.6.7 the support check sends a distance exactly at the exclusion
+boundary to review. The vertical gap check requires the reviewer to
+verify the permitted extent of any module or rack intrusion and its
+reference to the valley low point. It checks only the clearance
+above the roof. Use one documented unit basis for the valley survey.

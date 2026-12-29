@@ -618,6 +618,18 @@ ADVICE = {
     "solarReadyMarking": "Apply the prescribed attic solar marking and verify it on site.",
     "solarReadyReservation": "Reserve sufficient space for a future dual-pole solar breaker.",
     "solarReadyLabel": "Apply the corrected future solar label to the reserved breaker space.",
+    "pvLocationZoning": "Resolve the siting conflict with the municipality and document the revised layout.",
+    "pvLocationFlood": "Correct the installation against the reviewed flood criteria and verify the result.",
+    "pvLocationEgress": "Relocate the PV components and verify the entire egress route.",
+    "pvLocationEscape": "Clear the affected opening and verify access for escape and rescue.",
+    "pvLocationLight": "Revise the layout and verify lighting for the affected space.",
+    "pvLocationVentilation": "Clear the affected openings and verify ventilation performance.",
+    "pvLocationFeatures": "Clear the affected vent, skylight, drain or other feature and verify operation.",
+    "pvLocationEquipment": "Reposition the array or equipment and remeasure the full service perimeter.",
+    "pvLocationMechanical": "Correct the mechanical installation and document the follow-up review.",
+    "pvLocationDrainage": "Restore drainage paths and verify runoff across the roof.",
+    "pvLocationValleySupports": "Move supports and penetrations beyond the restricted strip on both sides of the valley.",
+    "pvLocationValleyHeight": "Raise or relocate the affected module or rack and recheck the permitted extension.",
     "homeOutdoorSupport": "Provide a suitable foundation or pad. Verify grade clearance, support capacity and installation instructions.",
     "homeOutdoorAttachment": "Check the installed model and revision, then correct the support and fastening to match its installation instructions.",
     "hpwhInstructions": "Correct the drain installation against the instructions for the installed water heater.",
@@ -1710,6 +1722,18 @@ ISSUE = {
     "solarReadyMarking": "The attic box lacks the required solar identification.",
     "solarReadyReservation": "The main panel lacks the required breaker reservation.",
     "solarReadyLabel": "The reserved solar breaker space lacks the required identification.",
+    "pvLocationZoning": "The zoning review found a conflict at this location.",
+    "pvLocationFlood": "The applicable flood review found a deficiency.",
+    "pvLocationEgress": "A required egress route is restricted.",
+    "pvLocationEscape": "The PV system restricts an emergency opening.",
+    "pvLocationLight": "The installation compromises required light.",
+    "pvLocationVentilation": "The installation compromises required ventilation.",
+    "pvLocationFeatures": "A rooftop feature cannot function as required.",
+    "pvLocationEquipment": "The closest equipment lacks service clearance from the PV system.",
+    "pvLocationMechanical": "The independent mechanical review found a deficiency.",
+    "pvLocationDrainage": "The PV installation obstructs drainage.",
+    "pvLocationValleySupports": "A vertical support or penetration enters the valley exclusion zone.",
+    "pvLocationValleyHeight": "The verified valley extension lacks clearance above the roof.",
     "homeOutdoorSupport": "The inspected outdoor equipment lacks a supporting foundation or pad.",
     "homeOutdoorAttachment": "The inspected installation lacks the required support or fastening.",
     "hpwhInstructions": "The general condensate installation differs from the reviewed instructions.",
@@ -3393,6 +3417,9 @@ def explain(finding, item, sources, facts):
     elif "solarReady" in spec:
         result["why"] = finding["reason"]
         result.update(spec["solarReady"])
+    elif "pvLocation" in spec:
+        result["why"] = finding["reason"]
+        result.update(spec["pvLocation"])
     elif rule in ("homeOutdoorSupport", "homeOutdoorAttachment"):
         result["why"] = finding["reason"]
     elif rule in (

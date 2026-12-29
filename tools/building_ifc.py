@@ -5834,6 +5834,54 @@ INSPECTION_PROFILES = {
             ),
         ),
     ],
+    "pvLocation": [
+        (
+            (
+                "IfcSolarDevice",
+            ),
+            "OregonPvLocation",
+            (
+                "pvLocationZoning",
+                "pvLocationFlood",
+                "pvLocationEgress",
+                "pvLocationEscape",
+                "pvLocationLight",
+                "pvLocationVentilation",
+                "pvLocationFeatures",
+                "pvLocationEquipment",
+                "pvLocationMechanical",
+                "pvLocationDrainage",
+                "pvLocationValleySupports",
+                "pvLocationValleyHeight",
+            ),
+            (
+                "RooftopPv",
+                "OtherException",
+                "ZoningVerified",
+                "FloodHazard",
+                "FloodCompliant",
+                "EgressClear",
+                "EscapeClear",
+                "LightPreserved",
+                "VentilationPreserved",
+                "FeaturesFunctional",
+                "PlanDistanceVerified",
+                "MechanicalVerified",
+                "DrainageClear",
+                "ValleyPresent",
+                "SupportsOrPenetrations",
+                "ValleyExtension",
+                "ExtensionLimitVerified",
+            ),
+            (
+                "Basis",
+            ),
+            (
+                "NearestSupportUm",
+                "VerticalGapUm",
+            ),
+        ),
+    ],
     "outdoorSupport": [
         (
             ("IfcCondenser", "IfcUnitaryEquipment", "IfcChiller"),
@@ -7259,6 +7307,13 @@ def profile_records(entries, products, confirmed, key, surveyed_boxes=None):
                     from return_air_ifc import return_air
 
                 record.update(return_air(product, a, trace))
+            if key == "pvLocation":
+                if __package__:
+                    from .pv_location_ifc import pv_location
+                else:
+                    from pv_location_ifc import pv_location
+
+                record.update(pv_location(product, a, trace))
             if key == "solarReady":
                 if __package__:
                     from .solar_ready_ifc import solar_ready
