@@ -967,13 +967,13 @@ def inventory(request):
                     }
                 elif name == "BCD 26oesc-table1-E" and identifier in (
                     "315.40", "332.30", "334.30", "348.30(A)", "350.30(A)", "362.30(A)",
-                    "408.36", "440.14", "422.5(A)", "406.26", "406.9(A)(1)(c)", "406.9(B)(1)(d)",
+                    "408.36", "440.14", "690.12", "422.5(A)", "406.26", "406.9(A)(1)(c)", "406.9(B)(1)(d)",
                 ):
                     provision = {"406.26": "406.26(10)", "422.5(A)": "422.5(A)(6)"}.get(identifier, identifier)
                     matches = [
                         row for row in checks
                         if row["rule"].startswith((
-                            "wiring", "panelProtection", "ductlessDisconnect", "outletProduct", "pumpProtection",
+                            "wiring", "panelProtection", "ductlessDisconnect", "outletProduct", "pumpProtection", "solarShutdown",
                         ))
                         and row["provision"].split()[0] == provision
                     ]
@@ -1175,9 +1175,13 @@ def inventory(request):
                         "review": "Compare the May correction with the later October 2024 amendment."
                     }
                 if name == "BCD 26oesc-table1-E" and identifier == "TIAs":
-                    topics[len(index)] = oesc_amendments.interim_amendments(
+                    interim = oesc_amendments.interim_amendments(
                         (AUDIT / "oesc-2026-tias.csv").read_bytes()
                     )
+                    oesc_amendments.link_interim(interim, checks, sources, index, topics)
+                    topics[len(index)] = interim
+                    if interim["rules"]:
+                        scope = "partial"
                 if (identifier, page) in annotations:
                     topic = topics.setdefault(len(index), {})
                     topic.update(

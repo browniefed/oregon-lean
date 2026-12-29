@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "sha256": "c992db818fb6f99533e5b6761e25055081a13f10b472afc43d094206f201ced2",
+  "coverageConfirmed": true,
+  "solarShutdownReviews": {
+    "0000000000000000000022": {
+      "edition": "2026 OESC",
+      "recordRef": "PRIVATE-SOLAR-0",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "group": "0000000000000000000054",
+      "panels": [
+        "0000000000000000000022"
+      ],
+      "initiators": [
+        "0000000000000000000035",
+        "0000000000000000000045"
+      ],
+      "groupConfirmed": true
+    },
+    "0000000000000000000056": {
+      "edition": "2026 OESC",
+      "recordRef": "PRIVATE-SOLAR-1",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "group": "0000000000000000000088",
+      "panels": [
+        "0000000000000000000056"
+      ],
+      "initiators": [
+        "0000000000000000000069",
+        "0000000000000000000079"
+      ],
+      "groupConfirmed": true
+    },
+    "0000000000000000000090": {
+      "edition": "2026 OESC",
+      "recordRef": "PRIVATE-SOLAR-2",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "group": "0000000000000000000112",
+      "panels": [
+        "0000000000000000000090"
+      ],
+      "initiators": [
+        "0000000000000000000103"
+      ],
+      "groupConfirmed": true
+    },
+    "0000000000000000000114": {
+      "edition": "2026 OESC",
+      "recordRef": "PRIVATE-SOLAR-3",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "group": "0000000000000000000126",
+      "panels": [
+        "0000000000000000000114"
+      ],
+      "initiators": [],
+      "groupConfirmed": true
+    }
+  }
+}

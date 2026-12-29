@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "sha256": "69989ddf921b9d880704bab14f3a699806b4450558a7f9ad544c863fdb8efcf7",
+  "coverageConfirmed": true,
+  "motorProtectionReviews": {
+    "0000000000000000000022": {
+      "edition": "2026 OESC",
+      "recordRef": "PRIVATE-MOTOR-0",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "supply": "0000000000000000000023",
+      "devices": [],
+      "wiringConfirmed": true
+    },
+    "0000000000000000000040": {
+      "edition": "2026 OESC",
+      "recordRef": "PRIVATE-MOTOR-1",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "supply": "0000000000000000000041",
+      "devices": [
+        "0000000000000000000042",
+        "0000000000000000000043"
+      ],
+      "wiringConfirmed": true
+    },
+    "0000000000000000000068": {
+      "edition": "2026 OESC",
+      "recordRef": "PRIVATE-MOTOR-2",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "supply": "0000000000000000000069",
+      "devices": [
+        "0000000000000000000070"
+      ],
+      "wiringConfirmed": true
+    },
+    "0000000000000000000091": {
+      "edition": "2026 OESC",
+      "recordRef": "PRIVATE-MOTOR-3",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "supply": "0000000000000000000092",
+      "devices": [],
+      "wiringConfirmed": true
+    },
+    "0000000000000000000115": {
+      "edition": "2026 OESC",
+      "recordRef": "PRIVATE-MOTOR-4",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "supply": "0000000000000000000116",
+      "devices": [],
+      "wiringConfirmed": true
+    },
+    "0000000000000000000139": {
+      "edition": "2026 OESC",
+      "recordRef": "PRIVATE-MOTOR-5",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "supply": "0000000000000000000140",
+      "devices": [],
+      "wiringConfirmed": true
+    }
+  }
+}

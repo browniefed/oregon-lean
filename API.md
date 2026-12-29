@@ -366,6 +366,10 @@ Use `prefix: "TIAs"` with the electrical inventory to find the seven
 Each record preserves the NFPA URL, digest, publisher dates, page count
 and both citation fields. Resolve the 26-4 and 26-9 differences before
 using either mapping for automated decisions.
+For motor and PV checks, search by provision with `prefix` set to
+`430.132`, `680.21` or `690.12`. The NFPA rows pair the publisher
+source and digest with `adoptionSource` and `adoptionSha256` for Oregon.
+The separate 690.12 state row covers the Oregon changes for additions.
 
 For 2026 ORSC Chapter 11, request
 `{"action":"buildingInventory","discipline":"residential","prefix":"N11"}`.
@@ -1101,6 +1105,17 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | outletProductTamper | 2026 OESC | Tamper resistance in public and common areas | determination |
 | pumpProtectionAppliance | 2026 OESC | Class A protection for sump and sewage pumps | determination |
 | pumpProtectionReceptacle | 2026 OESC | Pump receptacle exception eligibility | determination |
+| solarShutdownFunction | 2026 OESC | Rapid shutdown for new building PV circuits | determination |
+| solarShutdownExisting | 2026 OESC | Existing PV shutdown when adding to a system | determination |
+| solarShutdownPresence | 2026 OESC | PV shutdown initiation devices | determination |
+| solarShutdownKind | 2026 OESC | PV initiation device type | determination |
+| solarShutdownInstructions | 2026 OESC | PV initiation device selection | determination |
+| solarShutdownAccess | 2026 OESC | PV initiation device access | determination |
+| solarShutdownOutdoor | 2026 OESC | Dwelling PV initiation device location | determination |
+| motorProtectionConverter | 2026 OESC | Interrupters on the motor side of power conversion equipment | determination |
+| motorProtectionPoolDrive | 2026 OESC | Variable speed pool motor drive output protection | determination |
+| motorProtectionPoolOutlet | 2026 OESC | Pool motor outlet ground fault protection | determination |
+| motorProtectionLowVoltage | 2026 OESC | Pool motor low voltage exception | determination |
 | homeOutdoorSupport | 2023 ORSC | Support for independent outdoor ground-supported equipment | determination |
 | homeOutdoorAttachment | 2023 ORSC | Attachment required by the manufacturer | determination |
 | hpwhInstructions | 2025 OMSC | Heat pump water heater drain installation instructions | determination |

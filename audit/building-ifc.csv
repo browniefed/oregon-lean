@@ -200,13 +200,17 @@ electrical,liftPowerRestore,lift-power.json,extra/lift-control-conflict.json,,,
 electrical,lightingService,extra/unlocked-vault.json,electrical.high-voltage.json,,,
 electrical,limitedLong,special.json,extra/tight-crawl-hatch.json,,,
 electrical,limitedShort,special.json,extra/tight-crawl-hatch.json,,,
+electrical,motorProtectionConverter,motor-protection.json,motor-protection.json,,,motor-protection.json
+electrical,motorProtectionLowVoltage,motor-protection.json,motor-protection.json,,,motor-protection.json
+electrical,motorProtectionPoolDrive,motor-protection.json,motor-protection.json,,,motor-protection.json
+electrical,motorProtectionPoolOutlet,motor-protection.json,motor-protection.json,motor-protection.json,,
 electrical,openPassage,passages.json,extra/deep-leaves.json,,,
 electrical,outletProductDamp,outlet-product.json,outlet-product.json,,,outlet-product.json
 electrical,outletProductIdentification,outlet-product.json,outlet-product.json,,,outlet-product.json
 electrical,outletProductTamper,outlet-product.json,outlet-product.json,,,outlet-product.json
 electrical,outletProductWet,outlet-product.json,outlet-product.json,,,outlet-product.json
 electrical,panelControls,electrical.json extra/balanced-door.json,extra/short-push-pad.json,,,
-electrical,panelDepth,dedicated.json extra/clear-control-side.json extra/high-duct.json extra/low-fire-clearance.json extra/tight-crawl-hatch.json fire-height.json openings.json panel.json service-width.json special.json,cleanout-height.json extra/blocked-panel-front.json extra/low-cleanout-height.json service.json,,ductless-disconnect.json extra/deep-leaves.json panel-protection.json passages.json pump-protection.json service-current.json,extra/tight-crawl-hatch.json special.json
+electrical,panelDepth,dedicated.json extra/clear-control-side.json extra/high-duct.json extra/low-fire-clearance.json extra/tight-crawl-hatch.json fire-height.json openings.json panel.json service-width.json special.json,cleanout-height.json extra/blocked-panel-front.json extra/low-cleanout-height.json service.json,,ductless-disconnect.json extra/deep-leaves.json motor-protection.json panel-protection.json passages.json pump-protection.json service-current.json,extra/tight-crawl-hatch.json special.json
 electrical,panelHeight,openings.json panel.json,extra/blocked-panel-front.json,,,
 electrical,panelLighting,electrical.json extra/balanced-door.json lighting.json,extra/short-push-pad.json,,,
 electrical,panelOpening,extra/deep-leaves.json openings.json passages.json,extra/blocked-panel-front.json,,,
@@ -235,6 +239,13 @@ electrical,serviceBarrierRating,service-barrier.json,service-barrier.json,,,
 electrical,serviceCurrentDocumentation,service-current.json,service-current.json,,,
 electrical,serviceCurrentMarking,service-current.json,service-current.json,,,
 electrical,serviceCurrentModification,service-current.json,service-current.json,,,
+electrical,solarShutdownAccess,solar-shutdown.json,solar-shutdown.json,solar-shutdown.json,,
+electrical,solarShutdownExisting,solar-shutdown.json,solar-shutdown.json,,,solar-shutdown.json
+electrical,solarShutdownFunction,solar-shutdown.json,solar-shutdown.json,,,solar-shutdown.json
+electrical,solarShutdownInstructions,solar-shutdown.json,solar-shutdown.json,solar-shutdown.json,,
+electrical,solarShutdownKind,solar-shutdown.json,solar-shutdown.json,solar-shutdown.json,,
+electrical,solarShutdownOutdoor,solar-shutdown.json,solar-shutdown.json,solar-shutdown.json,,
+electrical,solarShutdownPresence,solar-shutdown.json,solar-shutdown.json,,,
 electrical,wiringEntEnd,wiring-support.json,wiring-support.json,,,
 electrical,wiringEntGap,wiring-support.json,wiring-support.json,,,
 electrical,wiringFmcEnd,wiring-support.json,wiring-support.json,,,

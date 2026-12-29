@@ -4961,6 +4961,66 @@ INSPECTION_PROFILES = {
             ),
         ),
     ],
+    "solarShutdown": [
+        (
+            (
+                "IfcSolarDevice",
+            ),
+            "OregonSolarShutdown",
+            (
+                "solarShutdownFunction",
+                "solarShutdownExisting",
+                "solarShutdownPresence",
+                "solarShutdownKind",
+                "solarShutdownInstructions",
+                "solarShutdownAccess",
+                "solarShutdownOutdoor",
+            ),
+            (
+                "BuildingCircuits",
+                "AdditionConfirmed",
+                "FunctionProvided",
+                "InitiationRequired",
+                "ExistingScopeConfirmed",
+                "Dwelling",
+            ),
+            (
+                "Work",
+            ),
+            (),
+        ),
+    ],
+    "motorProtection": [
+        (
+            (
+                "IfcElectricMotor",
+            ),
+            "OregonMotorProtection",
+            (
+                "motorProtectionConverter",
+                "motorProtectionPoolDrive",
+                "motorProtectionPoolOutlet",
+                "motorProtectionLowVoltage",
+            ),
+            (
+                "PoolMotor",
+                "VariableSpeed",
+                "AdjustableSpeedDrive",
+                "DriveRoleConfirmed",
+                "OutletConfirmed",
+                "OutletProtected",
+                "ExceptionClaimed",
+                "LowVoltageMotor",
+                "MotorListed",
+                "GroundingRequired",
+                "WithinContactLimit",
+                "SupplyListed",
+                "SupplyCompliant",
+            ),
+            (),
+            (),
+        ),
+    ],
     "outdoorSupport": [
         (
             ("IfcCondenser", "IfcUnitaryEquipment", "IfcChiller"),
@@ -6358,6 +6418,20 @@ def profile_records(entries, products, confirmed, key, surveyed_boxes=None):
                     from pump_protection_ifc import pump_protection
 
                 record.update(pump_protection(product, a, trace))
+            if key == "solarShutdown":
+                if __package__:
+                    from .solar_shutdown_ifc import solar_shutdown
+                else:
+                    from solar_shutdown_ifc import solar_shutdown
+
+                record.update(solar_shutdown(product, a, trace))
+            if key == "motorProtection":
+                if __package__:
+                    from .motor_protection_ifc import motor_protection
+                else:
+                    from motor_protection_ifc import motor_protection
+
+                record.update(motor_protection(product, a, trace))
             if key == "wiringSupport":
                 if __package__:
                     from .wiring_support_ifc import supports

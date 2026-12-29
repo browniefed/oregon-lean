@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 911 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 922 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and [IFC examples for each registered check](#ifc-examples-by-rule). | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -198,8 +198,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-166 stored models with 179 manifests and 120 generated models. Each of the
-911 rules reaches at least one `conditionMet` or `conditionFailed`
+168 stored models with 181 manifests and 120 generated models. Each of the
+922 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad`, `liftPowerOpening`, `accessAffected`,
 `accessElevatorRequired` and `osscAssemblyPrimary`. For these triggers,
@@ -6258,3 +6258,61 @@ and [manifest](../../tools/fixtures/building/outlet-product.json).
   CertifiedTamperResistant. Resolve TamperExceptionsCleared explicitly.
   Nameplate uncertainties require review. The two weather amendments stop
   on October 1, 2027. Recheck the underlying provisions at that point.
+
+### Motor protection and PV rapid shutdown
+
+The [interim amendment register](../../audit/oesc-2026-tias.csv) links to
+NFPA 70 amendments 26-1 through 26-3. Oregon adopts these on page 1 of
+[Table 1-E](https://www.oregon.gov/bcd/codes-stand/Documents/26oesc-table1-E.pdf).
+Select the 2026 OESC edition explicitly. The following are individual
+conditions. An outlet, a converter output and an exception can receive
+different results for the same motor.
+
+[MotorProtection](MotorProtection.lean) examines one IfcElectricMotor
+with one reviewed power path. Compare the [model](../../tools/fixtures/building/motor-protection.ifc)
+and [manifest](../../tools/fixtures/building/motor-protection.json).
+
+- In `motorProtectionReviews`, name the `supply`, list `devices` in order
+  from supply output to motor, and affirm `wiringConfirmed`. Model the
+  direct chain with nested ELECTRICAL CABLE ports and SOURCE to SINK
+  connections. A FREQUENCY or INVERTER IfcTransformer represents power
+  conversion equipment. A VOLTAGE transformer or a DISTRIBUTIONBOARD
+  supports the separate pool review. Use USERDEFINED IfcProtectiveDevice
+  with reviewed ObjectType GFCI, SPGFCI or GroundFaultProtection. The
+  last category excludes both named interrupter types. Unsupported
+  devices, branches on the drive output and incomplete lists block scoring.
+- In OregonMotorProtection confirm PoolMotor, VariableSpeed,
+  AdjustableSpeedDrive and DriveRoleConfirmed. The converter check looks
+  for the two named interrupter types. The variable-speed pool drive check
+  includes all three protection categories.
+- Identify the serving outlet with OutletConfirmed and independently
+  review OutletProtected under the applicable part of 680.5, including
+  upstream protection. For ExceptionClaimed, confirm LowVoltageMotor,
+  MotorListed, GroundingRequired, WithinContactLimit, SupplyListed and
+  SupplyCompliant under 680.23(A)(2). The exception screen supports a
+  transformer supply. Other supplies need separate review.
+
+[SolarShutdown](SolarShutdown.lean) checks one PV system at a time.
+Compare the [model](../../tools/fixtures/building/solar-shutdown.ifc)
+and [manifest](../../tools/fixtures/building/solar-shutdown.json).
+
+- In `solarShutdownReviews` nominate one SOLARPANEL IfcSolarDevice
+  carrying OregonSolarShutdown. Specify the `group` (IfcGroup ObjectType
+  RapidShutdown), confirm `groupConfirmed` and reconcile the `panels`
+  and `initiators` arrays against the complete direct membership. Include
+  one record for every affected existing system and the addition. The
+  grouping records reviewed function and membership. Verify physical
+  connections, equipment instructions and operation separately.
+- Record BuildingCircuits, Work (new, addition or existing),
+  AdditionConfirmed where relevant, FunctionProvided, Dwelling (one or
+  two family) and InitiationRequired. Determine the latter from the
+  applicable 690.12(A) and (B) requirements. On an existing system
+  affected by an addition, verify the Oregon exclusion for (B)(2) and
+  record ExistingScopeConfirmed before scoring initiation conditions.
+  This exclusion alone does not establish the shutdown function.
+- Each IfcSwitchingDevice carries OregonInitiator with the same RecordRef,
+  Role (service, pv, switch or other), Listed, Specified and
+  ReadilyAccessible. Both disconnect roles require SWITCHDISCONNECTOR.
+  For switch certification apply Oregon 90.4(D). Only direct containment
+  in a reviewed EXTERNAL or INTERNAL IfcSpace supplies location evidence.
+  Inspect omitted (C)(2), (C)(3), labeling, voltage and timing separately.

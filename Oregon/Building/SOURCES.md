@@ -976,3 +976,13 @@ already incorporates it. Two references need clarification.
 - Oregon identifies Table 510.10(A)(1) for [26-9](https://docinfofiles.nfpa.org/files/AboutTheCodes/70/TIA_70_26_9.pdf).
   NFPA identifies Table 501.10(A)(1). Keep both references pending
   confirmation from the authority.
+
+Selected checks use [26-1](https://docinfofiles.nfpa.org/files/AboutTheCodes/70/TIA_70_26_1.pdf)
+for pool motor outlets and drive outputs and [26-3](https://docinfofiles.nfpa.org/files/AboutTheCodes/70/TIA_70_26_3.pdf)
+for converter output protection. Confirm listings, contact limits and
+the referenced supply and outlet provisions separately. For PV systems,
+read [26-2](https://docinfofiles.nfpa.org/files/AboutTheCodes/70/TIA_70_26_2.pdf)
+with [Oregon Table 1-E, page 19](https://www.oregon.gov/bcd/codes-stand/Documents/26oesc-table1-E.pdf#page=19).
+The reviewer determines the scope of the initiation requirement and
+verifies the manufacturer's instructions. The [IFC examples](README.md#motor-protection-and-pv-rapid-shutdown)
+show which facts come from the model and which require review.

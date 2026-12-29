@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 from building_inventory import inventory, locators, records
-from oesc_amendments import SHA256, URL, annotations, interim_amendments
+from oesc_amendments import SHA256, URL, annotations, interim_amendments, link_interim
 
 
 class Oesc(unittest.TestCase):
@@ -97,10 +97,45 @@ class Interim(unittest.TestCase):
             "locators"
         ]
 
+    def test_reject_unverified_links(self):
+        docs = {
+            r["tia"]: r
+            for r in self.row["interimAmendments"] + self.row["comparisonDocuments"]
+        }
+        for tia, update in [
+            ("26-3", {"source": docs["26-3"]["url"] + "#page=2"}),
+            ("26-3", {"source": docs["26-3"]["url"] + ".draft#page=1"}),
+            ("26-3", {"sha256": "0" * 64}),
+            ("26-3", {"provision": "430.1320"}),
+            ("26-3", {"provision": "680.21(C)"}),
+            ("26-4", {}),
+            ("26-6", {}),
+            ("26-9", {}),
+        ]:
+            doc = docs[tia]
+            check = {
+                "rule": "motorProtectionConverter",
+                "source": doc["url"] + "#page=1",
+                "provision": doc["publisherReference"],
+                "sha256": doc["sha256"],
+                "next": "review",
+            }
+            check.update(update)
+            with self.subTest(tia=tia, update=update), self.assertRaises(ValueError):
+                link_interim(self.row, [check], {}, [], {})
+
     def test_references(self):
         listed = {r["tia"]: r for r in self.row["interimAmendments"]}
         self.assertEqual(list(listed), [f"26-{n}" for n in [1, 2, 3, 4, 5, 7, 9]])
-        self.assertEqual(self.row["rules"], [])
+        self.assertEqual(len(self.row["rules"]), 9)
+        self.assertEqual(
+            {k for k, doc in listed.items() if doc.get("rules")},
+            {"26-1", "26-2", "26-3"},
+        )
+        self.assertEqual(
+            set(self.row["rules"]),
+            {key for doc in listed.values() for key in doc.get("rules", [])},
+        )
         self.assertEqual(self.row["sha256"], SHA256)
         self.assertEqual(listed["26-4"]["oregonReference"], "500.30 505.30")
         self.assertEqual(listed["26-4"]["publisherReference"], "500.30(A)")

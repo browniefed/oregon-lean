@@ -431,6 +431,17 @@ ADVICE = {
     "outletProductTamper": "Confirm the tamper resistance certification or select a certified tamper-resistant device.",
     "pumpProtectionAppliance": "Verify a suitable Class A protection arrangement for the pump and document where it is provided.",
     "pumpProtectionReceptacle": "Check the single receptacle and its warning label or use the ordinary protection path.",
+    "solarShutdownFunction": "Provide shutdown for the affected building circuits and verify its operation.",
+    "solarShutdownExisting": "Document shutdown for each affected existing system and verify the narrower Oregon scope.",
+    "solarShutdownPresence": "Identify at least one qualifying initiation device for this system.",
+    "solarShutdownKind": "Verify the disconnect role or provide a suitably certified switch.",
+    "solarShutdownInstructions": "Reconcile every initiation device with the equipment instructions.",
+    "solarShutdownAccess": "Provide a readily accessible location for each initiation device.",
+    "solarShutdownOutdoor": "Locate each required dwelling initiation device outdoors and verify access.",
+    "motorProtectionConverter": "Have the electrical designer coordinate required protection outside the output path and verify compatibility.",
+    "motorProtectionPoolDrive": "Coordinate protection upstream of the drive and verify the pool motor outlet requirements.",
+    "motorProtectionPoolOutlet": "Verify the applicable personnel protection method and its location for the pool motor circuit.",
+    "motorProtectionLowVoltage": "Document the motor and supply certifications, contact limit and grounding criteria or provide ordinary protection.",
     "homeOutdoorSupport": "Provide a suitable foundation or pad. Verify grade clearance, support capacity and installation instructions.",
     "homeOutdoorAttachment": "Check the installed model and revision, then correct the support and fastening to match its installation instructions.",
     "hpwhInstructions": "Correct the drain installation against the instructions for the installed water heater.",
@@ -1336,6 +1347,17 @@ ISSUE = {
     "outletProductTamper": "The selected receptacle lacks tamper resistance certification.",
     "pumpProtectionAppliance": "The pump lacks Class A personnel protection and no exception is claimed.",
     "pumpProtectionReceptacle": "The claimed pump exception lacks a qualifying single receptacle or the required warning.",
+    "solarShutdownFunction": "The new building circuits lack a shutdown function.",
+    "solarShutdownExisting": "An affected existing photovoltaic system lacks a shutdown function.",
+    "solarShutdownPresence": "The reviewed system has no shutdown initiation device.",
+    "solarShutdownKind": "A device lacks a qualifying disconnect role or switch certification.",
+    "solarShutdownInstructions": "The instructions do not support every initiation device.",
+    "solarShutdownAccess": "An initiation device lacks ready access.",
+    "solarShutdownOutdoor": "A dwelling initiation device is indoors.",
+    "motorProtectionConverter": "An interrupter is installed between the converter output and the motor.",
+    "motorProtectionPoolDrive": "The pool motor has ground fault protection on the drive output path.",
+    "motorProtectionPoolOutlet": "The pool motor outlet lacks the reviewed protection and no exception was claimed.",
+    "motorProtectionLowVoltage": "The low voltage motor or its supply fails an exception condition.",
     "homeOutdoorSupport": "The inspected outdoor equipment lacks a supporting foundation or pad.",
     "homeOutdoorAttachment": "The inspected installation lacks the required support or fastening.",
     "hpwhInstructions": "The general condensate installation differs from the reviewed instructions.",
@@ -2902,6 +2924,12 @@ def explain(finding, item, sources, facts):
     elif "pumpProtection" in spec:
         result["why"] = finding["reason"]
         result.update(spec["pumpProtection"])
+    elif "solarShutdown" in spec:
+        result["why"] = finding["reason"]
+        result.update(spec["solarShutdown"])
+    elif "motorProtection" in spec:
+        result["why"] = finding["reason"]
+        result.update(spec["motorProtection"])
     elif rule in ("homeOutdoorSupport", "homeOutdoorAttachment"):
         result["why"] = finding["reason"]
     elif rule in (

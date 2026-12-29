@@ -97,3 +97,46 @@ def interim_amendments(raw):
         "interimAmendments": listed,
         "comparisonDocuments": comparisons,
     }
+
+
+def link_interim(data, checks, sources, index, topics):
+    """Index only checks on matching TIA documents, preserving the state citation."""
+    approved = {
+        r["url"]: r
+        for r in data["interimAmendments"]
+        if r["comparison"] == "referenceMatch"
+    }
+    grouped = {}
+    for rule in checks:
+        if not rule["rule"].startswith(("motorProtection", "solarShutdown")):
+            continue
+        url, _, page = rule["source"].partition("#page=")
+        if url == URL and rule["provision"] == "690.12":
+            continue
+        doc = approved.get(url)
+        provision = rule["provision"].split()[0]
+        if (
+            not doc
+            or rule["sha256"] != doc["sha256"]
+            or page != "1"
+            or not (
+                provision == doc["publisherReference"]
+                or provision.startswith(doc["publisherReference"] + "(")
+            )
+        ):
+            raise ValueError("Reconcile the electrical check with its NFPA amendment")
+        grouped.setdefault((url, provision), []).append(rule)
+        doc.setdefault("rules", []).append(rule["rule"])
+        data["rules"].append(rule["rule"])
+    for (url, provision), group in grouped.items():
+        doc = approved[url]
+        label = "NFPA 70 2026 TIA " + doc["tia"]
+        sources[label] = url
+        topics[len(index)] = {
+            "rules": [r["rule"] for r in group],
+            "sha256": doc["sha256"],
+            "gap": group[0]["next"],
+            "adoptionSource": URL + "#page=1",
+            "adoptionSha256": SHA256,
+        }
+        index.append(("electrical", label, provision, "partial", 1))
