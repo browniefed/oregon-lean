@@ -105,7 +105,9 @@ class Volume(unittest.TestCase):
     def test_links(self):
         rows = inventory({"discipline": "fire", "prefix": "1003."})["locators"]
         linked = [r for r in rows if r["source"] == "ICC 2025 Oregon Fire Code sample"]
-        self.assertEqual(sum(len(r["rules"]) for r in linked), 11)
+        rules = [rule for row in linked for rule in row["rules"]]
+        self.assertEqual(sum(rule.startswith("ofcPath") for rule in rules), 11)
+        self.assertEqual(sum(rule.startswith("ofcProjection") for rule in rules), 4)
         self.assertEqual({r["page"] for r in linked}, {3, 4})
 
     @unittest.skipUnless(

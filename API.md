@@ -876,6 +876,10 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | osscClaimKitchenFactory | 2025 OSSC | Standalone kitchen area as factory | determination |
 | osscClaimBeverageModerate | 2025 OSSC | Beverage alcohol content as moderate hazard | determination |
 | osscClaimBeverageLow | 2025 OSSC | Beverage alcohol content as low hazard | determination |
+| ofcProjectionPost | 2025 OFC | Post mounted object overhang | determination |
+| ofcProjectionBetween | 2025 OFC | Suspended object height between posts | determination |
+| ofcProjectionHorizontal | 2025 OFC | Horizontal intrusion into circulation | determination |
+| ofcProjectionRail | 2025 OFC | Handrail reach from a wall or guard | determination |
 | homeOutdoorSupport | 2023 ORSC | Support for independent outdoor ground-supported equipment | determination |
 | homeOutdoorAttachment | 2023 ORSC | Attachment required by the manufacturer | determination |
 | hpwhInstructions | 2025 OMSC | Heat pump water heater drain installation instructions | determination |

@@ -249,6 +249,10 @@ ADVICE = {
     "osscClaimKitchenFactory": "Recheck the kitchen boundary and evaluate business classification.",
     "osscClaimBeverageModerate": "Verify alcohol content and review low hazard classification.",
     "osscClaimBeverageLow": "Verify alcohol content and review moderate hazard classification.",
+    "ofcProjectionPost": "Reduce the overhang from the post and verify the lowest edge location.",
+    "ofcProjectionBetween": "Relocate the suspended edge outside the restricted band or review the post layout.",
+    "ofcProjectionHorizontal": "Reduce horizontal reach or move the obstruction away from the circulation path.",
+    "ofcProjectionRail": "Reduce the rail projection and verify graspability and clear width.",
     "homeOutdoorSupport": "Provide a suitable foundation or pad. Verify grade clearance, support capacity and installation instructions.",
     "homeOutdoorAttachment": "Check the installed model and revision, then correct the support and fastening to match its installation instructions.",
     "hpwhInstructions": "Correct the drain installation against the instructions for the installed water heater.",
@@ -972,6 +976,10 @@ ISSUE = {
     "osscClaimKitchenFactory": "The food processing or kitchen area is too small for the claimed moderate hazard factory classification.",
     "osscClaimBeverageModerate": "The beverage alcohol content is too low for the claimed moderate hazard factory classification.",
     "osscClaimBeverageLow": "The beverage alcohol content is too high for the claimed low hazard factory classification.",
+    "ofcProjectionPost": "An object extends too far beyond its supporting post.",
+    "ofcProjectionBetween": "The suspended edge lies within the restricted band between widely spaced posts.",
+    "ofcProjectionHorizontal": "The object projects too far into the path.",
+    "ofcProjectionRail": "The handrail extends too far from the wall or guard.",
     "homeOutdoorSupport": "The inspected outdoor equipment lacks a supporting foundation or pad.",
     "homeOutdoorAttachment": "The inspected installation lacks the required support or fastening.",
     "hpwhInstructions": "The general condensate installation differs from the reviewed instructions.",
@@ -2451,6 +2459,9 @@ def explain(finding, item, sources, facts):
     elif "occupancy" in spec:
         result["why"] = finding["reason"]
         result.update(spec["occupancy"])
+    elif "egressProjection" in spec:
+        result["why"] = finding["reason"]
+        result.update(spec["egressProjection"])
     elif rule in ("homeOutdoorSupport", "homeOutdoorAttachment"):
         result["why"] = finding["reason"]
     elif rule in (

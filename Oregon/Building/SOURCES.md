@@ -639,7 +639,7 @@ alone cannot establish enforcement authority or existing building scope.
 For §1003 (printed pages 191–192), review sloping ceilings, residential
 dwelling and sleeping units, stairs, ramps, doors, parking garages,
 mezzanines and special projection allowances outside the flat path survey.
-Only the ordinary overhead projection allowance is modeled. Confirm that
+The volume check covers ordinary overhead projections. Confirm that
 the measured union covers the applicable ceiling reductions. A failed
 headroom comparison identifies a dimension for review even where a barrier
 protects a rerouted path. The printed leading-edge unit pairs are independent
@@ -672,3 +672,12 @@ all holding cells together under §304.5 item 4 and verify the statutory
 definition, smoke barrier, suppression and detection independently. Confirm
 the basis of alcohol content with the authority. Treat every number as one
 condition of the selected claim.
+
+### Egress projection boundaries
+
+[OFC §§1003.3.2–3, printed page 191](https://shop.iccsafe.org/media/wysiwyg/material/5141L25-Sample.pdf#page=3)
+use different metric height pairs for post and horizontal projections.
+The upper bound is exclusive for post overhang and inclusive for horizontal
+reach. The between-post spacing trigger is strict. Check the selected
+unit basis and applicable handrail provision with the authority. Record
+any unresolved exemption as `alternateOrException`.

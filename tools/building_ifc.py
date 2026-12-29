@@ -3849,6 +3849,29 @@ INSPECTION_PROFILES = {
             ),
         ),
     ],
+    "egressProjection": [
+        (
+            (
+                "IfcSpace",
+            ),
+            "OregonEgressProjection",
+            (
+                "ofcProjectionPost",
+                "ofcProjectionBetween",
+                "ofcProjectionHorizontal",
+                "ofcProjectionRail",
+            ),
+            (
+                "AuthorityConfirmed",
+                "AlternateOrException",
+            ),
+            (
+                "Configuration",
+                "Basis",
+            ),
+            (),
+        ),
+    ],
     "outdoorSupport": [
         (
             ("IfcCondenser", "IfcUnitaryEquipment", "IfcChiller"),
@@ -4971,6 +4994,13 @@ def profile_records(entries, products, confirmed, key):
                 require(rule in rules and claim[0].islower(), "verify the occupancy claim")
                 rules = (rule,)
                 record.update(occupancy_area(product, a, trace))
+            if key == "egressProjection":
+                if __package__:
+                    from .egress_projection_ifc import egress_projection
+                else:
+                    from egress_projection_ifc import egress_projection
+
+                record.update(egress_projection(product, a, trace))
             if key == "wiringSupport":
                 if __package__:
                     from .wiring_support_ifc import supports
