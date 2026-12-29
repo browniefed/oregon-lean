@@ -162,6 +162,8 @@ electrical,receptacleHeight,receptacle-geometry.json receptacle26.json,receptacl
 electrical,receptacleHvac,receptacle26.json,receptacle26.json,,,
 electrical,receptacleOutdoor,receptacle-geometry.json receptacle26.json,receptacle-geometry.json receptacle26.json,,,
 electrical,replacementDepth,service.replacement.json,extra/shallow-replacement.json,,,
+electrical,serviceBarrierContinuity,service-barrier.json,service-barrier.json,,,
+electrical,serviceBarrierRating,service-barrier.json,service-barrier.json,,,
 electrical,serviceCurrentDocumentation,service-current.json,service-current.json,,,
 electrical,serviceCurrentMarking,service-current.json,service-current.json,,,
 electrical,serviceCurrentModification,service-current.json,service-current.json,,,

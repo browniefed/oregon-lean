@@ -1481,6 +1481,12 @@ def inventory(request):
             "stallHeadProjection",
         ),
         (
+            "electrical",
+            "Portland BOD 97-01",
+            "portland-bod-97-01.csv",
+            "serviceBarrierRating",
+        ),
+        (
             "mechanical",
             "Portland BOD 19-08",
             "portland-dryer-louver.csv",

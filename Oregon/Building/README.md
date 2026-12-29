@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 783 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 785 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and [IFC examples for each registered check](#ifc-examples-by-rule). | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -198,8 +198,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-144 stored models with 157 manifests and 120 generated models. Each of the
-783 rules reaches at least one `conditionMet` or `conditionFailed`
+145 stored models with 158 manifests and 120 generated models. Each of the
+785 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad`, `liftPowerOpening`, `accessAffected`,
 `accessElevatorRequired` and `osscAssemblyPrimary`. For these triggers,
@@ -5644,3 +5644,28 @@ whether the obstruction is at the head, mounting of storage, construction
 type, fire protection, van and circulation conflicts and approved vehicle
 protection. Use `stallHeadReview` for direct Lean inputs. Unsupported
 obstructions and unresolved geometry require further evidence.
+
+### Portland electrical service separation
+
+[ServiceBarrier](ServiceBarrier.lean) evaluates the barrier alternative
+for multiple electrical services under Portland BOD 97-01. Select the
+2026 OESC permit context explicitly and confirm which OSSC edition and
+assembly details apply. A fire wall follows its own requirements.
+Confirm the fire resistance and installation details from independent
+evidence. No result authorizes a second electrical service.
+
+In the [survey](../../tools/fixtures/building/service-barrier.json),
+link an IfcWall to the `base` (IfcFooting or BASESLAB) and `sheathing`
+(ROOF slab) in `serviceBarrierReviews`. Use whole upright rectangular
+extrusions, a level base and roof covering the wall footprint, and a
+per-face `errorUm`. The occurrence rating in Pset_WallCommon.FireRating
+must be an IfcLabel with explicit integer units such as `120 min` or `2 h`.
+Confirm the actual on-grade support and roof sheathing through
+OregonServiceBarrier. Slab types alone cannot establish either role.
+
+The adapter reports elevations on a shared local datum below the interfaces.
+The continuity screen combines these bounds with independent confirmation
+of uninterrupted vertical construction. Exact contact within uncertainty
+requires review. The positive geometry fixture uses slightly overlapping
+survey volumes to demonstrate interval coverage. This does not prescribe
+construction joints or approve intersections.

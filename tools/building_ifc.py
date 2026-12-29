@@ -4148,6 +4148,34 @@ INSPECTION_PROFILES = {
             (),
         ),
     ],
+    "serviceBarrier": [
+        (
+            (
+                "IfcWall",
+            ),
+            "OregonServiceBarrier",
+            (
+                "serviceBarrierRating",
+                "serviceBarrierContinuity",
+            ),
+            (
+                "PortlandConfirmed",
+                "DeterminationConfirmed",
+                "MultipleServices",
+                "FireWallRequired",
+                "OtherApproval",
+                "OsscEditionConfirmed",
+                "RatingConfirmed",
+                "FireBarrierDetailsVerified",
+                "InterfacesConfirmed",
+                "Uninterrupted",
+            ),
+            (
+                "Separation",
+            ),
+            (),
+        ),
+    ],
     "outdoorSupport": [
         (
             ("IfcCondenser", "IfcUnitaryEquipment", "IfcChiller"),
@@ -5343,6 +5371,13 @@ def profile_records(entries, products, confirmed, key):
                     from stall_head_ifc import stall_head
 
                 record.update(stall_head(product, a, trace))
+            if key == "serviceBarrier":
+                if __package__:
+                    from .service_barrier_ifc import service_barrier
+                else:
+                    from service_barrier_ifc import service_barrier
+
+                record.update(service_barrier(product, a, trace))
             if key == "wiringSupport":
                 if __package__:
                     from .wiring_support_ifc import supports

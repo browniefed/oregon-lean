@@ -758,3 +758,9 @@ detail pages and PDF identities against the register. Use `--fetch` to
 populate missing private files. Check changes independently before
 updating the snapshot hash. Only metadata and original check logic belong
 in the public index and rules.
+
+[Portland BOD 97-01](https://www.portland.gov/ppd/documents/bod-97-01-separate-electrical-services/download)
+supports [two partial checks](../../audit/portland-bod-97-01.csv) of the
+service separation alternative. Confirm its use with the applicable OESC
+Article 230 and OSSC Chapter 7. Verify opening protection, penetrations,
+listed assembly details, all joints and other service requirements separately.

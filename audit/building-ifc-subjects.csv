@@ -367,6 +367,7 @@ room-lighting.json,IfcSpace,USERDEFINED,OregonRoomLighting,,roomLightingReviews,
 service-area.json,IfcSpace,USERDEFINED,,,applianceService equipment,applianceService
 service-area.json,IfcUnitaryEquipment,AIRHANDLER,,,applianceService equipment,applianceDepth
 service-area.residential.json,IfcSpace,USERDEFINED,,,applianceService equipment,homeService
+service-barrier.json,IfcWall,STANDARD,OregonServiceBarrier Pset_WallCommon,,serviceBarrierReviews,serviceBarrierContinuity serviceBarrierRating
 service-current.json,IfcElectricDistributionBoard,SWITCHBOARD,OregonFaultCurrent,,faultCurrentReviews,panelDepth serviceCurrentDocumentation serviceCurrentMarking serviceCurrentModification
 service-width.json,IfcElectricDistributionBoard,DISTRIBUTIONBOARD,,,equipment spaces,panelDepth
 service-width.json,IfcSpace,USERDEFINED,,,equipment spaces,applianceWidth
