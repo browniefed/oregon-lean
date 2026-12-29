@@ -7707,7 +7707,7 @@ class Building(unittest.TestCase):
             registry = [
                 row for row in csv.DictReader(f) if row["status"] == "experimental"
             ]
-        self.assertEqual(len(registry), 508)
+        self.assertEqual(len(registry), 510)
         self.assertEqual(set(ADVICE), {r["rule"] for r in registry})
         examples = [{"rule": row["rule"], "subject": "inventory"} for row in registry]
         result = query({"action": "building", "facts": examples})
@@ -8709,6 +8709,7 @@ class IFC(unittest.TestCase):
     def test_conflicting_surveys(self):
         for name, profile, survey in [
             ("toilet-geometry", "toiletGeometry", "accessibleToiletReviews"),
+            ("compartment-geometry", "compartmentGeometry", "accessibleToiletReviews"),
             ("basin-geometry", "basinGeometry", "accessibleBasinReviews"),
             ("urinal-geometry", "urinalGeometry", "accessibleUrinalReviews"),
             ("rooftop-geometry", "rooftopGeometry", "rooftopReplacementReviews"),
@@ -8720,14 +8721,31 @@ class IFC(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "choose one source"):
                 extract(path, manifest)
 
+    def test_fixed_fixture_targets(self):
+        for kind, expected in (
+            ("basin", [("864 mm", "Decrease by 26 mm")]),
+            ("urinal", [("429 mm", "Decrease by 21 mm"), ("346 mm", "Increase by 16 mm")]),
+        ):
+            path = DATA / (kind + "-geometry.ifc")
+            manifest = json.loads(path.with_suffix(".json").read_text())
+            rows = review(path, manifest, findings_only=True)["findings"]
+            self.assertEqual(
+                [(r["target"], r["change"]) for r in rows if r["status"] == FAIL],
+                expected,
+            )
+            notices = review(path, manifest, qualitative=True)["findings"]
+            for row in notices:
+                self.assertNotIn("change", row)
+                self.assertNotIn("target", row)
+
     def test_embedded_fixture_record(self):
         cases = []
-        for kind, count in (("basin", 1), ("urinal", 2), ("toilet", 4)):
+        for kind, count in (("basin", 1), ("urinal", 2), ("toilet", 4), ("compartment", 2)):
             path = DATA / (kind + "-geometry.ifc")
             self.manifest = json.loads(path.with_suffix(".json").read_text())
             profile = kind + "Geometry"
             guid = next(iter(self.manifest[profile]))
-            pset = "OregonAccessible" + kind.capitalize()
+            pset = "OregonAccessible" + ("Toilet" if kind == "compartment" else kind.capitalize())
             step = next(
                 line.split("=")[0]
                 for line in path.read_text().splitlines()

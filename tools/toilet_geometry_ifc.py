@@ -74,7 +74,7 @@ def _overlap(a, b):
     return all(p[0] < q[1] and q[0] < p[1] for p, q in zip(a, b))
 
 
-def _survey(guid, a, products, boxes, trace, require, local_box):
+def _survey(guid, a, products, boxes, trace, require, local_box, marker):
     """Readings for one fixture. Raises on anything the profile cannot establish."""
     require(
         set(a) <= ALLOWED,
@@ -246,7 +246,7 @@ def _survey(guid, a, products, boxes, trace, require, local_box):
         t, y, z = spans["rearBar"]
         regions.append((t, (rear, y[1]), (level, z[1])))
     for key in boxes:
-        if key in ids:
+        if key in ids or key == marker:
             continue
         other = service_spans(key)
         require(
@@ -334,7 +334,7 @@ def _survey(guid, a, products, boxes, trace, require, local_box):
     return record
 
 
-def measure(entries, products, boxes, surveyed):
+def measure(entries, products, boxes, surveyed, *, compartment_markers=None):
     """Facts and private details for each nominated water closet GlobalId."""
     if __package__:
         from .building_ifc import base_fact, local_box, require, review_context
@@ -374,7 +374,12 @@ def measure(entries, products, boxes, surveyed):
                 all(shared.get(a.get(role), 1) == 1 for role in ("seat", *BARS)),
                 "assign each seat and grab bar to one fixture",
             )
-            readings = _survey(guid, a, products, boxes, trace, require, local_box)
+            marker = (compartment_markers or {}).get(guid)
+            readings = _survey(
+                guid, a, products, boxes, trace, require, local_box, marker
+            )
+            if marker is not None:
+                trace["compartmentMarker"] = marker
         except (TypeError, ValueError, KeyError, IndexError, AttributeError) as exc:
             trace["problem"] = str(exc)
             readings = {}

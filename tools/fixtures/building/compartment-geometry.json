@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "sha256": "7191db0353606b23d22a82952f22a2cff22ec41d7f5cfa8ff86a688f14328a25",
+  "coverageConfirmed": true,
+  "disciplines": [
+    "architecture",
+    "structure",
+    "electrical",
+    "mechanical",
+    "plumbing",
+    "fire"
+  ],
+  "compartmentGeometry": {
+    "0000000000000000000040": {
+      "source": "PRIVATE-SYNTHETIC-SURVEY",
+      "edition": "2010 ADA",
+      "recordRef": "PRIVATE-COMPARTMENT-40",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "adultWheelchair": true,
+      "exceptionOrAlternate": false,
+      "unitBasis": "US",
+      "wheelchairCompartment": true,
+      "mounting": "wallHung",
+      "mountingConfirmed": true,
+      "face": "+Y",
+      "wallSide": "-X",
+      "boundariesConfirmed": true,
+      "frontClosedConfirmed": true,
+      "clearSpaceConfirmed": true,
+      "errorUm": 1000,
+      "rearWall": "0000000000000000000041",
+      "sideWall": "0000000000000000000042",
+      "openSide": "0000000000000000000043",
+      "front": [
+        "0000000000000000000044",
+        "0000000000000000000045"
+      ],
+      "finishedFloor": "0000000000000000000046",
+      "clearSpace": "0000000000000000000047"
+    },
+    "0000000000000000000050": {
+      "source": "PRIVATE-SYNTHETIC-SURVEY",
+      "edition": "2010 ADA",
+      "recordRef": "PRIVATE-COMPARTMENT-50",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "adultWheelchair": true,
+      "exceptionOrAlternate": false,
+      "unitBasis": "SI",
+      "wheelchairCompartment": true,
+      "mounting": "floorMounted",
+      "mountingConfirmed": true,
+      "face": "+Y",
+      "wallSide": "+X",
+      "boundariesConfirmed": true,
+      "frontClosedConfirmed": true,
+      "clearSpaceConfirmed": true,
+      "errorUm": 1000,
+      "rearWall": "0000000000000000000051",
+      "sideWall": "0000000000000000000052",
+      "openSide": "0000000000000000000053",
+      "front": [
+        "0000000000000000000054",
+        "0000000000000000000055"
+      ],
+      "finishedFloor": "0000000000000000000056",
+      "clearSpace": "0000000000000000000057"
+    }
+  }
+}

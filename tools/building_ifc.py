@@ -10567,6 +10567,7 @@ def extract(path, assertions):
         or assertions.get("standpipeGeometry")
         or assertions.get("skylightGeometry")
         or assertions.get("toiletGeometry")
+        or assertions.get("compartmentGeometry")
         or assertions.get("basinGeometry")
         or assertions.get("urinalGeometry")
         or assertions.get("rooftopGeometry")
@@ -10825,9 +10826,13 @@ def extract(path, assertions):
     )
     facts.extend(accessories)
 
-    def accessible_fixture(kind):
+    def accessible_fixture(kind, **options):
         key = kind + "Geometry"
-        profile = "accessible" + kind.capitalize()
+        profile = (
+            "accessibleToilet"
+            if kind == "compartment"
+            else "accessible" + kind.capitalize()
+        )
         review_key = profile + "Reviews"
         entries = assertions.get(key, {})
         reviews = assertions.get(review_key, {})
@@ -10846,6 +10851,11 @@ def extract(path, assertions):
                 from .toilet_geometry_ifc import measure
             else:
                 from toilet_geometry_ifc import measure
+        elif kind == "compartment":
+            if __package__:
+                from .compartment_geometry_ifc import measure
+            else:
+                from compartment_geometry_ifc import measure
         elif kind == "basin":
             if __package__:
                 from .basin_geometry_ifc import measure
@@ -10858,7 +10868,7 @@ def extract(path, assertions):
                 from urinal_geometry_ifc import measure
         else:
             raise ValueError("unknown fixture survey")
-        readings, trace = measure(entries, by_id, boxes, surveyed)
+        readings, trace = measure(entries, by_id, boxes, surveyed, **options)
         # An occurrence set omitted from the manifest can still contradict
         # the nominated geometry. Keep the affected fixture out of the batch
         # of decisive results until the reviewer selects one source.
@@ -10866,7 +10876,53 @@ def extract(path, assertions):
         facts.extend(readings)
         return trace
 
-    toilet_details = accessible_fixture("toilet")
+    compartment_details = accessible_fixture("compartment")
+    # A clear-space marker may be ignored only by its own fixture, after
+    # reconciling the measurement frames and the shared review context.
+    markers = {}
+    shared = (
+        "rearWall",
+        "sideWall",
+        "finishedFloor",
+        "face",
+        "wallSide",
+        "unitBasis",
+        "adultWheelchair",
+        "exceptionOrAlternate",
+        "scopeConfirmed",
+        "exceptionsCleared",
+        "edition",
+    )
+    toilets = assertions.get("toiletGeometry", {})
+    require(isinstance(toilets, dict), "key toiletGeometry by GlobalId")
+    conflicts = set()
+    for guid in compartment_details.keys() & toilets.keys():
+        detail = compartment_details[guid]
+        if "problem" in detail:
+            continue
+        room = assertions["compartmentGeometry"][guid]
+        pan = toilets[guid]
+        if isinstance(pan, dict) and all(
+            type(room.get(k)) is type(pan.get(k)) and room.get(k) == pan.get(k)
+            for k in shared
+        ):
+            markers[guid] = detail["references"]["clearSpace"]
+        else:
+            conflicts.add(guid)
+    toilet_details = accessible_fixture("toilet", compartment_markers=markers)
+    if conflicts:
+        for guid in conflicts:
+            for survey in (compartment_details, toilet_details):
+                survey[guid][
+                    "problem"
+                ] = "Reconcile the toilet and compartment survey references and context."
+        for fact in facts:
+            if fact["subject"] in conflicts and "accessibleToiletReview" in fact:
+                fact.update(
+                    coverageConfirmed=False,
+                    scopeConfirmed=None,
+                    accessibleToiletReview={},
+                )
     basin_details = accessible_fixture("basin")
     urinal_details = accessible_fixture("urinal")
     rooftop_details = {}
@@ -11224,6 +11280,7 @@ def extract(path, assertions):
         "alterationWindowReviews": window_details,
         "roomAccessories": accessory_details,
         "toiletGeometry": toilet_details,
+        "compartmentGeometry": compartment_details,
         "basinGeometry": basin_details,
         "urinalGeometry": urinal_details,
         "tankGeometry": tank_details,

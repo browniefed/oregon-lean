@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 508 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 510 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and [IFC examples for each registered check](#ifc-examples-by-rule). | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -160,8 +160,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-98 stored models with 109 manifests and 117 generated models. Each of the
-508 rules reaches at least one `conditionMet` or `conditionFailed`
+99 stored models with 110 manifests and 117 generated models. Each of the
+510 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad` and `liftPowerOpening`. For those two,
 the contrary examples require review. See `gravity_never_failed` in
@@ -837,6 +837,37 @@ runs forward from the fixture front to the dispenser centerline.
 Check adult wheelchair use and any exceptions before relying on a result.
 Document §§309 and 609 inspections independently. This survey excludes
 compartment geometry, children’s layouts and ambulatory arrangements.
+
+#### Wheelchair compartment size
+
+[DOJ §604.8.1.1](https://www.ada.gov/assets/pdfs/2010-design-standards.pdf#page=169)
+has two checks for an adult wheelchair compartment. Use
+`adaCompartmentWidth` and `adaCompartmentDepth` with `accessibleToiletReview`.
+Confirm `adultWheelchair` and `wheelchairCompartment`, resolve exceptions,
+and supply `compartmentWidthUm` perpendicular to the side wall and
+`compartmentDepthUm` perpendicular to the rear wall. The depth check
+also needs `mounting` set to `wallHung` or `floorMounted`. The two
+compartment dimensions are independent of the §604.3.1 fixture clearance.
+
+Use [the IFC example](../../tools/fixtures/building/compartment-geometry.ifc)
+and [survey](../../tools/fixtures/building/compartment-geometry.json).
+Key `compartmentGeometry` by the toilet pan. Identify the rear and side
+walls, opposite partition, finished floor and closed front including the
+door. Confirm the mounting, boundaries, permitted fittings and rectangular
+clear extent. Use a `WheelchairCompartmentClearSpace` proxy matching the
+inside faces. The closed front must have a single plane. Verify the nearest
+partition and pilaster faces independently for recessed doors. List any
+seat and grab bars under `fittings` and confirm them with `fittingsConfirmed`.
+Resolve unclassified intrusions before relying on either measurement.
+
+The same pan may also have a `toiletGeometry` survey. Only a verified
+marker for that pan is excluded from its toilet measurements. Both
+surveys must agree on the walls, floor, orientation, unit system and
+scope. Lean proves that a passing size check covers the entire stated
+interval, conditional on those measurements. Check swinging doors,
+approach, toe space, grab bars and permitted overlaps separately.
+A dimensional failure in `buildingReport` includes a revised survey target
+assuming the same error. The qualitative notice omits measurements.
 
 #### Measuring a toilet assembly
 

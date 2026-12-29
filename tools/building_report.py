@@ -81,6 +81,8 @@ ADVICE = {
     "adaBasinMetering": "Adjust the valve timing or replace the metering mechanism and retest.",
     "adaBasinPipes": "Insulate or reposition exposed piping and eliminate sharp or abrasive surfaces.",
     "adaToiletLocation": "Check the approach side and move the fixture centerline or partition into the reported range.",
+    "adaCompartmentWidth": "Move the side partition to provide the required clear width and verify the door and toe clearances.",
+    "adaCompartmentDepth": "Confirm the toilet mounting and move the front partition to provide the required depth from the rear wall.",
     "adaToiletClearance": "Move partitions or obstructions to provide the reported width and depth.",
     "adaToiletOverlap": "Relocate the conflicting element and verify the remaining overlaps.",
     "adaToiletSeat": "Adjust the installed seat height and use a seat without automatic spring return.",
@@ -583,6 +585,8 @@ ISSUE = {
     "adaBasinMetering": "The tested faucet shuts off too quickly.",
     "adaBasinPipes": "Exposed piping or a rough surface presents a contact hazard.",
     "adaToiletLocation": "The side or rear boundary, approach or centerline is unsuitable.",
+    "adaCompartmentWidth": "The compartment is too narrow perpendicular to its side wall.",
+    "adaCompartmentDepth": "The compartment is too shallow for the identified mounting.",
     "adaToiletClearance": "The clearance footprint falls short along at least one axis.",
     "adaToiletOverlap": "The recorded overlap intrudes on reserved transfer space.",
     "adaToiletSeat": "The seat height or spring mechanism conflicts with the selected arrangement.",
@@ -1554,6 +1558,17 @@ def notice(finding, item, sources):
     return mounting_review(result, finding["spec"])
 
 
+def fixture_target(result, reading, limit, *, maximum=False):
+    """Change in the survey midpoint, at the same absolute error."""
+    target = limit - reading["error"] if maximum else limit + reading["error"]
+    if maximum and target <= reading["error"]:
+        result["change"] = "Reduce survey uncertainty before selecting a positive height."
+        return
+    result["target"] = quantity(target, "um")
+    direction = "Decrease" if maximum else "Increase"
+    result["change"] = direction + " by " + quantity(abs(target - reading["value"]), "um")
+
+
 def explain(finding, item, sources, facts):
     result = header(finding, item, sources)
     spec = finding["spec"]
@@ -1796,9 +1811,14 @@ def explain(finding, item, sources, facts):
         "adaToiletRearBar",
         "adaToiletFlush",
         "adaToiletDispenser",
+        "adaCompartmentWidth",
+        "adaCompartmentDepth",
     ):
         result["why"] = failure_reason(rule, spec) if failed else finding["reason"]
         result.update(spec["accessibleToilet"])
+        if failed and rule in ("adaCompartmentWidth", "adaCompartmentDepth"):
+            (comparison,) = result["comparisons"].values()
+            fixture_target(result, comparison["reading"], comparison["minimum"])
     elif rule in (
         "adaBasinFloor",
         "adaBasinAlcove",
@@ -1812,6 +1832,8 @@ def explain(finding, item, sources, facts):
     ):
         result["why"] = failure_reason(rule, spec) if failed else finding["reason"]
         result.update(spec["accessibleBasin"])
+        if failed and rule == "adaBasinHeight" and result["adjustable"] is False:
+            fixture_target(result, result["rimHeightUm"], result["maximumRimUm"], maximum=True)
     elif rule in (
         "adaUrinalHeight",
         "adaUrinalDepth",
@@ -1820,6 +1842,10 @@ def explain(finding, item, sources, facts):
     ):
         result["why"] = failure_reason(rule, spec) if failed else finding["reason"]
         result.update(spec["accessibleUrinal"])
+        if failed and rule == "adaUrinalDepth":
+            fixture_target(result, result["fixtureDepthUm"], result["minimumDepthUm"])
+        if failed and rule == "adaUrinalHeight" and result["urinalType"] == "wallHung":
+            fixture_target(result, result["rimHeightUm"], result["maximumRimHeightUm"], maximum=True)
     elif rule in (
         "hpwhInstructions",
         "hpwhDisposal",

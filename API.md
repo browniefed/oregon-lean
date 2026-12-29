@@ -623,6 +623,8 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | adaToiletRearBar | 2010 ADA | Continuous rear grab bar spans | determination |
 | adaToiletFlush | 2010 ADA | Wheelchair water closet flush control type and position | determination |
 | adaToiletDispenser | 2010 ADA | Toilet paper dispenser position and operation | determination |
+| adaCompartmentWidth | 2010 ADA | Adult wheelchair compartment width perpendicular to the side wall | determination |
+| adaCompartmentDepth | 2010 ADA | Adult wheelchair compartment depth for the selected toilet mounting | determination |
 | adaBasinFloor | 2010 ADA | Adult basin approach and available floor space | determination |
 | adaBasinAlcove | 2010 ADA | Basin approach in a three-sided alcove | determination |
 | adaBasinKnee | 2010 ADA | Knee width, depth and taper under a basin | determination |

@@ -9,6 +9,8 @@ accessibility,adaBasinKnee,ada-basin.json,ada-basin.json,,,ada-basin.json
 accessibility,adaBasinMetering,ada-basin.json,ada-basin.json,,,ada-basin.json
 accessibility,adaBasinPipes,ada-basin.json,ada-basin.json,,,
 accessibility,adaBasinToe,ada-basin.json,ada-basin.json,,,ada-basin.json
+accessibility,adaCompartmentDepth,compartment-geometry.json,compartment-geometry.json,,,
+accessibility,adaCompartmentWidth,compartment-geometry.json,compartment-geometry.json,,,
 accessibility,adaCount,ada.json extra/aisle-in-roadway.json extra/angled-van.json extra/clear-van-route.json extra/driver-side-van.json extra/five-foot-van-aisle.json extra/missing-van-legend.json extra/short-aisle.json,extra/undesignated-lot.json,,,
 accessibility,adaDoorCloser,door-tested.json,extra/heavy-fast-door.json,,,extra/fast-spring.json extra/spring-door.json
 accessibility,adaDoorForce,door-tested.json extra/fast-spring.json extra/spring-door.json,extra/heavy-fast-door.json,,,

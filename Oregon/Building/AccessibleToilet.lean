@@ -1,7 +1,7 @@
 import Oregon.Building.Measurement
 
-/-! DOJ 2010 ADA §§604.2–604.7, PDF pp. 165–169. One reviewed adult
-    wheelchair water closet. Compartment dimensions (§604.8) are separate.
+/-! DOJ 2010 ADA §§604.2–604.7 and 604.8.1.1, PDF pp. 165–170. One adult
+    wheelchair water closet. Compartment size is distinct from fixture clearance.
     Readings and absolute errors use µm. The basis selects one published
     dimension set throughout. §§309, 309.4 and 609 require inspections.
     Where available, check the mounting survey against §§609.3–4 (pp. 185–186). -/
@@ -12,6 +12,7 @@ open Measurement (Range)
 
 inductive Check where
   | location | clearance | overlap | seat | sideBar | rearBar | flush | dispenser
+  | compartmentWidth | compartmentDepth
   deriving DecidableEq
 
 /-- The envelope encloses the straight gripping surface alone. -/
@@ -30,6 +31,12 @@ structure Record where
       required flush-valve conflict exceptions, or any alternate arrangement. -/
   exceptionOrAlternate : Option Bool := none
   unitBasis : Option String := none
+  /-- §604.8.1.1: clear extents perpendicular to the side and rear walls.
+      Do not reuse the §604.3.1 fixture clearance measurements. -/
+  wheelchairCompartment : Option Bool := none
+  mounting : Option String := none
+  compartmentWidthUm : Option Reading := none
+  compartmentDepthUm : Option Reading := none
   rearAndSideWalls : Option Bool := none
   sideApproach : Option Bool := none
   /-- From the adjacent side wall or partition. -/
@@ -89,9 +96,19 @@ theorem total_bounds (x y : Reading) (a b : Nat)
   simp only [total, Reading.low, Reading.high] at *
   omega
 
+def depthLimit (b : Basis) : String → Option Nat
+  | "wallHung" => some (dimension b 56 1420)
+  | "floorMounted" => some (dimension b 59 1500)
+  | _ => none
+
 def comparisons (k : Check) (r : Record) (b : Basis) : Option (List (String × Range)) := do
   let d := dimension b
   match k with
+  | .compartmentWidth =>
+    return [("compartmentWidthUm", ⟨← r.compartmentWidthUm, "um", d 60 1525, none⟩)]
+  | .compartmentDepth =>
+    let limit ← depthLimit b (← r.mounting)
+    return [("compartmentDepthUm", ⟨← r.compartmentDepthUm, "um", limit, none⟩)]
   | .location =>
     return [("centerlineUm", ⟨← r.centerlineUm, "um", d 16 405, some (d 18 455)⟩)]
   | .clearance =>
@@ -122,7 +139,7 @@ def comparisons (k : Check) (r : Record) (b : Basis) : Option (List (String × R
 def facts (k : Check) (r : Record) : List (Option Bool × String) :=
   match k with
   | .location => [(r.rearAndSideWalls, "rear and side boundaries"), (r.sideApproach, "side approach")]
-  | .clearance => []
+  | .clearance | .compartmentWidth | .compartmentDepth => []
   | .overlap => [(r.overlapAllowed, "clearance overlaps")]
   | .seat => [(r.sprungSeat.map (!·), "seat return")]
   | .sideBar =>
@@ -197,6 +214,11 @@ def evaluate (k : Check) (r : Record) : Option Finding := do
   if !(← r.adultWheelchair) then return .review "Review the fixture use and compartment type."
   if ← r.exceptionOrAlternate then return .review "Review the exception or alternate arrangement."
   let some b := basis (← r.unitBasis) | return .review "Select a published dimensional basis."
+  if k == .compartmentWidth || k == .compartmentDepth then
+    if !(← r.wheelchairCompartment) then return .review "Verify the wheelchair compartment type."
+    if k == .compartmentDepth then
+      if (depthLimit b (← r.mounting)).isNone then
+        return .review "Confirm whether the toilet is wall hung or floor mounted."
   if k == .flush then
     if !["hand", "automatic", "other"].contains (← r.flushMode) then
       return .review "Identify the flush control type."
@@ -230,6 +252,55 @@ def metrics (k : Check) (r : Record) : Json :=
     ("unitBasis", toJson (b.map fun | .us => "US" | .si => "SI")),
     ("comparisons", toJson (readings.map fun xs => Json.mkObj (xs.map fun (label, x) => (label, toJson x)))),
     ("inspection", Json.mkObj checks)]
+
+theorem missing_compartment_depth (r : Record) (b : Basis)
+    (h : r.compartmentDepthUm = none ∨ r.mounting = none) :
+    comparisons .compartmentDepth r b = none := by
+  rcases h with h | h <;> simp [comparisons, h, Option.bind_eq_bind]
+
+theorem compartment_depth_sound (r : Record) (reason : String)
+    (met : evaluate .compartmentDepth r = some (.met reason)) :
+    ∃ b kind limit x, r.wheelchairCompartment = some true ∧
+      r.unitBasis.bind basis = some b ∧ r.mounting = some kind ∧
+      depthLimit b kind = some limit ∧ r.compartmentDepthUm = some x ∧
+      ∀ n, x.low ≤ n → n ≤ x.high → limit ≤ n := by
+  simp [evaluate, guard, Option.bind_eq_some_iff, comparisons, facts, assess, mounting] at met
+  obtain ⟨_, _, _, units, hu, met⟩ := met
+  cases hb : basis units with
+  | none => simp [hb] at met
+  | some b =>
+    simp [hb, Option.bind_eq_some_iff, Finding.value] at met
+    obtain ⟨hc, kind, hk, met⟩ := met
+    cases hl : depthLimit b kind with
+    | none => simp [hl] at met
+    | some limit =>
+      cases hx : r.compartmentDepthUm with
+      | none => simp [hk, hl, hx] at met
+      | some x =>
+        simp [hk, hl, hx] at met
+        refine ⟨b, kind, limit, x, hc, by simp [hu, hb], hk, hl, rfl, ?_⟩
+        intro n lo hi
+        exact (dimensions_sound _ _ "compartmentDepthUm" ⟨x, "um", limit, none⟩
+          met (by simp) n lo hi).1
+
+theorem compartment_width_sound (r : Record) (reason : String)
+    (met : evaluate .compartmentWidth r = some (.met reason)) :
+    ∃ b x, r.wheelchairCompartment = some true ∧
+      r.unitBasis.bind basis = some b ∧ r.compartmentWidthUm = some x ∧
+      ∀ n, x.low ≤ n → n ≤ x.high → dimension b 60 1525 ≤ n := by
+  simp [evaluate, guard, Option.bind_eq_some_iff, comparisons, facts, assess, mounting] at met
+  obtain ⟨_, _, _, units, hu, met⟩ := met
+  cases hb : basis units with
+  | none => simp [hb] at met
+  | some b =>
+    cases hx : r.compartmentWidthUm with
+    | none => simp [hb, hx, Option.bind_eq_some_iff] at met
+    | some x =>
+      simp [hb, hx, Option.bind_eq_some_iff, Finding.value] at met
+      refine ⟨b, x, met.1, by simp [hu, hb], rfl, ?_⟩
+      intro n lo hi
+      exact (dimensions_sound _ _ "compartmentWidthUm" ⟨x, "um", dimension b 60 1525, none⟩
+        met.2 (by simp) n lo hi).1
 
 section Tests
 
@@ -287,6 +358,22 @@ private def si : Record := { inspected with unitBasis := some "SI" }
 #guard tag .sideBar { inspected with sideBarLengthUm := some ⟨800000,0⟩,
                                      sideBarMounting := some ⟨⟨200000,0⟩,⟨0,0⟩⟩ } == "failed"
 #guard tag .rearBar { si with rearBar609 := none, rearBarMounting := some ⟨⟨840000,0⟩,⟨38000,0⟩⟩ } == "unknown"
+
+private def compartment : Record := { inspected with
+  wheelchairCompartment := some true, mounting := some "wallHung",
+  compartmentWidthUm := some ⟨1524000,0⟩, compartmentDepthUm := some ⟨1422400,0⟩ }
+
+#guard tag .compartmentWidth compartment == "met"
+#guard tag .compartmentWidth { compartment with mounting := none } == "met"
+#guard tag .compartmentDepth compartment == "met"
+#guard tag .compartmentDepth { compartment with mounting := none } == "unknown"
+#guard tag .compartmentDepth { compartment with mounting := some "unknown" } == "review"
+#guard tag .compartmentDepth { compartment with mounting := some "floorMounted" } == "failed"
+#guard tag .compartmentDepth { compartment with wheelchairCompartment := some false } == "review"
+#guard tag .compartmentDepth { compartment with compartmentDepthUm := some ⟨1422400,1⟩ } == "review"
+#guard tag .compartmentWidth { compartment with unitBasis := some "SI" } == "failed"
+#guard tag .compartmentWidth inspected == "unknown"
+#guard tag .compartmentDepth inspected == "unknown"
 
 private def deficient : Record :=
   { si with recordRef := some "PRIVATE-30", centerlineUm := some ⟨480000,1000⟩,

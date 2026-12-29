@@ -118,6 +118,7 @@ inductive Rule where
   | lavatoryRate26 | urinalVolume26 | kitchenRate26
   | adaMirrorHeight | adaShelfHeight
   | adaToiletLocation | adaToiletClearance | adaToiletOverlap | adaToiletSeat | adaToiletSideBar | adaToiletRearBar | adaToiletFlush | adaToiletDispenser
+  | adaCompartmentWidth | adaCompartmentDepth
   | adaBasinFloor | adaBasinAlcove | adaBasinKnee | adaBasinToe | adaBasinCabinet | adaBasinHeight | adaBasinFaucet | adaBasinMetering | adaBasinPipes
   | adaUrinalHeight | adaUrinalDepth | adaUrinalFloor | adaUrinalControls
   | hpwhInstructions | hpwhDisposal | hpwhFreeze | hpwhOutlet | hpwhCold
@@ -950,6 +951,12 @@ def spec : Rule → Spec
   | .adaToiletDispenser => ⟨"2010 ADA", "604.7",
     "Toilet paper dispenser position and operation",
     "Verify section 309.4 operation in the field.", "determination", 1, false⟩
+  | .adaCompartmentWidth => ⟨"2010 ADA", "604.8.1.1",
+    "Adult wheelchair compartment width perpendicular to the side wall",
+    "Review depth, obstructions, doors and toe clearance separately.", "determination", 1, false⟩
+  | .adaCompartmentDepth => ⟨"2010 ADA", "604.8.1.1",
+    "Adult wheelchair compartment depth for the selected toilet mounting",
+    "Review width, obstructions, doors and toe clearance separately.", "determination", 1, false⟩
   | .adaBasinFloor => ⟨"2010 ADA", "606.2",
     "Adult basin approach and available floor space",
     "Check toe and knee profiles separately under sections 305 and 306.", "determination", 1, false⟩
@@ -2654,6 +2661,8 @@ def Rule.accessibleToiletKind : Rule → Option AccessibleToilet.Check
   | .adaToiletRearBar => some .rearBar
   | .adaToiletFlush => some .flush
   | .adaToiletDispenser => some .dispenser
+  | .adaCompartmentWidth => some .compartmentWidth
+  | .adaCompartmentDepth => some .compartmentDepth
   | _ => none
 
 def accessibleToiletResult (f : Facts) : Option Equipment.Finding := do
