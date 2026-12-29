@@ -4415,6 +4415,38 @@ INSPECTION_PROFILES = {
             (),
         ),
     ],
+    "liftRoof": [
+        (
+            (
+                "IfcSlab",
+            ),
+            "OregonLiftRoof",
+            (
+                "liftRoofWidth",
+                "liftRoofConstruction",
+                "liftRoofRailings",
+                "liftRoofIllumination",
+            ),
+            (
+                "RoofPassage",
+                "AppealOrAlternate",
+                "PerimeterBarrier",
+                "Permanent",
+                "Unobstructed",
+                "Substantial",
+                "ConnectsExitToAccess",
+                "LeftRailingConforms",
+                "RightRailingConforms",
+                "AdequatelyIlluminated",
+            ),
+            (
+                "UnitBasis",
+            ),
+            (
+                "PerimeterHeightUm",
+            ),
+        ),
+    ],
     "outdoorSupport": [
         (
             ("IfcCondenser", "IfcUnitaryEquipment", "IfcChiller"),
@@ -5652,6 +5684,13 @@ def profile_records(entries, products, confirmed, key):
                     from gray_water_ifc import gray_water
 
                 record.update(gray_water(product, a, trace))
+            if key == "liftRoof":
+                if __package__:
+                    from .lift_roof_ifc import lift_roof
+                else:
+                    from lift_roof_ifc import lift_roof
+
+                record.update(lift_roof(product, a, trace))
             if key == "wiringSupport":
                 if __package__:
                     from .wiring_support_ifc import supports

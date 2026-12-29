@@ -102,6 +102,10 @@ class Specialty(unittest.TestCase):
             locate("2.2.3.1")["rules"],
             ["elevatorPitMaterial", "elevatorPitOpenings", "elevatorPitHeight"],
         )
+        self.assertEqual(
+            locate("2.7.3.2.2")["rules"],
+            ["liftRoofWidth", "liftRoofConstruction", "liftRoofRailings", "liftRoofIllumination"],
+        )
         for identifier in ("4.3", "5.9", "5.11"):
             self.assertEqual(locate(identifier)["scope"], "not-adopted")
         for identifier, rule in [

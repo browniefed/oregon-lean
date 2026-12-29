@@ -186,6 +186,10 @@ elevator,elevatorPath,elevator.json,extra/narrow-approach.json,,,
 elevator,elevatorPitHeight,elevator-pits.json,extra/short-guard.json,,,
 elevator,elevatorPitMaterial,elevator-pits.json,extra/short-guard.json,,,
 elevator,elevatorPitOpenings,elevator-pits.json,extra/short-guard.json,,,
+elevator,liftRoofConstruction,lift-roof.json,lift-roof.json,,,
+elevator,liftRoofIllumination,lift-roof.json,lift-roof.json,,,
+elevator,liftRoofRailings,lift-roof.json,lift-roof.json,,,
+elevator,liftRoofWidth,lift-roof.json,lift-roof.json,,,
 energy,barrierReview,extra/inspected-air-barrier.json,extra/barrier-and-renewables.json extra/renewable-review.json extra/small-new-building.json,,,energy-forms.json extra/leakage-boundary.json extra/leaky-envelope-test.json extra/sealed-envelope-retest.json
 energy,blowerPath,energy-forms.json extra/barrier-and-renewables.json extra/inspected-air-barrier.json extra/leakage-boundary.json extra/leaky-envelope-test.json extra/sealed-envelope-retest.json,extra/small-new-building.json,,,extra/renewable-review.json
 energy,blowerProvider,energy-forms.json extra/barrier-and-renewables.json extra/inspected-air-barrier.json extra/leakage-boundary.json extra/renewable-review.json extra/sealed-envelope-retest.json extra/small-new-building.json,extra/leaky-envelope-test.json,,,

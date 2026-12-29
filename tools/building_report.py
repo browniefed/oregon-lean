@@ -335,6 +335,10 @@ ADVICE = {
     "grayWaterConnections": "Verify the fixture unit calculation and disconnect fittings at every tank connection.",
     "grayWaterMaterial": "Verify durability, water tightness, protection and certification or obtain review of alternate material.",
     "grayWaterValves": "Restore access to every valve and confirm the complete inventory.",
+    "liftRoofWidth": "Widen the clear route and verify the narrowest passage.",
+    "liftRoofConstruction": "Provide a permanent unobstructed route between the reviewed exit and access point.",
+    "liftRoofRailings": "Review both railings against the referenced railing provisions and correct deficiencies.",
+    "liftRoofIllumination": "Provide lighting that clearly identifies the elevator access route.",
     "homeOutdoorSupport": "Provide a suitable foundation or pad. Verify grade clearance, support capacity and installation instructions.",
     "homeOutdoorAttachment": "Check the installed model and revision, then correct the support and fastening to match its installation instructions.",
     "hpwhInstructions": "Correct the drain installation against the instructions for the installed water heater.",
@@ -1144,6 +1148,10 @@ ISSUE = {
     "grayWaterConnections": "The vent sizing or connection fittings are deficient.",
     "grayWaterMaterial": "The tank material or certification record identifies a deficiency.",
     "grayWaterValves": "At least one valve is inaccessible.",
+    "liftRoofWidth": "The roof walkway is narrower than the selected minimum.",
+    "liftRoofConstruction": "The walkway fails a reviewed construction or continuity condition.",
+    "liftRoofRailings": "A railing lacks the required protection.",
+    "liftRoofIllumination": "The route to the elevator space is inadequately lit.",
     "homeOutdoorSupport": "The inspected outdoor equipment lacks a supporting foundation or pad.",
     "homeOutdoorAttachment": "The inspected installation lacks the required support or fastening.",
     "hpwhInstructions": "The general condensate installation differs from the reviewed instructions.",
@@ -2665,6 +2673,9 @@ def explain(finding, item, sources, facts):
     elif "grayWater" in spec:
         result["why"] = finding["reason"]
         result.update(spec["grayWater"])
+    elif "liftRoof" in spec:
+        result["why"] = finding["reason"]
+        result.update(spec["liftRoof"])
     elif rule in ("homeOutdoorSupport", "homeOutdoorAttachment"):
         result["why"] = finding["reason"]
     elif rule in (

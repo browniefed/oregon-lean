@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "sha256": "c431cc5a64ef68250f5dfa0ec21a28cf50bd1cb2426b8f206236999cee19bd5a",
+  "coverageConfirmed": true,
+  "liftRoofReviews": {
+    "0000000000000000000037": {
+      "edition": "2024 Oregon Elevator Specialty Code",
+      "recordRef": "PRIVATE-ROOF-37",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "roof": "0000000000000000000029",
+      "surveyConfirmed": true,
+      "widthErrorUm": 500,
+      "slopeErrorMilliDegrees": 5
+    },
+    "0000000000000000000068": {
+      "edition": "2024 Oregon Elevator Specialty Code",
+      "recordRef": "PRIVATE-ROOF-68",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "roof": "0000000000000000000060",
+      "surveyConfirmed": true,
+      "widthErrorUm": 500,
+      "slopeErrorMilliDegrees": 5
+    }
+  }
+}

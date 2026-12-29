@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 815 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 819 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and [IFC examples for each registered check](#ifc-examples-by-rule). | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -198,8 +198,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-150 stored models with 163 manifests and 120 generated models. Each of the
-815 rules reaches at least one `conditionMet` or `conditionFailed`
+151 stored models with 164 manifests and 120 generated models. Each of the
+819 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad`, `liftPowerOpening`, `accessAffected`,
 `accessElevatorRequired` and `osscAssemblyPrimary`. For these triggers,
@@ -5786,3 +5786,27 @@ component approvals, discharge, testing, inspection and access. Reviewers
 must verify drainage routing, backflow protection and vent calculations
 separately. IFC pipe connections only link the size readings. See also
 the [pipe marking review](#graywater-pipe-marking).
+
+### Rooftop elevator access
+
+[LiftRoof](LiftRoof.lean) screens routes over a roof to elevator equipment
+spaces. Either a steep roof or inadequate perimeter protection can trigger
+the walkway checks. Verify both before ruling those checks out. Lighting
+is reviewed independently for every covered route. Confirm `UnitBasis`
+as si or customary for the walkway dimensions.
+
+Use [liftRoofReviews](../../tools/fixtures/building/lift-roof.json)
+with a USERDEFINED IfcSlab of ObjectType LiftRoofWalkway. Its upright
+rectangular Body represents the reviewed clear envelope. Local Y must
+represent the minimum passage width. Link `roof` to one IfcRoof with
+a two-point 3D Axis polyline along the steepest applicable fall line.
+Confirm both conventions in `surveyConfirmed`. Provide `widthErrorUm`
+and `slopeErrorMilliDegrees` in addition to the reader's own precision
+allowances. This convention supports surveyed envelopes only. An ordinary
+slab width cannot establish clear width.
+
+OregonLiftRoof records the route scope, perimeter protection, walkway
+continuity, railing conformance and illumination evidence. When relying
+on perimeter protection, record PerimeterHeightUm and its Error companion
+for the best complete barrier around the roof or passage. Confirm the
+railing design under the referenced standard separately.

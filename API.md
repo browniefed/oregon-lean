@@ -980,6 +980,10 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | grayWaterConnections | 2026 OPSC | Holding tank connections and vent sizing | determination |
 | grayWaterMaterial | 2026 OPSC | Holding tank material and certification | determination |
 | grayWaterValves | 2026 OPSC | Graywater valve accessibility | determination |
+| liftRoofWidth | 2024 Oregon Elevator Specialty Code | Roof walkway clear width | determination |
+| liftRoofConstruction | 2024 Oregon Elevator Specialty Code | Roof walkway continuity and construction | determination |
+| liftRoofRailings | 2024 Oregon Elevator Specialty Code | Roof walkway railings | determination |
+| liftRoofIllumination | 2024 Oregon Elevator Specialty Code | Roof access lighting | determination |
 | homeOutdoorSupport | 2023 ORSC | Support for independent outdoor ground-supported equipment | determination |
 | homeOutdoorAttachment | 2023 ORSC | Attachment required by the manufacturer | determination |
 | hpwhInstructions | 2025 OMSC | Heat pump water heater drain installation instructions | determination |

@@ -803,3 +803,9 @@ accredited program. Obtain the installation documents, inspection and
 flow test records, discharge approvals where applicable and the vent
 sizing calculation under OPSC Table 703.2. The screen records the
 reviewer's determination on the calculation. It does not implement that table.
+
+[Oregon Table 2-L](https://www.oregon.gov/bcd/codes-stand/Documents/24elevcode-table-2L-2024Jan.pdf#page=1)
+§2.7.3.2.2 supplies the rooftop passage trigger and the Oregon lighting
+addition. The check uses the selected printed units independently. Review
+ASME A17.1-2019 §2.10.2 for each railing. The site inspection must also
+establish the governing roof section and route to the elevator space.
