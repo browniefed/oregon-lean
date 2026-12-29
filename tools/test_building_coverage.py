@@ -2,10 +2,53 @@
 
 import unittest
 
-from building_inventory import coverage_summary, inventory, rows
+from building_inventory import ROOT, coverage_summary, ifc_examples, inventory, rows
 
 
 class Coverage(unittest.TestCase):
+    def test_rule_lookup(self):
+        data = inventory({"rule": "adaBasinHeight"})
+        self.assertFalse(data["complete"])
+        self.assertEqual(set(data["coverageByDiscipline"]), {"accessibility"})
+        self.assertGreater(
+            data["coverageByDiscipline"]["accessibility"]["experimentalRules"], 1
+        )
+        self.assertEqual({r["rule"] for r in data["checks"]}, {"adaBasinHeight"})
+        examples = {e["manifest"]: e for e in data["ifcExamples"]}
+        self.assertEqual(set(examples), {"ada-basin.json", "basin-geometry.json"})
+        self.assertEqual(
+            examples["basin-geometry.json"]["outcomes"],
+            ["conditionMet", "conditionFailed"],
+        )
+        self.assertIn("inapplicable", examples["ada-basin.json"]["outcomes"])
+        panel = inventory({"rule": "panelDepth", "prefix": "110.26"})
+        self.assertTrue(panel["locators"])
+        self.assertEqual(len(panel["checks"]), 3)
+        self.assertTrue(any(e["generated"] for e in panel["ifcExamples"]))
+        for bad in (
+            {"discipline": "plumbing", "rule": "panelDepth"},
+            {"rule": ""},
+            {"rule": []},
+            {"rule": None},
+            {"rule": "noSuchRule"},
+        ):
+            with self.assertRaisesRegex(ValueError, "experimental rule"):
+                inventory(bad)
+
+    def test_all_example_paths(self):
+        fixtures = ROOT / "tools/fixtures/building"
+        evidence = rows("building-ifc.csv")
+        for row in evidence:
+            result = ifc_examples(evidence, row["discipline"], row["rule"])
+            self.assertTrue(result, row["rule"])
+            for item in result:
+                self.assertTrue(item["outcomes"])
+                if item["generated"]:
+                    self.assertEqual(item["manifest"][:-5] + ".ifc", item["model"])
+                else:
+                    self.assertTrue((fixtures / item["manifest"]).is_file())
+                    self.assertTrue((fixtures / item["model"]).is_file())
+
     def test_counts(self):
         data = inventory({})
         summary = data["coverageByDiscipline"]

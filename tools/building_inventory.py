@@ -431,6 +431,39 @@ def manufactured_chapters(checks, sources, index, topics):
         raise ValueError("Unmatched manufactured dwelling provision")
 
 
+def ifc_examples(evidence, discipline, rule):
+    """Join a registered rule to public synthetic examples without opening a model."""
+    examples = {}
+    for row in evidence:
+        if (row["discipline"], row["rule"]) != (discipline, rule):
+            continue
+        for status in (
+            "conditionMet",
+            "conditionFailed",
+            "requiresReview",
+            "missingEvidence",
+            "inapplicable",
+        ):
+            for name in row[status].split():
+                # Stored variants such as electrical.high-voltage.json share
+                # electrical.ifc. Generated examples have one manifest per model.
+                generated = name.startswith("extra/")
+                base = name.split("/", 1)[-1] if generated else name
+                example = examples.setdefault(
+                    name,
+                    {
+                        "manifest": base,
+                        "model": base.split(".", 1)[0] + ".ifc",
+                        "generated": generated,
+                        "outcomes": [],
+                    },
+                )
+                example["outcomes"].append(status)
+    return sorted(
+        examples.values(), key=lambda item: (item["generated"], item["manifest"])
+    )
+
+
 def coverage_summary(selected, editions, checks, index, evidence):
     """Count selectors separately from source locations and example outcomes."""
     outcomes = {}
@@ -476,12 +509,25 @@ def coverage_summary(selected, editions, checks, index, evidence):
 def inventory(request):
     editions = rows("building-editions.csv")
     discipline = request.get("discipline")
+    register = rows("building-checks.csv")
+    rule = request.get("rule")
+    if "rule" in request:
+        areas = {
+            row["discipline"]
+            for row in register
+            if row["rule"] == rule
+            and row["status"] == "experimental"
+            and (discipline is None or row["discipline"] == discipline)
+        }
+        if len(areas) != 1:
+            raise ValueError("Select an experimental rule in the requested discipline")
+        discipline = areas.pop()
     if discipline is not None:
         editions = [e for e in editions if e["discipline"] == discipline]
         if not editions:
             raise ValueError("Unknown building discipline")
     selected = {e["discipline"] for e in editions}
-    checks = [r for r in rows("building-checks.csv") if r["discipline"] in selected]
+    checks = [r for r in register if r["discipline"] in selected]
     sources, index = {}, []
     authorities = {e["authority"] for e in editions}
     if "Portland Ordinance 192231" in authorities:
@@ -1214,17 +1260,21 @@ def inventory(request):
             )
         crosswalk = plumbing_crosswalk(set(plumbing_ids), sources, index, topics)
     prefix = request.get("prefix")
+    evidence = rows("building-ifc.csv")
     result = {
         "editions": editions,
         "sources": sources,
         "checks": checks,
         "locatorCounts": dict(Counter(i[1] for i in index)),
         "coverageByDiscipline": coverage_summary(
-            selected, editions, checks, index, rows("building-ifc.csv")
+            selected, editions, checks, index, evidence
         ),
         "complete": False,
         "warning": "Partial index only. A locator does not establish adoption, text verification, or implementation.",
     }
+    if rule is not None:
+        result["checks"] = [row for row in checks if row["rule"] == rule]
+        result["ifcExamples"] = ifc_examples(evidence, discipline, rule)
     if "plumbing" in selected:
         result["plumbingCrosswalk"] = crosswalk
     if prefix is not None:

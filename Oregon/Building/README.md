@@ -147,6 +147,15 @@ the export contains the building's actual obstructions.
 
 ### IFC examples by rule
 
+To find an example and its source records directly from the rule name, run
+
+```sh
+python3 tools/law.py '{"action":"buildingInventory","rule":"adaBasinHeight"}'
+```
+
+The `ifcExamples` list includes stored and generated file pairs with the
+outcomes observed for that rule. A single model may cover multiple fixtures.
+
 The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple

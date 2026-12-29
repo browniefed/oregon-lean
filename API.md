@@ -271,6 +271,22 @@ applying those mechanical checks. An empty list says nothing about
 whether a requirement applies. To regenerate the index from the matching agency list
 cache, run `python3 tools/building_supplements.py --write`.
 
+To find reproducible examples for one check, pass its exact rule name.
+
+```json
+{"action":"buildingInventory","rule":"adaBasinHeight"}
+```
+
+This selects the rule’s discipline and returns all its source records in
+`checks`. Each item in `ifcExamples` pairs a model with its review manifest
+and lists observed `outcomes`. For example, `basin-geometry.json` uses
+direct measurements and `ada-basin.json` uses inspection records.
+When `generated` is false, look in [the fixtures](tools/fixtures/building).
+Otherwise use [the example generator](Oregon/Building/README.md#ifc-examples-by-rule).
+The lookup needs no IFC installation. A conflicting discipline or unknown
+rule is an error. Coverage counts and prefix searches still apply to the
+whole selected discipline.
+
 The offline `buildingInventory` action returns the [edition list](audit/building-editions.csv),
 source links, check register and counts of indexed provision identifiers. The `coverageByDiscipline` summary counts edition records, indexed locations
 and experimental checks separately. `ifcDecisive` counts checks exercised
