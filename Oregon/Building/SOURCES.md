@@ -22,7 +22,7 @@ Certification programs and data sources may require separate checks.
 
 | Priority | Source | First items needed |
 | --- | --- | --- |
-| 1 | NFPA 70, 2026 NEC | Copy located. Verify the printing, corrections and TIAs 26-1 through 26-5, 26-7 and 26-9 as identified by Oregon Table 1-E. |
+| 1 | NFPA 70, 2026 NEC | Copy located. Verify the printing, corrections and incorporation of the [seven interim amendments](#nec-interim-amendments). Resolve two citation conflicts. |
 | 2 | 2025 Oregon Mechanical Specialty Code | Chapters 1–3 including §§304 and 306, chapters 4–6 and 11, fuel gas appendix and referenced standards. |
 | 3 | 2025 Oregon Structural Specialty Code | Chapters 1–3, 10–11, 16–23, 34 and 35. Chapter 35 is especially useful for identifying the exact editions of other standards. |
 | 4 | 2026 Oregon Plumbing Specialty Code | Chapters 1–2, 4 and 7 including §§401, 407, 408, 411, 412, 420 and 707, all tables and adopted appendices. Preserve local-option appendices separately. |
@@ -959,3 +959,20 @@ resistance row retains it. Confirm Oregon product certification under
 90.4(D) on page 1, the remaining exceptions and all other covered locations.
 Check 210.8, any special occupancy rules and the permitted protection
 methods separately from the pump exception under 422.5(A)(6).
+
+
+### NEC interim amendments
+
+The [source register](../../audit/oesc-2026-tias.csv) tracks all seven
+numbers in [Oregon Table 1-E, page 1](https://www.oregon.gov/bcd/codes-stand/Documents/26oesc-table1-E.pdf#page=1).
+Dates in the register are NFPA publication events. Check the Oregon
+election separately and avoid applying an amendment twice when a printing
+already incorporates it. Two references need clarification.
+
+- Oregon associates 500.30 and 505.30 with [26-4](https://docinfofiles.nfpa.org/files/AboutTheCodes/70/TIA_70_26_4.pdf).
+  NFPA identifies 500.30(A) there and 505.30(A) in
+  [26-6](https://docinfofiles.nfpa.org/files/AboutTheCodes/70/TIA_70_26_6.pdf).
+  The latter is a comparison source only.
+- Oregon identifies Table 510.10(A)(1) for [26-9](https://docinfofiles.nfpa.org/files/AboutTheCodes/70/TIA_70_26_9.pdf).
+  NFPA identifies Table 501.10(A)(1). Keep both references pending
+  confirmation from the authority.

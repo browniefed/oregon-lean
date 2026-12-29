@@ -1,9 +1,11 @@
 """Keep delayed provisions, omitted subparts and amendment sunsets separate."""
 
+import hashlib
 import unittest
+from pathlib import Path
 
 from building_inventory import inventory, locators, records
-from oesc_amendments import SHA256, URL, annotations
+from oesc_amendments import SHA256, URL, annotations, interim_amendments
 
 
 class Oesc(unittest.TestCase):
@@ -87,3 +89,47 @@ class Oesc(unittest.TestCase):
                 self.assertEqual(
                     row["scope"], "partial" if row["rules"] else "source-locator"
                 )
+
+
+class Interim(unittest.TestCase):
+    def setUp(self):
+        (self.row,) = inventory({"discipline": "electrical", "prefix": "TIAs"})[
+            "locators"
+        ]
+
+    def test_references(self):
+        listed = {r["tia"]: r for r in self.row["interimAmendments"]}
+        self.assertEqual(list(listed), [f"26-{n}" for n in [1, 2, 3, 4, 5, 7, 9]])
+        self.assertEqual(self.row["rules"], [])
+        self.assertEqual(self.row["sha256"], SHA256)
+        self.assertEqual(listed["26-4"]["oregonReference"], "500.30 505.30")
+        self.assertEqual(listed["26-4"]["publisherReference"], "500.30(A)")
+        (comparison,) = self.row["comparisonDocuments"]
+        self.assertEqual(comparison["tia"], "26-6")
+        self.assertEqual(comparison["publisherReference"], "505.30(A)")
+        self.assertFalse(comparison["oregonReference"])
+        self.assertEqual(listed["26-9"]["oregonReference"], "Table 510.10(A)(1)")
+        self.assertEqual(listed["26-9"]["publisherReference"], "Table 501.10(A)(1)")
+        self.assertEqual(listed["26-9"]["pages"], 2)
+        self.assertEqual(listed["26-9"]["publisherEffective"], "2026-09-09")
+        with self.assertRaises(ValueError):
+            interim_amendments(b"changed")
+
+    def test_cached_revisions(self):
+        folder = Path(__file__).resolve().parents[1] / ".sources/next/files"
+        checked = 0
+        for r in self.row["interimAmendments"] + self.row["comparisonDocuments"]:
+            self.assertEqual(
+                r["url"],
+                "https://docinfofiles.nfpa.org/files/AboutTheCodes/70/TIA_70_"
+                + r["tia"].replace("-", "_")
+                + ".pdf",
+            )
+            path = folder / (hashlib.sha256(r["url"].encode()).hexdigest() + ".pdf")
+            if path.is_file():
+                self.assertEqual(
+                    hashlib.sha256(path.read_bytes()).hexdigest(), r["sha256"]
+                )
+                checked += 1
+        if not checked:
+            self.skipTest("No local NFPA amendment documents")

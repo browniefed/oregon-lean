@@ -361,6 +361,12 @@ cover selected 2026 Table 1-E rows. Read only the named parts. A date
 or an empty rule list cannot establish compliance. Confirm the code
 election under OAR 918-305-0020, then check the remaining provisions.
 
+Use `prefix: "TIAs"` with the electrical inventory to find the seven
+`interimAmendments` listed by Oregon and the separate `comparisonDocuments`.
+Each record preserves the NFPA URL, digest, publisher dates, page count
+and both citation fields. Resolve the 26-4 and 26-9 differences before
+using either mapping for automated decisions.
+
 For 2026 ORSC Chapter 11, request
 `{"action":"buildingInventory","discipline":"residential","prefix":"N11"}`.
 Each heading lists its external `dependencies` with the category, reference

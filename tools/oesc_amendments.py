@@ -1,9 +1,13 @@
 """Reviewed applicability notes for the October 2026 Oregon electrical redline.
 
-Scope is limited to explicit non-adoptions and delayed or expiring text.
+Includes interim amendment references, exclusions and timing notes.
 No status for a parent section is inherited by its children. Dates describe
 the specific amendment, never the permission status of an installation.
 """
+
+import csv
+import hashlib
+import io
 
 URL = "https://www.oregon.gov/bcd/codes-stand/Documents/26oesc-table1-E.pdf"
 SHA256 = "9fb530b4a48775dba4eb5512e5dafd7492e4cc1ea52f97c5791bd9dcbd025774"
@@ -70,3 +74,26 @@ def annotations(url, digest, headings):
             "Reconcile the electrical amendment notes with their PDF pages"
         )
     return notes
+
+
+TIA_DIGEST = "c9327ebb1b0c12b7c2ca7dc9fc5e4fe0d5615db1c016bd92a29f85913ed4709a"
+
+
+def interim_amendments(raw):
+    """Keep the Oregon references and the publisher's references independent."""
+    if hashlib.sha256(raw).hexdigest() != TIA_DIGEST:
+        raise ValueError("Reconcile the NFPA amendment index with Oregon Table 1-E")
+    listed, comparisons = [], []
+    for row in csv.DictReader(io.StringIO(raw.decode("ascii"))):
+        row["pages"] = int(row["pages"])
+        if row["comparison"] == "comparisonOnly":
+            comparisons.append(row)
+        else:
+            listed.append(row)
+    return {
+        "sha256": SHA256,
+        "rules": [],
+        "gap": "Confirm the references for 26-4 and 26-9 with Oregon. Check the printing and any incorporated changes before applying an amendment.",
+        "interimAmendments": listed,
+        "comparisonDocuments": comparisons,
+    }

@@ -1174,6 +1174,10 @@ def inventory(request):
                     topics[len(index)] = {
                         "review": "Compare the May correction with the later October 2024 amendment."
                     }
+                if name == "BCD 26oesc-table1-E" and identifier == "TIAs":
+                    topics[len(index)] = oesc_amendments.interim_amendments(
+                        (AUDIT / "oesc-2026-tias.csv").read_bytes()
+                    )
                 if (identifier, page) in annotations:
                     topic = topics.setdefault(len(index), {})
                     topic.update(

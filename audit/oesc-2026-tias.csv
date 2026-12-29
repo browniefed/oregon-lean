@@ -1,0 +1,9 @@
+tia,oregonReference,publisherReference,issued,publisherEffective,pages,url,sha256,comparison
+26-1,680.21,680.21(C),2025-04-10,2025-04-30,1,https://docinfofiles.nfpa.org/files/AboutTheCodes/70/TIA_70_26_1.pdf,0efd87a3a8fcc75674eb5aa4cd938b8b7c56e401a25883e66a002e8d2585749f,referenceMatch
+26-2,690.12,690.12(C),2025-08-20,2025-09-09,1,https://docinfofiles.nfpa.org/files/AboutTheCodes/70/TIA_70_26_2.pdf,f5c05ec7d0500c924c0e3f8c4c46a4cf66cc5ce40ab742546613e99623cf9201,referenceMatch
+26-3,430.132,430.132,2025-08-20,2025-09-09,1,https://docinfofiles.nfpa.org/files/AboutTheCodes/70/TIA_70_26_3.pdf,ca3f100f6e9adeac6bd5725c76860e55264ded9f8c335595253a6f998b2407b4,referenceMatch
+26-4,500.30 505.30,500.30(A),2025-08-20,2025-09-09,1,https://docinfofiles.nfpa.org/files/AboutTheCodes/70/TIA_70_26_4.pdf,889bfce67f3d7b27f91312cc6727a8ef5092c67037a10e41ffd5ace570a5d3a2,additionalOregonReference
+26-5,501.15,501.15(B)(2),2025-08-20,2025-09-09,1,https://docinfofiles.nfpa.org/files/AboutTheCodes/70/TIA_70_26_5.pdf,b8cb21a950b44161d073c1c59962d10bad93ea1e22d12813c95c3f2059dbe474,referenceMatch
+26-6,,505.30(A),2025-08-20,2025-09-09,1,https://docinfofiles.nfpa.org/files/AboutTheCodes/70/TIA_70_26_6.pdf,8b79554b0918316c6db7297c53a09c98d0ec2737f6d45a639d9bf8fd58f4cae1,comparisonOnly
+26-7,506.30,506.30(A),2025-08-20,2025-09-09,1,https://docinfofiles.nfpa.org/files/AboutTheCodes/70/TIA_70_26_7.pdf,6a2ea256469968a686c2aa140d0fb8b3c1b6399fe3694a37cac809e0a0699f73,referenceMatch
+26-9,Table 510.10(A)(1),Table 501.10(A)(1),2026-08-20,2026-09-09,2,https://docinfofiles.nfpa.org/files/AboutTheCodes/70/TIA_70_26_9.pdf,a37d2db8e924b8d162f243336272863808bdac8cf54e6cd41d3cab844d89fbde,tableMismatch
