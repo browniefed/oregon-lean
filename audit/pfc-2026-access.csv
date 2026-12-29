@@ -8,5 +8,5 @@ D103.5,29,29,Gate opening,pdxGateWidth,Verify gate category and turning requirem
 D103.5,30,30,Gate operation,pdxGateMotion,Check locks and emergency operation plus listing and bollard alternatives
 D103.6.1,30,30,Narrow lane signage,pdxLaneSigns,Resolve exact 26 ft width and modifications
 D103.6.2,30,30,Wider lane signage,pdxLaneSigns,Verify sign specification and spacing
-D104.3,31,31,Independent access,,Confirm plan separation and scope of sprinkler exception
+D104.3,31,31,Independent access,pdxAccessSeparation,Confirm plan separation and scope of sprinkler exception
 D105.1,31,31,Aerial access,,Review height datum and all exception criteria including conflicting hatch dimensions

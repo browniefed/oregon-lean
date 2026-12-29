@@ -65,7 +65,7 @@ open Lean
 inductive Rule where
   | escapeOpenings
   | pdxFireGrade | yamhillFireGrade
-  | pdxHydrantWidth | pdxDeadEndWidth | pdxLaneSigns | pdxGateWidth | pdxGateMotion
+  | pdxAccessSeparation | pdxHydrantWidth | pdxDeadEndWidth | pdxLaneSigns | pdxGateWidth | pdxGateMotion
   | loftRungWidth | loftPitchMin | loftPitchMax | loftPitchSpread | loftIncline | loftRungRating
   | loftFloorArea | loftHighArea | loftBelow | loftHeadroom | loftRoomShare
   | applianceListing | labelTesting | labelInspection
@@ -201,6 +201,9 @@ def spec : Rule → Spec
     "Yamhill grade by road class and confirmed approval under the April 2026 guide",
     "Site slope, cross slope, nonstandard alternatives and sufficiency of official approvals",
     "steepSegments", 0, true⟩
+  | .pdxAccessSeparation => ⟨"2026 PFC", "D104.3",
+    "Straight-line separation of two required Portland fire access roads",
+    "Confirm road count, served boundary, access points and any sprinkler or site exception.", "um", 0, false⟩
   | .pdxHydrantWidth => ⟨"2026 PFC", "D103.1",
     "Clear width of a Portland hydrant road excluding shoulders, US basis",
     "Official modifications, grade, turns, parking and hydrant operation", "um", 0, false⟩
@@ -2258,7 +2261,7 @@ def loftFacts (f : Facts) : Facts :=
     | _ => (f.ladder.map (ladderFacts f)).getD f
 
 def Rule.pdxFire : Rule → Bool
-  | .pdxHydrantWidth | .pdxDeadEndWidth | .pdxLaneSigns | .pdxGateWidth | .pdxGateMotion => true
+  | .pdxAccessSeparation | .pdxHydrantWidth | .pdxDeadEndWidth | .pdxLaneSigns | .pdxGateWidth | .pdxGateMotion => true
   | _ => false
 
 def fireSelection (f : Facts) : Fire.Selection :=
@@ -2266,6 +2269,7 @@ def fireSelection (f : Facts) : Fire.Selection :=
   | none => .missing
   | some a =>
     match f.rule with
+    | .pdxAccessSeparation => Fire.separationCheck a
     | .pdxHydrantWidth =>
       match a.hydrantConfirmed with
       | some true => .limit (Fire.ft 26)
@@ -2298,6 +2302,8 @@ def gradeFacts (f : Facts) : Facts :=
 def fireFacts (f : Facts) : Facts :=
   if f.rule.grade then gradeFacts f else
   match f.rule, f.fireAccess with
+  | .pdxAccessSeparation, some a =>
+    { f with measured := a.separationUm, uncertainty := a.separationErrorUm }
   | .pdxGateMotion, some a =>
     { f with measured := a.motion.bind Fire.motionValue, uncertainty := some 0 }
   | .pdxLaneSigns, some a => { f with measured := a.signedSides, uncertainty := some 0 }
@@ -3754,9 +3760,14 @@ def fireStop (f : Facts) : Option (Stop × String) := Id.run do
   if a.adoptionConfirmed != some true || f.unitBasis != some "US" || a.modification != some "none" then
     return some (.review, "Resolve the adopted Portland text, US basis and any fire official modification.")
   match fireSelection f with
-  | .missing => return some (.missing, "Supply road classification and measurements or verified gate type and approaches.")
+  | .missing =>
+    if f.rule == .pdxAccessSeparation then
+      return some (.missing, "Confirm the development, required roads, exception status, access points and diagonal survey.")
+    return some (.missing, "Supply road classification and measurements or verified gate type and approaches.")
   | .outside => return some (.outside, "Outside this Portland access branch. Check other road requirements.")
   | .review =>
+    if f.rule == .pdxAccessSeparation then
+      return some (.review, "Review any exception and resolve the separation and diagonal measurement bounds.")
     if f.rule == .pdxLaneSigns then
       return some (.review, "Resolve road width, including the gap at exactly 26 feet, with the fire official.")
     if f.rule == .pdxDeadEndWidth then
@@ -3767,6 +3778,8 @@ def fireStop (f : Facts) : Option (Stop × String) := Id.run do
     if a.signsConfirmed != some true || a.signedSides.isNone then
       return some (.missing, "Survey the fire lane signs along both sides of this road.")
     if a.signedSides.getD 0 > 2 then return some (.review, "Count distinct signed sides.")
+  if f.rule == .pdxAccessSeparation && f.footprintConfirmed != some true then
+    return some (.missing, "Verify the complete served-area boundary.")
   if f.rule != .pdxLaneSigns && f.rule != .pdxGateMotion && f.footprintConfirmed != some true then
     return some (.missing, "Verify the full clear opening or drivable width and surveyed height.")
   let computed := fireFacts f

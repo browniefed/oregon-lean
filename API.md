@@ -518,6 +518,7 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | cleanoutHeight | 2026 OPSC | Vertical clearance on the cleanout route | um |
 | pdxFireGrade | 2026 PFC | Portland fire access profile | steepSegments |
 | yamhillFireGrade | 2025 OFC | Yamhill access guide profile by road class and approval | steepSegments |
+| pdxAccessSeparation | 2026 PFC | Separation of two required accesses for a commercial or industrial site | um |
 | pdxHydrantWidth | 2026 PFC | Clear width at a hydrant | um |
 | pdxDeadEndWidth | 2026 PFC | Width for a verified dead-end length band | um |
 | pdxLaneSigns | 2026 PFC | Distinct sides with fire lane signs | sides |

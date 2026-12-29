@@ -22,6 +22,14 @@ structure Access where
   straightApproaches : Option Bool := none
   reductionConfirmed : Option Bool := none
   motion : Option String := none
+  commercialIndustrial : Option Bool := none
+  twoRoadsRequired : Option Bool := none
+  exceptionClaimed : Option Bool := none
+  accessPointsConfirmed : Option Bool := none
+  diagonalUm : Option Nat := none
+  diagonalErrorUm : Option Nat := none
+  separationUm : Option Nat := none
+  separationErrorUm : Option Nat := none
   deriving FromJson, ToJson
 
 def ft (n : Nat) := n * 304800
@@ -29,6 +37,44 @@ def ft (n : Nat) := n * 304800
 inductive Selection where
   | limit (n : Nat) | outside | review | missing
   deriving DecidableEq
+
+/-- Portland D104.3. Compare twice the separation with the maximum diagonal.
+Use the upper diagonal bound for the reported design target, but require
+a failure to miss even the lower bound. -/
+def separation (d de s e : Nat) : Selection :=
+  if d ≤ de ∨ d + de < s - e then .review
+  else if d + de ≤ 2 * (s - e) ∨ 2 * (s + e) < d - de then
+    .limit ((d + de + 1) / 2)
+  else .review
+
+theorem separation_sound (d de s e n : Nat) (h : separation d de s e = .limit n) :
+    n = (d + de + 1) / 2 ∧
+    ((n ≤ s - e ∧ d + de ≤ 2 * (s - e)) ∨
+     (s + e < n ∧ 2 * (s + e) < d - de)) := by
+  unfold separation at h
+  split at h
+  · contradiction
+  split at h
+  · rename_i ranges
+    simp only [Selection.limit.injEq] at h
+    rcases ranges with clear | short
+    · exact ⟨h.symm, Or.inl ⟨by omega, clear⟩⟩
+    · exact ⟨h.symm, Or.inr ⟨by omega, short⟩⟩
+  · contradiction
+
+def separationCheck (a : Access) : Selection :=
+  match a.commercialIndustrial, a.twoRoadsRequired, a.exceptionClaimed with
+  | some false, _, _ | _, some false, _ => .outside
+  | some true, some true, some true => .review
+  | some true, some true, some false =>
+    match a.accessPointsConfirmed, a.diagonalUm, a.diagonalErrorUm, a.separationUm, a.separationErrorUm with
+    | some true, some d, some de, some s, some e => separation d de s e
+    | _, _, _, _, _ => .missing
+  | _, _, _ => .missing
+
+#guard separation 101 0 50 0 == .limit 51
+#guard separation 100 1 50 0 == .review
+#guard separation 100 0 50 0 == .limit 50
 
 /-- Only the runs above the textual trigger. Do not interpolate the gap
 between the two table bands or silently resolve the shared endpoint. -/

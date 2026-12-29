@@ -477,6 +477,26 @@ class Source(unittest.TestCase):
     def test_snapshot_is_reproducible(self):
         self.assertEqual(locators.generate(PDF), locators.SNAPSHOT.read_bytes())
 
+    def test_gate_motion_deletion(self):
+        # The PDF text layer still contains both deleted alternatives.
+        import fitz
+
+        with fitz.open(PDF) as book:
+            page = book[29]
+            lines = [
+                mark["rect"]
+                for mark in page.get_drawings()
+                if mark["type"] == "f" and 0 < mark["rect"].height < 1
+            ]
+            for term, removed in (("horizontal swing", False), ("horizontal slide", False),
+                                  ("vertical lift", True), ("vertical pivot", True)):
+                (rect,) = page.search_for(term)
+                center = (rect.y0 + rect.y1) / 2
+                self.assertEqual(any(
+                    line.x0 <= rect.x0 + 1 and line.x1 >= rect.x1 - 1
+                    and abs(line.y0 - center) < 2 for line in lines
+                ), removed, term)
+
     def test_every_page_is_draft_marked_and_numbered(self):
         import fitz
 

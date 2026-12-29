@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "coverageConfirmed": true,
+  "disciplines": [
+    "architecture",
+    "structure",
+    "electrical",
+    "mechanical",
+    "plumbing",
+    "fire"
+  ],
+  "sha256": "f4e928ebeb3949fb9a7dbafbf16800d78a6febc2da03129bd3452f82354cedc4",
+  "fireSeparation": {
+    "0000000000000000000010": {
+      "source": "PRIVATE-BOUNDARY-SURVEY",
+      "edition": "2026 PFC",
+      "city": "Portland, OR",
+      "adoptionConfirmed": true,
+      "modification": "none",
+      "unitBasis": "US",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "footprintConfirmed": true,
+      "commercialIndustrial": true,
+      "twoRoadsRequired": true,
+      "exceptionClaimed": false,
+      "accessPointsConfirmed": true,
+      "diagonalErrorUm": 0,
+      "separationErrorUm": 0,
+      "accessPoints": [
+        "0000000000000000000020",
+        "0000000000000000000030"
+      ]
+    },
+    "0000000000000000000040": {
+      "source": "PRIVATE-BOUNDARY-SURVEY",
+      "edition": "2026 PFC",
+      "city": "Portland, OR",
+      "adoptionConfirmed": true,
+      "modification": "none",
+      "unitBasis": "US",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "footprintConfirmed": true,
+      "commercialIndustrial": true,
+      "twoRoadsRequired": true,
+      "exceptionClaimed": false,
+      "accessPointsConfirmed": true,
+      "diagonalErrorUm": 1000,
+      "separationErrorUm": 1000,
+      "accessPoints": [
+        "0000000000000000000050",
+        "0000000000000000000060"
+      ]
+    }
+  }
+}

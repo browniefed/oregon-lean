@@ -456,6 +456,7 @@ ADVICE = {
     "escapeOpenings": "Review adding or adapting one operable opening. Verify its clear dimensions, sill and direct connection to a public way or a yard or court opening to one.",
     "pdxFireGrade": "Review regrading the affected segments or lengthening the horizontal run. Verify transitions and any sprinkler-based approval with Portland Fire & Rescue.",
     "yamhillFireGrade": "Review a shallower route or longer run with the local fire official before construction.",
+    "pdxAccessSeparation": "Review access locations with the fire official. Increase straight-line separation and verify the served boundary again.",
     "pdxHydrantWidth": "Widen the clear drivable strip near the hydrant, keeping shoulders separate. Confirm the layout with the fire official.",
     "pdxDeadEndWidth": "Widen the narrowest clear section. Recheck the turnaround and other access requirements.",
     "pdxGateWidth": "Move posts or adjust gate travel to restore the clear opening. Recheck the turning path from both directions.",
@@ -978,6 +979,7 @@ ISSUE = {
     "escapeOpenings": "The survey found no qualifying escape opening for this space.",
     "pdxFireGrade": "A segment of the fire access route is too steep.",
     "yamhillFireGrade": "A segment is too steep for the selected fire road classification.",
+    "pdxAccessSeparation": "The two required access roads are too close together for the surveyed site.",
     "pdxHydrantWidth": "The hydrant road has insufficient usable width.",
     "pdxDeadEndWidth": "The dead-end road is too narrow for its length.",
     "pdxGateWidth": "The gate leaves too little clear width for fire access.",
@@ -1671,6 +1673,7 @@ def explain(finding, item, sources, facts):
         or rule in ("cleanoutPath", "cleanoutFront", "cleanoutExtension")
         or rule
         in (
+            "pdxAccessSeparation",
             "pdxHydrantWidth",
             "pdxDeadEndWidth",
             "pdxLaneSigns",
@@ -2713,6 +2716,8 @@ def explain(finding, item, sources, facts):
         result["why"] = (
             f"Measured {measured}. The selected {direction} is {quantity(limit, unit)}."
         )
+        if rule == "pdxAccessSeparation":
+            result["why"] += " The target covers half of the largest diagonal allowed by the survey uncertainty."
         if rule == "combustibleGap":
             result["why"] += (
                 " This is a reachable position. Recheck the full inventory after a change."

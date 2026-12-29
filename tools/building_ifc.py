@@ -10633,6 +10633,7 @@ def extract(path, assertions):
         or protections
         or assertions.get("pipeRuns")
         or fire
+        or assertions.get("fireSeparation")
         or grades
         or rooms
         or assertions.get("tankGeometry")
@@ -10823,6 +10824,16 @@ def extract(path, assertions):
         fire, by_id, boxes, scale, context, surveyed
     )
     facts.extend(access)
+    separation_details = {}
+    if "fireSeparation" in assertions:
+        if __package__:
+            from .fire_separation_ifc import measure as separation_facts
+        else:
+            from fire_separation_ifc import measure as separation_facts
+        separations, separation_details = separation_facts(
+            assertions["fireSeparation"], by_id, boxes, scale, context, surveyed
+        )
+        facts.extend(separations)
     facts.extend(fire_grade_facts(grades, profiles, confirmed))
     escape_checks, escape_details = escape_facts(rooms, by_id, confirmed)
     facts.extend(escape_checks)
@@ -11340,6 +11351,7 @@ def extract(path, assertions):
         "pipeProtection": plate_details,
         "pipeRuns": run_details,
         "fireAccess": fire_details,
+        "fireSeparation": separation_details,
         "fireProfiles": {
             guid: [[str(n) for n in station] for station in stations]
             for guid, stations in profiles.items()

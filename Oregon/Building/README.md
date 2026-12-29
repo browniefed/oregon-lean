@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 528 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 529 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and [IFC examples for each registered check](#ifc-examples-by-rule). | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -168,8 +168,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-101 stored models with 112 manifests and 117 generated models. Each of the
-528 rules reaches at least one `conditionMet` or `conditionFailed`
+102 stored models with 113 manifests and 117 generated models. Each of the
+529 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad` and `liftPowerOpening`. For those two,
 the contrary examples require review. See `gravity_never_failed` in
@@ -3269,6 +3269,36 @@ A plan projection alone cannot establish which road serves a hydrant or sign.
   need review. Confirm gate classification and any reduction independently.
   For a reduced single gate, verify no turn is required within 30 ft on
   either approach. Evaluate each divided-road gate separately.
+
+The two vertical movements in the text layer on page 30 have a visible
+strikeout in this exhibit. The motion check excludes them. Check the
+adopted text and any official modification before relying on that result.
+
+### Separation of required access roads
+
+`pdxAccessSeparation` checks the ordinary Portland D104.3 branch for
+a commercial or industrial development. Confirm that two access roads
+are required, which boundary is served, the approved access points and
+the applicable text. A claimed exception involving sprinklers and site
+constraints requires review. This check cannot establish that the routes
+are independent or that the required number of roads has been provided.
+
+The [IFC example](../../tools/fixtures/building/fire-separation.ifc) and
+[manifest](../../tools/fixtures/building/fire-separation.json) use a
+rectangular `FireServedArea` IfcSpace. Key `fireSeparation` by its GlobalId.
+Nominate two `FireAccessPoint` proxies whose base centers are on the
+perimeter in the survey plane. These USERDEFINED types are local survey
+conventions. The adapter calculates both lengths from the model. Enter
+absolute error bounds on the completed distances in micrometres. Each
+nonintegral length receives an extra micrometre of rounding uncertainty.
+Use a separate survey for irregular areas.
+
+[Lean](Fire.lean) compares twice the straight-line distance with the
+maximum overall diagonal. A pass covers the largest diagonal and shortest
+separation in the measured intervals. Failure requires a shortfall even
+at the smallest diagonal and greatest separation. The first example is
+exactly at the limit. The second needs another 501.5 mm at unchanged
+uncertainty. Confirm a feasible layout with the fire official.
 
 ### Fire access grades
 

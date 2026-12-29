@@ -192,6 +192,7 @@ energy,voltageDropBasis,extra/dedicated-data-power.json,energy-systems.json extr
 energy,zoneShutoff,extra/oversized-supplemental-heat.json,energy-hvac.json extra/rejected-shared-ventilation.json extra/shared-ventilation.json,,,
 fire,fireRoadHeight,fire-height.json,extra/low-fire-clearance.json,,,
 fire,fireRoadWidth,fire-width.json,extra/narrow-fire-road.json,,,
+fire,pdxAccessSeparation,fire-separation.json,fire-separation.json,,,
 fire,pdxDeadEndWidth,extra/wide-hydrant-road.json fire.json,extra/long-dead-end-fire.json,,,
 fire,pdxFireGrade,extra/gentle-pdx-grade.json,grade.json,,,
 fire,pdxGateMotion,extra/wide-hydrant-road.json fire.json,extra/long-dead-end-fire.json,,,
