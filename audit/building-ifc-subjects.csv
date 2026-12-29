@@ -343,6 +343,7 @@ rooftop-replacement.json,IfcUnitaryEquipment,ROOFTOPUNIT,OregonRooftopReplacemen
 service-area.json,IfcSpace,USERDEFINED,,,applianceService equipment,applianceService
 service-area.json,IfcUnitaryEquipment,AIRHANDLER,,,applianceService equipment,applianceDepth
 service-area.residential.json,IfcSpace,USERDEFINED,,,applianceService equipment,homeService
+service-current.json,IfcElectricDistributionBoard,SWITCHBOARD,OregonFaultCurrent,,faultCurrentReviews,panelDepth serviceCurrentDocumentation serviceCurrentMarking serviceCurrentModification
 service-width.json,IfcElectricDistributionBoard,DISTRIBUTIONBOARD,,,equipment spaces,panelDepth
 service-width.json,IfcSpace,USERDEFINED,,,equipment spaces,applianceWidth
 service-width.json,IfcUnitaryEquipment,AIRHANDLER,,,equipment spaces,applianceDepth

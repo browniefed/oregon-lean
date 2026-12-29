@@ -110,6 +110,9 @@ ADVICE = {
     "alarmCircuitMarking": "Have the disconnect marked in the required color and verify the wording against the cited provision.",
     "alarmCircuitLegibility": "Have a qualified installer correct the identification and check device integrity and legibility.",
     "alarmCircuitProtection": "Refer the protection scheme to the electrical designer for a compliant supply design.",
+    "serviceCurrentMarking": "Have the electrical designer verify the calculated value and provide a legible dated field marking.",
+    "serviceCurrentDocumentation": "Document the verified calculation and make it available to authorized project and operations staff.",
+    "serviceCurrentModification": "Have a qualified designer verify the revised fault current, check equipment ratings and update the marking.",
     "homeOutdoorSupport": "Provide a suitable foundation or pad. Verify grade clearance, support capacity and installation instructions.",
     "homeOutdoorAttachment": "Check the installed model and revision, then correct the support and fastening to match its installation instructions.",
     "hpwhInstructions": "Correct the drain installation against the instructions for the installed water heater.",
@@ -694,6 +697,9 @@ ISSUE = {
     "alarmCircuitMarking": "The disconnect color or wording failed inspection.",
     "alarmCircuitLegibility": "Identification damaged the device or obscured the manufacturer markings.",
     "alarmCircuitProtection": "The reviewed supply has an excluded protective arrangement.",
+    "serviceCurrentMarking": "The field marking is missing or failed the identification and date review.",
+    "serviceCurrentDocumentation": "The calculation is undocumented or unavailable to authorized personnel.",
+    "serviceCurrentModification": "The post-modification current, rating or marking review identified a deficiency.",
     "homeOutdoorSupport": "The inspected outdoor equipment lacks a supporting foundation or pad.",
     "homeOutdoorAttachment": "The inspected installation lacks the required support or fastening.",
     "hpwhInstructions": "The general condensate installation differs from the reviewed instructions.",
@@ -2096,6 +2102,9 @@ def explain(finding, item, sources, facts):
     elif "fireAlarm" in spec:
         result["why"] = finding["reason"]
         result.update(spec["fireAlarm"])
+    elif "faultCurrent" in spec:
+        result["why"] = finding["reason"]
+        result.update(spec["faultCurrent"])
     elif rule in ("homeOutdoorSupport", "homeOutdoorAttachment"):
         result["why"] = finding["reason"]
     elif rule in (

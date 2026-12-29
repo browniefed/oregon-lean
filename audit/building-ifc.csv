@@ -130,7 +130,7 @@ electrical,limitedLong,special.json,extra/tight-crawl-hatch.json,,,
 electrical,limitedShort,special.json,extra/tight-crawl-hatch.json,,,
 electrical,openPassage,passages.json,extra/deep-leaves.json,,,
 electrical,panelControls,electrical.json extra/balanced-door.json,extra/short-push-pad.json,,,
-electrical,panelDepth,dedicated.json extra/clear-control-side.json extra/high-duct.json extra/low-fire-clearance.json extra/tight-crawl-hatch.json fire-height.json openings.json panel.json service-width.json special.json,cleanout-height.json extra/blocked-panel-front.json extra/low-cleanout-height.json service.json,,extra/deep-leaves.json passages.json,extra/tight-crawl-hatch.json special.json
+electrical,panelDepth,dedicated.json extra/clear-control-side.json extra/high-duct.json extra/low-fire-clearance.json extra/tight-crawl-hatch.json fire-height.json openings.json panel.json service-width.json special.json,cleanout-height.json extra/blocked-panel-front.json extra/low-cleanout-height.json service.json,,extra/deep-leaves.json passages.json service-current.json,extra/tight-crawl-hatch.json special.json
 electrical,panelHeight,openings.json panel.json,extra/blocked-panel-front.json,,,
 electrical,panelLighting,electrical.json extra/balanced-door.json lighting.json,extra/short-push-pad.json,,,
 electrical,panelOpening,extra/deep-leaves.json openings.json passages.json,extra/blocked-panel-front.json,,,
@@ -144,6 +144,9 @@ electrical,receptacleHeight,receptacle-geometry.json receptacle26.json,receptacl
 electrical,receptacleHvac,receptacle26.json,receptacle26.json,,,
 electrical,receptacleOutdoor,receptacle-geometry.json receptacle26.json,receptacle-geometry.json receptacle26.json,,,
 electrical,replacementDepth,service.replacement.json,extra/shallow-replacement.json,,,
+electrical,serviceCurrentDocumentation,service-current.json,service-current.json,,,
+electrical,serviceCurrentMarking,service-current.json,service-current.json,,,
+electrical,serviceCurrentModification,service-current.json,service-current.json,,,
 elevator,elevatorAccess,extra/narrow-approach.json,elevator.json,,,
 elevator,elevatorDrains,extra/narrow-approach.json,elevator.json,,,
 elevator,elevatorPath,elevator.json,extra/narrow-approach.json,,,

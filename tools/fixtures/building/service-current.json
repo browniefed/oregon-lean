@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "sha256": "98254d57cc728cb74515c065d2bad377e31f22dbea7d04ac9efb698e07f26b93",
+  "coverageConfirmed": true,
+  "faultCurrentReviews": {
+    "0000000000000000000022": {
+      "edition": "2026 OESC",
+      "recordRef": "PRIVATE-SERVICE-22",
+      "source": "PRIVATE-INSPECTION",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true
+    },
+    "0000000000000000000041": {
+      "edition": "2026 OESC",
+      "recordRef": "PRIVATE-SERVICE-41",
+      "source": "PRIVATE-INSPECTION",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true
+    }
+  }
+}

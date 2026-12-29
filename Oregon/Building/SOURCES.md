@@ -406,3 +406,11 @@ supplies §760.41(B). The printed deletion removes the qualified-person
 access condition from this branch. Preserve the remaining marking and
 supply checks. Review classification and the separate §760.121 route
 against the controlling NEC and Oregon amendments.
+
+### Available fault current
+
+[Oregon Table 1-E, page 3](https://www.oregon.gov/bcd/codes-stand/Documents/26oesc-table1-E.pdf#page=3)
+provides §110.24(A) and (B) and the disposition of their exceptions.
+Review the referenced marking standard in NFPA 70 §110.21(B) independently.
+Verify service classification, utility information and any supervising
+electrician decision against the project record.

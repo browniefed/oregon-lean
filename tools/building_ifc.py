@@ -2951,6 +2951,37 @@ INSPECTION_PROFILES = {
             (),
         ),
     ],
+    "faultCurrent": [
+        (
+            (
+                "IfcElectricDistributionBoard",
+            ),
+            "OregonFaultCurrent",
+            (
+                "serviceCurrentMarking",
+                "serviceCurrentDocumentation",
+                "serviceCurrentModification",
+            ),
+            (
+                "Scope11024Confirmed",
+                "TemporaryService",
+                "UtilityValueUsed",
+                "FaultCurrentMarked",
+                "MarkingLegible",
+                "CalculationDateMarked",
+                "Marking11021BAttested",
+                "CalculationDocumented",
+                "CalculationAvailable",
+                "ModificationAffectsFaultCurrent",
+                "FaultCurrentReverified",
+                "RatingsSufficientAttested",
+                "MarkingReflectsCurrentValue",
+                "Exception11024BClaimed",
+            ),
+            (),
+            (),
+        ),
+    ],
     "outdoorSupport": [
         (
             ("IfcCondenser", "IfcUnitaryEquipment", "IfcChiller"),

@@ -723,6 +723,9 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | alarmCircuitMarking | 2026 OESC | Disconnect identification color and wording | determination |
 | alarmCircuitLegibility | 2026 OESC | Device condition and visibility of manufacturer markings | determination |
 | alarmCircuitProtection | 2026 OESC | Fire alarm supply protection review | determination |
+| serviceCurrentMarking | 2026 OESC | Service fault current marking and calculation date | determination |
+| serviceCurrentDocumentation | 2026 OESC | Availability of the service fault current calculation | determination |
+| serviceCurrentModification | 2026 OESC | Service equipment review after fault current changes | determination |
 | homeOutdoorSupport | 2023 ORSC | Support for independent outdoor ground-supported equipment | determination |
 | homeOutdoorAttachment | 2023 ORSC | Attachment required by the manufacturer | determination |
 | hpwhInstructions | 2025 OMSC | Heat pump water heater drain installation instructions | determination |

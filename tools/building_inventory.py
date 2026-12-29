@@ -753,10 +753,13 @@ def inventory(request):
                             else "Verify section scope and egress. OSSC installation checks require independent confirmation of the controlling provision."
                         ),
                     }
-                elif name == "BCD 26oesc-table1-E" and identifier == "760.41(B)":
+                elif name == "BCD 26oesc-table1-E" and identifier in (
+                    "110.24(A)", "110.24(B)", "760.41(B)"
+                ):
                     scope = "partial"
                     matches = [
-                        row for row in checks if row["rule"].startswith("alarmCircuit")
+                        row for row in checks
+                        if row["rule"].startswith(("alarmCircuit", "serviceCurrent"))
                         and row["provision"] == identifier
                     ]
                     topics[len(index)] = {

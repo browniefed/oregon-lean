@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 590 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 593 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and [IFC examples for each registered check](#ifc-examples-by-rule). | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -168,8 +168,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-112 stored models with 125 manifests and 120 generated models. Each of the
-590 rules reaches at least one `conditionMet` or `conditionFailed`
+113 stored models with 126 manifests and 120 generated models. Each of the
+593 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad`, `liftPowerOpening`, `accessAffected`,
 `accessElevatorRequired` and `osscAssemblyPrimary`. For these triggers,
@@ -4782,3 +4782,26 @@ unit, identification of the disconnect, condition of the protective
 device, legibility of manufacturer markings and the upstream protection
 scheme. Confirm the required wording privately. The model alone cannot
 establish those conditions or completeness of the actual load schedule.
+
+## Service equipment fault current
+
+[Oregon Table 1-E, page 3](https://www.oregon.gov/bcd/codes-stand/Documents/26oesc-table1-E.pdf#page=3)
+and the [Lean checks](FaultCurrent.lean) cover selected records under
+§110.24(A) and (B). Use the [switchboard IFC](../../tools/fixtures/building/service-current.ifc)
+and [manifest](../../tools/fixtures/building/service-current.json) as examples.
+Both boards lack geometry for the separate panel clearance check.
+
+Bind faultCurrentReviews by IfcElectricDistributionBoard GlobalId to a
+reviewed OregonFaultCurrent occurrence record. Scope11024Confirmed means
+a reviewer verified service equipment outside a dwelling unit. Record
+temporary service status, use of a utility value and whether a modification
+affects the available fault current. Temporary energization and utility
+labeling claims require review of the applicable exception. An assertion
+of the unadopted §110.24(B) exception cannot waive the modification check.
+
+The marking check covers presence, legibility, calculation date and a
+separate attestation under §110.21(B). Documentation and access to the
+calculation are distinct from the label. After a relevant modification
+verify the revised current, ratings at the line terminals and updated
+marking. Keep the calculation and equipment records private. This workflow
+checks attestations and leaves the engineering analysis with the designer.
