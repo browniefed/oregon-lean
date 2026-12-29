@@ -1,7 +1,9 @@
 """Oregon vault and designated battery room door branches."""
 
+import hashlib
 import importlib.util
 import json
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -117,3 +119,46 @@ class RoomDoors(unittest.TestCase):
             self.assertEqual(
                 statuses.get("electricalLocks"), MET if name == "vault" else None
             )
+
+    @unittest.skipUnless(
+        importlib.util.find_spec("ifcopenshell"), "optional IFC dependency"
+    )
+    def test_leaf_inventory(self):
+        manifest = json.loads(MODEL.with_suffix(".vault.json").read_text())
+        original = MODEL.read_text().replace("IFCINTEGER(89000)", "IFCINTEGER(90000)")
+        typed = original.replace(
+            "ENDSEC;\nEND-ISO",
+            (
+                "#990=IFCDOORTYPE('0000000000000000000990',$,'Pair',$,$,$,$,$,$,.DOOR.,.DOUBLE_DOOR_SINGLE_SWING.,.F.,$);\n"
+                "#901=IFCRELDEFINESBYTYPE('0000000000000000000901',$,$,$,(#50),#990);\nENDSEC;\nEND-ISO"
+            ),
+        )
+        double = original.replace(".SINGLE_SWING_LEFT.", ".DOUBLE_DOOR_SINGLE_SWING.")
+        self.assertIn("#901=IFCRELDEFINESBYTYPE", typed)
+        pair = double.replace(
+            "#71=IFC",
+            "#902=IFCPROPERTYSINGLEVALUE('EgressMilliDegrees.D2',$,IFCINTEGER(89000),$);\n#71=IFC",
+        ).replace("(#71)", "(#71,#902)")
+        cases = [
+            (double, MISSING, REVIEW),
+            (typed, MISSING, REVIEW),
+            (typed.replace(".SINGLE_SWING_LEFT.", "$"), MISSING, REVIEW),
+            (pair, FAIL, REVIEW),
+            (pair.replace("89000", "90000"), MET, REVIEW),
+        ]
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / MODEL.name
+            for src, travel, hardware in cases:
+                path.write_text(src)
+                facts, _ = extract(
+                    path,
+                    {
+                        **manifest,
+                        "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+                    },
+                )
+                result = query({"action": "building", "facts": facts})
+                rows = {r["rule"]: r["status"] for r in result["findings"]}
+                self.assertEqual(rows["personnelOpening"], travel)
+                self.assertEqual(rows["personnelHardware"], hardware)
+                self.assertEqual(rows["electricalLocks"], MET)

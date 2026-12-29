@@ -3740,6 +3740,14 @@ def alarm_circuit(device, entry, trace):
     require(len(groups) == 1, "identify one branch circuit")
     circuit = groups[0]
     require(
+        not circuit.IsDecomposedBy and not circuit.IsNestedBy
+        and not any(
+            rel.RelatingObject.is_a("IfcDistributionCircuit")
+            for rel in (*circuit.Decomposes, *circuit.Nests)
+        ),
+        "review nested or aggregated circuits separately",
+    )
+    require(
         circuit.PredefinedType == "ELECTRICAL" and circuit.GlobalId == entry["circuit"],
         "reconcile the electrical circuit identifier",
     )
@@ -7860,6 +7868,27 @@ def equipment_reviews(entries, products, boxes, confirmed):
     return facts, details
 
 
+def door_leaf_count(door):
+    """Reconcile the opening with its type before accepting a leaf schedule."""
+    if len(door.IsTypedBy) > 1:
+        return 0
+    operations = {door.OperationType}
+    for rel in door.IsTypedBy:
+        kind = rel.RelatingType
+        if not (kind.is_a("IfcDoorType") or kind.is_a("IfcDoorStyle")):
+            return 0
+        operations.add(kind.OperationType)
+    operations -= {None, "NOTDEFINED"}
+    if len(operations) != 1:
+        return 0
+    operation = operations.pop()
+    if operation.startswith("DOUBLE_DOOR_"):
+        return 2
+    if operation in ("SINGLE_SWING_LEFT", "SINGLE_SWING_RIGHT", "DOUBLE_SWING_LEFT", "DOUBLE_SWING_RIGHT"):
+        return 1
+    return 0
+
+
 def exit_records(angles, entries, products, details, confirmed):
     facts = []
     for angle in angles:
@@ -7918,7 +7947,7 @@ def exit_records(angles, entries, products, details, confirmed):
                 }
             )
             if (
-                "DOUBLE_DOOR" in str(door.OperationType)
+                door_leaf_count(door) != 1
                 or len(details[key].get("leaves", {})) > 1
             ):
                 device["singleLeaf"] = False
@@ -8093,6 +8122,11 @@ def opening_facts(entries, products, boxes, scale, context, confirmed, items):
                     "millidegrees": prop.NominalValue.wrappedValue,
                 }
             detail["leaves"] = angles
+            if not panel:
+                require(
+                    door_leaf_count(obj) == len(angles),
+                    "reconcile all leaf measurements with the door and its operation type",
+                )
             require(
                 a.get("travelConfirmed") is True,
                 "verify all leaves, installed stops, direction and swing clearance",

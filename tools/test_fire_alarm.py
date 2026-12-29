@@ -130,6 +130,14 @@ class FireAlarmCircuit(unittest.TestCase):
             for old, new in [
                 (".CIRCUITBREAKER.", ".RESIDUALCURRENTCIRCUITBREAKER."),
                 (".ALARMPANEL.", ".THERMOSTAT."),
+                (
+                    "ENDSEC;\nEND-ISO",
+                    "#100=IFCRELAGGREGATES('0000000000000000000100',$,$,$,#24,(#43));\nENDSEC;\nEND-ISO",
+                ),
+                (
+                    "ENDSEC;\nEND-ISO",
+                    "#100=IFCRELNESTS('0000000000000000000100',$,$,$,#24,(#43));\nENDSEC;\nEND-ISO",
+                ),
                 (".ELECTRICAL.", ".DATA."),
                 ("(#22,#23),$,#24", "(#22),$,#24"),
                 ("(#40,#41,#42),$,#43", "(#22,#40,#41,#42),$,#43"),
