@@ -283,6 +283,145 @@ class AccessibleShower(unittest.TestCase):
                 next(iter(row["adjustments"].values()))["target"], expected
             )
 
+    def test_seat_edges(self):
+        cases = []
+        for basis, height, entry, rear, front, gap, arm, end in [
+            (
+                "SI",
+                (430000, 485000),
+                75000,
+                64000,
+                (380000, 405000),
+                38000,
+                (355000, 380000),
+                (560000, 585000),
+            ),
+            (
+                "US",
+                (431800, 482600),
+                76200,
+                63500,
+                (381000, 406400),
+                38100,
+                (355600, 381000),
+                (558800, 584200),
+            ),
+        ]:
+            main = {"seatRearUm": (0, rear), "seatFrontUm": front}
+            for rule, fields, spans in [
+                ("SeatHeight", {}, {"seatHeightUm": height}),
+                (
+                    "SeatPosition",
+                    {"seatWallCorrect": True, "seatOriginCorrect": True},
+                    {"seatEntryGapUm": (0, entry)},
+                ),
+                (
+                    "SeatRectangle",
+                    {"seatShape": "rectangle"},
+                    {**main, "seatSideUm": (0, gap)},
+                ),
+                (
+                    "SeatLShape",
+                    {"seatShape": "L"},
+                    {
+                        **main,
+                        "returnRearUm": (0, gap),
+                        "returnFrontUm": arm,
+                        "returnEndUm": end,
+                    },
+                ),
+            ]:
+                data = {k: read(v[1]) for k, v in spans.items()}
+                for key, (lo, hi) in spans.items():
+                    for edge, sign in ((lo, -1), (hi, 1)):
+                        if not edge:
+                            continue
+                        for delta, error, expected in [
+                            (0, 0, MET),
+                            (sign, 0, FAIL),
+                            (0, 1, REVIEW),
+                            (-sign, 1, MET),
+                        ]:
+                            survey = {**fields, **data, key: read(edge + delta, error)}
+                            cases.append(
+                                (
+                                    fact(
+                                        rule, ROLL, basis, seatType="folding", **survey
+                                    ),
+                                    expected,
+                                )
+                            )
+        self.check_cases(cases)
+
+    def test_seat_evidence(self):
+        strength = {
+            "seatLoadBasisConfirmed": True,
+            "seatVerticalStressWithinLimit": True,
+            "seatHorizontalStressWithinLimit": True,
+        }
+        cases = [
+            (
+                fact("SeatStrength", seatType="fixed", **{**strength, field: value}),
+                expected,
+            )
+            for field in strength
+            for value, expected in [
+                (None, MISSING),
+                (True, MET),
+                (False, MISSING if field == "seatLoadBasisConfirmed" else FAIL),
+            ]
+        ]
+        for kind in (TRANSFER, ROLL, ALT):
+            for rule in (
+                "SeatHeight",
+                "SeatPosition",
+                "SeatRectangle",
+                "SeatLShape",
+                "SeatStrength",
+            ):
+                cases.extend(
+                    [
+                        (fact(rule, kind), MISSING),
+                        (fact(rule, kind, seatType="none"), OUT),
+                        (fact(rule, kind, seatType="unknown"), REVIEW),
+                    ]
+                )
+            for wall, expected in [(True, MET), (False, FAIL), (None, MISSING)]:
+                cases.append(
+                    (
+                        fact(
+                            "SeatPosition",
+                            kind,
+                            seatType="folding",
+                            seatOriginCorrect=True,
+                            seatWallCorrect=wall,
+                            seatEntryGapUm=read(0),
+                        ),
+                        MET if kind == TRANSFER else expected,
+                    )
+                )
+        cases.extend(
+            [
+                (fact("SeatRectangle", seatType="fixed", seatShape="L"), OUT),
+                (fact("SeatLShape", seatType="fixed", seatShape="rectangle"), OUT),
+                (fact("SeatLShape", seatType="fixed", seatShape="other"), REVIEW),
+            ]
+        )
+        self.check_cases(cases)
+
+    def test_seat_correction(self):
+        request = {
+            "facts": [
+                fact("SeatHeight", seatType="fixed", seatHeightUm=read(420000, 1000))
+            ]
+        }
+        report = query({**request, "action": "buildingReport"})["findings"][0]
+        notice = query({**request, "action": "buildingNotice"})["findings"][0]
+        self.assertEqual(report["status"], FAIL)
+        self.assertEqual(report["adjustments"]["seatHeightUm"]["target"], "431 mm")
+        self.assertNotIn("adjustments", notice)
+        self.assertNotIn("PRIVATE", json.dumps([notice, report]))
+
     def test_control_locations(self):
         cases = []
         for basis, bottom, top, center, seat in (

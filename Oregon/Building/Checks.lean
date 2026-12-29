@@ -133,6 +133,7 @@ inductive Rule where
   | adaRollInSize | adaRollInEntry | adaRollInClearance
   | adaAlternateSize | adaAlternateEntry | adaShowerBars
   | adaTransferControls | adaRollInControls | adaAlternateControls
+  | adaSeatHeight | adaSeatPosition | adaSeatRectangle | adaSeatLShape | adaSeatStrength
   | adaShowerSeat | adaShowerOperation | adaShowerSpray
   | adaShowerWater | adaShowerThreshold | adaShowerEnclosure
   | adaUrinalHeight | adaUrinalDepth | adaUrinalFloor | adaUrinalControls
@@ -1058,6 +1059,21 @@ def spec : Rule → Spec
   | .adaShowerBars => ⟨"2010 ADA", "608.3",
     "Inspected shower grab bars and layout",
     "Review type-specific layout and section 609 in the field.", "determination", 1, false⟩
+  | .adaSeatHeight => ⟨"2010 ADA", "610.3",
+    "Shower seat top above finished bathroom floor",
+    "Confirm the floor datum and applicable unit basis.", "determination", 1, false⟩
+  | .adaSeatPosition => ⟨"2010 ADA", "610.3",
+    "Shower seat wall and reach to entry",
+    "Check the start wall and mounting orientation for the layout.", "determination", 1, false⟩
+  | .adaSeatRectangle => ⟨"2010 ADA", "610.3.1",
+    "Rectangular shower seat edge offsets",
+    "Verify the supporting and adjacent finished wall faces.", "determination", 1, false⟩
+  | .adaSeatLShape => ⟨"2010 ADA", "610.3.2",
+    "L-shaped shower seat edge offsets",
+    "Confirm the return orientation and separate wall datums.", "determination", 1, false⟩
+  | .adaSeatStrength => ⟨"2010 ADA", "610.4",
+    "Shower seat assembly stress verification",
+    "Obtain a qualified assessment for the complete load path in both directions.", "determination", 1, false⟩
   | .adaShowerSeat => ⟨"2010 ADA", "608.4",
     "Shower seat presence, type and inspection",
     "Apply the folding requirement in 610.3 to every provided roll-in seat. Verify exceptions and installation separately.", "determination", 1, false⟩
@@ -2969,6 +2985,11 @@ def Rule.accessibleShowerKind : Rule → Option AccessibleShower.Check
   | .adaAlternateSize => some .alternateSize
   | .adaAlternateEntry => some .alternateEntry
   | .adaShowerBars => some .showerBars
+  | .adaSeatHeight => some .seatHeight
+  | .adaSeatPosition => some .seatPosition
+  | .adaSeatRectangle => some .seatRectangle
+  | .adaSeatLShape => some .seatLShape
+  | .adaSeatStrength => some .seatStrength
   | .adaShowerSeat => some .showerSeat
   | .adaShowerOperation => some .showerOperation
   | .adaTransferControls => some .transferControls

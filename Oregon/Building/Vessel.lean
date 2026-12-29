@@ -30,6 +30,7 @@ structure Record where
   volumeMilliFt3 : Option Reading := none
   operatingMilliPsig : Option Reading := none
   reliefDevice : Option Bool := none
+  reliefValve : Option Bool := none
   asmeApproved : Option Bool := none
   maximumSettingMilliPsig : Option Reading := none
   publicAssembly : Option Bool := none
@@ -100,6 +101,11 @@ def evaluate (k : Check) (r : Record) : Option Finding := do
     | .farmTank => "airTank"
     | _ => "pressureVessel"
   if equipment != expected then return .review "Reconcile the equipment classification with the claim."
+  -- A known subsection (2) determination follows the vessel across overlapping claims.
+  if equipment == "pressureVessel" && r.boardAction == some true then
+    return .review "Review the board's inspection determination under subsection (2)."
+  if r.reliefDevice == some false && (r.reliefValve == some true || r.reliefApproved == some true) then
+    return .review "Reconcile the relief equipment evidence with the reported absence of a device."
   match k with
   | .instantaneous =>
     assess "The reviewed unit is an on-demand domestic heater without storage."
@@ -112,10 +118,10 @@ def evaluate (k : Check) (r : Record) : Option Finding := do
     checkLimits k r
   | .small | .assembly =>
     if k == .assembly then
-      if ← r.boardAction then return .review "Review the board's inspection determination under subsection (2)."
+      guard (r.boardAction == some false)
       if !(← r.publicAssembly) then return .failed "The claimed public assembly location is absent."
     let conditions ← assess "Vessel prerequisites confirmed."
-      [(r.reliefDevice,"relief valve"),(r.asmeApproved,"adopted ASME approval")]
+      [(r.reliefValve,"relief valve"),(r.asmeApproved,"adopted ASME approval")]
     if conditions.value != some 1 then return conditions
     checkLimits k r
   | .lowPressure =>

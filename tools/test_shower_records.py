@@ -28,7 +28,13 @@ LAYOUT_RULES = {
         "adaAlternateEntry",
     },
 }
+LAYOUT_RULES["transfer"].add("adaSeatRectangle")
+LAYOUT_RULES["standardRollIn"].add("adaSeatLShape")
+LAYOUT_RULES["alternateRollIn"].add("adaSeatRectangle")
 COMMON = {
+    "adaSeatPosition",
+    "adaSeatHeight",
+    "adaSeatStrength",
     "adaShowerBars",
     "adaShowerSeat",
     "adaShowerOperation",

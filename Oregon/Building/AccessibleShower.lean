@@ -1,6 +1,6 @@
 import Oregon.Building.Measurement
 
-/-! DOJ 2010 ADA §§608.2–608.8, PDF 178–185. Ordinary arrangements only.
+/-! DOJ 2010 ADA §§608.2–608.8 and 610.3–610.4, PDF 178–188. Ordinary arrangements only.
     "Across" runs parallel to the open face, "inward" perpendicular to it.
     Lengths are µm and outlet temperatures are thousandths of °F (US) or °C (SI).
     The elected basis uses the published figures independently. -/
@@ -14,6 +14,7 @@ inductive Check where
   | rollInSize | rollInEntry | rollInClearance
   | alternateSize | alternateEntry
   | transferControls | rollInControls | alternateControls
+  | seatHeight | seatPosition | seatRectangle | seatLShape | seatStrength
   | showerBars | showerSeat | showerOperation
   | showerSpray | showerWater | showerThreshold | showerEnclosure
   deriving DecidableEq
@@ -33,6 +34,20 @@ structure Record where
   bars609 : Option Bool := none
   barLayoutVerified : Option Bool := none
   mobilityGuestRoom : Option Bool := none
+  seatShape : Option String := none
+  seatWallCorrect : Option Bool := none
+  seatOriginCorrect : Option Bool := none
+  seatLoadBasisConfirmed : Option Bool := none
+  seatVerticalStressWithinLimit : Option Bool := none
+  seatHorizontalStressWithinLimit : Option Bool := none
+  seatHeightUm : Option Reading := none
+  seatEntryGapUm : Option Reading := none
+  seatRearUm : Option Reading := none
+  seatFrontUm : Option Reading := none
+  seatSideUm : Option Reading := none
+  returnRearUm : Option Reading := none
+  returnFrontUm : Option Reading := none
+  returnEndUm : Option Reading := none
   seat610 : Option Bool := none
   controls3094 : Option Bool := none
   controlsSurveyed : Option Bool := none
@@ -89,6 +104,14 @@ def dimensionName : String → String
   | "controlOffsetUm" => "the farthest horizontal reach"
   | "hoseUm" => "shower hose length"
   | "waterMilliDegrees" => "outlet temperature"
+  | "seatHeightUm" => "seat top height"
+  | "seatEntryGapUm" => "seat end gap at the entry"
+  | "seatRearUm" => "main rear edge offset"
+  | "seatFrontUm" => "main front edge offset"
+  | "seatSideUm" => "side gap to the adjacent wall"
+  | "returnRearUm" => "return rear edge offset"
+  | "returnFrontUm" => "return front edge offset"
+  | "returnEndUm" => "return end offset"
   | "thresholdUm" => "threshold height"
   | _ => "the selected dimension"
 
@@ -158,6 +181,27 @@ def evidence (k : Check) (r : Record) (kind : String) (us : Bool) : Option Evide
     if kind != "transfer" && seat != "folding" then
       return { inspections := [("folding seat in a roll-in shower", false)] }
     return { inspections := [("seat installation", ← r.seat610)] }
+  | .seatHeight =>
+    return { ranges := [("seatHeightUm", ⟨← r.seatHeightUm, "um", d 17 430, some (d 19 485)⟩)] }
+  | .seatPosition =>
+    let wall ← if kind == "transfer" then pure true else r.seatWallCorrect
+    return { ranges := [("seatEntryGapUm", ⟨← r.seatEntryGapUm, "um", 0, some (d 3 75)⟩)],
+             inspections := [("mounting wall", wall), ("starting wall", ← r.seatOriginCorrect)] }
+  | .seatRectangle | .seatLShape =>
+    let main : List (String × Range) :=
+      [("seatRearUm", ⟨← r.seatRearUm, "um", 0, some (if us then 63500 else 64000)⟩),
+       ("seatFrontUm", ⟨← r.seatFrontUm, "um", d 15 380, some (d 16 405)⟩)]
+    let gap := if us then 38100 else 38000
+    if k == .seatRectangle then
+      return { ranges := main ++ [("seatSideUm", ⟨← r.seatSideUm, "um", 0, some gap⟩)] }
+    return { ranges := main ++
+      [("returnRearUm", ⟨← r.returnRearUm, "um", 0, some gap⟩),
+       ("returnFrontUm", ⟨← r.returnFrontUm, "um", d 14 355, some (d 15 380)⟩),
+       ("returnEndUm", ⟨← r.returnEndUm, "um", d 22 560, some (d 23 585)⟩)] }
+  | .seatStrength =>
+    guard (← r.seatLoadBasisConfirmed)
+    return { inspections := [("vertical load stress", ← r.seatVerticalStressWithinLimit),
+                             ("horizontal load stress", ← r.seatHorizontalStressWithinLimit)] }
   | .showerOperation =>
     return { inspections := [("operation of controls and fittings", ← r.controls3094)] }
   | .transferControls | .rollInControls | .alternateControls =>
@@ -233,6 +277,15 @@ def evaluate (k : Check) (r : Record) : Option Finding := do
   if !["US", "SI"].contains units then return .review "Select the published unit basis."
   if k == .rollInClearance then
     if ← r.lavatoryOverlap then return .review "Verify any lavatory overlap and the surrounding layout."
+  if [.seatHeight, .seatPosition, .seatRectangle, .seatLShape, .seatStrength].contains k then
+    let seat ← r.seatType
+    if seat == "none" then return .outside "No installed seat to assess. Verify seat presence separately."
+    if !["folding", "fixed"].contains seat then return .review "Confirm the installed seat type."
+    if k == .seatRectangle || k == .seatLShape then
+      let shape ← r.seatShape
+      if !["rectangle", "L"].contains shape then return .review "Confirm the seat shape."
+      if (k == .seatRectangle) != (shape == "rectangle") then
+        return .outside "Use the dimension check for the installed shape."
   if k == .showerSeat then
     let seat ← r.seatType
     if !["none", "folding", "fixed"].contains seat then return .review "Confirm the seat type."

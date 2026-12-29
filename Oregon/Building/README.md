@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 580 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 585 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and [IFC examples for each registered check](#ifc-examples-by-rule). | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -169,7 +169,7 @@ rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
 111 stored models with 122 manifests and 120 generated models. Each of the
-580 rules reaches at least one `conditionMet` or `conditionFailed`
+585 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad`, `liftPowerOpening`, `accessAffected`,
 `accessElevatorRequired` and `osscAssemblyPrimary`. For these triggers,
@@ -1012,6 +1012,24 @@ For roll-in showers, guest room scope determines whether a seat is required.
 A provided seat must fold even when optional under §608.4. A transfer seat
 may be fixed or folding. For a verified optional unseated roll-in, the
 enclosure check still screens access to the controls and spray unit.
+
+For the [seat checks under §§610.3–610.4](https://www.ada.gov/assets/pdfs/2010-design-standards.pdf#page=187),
+record the installed seat type. Seat absence goes to the separate presence
+check. Measure SeatHeightUm from the finished bathroom floor. Measure
+SeatEntryGapUm at the entry end. SeatOriginCorrect confirms the starting
+wall (adjacent side for alternate roll-in, back for the other layouts).
+SeatWallCorrect confirms mounting on the side next to the controls for
+standard roll-in or on the front opposite the back for alternate roll-in.
+
+Set SeatShape to `rectangle` or `L`. Measure SeatRearUm and SeatFrontUm
+from the main mounting wall. Measure SeatSideUm for a rectangle, or
+ReturnRearUm and ReturnFrontUm for the L, from the adjacent wall.
+Measure ReturnEndUm from the main mounting wall. Pair each reading with
+its Error. SeatLoadBasisConfirmed requires a documented stress evaluation
+at every critical point on the seat, fixings, mounting and structure under
+the elected load (250 lbf US or 1112 N SI). Report both directions with
+SeatVerticalStressWithinLimit and SeatHorizontalStressWithinLimit.
+These are inspection records. The evaluator does no structural analysis.
 
 Seat type, mobility guest room scope, bar layout, §§609 and 610 installation,
 §309.4 operation, spray modes, shutoff, threshold profile, §303 transitions
@@ -4536,7 +4554,12 @@ The alarm, separation and opening flags require documented inspections.
 
 For the ORSC11 energy option, attach one OregonR3Measure record to each
 dwelling, matched to its private reference. Select one qualifying measure
-per unit. Rating inputs use thousandths, including AFUE as a fraction.
+per unit. Confirm even a record documenting no selection. See
+[SAM pages 2–3](https://www.oregon.gov/bcd/codes-stand/Documents/sam-26-02-r3expansion.pdf#page=2)
+for applicability and [ORSC Table N1102.3(2), footnote a](https://www.oregon.gov/bcd/codes-stand/Documents/26orsc-ch11.pdf#page=3)
+for the combustion air condition. A documented load or possibly positive
+shared area conflicts with a claim that no shared loads apply.
+Rating inputs use thousandths, including AFUE as a fraction.
 The reported dwelling ordinal follows sorted GlobalId order in the private
 trace. A missing energy record leaves the count usable. The standard OSSC13
 path requires separate review. StructuralPath selects ORSC or engineered.
@@ -4684,7 +4707,10 @@ The [example](../../tools/fixtures/building/vessel.json) binds vesselReviews
 to OregonVessel inspection records on IfcTank and IfcBoiler. Select individual
 claims under checks and confirm the equipment classification, supporting
 records and complete inventory. A model class alone cannot establish a
-statutory equipment category.
+statutory equipment category. Both occurrence and type classifications
+constrain the claim. Use a WATER boiler for on-demand units. Explicit
+STORAGE tanks may support only the domestic storage route. Reconcile
+other tank classifications with the selected route before proceeding.
 
 * Use domesticHeater for the domestic rating and on-demand branches.
   Document the maximum relevant design values. Capacity uses thousandths
@@ -4696,7 +4722,9 @@ statutory equipment category.
   working pressure. Pair every reading with an absolute error in the same
   units. The low-pressure route models one relief device and requires a
   strict operating bound. A setting may equal the smaller applicable ceiling.
-  A board determination under subsection (2) requires separate review.
+  Supply ReliefValve for (1)(g) and (h). ReliefDevice alone only addresses
+  the device type for (3)(d). Known board action under subsection (2)
+  sends overlapping pressure vessel claims to review.
 * Use boiler or airTank for the farm routes. Document exclusive agricultural
   use, farm location and, for a boiler, greenhouse service and operating
   pressure. The boiler limit includes equality.

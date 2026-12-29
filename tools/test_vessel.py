@@ -1,9 +1,16 @@
 """Claim-specific ORS 480.525 boundaries with public exports."""
 
+import hashlib
+import importlib.util
 import json
+import tempfile
 import unittest
+from pathlib import Path
 
+from building_ifc import extract
 from law import query
+
+MODEL = Path(__file__).parent / "fixtures/building/vessel.ifc"
 
 
 def reading(value, error=0):
@@ -72,6 +79,9 @@ class Exemptions(unittest.TestCase):
             ),
             ({"reliefSetMilliPsig": None}, MISSING),
             ({"reliefDevice": False}, FAIL),
+            ({"reliefValve": False}, MET),
+            ({"reliefDevice": False, "reliefValve": True}, REVIEW),
+            ({"publicAssembly": True, "boardAction": True}, REVIEW),
             ({"singleDevice": False}, REVIEW),
             ({"claimConfirmed": None}, MISSING),
             ({"claimConfirmed": False}, OUT),
@@ -87,6 +97,7 @@ class Exemptions(unittest.TestCase):
             "inputBtuH": reading(200000),
         }
         check("Storage", "domesticHeater", MET, **heater)
+        check("Storage", "domesticHeater", REVIEW, reliefDevice=False, **heater)
         for key in (
             "capacityMilliGal",
             "maxTempMilliF",
@@ -97,7 +108,7 @@ class Exemptions(unittest.TestCase):
                 "Storage",
                 "domesticHeater",
                 FAIL,
-                **{**heater, key: reading(heater[key]["value"] + 1)}
+                **{**heater, key: reading(heater[key]["value"] + 1)},
             )
             check("Storage", "domesticHeater", MISSING, **{**heater, key: None})
         check("Storage", "PRIVATE-CLASS", REVIEW, **heater)
@@ -107,7 +118,7 @@ class Exemptions(unittest.TestCase):
             "volumeMilliFt3": reading(1501),
             "operatingMilliPsig": reading(150000),
             "maximumSettingMilliPsig": reading(150000),
-            "reliefDevice": True,
+            "reliefValve": True,
             "asmeApproved": True,
         }
         check("Small", "pressureVessel", MET, **small)
@@ -117,15 +128,25 @@ class Exemptions(unittest.TestCase):
             FAIL,
             publicAssembly=True,
             boardAction=False,
-            **small
+            **small,
         )
+        assembly = {
+            **small,
+            "volumeMilliFt3": reading(1500),
+            "publicAssembly": True,
+            "boardAction": False,
+        }
+        for rule in ("Small", "Assembly"):
+            for change, status in [
+                ({}, MET),
+                ({"boardAction": True}, REVIEW),
+                ({"reliefDevice": True, "reliefValve": None}, MISSING),
+                ({"reliefDevice": True, "reliefValve": False}, FAIL),
+                ({"reliefDevice": False}, REVIEW),
+            ]:
+                check(rule, "pressureVessel", status, **{**assembly, **change})
         check(
-            "Assembly",
-            "pressureVessel",
-            REVIEW,
-            publicAssembly=True,
-            boardAction=True,
-            **small
+            "Assembly", "pressureVessel", MISSING, **{**assembly, "boardAction": None}
         )
         farm = {"farm": True, "solelyAgricultural": True}
         check("FarmTank", "airTank", MET, **farm)
@@ -135,7 +156,7 @@ class Exemptions(unittest.TestCase):
             MET,
             greenhouse=False,
             operatingMilliPsig=reading(15000),
-            **farm
+            **farm,
         )
         check("FarmBoiler", "boiler", FAIL, greenhouse=True, **farm)
         for action in ("buildingNotice", "buildingReport"):
@@ -156,3 +177,60 @@ class Exemptions(unittest.TestCase):
         for row in result["locators"]:
             self.assertEqual(row["scope"], "partial")
             self.assertIn("ors480.html", result["sources"][row["source"]])
+
+
+@unittest.skipUnless(
+    importlib.util.find_spec("ifcopenshell"), "optional IFC dependency"
+)
+class VesselRecords(unittest.TestCase):
+    def setUp(self):
+        self.manifest = json.loads(MODEL.with_suffix(".json").read_text())
+
+    def modified(self, replacements):
+        lines = MODEL.read_text().splitlines(keepends=True)
+        for number, changes in replacements.items():
+            index = next(
+                i for i, line in enumerate(lines) if line.startswith(f"#{number}=")
+            )
+            for old, new in changes:
+                self.assertIn(old, lines[index])
+                lines[index] = lines[index].replace(old, new)
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / MODEL.name
+            path.write_text("".join(lines))
+            digest = hashlib.sha256(path.read_bytes()).hexdigest()
+            return extract(path, {**self.manifest, "sha256": digest})
+
+    def test_claims(self):
+        facts, _ = extract(MODEL, self.manifest)
+        rows = query({"action": "buildingReport", "facts": facts})["findings"]
+        self.assertEqual([r["status"] for r in rows], [MET] * 7 + [FAIL] * 7)
+        self.assertNotIn("PRIVATE", json.dumps(rows))
+
+    def test_overlapping_claims(self):
+        for changes, status in [
+            ({53: [(".F.", ".T.")]}, REVIEW),
+            ({51: [("ReliefValve", "ReliefDevice")]}, MISSING),
+        ]:
+            facts, _ = self.modified(changes)
+            claims = [f for f in facts if f["subject"] == f"{47:022}"]
+            rows = query({"action": "buildingReport", "facts": claims})["findings"]
+            self.assertEqual([r["status"] for r in rows], [status, status])
+
+    def test_storage_classification(self):
+        storage = [(".NOTDEFINED.", ".STORAGE.")]
+        facts, trace = self.modified(
+            {
+                22: storage,
+                39: [("IFCBOILER", "IFCTANK"), (".WATER.", ".STORAGE.")],
+                47: storage,
+                82: storage,
+            }
+        )
+        for number in (39, 47, 82):
+            self.assertIn("problem", trace["vesselReviews"][f"{number:022}"])
+        rows = query({"action": "buildingReport", "facts": facts})["findings"]
+        self.assertEqual(
+            [r["status"] for r in rows],
+            [MET, MISSING, MISSING, MISSING, MET, MET, MISSING] + [FAIL] * 7,
+        )

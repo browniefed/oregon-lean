@@ -152,6 +152,75 @@ class Expansion(unittest.TestCase):
                 self.assertIn("adjustments", rows[7])
                 self.assertNotIn("comparison", rows[5])
 
+    def test_contradictory_evidence(self):
+        engineered = {"structuralPath": "engineered", "sharedLoadsApply": False}
+        area, load = reading(9290304000000), reading(30000)
+        cases = [
+            (fact("r3SharedLoad", **engineered), OUT),
+            (fact("r3SharedLoad", sharedAreaUm2=reading(0), **engineered), OUT),
+            (
+                fact(
+                    "r3SharedLoad",
+                    sharedAreaUm2=area,
+                    sharedMilliPsf=load,
+                    **engineered
+                ),
+                REVIEW,
+            ),
+            (fact("r3SharedLoad", sharedAreaUm2=area, **engineered), REVIEW),
+            (fact("r3SharedLoad", sharedAreaUm2=reading(0, 1), **engineered), REVIEW),
+            (fact("r3SharedLoad", sharedMilliPsf=reading(40000), **engineered), REVIEW),
+            (
+                fact(
+                    "r3SharedLoad",
+                    structuralPath="engineered",
+                    sharedLoadsApply=True,
+                    sharedAreaUm2=area,
+                    sharedMilliPsf=load,
+                ),
+                FAIL,
+            ),
+            (fact("r3SameLot", otherBuildingOnLot=False), OUT),
+            (
+                fact("r3SameLot", otherBuildingOnLot=False, sameBuildingAnalysis=True),
+                REVIEW,
+            ),
+            (
+                fact(
+                    "r3SameLot", otherBuildingOnLot=False, lotSeparationAddressed=True
+                ),
+                REVIEW,
+            ),
+            (fact("r3Conversion", conversion=False), OUT),
+            (
+                fact("r3Conversion", conversion=False, chapter34Prescriptive=True),
+                REVIEW,
+            ),
+        ]
+        for changes, status in [
+            ({}, FAIL),
+            ({"recordConfirmed": False}, MISSING),
+            ({"inventoryConfirmed": False}, MISSING),
+            ({"recordConfirmed": None, "inventoryConfirmed": None}, MISSING),
+            ({"prescriptive": None, "selected": False}, FAIL),
+        ]:
+            unit = dwelling("none", "PRIVATE")
+            unit["equipment"].update(changes)
+            cases.append(
+                (
+                    fact(
+                        "r3EnergyMeasure",
+                        energyPath="ORSC11",
+                        units=[unit],
+                        unitCount=1,
+                    ),
+                    status,
+                )
+            )
+        rows = query({"action": "buildingReport", "facts": [f for f, _ in cases]})
+        self.assertNotIn("PRIVATE", json.dumps(rows))
+        self.assertEqual([r["status"] for r in rows["findings"]], [s for _, s in cases])
+
     def test_decision_links(self):
         result = query({"action": "buildingInventory", "prefix": "SAM 26-02 "})
         by_rule = {name: r for r in result["locators"] for name in r["rules"]}

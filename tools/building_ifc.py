@@ -2897,6 +2897,7 @@ INSPECTION_PROFILES = {
                 "OnDemand",
                 "NoStorage",
                 "ReliefDevice",
+                "ReliefValve",
                 "AsmeApproved",
                 "PublicAssembly",
                 "BoardAction",
@@ -2979,6 +2980,11 @@ INSPECTION_PROFILES = {
                 "adaAlternateSize",
                 "adaAlternateEntry",
                 "adaShowerBars",
+                "adaSeatHeight",
+                "adaSeatPosition",
+                "adaSeatRectangle",
+                "adaSeatLShape",
+                "adaSeatStrength",
                 "adaShowerSeat",
                 "adaShowerOperation",
                 "adaTransferControls",
@@ -3001,6 +3007,11 @@ INSPECTION_PROFILES = {
                 "Bars609",
                 "BarLayoutVerified",
                 "MobilityGuestRoom",
+                "SeatWallCorrect",
+                "SeatOriginCorrect",
+                "SeatLoadBasisConfirmed",
+                "SeatVerticalStressWithinLimit",
+                "SeatHorizontalStressWithinLimit",
                 "Seat610",
                 "Controls3094",
                 "ControlsSurveyed",
@@ -3017,6 +3028,7 @@ INSPECTION_PROFILES = {
             (
                 "UnitBasis",
                 "ShowerType",
+                "SeatShape",
                 "SeatType",
                 "ThresholdProfile",
                 "ControlWall",
@@ -3027,6 +3039,14 @@ INSPECTION_PROFILES = {
                 "EntryUm",
                 "ClearanceAcrossUm",
                 "ClearanceInwardUm",
+                "SeatHeightUm",
+                "SeatEntryGapUm",
+                "SeatRearUm",
+                "SeatFrontUm",
+                "SeatSideUm",
+                "ReturnRearUm",
+                "ReturnFrontUm",
+                "ReturnEndUm",
                 "HoseUm",
                 "WaterMilliDegrees",
                 "ThresholdUm",
@@ -3743,6 +3763,27 @@ def profile_records(entries, products, confirmed, key):
                 )
             if key == "vessel":
                 equipment = record.get("equipment")
+                classifications = {product.PredefinedType}
+                classifications.update(
+                    rel.RelatingType.PredefinedType for rel in product.IsTypedBy
+                    if rel.RelatingType.is_a(product.is_a() + "Type")
+                )
+                # A concrete classification at either level constrains the reviewed claim.
+                if product.is_a("IfcTank"):
+                    allowed = {None, "NOTDEFINED", "USERDEFINED"}
+                    if equipment == "domesticHeater" and rules == ["vesselStorage"]:
+                        allowed.add("STORAGE")
+                    if equipment in ("pressureVessel", "airTank"):
+                        allowed.add("PRESSUREVESSEL")
+                    require(
+                        "vesselInstantaneous" not in rules and classifications <= allowed,
+                        "reconcile the tank type and selected vessel claims",
+                    )
+                elif equipment == "domesticHeater":
+                    require(
+                        classifications <= {None, "NOTDEFINED", "WATER"},
+                        "verify a domestic water heater",
+                    )
                 require(
                     (product.is_a("IfcBoiler") and equipment == "boiler")
                     or (product.is_a("IfcTank") and equipment in ("airTank", "pressureVessel"))

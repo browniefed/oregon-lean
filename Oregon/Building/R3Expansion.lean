@@ -79,15 +79,16 @@ def comparison (k : Check) (r : Record) : Option Range := do
   | .sharedLoad => return ⟨← r.sharedMilliPsf, "milli-lb/ft2", 40000, none⟩
   | _ => none
 
-/-- Reuse the 2026 table comparisons. An unselected system cannot supply credit. -/
+/-- Reuse the 2026 table comparisons. An unselected system cannot supply credit.
+    An unconfirmed dwelling record cannot establish that no measure was selected. -/
 def measure (d : Dwelling) : Option Finding := do
   let choice ← d.selection
-  if choice == "none" || choice == "other" then
-    return .failed "No eligible additional measure is documented."
   let e ← d.equipment
   guard (e.recordConfirmed == some true && e.inventoryConfirmed == some true &&
-    e.recordRef.any (fun x => !x.trimAscii.isEmpty) && e.prescriptive == some true &&
-    e.selected == some true)
+    e.recordRef.any (fun x => !x.trimAscii.isEmpty))
+  if choice == "none" || choice == "other" then
+    return .failed "No eligible additional measure is documented."
+  guard (e.prescriptive == some true && e.selected == some true)
   if choice == "5" then
     guard (e.system == some "ductless")
     let criteria ← assess "Ductless configuration verified."
@@ -147,7 +148,10 @@ def evaluate (k : Check) (r : Record) : Option Finding := do
     assess "The horizontal boundary inspection was affirmative."
       [(r.horizontal711, "one-hour horizontal assemblies and their continuity")]
   | .sameLot =>
-    if !(← r.otherBuildingOnLot) then return .outside "There is no other building on this lot."
+    if !(← r.otherBuildingOnLot) then
+      if r.sameBuildingAnalysis == some true || r.lotSeparationAddressed == some true then
+        return .review "Resolve the conflicting evidence about other buildings on this lot."
+      return .outside "There is no other building on this lot."
     assess "The buildings were reviewed separately for fire separation."
       [((← r.sameBuildingAnalysis) == false, "combined building analysis"),
        (r.lotSeparationAddressed, "fire separation on the same lot")]
@@ -179,10 +183,16 @@ def evaluate (k : Check) (r : Record) : Option Finding := do
     if path != "engineered" then return .review "Confirm the structural design path."
     if k == .prescriptive then return .outside "Review the engineered structural design separately."
     if k == .sharedLoad then
-      if !(← r.sharedLoadsApply) then return .outside "No applicable corridor, stair or shared space."
+      if !(← r.sharedLoadsApply) then
+        if r.sharedAreaUm2.any (·.high > 0) || r.sharedMilliPsf.isSome then
+          return .review "Resolve the conflicting evidence about shared spaces and their loads."
+        return .outside "No applicable corridor, stair or shared space."
     return (← comparison k r).decideReading
   | .conversion =>
-    if !(← r.conversion) then return .outside "This building is not a conversion."
+    if !(← r.conversion) then
+      if r.chapter34Prescriptive == some true then
+        return .review "Resolve the conflicting evidence about conversion of this building."
+      return .outside "This building is not a conversion."
     if !(← r.legallyExisting) then return .review "Resolve the legal status of the existing building."
     assess "The Chapter 34 prescriptive method is documented."
       [(r.chapter34Prescriptive, "conversion compliance method")]
@@ -195,6 +205,19 @@ def evaluate (k : Check) (r : Record) : Option Finding := do
 
 theorem missing_election (k : Check) (r : Record) (h : r.elected = none) :
     evaluate k r = none := by simp [evaluate, guard, h]
+
+/-- A documented shared load cannot coexist with an exclusion from the load check. -/
+theorem shared_load_exclusion (r : Record) (reason : String)
+    (h : evaluate .sharedLoad r = some (.outside reason)) (apply : r.sharedLoadsApply = some false)
+    (path : r.structuralPath = some "engineered") (elected : r.elected = some true) :
+    r.sharedMilliPsf = none := by
+  cases load : r.sharedMilliPsf with
+  | none => rfl
+  | some x =>
+    simp [evaluate, guard, apply, path, elected, load] at h
+    split at h
+    · cases h
+    · cases h
 
 def metrics (k : Check) (r : Record) : Json :=
   Json.mkObj [("comparison",toJson (comparison k r))]

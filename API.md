@@ -659,6 +659,11 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | adaAlternateSize | 2010 ADA | Alternate roll-in shower inside dimensions | determination |
 | adaAlternateEntry | 2010 ADA | Alternate roll-in shower entry width and position | determination |
 | adaShowerBars | 2010 ADA | Inspected shower grab bars and layout | determination |
+| adaSeatHeight | 2010 ADA | Shower seat top above finished bathroom floor | determination |
+| adaSeatPosition | 2010 ADA | Shower seat wall and reach to entry | determination |
+| adaSeatRectangle | 2010 ADA | Rectangular shower seat edge offsets | determination |
+| adaSeatLShape | 2010 ADA | L-shaped shower seat edge offsets | determination |
+| adaSeatStrength | 2010 ADA | Shower seat assembly stress verification | determination |
 | adaShowerSeat | 2010 ADA | Shower seat presence, type and inspection | determination |
 | adaShowerOperation | 2010 ADA | Operation of shower controls, faucets and spray unit | determination |
 | adaTransferControls | 2010 ADA | Transfer shower control heights, wall and offset | determination |

@@ -39,6 +39,11 @@ accessibility,adaRollInClearance,ada-shower.json rollin-geometry.json,ada-shower
 accessibility,adaRollInControls,ada-shower.json,ada-shower.json,,,ada-shower.json
 accessibility,adaRollInEntry,ada-shower.json rollin-geometry.json,ada-shower.json rollin-geometry.json,,,ada-shower.json
 accessibility,adaRollInSize,ada-shower.json rollin-geometry.json,ada-shower.json rollin-geometry.json,,,ada-shower.json
+accessibility,adaSeatHeight,ada-shower.json,ada-shower.json,,,
+accessibility,adaSeatLShape,ada-shower.json,ada-shower.json,,,ada-shower.json
+accessibility,adaSeatPosition,ada-shower.json,ada-shower.json,,,
+accessibility,adaSeatRectangle,ada-shower.json,ada-shower.json,,,ada-shower.json
+accessibility,adaSeatStrength,ada-shower.json,ada-shower.json,,,
 accessibility,adaShelfHeight,ada-accessories.json,ada-accessories.json,,,
 accessibility,adaShowerBars,ada-shower.json,ada-shower.json,,,
 accessibility,adaShowerEnclosure,ada-shower.json,ada-shower.json,,,
