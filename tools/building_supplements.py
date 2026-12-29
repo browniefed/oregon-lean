@@ -148,10 +148,10 @@ def attach_checks(records, discipline):
         record["experimentalChecks"] = []
         if record["rescinded"] or record["document"] != "hashed":
             continue
-        linked = by_source.get((record["url"], record["sha256"]), [])
-        record["experimentalChecks"] = [
-            r for r in linked if r["discipline"] in record["disciplines"]
-        ]
+        # The requested discipline already filtered the register above. A
+        # statewide ruling can also support checks outside its agency program
+        # (e.g. accessibility checks under the structural ruling SAM 17-01).
+        record["experimentalChecks"] = by_source.get((record["url"], record["sha256"]), [])
 
 
 def matches(entry, terms):

@@ -263,6 +263,10 @@ confirms a match between the index and corpus manifest. Check status,
 edition and applicability independently.
 
 Each result includes `experimentalChecks` for the selected discipline.
+Omit `discipline` to include every linked check across programs. For
+example, a search for `17-01` finds the accessibility checks linked to
+the ruling filed under Structural / OSSC. Selecting `structural` restricts
+the check list to structural rules.
 The index links a check only when the agency document URL and verified
 hash match the check register and the entry has no rescission flag.
 For example, searching for `23-02` under `mechanical` returns water heater

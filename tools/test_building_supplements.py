@@ -183,6 +183,31 @@ class Integrity(unittest.TestCase):
             bs.attach_checks([altered], None)
             self.assertEqual(altered["experimentalChecks"], [])
 
+    def test_cross_discipline_source_links(self):
+        record = next(r for r in self.records if r["id"] == 19)
+        self.assertEqual(record["disciplines"], ["structural"])
+        self.assertEqual(len(record["experimentalChecks"]), 5)
+        self.assertTrue(
+            all(c["discipline"] == "accessibility" for c in record["experimentalChecks"])
+        )
+        filtered = supplements({"discipline": "structural", "search": "17-01"})
+        same = next(r for r in filtered["records"] if r["id"] == 19)
+        self.assertEqual(same["experimentalChecks"], [])
+
+    def test_every_verified_document_links_its_registered_checks(self):
+        with (bs.ROOT / "audit/building-checks.csv").open(newline="", encoding="utf-8") as f:
+            checks = [row for row in csv.DictReader(f) if row["status"] == "experimental"]
+        for doc in self.records:
+            expected = {
+                c["rule"]
+                for c in checks
+                if not doc["rescinded"]
+                and doc["document"] == "hashed"
+                and c["sha256"] == doc["sha256"]
+                and c["source"].partition("#")[0] == doc["url"]
+            }
+            self.assertEqual({c["rule"] for c in doc["experimentalChecks"]}, expected, doc["id"])
+
     def test_review_only_and_private(self):
         self.assertEqual(self.all["status"], "reviewOnly")
         self.assertIn("Review only", self.all["notice"])
