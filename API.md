@@ -586,6 +586,14 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | kitchenRate26 | 2026 OPSC | Ordinary kitchen faucet flow at the specified pressure in a new building | determination |
 | adaMirrorHeight | 2010 ADA | Reflecting edge height at an accessible mirror | determination |
 | adaShelfHeight | 2010 ADA | Accessible toilet or bathing room shelf height | determination |
+| adaToiletLocation | 2010 ADA | Adult wheelchair toilet position and centerline | determination |
+| adaToiletClearance | 2010 ADA | Wheelchair water closet clearance footprint | determination |
+| adaToiletOverlap | 2010 ADA | Reviewed overlap of the water closet clearance | determination |
+| adaToiletSeat | 2010 ADA | Wheelchair water closet seat height and return mechanism | determination |
+| adaToiletSideBar | 2010 ADA | Straight side grab bar position and extent | determination |
+| adaToiletRearBar | 2010 ADA | Continuous rear grab bar spans | determination |
+| adaToiletFlush | 2010 ADA | Wheelchair water closet flush control type and position | determination |
+| adaToiletDispenser | 2010 ADA | Toilet paper dispenser position and operation | determination |
 | mdDuctListing | 2010 OMDISC | Underfloor HVAC duct product listing | determination |
 | mdDuctInsulation | 2010 OMDISC | Insulation rating of manufactured dwelling duct material | determination |
 | mdDuctVapor | 2010 OMDISC | Permeance rating of the duct vapor retarder | determination |

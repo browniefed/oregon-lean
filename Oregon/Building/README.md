@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 424 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 432 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and five additional checks on supplied facts. | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -149,8 +149,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-81 stored models with 92 manifests and 117 generated models. Each of the
-424 rules reaches at least one `conditionMet` or `conditionFailed`
+82 stored models with 93 manifests and 117 generated models. Each of the
+432 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad` and `liftPowerOpening`. For those two,
 the contrary examples require review. See `gravity_never_failed` in
@@ -686,6 +686,23 @@ support and adds rounding to the combined absolute error in micrometres.
 Specify whether a mirror is above a lavatory or counter. The direct JSON
 field is `roomAccessoryReview`. Select US or SI explicitly. Review required
 fixture counts, hooks and federal applicability separately.
+
+### Accessible water closets
+
+For [DOJ §§604.2–604.7](https://www.ada.gov/assets/pdfs/2010-design-standards.pdf#page=165)
+use the [IFC toilet pan](../../tools/fixtures/building/ada-toilet.ifc) and
+[inspection manifest](../../tools/fixtures/building/ada-toilet.json).
+Bind each `accessibleToiletReviews` entry to the occurrence property set
+`OregonAccessibleToilet` via `RecordRef`. Send `accessibleToiletReview`
+directly for JSON. These are reviewed measurements, with absolute errors
+in micrometres and a single US or SI basis. The side bar starts at the end
+nearest the rear wall. Supply its length separately. Rear bar spans run
+from the fixture centerline in opposite directions. The dispenser offset
+runs forward from the fixture front to the dispenser centerline.
+
+Check adult wheelchair use and any exceptions before relying on a result.
+Document §§309 and 609 inspections independently. This survey excludes
+compartment geometry, children’s layouts and ambulatory arrangements.
 
 ### Accessible swinging doors
 

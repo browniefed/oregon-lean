@@ -7691,7 +7691,7 @@ class Building(unittest.TestCase):
             registry = [
                 row for row in csv.DictReader(f) if row["status"] == "experimental"
             ]
-        self.assertEqual(len(registry), 424)
+        self.assertEqual(len(registry), 432)
         self.assertEqual(set(ADVICE), {r["rule"] for r in registry})
         examples = [{"rule": row["rule"], "subject": "inventory"} for row in registry]
         result = query({"action": "building", "facts": examples})
@@ -8256,8 +8256,8 @@ class IFC(unittest.TestCase):
         self.addCleanup(folder.cleanup)
         self.path = Path(folder.name) / "example.ifc"
 
-    def check_inspection_records(self, name):
-        path = DATA / (name + "26.ifc")
+    def check_inspection_records(self, name, suffix="26"):
+        path = DATA / (name + suffix + ".ifc")
         self.manifest = json.loads(path.with_suffix(".json").read_text())
         rows = review(path, self.manifest, findings_only=True)["findings"]
         self.assertTrue(rows)
@@ -8564,6 +8564,25 @@ class IFC(unittest.TestCase):
         for before, after in zip(facts, changed):
             if before["rule"] == "lavatoryRate26":
                 cases.append((after, MISSING))
+        self.assertEqual(statuses([f for f, _ in cases]), [s for _, s in cases])
+
+    def test_ifc_accessible_toilet(self):
+        src = self.check_inspection_records("ada-toilet", "")
+        cases = []
+        for old, new, state in [
+            ("PRIVATE-20", "PRIVATE-wrong", MISSING),
+            (".TOILETPAN.", ".URINAL.", MISSING),
+            (
+                "'ExceptionOrAlternate',$,IFCBOOLEAN(.F.)",
+                "'ExceptionOrAlternate',$,IFCBOOLEAN(.T.)",
+                REVIEW,
+            ),
+            ("IFCINTEGER(430000)", "IFCINTEGER(406400)", REVIEW),
+            ("IFCINTEGER(430000)", "IFCINTEGER(405399)", FAIL),
+        ]:
+            self.assertIn(old, src)
+            facts, _ = self.changed(src.replace(old, new))
+            cases.append((facts[0], state))
         self.assertEqual(statuses([f for f, _ in cases]), [s for _, s in cases])
 
     def test_ifc_room_accessories(self):

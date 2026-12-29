@@ -2352,6 +2352,53 @@ LIFT_POWER_PROFILES = {
 # Each profile lists the supported IFC classes, occurrence set, fixed selectors
 # and typed fields. Interval values need an explicit error in the same unit.
 INSPECTION_PROFILES = {
+    "accessibleToilet": [
+        (
+            ("IfcSanitaryTerminal",),
+            "OregonAccessibleToilet",
+            (
+                "adaToiletLocation",
+                "adaToiletClearance",
+                "adaToiletOverlap",
+                "adaToiletSeat",
+                "adaToiletSideBar",
+                "adaToiletRearBar",
+                "adaToiletFlush",
+                "adaToiletDispenser",
+            ),
+            (
+                "AdultWheelchair",
+                "ExceptionOrAlternate",
+                "RearAndSideWalls",
+                "SideApproach",
+                "OverlapAllowed",
+                "SprungSeat",
+                "SideBarProvided",
+                "SideBar609",
+                "RearBarProvided",
+                "RearBar609",
+                "FlushOpenSide",
+                "Flush309",
+                "DispenserProvided",
+                "Dispenser3094",
+                "OutletClearOfBars",
+                "ContinuousUncontrolledFlow",
+            ),
+            ("UnitBasis", "FlushMode"),
+            (
+                "CenterlineUm",
+                "ClearanceWidthUm",
+                "ClearanceDepthUm",
+                "SeatTopUm",
+                "SideBarStartUm",
+                "SideBarLengthUm",
+                "RearWallSideUm",
+                "RearOpenSideUm",
+                "DispenserOffsetUm",
+                "OutletHeightUm",
+            ),
+        ),
+    ],
     "fixtureEfficiency": [
         (
             ("IfcSanitaryTerminal",),
@@ -2788,6 +2835,8 @@ def profile_records(entries, products, confirmed, key):
         trace = details[guid] = {}
         try:
             record, _ = inspection_record(product, pset, a["recordRef"], types, trace)
+            if key == "accessibleToilet":
+                require(product.PredefinedType == "TOILETPAN", "identify a toilet pan")
             if key == "fixtureEfficiency":
                 require(
                     record.get("fixture") == fixture,

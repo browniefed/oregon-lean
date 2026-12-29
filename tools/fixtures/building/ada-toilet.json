@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "sha256": "799dabcd4c4af787633ae118072474b3b6e92452356ea431a86b4542732311fa",
+  "coverageConfirmed": true,
+  "accessibleToiletReviews": {
+    "0000000000000000000020": {
+      "recordRef": "PRIVATE-20",
+      "source": "PRIVATE-ADA-TOILET",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "edition": "2010 ADA"
+    },
+    "0000000000000000000030": {
+      "recordRef": "PRIVATE-30",
+      "source": "PRIVATE-ADA-TOILET",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "edition": "2010 ADA"
+    }
+  }
+}

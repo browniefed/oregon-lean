@@ -1,0 +1,310 @@
+import Oregon.Building.Measurement
+
+/-! DOJ 2010 ADA §§604.2–604.7, PDF pp. 165–169. One reviewed adult
+    wheelchair water closet. Compartment dimensions (§604.8) are separate.
+    Readings and absolute errors use µm. The basis selects one published
+    dimension set throughout. §§309, 309.4 and 609 use inspection findings. -/
+namespace Oregon.Building.AccessibleToilet
+open Lean Equipment
+open Garage (Reading)
+open Measurement (Range)
+
+inductive Check where
+  | location | clearance | overlap | seat | sideBar | rearBar | flush | dispenser
+  deriving DecidableEq
+
+structure Record where
+  recordRef : Option String := none
+  recordConfirmed : Option Bool := none
+  inventoryConfirmed : Option Bool := none
+  /-- Excludes children's and ambulatory layouts. -/
+  adultWheelchair : Option Bool := none
+  /-- Includes residential, private-office, detention, recessed-fixture and
+      required flush-valve conflict exceptions, or any alternate arrangement. -/
+  exceptionOrAlternate : Option Bool := none
+  unitBasis : Option String := none
+  rearAndSideWalls : Option Bool := none
+  sideApproach : Option Bool := none
+  /-- From the adjacent side wall or partition. -/
+  centerlineUm : Option Reading := none
+  /-- Perpendicular to the side and rear boundaries respectively. -/
+  clearanceWidthUm : Option Reading := none
+  clearanceDepthUm : Option Reading := none
+  /-- Inspection found only §604.3.2 permitted overlaps, or none. -/
+  overlapAllowed : Option Bool := none
+  seatTopUm : Option Reading := none
+  sprungSeat : Option Bool := none
+  /-- One straight bar on the nearest side wall, start measured from the rear. -/
+  sideBarProvided : Option Bool := none
+  sideBar609 : Option Bool := none
+  sideBarStartUm : Option Reading := none
+  sideBarLengthUm : Option Reading := none
+  /-- One continuous rear bar. Spans start at the fixture centerline and
+      run toward the side wall and transfer side respectively (Fig. 604.5.2). -/
+  rearBarProvided : Option Bool := none
+  rearBar609 : Option Bool := none
+  rearWallSideUm : Option Reading := none
+  rearOpenSideUm : Option Reading := none
+  /-- "hand", "automatic" or a known nonqualifying "other". -/
+  flushMode : Option String := none
+  flushOpenSide : Option Bool := none
+  flush309 : Option Bool := none
+  dispenserProvided : Option Bool := none
+  dispenser3094 : Option Bool := none
+  /-- Forward from the fixture front to the dispenser centerline. -/
+  dispenserOffsetUm : Option Reading := none
+  outletHeightUm : Option Reading := none
+  outletClearOfBars : Option Bool := none
+  continuousUncontrolledFlow : Option Bool := none
+  deriving FromJson, ToJson, Inhabited
+
+inductive Basis where
+  | us | si
+
+def basis : String → Option Basis
+  | "US" => some .us
+  | "SI" => some .si
+  | _ => none
+
+def dimension (b : Basis) (inches mm : Nat) : Nat :=
+  match b with
+  | .us => inches * 25400
+  | .si => mm * 1000
+
+/-- Both errors may act in the same direction. -/
+def total (x y : Reading) : Reading := ⟨x.value + y.value, x.error + y.error⟩
+
+theorem total_bounds (x y : Reading) (a b : Nat)
+    (ha : x.low ≤ a ∧ a ≤ x.high) (hb : y.low ≤ b ∧ b ≤ y.high) :
+    (total x y).low ≤ a + b ∧ a + b ≤ (total x y).high := by
+  simp only [total, Reading.low, Reading.high] at *
+  omega
+
+def comparisons (k : Check) (r : Record) (b : Basis) : Option (List (String × Range)) := do
+  let d := dimension b
+  match k with
+  | .location =>
+    return [("centerlineUm", ⟨← r.centerlineUm, "um", d 16 405, some (d 18 455)⟩)]
+  | .clearance =>
+    return [("clearanceWidthUm", ⟨← r.clearanceWidthUm, "um", d 60 1525, none⟩),
+            ("clearanceDepthUm", ⟨← r.clearanceDepthUm, "um", d 56 1420, none⟩)]
+  | .seat =>
+    return [("seatTopUm", ⟨← r.seatTopUm, "um", d 17 430, some (d 19 485)⟩)]
+  | .sideBar =>
+    if !(← r.sideBarProvided) then return []
+    let start ← r.sideBarStartUm
+    let length ← r.sideBarLengthUm
+    return [("sideBarStartUm", ⟨start, "um", 0, some (d 12 305)⟩),
+            ("sideBarLengthUm", ⟨length, "um", d 42 1065, none⟩),
+            ("sideBarEndUm", ⟨total start length, "um", d 54 1370, none⟩)]
+  | .rearBar =>
+    if !(← r.rearBarProvided) then return []
+    let wall ← r.rearWallSideUm
+    let transfer ← r.rearOpenSideUm
+    return [("rearWallSideUm", ⟨wall, "um", d 12 305, none⟩),
+            ("rearOpenSideUm", ⟨transfer, "um", d 24 610, none⟩),
+            ("rearBarLengthUm", ⟨total wall transfer, "um", d 36 915, none⟩)]
+  | .dispenser =>
+    if !(← r.dispenserProvided) then return []
+    return [("dispenserOffsetUm", ⟨← r.dispenserOffsetUm, "um", d 7 180, some (d 9 230)⟩),
+            ("outletHeightUm", ⟨← r.outletHeightUm, "um", d 15 380, some (d 48 1220)⟩)]
+  | .overlap | .flush => return []
+
+def facts (k : Check) (r : Record) : List (Option Bool × String) :=
+  match k with
+  | .location => [(r.rearAndSideWalls, "rear and side boundaries"), (r.sideApproach, "side approach")]
+  | .clearance => []
+  | .overlap => [(r.overlapAllowed, "clearance overlaps")]
+  | .seat => [(r.sprungSeat.map (!·), "seat return")]
+  | .sideBar =>
+    if r.sideBarProvided == some true then [(r.sideBar609, "side bar inspection")]
+    else [(r.sideBarProvided, "side bar installation")]
+  | .rearBar =>
+    if r.rearBarProvided == some true then [(r.rearBar609, "rear bar inspection")]
+    else [(r.rearBarProvided, "rear bar installation")]
+  | .flush =>
+    match r.flushMode with
+    | some "hand" => [(r.flushOpenSide, "control position"), (r.flush309, "hand operation")]
+    | some "automatic" => [(r.flushOpenSide, "control position")]
+    | some "other" => [(some false, "control type")]
+    | _ => [(none, "control type")]
+  | .dispenser =>
+    if r.dispenserProvided == some true then
+      [(r.dispenser3094, "dispenser operation"), (r.outletClearOfBars, "outlet position"),
+       (r.continuousUncontrolledFlow, "paper flow")]
+    else [(r.dispenserProvided, "dispenser installation")]
+
+def dimensions (xs : List (String × Range)) : Finding :=
+  if let some (label, _) := xs.find? (fun x => x.2.decideReading.value == some 0) then
+    .failed ("The measured interval misses the limit for " ++ label ++ ".")
+  else if xs.all (fun x => x.2.decideReading.value == some 1) then
+    .met "The inspection and all measured intervals meet the selected requirements."
+  else .review "Resolve measurement uncertainty at the selected limits."
+
+theorem dimensions_sound (xs : List (String × Range)) (reason label : String) (x : Range)
+    (met : dimensions xs = .met reason) (member : (label, x) ∈ xs)
+    (n : Nat) (lo : x.reading.low ≤ n) (hi : n ≤ x.reading.high) :
+    x.minimum ≤ n ∧ ∀ upper, x.maximum = some upper → n ≤ upper := by
+  unfold dimensions at met
+  split at met
+  · contradiction
+  split at met
+  · rename_i h
+    have good := List.all_eq_true.mp h (label, x) member
+    cases hd : x.decideReading with
+    | met _ => exact Measurement.interval_sound x _ hd n lo hi
+    | _ => simp [hd, Finding.value] at good
+  · contradiction
+
+def evaluate (k : Check) (r : Record) : Option Finding := do
+  guard (r.recordConfirmed == some true && r.inventoryConfirmed == some true &&
+    r.recordRef.any (fun ref => !ref.trimAscii.isEmpty))
+  if !(← r.adultWheelchair) then return .review "Review the fixture use and compartment type."
+  if ← r.exceptionOrAlternate then return .review "Review the exception or alternate arrangement."
+  let some b := basis (← r.unitBasis) | return .review "Select a published dimensional basis."
+  if k == .flush then
+    if !["hand", "automatic", "other"].contains (← r.flushMode) then
+      return .review "Identify the flush control type."
+  let xs ← comparisons k r b
+  let inspection ← assess "Inspection complete." (facts k r)
+  if inspection.value == some 0 then return inspection
+  return dimensions xs
+
+theorem unconfirmed (k : Check) (r : Record) (h : r.recordConfirmed ≠ some true) :
+    evaluate k r = none := by simp [evaluate, guard, h]
+
+def metrics (k : Check) (r : Record) : Json :=
+  let b := r.unitBasis.bind basis
+  let readings := b.bind (comparisons k r)
+  let checks := (facts k r).map fun (v, label) => (label, toJson v)
+  Json.mkObj [
+    ("unitBasis", toJson (b.map fun | .us => "US" | .si => "SI")),
+    ("comparisons", toJson (readings.map fun xs => Json.mkObj (xs.map fun (label, x) => (label, toJson x)))),
+    ("inspection", Json.mkObj checks)]
+
+section Tests
+
+private def tag (k : Check) (r : Record) : String :=
+  match evaluate k r with
+  | some (.met _) => "met"
+  | some (.failed _) => "failed"
+  | some (.review _) => "review"
+  | some (.outside _) => "outside"
+  | none => "unknown"
+
+-- Correspond to the two occurrence records in ada-toilet.ifc.
+private def inspected : Record where
+  recordRef := some "PRIVATE-20"
+  recordConfirmed := some true
+  inventoryConfirmed := some true
+  adultWheelchair := some true
+  exceptionOrAlternate := some false
+  unitBasis := some "US"
+  rearAndSideWalls := some true
+  sideApproach := some true
+  centerlineUm := some ⟨430000,1000⟩
+  clearanceWidthUm := some ⟨1530000,1000⟩
+  clearanceDepthUm := some ⟨1450000,1000⟩
+  overlapAllowed := some true
+  seatTopUm := some ⟨450000,1000⟩
+  sprungSeat := some false
+  sideBarProvided := some true
+  sideBar609 := some true
+  sideBarStartUm := some ⟨290000,1000⟩
+  sideBarLengthUm := some ⟨1100000,1000⟩
+  rearBarProvided := some true
+  rearBar609 := some true
+  rearWallSideUm := some ⟨320000,1000⟩
+  rearOpenSideUm := some ⟨620000,1000⟩
+  flushMode := some "hand"
+  flushOpenSide := some true
+  flush309 := some true
+  dispenserProvided := some true
+  dispenser3094 := some true
+  dispenserOffsetUm := some ⟨200000,1000⟩
+  outletHeightUm := some ⟨600000,1000⟩
+  outletClearOfBars := some true
+  continuousUncontrolledFlow := some true
+
+private def si : Record := { inspected with unitBasis := some "SI" }
+
+private def deficient : Record :=
+  { si with recordRef := some "PRIVATE-30", centerlineUm := some ⟨480000,1000⟩,
+            clearanceWidthUm := some ⟨1500000,1000⟩, overlapAllowed := some false,
+            seatTopUm := some ⟨500000,1000⟩, sideBarLengthUm := some ⟨1070000,1000⟩,
+            rearOpenSideUm := some ⟨600000,1000⟩, flushOpenSide := some false,
+            dispenserOffsetUm := some ⟨240000,1000⟩ }
+
+#guard [Check.location, .clearance, .overlap, .seat, .sideBar, .rearBar, .flush, .dispenser].all fun k =>
+  tag k inspected == "met" && tag k si == "met" && tag k deficient == "failed" &&
+  tag k { inspected with recordRef := some "   " } == "unknown" &&
+  tag k { inspected with recordConfirmed := some false } == "unknown" &&
+  tag k { inspected with inventoryConfirmed := none } == "unknown" &&
+  tag k { inspected with unitBasis := none } == "unknown" &&
+  tag k { inspected with unitBasis := some "metric" } == "review" &&
+  tag k { deficient with adultWheelchair := some false } == "review" &&
+  tag k { deficient with exceptionOrAlternate := some true } == "review" &&
+  tag k { inspected with exceptionOrAlternate := none } == "unknown"
+
+#guard tag .location { inspected with centerlineUm := some ⟨406400,0⟩ } == "met"
+#guard tag .location { inspected with centerlineUm := some ⟨406400,1⟩ } == "review"
+#guard tag .location { inspected with centerlineUm := some ⟨457200,0⟩ } == "met"
+#guard tag .location { si with centerlineUm := some ⟨457200,0⟩ } == "failed"
+#guard tag .location { si with centerlineUm := some ⟨430000,25000⟩ } == "met"
+#guard tag .location { si with rearAndSideWalls := some false } == "failed"
+#guard tag .location { si with sideApproach := none } == "unknown"
+#guard tag .clearance { inspected with clearanceWidthUm := some ⟨1524000,0⟩,
+                                       clearanceDepthUm := some ⟨1422400,0⟩ } == "met"
+#guard tag .clearance { si with clearanceWidthUm := some ⟨1524000,0⟩ } == "failed"
+#guard tag .clearance { si with clearanceDepthUm := some ⟨1420000,1⟩ } == "review"
+#guard tag .clearance { si with clearanceWidthUm := some ⟨1525000,1⟩,
+                                clearanceDepthUm := some ⟨1419999,0⟩ } == "failed"
+#guard tag .overlap { si with overlapAllowed := none } == "unknown"
+#guard tag .seat { inspected with seatTopUm := some ⟨457200,25400⟩ } == "met"
+#guard tag .seat { inspected with seatTopUm := some ⟨482600,1⟩ } == "review"
+#guard tag .seat { si with seatTopUm := some ⟨457500,27500⟩ } == "met"
+#guard tag .seat { si with sprungSeat := some true } == "failed"
+
+-- A sufficient length alone cannot establish reach from the rear wall.
+#guard tag .sideBar { inspected with sideBarStartUm := some ⟨304800,0⟩,
+                                     sideBarLengthUm := some ⟨1066800,0⟩ } == "met"
+#guard tag .sideBar { inspected with sideBarStartUm := some ⟨304801,0⟩ } == "failed"
+#guard tag .sideBar { si with sideBarStartUm := some ⟨305000,0⟩,
+                              sideBarLengthUm := some ⟨1065000,0⟩ } == "met"
+#guard tag .sideBar { si with sideBarStartUm := some ⟨300000,1000⟩,
+                              sideBarLengthUm := some ⟨1071000,1000⟩ } == "review"
+#guard tag .sideBar { si with sideBarProvided := some false, sideBarLengthUm := none,
+                              sideBar609 := none } == "failed"
+#guard tag .sideBar { si with sideBar609 := some false } == "failed"
+#guard tag .rearBar { inspected with rearWallSideUm := some ⟨304800,0⟩,
+                                     rearOpenSideUm := some ⟨609600,0⟩ } == "met"
+#guard tag .rearBar { si with rearWallSideUm := some ⟨305000,1⟩ } == "review"
+#guard tag .rearBar { si with rearOpenSideUm := some ⟨609600,0⟩ } == "failed"
+#guard tag .rearBar { si with rearBarProvided := some false, rearWallSideUm := none } == "failed"
+#guard tag .rearBar { si with rearBar609 := none } == "unknown"
+
+#guard tag .flush { si with flushMode := some "automatic", flush309 := none } == "met"
+#guard tag .flush { deficient with flushMode := some "automatic" } == "failed"
+#guard tag .flush { si with flush309 := none } == "unknown"
+#guard tag .flush { si with flush309 := some false } == "failed"
+#guard tag .flush { si with flushMode := some "other" } == "failed"
+#guard tag .flush { si with flushMode := some "unspecified" } == "review"
+#guard tag .dispenser { inspected with dispenserOffsetUm := some ⟨203200,25400⟩,
+                                       outletHeightUm := some ⟨800100,419100⟩ } == "met"
+#guard tag .dispenser { si with dispenserOffsetUm := some ⟨205000,25000⟩,
+                                outletHeightUm := some ⟨800000,420000⟩ } == "met"
+#guard tag .dispenser { si with dispenserOffsetUm := some ⟨180000,1⟩ } == "review"
+#guard tag .dispenser { si with outletHeightUm := some ⟨1220001,0⟩ } == "failed"
+#guard tag .dispenser { si with dispenserProvided := some false, dispenserOffsetUm := none } == "failed"
+#guard tag .dispenser { si with outletClearOfBars := some false } == "failed"
+#guard tag .dispenser { si with continuousUncontrolledFlow := some false } == "failed"
+#guard tag .dispenser { si with dispenser3094 := none } == "unknown"
+
+#guard (fromJson? (α := Record) (toJson inspected)).toOption.map (tag .seat) == some "met"
+#guard (metrics .flush { si with recordRef := some "secret", flushMode := some "secret",
+                                 unitBasis := some "secret" }).compress ==
+  "{\"comparisons\":null,\"inspection\":{\"control type\":null},\"unitBasis\":null}"
+
+end Tests
+
+end Oregon.Building.AccessibleToilet

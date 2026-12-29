@@ -22,6 +22,14 @@ accessibility,adaShelfHeight,ada-accessories.json,ada-accessories.json,,,
 accessibility,adaSignContent,ada.json extra/aisle-in-roadway.json extra/angled-van.json extra/clear-van-route.json extra/driver-side-van.json extra/five-foot-van-aisle.json extra/missing-van-legend.json extra/short-aisle.json,extra/missing-van-legend.json,,,extra/aisle-lip.json extra/gravel-aisle.json extra/regraded-stall.json extra/wide-drain-slot.json surface.json
 accessibility,adaSignHeight,ada.json extra/aisle-in-roadway.json extra/angled-van.json extra/clear-van-route.json extra/driver-side-van.json extra/five-foot-van-aisle.json extra/missing-van-legend.json extra/short-aisle.json,ada.json extra/aisle-in-roadway.json extra/angled-van.json extra/clear-van-route.json extra/driver-side-van.json extra/five-foot-van-aisle.json extra/missing-van-legend.json extra/short-aisle.json,,,extra/aisle-lip.json extra/gravel-aisle.json extra/regraded-stall.json extra/wide-drain-slot.json surface.json
 accessibility,adaSlope,extra/regraded-stall.json,extra/aisle-lip.json extra/gravel-aisle.json extra/wide-drain-slot.json surface.json,,ada.json extra/aisle-in-roadway.json extra/angled-van.json extra/clear-van-route.json extra/driver-side-van.json extra/five-foot-van-aisle.json extra/missing-van-legend.json extra/short-aisle.json,
+accessibility,adaToiletClearance,ada-toilet.json,ada-toilet.json,,,
+accessibility,adaToiletDispenser,ada-toilet.json,ada-toilet.json,,,
+accessibility,adaToiletFlush,ada-toilet.json,ada-toilet.json,,,
+accessibility,adaToiletLocation,ada-toilet.json,ada-toilet.json,,,
+accessibility,adaToiletOverlap,ada-toilet.json,ada-toilet.json,,,
+accessibility,adaToiletRearBar,ada-toilet.json,ada-toilet.json,,,
+accessibility,adaToiletSeat,ada-toilet.json,ada-toilet.json,,,
+accessibility,adaToiletSideBar,ada-toilet.json,ada-toilet.json,,,
 accessibility,adaVanCount,ada.json extra/aisle-in-roadway.json extra/angled-van.json extra/clear-van-route.json extra/driver-side-van.json extra/five-foot-van-aisle.json extra/missing-van-legend.json extra/short-aisle.json,extra/undesignated-lot.json,,,
 accessibility,adaWidths,ada.json extra/aisle-in-roadway.json extra/aisle-lip.json extra/angled-van.json extra/clear-van-route.json extra/driver-side-van.json extra/five-foot-van-aisle.json extra/gravel-aisle.json extra/missing-van-legend.json extra/regraded-stall.json extra/short-aisle.json extra/wide-drain-slot.json surface.json,extra/five-foot-van-aisle.json,,,
 accessibility,parkingAisleSide,extra/single-aisle.json,extra/driver-side-aisle.json,,,ada.json extra/aisle-in-roadway.json extra/angled-van.json extra/clear-van-route.json extra/driver-side-van.json extra/five-foot-van-aisle.json extra/missing-van-legend.json parking.json

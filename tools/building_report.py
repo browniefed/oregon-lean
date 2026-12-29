@@ -4,6 +4,14 @@ import csv
 from pathlib import Path
 
 ADVICE = {
+    "adaToiletLocation": "Check the approach side and move the fixture centerline or partition into the reported range.",
+    "adaToiletClearance": "Move partitions or obstructions to provide the reported width and depth.",
+    "adaToiletOverlap": "Relocate the conflicting element and verify the remaining overlaps.",
+    "adaToiletSeat": "Adjust the installed seat height and use a seat without automatic spring return.",
+    "adaToiletSideBar": "Verify the mounting and extend or reposition the side bar relative to the rear wall.",
+    "adaToiletRearBar": "Check both spans from the fixture centerline and adjust the bar and mounting.",
+    "adaToiletFlush": "Provide a suitable flush control on the open side and verify any manual operation.",
+    "adaToiletDispenser": "Check the centerline from the fixture front, outlet height, grab bar clearance and continuous feed.",
     "adaMirrorHeight": "Lower the reflecting edge or install a taller mirror and remeasure from the finished floor.",
     "adaShelfHeight": "Move the shelf surface into the reported range and recheck the floor datum.",
     "lavatoryRate26": "Choose a faucet with a lower verified flow at the required test pressure and confirm product eligibility.",
@@ -422,6 +430,14 @@ ADVICE = {
 # Written for a recipient who can consult the cited edition separately.
 # No interpolation of measurements, private reasons, limits or source excerpts.
 ISSUE = {
+    "adaToiletLocation": "The side or rear boundary, approach or centerline is unsuitable.",
+    "adaToiletClearance": "The clearance footprint falls short along at least one axis.",
+    "adaToiletOverlap": "The recorded overlap intrudes on reserved transfer space.",
+    "adaToiletSeat": "The seat height or spring mechanism conflicts with the selected arrangement.",
+    "adaToiletSideBar": "The side bar is absent, has an unsuitable span or failed inspection.",
+    "adaToiletRearBar": "The rear bar is absent, falls short or failed inspection.",
+    "adaToiletFlush": "The flush control type, position or operation failed the inspection.",
+    "adaToiletDispenser": "The dispenser is absent or its location or delivery failed the check.",
     "adaMirrorHeight": "The bottom of the reflecting surface is too high for the selected location.",
     "adaShelfHeight": "The shelf surface is outside the permitted height range.",
     "lavatoryRate26": "The lavatory flow interval exceeds the limit for the confirmed use and occupancy.",
@@ -1597,6 +1613,18 @@ def explain(finding, item, sources, facts):
     elif rule in ("adaMirrorHeight", "adaShelfHeight"):
         result["why"] = failure_reason(rule, spec) if failed else finding["reason"]
         result.update(spec["roomAccessory"])
+    elif rule in (
+        "adaToiletLocation",
+        "adaToiletClearance",
+        "adaToiletOverlap",
+        "adaToiletSeat",
+        "adaToiletSideBar",
+        "adaToiletRearBar",
+        "adaToiletFlush",
+        "adaToiletDispenser",
+    ):
+        result["why"] = failure_reason(rule, spec) if failed else finding["reason"]
+        result.update(spec["accessibleToilet"])
     elif rule in (
         "mdDuctListing",
         "mdDuctInsulation",
