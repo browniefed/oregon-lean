@@ -9,6 +9,7 @@ from tempfile import TemporaryDirectory
 
 from building_examples import FIXTURES, examples
 from building_ifc import extract
+from building_report import findings_only, notices_only
 from law import query
 
 HERE = Path(__file__).resolve().parent
@@ -22,6 +23,37 @@ OUTCOMES = (
 )
 
 
+def check_exports(decision, facts, products):
+    """Exercise both public views against the same synthetic Lean decisions."""
+    private = {
+        value
+        for f in facts
+        for value in (f.get("subject"), f.get("evidenceRef"))
+        if isinstance(value, str) and len(value) >= 12
+    }
+    private.update(products)
+    private.add("PRIVATE")
+    expected = decision["findings"]
+    for export in (findings_only(decision, facts), notices_only(decision)):
+        rows = export["findings"]
+        if len(rows) != len(expected):
+            raise ValueError("Incomplete public IFC findings")
+        for item, (raw, row) in enumerate(zip(expected, rows), 1):
+            if (row["item"], row["rule"], row["status"]) != (
+                item,
+                raw["rule"],
+                raw["status"],
+            ):
+                raise ValueError(f"Incorrect public outcome at item {item}")
+            if not all(row.get(k) for k in ("source", "citation", "checkScope", "why")):
+                raise ValueError(f"Missing public explanation at item {item}")
+            if row["status"] != "conditionMet" and not row.get("nextStep"):
+                raise ValueError(f"Missing public next step at item {item}")
+        text = json.dumps(export)
+        if any(marker in text for marker in private):
+            raise ValueError("Private IFC identifier in public findings")
+
+
 def inventory():
     """Only use checked-in examples. Never serialize project facts or private identifiers."""
     with (AUDIT / "building-checks.csv").open() as f:
@@ -30,10 +62,11 @@ def inventory():
             for row in csv.DictReader(f)
             if row["status"] == "experimental"
         }
-    facts, origins = [], []
+    facts, origins, products = [], [], set()
 
     def collect(path, manifest, prefix=""):
-        items, _ = extract(path, json.loads(manifest.read_text()))
+        items, trace = extract(path, json.loads(manifest.read_text()))
+        products.update(trace["products"])
         if not items:
             raise ValueError(f"No checks extracted from {manifest.name}")
         facts.extend(items)
@@ -48,9 +81,11 @@ def inventory():
         for path in examples(Path(tmp)):
             collect(path, path.with_suffix(".json"), "extra/")
 
-    findings = query({"action": "building", "facts": facts})["findings"]
+    decision = query({"action": "building", "facts": facts})
+    findings = decision["findings"]
     if len(findings) != len(facts):
         raise ValueError("Lean returned an incomplete batch")
+    check_exports(decision, facts, products)
     by_rule = defaultdict(lambda: defaultdict(set))
     for fact, name, finding in zip(facts, origins, findings):
         rule, status = finding["rule"], finding["status"]

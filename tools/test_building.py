@@ -3126,6 +3126,7 @@ class Building(unittest.TestCase):
             )
         )
         mechanical += refrigerant
+        mechanical += find("mechanical", "BCD interpretation ")
         self.assertEqual({r["scope"] for r in mechanical}, {"partial", "review"})
         expected = {
             r["rule"]

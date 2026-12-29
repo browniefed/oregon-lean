@@ -181,6 +181,14 @@ inapplicable, missing evidence or review. When adding a rule, include an
 IFC example, inspect the diff and update the audit. Retain independent
 boundary tests for missing evidence, uncertainty and exceptions.
 
+The same batch exercises both public exports. It checks each item against
+its Lean verdict, requires a source, citation, scope and explanation, and
+requires a next step for every outcome other than a met condition. It
+also checks for fixture product IDs, private markers and long subject or
+evidence strings. This regression test covers the synthetic examples.
+Review exports from real projects for identifying information before
+sharing them.
+
 ### Service clearance example
 
 The [fixture](../../tools/fixtures/building/service.ifc)
