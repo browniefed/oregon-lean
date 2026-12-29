@@ -14,6 +14,28 @@ PDFS = [sp.cached(d) for d in ("boiler", "elevator")]
 
 
 class Specialty(unittest.TestCase):
+    def test_beverage_discussions(self):
+        rows = inventory({"discipline": "boiler", "prefix": sp.SCHEDULE + "(7)"})["locators"]
+        self.assertEqual(len(rows), 1)
+        discussions = rows[0]["discussion"]
+        self.assertEqual(len(discussions), 2)
+        self.assertEqual(rows[0]["sha256"], sp.RULES[sp.SCHEDULE])
+        if not importlib.util.find_spec("fitz"):
+            self.skipTest("optional PyMuPDF")
+        import fitz
+
+        for item, ordinal in zip(discussions, (4, 6)):
+            source, page = item["source"].split("#page=")
+            self.assertEqual(int(page), ordinal)
+            path = PACKET.parent / (hashlib.sha256(source.encode()).hexdigest() + ".pdf")
+            if not path.exists():
+                self.skipTest("optional Board of Boiler Rules packet")
+            self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), item["sha256"])
+            with fitz.open(path) as pdf:
+                text = " ".join(pdf[ordinal - 1].get_text().lower().split())
+                self.assertIn("beverage service", text)
+                self.assertIn("internal policy", text)
+
     def test_standards(self):
         for discipline, authority, standards in [
             ("boiler", "OAR 918-225-0430", 9),
@@ -144,6 +166,10 @@ class Specialty(unittest.TestCase):
             self.assertEqual(row["rules"], expected)
             self.assertEqual(row["sha256"], sp.RULES[sp.SCHEDULE])
         self.assertEqual([n for n, r in enumerate(rows, 1) if "comparison" in r], [9, 13, 16])
+        self.assertIn("ORS 480.525(4)", rows[6]["prerequisites"])
+        self.assertIn("statutory tank exemptions", rows[6]["gap"])
+        self.assertIn("ORS 480.560(1)", rows[0]["prerequisites"])
+        self.assertEqual(result["sources"]["ORS 480.560"], result["sources"]["ORS 480.525"])
         self.assertEqual(rows[8]["comparison"]["rule"], sp.BOARD_PACKET + "#page=28")
         self.assertEqual(rows[8]["comparison"]["summary"], sp.BOARD_PACKET + "#page=38")
         self.assertIn("internal inspection", rows[8]["gap"])

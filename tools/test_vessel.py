@@ -148,6 +148,60 @@ class Exemptions(unittest.TestCase):
         check(
             "Assembly", "pressureVessel", MISSING, **{**assembly, "boardAction": None}
         )
+        for volume, error, small_status, large_status in (
+            (4999, 1, MET, FAIL),
+            (5000, 0, MET, FAIL),
+            (5000, 1, REVIEW, REVIEW),
+            (5001, 0, FAIL, MET),
+            (0, 0, REVIEW, REVIEW),
+        ):
+            for rule, expected_status in (
+                ("BeverageSmall", small_status),
+                ("BeverageLarge", large_status),
+            ):
+                check(
+                    rule,
+                    "pressureVessel",
+                    expected_status,
+                    beverageServiceTank=True,
+                    portableBeverageTank=False,
+                    productVolumeMilliFt3=reading(volume, error),
+                )
+        for rule in ("BeverageSmall", "BeverageLarge"):
+            check(
+                rule,
+                "pressureVessel",
+                MISSING,
+                beverageServiceTank=True,
+                portableBeverageTank=False,
+                volumeMilliFt3=reading(5001),
+            )
+            check(rule, "pressureVessel", FAIL, beverageServiceTank=False)
+        check(
+            "BeverageLarge",
+            "pressureVessel",
+            FAIL,
+            beverageServiceTank=True,
+            portableBeverageTank=True,
+            productVolumeMilliFt3=reading(5001),
+        )
+        check(
+            "BeverageLarge",
+            "pressureVessel",
+            MISSING,
+            beverageServiceTank=True,
+            productVolumeMilliFt3=reading(5001),
+        )
+        check("BeveragePortable", "pressureVessel", MET, portableBeverageTank=True)
+        check("BeveragePortable", "pressureVessel", FAIL, portableBeverageTank=False)
+        check("BeveragePortable", "pressureVessel", MISSING, beverageServiceTank=True)
+        check(
+            "BeveragePortable",
+            "pressureVessel",
+            REVIEW,
+            portableBeverageTank=True,
+            boardAction=True,
+        )
         farm = {"farm": True, "solelyAgricultural": True}
         check("FarmTank", "airTank", MET, **farm)
         check(
@@ -173,7 +227,7 @@ class Exemptions(unittest.TestCase):
                 "prefix": "ORS 480.525",
             }
         )
-        self.assertEqual(len(result["locators"]), 7)
+        self.assertEqual(len(result["locators"]), 10)
         for row in result["locators"]:
             self.assertEqual(row["scope"], "partial")
             self.assertIn("ors480.html", result["sources"][row["source"]])
@@ -234,3 +288,68 @@ class VesselRecords(unittest.TestCase):
             [r["status"] for r in rows],
             [MET, MISSING, MISSING, MISSING, MET, MET, MISSING] + [FAIL] * 7,
         )
+
+    def test_beverage_tanks(self):
+        path = MODEL.with_name("beverage-tank.ifc")
+        manifest = json.loads(path.with_suffix(".json").read_text())
+        facts, _ = extract(path, manifest)
+        for action in ("buildingReport", "buildingNotice"):
+            rows = query({"action": action, "facts": facts})["findings"]
+            self.assertNotIn("PRIVATE", json.dumps(rows))
+            self.assertEqual(
+                [row["status"] for row in rows],
+                [
+                    MET,
+                    FAIL,
+                    FAIL,
+                    FAIL,
+                    MET,
+                    FAIL,
+                    FAIL,
+                    FAIL,
+                    MET,
+                ],
+            )
+            self.assertIn("installation", rows[4]["outsideCheck"].lower())
+            self.assertTrue(all("480.525(4)" in row["citation"] for row in rows))
+        self.assertEqual(
+            facts[0]["vesselReview"]["productVolumeMilliFt3"], reading(5000)
+        )
+        self.assertEqual(facts[0]["vesselReview"]["volumeMilliFt3"], reading(8000))
+
+    def test_contradictory_claim_and_inspection(self):
+        path = MODEL.with_name("inspection-cycle.ifc")
+        manifest = json.loads(path.with_suffix(".json").read_text())
+        subject = next(
+            guid
+            for guid, entry in manifest["inspectionCycleReviews"].items()
+            if "determinationRef" in entry
+        )
+        manifest["inspectionCycleReviews"] = {
+            subject: manifest["inspectionCycleReviews"][subject]
+        }
+        manifest["vesselReviews"] = {
+            subject: {
+                **self.manifest["vesselReviews"][f"{47:022}"],
+                "recordRef": "PRIVATE-OTHER",
+                "checks": ["vesselBeveragePortable"],
+            }
+        }
+        extra = f"""#2001=IFCPROPERTYSINGLEVALUE('PortableBeverageTank',$,IFCBOOLEAN(.T.),$);
+#2002=IFCPROPERTYSINGLEVALUE('RecordRef',$,IFCIDENTIFIER('PRIVATE-OTHER'),$);
+#2003=IFCPROPERTYSINGLEVALUE('ClaimConfirmed',$,IFCBOOLEAN(.T.),$);
+#2004=IFCPROPERTYSINGLEVALUE('Equipment',$,IFCLABEL('pressureVessel'),$);
+#2005=IFCPROPERTYSET('0000000000000000002005',$,'OregonVessel',$,(#2001,#2002,#2003,#2004));
+#2006=IFCRELDEFINESBYPROPERTIES('0000000000000000002006',$,$,$,(#{int(subject)}),#2005);
+"""
+        with tempfile.TemporaryDirectory() as directory:
+            changed = Path(directory) / path.name
+            changed.write_text(
+                path.read_text().replace("ENDSEC;\nEND-ISO", extra + "ENDSEC;\nEND-ISO")
+            )
+            manifest["sha256"] = hashlib.sha256(changed.read_bytes()).hexdigest()
+            facts, trace = extract(changed, manifest)
+        for key in ("inspectionCycleReviews", "vesselReviews"):
+            self.assertIn("reconcile beverage", trace[key][subject]["problem"])
+        rows = query({"action": "buildingReport", "facts": facts})["findings"]
+        self.assertEqual([r["status"] for r in rows], [MISSING] * 13)

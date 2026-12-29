@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "sha256": "09788529c497f8a8b560941458d833fbf91d9821b71898b8b0a05ddc70ee6ea7",
+  "coverageConfirmed": true,
+  "vesselReviews": {
+    "0000000000000000000022": {
+      "edition": "2025 ORS",
+      "recordRef": "PRIVATE-STATUTE-22",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "checks": [
+        "vesselBeverageSmall",
+        "vesselBeverageLarge",
+        "vesselBeveragePortable"
+      ]
+    },
+    "0000000000000000000035": {
+      "edition": "2025 ORS",
+      "recordRef": "PRIVATE-STATUTE-35",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "checks": [
+        "vesselBeverageSmall",
+        "vesselBeverageLarge",
+        "vesselBeveragePortable"
+      ]
+    },
+    "0000000000000000000048": {
+      "edition": "2025 ORS",
+      "recordRef": "PRIVATE-STATUTE-48",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "checks": [
+        "vesselBeverageSmall",
+        "vesselBeverageLarge",
+        "vesselBeveragePortable"
+      ]
+    }
+  }
+}

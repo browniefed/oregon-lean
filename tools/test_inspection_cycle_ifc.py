@@ -3,7 +3,7 @@
 import importlib.util
 import unittest
 
-from inspection_cycle_ifc import inspection_cycle
+from inspection_cycle_ifc import beverage_determination, inspection_cycle
 
 VESSEL = "0000000000000000000022"
 BOILER = "0000000000000000000040"
@@ -521,6 +521,273 @@ class InspectionCycle(unittest.TestCase):
         self.model[53].ActualFinish = "2024-03-04"
         self.rejected()
         self.assertEqual(self.trace, {})
+
+    def test_determination_ref_is_optional_and_unread(self):
+        self.entry["determinationRef"] = "PRIVATE-DETERMINATION"
+        self.assertEqual(self.measure(), {"equipmentKind": "vessel", **DATES})
+        self.assertNotIn("determination", self.trace)
+        for ref in ("", " ", " PRIVATE ", None, 7, True, "PRIVATE-RECORD"):
+            self.entry["determinationRef"] = ref
+            self.rejected()
+
+
+LINK = f"{81:022d}"
+
+
+@unittest.skipUnless(
+    importlib.util.find_spec("ifcopenshell"), "optional IFC dependency"
+)
+class BeverageDetermination(unittest.TestCase):
+    def setUp(self):
+        import ifcopenshell
+
+        self.model = ifcopenshell.file.from_string(STEP)
+        self.vessel, self.boiler = self.model[22], self.model[40]
+        self.subject = self.vessel
+        self.entry = {
+            "recordRef": "PRIVATE-RECORD",
+            "determinationRef": "PRIVATE-DETERMINATION",
+        }
+        self.document = self.refer()
+        self.link = self.associate(81, self.document)
+
+    def refer(self, name="OregonPeriodicDetermination", ref="PRIVATE-DETERMINATION"):
+        return self.model.create_entity(
+            "IfcDocumentReference", Identification=ref, Name=name
+        )
+
+    def relate(self, kind, number, **attributes):
+        return self.model.create_entity(kind, GlobalId=f"{number:022d}", **attributes)
+
+    def associate(self, number, document, *objects):
+        return self.relate(
+            "IfcRelAssociatesDocument",
+            number,
+            RelatedObjects=objects or (self.vessel,),
+            RelatingDocument=document,
+        )
+
+    def typed(self, kind="PRESSUREVESSEL"):
+        declared = self.relate("IfcTankType", 90, PredefinedType=kind)
+        self.relate(
+            "IfcRelDefinesByType",
+            91,
+            RelatedObjects=(self.vessel,),
+            RelatingType=declared,
+        )
+        return declared
+
+    def read(self):
+        self.trace = {}
+        return beverage_determination(self.subject, self.entry, self.trace)
+
+    def rejected(self):
+        with self.assertRaises(ValueError):
+            self.read()
+        self.assertEqual(self.trace, {})
+
+    def test_reading(self):
+        self.assertIs(self.read(), True)
+        self.assertEqual(self.trace, {"determination": LINK})
+        self.document.Location = "private://determination"
+        self.document.Description = "Reviewed"
+        self.typed()
+        self.assertIs(self.read(), True)
+
+    def test_full_manifest_entry(self):
+        self.entry.update(
+            edition="2024 OBPVSC",
+            source="PRIVATE-PROJECT",
+            inspectionsConfirmed=True,
+            inspections=list(TASKS),
+        )
+        self.assertIs(self.read(), True)
+
+    def test_nothing_declared(self):
+        self.model.remove(self.link)
+        self.model.remove(self.document)
+        del self.entry["determinationRef"]
+        self.assertIs(self.read(), False)
+        self.assertEqual(self.trace, {})
+        self.typed()
+        self.associate(82, self.refer("OperatingManual", "PRIVATE-MANUAL"))
+        self.assertIs(self.read(), False)
+
+    def test_claim_without_document(self):
+        self.model.remove(self.link)
+        self.rejected()
+        self.model.remove(self.document)
+        self.rejected()
+
+    def test_document_without_claim(self):
+        del self.entry["determinationRef"]
+        self.rejected()
+
+    def test_manifest(self):
+        for ref in ("", " ", " PRIVATE-DETERMINATION", None, 7, True):
+            self.entry["determinationRef"] = ref
+            self.rejected()
+        self.entry["determinationRef"] = "PRIVATE-DETERMINATION"
+        for ref in ("", None, 7):
+            self.entry["recordRef"] = ref
+            self.rejected()
+        del self.entry["recordRef"]
+        self.rejected()
+        self.entry = None
+        self.rejected()
+
+    def test_record_is_not_a_determination(self):
+        self.entry["determinationRef"] = "PRIVATE-RECORD"
+        self.document.Identification = "PRIVATE-RECORD"
+        self.rejected()
+
+    def test_identification(self):
+        for ref in ("OTHER", "private-determination", "PRIVATE-DETERMINATION ", None):
+            self.document.Identification = ref
+            self.rejected()
+
+    def test_name(self):
+        for name in (
+            "oregonperiodicdetermination",
+            "Oregon Periodic Determination",
+            "OregonPeriodicDetermination ",
+            "OregonPeriodicDeterminationDraft",
+            "Oregon_Periodic-Determination",
+            "OregonDetermination",
+            None,
+        ):
+            self.document.Name = name
+            self.rejected()
+
+    def test_unrelated_documents_ignored(self):
+        self.associate(82, self.refer("OperatingManual", "PRIVATE-MANUAL"))
+        information = self.model.create_entity(
+            "IfcDocumentInformation", Identification="PRIVATE-DATA", Name="DataReport"
+        )
+        self.associate(83, information)
+        self.associate(84, self.refer("OperatingManual", "PRIVATE-RECORD"), self.boiler)
+        self.assertIs(self.read(), True)
+        self.assertEqual(self.trace, {"determination": LINK})
+
+    def test_other_vessel_determination_ignored(self):
+        other = self.relate("IfcTank", 85, PredefinedType="PRESSUREVESSEL")
+        document = self.refer(ref="PRIVATE-OTHER")
+        self.associate(86, document, other)
+        self.assertIs(self.read(), True)
+        document.Identification = "PRIVATE-DETERMINATION"
+        self.rejected()
+        document.Identification = "PRIVATE-RECORD"
+        self.rejected()
+
+    def test_shared_association(self):
+        self.link.RelatedObjects = (self.vessel, self.boiler)
+        self.rejected()
+
+    def test_reference_associated_twice(self):
+        self.associate(82, self.document, self.boiler)
+        self.rejected()
+
+    def test_repeated_association(self):
+        self.associate(82, self.document)
+        self.rejected()
+
+    def test_two_determinations(self):
+        extra = self.associate(82, self.refer(ref="PRIVATE-SECOND"))
+        self.rejected()
+        extra.RelatingDocument.Identification = "PRIVATE-DETERMINATION"
+        self.rejected()
+        extra.RelatingDocument.Name = "Oregon periodic determination (superseded)"
+        extra.RelatingDocument.Identification = "PRIVATE-SECOND"
+        self.rejected()
+
+    def test_identification_reused(self):
+        self.associate(82, self.refer("OperatingManual"), self.boiler)
+        self.rejected()
+
+    def test_unassociated_reference_reuses_identification(self):
+        self.refer("OperatingManual")
+        self.rejected()
+
+    def test_document_information(self):
+        information = self.model.create_entity(
+            "IfcDocumentInformation",
+            Identification="PRIVATE-FILE",
+            Name="Determination file",
+        )
+        self.document.ReferencedDocument = information
+        self.rejected()
+        self.document.ReferencedDocument = None
+        self.assertIs(self.read(), True)
+        information.Identification = "PRIVATE-DETERMINATION"
+        self.rejected()
+        information.Identification = "PRIVATE-FILE"
+        information.Name = "OregonPeriodicDetermination"
+        self.associate(82, information)
+        self.rejected()
+
+    def test_information_in_place_of_reference(self):
+        self.model.remove(self.link)
+        self.model.remove(self.document)
+        information = self.model.create_entity(
+            "IfcDocumentInformation",
+            Identification="PRIVATE-DETERMINATION",
+            Name="OregonPeriodicDetermination",
+        )
+        self.associate(82, information)
+        self.rejected()
+
+    def test_declared_by_type(self):
+        declared = self.typed()
+        extra = self.associate(82, self.refer(ref="PRIVATE-TYPE"), declared)
+        self.rejected()
+        self.model.remove(extra)
+        self.assertIs(self.read(), True)
+        self.link.RelatedObjects = (declared,)
+        self.rejected()
+        del self.entry["determinationRef"]
+        self.rejected()
+
+    def test_equipment_type(self):
+        declared = self.typed("STORAGE")
+        self.rejected()
+        declared.PredefinedType = "PRESSUREVESSEL"
+        self.assertIs(self.read(), True)
+
+    def test_equipment(self):
+        for kind in ("STORAGE", "EXPANSION", "USERDEFINED", None):
+            self.vessel.PredefinedType = kind
+            self.rejected()
+        self.vessel.PredefinedType = "PRESSUREVESSEL"
+        self.link.RelatedObjects = (self.boiler,)
+        self.subject = self.boiler
+        self.rejected()
+        del self.entry["determinationRef"]
+        self.model.remove(self.link)
+        self.rejected()
+
+    def test_duplicate_ids(self):
+        for item in (self.vessel, self.link):
+            kept = item.GlobalId
+            for guid in ("0000000000000000000001", "short"):
+                item.GlobalId = guid
+                self.rejected()
+            item.GlobalId = kept
+        self.assertIs(self.read(), True)
+
+    def test_schema(self):
+        import ifcopenshell
+
+        self.model = ifcopenshell.file.from_string(
+            STEP.replace("FILE_SCHEMA(('IFC4'))", "FILE_SCHEMA(('IFC4X3_ADD2'))")
+        )
+        self.vessel = self.subject = self.model[22]
+        self.associate(81, self.refer())
+        self.rejected()
+
+    def test_failures_are_value_errors(self):
+        for obj in (None, self.model[1], self.document):
+            self.subject = obj
+            self.rejected()
 
 
 if __name__ == "__main__":

@@ -750,6 +750,9 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | vesselFarmBoiler | 2025 ORS | Agricultural boiler exemption criteria | determination |
 | vesselFarmTank | 2025 ORS | Agricultural air tank exemption criteria | determination |
 | vesselLowPressure | 2025 ORS | Low-pressure vessel operating and relief criteria | determination |
+| vesselBeveragePortable | 2025 ORS | Portable beverage tank exemption | determination |
+| vesselBeverageLarge | 2025 ORS | Larger nonportable beverage service tank exemption | determination |
+| vesselBeverageSmall | 2025 ORS | Beverage service tank product volume exemption | determination |
 | alarmCircuitDedicated | 2026 OESC | Dedicated fire alarm branch circuit | determination |
 | alarmCircuitLocation | 2026 OESC | Protective device location at the alarm control unit | determination |
 | alarmCircuitMarking | 2026 OESC | Disconnect identification color and wording | determination |

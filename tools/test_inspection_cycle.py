@@ -29,6 +29,10 @@ def fact(kind, **changes):
             "inventoryConfirmed": True,
             "classificationConfirmed": True,
             "anniversaryBasisConfirmed": True,
+            "periodicRequired": True,
+            "serviceInterrupted": False,
+            "internalAnchorConfirmed": True,
+            "externalAnchorConfirmed": True,
             "equipmentKind": "steamBoiler",
             "specialPermission": False,
             "additionalOrders": False,
@@ -116,6 +120,41 @@ class InspectionCycle(unittest.TestCase):
             )
         )
     )
+
+    def test_periodic_basis(self):
+        cases = []
+        for side in ("Internal", "External"):
+            key = side.lower() + "AnchorConfirmed"
+            for setting, result in (
+                ({"periodicRequired": None}, MISSING),
+                ({"periodicRequired": False}, OUT),
+                ({"serviceInterrupted": None}, MISSING),
+                ({"serviceInterrupted": True}, REVIEW),
+                ({key: None}, MISSING),
+                ({key: False}, REVIEW),
+            ):
+                cases.append((fact("Power" + side, **setting), result))
+        cases.append((fact("PowerExternal", internalAnchorConfirmed=False), MET))
+        cases.append((fact("PowerInternal", externalAnchorConfirmed=False), MET))
+        self.compare(cases)
+
+    @unittest.skipUnless(
+        importlib.util.find_spec("ifcopenshell"), "optional IFC dependency"
+    )
+    def test_unmatched_determinations(self):
+        packet = json.loads(MODEL.with_suffix(".json").read_text())
+        subjects = {
+            k: v
+            for k, v in packet["inspectionCycleReviews"].items()
+            if "determinationRef" in v
+        }
+        self.assertEqual(len(subjects), 2)
+        packet["inspectionCycleReviews"] = subjects
+        first, second = subjects.values()
+        first["determinationRef"] = second.pop("determinationRef")
+        facts, _ = extract(MODEL, packet)
+        self.assertEqual(len(facts), 24)
+        self.compare([(f, MISSING) for f in facts])
 
     def test_anniversary(self):
         cases = []
@@ -224,6 +263,8 @@ class InspectionCycle(unittest.TestCase):
                 **dict(
                     {
                         "equipmentKind": "vessel",
+                        "beverageServiceTank": False,
+                        "portableBeverageTank": False,
                         "power": None,
                         "unfired": True,
                         "publicAssembly": False,
@@ -306,6 +347,36 @@ class InspectionCycle(unittest.TestCase):
                 FAIL,
             ),
         ]
+        for key in ("beverageServiceTank", "portableBeverageTank"):
+            cases.append((vessel(**{key: None}), MISSING))
+            cases.append((vessel(**{key: True}), REVIEW))
+            cases.append((vessel(periodicRequired=False, **{key: True}), OUT))
+        for rule in ("BeverageExternal", "BeverageInternal", "ResidualExternal"):
+            for ref in (None, " ", "PRIVATE-RECORD", " PRIVATE-RECORD "):
+                cases.append(
+                    (
+                        vessel(
+                            rule,
+                            fixedAirOnly=False,
+                            beverageCo2OrHydropneumatic=True,
+                            determinationRef=ref,
+                        ),
+                        REVIEW,
+                    )
+                )
+            for key in ("beverageServiceTank", "portableBeverageTank"):
+                cases.append(
+                    (
+                        vessel(
+                            rule,
+                            fixedAirOnly=False,
+                            beverageCo2OrHydropneumatic=True,
+                            determinationRef="PRIVATE-AUTHORITY",
+                            **{key: True},
+                        ),
+                        REVIEW,
+                    )
+                )
         for beverage, limit in [(False, 200000), (True, 300000)]:
             for key, cap in [("operatingMilliPsig", limit), ("volumeMilliFt3", 20000)]:
                 for v, err, result in [
@@ -318,6 +389,7 @@ class InspectionCycle(unittest.TestCase):
                     options = {
                         "fixedAirOnly": not beverage,
                         "beverageCo2OrHydropneumatic": beverage,
+                        "determinationRef": "PRIVATE-DECISION" if beverage else None,
                         "operatingMilliPsig": {"value": limit, "error": 0},
                     }
                     options[key] = {"value": v, "error": err}

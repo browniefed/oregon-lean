@@ -134,6 +134,19 @@ SCHEDULE_TOPICS = (
     "Deputy inspection",
     "Summary table",
 )
+# Discussion records only. Neither packet decides a particular tank's status.
+BEVERAGE_DISCUSSIONS = (
+    (
+        "https://www.oregon.gov/bcd/boards/Documents/boiler-20260901-agenda.pdf",
+        4,
+        "f923045560325da1c15b12038a4bf8746571230ca95dae7d5891db266af7f930",
+    ),
+    (
+        "https://www.oregon.gov/bcd/boards/Documents/boiler-20261201-agenda.pdf",
+        6,
+        "c5bb1789b3d2cb5ae99331341abb678c74a53f563f3b314b37fabf1f4a00fbac",
+    ),
+)
 SCHEDULE_CONFLICT = (
     "Confirm the internal inspection duty with BCD. The four-year category in "
     "Table 1-B of the 2023 compilation includes an internal inspection, while "
@@ -176,6 +189,18 @@ def _schedule(index, topics, checks, source):
                     "Verify jurisdiction, the calendar basis, special permissions, extensions and "
                     "any orders. One completed pair cannot establish current inspection status."
                 )
+        if number <= 11:
+            topic["prerequisites"] = ["ORS 480.560(1)", "ORS 480.525"]
+        if number == 7:
+            topic["prerequisites"].append("ORS 480.525(4)")
+            topic["discussion"] = [
+                {"source": f"{url}#page={page}", "sha256": digest}
+                for url, page, digest in BEVERAGE_DISCUSSIONS
+            ]
+            topic["gap"] = (
+                "Confirm the beverage vessel falls outside the statutory tank exemptions. "
+                "Review installation duties separately. " + topic["gap"]
+            )
         topics[len(index)] = topic
         index.append(("boiler", SCHEDULE, identifier, "partial" if active else "review", None))
 

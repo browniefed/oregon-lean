@@ -10,6 +10,7 @@ open Measurement (Range)
 
 inductive Check where
   | storage | instantaneous | small | assembly | lowPressure | farmBoiler | farmTank
+  | beverageSmall | beverageLarge | beveragePortable
   deriving DecidableEq
 
 structure Record where
@@ -41,6 +42,9 @@ structure Record where
   farm : Option Bool := none
   solelyAgricultural : Option Bool := none
   greenhouse : Option Bool := none
+  beverageServiceTank : Option Bool := none
+  portableBeverageTank : Option Bool := none
+  productVolumeMilliFt3 : Option Reading := none
   deriving FromJson, ToJson, Inhabited
 
 def ceiling (r : Reading) (unit : String) (n : Nat) : Range := ⟨r,unit,0,some n⟩
@@ -90,6 +94,32 @@ theorem low_sound (op setting working : Reading) (why : String)
   simp_all
   omega
 
+/-- Subsection (4)(a) and (b) use product volume, independently of vessel
+    volume. Only (a) includes equality at five cubic feet. -/
+def beverageVolume (large : Bool) (product : Reading) : Finding :=
+  if product.low == 0 then .review "Verify the positive product volume and its units."
+  else if product.high ≤ 5000 then
+    if large then .failed "Product volume is at most five cubic feet. The claim under (4)(b) fails."
+    else .met "Product volume meets the five cubic foot limit in (4)(a)."
+  else if product.low > 5000 then
+    if large then .met "Product volume exceeds five cubic feet. Installation permits and installation inspections remain required under (4)(b)."
+    else .failed "Product volume exceeds the five cubic foot limit for the claim under (4)(a)."
+  else .review "Resolve product volume uncertainty at five cubic feet."
+
+theorem beverage_small_sound (product : Reading) :
+    ((beverageVolume false product).value = some 1 → product.high ≤ 5000) ∧
+    ((beverageVolume false product).value = some 0 → product.low > 5000) := by
+  unfold beverageVolume
+  repeat' split
+  all_goals simp_all [Finding.value]
+
+theorem beverage_large_sound (product : Reading) :
+    ((beverageVolume true product).value = some 1 → product.low > 5000) ∧
+    ((beverageVolume true product).value = some 0 → product.high ≤ 5000) := by
+  unfold beverageVolume
+  repeat' split
+  all_goals simp_all [Finding.value]
+
 def evaluate (k : Check) (r : Record) : Option Finding := do
   guard (r.recordConfirmed == some true && r.inventoryConfirmed == some true &&
     r.recordRef.any (fun s => !s.trimAscii.isEmpty))
@@ -135,6 +165,17 @@ def evaluate (k : Check) (r : Record) : Option Finding := do
     if k == .farmBoiler then
       if ← r.greenhouse then return .failed "The boiler serves a greenhouse."
     checkLimits k r
+  | .beverageSmall | .beverageLarge =>
+    if !(← r.beverageServiceTank) then
+      return .failed "The claimed exemption requires a beverage service tank."
+    if k == .beverageLarge then
+      if ← r.portableBeverageTank then
+        return .failed "Portable beverage tanks fall under (4)(c). The claim under (4)(b) fails."
+    return beverageVolume (k == .beverageLarge) (← r.productVolumeMilliFt3)
+  | .beveragePortable =>
+    if !(← r.portableBeverageTank) then
+      return .failed "The claim under (4)(c) requires a portable beverage tank."
+    return .met "The portable beverage tank qualifies under (4)(c) regardless of product volume."
 
 theorem missing_claim (k : Check) (r : Record) (h : r.claimConfirmed = none) :
     evaluate k r = none := by
@@ -142,10 +183,16 @@ theorem missing_claim (k : Check) (r : Record) (h : r.claimConfirmed = none) :
   simp [h, guard]
 
 def metrics (k : Check) (r : Record) : Json :=
-  if k == .lowPressure then
+  match k with
+  | .beverageSmall | .beverageLarge =>
+    Json.mkObj ([("beverageServiceTank", toJson r.beverageServiceTank),
+      ("productVolumeMilliFt3", toJson r.productVolumeMilliFt3)] ++
+      if k == .beverageLarge then [("portableBeverageTank", toJson r.portableBeverageTank)] else [])
+  | .beveragePortable => Json.mkObj [("portableBeverageTank", toJson r.portableBeverageTank)]
+  | .lowPressure =>
     Json.mkObj [("operatingMilliPsig",toJson r.operatingMilliPsig),
       ("reliefSetMilliPsig",toJson r.reliefSetMilliPsig),
       ("workingLimitMilliPsig",toJson r.workingLimitMilliPsig)]
-  else Json.mkObj [("ratings", Json.mkObj (((screens k r).getD []).map fun (n,v) => (n, toJson v)))]
+  | _ => Json.mkObj [("ratings", Json.mkObj (((screens k r).getD []).map fun (n,v) => (n, toJson v)))]
 
 end Oregon.Building.Vessel

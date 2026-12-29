@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "sha256": "ccbd0c08ba331f59788614b65a29becb9e59519cf55355a53be2e91eca9aeba1",
+  "sha256": "acce59825b1663d4dd1f2c4afd54a7a51e173ab03fd7e8890b35b7ebc70f1deb",
   "coverageConfirmed": true,
   "inspectionCycleReviews": {
     "0000000000000000000022": {
@@ -201,7 +201,8 @@
         "0000000000000000000384",
         "0000000000000000000387",
         "0000000000000000000390"
-      ]
+      ],
+      "determinationRef": "PRIVATE-AUTHORITY-378"
     },
     "0000000000000000000414": {
       "edition": "2024 OBPVSC",
@@ -217,7 +218,8 @@
         "0000000000000000000420",
         "0000000000000000000423",
         "0000000000000000000426"
-      ]
+      ],
+      "determinationRef": "PRIVATE-AUTHORITY-414"
     },
     "0000000000000000000450": {
       "edition": "2024 OBPVSC",

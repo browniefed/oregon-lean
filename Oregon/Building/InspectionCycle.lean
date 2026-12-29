@@ -54,6 +54,13 @@ structure Record where
   inventoryConfirmed : Option Bool := none
   equipmentKind : Option String := none
   classificationConfirmed : Option Bool := none
+  periodicRequired : Option Bool := none
+  serviceInterrupted : Option Bool := none
+  internalAnchorConfirmed : Option Bool := none
+  externalAnchorConfirmed : Option Bool := none
+  beverageServiceTank : Option Bool := none
+  portableBeverageTank : Option Bool := none
+  determinationRef : Option String := none
   anniversaryBasisConfirmed : Option Bool := none
   specialPermission : Option Bool := none
   additionalOrders : Option Bool := none
@@ -157,6 +164,26 @@ def interval (s : Schedule) (r : Record) : Option Finding := do
     guard (r.externalPairAccepted == some true)
     InspectionDates.compareInterval s.years (← r.externalPrevious) (← r.externalNext)
 
+/-- ORS 480.525(4) separates beverage tanks from the broader service
+    description in OAR 918-225-0570(7). Apply the statutory screen before
+    routing to *any* vessel class, including oversized or public-use vessels. -/
+private def jurisdiction (kind : String) (r : Record) : Option (Option Finding) := do
+  let required ← r.periodicRequired
+  if kind == "vessel" then
+    let serviceTank ← r.beverageServiceTank
+    let portable ← r.portableBeverageTank
+    if serviceTank || portable then
+      if required then
+        return some (.review "Reconcile the periodic inspection claim with ORS 480.525(4).")
+      return some (.outside "Beverage tank under ORS 480.525(4). Check installation duties separately.")
+    if required && r.beverageCo2OrHydropneumatic == some true then
+      if !(r.determinationRef.any fun ref => !ref.trimAscii.isEmpty &&
+          some ref.trimAscii.toString != r.recordRef.map (fun id => id.trimAscii.toString)) then
+        return some (.review "Document why the beverage vessel falls outside ORS 480.525(4).")
+  if !required then
+    return some (.outside "The reviewed asset is exempt from periodic inspection under ORS 480.560.")
+  return none
+
 def evaluate (k : Check) (r : Record) : Option Finding := do
   guard (r.recordConfirmed == some true && r.inventoryConfirmed == some true &&
     r.recordRef.any (fun ref => !ref.trimAscii.isEmpty) && r.classificationConfirmed == some true)
@@ -167,12 +194,26 @@ def evaluate (k : Check) (r : Record) : Option Finding := do
   let s := schedule k
   if (kind == "vessel") != decide (s.subsection > 4) then
     return .outside "This interval applies to a different equipment family."
+  if let some stop ← jurisdiction kind r then return stop
   let subsection ← if kind == "vessel" then vessel r else boiler kind r
   if subsection == 0 then
     return .review "Resolve overlapping or unsupported classifications and any uncertain vessel limits."
   if subsection != s.subsection then return .outside "A different inspection category applies."
+  if ← r.serviceInterrupted then
+    return .review "Confirm the inspection schedule across the interruption in service."
   guard (r.anniversaryBasisConfirmed == some true)
+  let anchor ← if s.internal then r.internalAnchorConfirmed else r.externalAnchorConfirmed
+  if !anchor then
+    return .review "Confirm that the earlier periodic inspection starts the applicable cycle."
   interval s r
+
+theorem exempt_tank (r : Record) (h : r.beverageServiceTank = some true ∨
+    r.portableBeverageTank = some true) :
+    jurisdiction "vessel" r ≠ some none := by
+  cases hp : r.periodicRequired <;> cases ht : r.beverageServiceTank <;>
+    cases hb : r.portableBeverageTank <;> simp_all [jurisdiction]
+  all_goals repeat' split
+  all_goals simp_all
 
 def metrics (k : Check) (_ : Record) : Json :=
   let s := schedule k

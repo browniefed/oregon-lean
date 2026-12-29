@@ -896,3 +896,20 @@ extensions use the rule as amended effective April 1, 2025. The
 explains the change to the shutdown schedule.
 Review alternate inspection methods and the inspector's actual waiver
 decision under (13). Additional orders under (14) can affect either kind.
+
+### Beverage service and periodic inspection
+
+Read [ORS 480.525(4) and 480.560(1)](https://www.oregonlegislature.gov/bills_laws/ors/ors480.html)
+before applying OAR 918-225-0570(7). The statutory classification governs
+the periodic inspection question independently of the amount of product.
+Product volume and portability matter for installation duties. Check the
+actual installation permit and inspection separately for the larger
+nonportable service tank route.
+
+The [June meeting minutes](https://www.oregon.gov/bcd/boards/Documents/boiler-20260901-agenda.pdf#page=4)
+and [September discussion](https://www.oregon.gov/bcd/boards/Documents/boiler-20261201-agenda.pdf#page=6)
+record questions about how the division treats CO2 storage for dispensing
+beverages. These discussions do not settle individual classifications.
+Obtain a determination before applying a periodic interval to such a
+vessel. Neither IFC type nor pressure, vessel capacity or a dispensing
+connection alone resolves the statutory terms.

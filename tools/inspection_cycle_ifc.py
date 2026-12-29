@@ -20,7 +20,10 @@ previous and the next inspection. With fewer than two, neither is reported.
 
 The manifest entry carries the review context plus exactly
 ``inspectionsConfirmed`` and ``inspections``, the GlobalIds of every classified
-inspection task on the occurrence, completed or not.
+inspection task on the occurrence, completed or not. It may also carry
+``determinationRef``, the private identification of a reviewed legal
+determination. ``inspection_cycle`` only checks its form. Whether the model
+carries that determination is read separately by ``beverage_determination``.
 """
 
 import re
@@ -42,6 +45,17 @@ TASK_KIND = "USERDEFINED"
 INSPECTIONS = {"InternalInspection": "internal", "ExternalInspection": "external"}
 COMPLETED = "Completed"
 EXTRAS = {"inspectionsConfirmed", "inspections"}
+DETERMINATION_REF = "determinationRef"
+DETERMINATION = "OregonPeriodicDetermination"
+VESSEL = ("IfcTank", "PRESSUREVESSEL")
+FAILURES = (
+    AttributeError,
+    TypeError,
+    IndexError,
+    KeyError,
+    RuntimeError,
+    OverflowError,
+)
 FORECASTS = {"PREDICTED", "SIMULATED"}
 STAMP = re.compile("([0-9]{4})-([0-9]{2})-([0-9]{2})T([0-9]{2}):([0-9]{2}):([0-9]{2})")
 
@@ -99,12 +113,141 @@ def _finished(task, model):
     return end.date().isoformat()
 
 
+def _private(entry, name):
+    """One nonblank private reference with no surrounding whitespace."""
+    text = entry.get(name)
+    return isinstance(text, str) and bool(text) and text == text.strip()
+
+
+def _determination_ref(entry):
+    """The optional determination reference, never the inspection record itself."""
+    if DETERMINATION_REF not in entry:
+        return None
+    require(
+        _private(entry, DETERMINATION_REF)
+        and entry[DETERMINATION_REF] != entry.get("recordRef"),
+        "identify the reviewed determination apart from the inspection record",
+    )
+    return entry[DETERMINATION_REF]
+
+
+def _identified(model):
+    """A test that each given root has a well formed GlobalId of its own."""
+    counts = Counter(root.GlobalId for root in model.by_type("IfcRoot"))
+
+    def unique(*objects):
+        return all(
+            isinstance(item.GlobalId, str)
+            and re.fullmatch(r"[0-3][0-9A-Za-z_$]{21}", item.GlobalId)
+            and counts[item.GlobalId] == 1
+            for item in objects
+        )
+
+    return unique
+
+
+def _declares(document):
+    """Whether a document, or one it is tied to, is named as a determination."""
+    related = [document]
+    if document.is_a("IfcDocumentReference"):
+        related.append(document.ReferencedDocument)
+    elif document.is_a("IfcDocumentInformation"):
+        related.extend(document.HasDocumentReferences)
+    return any(
+        isinstance(getattr(item, "Name", None), str)
+        and "periodicdetermination" in re.sub(r"[\W_]", "", item.Name).lower()
+        for item in related
+        if item is not None
+    )
+
+
+def _declarations(holder):
+    return [
+        link
+        for link in holder.HasAssociations
+        if link.is_a("IfcRelAssociatesDocument") and _declares(link.RelatingDocument)
+    ]
+
+
+def beverage_determination(obj, entry, trace):
+    """Whether one pressure vessel carries the reviewed periodic determination.
+
+    Evidence only. What the determination decides is not read here.
+
+    True when the vessel's own IfcRelAssociatesDocument relates it, alone, to
+    one IfcDocumentReference named ``OregonPeriodicDetermination`` whose
+    ``Identification`` is the manifest ``determinationRef``. False when neither
+    the manifest nor the vessel or its type declares a determination. Anything
+    between the two is refused.
+    """
+    try:
+        require(
+            isinstance(entry, dict)
+            and isinstance(entry.get("recordRef"), str)
+            and bool(entry["recordRef"]),
+            "confirm the independently reviewed inspection record",
+        )
+        ref = _determination_ref(entry)
+        model = obj.file
+        require(model.schema == "IFC4", "supply an IFC4 model")
+        unique = _identified(model)
+        require(
+            unique(obj) and (obj.is_a(), obj.PredefinedType) == VESSEL,
+            "resolve one pressure vessel",
+        )
+        for relation in obj.IsTypedBy:
+            declared = relation.RelatingType
+            require(
+                len(obj.IsTypedBy) == 1
+                and relation.is_a() == "IfcRelDefinesByType"
+                and declared.is_a() == VESSEL[0] + "Type"
+                and declared.PredefinedType == VESSEL[1]
+                and not _declarations(declared),
+                "declare a determination on the vessel occurrence alone",
+            )
+        links = _declarations(obj)
+        if ref is None:
+            require(not links, "review the determination the model declares")
+            return False
+        require(len(links) == 1, "associate one reviewed determination directly")
+        link = links[0]
+        document = link.RelatingDocument
+        require(
+            unique(link)
+            and link.is_a() == "IfcRelAssociatesDocument"
+            and link.RelatedObjects == (obj,)
+            and document.is_a() == "IfcDocumentReference"
+            and document.Name == DETERMINATION
+            and document.Identification == ref
+            and document.ReferencedDocument is None
+            and document.DocumentRefForObjects == (link,),
+            "bind one reviewed determination to this vessel alone",
+        )
+        require(
+            not any(
+                other != document
+                and (
+                    other.Identification == ref
+                    or (_declares(other) and other.Identification == entry["recordRef"])
+                )
+                for kind in ("IfcDocumentReference", "IfcDocumentInformation")
+                for other in model.by_type(kind)
+            ),
+            "resolve a document that conflicts with the reviewed determination",
+        )
+        trace.update(determination=link.GlobalId)
+        return True
+    except FAILURES as exc:
+        raise ValueError("invalid IFC determination record") from exc
+
+
 def inspection_cycle(obj, entry, trace):
     """Classify the equipment and report its two latest inspection dates per kind."""
     try:
         require(
             isinstance(entry, dict)
-            and set(entry) - review_context(entry).keys() == EXTRAS
+            and set(entry) - review_context(entry).keys() - {DETERMINATION_REF}
+            == EXTRAS
             and entry["inspectionsConfirmed"] is True
             and isinstance(entry["inspections"], list)
             and all(isinstance(item, str) for item in entry["inspections"])
@@ -113,18 +256,10 @@ def inspection_cycle(obj, entry, trace):
             and bool(entry["recordRef"]),
             "confirm the independently reviewed inspection tasks and their record",
         )
+        _determination_ref(entry)
         model = obj.file
         require(model.schema == "IFC4", "supply an IFC4 model")
-        counts = Counter(root.GlobalId for root in model.by_type("IfcRoot"))
-
-        def unique(*objects):
-            return all(
-                isinstance(item.GlobalId, str)
-                and re.fullmatch(r"[0-3][0-9A-Za-z_$]{21}", item.GlobalId)
-                and counts[item.GlobalId] == 1
-                for item in objects
-            )
-
+        unique = _identified(model)
         kind = (obj.is_a(), obj.PredefinedType)
         require(
             unique(obj) and kind in EQUIPMENT_KINDS,
@@ -200,12 +335,5 @@ def inspection_cycle(obj, entry, trace):
             ],
         )
         return result
-    except (
-        AttributeError,
-        TypeError,
-        IndexError,
-        KeyError,
-        RuntimeError,
-        OverflowError,
-    ) as exc:
+    except FAILURES as exc:
         raise ValueError("invalid IFC inspection record") from exc

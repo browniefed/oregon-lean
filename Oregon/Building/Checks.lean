@@ -200,6 +200,7 @@ inductive Rule where
   | wetVentLastConnection
   | vesselStorage | vesselInstantaneous | vesselAssembly | vesselSmall
   | vesselFarmBoiler | vesselFarmTank | vesselLowPressure
+  | vesselBeverageSmall | vesselBeverageLarge | vesselBeveragePortable
   | alarmCircuitDedicated | alarmCircuitLocation | alarmCircuitMarking | alarmCircuitLegibility
   | alarmCircuitProtection
   | serviceCurrentMarking | serviceCurrentDocumentation | serviceCurrentModification
@@ -1378,6 +1379,15 @@ def spec : Rule → Spec
   | .vesselLowPressure => ⟨"2025 ORS", "480.525(3)(d)",
     "Low-pressure vessel operating and relief criteria",
     "Only the claimed exemption criteria. Verify other duties and any board action. Construction and installation duties remain under subsection (3).", "determination", 1, false⟩
+  | .vesselBeverageSmall => ⟨"2025 ORS", "480.525(4)(a)",
+    "Beverage service tank product volume exemption",
+    "Check the specific exemption with the inspector. Larger nonportable service tanks retain installation permit and inspection duties.", "determination", 1, false⟩
+  | .vesselBeverageLarge => ⟨"2025 ORS", "480.525(4)(b)",
+    "Larger nonportable beverage service tank exemption",
+    "Check the specific exemption with the inspector. Larger nonportable service tanks retain installation permit and inspection duties.", "determination", 1, false⟩
+  | .vesselBeveragePortable => ⟨"2025 ORS", "480.525(4)(c)",
+    "Portable beverage tank exemption",
+    "Check the specific exemption with the inspector. Larger nonportable service tanks retain installation permit and inspection duties.", "determination", 1, false⟩
   | .alarmCircuitDedicated => ⟨"2026 OESC", "760.41(B)",
     "Dedicated fire alarm branch circuit",
     "Confirm circuit classification and the complete installation separately. Excludes 760.121.", "determination", 1, false⟩
@@ -4140,6 +4150,9 @@ def Rule.vesselKind : Rule → Option Vessel.Check
   | .vesselFarmBoiler => some .farmBoiler
   | .vesselFarmTank => some .farmTank
   | .vesselLowPressure => some .lowPressure
+  | .vesselBeverageSmall => some .beverageSmall
+  | .vesselBeverageLarge => some .beverageLarge
+  | .vesselBeveragePortable => some .beveragePortable
   | _ => none
 
 def Rule.fireAlarmKind : Rule → Option FireAlarm.Check

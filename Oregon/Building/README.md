@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 877 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 880 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and [IFC examples for each registered check](#ifc-examples-by-rule). | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -198,8 +198,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-160 stored models with 173 manifests and 120 generated models. Each of the
-877 rules reaches at least one `conditionMet` or `conditionFailed`
+161 stored models with 174 manifests and 120 generated models. Each of the
+880 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad`, `liftPowerOpening`, `accessAffected`,
 `accessElevatorRequired` and `osscAssemblyPrimary`. For these triggers,
@@ -4780,6 +4780,15 @@ other tank classifications with the selected route before proceeding.
   Supply ReliefValve for (1)(g) and (h). ReliefDevice alone only addresses
   the device type for (3)(d). Known board action under subsection (2)
   sends overlapping pressure vessel claims to review.
+* For the [beverage tank examples](../../tools/fixtures/building/beverage-tank.json)
+  use pressureVessel. The `vesselBeverageSmall` and `vesselBeverageLarge`
+  claims require BeverageServiceTank and ProductVolumeMilliFt3 with
+  ProductVolumeMilliFt3Error, both in thousandths of a cubic foot.
+  Total vessel volume cannot establish product volume. Exactly five cubic
+  feet belongs to the smaller route. The larger route also requires
+  PortableBeverageTank to be false and retains installation permit and
+  inspection duties. Use `vesselBeveragePortable` for a separately reviewed
+  portable tank classification regardless of volume.
 * Use boiler or airTank for the farm routes. Document exclusive agricultural
   use, farm location and, for a boiler, greenhouse service and operating
   pressure. The boiler limit includes equality.
@@ -6068,6 +6077,24 @@ of the examination, other tests or the next due date.
   with ActualFinish in local `YYYY-MM-DDThh:mm:ss`. Forecasts, offset times,
   shared tasks and conflicting assignments cannot establish a pair. A
   same-day repeat counts once. Scheduled dates do not count.
+- Supply PeriodicRequired after checking statutory and rule exemptions.
+  For each vessel, separately document BeverageServiceTank and
+  PortableBeverageTank. A positive answer precludes an automatic interval
+  verdict even outside the beverage schedule's pressure and volume limits.
+  Reconcile any OregonVessel classification on the same occurrence.
+- If beverage-service CO2 or hydro-pneumatic equipment remains subject to
+  periodic inspection, document the authority's determination that it
+  falls outside the statutory tank exemptions. Use a separate private
+  `determinationRef` matching the Identification of one IfcDocumentReference
+  named OregonPeriodicDetermination and linked by IfcRelAssociatesDocument
+  to that occurrence alone. Confirm the decision independently. The adapter
+  checks the link and cannot authenticate the document or read its decision.
+  The example decisions are synthetic.
+- Record ServiceInterrupted for the period. Confirm InternalAnchorConfirmed
+  or ExternalAnchorConfirmed only if the earlier completion starts that
+  inspection cycle. An early visit, installation, accident investigation or
+  reinspection may leave the scheduled date unchanged. Keep unverified
+  timing and service interruptions open for review.
 - Set InternalPairAccepted or ExternalPairAccepted only after verifying
   two completed, consecutive, qualifying dates as of the review. Check all
   intervening work and the effective rules for the whole period. Direct

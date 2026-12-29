@@ -757,12 +757,32 @@ def inventory(request):
                 )
     if "boiler" in selected:
         statute = "ORS 480.525"
-        source = next(r for r in records("Statutes", "032") if r["citation"] == statute)
-        sources[statute] = source["source"]
+        statutes = {
+            r["citation"]: r for r in records("Statutes", "032")
+            if r["citation"] in (statute, "ORS 480.560")
+        }
+        source = statutes[statute]
+        manifest = json.loads((CORPUS / "Statutes" / "manifest.json").read_text())
+        digest = manifest["sources"][source["source"]]
+        for citation, expected in (
+            (statute, "8dc3dd9ff425eb92dd3aadeea9c8330f88980c28741f2b115a534ec5a65848ae"),
+            ("ORS 480.560", "9ac6e707a591764024925cd97b4e914cd637342f5cb06b5529f387b08519963e"),
+        ):
+            item = statutes[citation]
+            if (item["source"] != source["source"]
+                    or hashlib.sha256(item["text"].encode()).hexdigest() != expected):
+                raise ValueError("Recheck Oregon periodic inspection jurisdiction")
+            sources[citation] = item["source"]
+        topics[len(index)] = {
+            "rules": [],
+            "sha256": digest,
+            "gap": "Confirm all statutory and rule exemptions before applying an inspection schedule.",
+        }
+        index.append(("boiler", "ORS 480.560", "ORS 480.560(1)", "review", None))
         for check in checks:
             if (check["discipline"] == "boiler" and check["status"] == "experimental"
                     and check["provision"].startswith("480.525(")):
-                if check["source"] != source["source"]:
+                if check["source"] != source["source"] or check["sha256"] != digest:
                     raise ValueError("Reconcile the boiler exemption statute")
                 topics[len(index)] = {
                     "rules": [check["rule"]],

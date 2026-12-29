@@ -2915,6 +2915,9 @@ INSPECTION_PROFILES = {
                 "vesselFarmBoiler",
                 "vesselFarmTank",
                 "vesselLowPressure",
+                "vesselBeverageSmall",
+                "vesselBeverageLarge",
+                "vesselBeveragePortable",
             ),
             (
                 "ClaimConfirmed",
@@ -2932,6 +2935,8 @@ INSPECTION_PROFILES = {
                 "Farm",
                 "SolelyAgricultural",
                 "Greenhouse",
+                "BeverageServiceTank",
+                "PortableBeverageTank",
             ),
             (
                 "Equipment",
@@ -2942,6 +2947,7 @@ INSPECTION_PROFILES = {
                 "MaxPressureMilliPsig",
                 "InputBtuH",
                 "VolumeMilliFt3",
+                "ProductVolumeMilliFt3",
                 "OperatingMilliPsig",
                 "MaximumSettingMilliPsig",
                 "WorkingLimitMilliPsig",
@@ -4720,6 +4726,10 @@ INSPECTION_PROFILES = {
             (
                 "ClassificationConfirmed",
                 "AnniversaryBasisConfirmed",
+                "PeriodicRequired",
+                "ServiceInterrupted",
+                "InternalAnchorConfirmed",
+                "ExternalAnchorConfirmed",
                 "SpecialPermission",
                 "AdditionalOrders",
                 "InternalExtension",
@@ -4758,6 +4768,10 @@ INSPECTION_PROFILES = {
             (
                 "ClassificationConfirmed",
                 "AnniversaryBasisConfirmed",
+                "PeriodicRequired",
+                "ServiceInterrupted",
+                "InternalAnchorConfirmed",
+                "ExternalAnchorConfirmed",
                 "SpecialPermission",
                 "AdditionalOrders",
                 "InternalWaiver",
@@ -4766,6 +4780,8 @@ INSPECTION_PROFILES = {
                 "FertilizerAmmonia",
                 "FixedAirOnly",
                 "BeverageCo2OrHydropneumatic",
+                "BeverageServiceTank",
+                "PortableBeverageTank",
                 "Unfired",
                 "PublicAssembly",
                 "InternalCorrosion",
@@ -6093,11 +6109,43 @@ def profile_records(entries, products, confirmed, key, surveyed_boxes=None):
                 record.update(pressure_history(product, a, trace))
             if key == "inspectionCycle":
                 if __package__:
-                    from .inspection_cycle_ifc import inspection_cycle
+                    from .inspection_cycle_ifc import (
+                        beverage_determination,
+                        inspection_cycle,
+                    )
                 else:
-                    from inspection_cycle_ifc import inspection_cycle
+                    from inspection_cycle_ifc import (
+                        beverage_determination,
+                        inspection_cycle,
+                    )
 
                 record.update(inspection_cycle(product, a, trace))
+                if product.is_a("IfcTank"):
+                    if beverage_determination(product, a, trace):
+                        require(
+                            record.get("beverageCo2OrHydropneumatic") is True,
+                            "verify the beverage vessel jurisdiction determination",
+                        )
+                        record["determinationRef"] = a["determinationRef"]
+                else:
+                    require(
+                        "determinationRef" not in a,
+                        "verify the beverage vessel jurisdiction determination",
+                    )
+            if key in ("inspectionCycle", "vessel") and product.is_a("IfcTank"):
+                other = "OregonVessel" if key == "inspectionCycle" else "OregonInspectionCycle"
+                if occurrence_definitions(product, other):
+                    pset_other = occurrence_set(product, other, "IfcPropertySet")
+                    for prop in pset_other.HasProperties:
+                        if prop.Name in ("BeverageServiceTank", "PortableBeverageTank"):
+                            field = prop.Name[0].lower() + prop.Name[1:]
+                            require(
+                                prop.is_a("IfcPropertySingleValue")
+                                and prop.NominalValue is not None
+                                and prop.NominalValue.is_a("IfcBoolean")
+                                and (field not in record or record[field] is prop.NominalValue.wrappedValue),
+                                "reconcile beverage classifications across the two records",
+                            )
             if key == "wiringSupport":
                 if __package__:
                     from .wiring_support_ifc import supports
