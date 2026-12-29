@@ -1,12 +1,15 @@
 """Check Oregon's boiler and elevator adoption references independently of publisher text."""
 
+import hashlib
 import importlib.util
+import re
 import unittest
 from collections import Counter
 
 import specialty_locators as sp
 from building_inventory import inventory, records
 
+PACKET = sp.ROOT / ".sources/next/files" / (hashlib.sha256(sp.BOARD_PACKET.encode()).hexdigest() + ".pdf")
 PDFS = [sp.cached(d) for d in ("boiler", "elevator")]
 
 
@@ -113,6 +116,49 @@ class Specialty(unittest.TestCase):
             amendments["3.3.4(a)"]["rules"],
             ["boilerSides", "boilerTop", "boilerBankHeatingBank", "boilerBankManhole"],
         )
+
+    def test_inspection_schedule(self):
+        result = inventory({"discipline": "boiler", "prefix": sp.SCHEDULE})
+        rows = result["locators"]
+        rule = next(
+            r for r in records("OctoberRules", "077") if r["citation"] == sp.SCHEDULE
+        )
+        self.assertEqual(result["sources"][sp.SCHEDULE], rule["source"])
+        numbers = re.findall(r"^\((\d+)\)", rule["text"], re.MULTILINE)
+        self.assertEqual(len(rows), 16)
+        self.assertEqual(
+            [r["identifier"] for r in rows], [f"{sp.SCHEDULE}({n})" for n in numbers]
+        )
+        for row in rows:
+            self.assertEqual(row["scope"], "review")
+            self.assertEqual(row["rules"], [])
+            self.assertEqual(row["sha256"], sp.RULES[sp.SCHEDULE])
+        self.assertEqual([n for n, r in enumerate(rows, 1) if "comparison" in r], [9, 13, 16])
+        self.assertEqual(rows[8]["comparison"]["rule"], sp.BOARD_PACKET + "#page=28")
+        self.assertEqual(rows[8]["comparison"]["summary"], sp.BOARD_PACKET + "#page=38")
+        self.assertIn("internal inspection", rows[8]["gap"])
+        (plan,) = inventory({"discipline": "boiler", "prefix": "1.5.2.1"})["locators"]
+        self.assertEqual(plan["schedule"], sp.SCHEDULE)
+        self.assertIn(rows[8]["gap"], plan["gap"])
+        self.assertNotIn(sp.SCHEDULE, inventory({"discipline": "elevator"})["sources"])
+
+    @unittest.skipUnless(
+        PACKET.is_file() and importlib.util.find_spec("fitz"),
+        "Optional March 2025 board packet and PyMuPDF",
+    )
+    def test_schedule_comparison(self):
+        import fitz
+
+        self.assertEqual(hashlib.sha256(PACKET.read_bytes()).hexdigest(), sp.BOARD_SHA256)
+        with fitz.open(PACKET) as pdf:
+            rule = " ".join(pdf[27].get_text().split())
+            summary = " ".join(pdf[37].get_text().split())
+        category = rule.split("(9) Unfired", 1)[1].split("(10) Unfired", 1)[0]
+        self.assertIn("externally", category)
+        self.assertNotIn("internally", category)
+        item = summary.split("4-year inspection cycle", 1)[1].split("6-year", 1)[0]
+        self.assertIn("internally", item)
+        self.assertIn("externally", item)
 
     def test_elevator_changes(self):
         def locate(identifier):

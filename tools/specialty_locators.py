@@ -26,7 +26,11 @@ TABLES = {
         "3e6f5440ee1989a6a0f094c41a6e9775de90e2daa20d0c641420670a64503925",
     ),
 }
+SCHEDULE = "OAR 918-225-0570"
+BOARD_PACKET = "https://www.oregon.gov/bcd/boards/Documents/boiler-20250304-agenda.pdf"
+BOARD_SHA256 = "bcbb08fa4504a37ededd38fc02daf2061849aae0d8a2d2001846bfcc5143fdaa"
 RULES = {
+    SCHEDULE: "aa5a3d11b29c43e21b484161fac9abd165720f9ac91585819c497a7e85e39a74",
     "OAR 918-225-0430": "f6e915c97af90b6edb9003b584a30a3ff09108851c6752ad9b5a60485bf58159",
     "OAR 918-400-0455": "fa2fcf1e2ac5f66b9ea92d76631e705794d1f9a6b20e2d1bb37e11ebfdb03583",
     "OAR 918-400-0458": "e6362a4607cdca43168b82c2709515811bc42c2e6663c371db6e77d064196c84",
@@ -111,11 +115,61 @@ REFERRALS = {
 }
 
 
+# These are pointers to the pinned rule. No inspection interval is decided here.
+SCHEDULE_TOPICS = (
+    "Power boiler",
+    "Cast iron boiler",
+    "Low pressure steam boiler",
+    "Hot water heating or supply boiler",
+    "Agricultural anhydrous ammonia vessel",
+    "Fixed air vessel",
+    "Beverage service vessel",
+    "Vessel with corrosion or erosion exposure",
+    "Residual unfired vessel category",
+    "Vessel containing a harmful substance",
+    "Public assembly vessel",
+    "Pressure piping work",
+    "Internal inspection waivers",
+    "Additional inspection or test directions",
+    "Deputy inspection",
+    "Summary table",
+)
+SCHEDULE_CONFLICT = (
+    "Confirm the internal inspection duty with BCD. The four-year category in "
+    "Table 1-B of the 2023 compilation includes an internal inspection, while "
+    "subsection (9) specifies an external inspection and (13) omits (9) from its waiver list."
+)
+
+
+def _schedule(index, topics):
+    for number, label in enumerate(SCHEDULE_TOPICS, 1):
+        topic = {
+            "kind": "inspectionSchedule",
+            "topic": label,
+            "sha256": RULES[SCHEDULE],
+            "rules": [],
+            "gap": "Review classification, special permission and inspector directions.",
+        }
+        if number in (9, 13, 16):
+            topic.update(
+                gap=SCHEDULE_CONFLICT,
+                comparison={
+                    "rule": BOARD_PACKET + "#page=28",
+                    "summary": BOARD_PACKET + "#page=38",
+                    "sha256": BOARD_SHA256,
+                },
+            )
+        topics[len(index)] = topic
+        index.append(("boiler", SCHEDULE, f"{SCHEDULE}({number})", "review", None))
+
+
 def catalog(selected, rules, sources, index, topics, checks=()):
     areas = TABLES.keys() & selected
     if not areas:
         return
     needed = {TABLES[a][2] for a in areas}
+    if "boiler" in areas:
+        needed.add(SCHEDULE)
     standards = [
         r for r in read(STANDARDS, STANDARDS_SHA256) if r["discipline"] in areas
     ]
@@ -129,6 +183,8 @@ def catalog(selected, rules, sources, index, topics, checks=()):
             needed.remove(citation)
     if needed:
         raise ValueError("Missing Oregon specialty adoption rule")
+    if "boiler" in areas:
+        _schedule(index, topics)
     for r in standards:
         area = r["discipline"]
         topics[len(index)] = {
@@ -167,6 +223,8 @@ def catalog(selected, rules, sources, index, topics, checks=()):
             topic["gap"] = (
                 f"Excluded by {table}. Check independent obligations separately."
             )
+        elif area == "boiler" and key == ("2", "1.5.2.1"):
+            topic.update(schedule=SCHEDULE, gap=f"Review {SCHEDULE}. {SCHEDULE_CONFLICT}")
         elif area == "boiler" and key in REFERRALS:
             topic["gap"] = REFERRALS[key]
         else:

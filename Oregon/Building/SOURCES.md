@@ -861,3 +861,20 @@ equipment results review. Part 3 §3.4.1 concerns reductions in MAWP.
 Confirm compliance with the referenced NBIC provisions independently.
 See [NIST Appendix B.8](https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8)
 for pressure unit conversions.
+
+### Boiler and pressure vessel inspection schedules
+
+Table 2-B Part 2 §1.5.2.1 refers to
+[OAR 918-225-0570](https://secure.sos.state.or.us/oard/viewSingleRule.action?ruleVrsnRsn=243647).
+The inventory has one review entry per numbered subsection. To see them,
+send `{"action":"buildingInventory","discipline":"boiler","prefix":"OAR 918-225-0570"}`.
+
+The March 2025 Board of Boiler Rules packet includes a 2023 compilation.
+[Page 28](https://www.oregon.gov/bcd/boards/Documents/boiler-20250304-agenda.pdf#page=28)
+gives an external inspection interval for the residual unfired vessel
+category in subsection (9). The internal waiver list in (13) omits that
+category. The four-year row in [Table 1-B on page 38](https://www.oregon.gov/bcd/boards/Documents/boiler-20250304-agenda.pdf#page=38)
+also lists internal inspection with a potential waiver. Confirm the current
+attachment, vessel classification and internal inspection duty with BCD
+before computing a due date. The inventory flags the discrepancy under
+(9), (13) and (16). It does not schedule inspections.
