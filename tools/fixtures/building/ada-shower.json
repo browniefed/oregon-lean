@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "sha256": "0fb5e6583b6834e64b53b2488883101a45936013102fdaacfd832b5cabb8d035",
+  "coverageConfirmed": true,
+  "accessibleShowerReviews": {
+    "0000000000000000000020": {
+      "recordRef": "PRIVATE-SHOWER-1",
+      "source": "PRIVATE-ADA-SHOWER",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "edition": "2010 ADA"
+    },
+    "0000000000000000000030": {
+      "recordRef": "PRIVATE-SHOWER-2",
+      "source": "PRIVATE-ADA-SHOWER",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "edition": "2010 ADA"
+    },
+    "0000000000000000000040": {
+      "recordRef": "PRIVATE-SHOWER-3",
+      "source": "PRIVATE-ADA-SHOWER",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "edition": "2010 ADA"
+    },
+    "0000000000000000000050": {
+      "recordRef": "PRIVATE-SHOWER-4",
+      "source": "PRIVATE-ADA-SHOWER",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "edition": "2010 ADA"
+    },
+    "0000000000000000000060": {
+      "recordRef": "PRIVATE-SHOWER-5",
+      "source": "PRIVATE-ADA-SHOWER",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "edition": "2010 ADA"
+    },
+    "0000000000000000000070": {
+      "recordRef": "PRIVATE-SHOWER-6",
+      "source": "PRIVATE-ADA-SHOWER",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "edition": "2010 ADA"
+    }
+  }
+}

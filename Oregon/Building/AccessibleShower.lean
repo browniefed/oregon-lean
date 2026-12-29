@@ -1,0 +1,226 @@
+import Oregon.Building.Measurement
+
+/-! DOJ 2010 ADA §§608.2–608.8, PDF 178–185. Ordinary arrangements only.
+    "Across" runs parallel to the open face, "inward" perpendicular to it.
+    Lengths are µm and outlet temperatures are thousandths of °F (US) or °C (SI).
+    The elected basis uses the published figures independently. -/
+namespace Oregon.Building.AccessibleShower
+open Lean Equipment
+open Garage (Reading)
+open Measurement (Range)
+
+inductive Check where
+  | transferSize | transferEntry | transferClearance
+  | rollInSize | rollInEntry | rollInClearance
+  | alternateSize | alternateEntry
+  | showerBars | showerSeat | showerOperation
+  | showerSpray | showerWater | showerThreshold | showerEnclosure
+  deriving DecidableEq
+
+structure Record where
+  recordRef : Option String := none
+  recordConfirmed : Option Bool := none
+  inventoryConfirmed : Option Bool := none
+  accessibleRequired : Option Bool := none
+  exceptionOrAlternate : Option Bool := none
+  centerpointsConfirmed : Option Bool := none
+  entryOnFace : Option Bool := none
+  entryAtEnd : Option Bool := none
+  clearanceAdjacent : Option Bool := none
+  fromControlWall : Option Bool := none
+  lavatoryOverlap : Option Bool := none
+  bars609 : Option Bool := none
+  barLayoutVerified : Option Bool := none
+  mobilityGuestRoom : Option Bool := none
+  seat610 : Option Bool := none
+  controls3094 : Option Bool := none
+  fixedAndHandheld : Option Bool := none
+  nonPositiveShutoff : Option Bool := none
+  adjustableVerticalBar : Option Bool := none
+  barUseClear : Option Bool := none
+  rollIn303 : Option Bool := none
+  controlsUnobstructed : Option Bool := none
+  transferUnobstructed : Option Bool := none
+  unitBasis : Option String := none
+  showerType : Option String := none
+  seatType : Option String := none
+  thresholdProfile : Option String := none
+  acrossUm : Option Reading := none
+  inwardUm : Option Reading := none
+  entryUm : Option Reading := none
+  clearanceAcrossUm : Option Reading := none
+  clearanceInwardUm : Option Reading := none
+  hoseUm : Option Reading := none
+  waterMilliDegrees : Option Reading := none
+  thresholdUm : Option Reading := none
+  deriving FromJson, ToJson, Inhabited
+
+def applies (k : Check) (kind : String) : Bool :=
+  match k with
+  | .transferSize | .transferEntry | .transferClearance => kind == "transfer"
+  | .rollInSize | .rollInEntry | .rollInClearance => kind == "standardRollIn"
+  | .alternateSize | .alternateEntry => kind == "alternateRollIn"
+  | _ => true
+
+def dimension (us : Bool) (inches mm : Nat) : Nat :=
+  if us then inches * 25400 else mm * 1000
+
+/-- Only constant names, typed measurements and boolean inspections leave the evaluator. -/
+structure Evidence where
+  ranges : List (String × Range) := []
+  inspections : List (String × Bool) := []
+
+def dimensionName : String → String
+  | "acrossUm" => "inside span across the opening"
+  | "inwardUm" => "inside depth"
+  | "entryUm" => "clear opening width"
+  | "clearanceAcrossUm" => "floor clearance parallel to the opening"
+  | "clearanceInwardUm" => "floor clearance perpendicular to the opening"
+  | "hoseUm" => "shower hose length"
+  | "waterMilliDegrees" => "outlet temperature"
+  | "thresholdUm" => "threshold height"
+  | _ => "the selected dimension"
+
+def Evidence.verdict (e : Evidence) : Finding :=
+  if let some (name, _) := e.inspections.find? (fun x => !x.2) then
+    .failed ("The inspection found a problem with " ++ name ++ ".")
+  else if let some (name, _) := e.ranges.find? (fun x => x.2.decideReading.value == some 0) then
+    .failed ("The measured interval misses the requirement for " ++ dimensionName name ++ ".")
+  else if e.ranges.all (fun x => x.2.decideReading.value == some 1) then
+    .met "The selected dimensions and inspection findings meet this check."
+  else .review "Resolve the measurement interval at the selected limit."
+
+theorem interval_sound (e : Evidence) (reason label : String) (x : Range)
+    (met : e.verdict = .met reason) (member : (label, x) ∈ e.ranges)
+    (n : Nat) (lo : x.reading.low ≤ n) (hi : n ≤ x.reading.high) :
+    x.minimum ≤ n ∧ ∀ upper, x.maximum = some upper → n ≤ upper := by
+  unfold Evidence.verdict at met
+  split at met
+  · contradiction
+  split at met
+  · contradiction
+  split at met
+  · rename_i h
+    have good := List.all_eq_true.mp h (label, x) member
+    cases hd : x.decideReading with
+    | met _ => exact Measurement.interval_sound x _ hd n lo hi
+    | _ => simp [hd, Finding.value] at good
+  · contradiction
+
+def evidence (k : Check) (r : Record) (kind : String) (us : Bool) : Option Evidence := do
+  let d := dimension us
+  let minDim := fun x v => Range.mk x "um" v none
+  let fixed := fun x v => Range.mk x "um" v (some v)
+  match k with
+  | .transferSize | .rollInSize | .alternateSize =>
+    guard (← r.centerpointsConfirmed)
+    let a ← r.acrossUm
+    let i ← r.inwardUm
+    let across := if k == .transferSize then fixed a (d 36 915) else minDim a (d 60 1525)
+    let inward := if k == .rollInSize then minDim i (d 30 760) else fixed i (d 36 915)
+    return { ranges := [("acrossUm", across), ("inwardUm", inward)] }
+  | .transferEntry | .rollInEntry | .alternateEntry =>
+    let limit := if k == .rollInEntry then d 60 1525 else d 36 915
+    let face ← r.entryOnFace
+    let extra ← if k == .alternateEntry then do
+        pure [("end of long side", ← r.entryAtEnd)]
+      else pure []
+    return { ranges := [("entryUm", minDim (← r.entryUm) limit)]
+             inspections := ("opening face", face) :: extra }
+  | .transferClearance | .rollInClearance =>
+    let transfer := k == .transferClearance
+    if transfer then guard (← r.fromControlWall)
+    let across := if transfer then d 48 1220 else d 60 1525
+    let inward := if transfer then d 36 915 else d 30 760
+    return { ranges := [("clearanceAcrossUm", minDim (← r.clearanceAcrossUm) across),
+                        ("clearanceInwardUm", minDim (← r.clearanceInwardUm) inward)]
+             inspections := [("adjacency to the opening", ← r.clearanceAdjacent)] }
+  | .showerBars =>
+    return { inspections := [("grab bar installation", ← r.bars609),
+                             ("type-specific bar layout and alignment", ← r.barLayoutVerified)] }
+  | .showerSeat =>
+    let seat ← r.seatType
+    let needed ← if kind == "transfer" then pure true else r.mobilityGuestRoom
+    if seat == "none" then return { inspections := [("required seating", !needed)] }
+    let fold := kind != "transfer" && needed
+    return { inspections := [("seat type", !fold || seat == "folding"),
+                             ("seat installation", ← r.seat610)] }
+  | .showerOperation =>
+    return { inspections := [("operation of controls and fittings", ← r.controls3094)] }
+  | .showerSpray =>
+    let bar ← if ← r.adjustableVerticalBar then do
+        pure [("grab bar access", ← r.barUseClear)]
+      else pure []
+    return { ranges := [("hoseUm", minDim (← r.hoseUm) (d 59 1500))]
+             inspections := [("fixed and handheld modes", ← r.fixedAndHandheld),
+                             ("shutoff function", ← r.nonPositiveShutoff)] ++ bar }
+  | .showerWater =>
+    let x ← r.waterMilliDegrees
+    guard (x.low > 0)
+    let limit := if us then 120000 else 49000
+    return { ranges := [("waterMilliDegrees", ⟨x, if us then "milliF" else "milliC", 0, some limit⟩)] }
+  | .showerThreshold =>
+    let x ← r.thresholdUm
+    let limit := if us then 12700 else 13000
+    let checks ← if x.high == 0 then pure []
+      else if kind == "transfer" then do
+        let profile ← r.thresholdProfile
+        guard (["beveled", "rounded", "vertical", "other"].contains profile)
+        pure [("transfer threshold profile", profile != "other")]
+      else do pure [("change of level", ← r.rollIn303)]
+    return { ranges := [("thresholdUm", ⟨x, "um", 0, some limit⟩)]
+             inspections := checks }
+  | .showerEnclosure =>
+    return { inspections := [("access to controls and spray", ← r.controlsUnobstructed),
+                             ("seat transfer", ← r.transferUnobstructed)] }
+
+def evaluate (k : Check) (r : Record) : Option Finding := do
+  guard (r.recordConfirmed == some true && r.inventoryConfirmed == some true &&
+    r.recordRef.any (fun s => !s.trimAscii.isEmpty))
+  if !(← r.accessibleRequired) then return .outside "This shower is outside the selected access scope."
+  if ← r.exceptionOrAlternate then return .review "Review the exception or alternate arrangement."
+  let kind ← r.showerType
+  if !["transfer", "standardRollIn", "alternateRollIn"].contains kind then
+    return .review "Confirm the shower configuration."
+  if !applies k kind then return .outside "This dimension belongs to another shower configuration."
+  let units ← r.unitBasis
+  if !["US", "SI"].contains units then return .review "Select the published unit basis."
+  if k == .rollInClearance then
+    if ← r.lavatoryOverlap then return .review "Verify any lavatory overlap and the surrounding layout."
+  if k == .showerSeat then
+    let seat ← r.seatType
+    if !["none", "folding", "fixed"].contains seat then return .review "Confirm the seat type."
+    if kind != "transfer" && seat == "none" then
+      if !(← r.mobilityGuestRoom) then return .outside "No seat is required by the selected shower seat check."
+  return (← evidence k r kind (units == "US")).verdict
+
+theorem unconfirmed (k : Check) (r : Record) (h : r.recordConfirmed ≠ some true) :
+    evaluate k r = none := by simp [evaluate, guard, h]
+
+def metrics (k : Check) (r : Record) : Json :=
+  let units := r.unitBasis.filter (["US", "SI"].contains ·)
+  let kind := r.showerType.filter (["transfer", "standardRollIn", "alternateRollIn"].contains ·)
+  let data := do
+    let t ← kind
+    let u ← units
+    evidence k r t (u == "US")
+  let e := data.getD {}
+  Json.mkObj [("unitBasis", toJson units), ("showerType", toJson kind),
+    ("comparisons", Json.mkObj (e.ranges.map fun (name, x) => (name, toJson x))),
+    ("inspection", Json.mkObj (e.inspections.map fun (name, x) => (name, toJson x)))]
+
+private def exampleRollIn : Record :=
+  { recordRef := some "example", recordConfirmed := some true, inventoryConfirmed := some true,
+    accessibleRequired := some true, exceptionOrAlternate := some false,
+    showerType := some "standardRollIn", unitBasis := some "SI",
+    centerpointsConfirmed := some true, acrossUm := some ⟨1525000, 0⟩,
+    inwardUm := some ⟨760000, 0⟩ }
+
+#guard ((evaluate .rollInSize exampleRollIn).bind Finding.value) == some 1
+#guard ((evaluate .rollInSize { exampleRollIn with inwardUm := some ⟨759999, 0⟩ }).bind
+  Finding.value) == some 0
+#guard (evaluate .rollInSize { exampleRollIn with inwardUm := some ⟨760000, 1⟩ }).any
+  (fun f => match f with | .review _ => true | _ => false)
+#guard (evaluate .rollInSize { exampleRollIn with centerpointsConfirmed := none }).isNone
+
+end Oregon.Building.AccessibleShower

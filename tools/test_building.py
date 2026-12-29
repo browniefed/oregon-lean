@@ -7707,7 +7707,7 @@ class Building(unittest.TestCase):
             registry = [
                 row for row in csv.DictReader(f) if row["status"] == "experimental"
             ]
-        self.assertEqual(len(registry), 510)
+        self.assertEqual(len(registry), 525)
         self.assertEqual(set(ADVICE), {r["rule"] for r in registry})
         examples = [{"rule": row["rule"], "subject": "inventory"} for row in registry]
         result = query({"action": "building", "facts": examples})
@@ -8710,6 +8710,7 @@ class IFC(unittest.TestCase):
         for name, profile, survey in [
             ("toilet-geometry", "toiletGeometry", "accessibleToiletReviews"),
             ("compartment-geometry", "compartmentGeometry", "accessibleToiletReviews"),
+            ("rollin-geometry", "rollinGeometry", "accessibleShowerReviews"),
             ("basin-geometry", "basinGeometry", "accessibleBasinReviews"),
             ("urinal-geometry", "urinalGeometry", "accessibleUrinalReviews"),
             ("rooftop-geometry", "rooftopGeometry", "rooftopReplacementReviews"),
@@ -8740,12 +8741,21 @@ class IFC(unittest.TestCase):
 
     def test_embedded_fixture_record(self):
         cases = []
-        for kind, count in (("basin", 1), ("urinal", 2), ("toilet", 4), ("compartment", 2)):
+        for kind, count in (
+            ("basin", 1),
+            ("urinal", 2),
+            ("toilet", 4),
+            ("compartment", 2),
+            ("rollin", 3),
+        ):
             path = DATA / (kind + "-geometry.ifc")
             self.manifest = json.loads(path.with_suffix(".json").read_text())
             profile = kind + "Geometry"
             guid = next(iter(self.manifest[profile]))
-            pset = "OregonAccessible" + ("Toilet" if kind == "compartment" else kind.capitalize())
+            pset = "OregonAccessible" + {
+                "compartment": "Toilet",
+                "rollin": "Shower",
+            }.get(kind, kind.capitalize())
             step = next(
                 line.split("=")[0]
                 for line in path.read_text().splitlines()

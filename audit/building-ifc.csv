@@ -1,5 +1,7 @@
 discipline,rule,conditionMet,conditionFailed,requiresReview,missingEvidence,inapplicable
 accessibility,adaAisleSide,extra/angled-van.json,extra/driver-side-van.json,,,ada.json extra/aisle-in-roadway.json extra/aisle-lip.json extra/angled-van.json extra/clear-van-route.json extra/driver-side-van.json extra/five-foot-van-aisle.json extra/gravel-aisle.json extra/missing-van-legend.json extra/regraded-stall.json extra/short-aisle.json extra/wide-drain-slot.json surface.json
+accessibility,adaAlternateEntry,ada-shower.json,ada-shower.json,,,ada-shower.json
+accessibility,adaAlternateSize,ada-shower.json,ada-shower.json,,,ada-shower.json
 accessibility,adaBasinAlcove,ada-basin.json,ada-basin.json,,,ada-basin.json
 accessibility,adaBasinCabinet,ada-basin.json,ada-basin.json,,,ada-basin.json
 accessibility,adaBasinFaucet,ada-basin.json,ada-basin.json,ada-basin.json,,
@@ -29,7 +31,17 @@ accessibility,adaOverhang,extra/regraded-stall.json,extra/aisle-lip.json extra/g
 accessibility,adaRampCross,ramps.json,ramps.json,ramps.json,,
 accessibility,adaRampRise,ramps.json,ramps.json,ramps.json,,
 accessibility,adaRampSlope,ramps.json,ramps.json,ramps.json,,
+accessibility,adaRollInClearance,ada-shower.json rollin-geometry.json,ada-shower.json rollin-geometry.json,,,ada-shower.json
+accessibility,adaRollInEntry,ada-shower.json rollin-geometry.json,ada-shower.json rollin-geometry.json,,,ada-shower.json
+accessibility,adaRollInSize,ada-shower.json rollin-geometry.json,ada-shower.json rollin-geometry.json,,,ada-shower.json
 accessibility,adaShelfHeight,ada-accessories.json,ada-accessories.json,,,
+accessibility,adaShowerBars,ada-shower.json,ada-shower.json,,,
+accessibility,adaShowerEnclosure,ada-shower.json,ada-shower.json,,,
+accessibility,adaShowerOperation,ada-shower.json,ada-shower.json,,,
+accessibility,adaShowerSeat,ada-shower.json,ada-shower.json,,,
+accessibility,adaShowerSpray,ada-shower.json,ada-shower.json,,,
+accessibility,adaShowerThreshold,ada-shower.json,ada-shower.json,,,
+accessibility,adaShowerWater,ada-shower.json,ada-shower.json,,,
 accessibility,adaSignContent,ada.json extra/aisle-in-roadway.json extra/angled-van.json extra/clear-van-route.json extra/driver-side-van.json extra/five-foot-van-aisle.json extra/missing-van-legend.json extra/short-aisle.json,extra/missing-van-legend.json,,,extra/aisle-lip.json extra/gravel-aisle.json extra/regraded-stall.json extra/wide-drain-slot.json surface.json
 accessibility,adaSignHeight,ada.json extra/aisle-in-roadway.json extra/angled-van.json extra/clear-van-route.json extra/driver-side-van.json extra/five-foot-van-aisle.json extra/missing-van-legend.json extra/short-aisle.json,ada.json extra/aisle-in-roadway.json extra/angled-van.json extra/clear-van-route.json extra/driver-side-van.json extra/five-foot-van-aisle.json extra/missing-van-legend.json extra/short-aisle.json,,,extra/aisle-lip.json extra/gravel-aisle.json extra/regraded-stall.json extra/wide-drain-slot.json surface.json
 accessibility,adaSlope,extra/regraded-stall.json,extra/aisle-lip.json extra/gravel-aisle.json extra/wide-drain-slot.json surface.json,,ada.json extra/aisle-in-roadway.json extra/angled-van.json extra/clear-van-route.json extra/driver-side-van.json extra/five-foot-van-aisle.json extra/missing-van-legend.json extra/short-aisle.json,
@@ -41,6 +53,9 @@ accessibility,adaToiletOverlap,ada-toilet.json,ada-toilet.json,,,
 accessibility,adaToiletRearBar,ada-toilet.json toilet-geometry.json,ada-toilet.json toilet-geometry.json,,,
 accessibility,adaToiletSeat,ada-toilet.json toilet-geometry.json,ada-toilet.json toilet-geometry.json,,,
 accessibility,adaToiletSideBar,ada-toilet.json toilet-geometry.json,ada-toilet.json toilet-geometry.json,,,
+accessibility,adaTransferClearance,ada-shower.json,ada-shower.json,,,ada-shower.json
+accessibility,adaTransferEntry,ada-shower.json,ada-shower.json,,,ada-shower.json
+accessibility,adaTransferSize,ada-shower.json,ada-shower.json,,,ada-shower.json
 accessibility,adaUrinalControls,ada-urinal.json,ada-urinal.json,,,
 accessibility,adaUrinalDepth,ada-urinal.json urinal-geometry.json,ada-urinal.json urinal-geometry.json,,,
 accessibility,adaUrinalFloor,ada-urinal.json,ada-urinal.json,,,

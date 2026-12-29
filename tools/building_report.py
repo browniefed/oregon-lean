@@ -61,6 +61,21 @@ ADVICE = {
     "hpwhFreeze": "Protect the full exposed run and verify trace coverage against the installation instructions.",
     "hpwhOutlet": "Extend the heat tracing from the inside face of the penetration through the exterior termination.",
     "hpwhCold": "Apply the cold-climate instructions for the unit and recheck the termination location.",
+    "adaTransferSize": "Verify both finished wall dimensions and adjust the layout to the specified size.",
+    "adaTransferEntry": "Reposition the opening on the shower face and increase its unobstructed width if necessary.",
+    "adaTransferClearance": "Clear the floor area and measure from the control wall along the opening.",
+    "adaRollInSize": "Increase the deficient clear span between finished faces and verify both centerline measurements.",
+    "adaRollInEntry": "Restore the clear opening on the long face and remove encroaching fittings.",
+    "adaRollInClearance": "Provide unobstructed floor space along the open face and verify both dimensions.",
+    "adaAlternateSize": "Verify the fixed distance inward and extend the long span if needed.",
+    "adaAlternateEntry": "Provide the clear opening at an end of the long side.",
+    "adaShowerBars": "Review mounting, wall coverage, seat conflicts and alignment for this shower type.",
+    "adaShowerSeat": "Provide the required seat type and verify its support and geometry against section 610.",
+    "adaShowerOperation": "Correct the control operation and repeat the section 309.4 inspection.",
+    "adaShowerSpray": "Verify hose reach, both spray modes, shutoff behavior and unobstructed bar use.",
+    "adaShowerWater": "Have the delivery temperature setting and limiting device checked and retest at the outlet.",
+    "adaShowerThreshold": "Lower the transition if needed and verify its finished profile for the selected layout.",
+    "adaShowerEnclosure": "Reposition the enclosure to preserve control access and the transfer path.",
     "adaUrinalHeight": "Check the fixture configuration and lower a high wall-hung rim or replace the fixture.",
     "adaUrinalDepth": "Select a deeper fixture and verify the installed projection.",
     "adaUrinalFloor": "Provide an unobstructed forward approach, correct the floor surface and check any additional recess width.",
@@ -565,6 +580,21 @@ ISSUE = {
     "hpwhFreeze": "The exposed portion of the drain lacks complete heat tracing.",
     "hpwhOutlet": "The outdoor termination or its penetration lacks required trace coverage.",
     "hpwhCold": "The applicable cold-climate installation condition was not met.",
+    "adaTransferSize": "The transfer compartment misses a fixed inside dimension.",
+    "adaTransferEntry": "The entry is too narrow or incorrectly located.",
+    "adaTransferClearance": "The adjacent transfer area has insufficient clearance or is misplaced.",
+    "adaRollInSize": "The standard roll-in compartment is too small.",
+    "adaRollInEntry": "The standard roll-in entry is too narrow or misplaced.",
+    "adaRollInClearance": "The adjacent clear area falls short or is misplaced.",
+    "adaAlternateSize": "The long span or fixed short span is unsuitable.",
+    "adaAlternateEntry": "The entry is too narrow or incorrectly placed on the long side.",
+    "adaShowerBars": "The bar inspection or configuration check failed.",
+    "adaShowerSeat": "A seat is missing, unsuitable or failed inspection.",
+    "adaShowerOperation": "The operable parts failed the inspection.",
+    "adaShowerSpray": "The hose, spray functions, shutoff or bar access is unsuitable.",
+    "adaShowerWater": "The measured delivery temperature exceeds the selected maximum.",
+    "adaShowerThreshold": "The threshold height or transition profile failed the check.",
+    "adaShowerEnclosure": "The enclosure obstructs operation or transfer.",
     "adaUrinalHeight": "The fixture type or wall-hung rim height is unsuitable.",
     "adaUrinalDepth": "The fixture is too shallow from the outer rim to the back.",
     "adaUrinalFloor": "The approach, clear dimensions or surface failed the floor check.",
@@ -1061,6 +1091,8 @@ NOTICE_STATUS = {
 
 
 DISPLAY = {
+    "milliF": "°F",
+    "milliC": "°C",
     "milli-lbf": "lbf",
     "mN": "N",
     "milli-psig": "psig",
@@ -1569,6 +1601,34 @@ def fixture_target(result, reading, limit, *, maximum=False):
     result["change"] = direction + " by " + quantity(abs(target - reading["value"]), "um")
 
 
+def shower_changes(comparisons):
+    """Suggest midpoint changes only for intervals wholly outside a Lean bound."""
+    changes = {}
+    for key, span in comparisons.items():
+        value, error = span["reading"]["value"], span["reading"]["error"]
+        low, high, unit = span["minimum"], span["maximum"], span["unit"]
+        if value + error < low:
+            target = low + error
+        elif high is not None and value - error > high:
+            target = high - error
+        else:
+            continue
+        if high is not None and (
+            (low > 0 and high - low < 2 * error)
+            or target < 0
+            or (key == "waterMilliDegrees" and target <= error)
+        ):
+            changes[key] = {"change": "Reduce measurement uncertainty and recheck."}
+            continue
+        direction = "Increase" if target > value else "Decrease"
+        changes[key] = {
+            "measured": quantity(value, unit),
+            "target": quantity(target, unit),
+            "change": direction + " by " + quantity(abs(target - value), unit),
+        }
+    return changes
+
+
 def explain(finding, item, sources, facts):
     result = header(finding, item, sources)
     spec = finding["spec"]
@@ -1834,6 +1894,13 @@ def explain(finding, item, sources, facts):
         result.update(spec["accessibleBasin"])
         if failed and rule == "adaBasinHeight" and result["adjustable"] is False:
             fixture_target(result, result["rimHeightUm"], result["maximumRimUm"], maximum=True)
+    elif "accessibleShower" in spec:
+        result["why"] = finding["reason"]
+        result.update(spec["accessibleShower"])
+        if failed:
+            changes = shower_changes(result["comparisons"])
+            if changes:
+                result["adjustments"] = changes
     elif rule in (
         "adaUrinalHeight",
         "adaUrinalDepth",

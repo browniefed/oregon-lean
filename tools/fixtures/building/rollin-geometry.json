@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "sha256": "5cd496b5e4963d1cd9932c68794b1e695e84d01653eaa596c0e9ead314c649b2",
+  "coverageConfirmed": true,
+  "disciplines": [
+    "architecture",
+    "structure",
+    "electrical",
+    "mechanical",
+    "plumbing",
+    "fire"
+  ],
+  "rollinGeometry": {
+    "0000000000000000000060": {
+      "source": "PRIVATE-SYNTHETIC-SURVEY",
+      "edition": "2010 ADA",
+      "recordRef": "PRIVATE-ROLLIN-60",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "accessibleRequired": true,
+      "exceptionOrAlternate": false,
+      "showerType": "standardRollIn",
+      "unitBasis": "US",
+      "face": "+Y",
+      "boundariesConfirmed": true,
+      "frontOpenConfirmed": true,
+      "clearanceConfirmed": true,
+      "errorUm": 1000,
+      "rearWall": "0000000000000000000061",
+      "sideWalls": [
+        "0000000000000000000062",
+        "0000000000000000000063"
+      ],
+      "finishedFloor": "0000000000000000000064",
+      "clearance": "0000000000000000000065"
+    },
+    "0000000000000000000070": {
+      "source": "PRIVATE-SYNTHETIC-SURVEY",
+      "edition": "2010 ADA",
+      "recordRef": "PRIVATE-ROLLIN-70",
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "accessibleRequired": true,
+      "exceptionOrAlternate": false,
+      "showerType": "standardRollIn",
+      "unitBasis": "SI",
+      "face": "-Y",
+      "boundariesConfirmed": true,
+      "frontOpenConfirmed": true,
+      "clearanceConfirmed": true,
+      "errorUm": 1000,
+      "rearWall": "0000000000000000000071",
+      "sideWalls": [
+        "0000000000000000000072",
+        "0000000000000000000073"
+      ],
+      "finishedFloor": "0000000000000000000074",
+      "clearance": "0000000000000000000075"
+    }
+  }
+}

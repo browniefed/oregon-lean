@@ -42,6 +42,7 @@ import Oregon.Building.RoomAccessory
 import Oregon.Building.AccessibleToilet
 import Oregon.Building.AccessibleBasin
 import Oregon.Building.AccessibleUrinal
+import Oregon.Building.AccessibleShower
 import Oregon.Building.HeatPumpDrain
 import Oregon.Building.RooftopReplacement
 import Oregon.Building.ThermalProduct
@@ -120,6 +121,11 @@ inductive Rule where
   | adaToiletLocation | adaToiletClearance | adaToiletOverlap | adaToiletSeat | adaToiletSideBar | adaToiletRearBar | adaToiletFlush | adaToiletDispenser
   | adaCompartmentWidth | adaCompartmentDepth
   | adaBasinFloor | adaBasinAlcove | adaBasinKnee | adaBasinToe | adaBasinCabinet | adaBasinHeight | adaBasinFaucet | adaBasinMetering | adaBasinPipes
+  | adaTransferSize | adaTransferEntry | adaTransferClearance
+  | adaRollInSize | adaRollInEntry | adaRollInClearance
+  | adaAlternateSize | adaAlternateEntry | adaShowerBars
+  | adaShowerSeat | adaShowerOperation | adaShowerSpray
+  | adaShowerWater | adaShowerThreshold | adaShowerEnclosure
   | adaUrinalHeight | adaUrinalDepth | adaUrinalFloor | adaUrinalControls
   | hpwhInstructions | hpwhDisposal | hpwhFreeze | hpwhOutlet | hpwhCold
   | rtuWeight | rtuDimensions | rtuSupport | rtuPosition | rtuCurb | rtuDocuments
@@ -996,6 +1002,51 @@ def spec : Rule → Spec
   | .adaUrinalControls => ⟨"2010 ADA", "605.4",
     "Accessible urinal flush controls",
     "Review obstructed reaches and alternative approaches separately.", "determination", 1, false⟩
+  | .adaTransferSize => ⟨"2010 ADA", "608.2.1",
+    "Transfer shower inside dimensions",
+    "Confirm center points and any field tolerance separately.", "determination", 1, false⟩
+  | .adaTransferEntry => ⟨"2010 ADA", "608.2.1",
+    "Transfer shower entry width and position",
+    "Review the adjacent transfer area separately.", "determination", 1, false⟩
+  | .adaTransferClearance => ⟨"2010 ADA", "608.2.1",
+    "Transfer shower clearance from the control wall",
+    "Verify fixture intrusions and the control wall datum.", "determination", 1, false⟩
+  | .adaRollInSize => ⟨"2010 ADA", "608.2.2",
+    "Standard roll-in shower inside dimensions",
+    "Verify the opening and approach separately.", "determination", 1, false⟩
+  | .adaRollInEntry => ⟨"2010 ADA", "608.2.2",
+    "Standard roll-in shower entry width and position",
+    "Check thresholds separately.", "determination", 1, false⟩
+  | .adaRollInClearance => ⟨"2010 ADA", "608.2.2.1",
+    "Standard roll-in shower adjacent clearance",
+    "Refer any lavatory overlap for separate review.", "determination", 1, false⟩
+  | .adaAlternateSize => ⟨"2010 ADA", "608.2.3",
+    "Alternate roll-in shower inside dimensions",
+    "Verify the designated long face and any field tolerance.", "determination", 1, false⟩
+  | .adaAlternateEntry => ⟨"2010 ADA", "608.2.3",
+    "Alternate roll-in shower entry width and position",
+    "Confirm the seating arrangement independently.", "determination", 1, false⟩
+  | .adaShowerBars => ⟨"2010 ADA", "608.3",
+    "Inspected shower grab bars and layout",
+    "Review type-specific layout and section 609 in the field.", "determination", 1, false⟩
+  | .adaShowerSeat => ⟨"2010 ADA", "608.4",
+    "Shower seat presence, type and inspection",
+    "Review dwelling exceptions and section 610 separately.", "determination", 1, false⟩
+  | .adaShowerOperation => ⟨"2010 ADA", "608.5",
+    "Operation of shower controls, faucets and spray unit",
+    "Review control locations under the applicable subsection.", "determination", 1, false⟩
+  | .adaShowerSpray => ⟨"2010 ADA", "608.6",
+    "Shower spray functions, hose and support",
+    "Review any fixed-head exception separately.", "determination", 1, false⟩
+  | .adaShowerWater => ⟨"2010 ADA", "608.6",
+    "Delivered shower water temperature",
+    "Verify the measurement protocol and other plumbing limits.", "determination", 1, false⟩
+  | .adaShowerThreshold => ⟨"2010 ADA", "608.7",
+    "Shower threshold height and profile",
+    "Review existing slab exceptions and section 303 separately.", "determination", 1, false⟩
+  | .adaShowerEnclosure => ⟨"2010 ADA", "608.8",
+    "Shower enclosure access and transfer",
+    "Review the open and closed positions in use.", "determination", 1, false⟩
   | .hpwhInstructions => ⟨"2025 OMSC", "BCD interpretation 23-02 answer 1, OMSC 304.1",
     "Heat pump water heater drain installation instructions",
     "Review manufacturer cold-climate conditions independently.", "determination", 1, false⟩
@@ -1852,6 +1903,7 @@ structure Facts where
   roomAccessoryReview : Option RoomAccessory.Record := none
   accessibleToiletReview : Option AccessibleToilet.Record := none
   accessibleBasinReview : Option AccessibleBasin.Record := none
+  accessibleShowerReview : Option AccessibleShower.Record := none
   accessibleUrinalReview : Option AccessibleUrinal.Record := none
   heatPumpDrainReview : Option HeatPumpDrain.Record := none
   rooftopReplacementReview : Option RooftopReplacement.Record := none
@@ -2704,6 +2756,31 @@ def accessibleUrinalResult (f : Facts) : Option Equipment.Finding := do
 def accessibleUrinalFacts (f : Facts) : Facts :=
   if f.rule.accessibleUrinalKind.isNone then f
   else { f with measured := (accessibleUrinalResult f).bind Equipment.Finding.value, uncertainty := some 0 }
+
+def Rule.accessibleShowerKind : Rule → Option AccessibleShower.Check
+  | .adaTransferSize => some .transferSize
+  | .adaTransferEntry => some .transferEntry
+  | .adaTransferClearance => some .transferClearance
+  | .adaRollInSize => some .rollInSize
+  | .adaRollInEntry => some .rollInEntry
+  | .adaRollInClearance => some .rollInClearance
+  | .adaAlternateSize => some .alternateSize
+  | .adaAlternateEntry => some .alternateEntry
+  | .adaShowerBars => some .showerBars
+  | .adaShowerSeat => some .showerSeat
+  | .adaShowerOperation => some .showerOperation
+  | .adaShowerSpray => some .showerSpray
+  | .adaShowerWater => some .showerWater
+  | .adaShowerThreshold => some .showerThreshold
+  | .adaShowerEnclosure => some .showerEnclosure
+  | _ => none
+
+def accessibleShowerResult (f : Facts) : Option Equipment.Finding := do
+  AccessibleShower.evaluate (← f.rule.accessibleShowerKind) (← f.accessibleShowerReview)
+
+def accessibleShowerFacts (f : Facts) : Facts :=
+  if f.rule.accessibleShowerKind.isNone then f
+  else { f with measured := (accessibleShowerResult f).bind Equipment.Finding.value, uncertainty := some 0 }
 
 def Rule.heatPumpDrainKind : Rule → Option HeatPumpDrain.Check
   | .hpwhInstructions => some .instructions
@@ -4405,6 +4482,19 @@ def accessibleUrinalStop (f : Facts) : Option (Stop × String) := Id.run do
       return some (.review, "Use the determination derived from the urinal evidence.")
     return none
 
+def accessibleShowerStop (f : Facts) : Option (Stop × String) := Id.run do
+  if f.rule.accessibleShowerKind.isNone then return none
+  if f.coverageConfirmed != some true then
+    return some (.missing, "Verify the complete accessible shower survey.")
+  match accessibleShowerResult f with
+  | none => return some (.missing, "Complete the accessible shower record for this check.")
+  | some (.outside reason) => return some (.outside, reason)
+  | some (.review reason) => return some (.review, reason)
+  | some result =>
+    if result.value != f.measured || f.uncertainty != some 0 then
+      return some (.review, "Use the determination derived from the accessible shower evidence.")
+    return none
+
 def heatPumpDrainStop (f : Facts) : Option (Stop × String) := Id.run do
   if f.rule.heatPumpDrainKind.isNone then return none
   if f.coverageConfirmed != some true then
@@ -5130,6 +5220,7 @@ def preflight (f : Facts) : Option (Stop × String) :=
   else if (accessibleToiletStop f).isSome then accessibleToiletStop f
   else if (accessibleBasinStop f).isSome then accessibleBasinStop f
   else if (accessibleUrinalStop f).isSome then accessibleUrinalStop f
+  else if (accessibleShowerStop f).isSome then accessibleShowerStop f
   else if (heatPumpDrainStop f).isSome then heatPumpDrainStop f
   else if (rooftopReplacementStop f).isSome then rooftopReplacementStop f
   else if (thermalProductStop f).isSome then thermalProductStop f
@@ -5315,6 +5406,7 @@ def report (facts : Array Facts) : Except String Json := do
     let f := accessibleToiletFacts f
     let f := accessibleBasinFacts f
     let f := accessibleUrinalFacts f
+    let f := accessibleShowerFacts f
     let f := heatPumpDrainFacts f
     let f := rooftopReplacementFacts f
     let f := thermalProductFacts f
@@ -5380,6 +5472,8 @@ def report (facts : Array Facts) : Except String Json := do
       ((accessibleBasinResult f).map Equipment.Finding.reason).getD reason
     else if f.rule.accessibleUrinalKind.isSome && (status == conditionMet || status == conditionFailed) then
       ((accessibleUrinalResult f).map Equipment.Finding.reason).getD reason
+    else if f.rule.accessibleShowerKind.isSome && (status == conditionMet || status == conditionFailed) then
+      ((accessibleShowerResult f).map Equipment.Finding.reason).getD reason
     else if f.rule.heatPumpDrainKind.isSome && (status == conditionMet || status == conditionFailed) then
       ((heatPumpDrainResult f).map Equipment.Finding.reason).getD reason
     else if f.rule.rooftopReplacementKind.isSome && (status == conditionMet || status == conditionFailed) then
@@ -5434,7 +5528,7 @@ def report (facts : Array Facts) : Except String Json := do
     let hideSurvey := (f.rule.boilerCheck || f.rule == Rule.elevatorPath || f.rule == Rule.elevatorAccess ||
       f.rule == Rule.elevatorDrains || f.rule.pipeCheck || f.rule.accessBase == Rule.applianceService || f.rule.elevation ||
       f.rule.pitCheck || f.rule.guardCheck || f.rule.hydrogenCheck || f.rule.recordCheck ||
-      f.rule.refrigerantKind.isSome || f.rule.ductKind.isSome || f.rule.residentialFanKind.isSome || f.rule.climateKind.isSome || f.rule.splitKind.isSome || f.rule.pipeInsulationKind.isSome || f.rule.rampKind.isSome || f.rule.elevatorPitKind.isSome || f.rule.adaDoorKind.isSome || f.rule.fixtureSettingKind.isSome || f.rule.liftDisconnectKind.isSome || f.rule.liftPowerKind.isSome || f.rule.energyRatingKind.isSome || f.rule.fenestrationKind.isSome || f.rule.supplementalHeatKind.isSome || f.rule.airBarrierKind.isSome || f.rule.simulationKind.isSome || f.rule.envelopeOpeningsKind.isSome || f.rule.insulationKind.isSome || f.rule.fixtureEfficiencyKind.isSome || f.rule.roomAccessoryKind.isSome || f.rule.accessibleToiletKind.isSome || f.rule.accessibleBasinKind.isSome || f.rule.accessibleUrinalKind.isSome || f.rule.heatPumpDrainKind.isSome || f.rule.rooftopReplacementKind.isSome || f.rule.thermalProductKind.isSome || f.rule.plumbingSafetyKind.isSome || f.rule.receptacleKind.isSome || f.rule.legacyWiringKind.isSome || f.rule.manufacturedDuctKind.isSome || f.rule.homeLightKind.isSome || f.rule.heatMeasureKind.isSome || f.rule.showerKind.isSome || f.rule.energyFormKind.isSome || f.rule.energyProjectKind.isSome || f.rule.lightingKind.isSome || f.rule.energySystemKind.isSome || f.rule.energyHVACKind.isSome || f.rule.garageKind.isSome || f.rule.repairCheck || f.rule.interfaceKind.isSome || f.rule.serviceAccess || f.rule.installationCheck || f.rule.locationCheck || f.rule.structureCheck || f.rule.equipmentCheck || f.rule.exitDevice || f.rule.lightRecord || f.rule.adaBay || f.rule.adaCountCheck) && (gate f).isSome
+      f.rule.refrigerantKind.isSome || f.rule.ductKind.isSome || f.rule.residentialFanKind.isSome || f.rule.climateKind.isSome || f.rule.splitKind.isSome || f.rule.pipeInsulationKind.isSome || f.rule.rampKind.isSome || f.rule.elevatorPitKind.isSome || f.rule.adaDoorKind.isSome || f.rule.fixtureSettingKind.isSome || f.rule.liftDisconnectKind.isSome || f.rule.liftPowerKind.isSome || f.rule.energyRatingKind.isSome || f.rule.fenestrationKind.isSome || f.rule.supplementalHeatKind.isSome || f.rule.airBarrierKind.isSome || f.rule.simulationKind.isSome || f.rule.envelopeOpeningsKind.isSome || f.rule.insulationKind.isSome || f.rule.fixtureEfficiencyKind.isSome || f.rule.roomAccessoryKind.isSome || f.rule.accessibleToiletKind.isSome || f.rule.accessibleBasinKind.isSome || f.rule.accessibleUrinalKind.isSome || f.rule.accessibleShowerKind.isSome || f.rule.heatPumpDrainKind.isSome || f.rule.rooftopReplacementKind.isSome || f.rule.thermalProductKind.isSome || f.rule.plumbingSafetyKind.isSome || f.rule.receptacleKind.isSome || f.rule.legacyWiringKind.isSome || f.rule.manufacturedDuctKind.isSome || f.rule.homeLightKind.isSome || f.rule.heatMeasureKind.isSome || f.rule.showerKind.isSome || f.rule.energyFormKind.isSome || f.rule.energyProjectKind.isSome || f.rule.lightingKind.isSome || f.rule.energySystemKind.isSome || f.rule.energyHVACKind.isSome || f.rule.garageKind.isSome || f.rule.repairCheck || f.rule.interfaceKind.isSome || f.rule.serviceAccess || f.rule.installationCheck || f.rule.locationCheck || f.rule.structureCheck || f.rule.equipmentCheck || f.rule.exitDevice || f.rule.lightRecord || f.rule.adaBay || f.rule.adaCountCheck) && (gate f).isSome
     let metadata := if hideSurvey || ((f.rule.protection || f.rule.loftCheck || f.rule.pdxFire || f.rule.grade || f.rule == Rule.escapeOpenings) && (gate f).isSome) ||
         (cleanoutStop f).isSome || (f.rule.limited && (specialSpaceStop f).isSome) ||
         (f.rule == Rule.dedicatedHeight && (dedicatedStop f).isSome) ||
@@ -5589,6 +5683,12 @@ def report (facts : Array Facts) : Except String Json := do
       | some k, some r =>
         if status == conditionMet || status == conditionFailed then
           metadata.setObjVal! "accessibleUrinal" (AccessibleUrinal.metrics k r)
+        else metadata
+      | _, _ => metadata
+    let metadata := match f.rule.accessibleShowerKind, f.accessibleShowerReview with
+      | some k, some r =>
+        if status == conditionMet || status == conditionFailed then
+          metadata.setObjVal! "accessibleShower" (AccessibleShower.metrics k r)
         else metadata
       | _, _ => metadata
     let metadata := match f.rule.heatPumpDrainKind, f.heatPumpDrainReview with

@@ -638,6 +638,21 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | adaUrinalDepth | 2010 ADA | Accessible urinal depth from rim to back | determination |
 | adaUrinalFloor | 2010 ADA | Urinal forward approach and clear floor space | determination |
 | adaUrinalControls | 2010 ADA | Accessible urinal flush controls | determination |
+| adaTransferSize | 2010 ADA | Transfer shower inside dimensions | determination |
+| adaTransferEntry | 2010 ADA | Transfer shower entry width and position | determination |
+| adaTransferClearance | 2010 ADA | Transfer shower clearance from the control wall | determination |
+| adaRollInSize | 2010 ADA | Standard roll-in shower inside dimensions | determination |
+| adaRollInEntry | 2010 ADA | Standard roll-in shower entry width and position | determination |
+| adaRollInClearance | 2010 ADA | Standard roll-in shower adjacent clearance | determination |
+| adaAlternateSize | 2010 ADA | Alternate roll-in shower inside dimensions | determination |
+| adaAlternateEntry | 2010 ADA | Alternate roll-in shower entry width and position | determination |
+| adaShowerBars | 2010 ADA | Inspected shower grab bars and layout | determination |
+| adaShowerSeat | 2010 ADA | Shower seat presence, type and inspection | determination |
+| adaShowerOperation | 2010 ADA | Operation of shower controls, faucets and spray unit | determination |
+| adaShowerSpray | 2010 ADA | Shower spray functions, hose and support | determination |
+| adaShowerWater | 2010 ADA | Delivered shower water temperature | determination |
+| adaShowerThreshold | 2010 ADA | Shower threshold height and profile | determination |
+| adaShowerEnclosure | 2010 ADA | Shower enclosure access and transfer | determination |
 | hpwhInstructions | 2025 OMSC | Heat pump water heater drain installation instructions | determination |
 | hpwhDisposal | 2025 OMSC | Heat pump water heater condensate destination | determination |
 | hpwhFreeze | 2025 OMSC | Heat tracing on exposed condensate runs | determination |

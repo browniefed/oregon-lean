@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 510 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 525 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and [IFC examples for each registered check](#ifc-examples-by-rule). | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -137,6 +137,7 @@ dist/ifc-env/bin/python tools/building_ifc.py tools/fixtures/building/service.if
 dist/ifc-env/bin/python -m unittest discover -s tools -p 'test_building.py' -v
 dist/ifc-env/bin/python -m unittest discover -s tools -p 'test_*geometry_ifc.py' -v
 dist/ifc-env/bin/python -m unittest discover -s tools -p 'test_survey_context.py' -v
+dist/ifc-env/bin/python -m unittest discover -s tools -p 'test_*shower*.py' -v
 ```
 
 After installation these checks run offline. For optional IFC4 schema
@@ -160,8 +161,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-99 stored models with 110 manifests and 117 generated models. Each of the
-510 rules reaches at least one `conditionMet` or `conditionFailed`
+101 stored models with 112 manifests and 117 generated models. Each of the
+525 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad` and `liftPowerOpening`. For those two,
 the contrary examples require review. See `gravity_never_failed` in
@@ -951,6 +952,55 @@ edge of the rim. Review stall fixtures, approach and operation separately.
 For each fixture choose either the geometry survey or the inspection record.
 A matching Oregon accessibility property set on a geometry-surveyed
 fixture blocks that survey even if the manifest omits the record.
+
+### Accessible showers
+
+The [shower checks](AccessibleShower.lean) cover selected conditions in
+[2010 ADA §608](https://www.access-board.gov/ada/chapter/ch06/#608-shower-compartments).
+Choose `transfer`, `standardRollIn` or `alternateRollIn` and one published
+basis (`US` or `SI`). Confirm the applicable access scope and complete
+inventory independently. Each result addresses one condition. Review any
+exception, permitted lavatory overlap, alternate method or field tolerance
+separately. A reading that straddles a limit requires review. A fixed
+dimension requires both endpoints to equal its specified value.
+
+Use the [six inspection examples](../../tools/fixtures/building/ada-shower.ifc)
+with their [manifest](../../tools/fixtures/building/ada-shower.json).
+Each `accessibleShowerReviews` entry binds a reviewed `RecordRef` on an
+`IfcSanitaryTerminal` of type `SHOWER` to its `OregonAccessibleShower`
+occurrence properties. The JSON equivalent is `accessibleShowerReview`.
+Use micrometres for lengths and thousandths of °F (US) or °C (SI) for
+`waterMilliDegrees`. Report absolute errors in the same units. Across
+runs along the entry face and inward runs perpendicular to it. Confirm
+the center points for inside dimensions and the control wall origin for
+transfer floor clearance. Confirm the position of the opening separately.
+
+Seat type, mobility guest room scope, bar layout, §§609 and 610 installation,
+§309.4 operation, spray modes, shutoff, threshold profile, §303 transitions
+and enclosure interference depend on inspections. The operation check
+does not evaluate control locations. A failed measured condition in
+`buildingReport` lists adjustments per dimension at the same uncertainty.
+The qualitative `buildingNotice` omits values and targets.
+
+For a standard roll-in with an entirely open front, the
+[geometry adapter](../../tools/rollin_geometry_ifc.py) derives inside
+dimensions, entry width and adjacent clearance. See the
+[model](../../tools/fixtures/building/rollin-geometry.ifc) and
+[survey](../../tools/fixtures/building/rollin-geometry.json).
+Key `rollinGeometry` by receptor ID and identify its local open face
+(`+Y` or `-Y`), rear and side walls, finished floor and a nonphysical
+`RollInShowerClearance` proxy. Confirm the boundaries, unblocked front,
+clearance extent, inventory, discipline coverage and combined `errorUm`.
+The rectangular receptor must touch all three finished wall faces and
+rest directly on the floor. The rectangular marker represents the surveyed
+extent of available space. It must meet the open edge and extend vertically
+from the floor through the lowest wall top.
+Verify that extent before relying on a shortfall. Nominate and confirm any
+supported fittings inside the compartment separately. This adapter uses
+the project labels `GrabBar` on a railing and `ShowerSeat`, `ShowerControls`
+and `ShowerSprayUnit` on proxies. These labels are local IFC conventions.
+Missing or conflicting
+geometry blocks a dimensional decision. Use one evidence source per receptor.
 
 ### Accessible swinging doors
 

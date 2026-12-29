@@ -2664,6 +2664,67 @@ INSPECTION_PROFILES = {
             ("Design99MilliK",),
         ),
     ],
+    "accessibleShower": [
+        (
+            ("IfcSanitaryTerminal",),
+            "OregonAccessibleShower",
+            (
+                "adaTransferSize",
+                "adaTransferEntry",
+                "adaTransferClearance",
+                "adaRollInSize",
+                "adaRollInEntry",
+                "adaRollInClearance",
+                "adaAlternateSize",
+                "adaAlternateEntry",
+                "adaShowerBars",
+                "adaShowerSeat",
+                "adaShowerOperation",
+                "adaShowerSpray",
+                "adaShowerWater",
+                "adaShowerThreshold",
+                "adaShowerEnclosure",
+            ),
+            (
+                "AccessibleRequired",
+                "ExceptionOrAlternate",
+                "CenterpointsConfirmed",
+                "EntryOnFace",
+                "EntryAtEnd",
+                "ClearanceAdjacent",
+                "FromControlWall",
+                "LavatoryOverlap",
+                "Bars609",
+                "BarLayoutVerified",
+                "MobilityGuestRoom",
+                "Seat610",
+                "Controls3094",
+                "FixedAndHandheld",
+                "NonPositiveShutoff",
+                "AdjustableVerticalBar",
+                "BarUseClear",
+                "RollIn303",
+                "ControlsUnobstructed",
+                "TransferUnobstructed",
+            ),
+            (
+                "UnitBasis",
+                "ShowerType",
+                "SeatType",
+                "ThresholdProfile",
+            ),
+            (
+                "AcrossUm",
+                "InwardUm",
+                "EntryUm",
+                "ClearanceAcrossUm",
+                "ClearanceInwardUm",
+                "HoseUm",
+                "WaterMilliDegrees",
+                "ThresholdUm",
+            ),
+        ),
+    ],
     "accessibleUrinal": [
         (
             ("IfcSanitaryTerminal",),
@@ -3349,6 +3410,8 @@ def profile_records(entries, products, confirmed, key):
                     == "heat pump water heater",
                     "identify a heat pump water heater",
                 )
+            if key == "accessibleShower":
+                require(product.PredefinedType == "SHOWER", "identify a shower receptor")
             if key == "accessibleUrinal":
                 require(product.PredefinedType == "URINAL", "identify a urinal")
             if key == "accessibleToilet":
@@ -10568,6 +10631,7 @@ def extract(path, assertions):
         or assertions.get("skylightGeometry")
         or assertions.get("toiletGeometry")
         or assertions.get("compartmentGeometry")
+        or assertions.get("rollinGeometry")
         or assertions.get("basinGeometry")
         or assertions.get("urinalGeometry")
         or assertions.get("rooftopGeometry")
@@ -10828,11 +10892,10 @@ def extract(path, assertions):
 
     def accessible_fixture(kind, **options):
         key = kind + "Geometry"
-        profile = (
-            "accessibleToilet"
-            if kind == "compartment"
-            else "accessible" + kind.capitalize()
-        )
+        profile = {
+            "compartment": "accessibleToilet",
+            "rollin": "accessibleShower",
+        }.get(kind, "accessible" + kind.capitalize())
         review_key = profile + "Reviews"
         entries = assertions.get(key, {})
         reviews = assertions.get(review_key, {})
@@ -10856,6 +10919,11 @@ def extract(path, assertions):
                 from .compartment_geometry_ifc import measure
             else:
                 from compartment_geometry_ifc import measure
+        elif kind == "rollin":
+            if __package__:
+                from .rollin_geometry_ifc import measure
+            else:
+                from rollin_geometry_ifc import measure
         elif kind == "basin":
             if __package__:
                 from .basin_geometry_ifc import measure
@@ -10923,6 +10991,7 @@ def extract(path, assertions):
                     scopeConfirmed=None,
                     accessibleToiletReview={},
                 )
+    rollin_details = accessible_fixture("rollin")
     basin_details = accessible_fixture("basin")
     urinal_details = accessible_fixture("urinal")
     rooftop_details = {}
@@ -11281,6 +11350,7 @@ def extract(path, assertions):
         "roomAccessories": accessory_details,
         "toiletGeometry": toilet_details,
         "compartmentGeometry": compartment_details,
+        "rollinGeometry": rollin_details,
         "basinGeometry": basin_details,
         "urinalGeometry": urinal_details,
         "tankGeometry": tank_details,
