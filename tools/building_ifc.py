@@ -5362,6 +5362,92 @@ INSPECTION_PROFILES = {
             (),
         ),
     ],
+    "combustionAir": [
+        (
+            (
+                "IfcAirTerminal",
+            ),
+            "OregonCombustionAir",
+            (
+                "combustionAirElevation",
+            ),
+            (
+                "CombustionOpening",
+                "OtherException",
+                "FloodHazard",
+                "RequiredElevationVerified",
+            ),
+            (
+                "ElevationSource",
+            ),
+            (),
+        ),
+    ],
+    "ventEnclosure": [
+        (
+            (
+                "IfcDuctSegment",
+            ),
+            "OregonVentEnclosure",
+            (
+                "ventEnclosureEnclosed",
+                "ventEnclosureContact",
+                "ventEnclosureDamage",
+            ),
+            (
+                "VentSystem",
+                "OtherException",
+                "EnclosedThroughout",
+                "ContactPrevented",
+                "DamagePrevented",
+            ),
+            (),
+            (),
+        ),
+    ],
+    "oilVent": [
+        (
+            (
+                "IfcUnitaryEquipment",
+            ),
+            "OregonOilVent",
+            (
+                "oilVentDevice",
+                "oilVentCutoff",
+                "oilVentReset",
+                "oilVentInstallation",
+            ),
+            (
+                "OilFired",
+                "ResidentialFurnace",
+                "OtherException",
+            ),
+            (),
+            (),
+        ),
+    ],
+    "poweredEquipment": [
+        (
+            (
+                "IfcElectricGenerator",
+            ),
+            "OregonPoweredEquipment",
+            (
+                "poweredEquipmentListed",
+                "poweredEquipmentLabeled",
+                "poweredEquipmentInstallation",
+            ),
+            (
+                "Permanent",
+                "OtherException",
+                "EquipmentListed",
+                "EquipmentLabeled",
+                "InstalledPerInstructions",
+            ),
+            (),
+            (),
+        ),
+    ],
     "outdoorSupport": [
         (
             ("IfcCondenser", "IfcUnitaryEquipment", "IfcChiller"),
@@ -6787,6 +6873,28 @@ def profile_records(entries, products, confirmed, key, surveyed_boxes=None):
                     from return_air_ifc import return_air
 
                 record.update(return_air(product, a, trace))
+            if key == "combustionAir":
+                if __package__:
+                    from .combustion_air_ifc import combustion_air
+                else:
+                    from combustion_air_ifc import combustion_air
+
+                record.update(combustion_air(product, a, trace))
+            if key == "ventEnclosure":
+                if __package__:
+                    from .vent_enclosure_ifc import vent_enclosure
+                else:
+                    from vent_enclosure_ifc import vent_enclosure
+
+                record.update(vent_enclosure(product, a, trace))
+            if key in ("oilVent", "poweredEquipment"):
+                if __package__:
+                    from .appliance_links_ifc import oil_vent, powered_equipment
+                else:
+                    from appliance_links_ifc import oil_vent, powered_equipment
+
+                adapter = oil_vent if key == "oilVent" else powered_equipment
+                record.update(adapter(product, a, trace))
             if key == "ductInstallation":
                 if __package__:
                     from .duct_installation_ifc import duct_installation

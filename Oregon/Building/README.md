@@ -10,7 +10,7 @@ edition, exceptions, completeness of an export and meaning of geometry.
 | Stage | Delivered | Next evidence needed |
 | --- | --- | --- |
 | 1. Sources | [Register](../../audit/building-checks.csv) with edition, locator, source hash and review status. The existing BuildingStandards book has 14 records, including amendments and errata. | Compare each interpretation with a second reader's copy. Record edition, printing, page, date, reviewer and unresolved branches before marking reviewed. |
-| 2. Rules | 1006 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
+| 2. Rules | 1017 experimental rule selectors, interval proof and [batch API](../../API.md#building-checks). | Add the next branches listed in the register with boundary and counterexample tests. |
 | 3. IFC | Equipment depth, parking width and straight path widths from IFC4 rectangular extrusions, [pipe supports](#mechanical-pipe-supports) on straight circular sweeps, plus documented floor illuminance, roof layer quantities, design gravity loads and declared energy schedules. | Verify a coordinated real export against independently measured clearances. |
 | 4. Expansion | [StructLean reference graph](../../vendor/structlean/OREGON.md) and [IFC examples for each registered check](#ifc-examples-by-rule). | Validate openings, mapped geometry, federation and coordinates before adding BCF viewpoints. |
 
@@ -198,8 +198,8 @@ The [IFC audit](../../audit/building-ifc.csv) maps every experimental
 rule to synthetic model reviews. Each column after the rule lists the
 manifests that produced that outcome. A manifest can appear in multiple
 columns if different subjects produced different results. The audit covers
-177 stored models with 190 manifests and 120 generated models. Each of the
-1006 rules reaches at least one `conditionMet` or `conditionFailed`
+181 stored models with 194 manifests and 120 generated models. Each of the
+1017 rules reaches at least one `conditionMet` or `conditionFailed`
 decision in Lean. Every check also has an example with the opposite
 decision except `gravityLoad`, `liftPowerOpening`, `accessAffected`,
 `accessElevatorRequired` and `osscAssemblyPrimary`. For these triggers,
@@ -6568,3 +6568,45 @@ See the [grille example](../../tools/fixtures/building/return-air.ifc) and
   Review independent circuits separately. Verify zones, path continuity
   and omitted spaces against the actual installation. Airflow, prohibited
   locations and combustion equipment clearances require separate checks.
+
+### 2023 residential combustion air and vent safety
+
+These IFC4 surveys use confirmed occurrence records and the 2023 ORSC
+edition. Confirm scope, alternative methods, listing conflicts and the
+completeness of the installation inventory before using a result.
+
+- [Combustion air](../../tools/fixtures/building/combustion-air.json)
+  uses an IfcAirTerminal GRILLE and one directly assigned FloodDatum
+  proxy. Confirm the grille bottom represents the lowest entry point
+  and the proxy **top** represents the administrator's required elevation
+  under R322.2.1 or R322.3.2 in the same vertical datum. The proxy must
+  cover the full grille footprint with error allowance. Signed world Z
+  permits negative elevations. Lean compares the margin with the combined
+  uncertainty. Establish fuel and chapter applicability separately.
+- [Vent enclosure](../../tools/fixtures/building/vent-enclosure.json)
+  surveys a rigid IfcDuctSegment against every IfcSpace tagged OccupiedRoom
+  or StorageRoom. Both geometry checks accept axis-aligned rectangular
+  bodies and use positionErrorUm per box plus precision and conversion
+  allowances. An uncertain crossing requires review. Verify room use,
+  correct tagging, complete coverage of all vent components and continuous
+  protection against contact and damage by inspection.
+- [Oil furnaces](../../tools/fixtures/building/oil-vent.json) use a
+  USERDEFINED IfcUnitaryEquipment tagged OilFurnace. Confirm
+  ResidentialFurnace after checking jurisdiction. State boiler review is
+  separate. Assign one BlockedVentSwitch IfcSensor with matching RecordRef
+  and OregonBlockedVentSwitch inspection properties. A null device with
+  confirmed complete inventory and no assignment records verified absence.
+  Resolve integral protection and alternative devices before asserting
+  absence. Shutdown, manual reset and installation require field evidence.
+- [Powered equipment](../../tools/fixtures/building/powered-equipment.json)
+  uses an IfcElectricGenerator with one assigned IfcEngine. The adapter
+  recognizes INTERNALCOMBUSTION or a GasTurbine on a STANDALONE generator.
+  Verify permanence, listing, labeling and installation for the generator
+  itself. Review R330.1 separately for stationary engine generators.
+
+Both equipment surveys require exclusive IfcRelAssignsToProduct links
+when a component is present. Resolve additional control, port and element
+connections separately before relying on this assignment-only profile.
+A linked component alone cannot establish
+operation. Missing, conflicting or unsupported evidence prevents a
+positive finding.

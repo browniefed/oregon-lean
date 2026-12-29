@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "sha256": "dc9f1b10227173c1d1c9472a33277e0f4624af3885e54fd315f16c2b64fe48c0",
+  "coverageConfirmed": true,
+  "ventEnclosureReviews": {
+    "0000000000000000000046": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-VENT-0",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "spaces": [
+        "0000000000000000000029",
+        "0000000000000000000037"
+      ],
+      "spacesConfirmed": true,
+      "positionErrorUm": 10
+    },
+    "0000000000000000000063": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-VENT-1",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "spaces": [
+        "0000000000000000000029",
+        "0000000000000000000037"
+      ],
+      "spacesConfirmed": true,
+      "positionErrorUm": 10
+    },
+    "0000000000000000000080": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-VENT-2",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "spaces": [
+        "0000000000000000000029",
+        "0000000000000000000037"
+      ],
+      "spacesConfirmed": true,
+      "positionErrorUm": 10
+    },
+    "0000000000000000000097": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-VENT-3",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "spaces": [
+        "0000000000000000000029",
+        "0000000000000000000037"
+      ],
+      "spacesConfirmed": true,
+      "positionErrorUm": 10
+    },
+    "0000000000000000000114": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-VENT-4",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "spaces": [
+        "0000000000000000000029",
+        "0000000000000000000037"
+      ],
+      "spacesConfirmed": true,
+      "positionErrorUm": 10
+    }
+  }
+}

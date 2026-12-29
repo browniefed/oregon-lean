@@ -1128,3 +1128,16 @@ crawlspace plenum rule independently of the removed direct-connection
 language in M1602.2. The revised third item in M1602.2 governs opening
 sizing and the renumbered sixth item governs inter-dwelling discharge.
 The unchanged items omitted from the summary remain open for review.
+
+### Residential combustion and powered equipment
+
+The [2023 ORSC marked summary, pages 174–176](https://www.oregon.gov/bcd/codes-stand/Documents/23orsc-summaryofamendments.pdf#page=174)
+supports the [residential surveys](README.md#2023-residential-combustion-air-and-vent-safety)
+for M1701.2, M1801.1.1, M1802.4 and M1903.1. Count the repeated M1903.1
+on page 176 once. It supplies no kiln criteria. Check R102.4 listing
+conflicts, the applicable R322 elevation and floodplain administrator
+determination, and boiler jurisdiction separately. Do not transfer the
+floodproofing alternative from another provision. Review generator
+location, installation and electrical requirements under
+[R330.1, page 85](https://www.oregon.gov/bcd/codes-stand/Documents/23orsc-summaryofamendments.pdf#page=85).
+Confirm unchanged provisions and exceptions in the integrated edition.

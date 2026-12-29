@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "sha256": "0dbbe8008cec63824e68970b41f59728b521ab43203b8d2d0069a962062019e5",
+  "coverageConfirmed": true,
+  "oilVentReviews": {
+    "0000000000000000000029": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-OIL-0",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "device": "0000000000000000000037",
+      "assignmentConfirmed": true
+    },
+    "0000000000000000000059": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-OIL-1",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "device": "0000000000000000000067",
+      "assignmentConfirmed": true
+    },
+    "0000000000000000000089": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-OIL-2",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "device": null,
+      "assignmentConfirmed": true
+    }
+  }
+}

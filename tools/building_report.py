@@ -526,6 +526,17 @@ ADVICE = {
     "cavityAirCrawl": "Provide a separate supply or return path and discontinue crawlspace plenum use.",
     "returnAirSizing": "Resize the opening to the applicable manufacturer instructions, Manual D or an approved design.",
     "returnAirDwelling": "Isolate return and discharge paths by dwelling and verify all served spaces.",
+    "combustionAirElevation": "Raise the opening to the verified R322 elevation and recheck datum alignment and ventilation.",
+    "ventEnclosureEnclosed": "Enclose the affected vent sections and verify continuity through each occupied or storage area.",
+    "ventEnclosureContact": "Revise the enclosure to prevent personal contact and verify access conditions.",
+    "ventEnclosureDamage": "Provide protective enclosure details suited to the room use and confirm coverage.",
+    "oilVentDevice": "Have a qualified installer provide compatible blocked vent protection and document the device assignment.",
+    "oilVentCutoff": "Have the qualified installer correct the safety interlock and document its operation.",
+    "oilVentReset": "Specify a compatible device with manual reset and document the approved configuration.",
+    "oilVentInstallation": "Have the installer reconcile the device installation with the manufacturer instructions.",
+    "poweredEquipmentListed": "Select equipment listed for the intended application and verify the listing record.",
+    "poweredEquipmentLabeled": "Obtain correctly labeled equipment and confirm the marking covers the intended application.",
+    "poweredEquipmentInstallation": "Reconcile the permanent equipment installation with the manufacturer instructions and reinspect.",
     "homeOutdoorSupport": "Provide a suitable foundation or pad. Verify grade clearance, support capacity and installation instructions.",
     "homeOutdoorAttachment": "Check the installed model and revision, then correct the support and fastening to match its installation instructions.",
     "hpwhInstructions": "Correct the drain installation against the instructions for the installed water heater.",
@@ -1526,6 +1537,17 @@ ISSUE = {
     "cavityAirCrawl": "The crawlspace itself serves as a plenum.",
     "returnAirSizing": "No qualifying sizing method was confirmed.",
     "returnAirDwelling": "The return air path crosses dwelling units.",
+    "combustionAirElevation": "The combustion air opening is too low.",
+    "ventEnclosureEnclosed": "A surveyed vent crossing lacks continuous enclosure.",
+    "ventEnclosureContact": "The enclosure allows contact with the vent.",
+    "ventEnclosureDamage": "The enclosure leaves the vent vulnerable to damage.",
+    "oilVentDevice": "The verified oil furnace inventory lacks a blocked vent device.",
+    "oilVentCutoff": "Burner shutdown on obstruction is deficient.",
+    "oilVentReset": "The device lacks a qualifying manual reset.",
+    "oilVentInstallation": "The device installation conflicts with its instructions.",
+    "poweredEquipmentListed": "The powered equipment lacks the applicable listing.",
+    "poweredEquipmentLabeled": "The powered equipment label is deficient.",
+    "poweredEquipmentInstallation": "The installation conflicts with product instructions.",
     "homeOutdoorSupport": "The inspected outdoor equipment lacks a supporting foundation or pad.",
     "homeOutdoorAttachment": "The inspected installation lacks the required support or fastening.",
     "hpwhInstructions": "The general condensate installation differs from the reviewed instructions.",
@@ -3125,6 +3147,18 @@ def explain(finding, item, sources, facts):
     elif "returnAir" in spec:
         result["why"] = finding["reason"]
         result.update(spec["returnAir"])
+    elif "combustionAir" in spec:
+        result["why"] = finding["reason"]
+        result.update(spec["combustionAir"])
+    elif "ventEnclosure" in spec:
+        result["why"] = finding["reason"]
+        result.update(spec["ventEnclosure"])
+    elif "oilVent" in spec:
+        result["why"] = finding["reason"]
+        result.update(spec["oilVent"])
+    elif "poweredEquipment" in spec:
+        result["why"] = finding["reason"]
+        result.update(spec["poweredEquipment"])
     elif rule in ("homeOutdoorSupport", "homeOutdoorAttachment"):
         result["why"] = finding["reason"]
     elif rule in (

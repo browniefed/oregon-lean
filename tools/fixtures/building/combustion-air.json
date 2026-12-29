@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "sha256": "7d5d571e1b24719f0794accc1a8d770bf8be8f7999371305cce21a4926793dc1",
+  "coverageConfirmed": true,
+  "combustionAirReviews": {
+    "0000000000000000000029": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-FLOOD-0",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "datum": "0000000000000000000037",
+      "datumConfirmed": true,
+      "positionErrorUm": 10
+    },
+    "0000000000000000000055": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-FLOOD-1",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "datum": "0000000000000000000063",
+      "datumConfirmed": true,
+      "positionErrorUm": 10
+    },
+    "0000000000000000000081": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-FLOOD-2",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "datum": "0000000000000000000089",
+      "datumConfirmed": true,
+      "positionErrorUm": 10
+    }
+  }
+}

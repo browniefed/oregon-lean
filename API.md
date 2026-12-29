@@ -1233,6 +1233,17 @@ facts are echoed in `assumptions.facts`. All listed rules support the [IFC profi
 | cavityAirCrawl | 2023 ORSC | Crawlspace air plenums | determination |
 | returnAirSizing | 2023 ORSC | Return and transfer opening sizing | determination |
 | returnAirDwelling | 2023 ORSC | Return air separation between dwellings | determination |
+| combustionAirElevation | 2023 ORSC | Combustion opening flood elevation | determination |
+| ventEnclosureEnclosed | 2023 ORSC | Vent enclosure in occupied and storage spaces | determination |
+| ventEnclosureContact | 2023 ORSC | Vent contact protection | determination |
+| ventEnclosureDamage | 2023 ORSC | Vent damage protection | determination |
+| oilVentDevice | 2023 ORSC | Oil appliance blocked vent protection | determination |
+| oilVentCutoff | 2023 ORSC | Oil burner shutdown interlock | determination |
+| oilVentReset | 2023 ORSC | Oil vent device manual reset | determination |
+| oilVentInstallation | 2023 ORSC | Blocked vent device installation | determination |
+| poweredEquipmentListed | 2023 ORSC | Powered equipment listing | determination |
+| poweredEquipmentLabeled | 2023 ORSC | Powered equipment label | determination |
+| poweredEquipmentInstallation | 2023 ORSC | Powered equipment installation | determination |
 | homeOutdoorSupport | 2023 ORSC | Support for independent outdoor ground-supported equipment | determination |
 | homeOutdoorAttachment | 2023 ORSC | Attachment required by the manufacturer | determination |
 | hpwhInstructions | 2025 OMSC | Heat pump water heater drain installation instructions | determination |

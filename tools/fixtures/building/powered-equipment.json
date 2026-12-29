@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "sha256": "acec512c4eb46956a6dfe3acba83648900019d5a1ceb834d7f5d804b86c06d32",
+  "coverageConfirmed": true,
+  "poweredEquipmentReviews": {
+    "0000000000000000000029": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-GENERATOR-0",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "engine": "0000000000000000000037",
+      "assignmentConfirmed": true
+    },
+    "0000000000000000000055": {
+      "edition": "2023 ORSC",
+      "recordRef": "PRIVATE-GENERATOR-1",
+      "source": "PRIVATE-PROJECT",
+      "scopeConfirmed": true,
+      "exceptionsCleared": true,
+      "recordConfirmed": true,
+      "inventoryConfirmed": true,
+      "engine": "0000000000000000000063",
+      "assignmentConfirmed": true
+    }
+  }
+}
